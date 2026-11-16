@@ -37,10 +37,10 @@ Scope: high-level spec risks R-2 (method form of `implies`) and R-3 (pilot imple
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Check.java | `Check.java` | pending | basis for the reference-check part |
-| Type-check spike | `expr_spike.py` | pending | evidence for ASM-8 |
+| Check.java | `Check.java` | adopt | basis for the reference-check part (re-implemented test-first via a task) |
+| Type-check spike | `expr_spike.py` | adapt | evidence for ASM-8; becomes a type-check test |
 
-Decided by: <pending>.
+Decided by: Stefan Reiterer, 2026-11-16.
 
 ## Effect on the TLS and the high-level spec
 R-3 and R-2 resolved. Maven is not needed for the check (DEP-6 reduced to Java 21 in the image; Maven only if we build the pilot from source). New requirement candidates for step 1b: `private import ScalarValues::*` in every output; reserved-name diagnostics; mapping of `int`/`float`/`bool`/`str` to `Integer`/`Real`/`Boolean`/`String`.

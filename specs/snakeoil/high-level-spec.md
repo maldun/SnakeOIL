@@ -1,6 +1,6 @@
 # High-Level Specification: SnakeOIL
 
-**Status:** Draft
+**Status:** Approved (2026-11-16, Stefan Reiterer)
 **Top-level spec:** specs/snakeoil/top-level-spec.md   **Owner:** Stefan Reiterer   **Date:** 2026-11-16
 
 ## 1. Big parts and technology
@@ -22,7 +22,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | DR-2: Read models with the standard library `ast` | LibCST | No dependency, exact line numbers; comments are lost, so the later reverse direction (FR-8) needs extra work: accepted | this file |
 | DR-3: Check against the pilot implementation as a separate step; Java 21 and Maven are installed in the container | Own grammar check; pilot required on every translate; Maven on the host | Owner: add Java and Maven and check against the pilot. The container avoids changing the host; the translator itself keeps no Java dependency | this file |
 | DR-4: Development container with podman, plus a virtual-environment recipe | Host-only environment | Owner: venv, or go further with a container. Podman 5.7 is installed rootless | this file |
-| DR-6: Constraints use plain Python plus `implies(a, b)` and an explicit `expr(...)` wrapper for the method form; the reader keeps a replaceable **preparse step** (source text to source text, identity by default) as the escape hatch if the valid-Python design becomes too cumbersome, in the manner of the SageMath preparser | Operator overloading for logic; a preparser from the start | Owner decision 2026-11-16: wrapper is ok. A preparser would give non-Python syntax (e.g. `a => b`) but breaks IDE highlighting and style checks (FR-1) for those files, so it stays unused until a real need shows | this file |
+| DR-6: Constraints use plain Python plus `implies(a, b)` and an explicit `expr(...)` wrapper for the method form; the reader keeps a replaceable **preparse step** (source text to source text, identity by default) as the escape hatch if the valid-Python design becomes too cumbersome, in the manner of the SageMath preparser | Operator overloading for logic; a preparser from the start | Owner decision 2026-11-16: wrapper is ok. A preparser would give non-Python syntax (e.g. `a --> b`; owner: `=>` is too ambiguous, a new symbol that Python does not use is allowed once a preparser is in use) but breaks IDE highlighting and style checks (FR-1) for those files, so it stays unused until a real need shows | this file |
 | DR-5: Models are translated by reading the syntax tree, never executed | Import and run the model | Safe for untrusted models (NFR-7, security), same result everywhere (NFR-2) | this file |
 
 ## 2. Dependencies

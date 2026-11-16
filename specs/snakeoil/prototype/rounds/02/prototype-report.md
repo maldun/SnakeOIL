@@ -39,9 +39,9 @@ None measured.
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Thermostat pair | `thermostat.pyio`, `thermostat.sysml` | pending | proposed as the shipped original example |
+| Thermostat pair | `thermostat.pyio`, `thermostat.sysml` | adapt | proposed as the shipped original example; re-derived through Plan |
 
-Decided by: <pending>.
+Decided by: Stefan Reiterer, 2026-11-16.
 
 ## Effect on the TLS
 None; confirms R-1 mitigation direction.

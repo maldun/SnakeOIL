@@ -123,6 +123,7 @@ Greenfield. See `research.md`.
 |---|---|---|
 | Syntax mapping (FR-1..FR-5) | accepted | `prototype/rounds/01/prototype-report.md` |
 | Original example and expected SysML (FR-1..FR-5) | accepted | `prototype/rounds/02/prototype-report.md` |
+| Risk spikes R-2, R-3 (FR-2, FR-10, NFR-5) | accepted | `prototype/rounds/03/prototype-report.md` |
 | Demonstrators (FR-11, FR-12) | not needed | later goals, each decides its own prototype |
 
 ## 7. References
