@@ -30,15 +30,33 @@
 ## Scope
 | Item | In/Out | Reason |
 |---|---|---|
-| FR-3, FR-4, FR-5 (states, transitions, guards), FR-11 (game model) | in | |
-| all others | out | belong to CORE or later goals |
+| FR-3 | in | Snake structure |
+| FR-4 | in | wall-collision requirement |
+| FR-5 | in | states, transitions, guards |
+| FR-11 | in | game model only |
+| FR-13 | in | diagnostics for behavior constructs |
+| NFR-3 | in | unsupported constructs reported |
+| FR-1 | out | provided by G-MVP.CORE |
+| FR-2 | out | provided by G-MVP.CORE |
+| FR-10 | out | provided by G-MVP.CORE |
+| NFR-2 | out | provided by G-MVP.CORE |
+| NFR-4 | out | provided by G-MVP.CORE |
+| NFR-5 | out | provided by G-MVP.CORE |
+| NFR-7 | out | provided by G-MVP.CORE |
+| FR-6 | out | out of G-MVP |
+| FR-7 | out | out of G-MVP |
+| FR-8 | out | out of G-MVP |
+| FR-9 | out | out of G-MVP |
+| FR-12 | out | out of G-MVP |
+| NFR-1 | out | out of G-MVP |
+| NFR-6 | out | out of G-MVP |
 
 ## Parts
 | Part | Real or stand-in | Notes |
 |---|---|---|
 | Behavior translation (state machines, guards) | real | |
 | Snake model | real | |
-| Translator core | stand-in then real | CORE |
+| Translator core | stand-in | becomes real when G-MVP.CORE merges its first slice |
 
 ## Frozen requirements
 see G-MVP

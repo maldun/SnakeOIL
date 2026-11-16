@@ -14,7 +14,7 @@
 | ID | Expected outcome | Derived from |
 |---|---|---|
 | OC-1 | Given the OMG Flashlight example written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | FR-2, FR-3, FR-10, NFR-5 |
-| OC-2 | Given a model file, when opened in an ordinary Python editor with the usual style check, then it is highlighted and checked like Python and every deviation from Python is on a documented list | FR-1 |
+| OC-2 | Given a model file, when opened in an ordinary editor and run through the usual style check of the language it is a dialect of, then it is highlighted and checked like the host language, and every deviation from it is on a documented list | FR-1 |
 | OC-3 | Given a requirement with a formal part and a prose part, when translated, then the formal part is a checkable constraint, the prose is documentation, and the user is warned that prose is not verified | FR-4 |
 | OC-4 | Given the Snake model (parts, a wall-collision requirement, states idle/running/over with guards), when translated, then all of them appear in the result and the reference tooling accepts it | FR-3, FR-4, FR-5, FR-11 |
 | OC-5 | Given a model with an undefined type or an unsupported construct, when translated, then the user sees file, line and name, and no output is presented as valid | FR-13, NFR-3 |

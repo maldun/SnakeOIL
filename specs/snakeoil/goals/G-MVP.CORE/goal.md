@@ -33,16 +33,32 @@
 ## Scope
 | Item | In/Out | Reason |
 |---|---|---|
-| FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 | in | only the constructs Flashlight needs |
-| NFR-2, NFR-3, NFR-4, NFR-5, NFR-7 | in | |
-| FR-5 | out | behavior is G-MVP.SNAKE (unless Flashlight needs it: re-check in step 1b) |
-| all others | out | out of G-MVP |
+| FR-1 | in | only what Flashlight needs |
+| FR-2 | in |  |
+| FR-3 | in |  |
+| FR-4 | in |  |
+| FR-5 | out | behavior is G-MVP.SNAKE (re-check in step 1b if Flashlight needs it) |
+| FR-10 | in | Flashlight only |
+| FR-13 | in |  |
+| NFR-2 | in |  |
+| NFR-3 | in |  |
+| NFR-4 | in |  |
+| NFR-5 | in |  |
+| NFR-7 | in |  |
+| FR-6 | out | G-CHECK |
+| FR-7 | out | G-CHECK |
+| FR-8 | out | G-REVERSE |
+| FR-9 | out | later goal |
+| FR-12 | out | later goal |
+| FR-11 | out | Snake model is G-MVP.SNAKE; others later |
+| NFR-1 | out | later goal |
+| NFR-6 | out | later goal |
 
 ## Parts
 | Part | Real or stand-in | Notes |
 |---|---|---|
 | Translator core, diagnostics, fetch script | real | |
-| Behavior translation | stand-in (none) | G-MVP.SNAKE |
+| Behavior translation | stand-in | none needed in CORE; real in G-MVP.SNAKE |
 
 ## Frozen requirements
 see G-MVP
