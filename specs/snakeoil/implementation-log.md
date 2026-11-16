@@ -6,6 +6,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 |---|---|---|---|---|
 | T-01 | done | see git log | TC-ENV-001, TC-ENV-002 | Containerfile on Temurin 21 JDK, python3.12 from the distribution, tools from the lock file; pins in tools/pins.toml |
 | T-02 | partly done | see git log | TC-ENV-003, -004, -008 (5 of 11 test cases); TC-ENV-005, -006, -007 blocked by A-01 | `./dev` implemented; the six blocked cases fail because of a defect in the protected fake-tool helper |
+| T-03 | done | see git log | TC-CHK-001 to 005, TC-CHK-011 | `check` with transcript parser (tests/unit/test_report_parse.py, 4 new unit tests); real runner stays a stub until T-06 |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -29,6 +30,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |
+| With several files, a failure wins over a rejection in the exit code | src/snakeoil/refcheck/cli.py | Add to REQ-CHK-004 (edge case already in the test spec for one file) |
 | Base image is the `21-jdk` tag of eclipse-temurin, not pinned to a digest | containers/Containerfile | Pin the digest when the pins file gets a section for images |
 
 ## Decisions
