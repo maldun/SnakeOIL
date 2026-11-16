@@ -9,7 +9,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | Part (node) | Purpose | Technology | New / existing | Decided in |
 |---|---|---|---|---|
 | language-lib | Classes, decorators and helpers a model imports; makes models valid, type-checkable Python | Python 3.12 library, type hints throughout | new | DR-1 |
-| reader | Reads a model file into an internal model without executing it (checks types, conventions) | Python standard library `ast` | new | DR-2 |
+| reader | Reads a model file into an internal model without executing it (checks types, conventions); has a preparse step, identity by default (DR-6) | Python standard library `ast` | new | DR-2 |
 | writer | Writes the internal model as SysML v2 textual notation, deterministic | Python, plain text output | new | DR-1 |
 | diagnostics | Messages with file, line and name; warnings for unverified prose | Python | new | DR-1 |
 | reference-check | Fetches OMG examples (download script), runs the pilot implementation on outputs, reports acceptance | Shell/Python wrapper around the Java-based pilot implementation | new | DR-3 |
@@ -22,6 +22,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | DR-2: Read models with the standard library `ast` | LibCST | No dependency, exact line numbers; comments are lost, so the later reverse direction (FR-8) needs extra work: accepted | this file |
 | DR-3: Check against the pilot implementation as a separate step; Java 21 and Maven are installed in the container | Own grammar check; pilot required on every translate; Maven on the host | Owner: add Java and Maven and check against the pilot. The container avoids changing the host; the translator itself keeps no Java dependency | this file |
 | DR-4: Development container with podman, plus a virtual-environment recipe | Host-only environment | Owner: venv, or go further with a container. Podman 5.7 is installed rootless | this file |
+| DR-6: Constraints use plain Python plus `implies(a, b)` and an explicit `expr(...)` wrapper for the method form; the reader keeps a replaceable **preparse step** (source text to source text, identity by default) as the escape hatch if the valid-Python design becomes too cumbersome, in the manner of the SageMath preparser | Operator overloading for logic; a preparser from the start | Owner decision 2026-11-16: wrapper is ok. A preparser would give non-Python syntax (e.g. `a => b`) but breaks IDE highlighting and style checks (FR-1) for those files, so it stays unused until a real need shows | this file |
 | DR-5: Models are translated by reading the syntax tree, never executed | Import and run the model | Safe for untrusted models (NFR-7, security), same result everywhere (NFR-2) | this file |
 
 ## 2. Dependencies
