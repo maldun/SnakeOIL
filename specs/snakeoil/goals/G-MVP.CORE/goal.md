@@ -13,7 +13,7 @@
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given the OMG Flashlight example and five more OMG examples (owner decision 2026-11-16) written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | OC-1 (parent) |
+| OC-1 | Given the OMG Flashlight example and six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample; owner decision 2026-11-16) written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | OC-1 (parent) |
 | OC-2 | Given a model file, when opened in an ordinary editor and run through the usual style check of the language it is a dialect of, then it is highlighted and checked like the host language, and every deviation from it is on a documented list | OC-2 (parent) |
 | OC-3 | Given a requirement with a formal part and a prose part, when translated, then the formal part is a checkable constraint, the prose is documentation, and the user is warned that prose is not verified | OC-3 (parent) |
 | OC-4 | Given a model with an undefined type or an unsupported construct, when translated, then the user sees file, line and name, and no output is presented as valid | OC-5 (parent) |
@@ -38,7 +38,7 @@
 | FR-3 | in |  |
 | FR-4 | in |  |
 | FR-5 | out | behavior is G-MVP.SNAKE (re-check in step 1b if Flashlight needs it) |
-| FR-10 | in | Flashlight plus five more OMG examples |
+| FR-10 | in | Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample) |
 | FR-13 | in |  |
 | NFR-2 | in |  |
 | NFR-3 | in |  |

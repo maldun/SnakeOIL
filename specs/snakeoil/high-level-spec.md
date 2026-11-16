@@ -89,7 +89,7 @@ No hard performance bound: owner decision 2026-11-16. Translation time is detail
 ### Goals and subgoals
 | Proposed goal / subgoal | Outcome it delivers | Top-level items | Why this cut | How it is checked |
 |---|---|---|---|---|
-| G-MVP.CORE | Flashlight plus five OMG examples translate and are accepted | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13, NFR-2..5, NFR-7 | Checks the syntax mapping against official examples first | Pilot implementation |
+| G-MVP.CORE | Flashlight plus six further OMG examples translate and are accepted | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13, NFR-2..5, NFR-7 | Checks the syntax mapping against official examples first | Pilot implementation |
 | G-MVP.SNAKE | Snake model translates (states, guards) | FR-3, FR-4, FR-5, FR-11, FR-13, NFR-3 | Behavior is the separate risk | Pilot implementation |
 (agreed in goals/G-MVP/goal.md)
 

@@ -3,7 +3,7 @@
 - Kind: iteration
 - Parent: –
 - Statement: A programmer can write a model in the Python-like language and get SysML v2 text that the reference tooling accepts, shown on one official OMG example and on the Snake game model.
-- Exit criterion: VAL-001 (Flashlight plus five more OMG examples), VAL-002 (Snake model), both referring to OC-1 to OC-6 (proposed; five more = training lessons 01-10 chosen in step 1b and the Requirements examples).
+- Exit criterion: VAL-001 (Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample)), VAL-002 (Snake model), both referring to OC-1 to OC-6 (proposed; five more = training lessons 01-10 chosen in step 1b and the Requirements examples).
 - Supervision: supervised
 - Accepted by: –
 - Line of work: goal/mvp
@@ -13,7 +13,7 @@
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given the OMG Flashlight example and five more OMG examples (owner decision 2026-11-16) written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | FR-2, FR-3, FR-10, NFR-5 |
+| OC-1 | Given the OMG Flashlight example and six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample; owner decision 2026-11-16) written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | FR-2, FR-3, FR-10, NFR-5 |
 | OC-2 | Given a model file, when opened in an ordinary editor and run through the usual style check of the language it is a dialect of, then it is highlighted and checked like the host language, and every deviation from it is on a documented list | FR-1 |
 | OC-3 | Given a requirement with a formal part and a prose part, when translated, then the formal part is a checkable constraint, the prose is documentation, and the user is warned that prose is not verified | FR-4 |
 | OC-4 | Given the Snake model (parts, a wall-collision requirement, states idle/running/over with guards), when translated, then all of them appear in the result and the reference tooling accepts it | FR-3, FR-4, FR-5, FR-11 |
@@ -45,7 +45,7 @@
 | FR-7 | out | G-CHECK |
 | FR-8 | out | G-REVERSE, owner: later |
 | FR-9 | out | G-SNAKE (agent implements); here only the model |
-| FR-10 | partly | Flashlight plus five more OMG examples; all others later |
+| FR-10 | partly | Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample); all others later |
 | FR-11 | partly | Snake model only; compiler and sketch app later |
 | FR-12 | out | Needs agent-built products |
 | FR-13 | in | |

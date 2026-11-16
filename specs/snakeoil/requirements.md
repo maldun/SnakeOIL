@@ -578,7 +578,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Reference check
 - Text: The SnakeOILSystem shall produce, from the Flashlight example written in the language, SysML accepted by the pilot implementation.
-- Rationale: OC-1 of G-MVP: Flashlight plus five more OMG examples; the five are chosen in the test spec.
+- Rationale: OC-1 of G-MVP: Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample); the five are chosen in the test spec.
 - Parent: FR-10, FR-2
 - Priority: Must
 - Verification method: Test
