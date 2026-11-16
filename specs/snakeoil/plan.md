@@ -105,8 +105,8 @@
 | Task | Implements | Green when | Depends on |
 |---|---|---|---|
 | T-07 | REQ-LIB-001..008 | TC-LIB-001..008 | – |
-| T-08 | REQ-DIA-001..007, IF-004 | TC-DIA-001..007, CS-IF-004 | – |
-| T-09 | REQ-SRD-001..008, IF-002, REQ-RDR-001, 002 | TC-SRD-001..008, TC-RDR-001, TC-RDR-002, CS-IF-002 | T-07, T-08 |
+| T-08 | REQ-DIA-001..007, IF-004 | TC-DIA-001..007, TC-IFC-004 | – |
+| T-09 | REQ-SRD-001..008, IF-002, REQ-RDR-001, 002 | TC-SRD-001..008, TC-RDR-001, TC-RDR-002, TC-IFC-002 | T-07, T-08 |
 | T-10 | REQ-SRD-009..012, REQ-RDR-003..006 | TC-SRD-009..012, TC-RDR-003..006 | T-09 |
 | T-11 | REQ-SWR-001..012, REQ-WRT-001, 002 | TC-SWR-001..012, TC-WRT-001, TC-WRT-002 | T-07, T-08 |
 | T-12 | REQ-TRN-001..003, REQ-WRT-003 | TC-TRN-001..003, TC-WRT-003, SMOKE-TRN-001 | T-10, T-11 |
@@ -125,7 +125,7 @@
 
 ### T-08: Diagnostics
 - Implements: REQ-DIA-001 to REQ-DIA-007, IF-004
-- Tests to turn green: TC-DIA-001 to TC-DIA-007, CS-IF-004
+- Tests to turn green: TC-DIA-001 to TC-DIA-007, TC-IFC-004
 - Touches: src/snakeoil/diagnostics.py
 - Must not touch: protected material
 - Depends on: –
@@ -134,7 +134,7 @@
 
 ### T-09: Structure model and reading the structure
 - Implements: REQ-SRD-001 to REQ-SRD-008, IF-002, REQ-RDR-001, REQ-RDR-002
-- Tests to turn green: TC-SRD-001 to TC-SRD-008, TC-RDR-001, TC-RDR-002, CS-IF-002
+- Tests to turn green: TC-SRD-001 to TC-SRD-008, TC-RDR-001, TC-RDR-002, TC-IFC-002
 - Touches: src/snakeoil/model.py, src/snakeoil/reader/
 - Must not touch: protected material
 - Depends on: T-07, T-08

@@ -137,12 +137,12 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
-            attribute 'Verified by' = "CS-IF-002";
+            attribute 'Verified by' = "TC-IFC-002";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
         }
         dependency 'IF-002:Parent:REQ-RDR-002' from 'IF-002' to 'REQ-RDR-002';
-        dependency 'IF-002:Verified by:CS-IF-002' from 'IF-002' to 'CS-IF-002';
+        dependency 'IF-002:Verified by:TC-IFC-002' from 'IF-002' to 'TC-IFC-002';
         //| ## Assumptions
         //|
         //| none
@@ -156,6 +156,6 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-004 | high | REQ-SYN-003 | Reader | – | – | TC-RDR-004 | Draft |
         //| | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
         //| | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
-        //| | IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | CS-IF-002 | Draft |
+        //| | IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | TC-IFC-002 | Draft |
     }
 }

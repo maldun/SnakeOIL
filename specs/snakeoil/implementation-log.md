@@ -20,6 +20,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | `check` without a file exited 0 silently; several bad calls crashed with a traceback and exit 1 (verification findings F-1, F-2) | fix after T-06 | tests/unit/test_cli_errors.py (7 cases), written first and seen red |
 | A broken archive (cut off inside a file) left already unpacked files in the target and raised an uncaught EOFError (verification finding F-3) | fix after T-06 | tests/unit/test_cli_errors.py::test_archive_that_breaks_halfway_leaves_the_target_unchanged, written first and seen red |
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
+| Strict mypy rejects a signature port with the body `...` or only a docstring (`empty-body`); `raise NotImplementedError` and `@abstractmethod` pass. The example uses `raise NotImplementedError` | planning of slice 2 | TC-LIB-008 (example passes strict mypy) |
+| Strict mypy rejects a plain literal default on a unit-typed attribute (`max_safe: attribute[Celsius] = 30.0`: float is not Celsius); the example uses a float attribute with a default instead. A later amendment could let `attribute[T]` accept the base type | planning of slice 2 | TC-LIB-008 |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
@@ -48,7 +50,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
 | Slice 2 layout rules fixed by tests but in no requirement: unit types are written before parts; a part's port definitions come directly before the part; the out feature of a signature port is named `result` | planned for src/snakeoil/writer/ (T-11) | Add to REQ-SWR-008, 009 and 011 by amendment after slice 2 |
-| The body of a port function must be `...` or a docstring; anything else is unsupported | planned for src/snakeoil/reader/ (T-10) | Add to REQ-SRD-006 or REQ-SRD-012 |
+| The reader ignores the body of a port function (the signature is the model) | planned for src/snakeoil/reader/ (T-09) | Add to REQ-SRD-006 |
 | The checked file is copied to a temporary folder; SysML files that import siblings cannot be checked yet | src/snakeoil/refcheck/runner.py | Add a requirement for multi-file models before the translator needs it |
 | Usage errors, a missing list file, an unreadable file, a missing pin file and a corrupt archive end with a message and exit code 2 | src/snakeoil/refcheck/cli.py, check.py, corpus.py, fetch.py | Add to REQ-CHK-004 and REQ-CHK-008 |
 | The image name is `snakeoil-dev` and the engine is podman, else docker | dev, src/snakeoil/refcheck/runner.py | State in REQ-ENV-003 / REQ-CHK-001 |

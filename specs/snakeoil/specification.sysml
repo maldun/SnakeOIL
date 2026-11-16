@@ -1948,8 +1948,24 @@ package Spec_snakeoil {
             attribute 'c5' = "path named, exit 2";
             attribute 'c6' = "exact (stage 1)";
         }
-        //| | CS-IF-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
-        //| | CS-IF-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
+        verification def <'TC-IFC-002'> TcIfc002 {
+            // style: row
+            attribute 'c1' = "TC-IFC-002";
+            attribute 'c2' = "IF-002";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "fake structure model and the real reader";
+            attribute 'c5' = "same invariants";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-004'> TcIfc004 {
+            // style: row
+            attribute 'c1' = "TC-IFC-004";
+            attribute 'c2' = "IF-004";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "fake problem sink and the real Diagnostics";
+            attribute 'c5' = "same invariants";
+            attribute 'c6' = "exact (stage 1)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -2719,18 +2735,24 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-TRN-003'; }
         }
-        //| ### CS-IF-002 – Same invariants
-        //| - Verifies: IF-002
-        //| - Given: The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.
-        //| - When: The same invariant checks run on both.
-        //| - Then: Both provide parts, unit types, members in source order and line numbers for every element.
-        //|
-        //| ### CS-IF-004 – Same invariants
-        //| - Verifies: IF-004
-        //| - Given: The fake problem sink (the stand-in of IF-004) and the real Diagnostics.
-        //| - When: The same checks run on both.
-        //| - Then: Both keep reporting order, accept the kinds error and warning and refuse others.
-        //|
+        verification def <'TC-IFC-002#scenario'> TcIfc002Scenario {
+            attribute '@Title' = "Same invariants";
+            attribute 'Verifies' = "IF-002";
+            attribute 'Given' = "The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.";
+            attribute 'When' = "The same invariant checks run on both.";
+            attribute 'Then' = "Both provide parts, unit types, members in source order and line numbers for every element.";
+            // derived
+            objective { verify 'IF-002'; }
+        }
+        verification def <'TC-IFC-004#scenario'> TcIfc004Scenario {
+            attribute '@Title' = "Same invariants";
+            attribute 'Verifies' = "IF-004";
+            attribute 'Given' = "The fake problem sink (the stand-in of IF-004) and the real Diagnostics.";
+            attribute 'When' = "The same checks run on both.";
+            attribute 'Then' = "Both keep reporting order, accept the kinds error and warning and refuse others.";
+            // derived
+            objective { verify 'IF-004'; }
+        }
         verification def <'SMOKE-TRN-001#scenario'> SmokeTrn001Scenario {
             attribute '@Title' = "ACCEPTED";
             attribute 'Verifies' = "REQ-REF-005";

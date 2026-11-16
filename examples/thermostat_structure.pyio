@@ -20,7 +20,8 @@ class Heater(Part):
     power_on: Port[In, bool]
 
     @port
-    def status(self, setpoint: Celsius) -> Celsius: ...
+    def status(self, setpoint: Celsius) -> Celsius:
+        raise NotImplementedError
 
 
 class Thermostat(Part):
@@ -29,4 +30,4 @@ class Thermostat(Part):
     sensor: TemperatureSensor
     heater: Heater
     target: attribute[Celsius]
-    max_safe: attribute[Celsius] = 30.0
+    hysteresis: attribute[float] = 0.5

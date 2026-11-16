@@ -79,8 +79,8 @@
 | TC-TRN-001 | REQ-TRN-001 | component | translate the example to stdout and with -o | same text as the golden file | exact (stage 1) |
 | TC-TRN-002 | REQ-TRN-002 | component | clean model, model with an error, unreadable file | 0, 1, 2 | exact (stage 1) |
 | TC-TRN-003 | REQ-TRN-003 | component | missing model file | path named, exit 2 | exact (stage 1) |
-| CS-IF-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
-| CS-IF-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
+| TC-IFC-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
+| TC-IFC-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -560,13 +560,13 @@ none in slice 1 (no performance bound; HR decision).
 - When: `translate nope.pyio` is run.
 - Then: The path nope.pyio is named and the exit code is 2.
 
-### CS-IF-002 – Same invariants
+### TC-IFC-002 – Same invariants
 - Verifies: IF-002
 - Given: The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.
 - When: The same invariant checks run on both.
 - Then: Both provide parts, unit types, members in source order and line numbers for every element.
 
-### CS-IF-004 – Same invariants
+### TC-IFC-004 – Same invariants
 - Verifies: IF-004
 - Given: The fake problem sink (the stand-in of IF-004) and the real Diagnostics.
 - When: The same checks run on both.

@@ -113,7 +113,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
-- Verified by: CS-IF-004
+- Verified by: TC-IFC-004
 - Status: Draft
 - History: –
 
@@ -131,4 +131,4 @@ none
 | REQ-DIA-005 | high | REQ-DGN-005 | Diagnostics | – | – | TC-DIA-005 | Draft |
 | REQ-DIA-006 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-006 | Draft |
 | REQ-DIA-007 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-007 | Draft |
-| IF-004 | high | REQ-DIA-001 | Diagnostics | – | IF-004 | CS-IF-004 | Draft |
+| IF-004 | high | REQ-DIA-001 | Diagnostics | – | IF-004 | TC-IFC-004 | Draft |

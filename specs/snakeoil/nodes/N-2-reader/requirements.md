@@ -99,7 +99,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
-- Verified by: CS-IF-002
+- Verified by: TC-IFC-002
 - Status: Draft
 - History: –
 
@@ -116,4 +116,4 @@ none
 | REQ-RDR-004 | high | REQ-SYN-003 | Reader | – | – | TC-RDR-004 | Draft |
 | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
 | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
-| IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | CS-IF-002 | Draft |
+| IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | TC-IFC-002 | Draft |
