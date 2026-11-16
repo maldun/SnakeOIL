@@ -1,4 +1,5 @@
 # The one record of the SnakeOIL product tree (draft, proposed 2026-11-16, not yet approved).
+# Integration order chosen by the owner for MVP speed (reasons on the steps).
 decomposition:
   system: snakeoil
   levels:
@@ -335,18 +336,27 @@ decomposition:
   - node: N-0
     skeleton: tests/integration/N-0/step_00
     order:
-    - child: N-1
-      test: tests/integration/N-0/step_01
-    - child: N-4
-      test: tests/integration/N-0/step_02
     - child: N-6
-      test: tests/integration/N-0/step_03
+      test: tests/integration/N-0/step_01
+      reason: 'MVP speed: environment first, everything else runs in it'
     - child: N-5
+      test: tests/integration/N-0/step_02
+      reason: 'MVP speed: pilot check gives accept/reject on hand-written SysML at
+        once, before any translator code'
+    - child: N-1
+      test: tests/integration/N-0/step_03
+      reason: 'MVP speed: vocabulary lets the first models be written and type-checked'
+    - child: N-4
       test: tests/integration/N-0/step_04
+      reason: 'MVP speed: small, needed by reader and writer'
     - child: N-2
       test: tests/integration/N-0/step_05
+      reason: 'MVP speed: structure part first (N-2.1), thin end-to-end slice with
+        N-3.1'
     - child: N-3
       test: tests/integration/N-0/step_06
+      reason: 'MVP speed: structure part first (N-3.1) closes the first end-to-end
+        slice'
   - node: N-2
     skeleton: tests/integration/N-2/step_00
     order:
@@ -359,9 +369,11 @@ decomposition:
   - node: N-3
     skeleton: tests/integration/N-3/step_00
     order:
-    - child: N-3.2
-      test: tests/integration/N-3/step_01
-    - child: N-3.3
-      test: tests/integration/N-3/step_02
     - child: N-3.1
+      test: tests/integration/N-3/step_01
+      reason: 'MVP speed: owns the fragment sink and writes structure; closes the
+        first end-to-end slice before requirements and behavior'
+    - child: N-3.2
+      test: tests/integration/N-3/step_02
+    - child: N-3.3
       test: tests/integration/N-3/step_03
