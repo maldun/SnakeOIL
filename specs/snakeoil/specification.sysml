@@ -21,6 +21,7 @@ package Spec_snakeoil {
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
+        //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //|
         //| ## Requirements
         //|
@@ -890,6 +891,61 @@ package Spec_snakeoil {
         dependency 'REQ-REF-006:Parent:FR-5' from 'REQ-REF-006' to 'FR-5';
         dependency 'REQ-REF-006:Parent:FR-11' from 'REQ-REF-006' to 'FR-11';
         dependency 'REQ-REF-006:Verified by:TC-REF-006' from 'REQ-REF-006' to 'TC-REF-006';
+        requirement def <'REQ-TRN-001'> ReqTrn001 {
+            doc /* When a model file is translated, the SnakeOILSystem shall write the SysML text to the output path given, or to standard output if none is given. */
+            attribute '@Title' = "Output location";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FR-2.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-001";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-TRN-001:Parent:FR-2' from 'REQ-TRN-001' to 'FR-2';
+        dependency 'REQ-TRN-001:Verified by:TC-TRN-001' from 'REQ-TRN-001' to 'TC-TRN-001';
+        requirement def <'REQ-TRN-002'> ReqTrn002 {
+            doc /* The SnakeOILSystem shall end a translation with exit code 0 if the model has no error, 1 if it has an error and 2 if the translator itself failed to run. */
+            attribute '@Title' = "Exit codes";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same codes as the reference check (REQ-CHK-004); scripts tell a bad model from a broken setup.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-002";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-TRN-002:Parent:FR-13' from 'REQ-TRN-002' to 'FR-13';
+        dependency 'REQ-TRN-002:Parent:NFR-3' from 'REQ-TRN-002' to 'NFR-3';
+        dependency 'REQ-TRN-002:Verified by:TC-TRN-002' from 'REQ-TRN-002' to 'TC-TRN-002';
+        requirement def <'REQ-TRN-003'> ReqTrn003 {
+            doc /* If the model file does not exist, then the SnakeOILSystem shall report its path and end with exit code 2. */
+            attribute '@Title' = "Missing model file";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Unhappy path.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-003";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-TRN-003:Parent:FR-13' from 'REQ-TRN-003' to 'FR-13';
+        dependency 'REQ-TRN-003:Verified by:TC-TRN-003' from 'REQ-TRN-003' to 'TC-TRN-003';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -949,6 +1005,9 @@ package Spec_snakeoil {
         //| | REQ-REF-004 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-004 | Draft |
         //| | REQ-REF-005 | top | FR-2, NFR-5 | SnakeOILSystem | – | – | TC-REF-005 | Draft |
         //| | REQ-REF-006 | top | FR-5, FR-11 | SnakeOILSystem | – | – | TC-REF-006 | Draft |
+        //| | REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
+        //| | REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
+        //| | REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

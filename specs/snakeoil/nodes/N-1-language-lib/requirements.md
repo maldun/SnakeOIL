@@ -1,0 +1,133 @@
+# Requirements: Language library N-1 (node)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+
+<!-- Slice 2 of G-MVP.CORE. Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005 |
+| 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008 |
+
+## Requirements
+
+### REQ-LIB-001 – Part base class
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the base class Part for the parts of a model.
+- Rationale: IF-001. Example: `class Heater(Part)`.
+- Parent: REQ-STR-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-001
+- Status: Draft
+- History: –
+
+### REQ-LIB-002 – Attribute annotation
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the generic annotation attribute[T] for the attributes of a part.
+- Rationale: IF-001. Example: `max_safe: attribute[Celsius]`.
+- Parent: REQ-STR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-002
+- Status: Draft
+- History: –
+
+### REQ-LIB-003 – Port declaration
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the generic annotation Port[direction, T] for the ports of a part.
+- Rationale: IF-001, REQ-SYN-007. Example: `power_on: Port[In, bool]`.
+- Parent: REQ-SYN-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-003
+- Status: Draft
+- History: –
+
+### REQ-LIB-004 – Direction markers
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the direction markers In and Out.
+- Rationale: Used inside Port[...] (REQ-LIB-003).
+- Parent: REQ-SYN-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-004
+- Status: Draft
+- History: –
+
+### REQ-LIB-005 – Signature port decorator
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the decorator port for the signature form of a port.
+- Rationale: IF-001, REQ-SYN-010. Example: `@port def status(self, setpoint: Celsius) -> Celsius`.
+- Parent: REQ-SYN-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-005
+- Status: Draft
+- History: –
+
+### REQ-LIB-006 – Standard library only
+- Level: high   Subject: LanguageLib
+- Group: Quality
+- Text: The LanguageLib shall depend on nothing outside the Python standard library.
+- Rationale: Offline use and few dependencies (REQ-REP-002, HR-004).
+- Parent: REQ-REP-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-006
+- Status: Draft
+- History: –
+
+### REQ-LIB-007 – Library type check
+- Level: high   Subject: LanguageLib
+- Group: Quality
+- Text: The LanguageLib shall pass the strict type check without findings.
+- Rationale: Models written with the library must be checkable (REQ-SYN-003, ASM-7).
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-007
+- Status: Draft
+- History: –
+
+### REQ-LIB-008 – Model type check
+- Level: high   Subject: LanguageLib
+- Group: Quality
+- Text: The LanguageLib shall let a structure model that uses only its names pass the strict type check without findings.
+- Rationale: FR-1 outcome: standard Python tools work on a model. Example: the thermostat structure example.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-008
+- Status: Draft
+- History: –
+
+## Assumptions
+
+none
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-LIB-001 | high | REQ-STR-004 | LanguageLib | – | – | TC-LIB-001 | Draft |
+| REQ-LIB-002 | high | REQ-STR-006 | LanguageLib | – | – | TC-LIB-002 | Draft |
+| REQ-LIB-003 | high | REQ-SYN-007 | LanguageLib | – | – | TC-LIB-003 | Draft |
+| REQ-LIB-004 | high | REQ-SYN-007 | LanguageLib | – | – | TC-LIB-004 | Draft |
+| REQ-LIB-005 | high | REQ-SYN-010 | LanguageLib | – | – | TC-LIB-005 | Draft |
+| REQ-LIB-006 | high | REQ-REP-002 | LanguageLib | – | – | TC-LIB-006 | Draft |
+| REQ-LIB-007 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-007 | Draft |
+| REQ-LIB-008 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-008 | Draft |

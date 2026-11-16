@@ -16,6 +16,7 @@
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
+| 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 
 ## Requirements
 
@@ -642,6 +643,45 @@
 - Status: Draft
 - History: –
 
+### REQ-TRN-001 – Output location
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: When a model file is translated, the SnakeOILSystem shall write the SysML text to the output path given, or to standard output if none is given.
+- Rationale: FR-2.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-001
+- Status: Draft
+- History: –
+
+### REQ-TRN-002 – Exit codes
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: The SnakeOILSystem shall end a translation with exit code 0 if the model has no error, 1 if it has an error and 2 if the translator itself failed to run.
+- Rationale: Same codes as the reference check (REQ-CHK-004); scripts tell a bad model from a broken setup.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-002
+- Status: Draft
+- History: –
+
+### REQ-TRN-003 – Missing model file
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: If the model file does not exist, then the SnakeOILSystem shall report its path and end with exit code 2.
+- Rationale: Unhappy path.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-003
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -699,6 +739,9 @@
 | REQ-REF-004 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-004 | Draft |
 | REQ-REF-005 | top | FR-2, NFR-5 | SnakeOILSystem | – | – | TC-REF-005 | Draft |
 | REQ-REF-006 | top | FR-5, FR-11 | SnakeOILSystem | – | – | TC-REF-006 | Draft |
+| REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
+| REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
+| REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

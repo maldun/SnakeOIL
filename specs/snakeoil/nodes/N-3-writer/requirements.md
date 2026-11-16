@@ -1,0 +1,62 @@
+# Requirements: Writer N-3 (node)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+
+<!-- Slice 2 of G-MVP.CORE. Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003 |
+
+## Requirements
+
+### REQ-WRT-001 – SysML text
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write a structure model as SysML v2 textual notation.
+- Rationale: IF-003.
+- Parent: REQ-STR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-001
+- Status: Draft
+- History: –
+
+### REQ-WRT-002 – Same output
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the same text for the same structure model.
+- Rationale: REQ-REP-001.
+- Parent: REQ-REP-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-002
+- Status: Draft
+- History: –
+
+### REQ-WRT-003 – Accepted by the pilot
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write text that the OMG pilot implementation accepts for a valid structure model.
+- Rationale: REQ-REF-005; checked by SMOKE tests in the container.
+- Parent: REQ-REF-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-003
+- Status: Draft
+- History: –
+
+## Assumptions
+
+none
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-WRT-001 | high | REQ-STR-001 | Writer | – | – | TC-WRT-001 | Draft |
+| REQ-WRT-002 | high | REQ-REP-001 | Writer | – | – | TC-WRT-002 | Draft |
+| REQ-WRT-003 | high | REQ-REF-005 | Writer | – | – | TC-WRT-003 | Draft |
