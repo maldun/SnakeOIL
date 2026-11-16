@@ -170,3 +170,53 @@
 - Demonstrator after this task: **slice 2 complete**: `translate` turns the example into SysML that the real pilot accepts.
 - Done when: all slice 2 tests green incl. stage 3, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 2 (owner translates a model of their own, VAL-001)
+
+
+---
+
+# Slice 3: requirements translation (G-MVP.CORE)
+
+**Requirements:** nodes N-1 (LIB-009..012), N-2 (RDR-007..009, IF-006), N-2.2, N-3 (WRT-004, 005), N-3.2 and REQ-RQT-001..005, REQ-SYN-004, 005, 008, 011   **Status:** Draft
+
+## Deployment and feedback (M51)
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat.pyio -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
+- Feedback slice: **Slice 3 = T-14 to T-17.** Covered: requirements with formal constraints and prose, `implies`, `always`. Not done yet: state machines and guards (slice 4), the OMG example corpus.
+- Plausibility (L2b): slice 3 ratings are rated by the owner after the first run of `translate` on `examples/thermostat.pyio` (as for slice 2).
+- Design decisions of the owner (2026-11-16): `@requirement(id=...)` lower case; minimal expression subset (OQ-9); no locals and no ports in constraints yet; `// always` marker comment; chained comparisons become `and`; minimal parentheses by precedence.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-14 | REQ-LIB-009..012 | TC-LIB-009..012 | – |
+| T-15 | REQ-RQR-001..006, REQ-RDR-007 | TC-RQR-001..006, TC-RDR-007 | T-14 |
+| T-16 | REQ-RQR-007..016, REQ-RDR-008, 009, IF-006 | TC-RQR-007..016, TC-RDR-008, 009, TC-IFC-006 | T-15 |
+| T-17 | REQ-RQW-001..013, REQ-WRT-004, 005 | TC-RQW-001..013, TC-WRT-004, 005 | T-14 |
+| T-18 | REQ-RQT-001..005, REQ-SYN-004, 005, 008, 011 | TC-RQT-001..005, TC-SYN-004, 005, 008, 011, SMOKE-RQT-001 (stage 3) | T-16, T-17 |
+
+## Tasks
+
+### T-14: Requirement names of the vocabulary
+- Implements: REQ-LIB-009 to REQ-LIB-012
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py
+- Demonstrator after this task: a model with requirement classes passes the strict type check.
+
+### T-15: Reading requirement classes
+- Implements: REQ-RQR-001 to REQ-RQR-006, REQ-RDR-007
+- Touches: src/snakeoil/reader/requirements.py
+- Demonstrator after this task: the example's requirements are read with id, name, subject, prose and constraint form.
+
+### T-16: Reading constraint expressions and problems
+- Implements: REQ-RQR-007 to REQ-RQR-016, REQ-RDR-008, REQ-RDR-009, IF-006
+- Touches: src/snakeoil/reader/requirements.py
+- Demonstrator after this task: constraints become expression trees; wrong ones give messages with place and name.
+
+### T-17: Writing requirements
+- Implements: REQ-RQW-001 to REQ-RQW-013, REQ-WRT-004, REQ-WRT-005
+- Touches: src/snakeoil/writer/ (new module requirements.py), src/snakeoil/writer/structure.py
+- Notes: built against the stand-ins of IF-002 and IF-006; precedence table from the KerML grammar, checked by the golden file and the smoke check.
+- Demonstrator after this task: a hand-built model is written equal to the golden file.
+
+### T-18: Translate command with requirements
+- Implements: REQ-RQT-001 to REQ-RQT-005, REQ-SYN-004, 005, 008, 011
+- Touches: src/snakeoil/translate.py
+- Demonstrator after this task: **slice 3 complete**: `translate` turns the example with requirements into SysML the real pilot accepts.

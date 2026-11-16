@@ -2262,6 +2262,487 @@ package Spec_snakeoil {
             attribute 'c7' = "exact (stage 1)";
         }
         //|
+        verification def <'TC-IFC-006'> TcIfc006 {
+            // style: row
+            attribute 'c1' = "TC-IFC-006";
+            attribute 'c2' = "IF-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "same invariants for the stand-in and for the real reader";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-009'> TcLib009 {
+            // style: row
+            attribute 'c1' = "TC-LIB-009";
+            attribute 'c2' = "REQ-LIB-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`requirement(id=...)` returns the class and carries the id";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-010'> TcLib010 {
+            // style: row
+            attribute 'c1' = "TC-LIB-010";
+            attribute 'c2' = "REQ-LIB-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "implies(a, b) follows the truth table of implication";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-011'> TcLib011 {
+            // style: row
+            attribute 'c1' = "TC-LIB-011";
+            attribute 'c2' = "REQ-LIB-011";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "always(p) returns p";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-012'> TcLib012 {
+            // style: row
+            attribute 'c1' = "TC-LIB-012";
+            attribute 'c2' = "REQ-LIB-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the example with requirement classes passes strict mypy";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-007'> TcRdr007 {
+            // style: row
+            attribute 'c1' = "TC-RDR-007";
+            attribute 'c2' = "REQ-RDR-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the example gives its three requirements in source order";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-008'> TcRdr008 {
+            // style: row
+            attribute 'c1' = "TC-RDR-008";
+            attribute 'c2' = "REQ-RDR-008";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the constraints of the example are the expected trees";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-009'> TcRdr009 {
+            // style: row
+            attribute 'c1' = "TC-RDR-009";
+            attribute 'c2' = "REQ-RDR-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement with a wrong constraint gives a problem with line and name";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-001'> TcRqr001 {
+            // style: row
+            attribute 'c1' = "TC-RQR-001";
+            attribute 'c2' = "REQ-RQR-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a decorated class is a requirement with id, name and line";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-002'> TcRqr002 {
+            // style: row
+            attribute 'c1' = "TC-RQR-002";
+            attribute 'c2' = "REQ-RQR-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`subject = T` names the subject part";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-003'> TcRqr003 {
+            // style: row
+            attribute 'c1' = "TC-RQR-003";
+            attribute 'c2' = "REQ-RQR-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the docstring, cleaned of indentation, is the prose; none gives None";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-004'> TcRqr004 {
+            // style: row
+            attribute 'c1' = "TC-RQR-004";
+            attribute 'c2' = "REQ-RQR-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a static method with one parameter and one return is the constraint";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-005'> TcRqr005 {
+            // style: row
+            attribute 'c1' = "TC-RQR-005";
+            attribute 'c2' = "REQ-RQR-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a lambda with one parameter is the constraint; its name is kept";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-006'> TcRqr006 {
+            // style: row
+            attribute 'c1' = "TC-RQR-006";
+            attribute 'c2' = "REQ-RQR-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a missing or wrong annotation of the function parameter is an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-007'> TcRqr007 {
+            // style: row
+            attribute 'c1' = "TC-RQR-007";
+            attribute 'c2' = "REQ-RQR-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the six comparisons; a chain becomes two comparisons with and";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-008'> TcRqr008 {
+            // style: row
+            attribute 'c1' = "TC-RQR-008";
+            attribute 'c2' = "REQ-RQR-008";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "and, or and not of boolean expressions";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-009'> TcRqr009 {
+            // style: row
+            attribute 'c1' = "TC-RQR-009";
+            attribute 'c2' = "REQ-RQR-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "+ - * / and negation; other operators are unsupported";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-010'> TcRqr010 {
+            // style: row
+            attribute 'c1' = "TC-RQR-010";
+            attribute 'c2' = "REQ-RQR-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "int, float, bool and str literals; a negative number is one literal";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-011'> TcRqr011 {
+            // style: row
+            attribute 'c1' = "TC-RQR-011";
+            attribute 'c2' = "REQ-RQR-011";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a path starts at the parameter and ends at an attribute";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-012'> TcRqr012 {
+            // style: row
+            attribute 'c1' = "TC-RQR-012";
+            attribute 'c2' = "REQ-RQR-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "implies(a, b) is an implication";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-013'> TcRqr013 {
+            // style: row
+            attribute 'c1' = "TC-RQR-013";
+            attribute 'c2' = "REQ-RQR-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "always(p) outermost sets the flag; inside it is unsupported";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-014'> TcRqr014 {
+            // style: row
+            attribute 'c1' = "TC-RQR-014";
+            attribute 'c2' = "REQ-RQR-014";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a path member that does not exist is an error naming it";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-015'> TcRqr015 {
+            // style: row
+            attribute 'c1' = "TC-RQR-015";
+            attribute 'c2' = "REQ-RQR-015";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a construct outside the subset is an unsupported error at its line";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-016'> TcRqr016 {
+            // style: row
+            attribute 'c1' = "TC-RQR-016";
+            attribute 'c2' = "REQ-RQR-016";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "no id or no subject is an error naming the class";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQT-001'> TcRqt001 {
+            // style: row
+            attribute 'c1' = "TC-RQT-001";
+            attribute 'c2' = "REQ-RQT-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the example gives three requirement definitions with id and name";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQT-002'> TcRqt002 {
+            // style: row
+            attribute 'c1' = "TC-RQT-002";
+            attribute 'c2' = "REQ-RQT-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the whole text equals the golden file the real pilot accepted";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQT-003'> TcRqt003 {
+            // style: row
+            attribute 'c1' = "TC-RQT-003";
+            attribute 'c2' = "REQ-RQT-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the prose of the first two requirements is a doc comment";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQT-004'> TcRqt004 {
+            // style: row
+            attribute 'c1' = "TC-RQT-004";
+            attribute 'c2' = "REQ-RQT-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a warning on stderr for REQ-T-001 and REQ-T-002, exit code 0";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQT-005'> TcRqt005 {
+            // style: row
+            attribute 'c1' = "TC-RQT-005";
+            attribute 'c2' = "REQ-RQT-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`// always` once, above the block of REQ-T-002; no `always(` in the text";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-001'> TcRqw001 {
+            // style: row
+            attribute 'c1' = "TC-RQW-001";
+            attribute 'c2' = "REQ-RQW-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`requirement def <'REQ-T-001'> TargetBelowLimit {` and its closing brace";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-002'> TcRqw002 {
+            // style: row
+            attribute 'c1' = "TC-RQW-002";
+            attribute 'c2' = "REQ-RQW-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`subject t : T;` with the name of the constraint parameter";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-003'> TcRqw003 {
+            // style: row
+            attribute 'c1' = "TC-RQW-003";
+            attribute 'c2' = "REQ-RQW-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the block has the expression on its own line, nothing else";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-004'> TcRqw004 {
+            // style: row
+            attribute 'c1' = "TC-RQW-004";
+            attribute 'c2' = "REQ-RQW-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`// always` above the block, the expression without always";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-005'> TcRqw005 {
+            // style: row
+            attribute 'c1' = "TC-RQW-005";
+            attribute 'c2' = "REQ-RQW-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "requirements after the last part, in order, one blank line between";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-006'> TcRqw006 {
+            // style: row
+            attribute 'c1' = "TC-RQW-006";
+            attribute 'c2' = "REQ-RQW-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "comparisons as in the source; and, or, not as words";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-007'> TcRqw007 {
+            // style: row
+            attribute 'c1' = "TC-RQW-007";
+            attribute 'c2' = "REQ-RQW-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "+ - * / and negation as in the source";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-008'> TcRqw008 {
+            // style: row
+            attribute 'c1' = "TC-RQW-008";
+            attribute 'c2' = "REQ-RQW-008";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "numbers as written, bool as true/false, str in double quotes";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-009'> TcRqw009 {
+            // style: row
+            attribute 'c1' = "TC-RQW-009";
+            attribute 'c2' = "REQ-RQW-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the implication of b by a is `a implies b`";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-010'> TcRqw010 {
+            // style: row
+            attribute 'c1' = "TC-RQW-010";
+            attribute 'c2' = "REQ-RQW-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "parentheses by binding strength; not and negation parenthesize operations";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-011'> TcRqw011 {
+            // style: row
+            attribute 'c1' = "TC-RQW-011";
+            attribute 'c2' = "REQ-RQW-011";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`t.maxSafe`, `t.sensor.limitX`";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-012'> TcRqw012 {
+            // style: row
+            attribute 'c1' = "TC-RQW-012";
+            attribute 'c2' = "REQ-RQW-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-013'> TcRqw013 {
+            // style: row
+            attribute 'c1' = "TC-RQW-013";
+            attribute 'c2' = "REQ-RQW-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "one warning per requirement with prose; none without";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-004'> TcSyn004 {
+            // style: row
+            attribute 'c1' = "TC-SYN-004";
+            attribute 'c2' = "REQ-SYN-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a static method constraint is translated";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-005'> TcSyn005 {
+            // style: row
+            attribute 'c1' = "TC-SYN-005";
+            attribute 'c2' = "REQ-SYN-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a lambda constraint gives the same text as the function";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-008'> TcSyn008 {
+            // style: row
+            attribute 'c1' = "TC-SYN-008";
+            attribute 'c2' = "REQ-SYN-008";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "implies(a, b) gives `a implies b`";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-011'> TcSyn011 {
+            // style: row
+            attribute 'c1' = "TC-SYN-011";
+            attribute 'c2' = "REQ-SYN-011";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "always(p) gives the marker and p";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-004'> TcWrt004 {
+            // style: row
+            attribute 'c1' = "TC-WRT-004";
+            attribute 'c2' = "REQ-WRT-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "structure and requirements of the example equal the golden file";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-005'> TcWrt005 {
+            // style: row
+            attribute 'c1' = "TC-WRT-005";
+            attribute 'c2' = "REQ-WRT-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the example gives two warnings, one per requirement with prose";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
         //| |---|---|---|---|
@@ -2329,6 +2810,16 @@ package Spec_snakeoil {
             attribute 'Expected result' = "translated example accepted";
             // derived
             objective { verify 'REQ-WRT-003'; }
+        }
+        verification def <'SMOKE-RQT-001'> SmokeRqt001 {
+            // style: row
+            attribute 'Test ID' = "SMOKE-RQT-001";
+            attribute 'Verifies' = "REQ-RQT-002";
+            attribute 'Target' = "owner's machine";
+            attribute 'Conditions' = "pinned release fetched, image built";
+            attribute 'Expected result' = "translated example with requirements accepted";
+            // derived
+            objective { verify 'REQ-RQT-002'; }
         }
         verification def <'SMOKE-TRN-001'> SmokeTrn001 {
             // style: row
@@ -3107,9 +3598,459 @@ package Spec_snakeoil {
             attribute 'Given' = "A part with `x: attribute[float] = 1e999` at line 5 and `y: attribute[float] = 1e-5` at line 6.";
             attribute 'When' = "`read_source` is run.";
             attribute 'Then' = "One error at line 5 naming x, saying unsupported; none for y.";
-            // blank-after: 0
             // derived
             objective { verify 'REQ-SRD-013'; }
+        }
+        verification def <'SMOKE-RQT-001#scenario'> SmokeRqt001Scenario {
+            attribute '@Title' = "The example with requirements translates to SysML the pilot accepts";
+            attribute 'Verifies' = "REQ-RQT-002";
+            attribute 'Given' = "the example translated to a file";
+            attribute 'When' = "the output is checked with the reference check";
+            attribute 'Then' = "the verdict is ACCEPTED";
+            attribute 'And' = "stage 3, real pilot in the container on the owner's machine";
+            // derived
+            objective { verify 'REQ-RQT-002'; }
+        }
+        verification def <'TC-IFC-006#scenario'> TcIfc006Scenario {
+            attribute '@Title' = "Same invariants for the stand-in and for the real reader";
+            attribute 'Verifies' = "IF-006";
+            attribute 'Given' = "the requirement model of the example from one provider";
+            attribute 'When' = "the contract invariants are checked";
+            attribute 'Then' = "the requirements are in source order with lines";
+            attribute 'And' = "each has id, name, subject and parameter";
+            attribute 'And' = "the reader gives exactly what the stand-in promises for the example";
+            // derived
+            objective { verify 'IF-006'; }
+        }
+        verification def <'TC-LIB-009#scenario'> TcLib009Scenario {
+            attribute '@Title' = "`requirement(id=...)` returns the class and carries the id";
+            attribute 'Verifies' = "REQ-LIB-009";
+            attribute 'Given' = "a class decorated with requirement";
+            attribute 'When' = "it is inspected";
+            attribute 'Then' = "it is still a class and carries the id";
+            // derived
+            objective { verify 'REQ-LIB-009'; }
+        }
+        verification def <'TC-LIB-010#scenario'> TcLib010Scenario {
+            attribute '@Title' = "Implies(a, b) follows the truth table of implication";
+            attribute 'Verifies' = "REQ-LIB-010";
+            attribute 'Given' = "the function implies";
+            attribute 'When' = "it is called with the four combinations";
+            attribute 'Then' = "it is false only for a true and b false";
+            // derived
+            objective { verify 'REQ-LIB-010'; }
+        }
+        verification def <'TC-LIB-011#scenario'> TcLib011Scenario {
+            attribute '@Title' = "Always(p) returns p";
+            attribute 'Verifies' = "REQ-LIB-011";
+            attribute 'Given' = "the function always";
+            attribute 'When' = "it is called";
+            attribute 'Then' = "it returns its argument";
+            // derived
+            objective { verify 'REQ-LIB-011'; }
+        }
+        verification def <'TC-LIB-012#scenario'> TcLib012Scenario {
+            attribute '@Title' = "The example with requirement classes passes strict mypy";
+            attribute 'Verifies' = "REQ-LIB-012";
+            attribute 'Given' = "the example with requirement classes copied to a .py file";
+            attribute 'When' = "the strict type checker runs on the copy";
+            attribute 'Then' = "it reports no findings";
+            // derived
+            objective { verify 'REQ-LIB-012'; }
+        }
+        verification def <'TC-RDR-007#scenario'> TcRdr007Scenario {
+            attribute '@Title' = "The example gives its three requirements in source order";
+            attribute 'Verifies' = "REQ-RDR-007";
+            attribute 'Given' = "the example with requirements";
+            attribute 'When' = "its requirements are read";
+            attribute 'Then' = "the three requirements are there in source order and nothing is reported";
+            // derived
+            objective { verify 'REQ-RDR-007'; }
+        }
+        verification def <'TC-RDR-008#scenario'> TcRdr008Scenario {
+            attribute '@Title' = "The constraints of the example are the expected trees";
+            attribute 'Verifies' = "REQ-RDR-008";
+            attribute 'Given' = "the requirements of the example";
+            attribute 'When' = "the trees are read";
+            attribute 'Then' = "they are the expected trees, REQ-T-002 with the always flag";
+            // derived
+            objective { verify 'REQ-RDR-008'; }
+        }
+        verification def <'TC-RDR-009#scenario'> TcRdr009Scenario {
+            attribute '@Title' = "A requirement with a wrong constraint gives a problem with line and name";
+            attribute 'Verifies' = "REQ-RDR-009";
+            attribute 'Given' = "a requirement with an unknown member";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "a problem names the member and the line, and the other requirements still read";
+            // derived
+            objective { verify 'REQ-RDR-009'; }
+        }
+        verification def <'TC-RQR-001#scenario'> TcRqr001Scenario {
+            attribute '@Title' = "A decorated class is a requirement with id, name and line";
+            attribute 'Verifies' = "REQ-RQR-001";
+            attribute 'Given' = "a requirement class at line 22";
+            attribute 'When' = "the requirements are read";
+            attribute 'Then' = "id, name and line are read; a class without the decorator is no requirement";
+            // derived
+            objective { verify 'REQ-RQR-001'; }
+        }
+        verification def <'TC-RQR-002#scenario'> TcRqr002Scenario {
+            attribute '@Title' = "`subject = T` names the subject part";
+            attribute 'Verifies' = "REQ-RQR-002";
+            attribute 'Given' = "a requirement with subject T";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the subject is T";
+            // derived
+            objective { verify 'REQ-RQR-002'; }
+        }
+        verification def <'TC-RQR-003#scenario'> TcRqr003Scenario {
+            attribute '@Title' = "The docstring, cleaned of indentation, is the prose; none gives None";
+            attribute 'Verifies' = "REQ-RQR-003";
+            attribute 'Given' = "one requirement with a two-paragraph docstring and one without";
+            attribute 'When' = "the requirements are read";
+            attribute 'Then' = "the prose is the cleaned docstring, or None";
+            // derived
+            objective { verify 'REQ-RQR-003'; }
+        }
+        verification def <'TC-RQR-004#scenario'> TcRqr004Scenario {
+            attribute '@Title' = "A static method with one parameter and one return is the constraint";
+            attribute 'Verifies' = "REQ-RQR-004";
+            attribute 'Given' = "a function constraint with a docstring and one return";
+            attribute 'And' = "one with a local variable before the return";
+            attribute 'When' = "both are read";
+            attribute 'Then' = "the first gives the comparison with parameter t";
+            attribute 'And' = "the second is reported as unsupported";
+            // derived
+            objective { verify 'REQ-RQR-004'; }
+        }
+        verification def <'TC-RQR-005#scenario'> TcRqr005Scenario {
+            attribute '@Title' = "A lambda with one parameter is the constraint; its name is kept";
+            attribute 'Verifies' = "REQ-RQR-005";
+            attribute 'Given' = "a lambda constraint with parameter x";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the parameter is x and the constraint is the comparison";
+            // derived
+            objective { verify 'REQ-RQR-005'; }
+        }
+        verification def <'TC-RQR-006#scenario'> TcRqr006Scenario {
+            attribute '@Title' = "A missing or wrong annotation of the function parameter is an error";
+            attribute 'Verifies' = "REQ-RQR-006";
+            attribute 'Given' = "a function without annotation and one with the wrong part";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the parameter t and the requirement is left out";
+            // derived
+            objective { verify 'REQ-RQR-006'; }
+        }
+        verification def <'TC-RQR-007#scenario'> TcRqr007Scenario {
+            attribute '@Title' = "The six comparisons; a chain becomes two comparisons with and";
+            attribute 'Verifies' = "REQ-RQR-007";
+            attribute 'Given' = "a comparison with each operator";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "it is a Compare with that operator";
+            attribute 'And' = "a chain gives two comparisons joined with and";
+            // derived
+            objective { verify 'REQ-RQR-007'; }
+        }
+        verification def <'TC-RQR-008#scenario'> TcRqr008Scenario {
+            attribute '@Title' = "And, or and not of boolean expressions";
+            attribute 'Verifies' = "REQ-RQR-008";
+            attribute 'Given' = "a nested logic expression";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the tree has not, or, and in the Python grouping";
+            // derived
+            objective { verify 'REQ-RQR-008'; }
+        }
+        verification def <'TC-RQR-009#scenario'> TcRqr009Scenario {
+            attribute '@Title' = "+ - * / and negation; other operators are unsupported";
+            attribute 'Verifies' = "REQ-RQR-009";
+            attribute 'Given' = "an arithmetic expression with a negation";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the tree follows the grouping of the source";
+            attribute 'And' = "an operator outside the set is unsupported";
+            // derived
+            objective { verify 'REQ-RQR-009'; }
+        }
+        verification def <'TC-RQR-010#scenario'> TcRqr010Scenario {
+            attribute '@Title' = "Int, float, bool and str literals; a negative number is one literal";
+            attribute 'Verifies' = "REQ-RQR-010";
+            attribute 'Given' = "a constraint with literals of each kind";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "each literal is a constant of its own kind";
+            // derived
+            objective { verify 'REQ-RQR-010'; }
+        }
+        verification def <'TC-RQR-011#scenario'> TcRqr011Scenario {
+            attribute '@Title' = "A path starts at the parameter and ends at an attribute";
+            attribute 'Verifies' = "REQ-RQR-011";
+            attribute 'Given' = "paths of length one and two";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the names after the parameter are the path";
+            // derived
+            objective { verify 'REQ-RQR-011'; }
+        }
+        verification def <'TC-RQR-012#scenario'> TcRqr012Scenario {
+            attribute '@Title' = "Implies(a, b) is an implication";
+            attribute 'Verifies' = "REQ-RQR-012";
+            attribute 'Given' = "an implication";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the antecedent and the consequent are the two arguments";
+            // derived
+            objective { verify 'REQ-RQR-012'; }
+        }
+        verification def <'TC-RQR-013#scenario'> TcRqr013Scenario {
+            attribute '@Title' = "Always(p) outermost sets the flag; inside it is unsupported";
+            attribute 'Verifies' = "REQ-RQR-013";
+            attribute 'Given' = "always around the whole constraint";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the flag is set and the constraint is the inner expression";
+            attribute 'And' = "always inside another expression is unsupported";
+            // derived
+            objective { verify 'REQ-RQR-013'; }
+        }
+        verification def <'TC-RQR-014#scenario'> TcRqr014Scenario {
+            attribute '@Title' = "A path member that does not exist is an error naming it";
+            attribute 'Verifies' = "REQ-RQR-014";
+            attribute 'Given' = "a path with an unknown member";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the member, at the constraint line, and the requirement is left out";
+            // derived
+            objective { verify 'REQ-RQR-014'; }
+        }
+        verification def <'TC-RQR-015#scenario'> TcRqr015Scenario {
+            attribute '@Title' = "A construct outside the subset is an unsupported error at its line";
+            attribute 'Verifies' = "REQ-RQR-015";
+            attribute 'Given' = "a constraint with an unsupported construct at line 24";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "exactly one unsupported error at line 24 is reported";
+            // derived
+            objective { verify 'REQ-RQR-015'; }
+        }
+        verification def <'TC-RQR-016#scenario'> TcRqr016Scenario {
+            attribute '@Title' = "No id or no subject is an error naming the class";
+            attribute 'Verifies' = "REQ-RQR-016";
+            attribute 'Given' = "a requirement without id and one without subject";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "each error names its class and neither requirement is in the model";
+            // derived
+            objective { verify 'REQ-RQR-016'; }
+        }
+        verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
+            attribute '@Title' = "The example gives three requirement definitions with id and name";
+            attribute 'Verifies' = "REQ-RQT-001";
+            attribute 'Given' = "the example with three requirements";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "three requirement definitions with ids and names are written";
+            // derived
+            objective { verify 'REQ-RQT-001'; }
+        }
+        verification def <'TC-RQT-002#scenario'> TcRqt002Scenario {
+            attribute '@Title' = "The whole text equals the golden file the real pilot accepted";
+            attribute 'Verifies' = "REQ-RQT-002";
+            attribute 'Given' = "the example";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the text equals the golden file";
+            // derived
+            objective { verify 'REQ-RQT-002'; }
+        }
+        verification def <'TC-RQT-003#scenario'> TcRqt003Scenario {
+            attribute '@Title' = "The prose of the first two requirements is a doc comment";
+            attribute 'Verifies' = "REQ-RQT-003";
+            attribute 'Given' = "the example";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "two doc lines are written, none for the third requirement";
+            // derived
+            objective { verify 'REQ-RQT-003'; }
+        }
+        verification def <'TC-RQT-004#scenario'> TcRqt004Scenario {
+            attribute '@Title' = "A warning on stderr for REQ-T-001 and REQ-T-002, exit code 0";
+            attribute 'Verifies' = "REQ-RQT-004";
+            attribute 'Given' = "the example";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "two warnings name the ids and say the prose is not verified; the exit code is 0";
+            // derived
+            objective { verify 'REQ-RQT-004'; }
+        }
+        verification def <'TC-RQT-005#scenario'> TcRqt005Scenario {
+            attribute '@Title' = "`// always` once, above the block of REQ-T-002; no `always(` in the text";
+            attribute 'Verifies' = "REQ-RQT-005";
+            attribute 'Given' = "the example";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the marker appears once, directly above a constraint block";
+            // derived
+            objective { verify 'REQ-RQT-005'; }
+        }
+        verification def <'TC-RQW-001#scenario'> TcRqw001Scenario {
+            attribute '@Title' = "`requirement def <'REQ-T-001'> TargetBelowLimit {` and its closing brace";
+            attribute 'Verifies' = "REQ-RQW-001";
+            attribute 'Given' = "one requirement and one named like a keyword";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the definition lines are as expected";
+            // derived
+            objective { verify 'REQ-RQW-001'; }
+        }
+        verification def <'TC-RQW-002#scenario'> TcRqw002Scenario {
+            attribute '@Title' = "`subject t : T;` with the name of the constraint parameter";
+            attribute 'Verifies' = "REQ-RQW-002";
+            attribute 'Given' = "requirements with parameters t and x";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "each has its subject line";
+            // derived
+            objective { verify 'REQ-RQW-002'; }
+        }
+        verification def <'TC-RQW-003#scenario'> TcRqw003Scenario {
+            attribute '@Title' = "The block has the expression on its own line, nothing else";
+            attribute 'Verifies' = "REQ-RQW-003";
+            attribute 'Given' = "a requirement";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the three block lines follow the subject line";
+            // derived
+            objective { verify 'REQ-RQW-003'; }
+        }
+        verification def <'TC-RQW-004#scenario'> TcRqw004Scenario {
+            attribute '@Title' = "`// always` above the block, the expression without always";
+            attribute 'Verifies' = "REQ-RQW-004";
+            attribute 'Given' = "a requirement with always set and one without";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the marker is directly above the block of the first only";
+            // derived
+            objective { verify 'REQ-RQW-004'; }
+        }
+        verification def <'TC-RQW-005#scenario'> TcRqw005Scenario {
+            attribute '@Title' = "Requirements after the last part, in order, one blank line between";
+            attribute 'Verifies' = "REQ-RQW-005";
+            attribute 'Given' = "two requirements";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "both come after the part definition, in order, separated by one blank line";
+            // derived
+            objective { verify 'REQ-RQW-005'; }
+        }
+        verification def <'TC-RQW-006#scenario'> TcRqw006Scenario {
+            attribute '@Title' = "Comparisons as in the source; and, or, not as words";
+            attribute 'Verifies' = "REQ-RQW-006";
+            attribute 'Given' = "a comparison with each operator";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "it reads as in the source";
+            attribute 'And' = "the logic words are written";
+            // derived
+            objective { verify 'REQ-RQW-006'; }
+        }
+        verification def <'TC-RQW-007#scenario'> TcRqw007Scenario {
+            attribute '@Title' = "+ - * / and negation as in the source";
+            attribute 'Verifies' = "REQ-RQW-007";
+            attribute 'Given' = "each operation";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "they read as in the source";
+            // derived
+            objective { verify 'REQ-RQW-007'; }
+        }
+        verification def <'TC-RQW-008#scenario'> TcRqw008Scenario {
+            attribute '@Title' = "Numbers as written, bool as true/false, str in double quotes";
+            attribute 'Verifies' = "REQ-RQW-008";
+            attribute 'Given' = "constants of each kind";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "they read as expected";
+            // derived
+            objective { verify 'REQ-RQW-008'; }
+        }
+        verification def <'TC-RQW-009#scenario'> TcRqw009Scenario {
+            attribute '@Title' = "The implication of b by a is `a implies b`";
+            attribute 'Verifies' = "REQ-RQW-009";
+            attribute 'Given' = "an implication of two comparisons";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "no parentheses are needed";
+            // derived
+            objective { verify 'REQ-RQW-009'; }
+        }
+        verification def <'TC-RQW-010#scenario'> TcRqw010Scenario {
+            attribute '@Title' = "Parentheses by binding strength; not and negation parenthesize operations";
+            attribute 'Verifies' = "REQ-RQW-010";
+            attribute 'Given' = "an expression tree";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has parentheses exactly where the rule asks for them";
+            // derived
+            objective { verify 'REQ-RQW-010'; }
+        }
+        verification def <'TC-RQW-011#scenario'> TcRqw011Scenario {
+            attribute '@Title' = "`t.maxSafe`, `t.sensor.limitX`";
+            attribute 'Verifies' = "REQ-RQW-011";
+            attribute 'Given' = "paths with underscores";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the members are in lower camel case, separated by dots";
+            // derived
+            objective { verify 'REQ-RQW-011'; }
+        }
+        verification def <'TC-RQW-012#scenario'> TcRqw012Scenario {
+            attribute '@Title' = "The prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it";
+            attribute 'Verifies' = "REQ-RQW-012";
+            attribute 'Given' = "a requirement with two-paragraph prose and one with a comment end in it";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the doc lines are on one line each, the comment end is broken";
+            // derived
+            objective { verify 'REQ-RQW-012'; }
+        }
+        verification def <'TC-RQW-013#scenario'> TcRqw013Scenario {
+            attribute '@Title' = "One warning per requirement with prose; none without";
+            attribute 'Verifies' = "REQ-RQW-013";
+            attribute 'Given' = "one requirement with prose and one without";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "exactly one warning names REQ-T-001 and says the prose is not verified";
+            // derived
+            objective { verify 'REQ-RQW-013'; }
+        }
+        verification def <'TC-SYN-004#scenario'> TcSyn004Scenario {
+            attribute '@Title' = "A static method constraint is translated";
+            attribute 'Verifies' = "REQ-SYN-004";
+            attribute 'Given' = "a requirement with a constraint function";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "the constraint is in the text";
+            // derived
+            objective { verify 'REQ-SYN-004'; }
+        }
+        verification def <'TC-SYN-005#scenario'> TcSyn005Scenario {
+            attribute '@Title' = "A lambda constraint gives the same text as the function";
+            attribute 'Verifies' = "REQ-SYN-005";
+            attribute 'Given' = "a requirement with a lambda constraint";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "the constraint is in the text";
+            // derived
+            objective { verify 'REQ-SYN-005'; }
+        }
+        verification def <'TC-SYN-008#scenario'> TcSyn008Scenario {
+            attribute '@Title' = "Implies(a, b) gives `a implies b`";
+            attribute 'Verifies' = "REQ-SYN-008";
+            attribute 'Given' = "a requirement with implies";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "the implication is written";
+            // derived
+            objective { verify 'REQ-SYN-008'; }
+        }
+        verification def <'TC-SYN-011#scenario'> TcSyn011Scenario {
+            attribute '@Title' = "Always(p) gives the marker and p";
+            attribute 'Verifies' = "REQ-SYN-011";
+            attribute 'Given' = "a requirement with always";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "the marker and the plain expression are written";
+            // derived
+            objective { verify 'REQ-SYN-011'; }
+        }
+        verification def <'TC-WRT-004#scenario'> TcWrt004Scenario {
+            attribute '@Title' = "Structure and requirements of the example equal the golden file";
+            attribute 'Verifies' = "REQ-WRT-004";
+            attribute 'Given' = "the structure and the requirement model of the example (stand-ins)";
+            attribute 'When' = "write_structure is run with both";
+            attribute 'Then' = "the text equals the golden file byte for byte";
+            // derived
+            objective { verify 'REQ-WRT-004'; }
+        }
+        verification def <'TC-WRT-005#scenario'> TcWrt005Scenario {
+            attribute '@Title' = "The example gives two warnings, one per requirement with prose";
+            attribute 'Verifies' = "REQ-WRT-005";
+            attribute 'Given' = "the example requirements";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "there is one warning for each of REQ-T-001 and REQ-T-002";
+            // blank-after: 0
+            // derived
+            objective { verify 'REQ-WRT-005'; }
         }
     }
     // file: top-level-spec.md

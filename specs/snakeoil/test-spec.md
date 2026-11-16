@@ -88,6 +88,55 @@
 | TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
 | TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
 
+| TC-IFC-006 | IF-006 | component | 1 | same invariants for the stand-in and for the real reader | as in the scenario | exact (stage 1) |
+| TC-LIB-009 | REQ-LIB-009 | unit | 1 | `requirement(id=...)` returns the class and carries the id | as in the scenario | exact (stage 1) |
+| TC-LIB-010 | REQ-LIB-010 | unit | 1 | implies(a, b) follows the truth table of implication | as in the scenario | exact (stage 1) |
+| TC-LIB-011 | REQ-LIB-011 | unit | 1 | always(p) returns p | as in the scenario | exact (stage 1) |
+| TC-LIB-012 | REQ-LIB-012 | unit | 1 | the example with requirement classes passes strict mypy | as in the scenario | exact (stage 1) |
+| TC-RDR-007 | REQ-RDR-007 | unit | 1 | the example gives its three requirements in source order | as in the scenario | exact (stage 1) |
+| TC-RDR-008 | REQ-RDR-008 | unit | 1 | the constraints of the example are the expected trees | as in the scenario | exact (stage 1) |
+| TC-RDR-009 | REQ-RDR-009 | unit | 1 | a requirement with a wrong constraint gives a problem with line and name | as in the scenario | exact (stage 1) |
+| TC-RQR-001 | REQ-RQR-001 | unit | 1 | a decorated class is a requirement with id, name and line | as in the scenario | exact (stage 1) |
+| TC-RQR-002 | REQ-RQR-002 | unit | 1 | `subject = T` names the subject part | as in the scenario | exact (stage 1) |
+| TC-RQR-003 | REQ-RQR-003 | unit | 1 | the docstring, cleaned of indentation, is the prose; none gives None | as in the scenario | exact (stage 1) |
+| TC-RQR-004 | REQ-RQR-004 | unit | 1 | a static method with one parameter and one return is the constraint | as in the scenario | exact (stage 1) |
+| TC-RQR-005 | REQ-RQR-005 | unit | 1 | a lambda with one parameter is the constraint; its name is kept | as in the scenario | exact (stage 1) |
+| TC-RQR-006 | REQ-RQR-006 | unit | 1 | a missing or wrong annotation of the function parameter is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-007 | REQ-RQR-007 | unit | 1 | the six comparisons; a chain becomes two comparisons with and | as in the scenario | exact (stage 1) |
+| TC-RQR-008 | REQ-RQR-008 | unit | 1 | and, or and not of boolean expressions | as in the scenario | exact (stage 1) |
+| TC-RQR-009 | REQ-RQR-009 | unit | 1 | + - * / and negation; other operators are unsupported | as in the scenario | exact (stage 1) |
+| TC-RQR-010 | REQ-RQR-010 | unit | 1 | int, float, bool and str literals; a negative number is one literal | as in the scenario | exact (stage 1) |
+| TC-RQR-011 | REQ-RQR-011 | unit | 1 | a path starts at the parameter and ends at an attribute | as in the scenario | exact (stage 1) |
+| TC-RQR-012 | REQ-RQR-012 | unit | 1 | implies(a, b) is an implication | as in the scenario | exact (stage 1) |
+| TC-RQR-013 | REQ-RQR-013 | unit | 1 | always(p) outermost sets the flag; inside it is unsupported | as in the scenario | exact (stage 1) |
+| TC-RQR-014 | REQ-RQR-014 | unit | 1 | a path member that does not exist is an error naming it | as in the scenario | exact (stage 1) |
+| TC-RQR-015 | REQ-RQR-015 | unit | 1 | a construct outside the subset is an unsupported error at its line | as in the scenario | exact (stage 1) |
+| TC-RQR-016 | REQ-RQR-016 | unit | 1 | no id or no subject is an error naming the class | as in the scenario | exact (stage 1) |
+| TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
+| TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
+| TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
+| TC-RQT-004 | REQ-RQT-004 | component | 1 | a warning on stderr for REQ-T-001 and REQ-T-002, exit code 0 | as in the scenario | exact (stage 1) |
+| TC-RQT-005 | REQ-RQT-005 | component | 1 | `// always` once, above the block of REQ-T-002; no `always(` in the text | as in the scenario | exact (stage 1) |
+| TC-RQW-001 | REQ-RQW-001 | unit | 1 | `requirement def <'REQ-T-001'> TargetBelowLimit {` and its closing brace | as in the scenario | exact (stage 1) |
+| TC-RQW-002 | REQ-RQW-002 | unit | 1 | `subject t : T;` with the name of the constraint parameter | as in the scenario | exact (stage 1) |
+| TC-RQW-003 | REQ-RQW-003 | unit | 1 | the block has the expression on its own line, nothing else | as in the scenario | exact (stage 1) |
+| TC-RQW-004 | REQ-RQW-004 | unit | 1 | `// always` above the block, the expression without always | as in the scenario | exact (stage 1) |
+| TC-RQW-005 | REQ-RQW-005 | unit | 1 | requirements after the last part, in order, one blank line between | as in the scenario | exact (stage 1) |
+| TC-RQW-006 | REQ-RQW-006 | unit | 1 | comparisons as in the source; and, or, not as words | as in the scenario | exact (stage 1) |
+| TC-RQW-007 | REQ-RQW-007 | unit | 1 | + - * / and negation as in the source | as in the scenario | exact (stage 1) |
+| TC-RQW-008 | REQ-RQW-008 | unit | 1 | numbers as written, bool as true/false, str in double quotes | as in the scenario | exact (stage 1) |
+| TC-RQW-009 | REQ-RQW-009 | unit | 1 | the implication of b by a is `a implies b` | as in the scenario | exact (stage 1) |
+| TC-RQW-010 | REQ-RQW-010 | unit | 1 | parentheses by binding strength; not and negation parenthesize operations | as in the scenario | exact (stage 1) |
+| TC-RQW-011 | REQ-RQW-011 | unit | 1 | `t.maxSafe`, `t.sensor.limitX` | as in the scenario | exact (stage 1) |
+| TC-RQW-012 | REQ-RQW-012 | unit | 1 | the prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it | as in the scenario | exact (stage 1) |
+| TC-RQW-013 | REQ-RQW-013 | unit | 1 | one warning per requirement with prose; none without | as in the scenario | exact (stage 1) |
+| TC-SYN-004 | REQ-SYN-004 | component | 1 | a static method constraint is translated | as in the scenario | exact (stage 1) |
+| TC-SYN-005 | REQ-SYN-005 | component | 1 | a lambda constraint gives the same text as the function | as in the scenario | exact (stage 1) |
+| TC-SYN-008 | REQ-SYN-008 | component | 1 | implies(a, b) gives `a implies b` | as in the scenario | exact (stage 1) |
+| TC-SYN-011 | REQ-SYN-011 | component | 1 | always(p) gives the marker and p | as in the scenario | exact (stage 1) |
+| TC-WRT-004 | REQ-WRT-004 | unit | 1 | structure and requirements of the example equal the golden file | as in the scenario | exact (stage 1) |
+| TC-WRT-005 | REQ-WRT-005 | unit | 1 | the example gives two warnings, one per requirement with prose | as in the scenario | exact (stage 1) |
+
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
 |---|---|---|---|
@@ -111,6 +160,7 @@ none in slice 1 (no performance bound; HR decision).
 | SMOKE-CHK-002 | REQ-CHK-002 | owner's machine | pinned release fetched | broken file rejected |
 | SMOKE-CHK-003 | REQ-CHK-001 | owner's machine | pinned release fetched, file directly in /tmp | file is checked, not refused by the container engine |
 | TC-WRT-003 | REQ-WRT-003 | owner's machine | pinned release fetched, image built | translated example accepted |
+| SMOKE-RQT-001 | REQ-RQT-002 | owner's machine | pinned release fetched, image built | translated example with requirements accepted |
 | SMOKE-TRN-001 | REQ-REF-005 | owner's machine | same | translate output of the example accepted |
 
 ## Validation criteria (checked in Phase 7)
@@ -614,3 +664,306 @@ none in slice 1 (no performance bound; HR decision).
 - Given: A part with `x: attribute[float] = 1e999` at line 5 and `y: attribute[float] = 1e-5` at line 6.
 - When: `read_source` is run.
 - Then: One error at line 5 naming x, saying unsupported; none for y.
+
+### SMOKE-RQT-001 – The example with requirements translates to SysML the pilot accepts
+- Verifies: REQ-RQT-002
+- Given: the example translated to a file
+- When: the output is checked with the reference check
+- Then: the verdict is ACCEPTED
+- And: stage 3, real pilot in the container on the owner's machine
+
+### TC-IFC-006 – Same invariants for the stand-in and for the real reader
+- Verifies: IF-006
+- Given: the requirement model of the example from one provider
+- When: the contract invariants are checked
+- Then: the requirements are in source order with lines
+- And: each has id, name, subject and parameter
+- And: the reader gives exactly what the stand-in promises for the example
+
+### TC-LIB-009 – `requirement(id=...)` returns the class and carries the id
+- Verifies: REQ-LIB-009
+- Given: a class decorated with requirement
+- When: it is inspected
+- Then: it is still a class and carries the id
+
+### TC-LIB-010 – Implies(a, b) follows the truth table of implication
+- Verifies: REQ-LIB-010
+- Given: the function implies
+- When: it is called with the four combinations
+- Then: it is false only for a true and b false
+
+### TC-LIB-011 – Always(p) returns p
+- Verifies: REQ-LIB-011
+- Given: the function always
+- When: it is called
+- Then: it returns its argument
+
+### TC-LIB-012 – The example with requirement classes passes strict mypy
+- Verifies: REQ-LIB-012
+- Given: the example with requirement classes copied to a .py file
+- When: the strict type checker runs on the copy
+- Then: it reports no findings
+
+### TC-RDR-007 – The example gives its three requirements in source order
+- Verifies: REQ-RDR-007
+- Given: the example with requirements
+- When: its requirements are read
+- Then: the three requirements are there in source order and nothing is reported
+
+### TC-RDR-008 – The constraints of the example are the expected trees
+- Verifies: REQ-RDR-008
+- Given: the requirements of the example
+- When: the trees are read
+- Then: they are the expected trees, REQ-T-002 with the always flag
+
+### TC-RDR-009 – A requirement with a wrong constraint gives a problem with line and name
+- Verifies: REQ-RDR-009
+- Given: a requirement with an unknown member
+- When: it is read
+- Then: a problem names the member and the line, and the other requirements still read
+
+### TC-RQR-001 – A decorated class is a requirement with id, name and line
+- Verifies: REQ-RQR-001
+- Given: a requirement class at line 22
+- When: the requirements are read
+- Then: id, name and line are read; a class without the decorator is no requirement
+
+### TC-RQR-002 – `subject = T` names the subject part
+- Verifies: REQ-RQR-002
+- Given: a requirement with subject T
+- When: it is read
+- Then: the subject is T
+
+### TC-RQR-003 – The docstring, cleaned of indentation, is the prose; none gives None
+- Verifies: REQ-RQR-003
+- Given: one requirement with a two-paragraph docstring and one without
+- When: the requirements are read
+- Then: the prose is the cleaned docstring, or None
+
+### TC-RQR-004 – A static method with one parameter and one return is the constraint
+- Verifies: REQ-RQR-004
+- Given: a function constraint with a docstring and one return
+- And: one with a local variable before the return
+- When: both are read
+- Then: the first gives the comparison with parameter t
+- And: the second is reported as unsupported
+
+### TC-RQR-005 – A lambda with one parameter is the constraint; its name is kept
+- Verifies: REQ-RQR-005
+- Given: a lambda constraint with parameter x
+- When: it is read
+- Then: the parameter is x and the constraint is the comparison
+
+### TC-RQR-006 – A missing or wrong annotation of the function parameter is an error
+- Verifies: REQ-RQR-006
+- Given: a function without annotation and one with the wrong part
+- When: it is read
+- Then: an error names the parameter t and the requirement is left out
+
+### TC-RQR-007 – The six comparisons; a chain becomes two comparisons with and
+- Verifies: REQ-RQR-007
+- Given: a comparison with each operator
+- When: it is read
+- Then: it is a Compare with that operator
+- And: a chain gives two comparisons joined with and
+
+### TC-RQR-008 – And, or and not of boolean expressions
+- Verifies: REQ-RQR-008
+- Given: a nested logic expression
+- When: it is read
+- Then: the tree has not, or, and in the Python grouping
+
+### TC-RQR-009 – + - * / and negation; other operators are unsupported
+- Verifies: REQ-RQR-009
+- Given: an arithmetic expression with a negation
+- When: it is read
+- Then: the tree follows the grouping of the source
+- And: an operator outside the set is unsupported
+
+### TC-RQR-010 – Int, float, bool and str literals; a negative number is one literal
+- Verifies: REQ-RQR-010
+- Given: a constraint with literals of each kind
+- When: it is read
+- Then: each literal is a constant of its own kind
+
+### TC-RQR-011 – A path starts at the parameter and ends at an attribute
+- Verifies: REQ-RQR-011
+- Given: paths of length one and two
+- When: they are read
+- Then: the names after the parameter are the path
+
+### TC-RQR-012 – Implies(a, b) is an implication
+- Verifies: REQ-RQR-012
+- Given: an implication
+- When: it is read
+- Then: the antecedent and the consequent are the two arguments
+
+### TC-RQR-013 – Always(p) outermost sets the flag; inside it is unsupported
+- Verifies: REQ-RQR-013
+- Given: always around the whole constraint
+- When: it is read
+- Then: the flag is set and the constraint is the inner expression
+- And: always inside another expression is unsupported
+
+### TC-RQR-014 – A path member that does not exist is an error naming it
+- Verifies: REQ-RQR-014
+- Given: a path with an unknown member
+- When: it is read
+- Then: an error names the member, at the constraint line, and the requirement is left out
+
+### TC-RQR-015 – A construct outside the subset is an unsupported error at its line
+- Verifies: REQ-RQR-015
+- Given: a constraint with an unsupported construct at line 24
+- When: it is read
+- Then: exactly one unsupported error at line 24 is reported
+
+### TC-RQR-016 – No id or no subject is an error naming the class
+- Verifies: REQ-RQR-016
+- Given: a requirement without id and one without subject
+- When: they are read
+- Then: each error names its class and neither requirement is in the model
+
+### TC-RQT-001 – The example gives three requirement definitions with id and name
+- Verifies: REQ-RQT-001
+- Given: the example with three requirements
+- When: it is translated
+- Then: three requirement definitions with ids and names are written
+
+### TC-RQT-002 – The whole text equals the golden file the real pilot accepted
+- Verifies: REQ-RQT-002
+- Given: the example
+- When: it is translated
+- Then: the text equals the golden file
+
+### TC-RQT-003 – The prose of the first two requirements is a doc comment
+- Verifies: REQ-RQT-003
+- Given: the example
+- When: it is translated
+- Then: two doc lines are written, none for the third requirement
+
+### TC-RQT-004 – A warning on stderr for REQ-T-001 and REQ-T-002, exit code 0
+- Verifies: REQ-RQT-004
+- Given: the example
+- When: it is translated
+- Then: two warnings name the ids and say the prose is not verified; the exit code is 0
+
+### TC-RQT-005 – `// always` once, above the block of REQ-T-002; no `always(` in the text
+- Verifies: REQ-RQT-005
+- Given: the example
+- When: it is translated
+- Then: the marker appears once, directly above a constraint block
+
+### TC-RQW-001 – `requirement def <'REQ-T-001'> TargetBelowLimit {` and its closing brace
+- Verifies: REQ-RQW-001
+- Given: one requirement and one named like a keyword
+- When: they are written
+- Then: the definition lines are as expected
+
+### TC-RQW-002 – `subject t : T;` with the name of the constraint parameter
+- Verifies: REQ-RQW-002
+- Given: requirements with parameters t and x
+- When: they are written
+- Then: each has its subject line
+
+### TC-RQW-003 – The block has the expression on its own line, nothing else
+- Verifies: REQ-RQW-003
+- Given: a requirement
+- When: it is written
+- Then: the three block lines follow the subject line
+
+### TC-RQW-004 – `// always` above the block, the expression without always
+- Verifies: REQ-RQW-004
+- Given: a requirement with always set and one without
+- When: they are written
+- Then: the marker is directly above the block of the first only
+
+### TC-RQW-005 – Requirements after the last part, in order, one blank line between
+- Verifies: REQ-RQW-005
+- Given: two requirements
+- When: they are written
+- Then: both come after the part definition, in order, separated by one blank line
+
+### TC-RQW-006 – Comparisons as in the source; and, or, not as words
+- Verifies: REQ-RQW-006
+- Given: a comparison with each operator
+- When: it is written
+- Then: it reads as in the source
+- And: the logic words are written
+
+### TC-RQW-007 – + - * / and negation as in the source
+- Verifies: REQ-RQW-007
+- Given: each operation
+- When: they are written
+- Then: they read as in the source
+
+### TC-RQW-008 – Numbers as written, bool as true/false, str in double quotes
+- Verifies: REQ-RQW-008
+- Given: constants of each kind
+- When: they are written
+- Then: they read as expected
+
+### TC-RQW-009 – The implication of b by a is `a implies b`
+- Verifies: REQ-RQW-009
+- Given: an implication of two comparisons
+- When: it is written
+- Then: no parentheses are needed
+
+### TC-RQW-010 – Parentheses by binding strength; not and negation parenthesize operations
+- Verifies: REQ-RQW-010
+- Given: an expression tree
+- When: it is written
+- Then: the text has parentheses exactly where the rule asks for them
+
+### TC-RQW-011 – `t.maxSafe`, `t.sensor.limitX`
+- Verifies: REQ-RQW-011
+- Given: paths with underscores
+- When: they are written
+- Then: the members are in lower camel case, separated by dots
+
+### TC-RQW-012 – The prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it
+- Verifies: REQ-RQW-012
+- Given: a requirement with two-paragraph prose and one with a comment end in it
+- When: they are written
+- Then: the doc lines are on one line each, the comment end is broken
+
+### TC-RQW-013 – One warning per requirement with prose; none without
+- Verifies: REQ-RQW-013
+- Given: one requirement with prose and one without
+- When: they are written
+- Then: exactly one warning names REQ-T-001 and says the prose is not verified
+
+### TC-SYN-004 – A static method constraint is translated
+- Verifies: REQ-SYN-004
+- Given: a requirement with a constraint function
+- When: the model is translated
+- Then: the constraint is in the text
+
+### TC-SYN-005 – A lambda constraint gives the same text as the function
+- Verifies: REQ-SYN-005
+- Given: a requirement with a lambda constraint
+- When: the model is translated
+- Then: the constraint is in the text
+
+### TC-SYN-008 – Implies(a, b) gives `a implies b`
+- Verifies: REQ-SYN-008
+- Given: a requirement with implies
+- When: the model is translated
+- Then: the implication is written
+
+### TC-SYN-011 – Always(p) gives the marker and p
+- Verifies: REQ-SYN-011
+- Given: a requirement with always
+- When: the model is translated
+- Then: the marker and the plain expression are written
+
+### TC-WRT-004 – Structure and requirements of the example equal the golden file
+- Verifies: REQ-WRT-004
+- Given: the structure and the requirement model of the example (stand-ins)
+- When: write_structure is run with both
+- Then: the text equals the golden file byte for byte
+
+### TC-WRT-005 – The example gives two warnings, one per requirement with prose
+- Verifies: REQ-WRT-005
+- Given: the example requirements
+- When: they are written
+- Then: there is one warning for each of REQ-T-001 and REQ-T-002
