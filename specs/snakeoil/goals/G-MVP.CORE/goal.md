@@ -8,7 +8,7 @@
 - Accepted by: –
 - Line of work: goal/mvp.core
 - Subgoals: –
-- Status: Agreed
+- Status: In progress
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -71,7 +71,7 @@ see G-MVP
 |---|---|---|
 | Explore | empty | scope given by G-MVP |
 | Plan | in progress | |
-| Implement | open | |
+| Implement | in progress | slice 1 (T-01 to T-06) done, see specs/snakeoil/implementation-log.md; slices 2 and 3 (translator: structure, requirements) not planned yet |
 | Verify | open | |
 | Commit | open | |
 | Deploy | empty | nothing users can reach alone (reason to confirm) |
