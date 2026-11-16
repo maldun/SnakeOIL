@@ -15,3 +15,15 @@
 | REQ-SYN-004 | requirement | 43a973dee9e1 | Stefan Reiterer | 2026-11-16 | approved | batch 2, 2026-11-16; SYN-003 is an error |
 | REQ-SYN-005 | requirement | 3f9ebced53ab | Stefan Reiterer | 2026-11-16 | approved | batch 2, 2026-11-16; SYN-003 is an error |
 | REQ-SYN-006 | requirement | 29e9541ee242 | Stefan Reiterer | 2026-11-16 | approved | batch 3, 2026-11-16 |
+| REQ-SYN-007 | requirement | 7a0548cc62fe | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-SYN-008 | requirement | a1e6f108e39a | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-SYN-009 | requirement | d9325e2e749a | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-SYN-010 | requirement | da0baff48466 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-SYN-011 | requirement | bfef7991cdbb | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-001 | requirement | 0e0c054bf8c2 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-002 | requirement | d1878a64a462 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-003 | requirement | 5827aefc4d80 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-004 | requirement | 30d1de8ee7c5 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-005 | requirement | 6f732a7d8012 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-006 | requirement | 3dd140a5b556 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| REQ-STR-007 | requirement | 8a76e1427517 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
