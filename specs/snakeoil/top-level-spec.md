@@ -122,6 +122,7 @@ Greenfield. See `research.md`.
 | Item | Decision | Report or reason |
 |---|---|---|
 | Syntax mapping (FR-1..FR-5) | accepted | `prototype/rounds/01/prototype-report.md` |
+| Original example and expected SysML (FR-1..FR-5) | accepted | `prototype/rounds/02/prototype-report.md` |
 | Demonstrators (FR-11, FR-12) | not needed | later goals, each decides its own prototype |
 
 ## 7. References
