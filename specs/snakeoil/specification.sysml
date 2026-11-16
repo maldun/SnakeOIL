@@ -1023,7 +1023,12 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003 |
+        //| | 7 | Golden file | – | TR-SL2-004 |
+        //| | 8 | Type check | – | TR-SL2-005 |
+        //| | 9 | Contracts | – | TR-SL2-006 |
+        //| | 10 | Smoke | – | TR-SL2-007 |
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
             doc /* The fake tools shall be executables that record their arguments and exit with a code given by the test. */

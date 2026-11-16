@@ -100,6 +100,7 @@
 - Refresh cadence: after every green task merge, by hand by the owner; record: specs/snakeoil/deployment/current-state.md
 - Feedback slice: **Slice 2 = T-07 to T-12.** Covered: REQ-LIB-001..008, REQ-DIA-001..007, REQ-RDR-001..006, REQ-SRD-001..012, REQ-WRT-001..003, REQ-SWR-001..012, REQ-TRN-001..003. Not done yet: requirements and behavior translation (slices 3 and 4).
 - Living prototype: `specs/snakeoil/prototype/status.md`; the demonstrator is the translate command.
+- Plausibility (L2b): the ratings of the slice 2 requirements are deferred by the owner (Stefan Reiterer, 2026-11-16) until the first prototype run of `translate` on the example ("if it works it is plausible"). Accepted risk, owner Stefan Reiterer; follow-up: rate the slice 2 items right after T-12, before Verify.
 
 ## Task list
 | Task | Implements | Green when | Depends on |
