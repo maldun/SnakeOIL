@@ -220,3 +220,11 @@
 | TC-TRN-002 | check | 3e8c2060d71f | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
 | TC-TRN-003 | check | 247f8b7a41bd | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
 | SMOKE-TRN-001 | check | 69b5c06b773c | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TR-SL2-001 | test requirement | f94591567dc9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-002 | test requirement | d37701eec50c | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-003 | test requirement | b0cdb4992972 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-004 | test requirement | 0558906679d9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-005 | test requirement | e8e6979082cf | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-006 | test requirement | f271a9fd2c98 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-007 | test requirement | c21f27d300dd | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-008 | test requirement | 24b77bf63c14 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |

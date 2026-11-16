@@ -118,3 +118,90 @@
 - Credibility aspect: measurement conditions
 - Verified by: inspection
 - Status: Draft
+### TR-SL2-001 – Slice 2 isolation credibility
+- Applies to: TC-LIB-001, TC-LIB-002, TC-LIB-003, TC-LIB-004, TC-LIB-005, TC-LIB-006, TC-DIA-001, TC-DIA-002, TC-DIA-003, TC-DIA-004, TC-DIA-005, TC-DIA-006, TC-DIA-007, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-WRT-001, TC-WRT-002, TC-TRN-001, TC-TRN-002, TC-TRN-003
+- Requirement: REQ-SRD-001
+- Group: Isolation
+- Kind: setup
+- Text: The unit and component checks of slice 2 shall run without network and without a container engine, each in its own temporary folder.
+- Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL2-002 – Hand-counted model sources credibility
+- Applies to: TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006
+- Requirement: REQ-SRD-002
+- Group: Known answers
+- Kind: unit
+- Text: The model sources of the reader checks shall be complete small files whose expected line numbers are counted by hand and written next to the source.
+- Rationale: The line numbers are the contract of IF-002; counting them by the same code would prove nothing.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-SL2-003 – Exact output text credibility
+- Applies to: TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-DIA-003
+- Requirement: REQ-SWR-011
+- Group: Known answers
+- Kind: unit
+- Text: The expected SysML lines of the writer checks and the formatted problem line shall be asserted as exact strings.
+- Rationale: The text is the product; any difference matters.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-SL2-004 – Golden SysML accepted by the pilot credibility
+- Applies to: TC-SWR-011, TC-TRN-001, TC-WRT-003, SMOKE-TRN-001
+- Requirement: REQ-SWR-011
+- Group: Golden file
+- Kind: setup
+- Text: The golden SysML file shall be a file that the real pilot of the pinned release accepted, and it shall be checked again whenever the pin changes.
+- Rationale: A golden file the pilot rejects would make the tests demand invalid output (round 03).
+- Credibility aspect: reference accuracy
+- Verified by: contract suite against the real pilot (TC-WRT-003)
+- Status: Draft
+
+### TR-SL2-005 – Strict type checker settings credibility
+- Applies to: TC-LIB-007, TC-LIB-008
+- Requirement: REQ-LIB-007
+- Group: Type check
+- Kind: setup
+- Text: The type checks shall use the strict mode of the mypy version in the lock file and shall run on the committed files.
+- Rationale: Models must pass the checker people use (FR-1, ASM-7); a looser mode would hide findings.
+- Credibility aspect: numerical settings
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL2-006 – Stand-in and real provider run the same suite credibility
+- Applies to: TC-IFC-002, TC-IFC-004
+- Requirement: IF-002
+- Group: Contracts
+- Kind: setup
+- Text: Each contract suite shall run the same invariant checks against the stand-in and against the real provider.
+- Rationale: Writer checks are built against the stand-in; the suite keeps it honest (decomposition rules).
+- Credibility aspect: stand-in fidelity
+- Verified by: contract suite
+- Status: Draft
+
+### TR-SL2-007 – Slice 2 smoke conditions credibility
+- Applies to: TC-WRT-003, SMOKE-TRN-001
+- Requirement: REQ-REF-005
+- Group: Smoke
+- Kind: setup
+- Text: The smoke checks of slice 2 shall run on the owner's machine with rootless podman 5.7 or newer, network access and the pins of tools/pins.toml.
+- Rationale: Same reference environment as TR-GEN-002.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL2-008 – Marker file proves no execution credibility
+- Applies to: TC-RDR-001, TC-SRD-001
+- Requirement: REQ-SRD-001
+- Group: Isolation
+- Kind: setup
+- Text: The no-execution checks shall use a model that would leave an observable trace (a written file or a recorded call) if it were run.
+- Rationale: Absence of a trace is the only evidence that the model was not executed.
+- Credibility aspect: power and false-alarm rate
+- Verified by: mutation
+- Status: Draft

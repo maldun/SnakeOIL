@@ -307,4 +307,10 @@ package SnakeOILArchitecture {
     satisfy reqTrn002 by system;
     requirement reqTrn003 : Spec_snakeoil::requirements::ReqTrn003;
     satisfy reqTrn003 by system;
+
+    // interface requirements (IF-002 provided by the reader, IF-004 by the diagnostics)
+    requirement if002 : Spec_snakeoil_nodes_N_2_reader::requirements::If002;
+    satisfy if002 by system.reader;
+    requirement if004 : Spec_snakeoil_nodes_N_4_diagnostics::requirements::If004;
+    satisfy if004 by system.diagnostics;
 }
