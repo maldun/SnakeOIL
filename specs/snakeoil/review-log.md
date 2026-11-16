@@ -113,3 +113,30 @@
 | TR-CHK-004 | test requirement | 1d947e2b2b97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
 | SMOKE-CHK-003 | check | ec7d414c5c36 | Stefan Reiterer | 2026-11-16 | approved | amendment A-02 approved 2026-11-16 |
 | TR-GEN-002 | test requirement | 4e8027c4ea37 | Stefan Reiterer | 2026-11-16 | approved | A-02: SMOKE-CHK-003 added to Applies to |
+| REQ-LIB-001 | requirement | 3d481ce3f229 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-002 | requirement | e889a3b1d1cb | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-003 | requirement | a7a73f56ad92 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-004 | requirement | 36e69c9dbc44 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-005 | requirement | a09eb81f6535 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-006 | requirement | 7d27e63d2a6c | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-007 | requirement | cdf814eb4ca9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-008 | requirement | 88235b5a10a8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-001 | requirement | 9befad780695 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-002 | requirement | ec1260b30936 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-003 | requirement | 298097c4663e | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-004 | requirement | 5c40afa663c6 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-005 | requirement | ab24e5e9bff9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-006 | requirement | f6e81eb80036 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-007 | requirement | 11a51911d114 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-001 | requirement | ebb8da34c095 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-002 | requirement | c8ba332eb590 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-003 | requirement | f8d2d9e432ff | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-001 | requirement | a62679e5b188 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-002 | requirement | de4b09476983 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-003 | requirement | 4a45d6abda2e | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-004 | requirement | 8033600005c7 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-005 | requirement | eac6326fa7df | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-006 | requirement | 43da51b99c4d | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-001 | requirement | 593afe0196b9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-002 | requirement | 6128bc0a3891 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-003 | requirement | 835cf3679c44 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
