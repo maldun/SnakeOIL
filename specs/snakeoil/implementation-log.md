@@ -60,6 +60,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| Prose of a requirement is written as one `doc` line: its lines are joined with a single space and `*/` inside it is written `* /` (planned for T-17) | src/snakeoil/writer/ | Add to REQ-RQW-012 |
+| A requirement with an error in its constraint is left out of the requirement model; the other requirements are still read (planned for T-16) | src/snakeoil/reader/requirements.py | Add to REQ-RQR-014, 015 |
 | Part names and unit type names are written as they are (no camel case), only quoted if needed; a part named like a SysML keyword is quoted (`'state'`) | src/snakeoil/writer/structure.py | State in REQ-SWR-004 and REQ-SWR-010 |
 | The collision message names the source members as `Part.member`; a collision is reported once per pair, with the line of the second member | src/snakeoil/writer/structure.py | Fix the wording in REQ-SWR-015 |
 | Quoting is applied to every name the text writes, including type references and the names of generated port definitions | src/snakeoil/writer/names.py | State in REQ-SWR-013 |
