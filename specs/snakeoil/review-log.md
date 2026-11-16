@@ -58,3 +58,24 @@
 | REQ-REF-005 | requirement | fb38eb55bf33 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
 | REQ-REF-006 | requirement | 54b66976539d | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
 | ASM-001 | assumption | 507a7fa5da92 | Stefan Reiterer | 2026-11-16 | approved | confirmed 2026-11-16 |
+| REQ-ENV-001 | requirement | 073d708bea11 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-002 | requirement | d6260475632e | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-003 | requirement | 781c84b7b08b | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-004 | requirement | 276045c2abd1 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-005 | requirement | b5141d118116 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-006 | requirement | 6699d39cdf3d | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-007 | requirement | 66ca50296b70 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-ENV-008 | requirement | 9eec2a80cc31 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| ASM-002 | assumption | aa43c3e53467 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-001 | requirement | 3a32e3da136e | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-002 | requirement | f9e3560bb94b | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-003 | requirement | 65901fa4e279 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-004 | requirement | ace3ff5d3612 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-005 | requirement | 86f7a3151ee4 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-006 | requirement | 68466d78822c | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-007 | requirement | 46f11128f4b5 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-008 | requirement | 13c86635a2cd | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-009 | requirement | 0512b793bde7 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-010 | requirement | 571f72a94982 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| REQ-CHK-011 | requirement | b70a987716af | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| ASM-003 | assumption | d19b2a2535f2 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
