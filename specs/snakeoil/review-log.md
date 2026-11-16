@@ -27,3 +27,12 @@
 | REQ-STR-005 | requirement | 6f732a7d8012 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
 | REQ-STR-006 | requirement | 3dd140a5b556 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
 | REQ-STR-007 | requirement | 8a76e1427517 | Stefan Reiterer | 2026-11-16 | approved | batches 3-4, 2026-11-16 |
+| G-MVP | goal | 46cbdbb369e5 | Stefan Reiterer | 2026-11-16 | approved | frozen table: SYN-010, SYN-011 added |
+| REQ-STR-008 | requirement | 3981501552d3 | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-STR-009 | requirement | 2bddd8b9f3a0 | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-STR-010 | requirement | df2526849f8b | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-RQT-001 | requirement | 2ea67bfc94f1 | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-RQT-002 | requirement | 879704a308d4 | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-RQT-003 | requirement | 984e43c3534f | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-RQT-004 | requirement | 6850cf1c04ad | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-RQT-005 | requirement | 67a3d0bab5cc | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
