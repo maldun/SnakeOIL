@@ -152,3 +152,15 @@
 | REQ-SRD-010 | requirement | 6cd0a62b0042 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
 | REQ-SRD-011 | requirement | 371ac3b3646c | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
 | REQ-SRD-012 | requirement | 2674dcbb5c9d | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SWR-001 | requirement | dd2935ae2ad6 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-002 | requirement | e077f3f5d24f | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-003 | requirement | 49703adf7992 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-004 | requirement | 33ea3a422082 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-005 | requirement | f6f399b539d2 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-006 | requirement | e360cc86728b | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-007 | requirement | d85879540a35 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-008 | requirement | 11392f6684c0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-009 | requirement | af42859a195b | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-010 | requirement | 7e75b3981800 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-011 | requirement | cded783ba568 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-012 | requirement | a892d169afc8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |

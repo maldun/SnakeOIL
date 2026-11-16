@@ -82,7 +82,7 @@
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
 - Text: The StructureWriter shall write each attribute as a SysML attribute usage with its type and default value.
-- Rationale: Example: `attribute width : Integer = 20;`.
+- Rationale: Example: `attribute width : Integer = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
@@ -108,7 +108,7 @@
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
 - Text: The StructureWriter shall write a declarative port as a port definition named after the part and the port, with one directed feature, and a port usage typed by it.
-- Rationale: REQ-STR-008. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.
+- Rationale: REQ-STR-008. The port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test

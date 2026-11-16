@@ -115,7 +115,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `attribute width : Integer = 20;`.";
+            attribute 'Rationale' = "Example: `attribute width : Integer = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -151,7 +151,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-STR-008. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.";
+            attribute 'Rationale' = "REQ-STR-008. The port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
