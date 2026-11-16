@@ -46,8 +46,8 @@ class ContainerRunner:
         jar = next((pilot / "sysml").glob("*-all.jar"), None)
         if jar is None:
             raise PilotUnavailable(f"no pilot jar found in {pilot}")
-        classes = self._ensure_checker(engine, pilot, jar)
-        return self._run_checker(engine, path, pilot, jar, classes)
+        self._ensure_checker(engine, pilot, jar)
+        return self._run_checker(engine, path, pilot, jar)
 
     def _ensure_pilot(self, tag: str) -> Path:
         """Download and unpack the pinned pilot kernel once (cached)."""
@@ -69,16 +69,20 @@ class ContainerRunner:
                 bundle.extractall(pilot)
         return pilot
 
-    def _rel(self, path: Path) -> Path:
-        """Path relative to the project folder (the container's /work)."""
-        return path.relative_to(self.root)
-
     def _container(
-        self, engine: str, *args: str, extra: list[str] | None = None
+        self, engine: str, mounts: list[tuple[Path, str, bool]], *args: str
     ) -> str:
-        """Run a command in the image on the project folder; return its output."""
-        mount = f"{self.root}:/work" + (":Z" if Path(engine).name == "podman" else "")
-        command = [engine, "run", "--rm", "-v", mount, "-w", "/work", *(extra or [])]
+        """Run a command in the image; mounts are (host folder, container path, read-only).
+
+        Only the given folders are mounted, with the shared SELinux label `z`.
+        The private label `Z` relabels a folder for one container; overlapping
+        runs then broke each other (verification findings of slices 1 and 2).
+        """
+        label = "z" if Path(engine).name == "podman" else ""
+        command = [engine, "run", "--rm"]
+        for host, target, read_only in mounts:
+            options = ",".join(o for o in ("ro" if read_only else "", label) if o)
+            command += ["-v", f"{host}:{target}" + (f":{options}" if options else "")]
         done = subprocess.run(
             [*command, IMAGE, *args], check=False, capture_output=True, text=True
         )
@@ -90,42 +94,40 @@ class ContainerRunner:
     def _ensure_checker(self, engine: str, pilot: Path, jar: Path) -> Path:
         """Compile tools/Check.java once per pilot release."""
         classes = pilot / "classes"
-        source = self.root / "tools" / "Check.java"
         if (classes / "Check.class").exists():
             return classes
+        mounts = [(pilot, "/pilot", False), (self.root / "tools", "/tools", True)]
         self._container(
             engine,
+            mounts,
             "javac",
             "-cp",
-            str(self._rel(jar)),
+            f"/pilot/sysml/{jar.name}",
             "-d",
-            str(self._rel(classes)),
-            str(self._rel(source)),
+            "/pilot/classes",
+            "/tools/Check.java",
         )
         if not (classes / "Check.class").exists():
             raise PilotUnavailable("could not compile tools/Check.java")
         return classes
 
-    def _run_checker(
-        self, engine: str, path: Path, pilot: Path, jar: Path, classes: Path
-    ) -> str:
+    def _run_checker(self, engine: str, path: Path, pilot: Path, jar: Path) -> str:
         """Run the checker on a copy of the file, mounted read-only at /input.
 
         The copy lives in a fresh temporary folder, so no folder of the user is
-        mounted or relabeled (SELinux `:Z` is refused for /tmp itself).
+        mounted or relabeled.
         """
-        suffix = ",Z" if Path(engine).name == "podman" else ""
-        classpath = f"{self._rel(classes)}:{self._rel(jar)}"
-        library = "/work/" + str(self._rel(pilot / "sysml" / "sysml.library"))
+        classpath = f"/pilot/classes:/pilot/sysml/{jar.name}"
         with tempfile.TemporaryDirectory() as scratch:
             shutil.copy(path, Path(scratch) / path.name)
+            mounts = [(pilot, "/pilot", True), (Path(scratch), "/input", True)]
             return self._container(
                 engine,
+                mounts,
                 "java",
                 "-cp",
                 classpath,
                 "Check",
-                library,
+                "/pilot/sysml/sysml.library",
                 f"/input/{path.name}",
-                extra=["-v", f"{scratch}:/input:ro{suffix}"],
             )

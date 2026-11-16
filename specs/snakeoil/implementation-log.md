@@ -31,6 +31,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | `translate m.pyio -o m.pyio` overwrote the model with SysML (slice 2 verification F-1) | after T-12 | tests/unit/test_verification_findings_slice2.py::test_f1 |
 | Non-UTF-8 input and extremely deep input ended with a traceback and exit code 1 (F-2); a byte order mark was rejected (F-3) | after T-12 | test_f2 (2), test_f3 |
 | A subclass of a part, an unknown or several base classes, a body in a unit type, `*args`, keyword-only and non-`self` first parameters of a port were silently ignored (F-4) | after T-12 | test_f4 (9 cases) |
+| Overlapping real pilot runs failed at random (slice 1 finding F-7, seen again in the slice 2 report): every run relabeled the whole project folder with the private SELinux label `:Z`. The runner now mounts only the pilot folder and a temporary copy of the file, with the shared label `z` | after T-12 | tests/unit/test_runner_concurrency.py (8 overlapping real runs, red before, green three times after), tests/unit/test_runner_mounts.py |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
