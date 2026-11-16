@@ -42,3 +42,8 @@ Repository `Systems-Modeling/SysML-v2-Release`, path `sysml/src/`. Its root `LIC
 - Small candidates: `Camera Example` (2 files, about 250 bytes each), `Flashlight Example` (1 file, 1.2 KB), `Requirements Examples` (3 files, about 1 KB each), `Simple Tests` (many one-construct files of 0.2 to 2.5 KB: Part, Constraint, Enumeration, Action, ...), the training lessons 01 to 10.
 - Large: `Vehicle Example` (Annex A SimpleVehicleModel, 73 KB, plus 3 smaller files).
 - OQ-1 (license) partly answered: examples are EPL-2.0, not public domain. Copying them into this LGPL repo is a legal question for the owner; the safe plan is a download script that fetches them into an untracked folder. Not legal advice.
+
+## Decision 2026-11-16 (owner)
+- First compile target of G-MVP.CORE: `examples/Flashlight Example/Flashlight Example.sysml`.
+- OMG examples are fetched by a download script into an untracked folder (add to `.gitignore` in Plan), never committed.
+- Open: shipping our own rewrite of Flashlight. Two routes, owner to choose: (a) a faithful port of the OMG model is a derivative work; ship it in its own folder under EPL-2.0 with the notice and a pointer to the original; (b) an original example (different domain, written by us, same constructs) shipped under our license, with the OMG model used only as a download-time test. Not legal advice.

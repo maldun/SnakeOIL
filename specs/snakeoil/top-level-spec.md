@@ -19,7 +19,7 @@ All items of section 3, also those for later iterations. The current iteration i
 ### Candidate goals (increments) and proposed first split
 | Candidate goal | What users get (outcome) | Likely in scope | Why this cut (what it lets us check early) |
 |---|---|---|---|
-| G-MVP.CORE: compile an OMG example | A programmer takes one chosen public OMG example, writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
+| G-MVP.CORE: compile an OMG example | A programmer takes the public OMG Flashlight example (chosen by the owner 2026-11-16), writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
 | G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
 | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7 | Needs a stable core language; separate risk (formal methods) |
 | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
@@ -111,7 +111,7 @@ Greenfield. See `research.md`.
 |---|---|---|
 | R-1: Behavior and formal constraints may not fit valid Python syntax without losing IDE support | High: central promise (FR-1) | Prototype round 01; spike in Plan; owner decides trade-offs |
 | R-2: Reference tooling needs a Java environment | Medium: dependency for validation | Plan: decide dependency and CI |
-| OQ-1: License of the OMG example models (can they be copied into the repo?) | Medium: FR-10 | Read the repository licenses before Plan; owner |
+| OQ-1: License of the OMG example models | Medium: FR-10 | PARTLY RESOLVED 2026-11-16: examples are EPL-2.0. Owner decision: they are fetched by a download script into an untracked folder, not copied into the repo. Open: whether a rewritten Flashlight (our own example, shipped with the project) may be shipped, and under which license (see research.md) |
 | OQ-2: Exact SysML v2 syntax of snippets in round 01 | Low | First spike with reference tooling |
 | OQ-3: Form of formal constraints | High: FR-1, FR-4 | RESOLVED 2026-11-16 by owner: constraints are written as ordinary function definitions; a lambda is the shorthand for one-liners. Strings are not used. Details and limits of the allowed subset are settled in Plan |
 | OQ-4: Which SysML v2 constructs belong to the core set of G-MVP? | Medium | Decide in Plan step 0 (goal) |
