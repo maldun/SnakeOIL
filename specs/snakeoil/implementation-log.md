@@ -5,7 +5,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Task | Status | Commit | Tests green (reported) | Notes |
 |---|---|---|---|---|
 | T-01 | done | see git log | TC-ENV-001, TC-ENV-002 | Containerfile on Temurin 21 JDK, python3.12 from the distribution, tools from the lock file; pins in tools/pins.toml |
-| T-02 | partly done | see git log | TC-ENV-003, -004, -008 (5 of 11 test cases); TC-ENV-005, -006, -007 blocked by A-01 | `./dev` implemented; the six blocked cases fail because of a defect in the protected fake-tool helper |
+| T-02 | done | see git log | TC-ENV-003 to TC-ENV-008 (all 11 test cases) after A-01 | `./dev` implemented; unblocked by amendment A-01 |
 | T-03 | done | see git log | TC-CHK-001 to 005, TC-CHK-011 | `check` with transcript parser (tests/unit/test_report_parse.py, 4 new unit tests); real runner stays a stub until T-06 |
 | T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first, so a failed download changes nothing; extraction drops the archive's top folder and uses the `data` tar filter |
 | T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
@@ -16,7 +16,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 |---|---|---|
 | The plain `eclipse-temurin:21-jdk` tag moved to Ubuntu 26.04 (Python 3.14, no python3.12 packages); the image is pinned to `21-jdk-noble` | T-06 | TC-ENV-001 (names the JDK 21 base) and SMOKE-ENV-001 (python3.12 and javac 21 inside) |
 | The pilot rejects a relative library path in the container (URL-encodes it, then cannot open it); the runner passes an absolute /work path | T-06 | SMOKE-CHK-001, SMOKE-CHK-002 |
-| podman refuses `:Z` relabeling of /tmp itself and would relabel user folders; the runner copies the file into a fresh temporary folder and mounts that | T-06 | none yet: proposed in A-02 |
+| podman refuses `:Z` relabeling of /tmp itself and would relabel user folders; the runner copies the file into a fresh temporary folder and mounts that | T-06 | SMOKE-CHK-003 (A-02, approved and applied) |
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 
 ## Plan amendments
@@ -40,7 +40,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
-| 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | open; T-03 to T-05 continue, T-02 finishes after A-01 |
+| 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | approved and applied the same day; T-02 finished |
 
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |

@@ -8,6 +8,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 |---|---|---|---|---|---|---|
 | Syntax sketch of Snake | FR-1, FR-2, FR-3 | mock | – | – | 2026-11-16 | Two files, no tooling; round 01 |
 | Thermostat original example pair | FR-1, FR-2, FR-3, FR-4, FR-5 | mock | – | – | 2026-11-16 | Round 02; two files, expected SysML now ACCEPTED by the pilot (round 03); type hints, unit type, signature ports |
+| ./dev entry script (N-6) | REQ-ENV-003 to 008 | real | T-02 | see git log | 2026-11-16 | test, lint, types, venv, image, exec; dry run |
 | Container recipe and pins (N-6) | REQ-ENV-001, REQ-ENV-002 | real | T-01 | see git log | 2026-11-16 | Containerfile, tools/pins.toml |
 | Check one file (verdict, messages, exit codes) | REQ-CHK-001 to 005, 011 | real | T-03 | see git log | 2026-11-16 | runs against a fake runner; real pilot runner in T-06 |
 | Fetch the OMG examples | REQ-CHK-006 to 008 | real | T-04 | see git log | 2026-11-16 | fake downloader in tests; real network download tried in T-06 |
