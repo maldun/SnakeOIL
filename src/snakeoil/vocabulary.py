@@ -39,4 +39,38 @@ def port[F: Callable[..., object]](function: F) -> F:
     return function
 
 
-__all__ = ["In", "Out", "Part", "Port", "attribute", "port"]
+def requirement[C: type](*, id: str) -> Callable[[C], C]:
+    """Mark a class as a requirement of the model.
+
+    `id` becomes the short name in the SysML text. The reader looks for the
+    marker `__snakeoil_requirement__`; the class itself is returned unchanged.
+    """
+
+    def decorate(cls: C) -> C:
+        cls.__snakeoil_requirement__ = id  # type: ignore[attr-defined]
+        return cls
+
+    return decorate
+
+
+def implies(a: bool, b: bool) -> bool:
+    """Implication: false only if a is true and b is false (REQ-LIB-010)."""
+    return (not a) or b
+
+
+def always(p: bool) -> bool:
+    """The property that p holds in every state (REQ-LIB-011); returns p."""
+    return p
+
+
+__all__ = [
+    "In",
+    "Out",
+    "Part",
+    "Port",
+    "always",
+    "attribute",
+    "implies",
+    "port",
+    "requirement",
+]
