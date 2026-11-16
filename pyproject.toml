@@ -1,0 +1,25 @@
+[project]
+name = "snakeoil"
+version = "0.0.0"
+description = "SnakeOIL: a Python dialect that compiles into SysML v2"
+requires-python = ">=3.12"
+license = "LGPL-3.0-or-later"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-m 'not large'"
+markers = [
+    "req(id): requirement the test verifies",
+    "feedback(id): feedback item the test covers",
+    "large: slow stage-3 check, needs a container engine and network",
+]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"

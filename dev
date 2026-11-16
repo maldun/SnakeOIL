@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stub of the developer entry script (real script comes with task T-02).
+echo "dev: not implemented" >&2
+exit 3
