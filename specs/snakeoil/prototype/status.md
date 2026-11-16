@@ -16,6 +16,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Reference check (pilot in podman) | FR-10, NFR-5, REQ-CHK-001 | real | T-06 | see git log | 2026-11-16 | real pilot in the container; Flashlight accepted, broken file rejected |
 | Vocabulary of the language (N-1) | REQ-LIB-001 to 008 | real | T-07 | see git log | 2026-11-16 | Part, attribute, Port, In, Out, port; the example model passes strict mypy |
 | Diagnostics (N-4) | REQ-DIA-001 to 007, IF-004 | real | T-08 | see git log | 2026-11-16 | problem record, format, order, reserved names |
+| Structure reader (N-2, N-2.1) | REQ-SRD-001 to 008, IF-002, REQ-RDR-001, 002 | real | T-09 | see git log | 2026-11-16 | reads the example into parts, ports, unit types; problems follow in T-10 |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
