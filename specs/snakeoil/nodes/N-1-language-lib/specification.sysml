@@ -12,8 +12,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005 |
-        //| | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008 |
+        //| | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011 |
+        //| | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
         //|
         //| ## Requirements
         //|
@@ -161,6 +161,78 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-008:Parent:REQ-SYN-003' from 'REQ-LIB-008' to 'REQ-SYN-003';
         dependency 'REQ-LIB-008:Verified by:TC-LIB-008' from 'REQ-LIB-008' to 'TC-LIB-008';
+        requirement def <'REQ-LIB-009'> ReqLib009 {
+            doc /* The LanguageLib shall provide the class decorator requirement with the parameter id for the requirements of a model. */
+            attribute '@Title' = "Requirement decorator";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-001. Example: `@requirement(id=\"REQ-T-001\") class TargetBelowLimit:`.";
+            attribute 'Parent' = "REQ-RQT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-LIB-009:Parent:REQ-RQT-001' from 'REQ-LIB-009' to 'REQ-RQT-001';
+        dependency 'REQ-LIB-009:Verified by:TC-LIB-009' from 'REQ-LIB-009' to 'TC-LIB-009';
+        requirement def <'REQ-LIB-010'> ReqLib010 {
+            doc /* The LanguageLib shall provide the function implies(a, b) that is false only if a is true and b is false. */
+            attribute '@Title' = "Implication function";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-SYN-008. The reader never runs it; the meaning is for type checkers and tests.";
+            attribute 'Parent' = "REQ-SYN-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-010";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-LIB-010:Parent:REQ-SYN-008' from 'REQ-LIB-010' to 'REQ-SYN-008';
+        dependency 'REQ-LIB-010:Verified by:TC-LIB-010' from 'REQ-LIB-010' to 'TC-LIB-010';
+        requirement def <'REQ-LIB-011'> ReqLib011 {
+            doc /* The LanguageLib shall provide the function always(p) that returns p. */
+            attribute '@Title' = "Always function";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-SYN-011. The temporal meaning is for the checkers of a later goal.";
+            attribute 'Parent' = "REQ-SYN-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-LIB-011:Parent:REQ-SYN-011' from 'REQ-LIB-011' to 'REQ-SYN-011';
+        dependency 'REQ-LIB-011:Verified by:TC-LIB-011' from 'REQ-LIB-011' to 'TC-LIB-011';
+        requirement def <'REQ-LIB-012'> ReqLib012 {
+            doc /* The LanguageLib shall let a model with requirement classes that uses only its names pass the strict type check without findings. */
+            attribute '@Title' = "Requirements example type check";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Quality";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FR-1 for requirements: constraints are checkable by the people's type checker.";
+            attribute 'Parent' = "REQ-SYN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-012";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-LIB-012:Parent:REQ-SYN-003' from 'REQ-LIB-012' to 'REQ-SYN-003';
+        dependency 'REQ-LIB-012:Verified by:TC-LIB-012' from 'REQ-LIB-012' to 'TC-LIB-012';
         //| ## Assumptions
         //|
         //| none
@@ -176,5 +248,9 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-006 | high | REQ-REP-002 | LanguageLib | – | – | TC-LIB-006 | Draft |
         //| | REQ-LIB-007 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-007 | Draft |
         //| | REQ-LIB-008 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-008 | Draft |
+        //| | REQ-LIB-009 | high | REQ-RQT-001 | LanguageLib | – | – | TC-LIB-009 | Draft |
+        //| | REQ-LIB-010 | high | REQ-SYN-008 | LanguageLib | – | – | TC-LIB-010 | Draft |
+        //| | REQ-LIB-011 | high | REQ-SYN-011 | LanguageLib | – | – | TC-LIB-011 | Draft |
+        //| | REQ-LIB-012 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-012 | Draft |
     }
 }

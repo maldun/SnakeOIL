@@ -1,0 +1,246 @@
+# Requirements: Requirement reader N-2.2 (node)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline-slice3
+
+<!-- Slice 3 of G-MVP.CORE (requirements translation). Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
+| 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
+| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016 |
+
+## Requirements
+
+### REQ-RQR-001 – Requirement class
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: The RequirementReader shall read each class decorated with requirement as a requirement with its id, its name and its line.
+- Rationale: Example: `@requirement(id="REQ-T-001") class TargetBelowLimit:` gives id REQ-T-001, name TargetBelowLimit.
+- Parent: REQ-RDR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-001
+- Status: Draft
+- History: –
+
+### REQ-RQR-002 – Subject part
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: The RequirementReader shall read the part named by the class attribute subject as the subject of the requirement.
+- Rationale: Example: `subject = Thermostat`.
+- Parent: REQ-RDR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-002
+- Status: Draft
+- History: –
+
+### REQ-RQR-003 – Prose
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: The RequirementReader shall read the docstring of a requirement class as the prose of the requirement.
+- Rationale: Prose is documentation and is not verified (REQ-RQT-003, REQ-RQT-004).
+- Parent: REQ-RDR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-003
+- Status: Draft
+- History: –
+
+### REQ-RQR-004 – Constraint function
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of one return statement.
+- Rationale: Owner decision OQ-3: functions. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-004
+- Status: Draft
+- History: –
+
+### REQ-RQR-005 – Constraint lambda
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: The RequirementReader shall read the constraint from a class attribute constraint that is a lambda with one parameter and one expression.
+- Rationale: Owner decision OQ-3: the lambda is the shorthand for one-liners. Example: `constraint = lambda t: t.hysteresis > 0.0`.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-005
+- Status: Draft
+- History: –
+
+### REQ-RQR-006 – Parameter annotation
+- Level: low   Subject: RequirementReader
+- Group: Requirement classes
+- Text: If the parameter of a constraint function has no type annotation or one that is not the subject part, then the RequirementReader shall report an error naming the parameter.
+- Rationale: REQ-SYN-003: type hints everywhere. A lambda has no annotation and takes the subject part.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-006
+- Status: Draft
+- History: –
+
+### REQ-RQR-007 – Comparisons
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read the comparisons <, <=, ==, != , >= and > between two expressions.
+- Rationale: Example: `t.target < t.limit`.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-007
+- Status: Draft
+- History: –
+
+### REQ-RQR-008 – Logic
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read and, or and not of boolean expressions.
+- Rationale: Plain Python logic stays plain (ASM-8). Example: `not (a and b) or c`.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-008
+- Status: Draft
+- History: –
+
+### REQ-RQR-009 – Arithmetic
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read the operations +, -, * and / and the negation of numeric expressions.
+- Rationale: Example: `(t.count + 1) * 2`. Other operators are unsupported.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-009
+- Status: Draft
+- History: –
+
+### REQ-RQR-010 – Literals
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read int, float, bool and str literals.
+- Rationale: Example: `0.5`, `True`, `"x"`.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-010
+- Status: Draft
+- History: –
+
+### REQ-RQR-011 – Attribute paths
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read an attribute path starting at the parameter and following part usages to an attribute.
+- Rationale: Example: `t.sensor.limit` where sensor is a part usage of Thermostat and limit an attribute of its part. Ports are not allowed in a path yet (owner decision).
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-011
+- Status: Draft
+- History: –
+
+### REQ-RQR-012 – Implication
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read implies(a, b) as the implication of b by a.
+- Rationale: REQ-SYN-008.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-012
+- Status: Draft
+- History: –
+
+### REQ-RQR-013 – Always
+- Level: low   Subject: RequirementReader
+- Group: Constraint expressions
+- Text: The RequirementReader shall read always(p) around the whole constraint as the property that p always holds.
+- Rationale: REQ-SYN-011. Only the outermost expression may be always(...); inside an expression it is unsupported.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-013
+- Status: Draft
+- History: –
+
+### REQ-RQR-014 – Unknown member
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If an attribute path names a member that the part does not have, then the RequirementReader shall report an error naming the member.
+- Rationale: Example: `t.speed` where Thermostat has no member speed.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-014
+- Status: Draft
+- History: –
+
+### REQ-RQR-015 – Unsupported expression
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a constraint uses a construct outside the supported expressions, then the RequirementReader shall report it as unsupported with its line.
+- Rationale: Examples: a call other than implies and always, a local variable, a port path, a conditional expression, a comprehension.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-015
+- Status: Draft
+- History: –
+
+### REQ-RQR-016 – Missing id or subject
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a requirement class has no id or no subject, then the RequirementReader shall report an error naming the class.
+- Rationale: Both are needed for the SysML result (short name and subject).
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-016
+- Status: Draft
+- History: –
+
+## Assumptions
+
+none
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-RQR-001 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-001 | Draft |
+| REQ-RQR-002 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-002 | Draft |
+| REQ-RQR-003 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-003 | Draft |
+| REQ-RQR-004 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-004 | Draft |
+| REQ-RQR-005 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-005 | Draft |
+| REQ-RQR-006 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-006 | Draft |
+| REQ-RQR-007 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-007 | Draft |
+| REQ-RQR-008 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-008 | Draft |
+| REQ-RQR-009 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-009 | Draft |
+| REQ-RQR-010 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-010 | Draft |
+| REQ-RQR-011 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-011 | Draft |
+| REQ-RQR-012 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-012 | Draft |
+| REQ-RQR-013 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-013 | Draft |
+| REQ-RQR-014 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-014 | Draft |
+| REQ-RQR-015 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-015 | Draft |
+| REQ-RQR-016 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-016 | Draft |

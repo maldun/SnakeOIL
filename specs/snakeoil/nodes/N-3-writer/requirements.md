@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003 |
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005 |
 
 ## Requirements
 
@@ -50,6 +50,32 @@
 - Status: Draft
 - History: –
 
+### REQ-WRT-004 – Requirement definitions
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the requirements of a model as SysML requirement definitions inside the package, after the parts.
+- Rationale: REQ-RQT-001, REQ-RQT-002.
+- Parent: REQ-RQT-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-004
+- Status: Draft
+- History: –
+
+### REQ-WRT-005 – Prose warning
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall report a warning for the prose of every requirement.
+- Rationale: REQ-RQT-004.
+- Parent: REQ-RQT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-005
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -60,3 +86,5 @@ none
 | REQ-WRT-001 | high | REQ-STR-001 | Writer | – | – | TC-WRT-001 | Draft |
 | REQ-WRT-002 | high | REQ-REP-001 | Writer | – | – | TC-WRT-002 | Draft |
 | REQ-WRT-003 | high | REQ-REF-005 | Writer | – | – | TC-WRT-003 | Draft |
+| REQ-WRT-004 | high | REQ-RQT-002 | Writer | – | – | TC-WRT-004 | Draft |
+| REQ-WRT-005 | high | REQ-RQT-004 | Writer | – | – | TC-WRT-005 | Draft |

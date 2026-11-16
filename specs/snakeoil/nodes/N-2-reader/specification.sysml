@@ -12,8 +12,8 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002 |
-        //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006 |
+        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006 |
+        //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009 |
         //|
         //| ## Requirements
         //|
@@ -143,6 +143,78 @@ package Spec_snakeoil_nodes_N_2_reader {
         }
         dependency 'IF-002:Parent:REQ-RDR-002' from 'IF-002' to 'REQ-RDR-002';
         dependency 'IF-002:Verified by:TC-IFC-002' from 'IF-002' to 'TC-IFC-002';
+        requirement def <'REQ-RDR-007'> ReqRdr007 {
+            doc /* The Reader shall provide the requirements of a model as a requirement model. */
+            attribute '@Title' = "Requirement model";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-006.";
+            attribute 'Parent' = "REQ-RQT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RDR-007";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-RDR-007:Parent:REQ-RQT-001' from 'REQ-RDR-007' to 'REQ-RQT-001';
+        dependency 'REQ-RDR-007:Verified by:TC-RDR-007' from 'REQ-RDR-007' to 'TC-RDR-007';
+        requirement def <'REQ-RDR-008'> ReqRdr008 {
+            doc /* The Reader shall provide the constraint of a requirement as an expression tree over attribute paths, literals, comparisons, logic, arithmetic, implication and always. */
+            attribute '@Title' = "Constraint expressions";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-006. Subset decided by the owner 2026-11-16 (OQ-9): no locals, no ports, no calls except implies and always.";
+            attribute 'Parent' = "REQ-SYN-004";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RDR-008";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-RDR-008:Parent:REQ-SYN-004' from 'REQ-RDR-008' to 'REQ-SYN-004';
+        dependency 'REQ-RDR-008:Verified by:TC-RDR-008' from 'REQ-RDR-008' to 'TC-RDR-008';
+        requirement def <'REQ-RDR-009'> ReqRdr009 {
+            doc /* If a requirement or its constraint is wrong, then the Reader shall report a problem naming the place and the name. */
+            attribute '@Title' = "Requirement problems";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-DGN-001, REQ-DGN-003.";
+            attribute 'Parent' = "REQ-DGN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RDR-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-RDR-009:Parent:REQ-DGN-003' from 'REQ-RDR-009' to 'REQ-DGN-003';
+        dependency 'REQ-RDR-009:Verified by:TC-RDR-009' from 'REQ-RDR-009' to 'TC-RDR-009';
+        requirement def <'IF-006'> If006 {
+            doc /* The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order. */
+            attribute '@Title' = "Requirement model interface";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.";
+            attribute 'Parent' = "REQ-RDR-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IFC-006";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'IF-006:Parent:REQ-RDR-007' from 'IF-006' to 'REQ-RDR-007';
+        dependency 'IF-006:Verified by:TC-IFC-006' from 'IF-006' to 'TC-IFC-006';
         //| ## Assumptions
         //|
         //| none
@@ -157,5 +229,9 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
         //| | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
         //| | IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | TC-IFC-002 | Draft |
+        //| | REQ-RDR-007 | high | REQ-RQT-001 | Reader | – | – | TC-RDR-007 | Draft |
+        //| | REQ-RDR-008 | high | REQ-SYN-004 | Reader | – | – | TC-RDR-008 | Draft |
+        //| | REQ-RDR-009 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-009 | Draft |
+        //| | IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |
     }
 }

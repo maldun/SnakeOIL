@@ -7,8 +7,8 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005 |
-| 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008 |
+| 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011 |
+| 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
 
 ## Requirements
 
@@ -116,6 +116,58 @@
 - Status: Draft
 - History: –
 
+### REQ-LIB-009 – Requirement decorator
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the class decorator requirement with the parameter id for the requirements of a model.
+- Rationale: IF-001. Example: `@requirement(id="REQ-T-001") class TargetBelowLimit:`.
+- Parent: REQ-RQT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-009
+- Status: Draft
+- History: –
+
+### REQ-LIB-010 – Implication function
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the function implies(a, b) that is false only if a is true and b is false.
+- Rationale: REQ-SYN-008. The reader never runs it; the meaning is for type checkers and tests.
+- Parent: REQ-SYN-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-010
+- Status: Draft
+- History: –
+
+### REQ-LIB-011 – Always function
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the function always(p) that returns p.
+- Rationale: REQ-SYN-011. The temporal meaning is for the checkers of a later goal.
+- Parent: REQ-SYN-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-011
+- Status: Draft
+- History: –
+
+### REQ-LIB-012 – Requirements example type check
+- Level: high   Subject: LanguageLib
+- Group: Quality
+- Text: The LanguageLib shall let a model with requirement classes that uses only its names pass the strict type check without findings.
+- Rationale: FR-1 for requirements: constraints are checkable by the people's type checker.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-012
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -131,3 +183,7 @@ none
 | REQ-LIB-006 | high | REQ-REP-002 | LanguageLib | – | – | TC-LIB-006 | Draft |
 | REQ-LIB-007 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-007 | Draft |
 | REQ-LIB-008 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-008 | Draft |
+| REQ-LIB-009 | high | REQ-RQT-001 | LanguageLib | – | – | TC-LIB-009 | Draft |
+| REQ-LIB-010 | high | REQ-SYN-008 | LanguageLib | – | – | TC-LIB-010 | Draft |
+| REQ-LIB-011 | high | REQ-SYN-011 | LanguageLib | – | – | TC-LIB-011 | Draft |
+| REQ-LIB-012 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-012 | Draft |

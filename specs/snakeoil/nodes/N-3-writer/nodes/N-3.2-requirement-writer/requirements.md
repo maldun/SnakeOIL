@@ -1,0 +1,204 @@
+# Requirements: Requirement writer N-3.2 (node)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline-slice3
+
+<!-- Slice 3 of G-MVP.CORE (requirements translation). Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Requirement definitions | The requirement as SysML | REQ-RQW-001, REQ-RQW-002, REQ-RQW-003, REQ-RQW-004, REQ-RQW-005 |
+| 2 | Expressions | Writing constraint expressions | REQ-RQW-006, REQ-RQW-007, REQ-RQW-008, REQ-RQW-009, REQ-RQW-010, REQ-RQW-011 |
+| 3 | Prose | Prose and its warning | REQ-RQW-012, REQ-RQW-013 |
+
+## Requirements
+
+### REQ-RQW-001 – Requirement definition
+- Level: low   Subject: RequirementWriter
+- Group: Requirement definitions
+- Text: The RequirementWriter shall write each requirement as a SysML requirement definition with its id in angle brackets as its identifier and its class name.
+- Rationale: Example: `requirement def <'REQ-T-001'> TargetBelowLimit {`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-001
+- Status: Draft
+- History: –
+
+### REQ-RQW-002 – Subject
+- Level: low   Subject: RequirementWriter
+- Group: Requirement definitions
+- Text: The RequirementWriter shall write the subject of a requirement as a subject usage typed by the subject part.
+- Rationale: Example: `subject t : Thermostat;` where t is the name of the constraint parameter.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-002
+- Status: Draft
+- History: –
+
+### REQ-RQW-003 – Constraint block
+- Level: low   Subject: RequirementWriter
+- Group: Requirement definitions
+- Text: The RequirementWriter shall write the constraint of a requirement as a require constraint block.
+- Rationale: Example: `require constraint { t.target < t.limit }` on separate lines.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-003
+- Status: Draft
+- History: –
+
+### REQ-RQW-004 – Always marker
+- Level: low   Subject: RequirementWriter
+- Group: Requirement definitions
+- Text: Where the constraint is always(p), the RequirementWriter shall write the comment line // always above the constraint block and the expression p inside it.
+- Rationale: REQ-RQT-005: the pilot sees the plain expression; later checkers read the marker.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-004
+- Status: Draft
+- History: –
+
+### REQ-RQW-005 – Position and layout
+- Level: low   Subject: RequirementWriter
+- Group: Requirement definitions
+- Text: The RequirementWriter shall write the requirement definitions after the part definitions, in source order, separated by one blank line.
+- Rationale: Same layout rules as the structure writer (REQ-SWR-011).
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-005
+- Status: Draft
+- History: –
+
+### REQ-RQW-006 – Comparison and logic
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall write comparisons as in the source and and, or and not as and, or and not.
+- Rationale: Example: `not (a and b)`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-006
+- Status: Draft
+- History: –
+
+### REQ-RQW-007 – Arithmetic and negation
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall write +, -, * and / and the negation as in the source.
+- Rationale: Example: `(t.count + 1) * 2`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-007
+- Status: Draft
+- History: –
+
+### REQ-RQW-008 – Literals
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall write numbers as in the source, bool as true or false and str in double quotes.
+- Rationale: Same rules as the defaults of attributes (REQ-SWR-006).
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-008
+- Status: Draft
+- History: –
+
+### REQ-RQW-009 – Implication
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall write the implication of b by a as (a) implies (b).
+- Rationale: Pilot form confirmed in round 03: `implies`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-009
+- Status: Draft
+- History: –
+
+### REQ-RQW-010 – Parentheses
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall put parentheses so that the written expression has the same meaning as the source expression.
+- Rationale: Example: `not (a or b)` and `(x + 1) * 2` keep their grouping.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-010
+- Status: Draft
+- History: –
+
+### REQ-RQW-011 – Attribute paths
+- Level: low   Subject: RequirementWriter
+- Group: Expressions
+- Text: The RequirementWriter shall write an attribute path as the parameter name followed by the member names in lower camel case, separated by dots.
+- Rationale: Example: `t.maxSafe`, `t.sensor.limit`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-011
+- Status: Draft
+- History: –
+
+### REQ-RQW-012 – Prose as documentation
+- Level: low   Subject: RequirementWriter
+- Group: Prose
+- Text: The RequirementWriter shall write the prose of a requirement as a doc comment of the requirement definition.
+- Rationale: REQ-RQT-003. The comment end `*/` inside prose is escaped.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-012
+- Status: Draft
+- History: –
+
+### REQ-RQW-013 – Prose warning
+- Level: low   Subject: RequirementWriter
+- Group: Prose
+- Text: When a requirement has prose, the RequirementWriter shall report a warning that the prose is not verified.
+- Rationale: REQ-RQT-004. The warning names the requirement id.
+- Parent: REQ-WRT-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-013
+- Status: Draft
+- History: –
+
+## Assumptions
+
+none
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-RQW-001 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-001 | Draft |
+| REQ-RQW-002 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-002 | Draft |
+| REQ-RQW-003 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-003 | Draft |
+| REQ-RQW-004 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-004 | Draft |
+| REQ-RQW-005 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-005 | Draft |
+| REQ-RQW-006 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-006 | Draft |
+| REQ-RQW-007 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-007 | Draft |
+| REQ-RQW-008 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-008 | Draft |
+| REQ-RQW-009 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-009 | Draft |
+| REQ-RQW-010 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-010 | Draft |
+| REQ-RQW-011 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-011 | Draft |
+| REQ-RQW-012 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-012 | Draft |
+| REQ-RQW-013 | low | REQ-WRT-005 | RequirementWriter | – | – | TC-RQW-013 | Draft |

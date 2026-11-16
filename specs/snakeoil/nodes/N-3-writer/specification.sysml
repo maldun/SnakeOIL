@@ -12,7 +12,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003 |
+        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005 |
         //|
         //| ## Requirements
         //|
@@ -70,6 +70,42 @@ package Spec_snakeoil_nodes_N_3_writer {
         }
         dependency 'REQ-WRT-003:Parent:REQ-REF-005' from 'REQ-WRT-003' to 'REQ-REF-005';
         dependency 'REQ-WRT-003:Verified by:TC-WRT-003' from 'REQ-WRT-003' to 'TC-WRT-003';
+        requirement def <'REQ-WRT-004'> ReqWrt004 {
+            doc /* The Writer shall write the requirements of a model as SysML requirement definitions inside the package, after the parts. */
+            attribute '@Title' = "Requirement definitions";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-RQT-001, REQ-RQT-002.";
+            attribute 'Parent' = "REQ-RQT-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-WRT-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-WRT-004:Parent:REQ-RQT-002' from 'REQ-WRT-004' to 'REQ-RQT-002';
+        dependency 'REQ-WRT-004:Verified by:TC-WRT-004' from 'REQ-WRT-004' to 'TC-WRT-004';
+        requirement def <'REQ-WRT-005'> ReqWrt005 {
+            doc /* The Writer shall report a warning for the prose of every requirement. */
+            attribute '@Title' = "Prose warning";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-RQT-004.";
+            attribute 'Parent' = "REQ-RQT-004";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-WRT-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-WRT-005:Parent:REQ-RQT-004' from 'REQ-WRT-005' to 'REQ-RQT-004';
+        dependency 'REQ-WRT-005:Verified by:TC-WRT-005' from 'REQ-WRT-005' to 'TC-WRT-005';
         //| ## Assumptions
         //|
         //| none
@@ -80,5 +116,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| | REQ-WRT-001 | high | REQ-STR-001 | Writer | – | – | TC-WRT-001 | Draft |
         //| | REQ-WRT-002 | high | REQ-REP-001 | Writer | – | – | TC-WRT-002 | Draft |
         //| | REQ-WRT-003 | high | REQ-REF-005 | Writer | – | – | TC-WRT-003 | Draft |
+        //| | REQ-WRT-004 | high | REQ-RQT-002 | Writer | – | – | TC-WRT-004 | Draft |
+        //| | REQ-WRT-005 | high | REQ-RQT-004 | Writer | – | – | TC-WRT-005 | Draft |
     }
 }

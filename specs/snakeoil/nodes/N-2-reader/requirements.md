@@ -7,8 +7,8 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002 |
-| 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006 |
+| 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009 |
 
 ## Requirements
 
@@ -103,6 +103,58 @@
 - Status: Draft
 - History: –
 
+### REQ-RDR-007 – Requirement model
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall provide the requirements of a model as a requirement model.
+- Rationale: IF-006.
+- Parent: REQ-RQT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-007
+- Status: Draft
+- History: –
+
+### REQ-RDR-008 – Constraint expressions
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall provide the constraint of a requirement as an expression tree over attribute paths, literals, comparisons, logic, arithmetic, implication and always.
+- Rationale: IF-006. Subset decided by the owner 2026-11-16 (OQ-9): no locals, no ports, no calls except implies and always.
+- Parent: REQ-SYN-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-008
+- Status: Draft
+- History: –
+
+### REQ-RDR-009 – Requirement problems
+- Level: high   Subject: Reader
+- Group: Problems
+- Text: If a requirement or its constraint is wrong, then the Reader shall report a problem naming the place and the name.
+- Rationale: REQ-DGN-001, REQ-DGN-003.
+- Parent: REQ-DGN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-009
+- Status: Draft
+- History: –
+
+### IF-006 – Requirement model interface
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order.
+- Rationale: Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.
+- Parent: REQ-RDR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IFC-006
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -117,3 +169,7 @@ none
 | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
 | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
 | IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | TC-IFC-002 | Draft |
+| REQ-RDR-007 | high | REQ-RQT-001 | Reader | – | – | TC-RDR-007 | Draft |
+| REQ-RDR-008 | high | REQ-SYN-004 | Reader | – | – | TC-RDR-008 | Draft |
+| REQ-RDR-009 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-009 | Draft |
+| IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |
