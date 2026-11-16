@@ -57,3 +57,4 @@
 | REQ-REF-004 | requirement | 9cae8c988d58 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
 | REQ-REF-005 | requirement | fb38eb55bf33 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
 | REQ-REF-006 | requirement | 54b66976539d | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| ASM-001 | assumption | 507a7fa5da92 | Stefan Reiterer | 2026-11-16 | approved | confirmed 2026-11-16 |

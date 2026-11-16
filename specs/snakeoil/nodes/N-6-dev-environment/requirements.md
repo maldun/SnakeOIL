@@ -1,0 +1,138 @@
+# Requirements: Dev environment N-6 (node)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+
+<!-- Low-level requirements of node N-6. Refines the system-level requirements of specs/snakeoil/requirements.md. Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Container | Image with the toolchain | REQ-ENV-001, REQ-ENV-002, REQ-ENV-003 |
+| 2 | Virtual environment | Translator-only setup without Java | REQ-ENV-004 |
+| 3 | Check commands | One command per check | REQ-ENV-005, REQ-ENV-006, REQ-ENV-007 |
+| 4 | Environment problems | What the developer sees when something is missing | REQ-ENV-008 |
+
+## Requirements
+
+### REQ-ENV-001 – Container image
+- Level: high   Subject: DevEnvironment
+- Group: Container
+- Text: The DevEnvironment shall provide a container recipe whose image contains Python 3.12 and a Java 21 JDK.
+- Rationale: Round 03: the host has only a Java runtime; `javac` is in the JDK image.
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-001
+- Status: Draft
+- History: –
+
+### REQ-ENV-002 – Pinned tools
+- Level: high   Subject: DevEnvironment
+- Group: Container
+- Text: The DevEnvironment shall install the test, style and type tools at the versions fixed in the lock file.
+- Rationale: HR-004, DEP-2 to DEP-4: same versions everywhere (NFR-2).
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-002
+- Status: Draft
+- History: –
+
+### REQ-ENV-003 – Project mounted
+- Level: high   Subject: DevEnvironment
+- Group: Container
+- Text: The DevEnvironment shall run commands in the container on the project folder of the host.
+- Rationale: Developers edit on the host and run in the container; changes are visible at once.
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-003
+- Status: Draft
+- History: –
+
+### REQ-ENV-004 – Venv recipe
+- Level: high   Subject: DevEnvironment
+- Group: Virtual environment
+- Text: The DevEnvironment shall provide a recipe that creates a Python 3.12 virtual environment with the pinned tools.
+- Rationale: HR-004: the translator alone needs no Java.
+- Parent: REQ-REP-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-004
+- Status: Draft
+- History: –
+
+### REQ-ENV-005 – Test command
+- Level: high   Subject: DevEnvironment
+- Group: Check commands
+- Text: When the test command is run, the DevEnvironment shall run all tests and report their result with exit code 0 only if all pass.
+- Rationale: One command per check (REQ-REP-003).
+- Parent: REQ-REP-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-005
+- Status: Draft
+- History: –
+
+### REQ-ENV-006 – Style command
+- Level: high   Subject: DevEnvironment
+- Group: Check commands
+- Text: When the style command is run, the DevEnvironment shall run the style check on all project sources and fail on any finding.
+- Rationale: FR-1: PEP 8 checking.
+- Parent: REQ-REP-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-006
+- Status: Draft
+- History: –
+
+### REQ-ENV-007 – Type command
+- Level: high   Subject: DevEnvironment
+- Group: Check commands
+- Text: When the type command is run, the DevEnvironment shall run the type check on all project sources and fail on any finding.
+- Rationale: ASM-7: type hints must pass a checker.
+- Parent: REQ-REP-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-007
+- Status: Draft
+- History: –
+
+### REQ-ENV-008 – Missing engine
+- Level: high   Subject: DevEnvironment
+- Group: Environment problems
+- Text: If neither podman nor docker is found, then the DevEnvironment shall report that no container engine is installed and stop.
+- Rationale: A clear message, not a stack trace.
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-008
+- Status: Draft
+- History: –
+
+## Assumptions
+
+### ASM-002 – Container engine
+- Text: podman or docker is installed and can run containers without administrator rights.
+- Rationale: Read on the owner's machine 2026-11-16 (podman 5.7.1 rootless).
+- Status: Draft
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-ENV-001 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-001 | Draft |
+| REQ-ENV-002 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-002 | Draft |
+| REQ-ENV-003 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-003 | Draft |
+| REQ-ENV-004 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-004 | Draft |
+| REQ-ENV-005 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-005 | Draft |
+| REQ-ENV-006 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-006 | Draft |
+| REQ-ENV-007 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-007 | Draft |
+| REQ-ENV-008 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-008 | Draft |
