@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""The requirement writer: requirements as SysML requirement definitions (N-3.2).
+
+Expressions get parentheses only where the meaning needs them. Binding strength,
+loosest first, follows the KerML grammar: implies, or, and, equality (== !=),
+relational (< <= > >=), additive, multiplicative, unary. Python's `not` binds
+looser than a comparison, SysML's tighter, so `not (a == b)` keeps its parentheses.
+"""
+
+from snakeoil.diagnostics import Diagnostics, Problem
+from snakeoil.model import (
+    BinOp,
+    BoolOp,
+    Compare,
+    Const,
+    Expr,
+    Implies,
+    Neg,
+    Not,
+    Path,
+    RequirementDef,
+    RequirementModel,
+)
+from snakeoil.writer.names import literal, lower_camel, quote
+
+INDENT = "    "
+UNARY, ATOM = 9, 10
+
+
+def level(expression: Expr) -> int:
+    """How tightly the outermost operator of the expression binds."""
+    match expression:
+        case Implies():
+            return 1
+        case BoolOp(op="or"):
+            return 2
+        case BoolOp():
+            return 4
+        case Compare(op="==" | "!="):
+            return 5
+        case Compare():
+            return 6
+        case BinOp(op="+" | "-"):
+            return 7
+        case BinOp():
+            return 8
+        case Not() | Neg():
+            return UNARY
+        case Const(value=value) if (
+            isinstance(value, int | float) and not isinstance(value, bool) and value < 0
+        ):
+            return UNARY
+        case _:
+            return ATOM
+
+
+def wrap(
+    child: Expr, parent_level: int, *, right: bool, strict: bool, parameter: str
+) -> str:
+    """The child as text, in parentheses if the parent's operator needs them."""
+    text = render(child, parameter)
+    own = level(child)
+    if own < parent_level or (own == parent_level and (right or strict)):
+        return f"({text})"
+    return text
+
+
+def render(expression: Expr, parameter: str) -> str:
+    """The expression as SysML text."""
+    match expression:
+        case Const(value=value):
+            return literal(value)
+        case Path(names=names):
+            return ".".join(
+                [quote(lower_camel(parameter)), *[quote(lower_camel(n)) for n in names]]
+            )
+        case Compare(op=op, left=left, right=right):
+            here = level(expression)
+            parts = [
+                wrap(left, here, right=False, strict=False, parameter=parameter),
+                wrap(right, here, right=True, strict=False, parameter=parameter),
+            ]
+            return f"{parts[0]} {op} {parts[1]}"
+        case BinOp(op=op, left=left, right=right):
+            here = level(expression)
+            parts = [
+                wrap(left, here, right=False, strict=False, parameter=parameter),
+                wrap(right, here, right=True, strict=False, parameter=parameter),
+            ]
+            return f"{parts[0]} {op} {parts[1]}"
+        case BoolOp(op=op, operands=operands):
+            here = level(expression)
+            texts = [
+                wrap(item, here, right=index > 0, strict=False, parameter=parameter)
+                for index, item in enumerate(operands)
+            ]
+            return f" {op} ".join(texts)
+        case Implies(antecedent=antecedent, consequent=consequent):
+            here = level(expression)
+            first = wrap(
+                antecedent, here, right=False, strict=True, parameter=parameter
+            )
+            second = wrap(
+                consequent, here, right=True, strict=True, parameter=parameter
+            )
+            return f"{first} implies {second}"
+        case Not(operand=operand):
+            return f"not {wrap(operand, UNARY, right=True, strict=True, parameter=parameter)}"
+        case Neg(operand=operand):
+            return (
+                f"-{wrap(operand, UNARY, right=True, strict=True, parameter=parameter)}"
+            )
+    raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
+
+
+def prose_comment(prose: str) -> str:
+    """The prose on one line; a comment end inside it cannot end the comment."""
+    return " ".join(prose.split()).replace("*/", "* /")
+
+
+def requirement_block(requirement: RequirementDef) -> list[str]:
+    """The lines of one requirement definition."""
+    short = requirement.id.replace("\\", "\\\\").replace("'", "\\'")
+    lines = [f"{INDENT}requirement def <'{short}'> {quote(requirement.name)} {{"]
+    if requirement.prose:
+        lines.append(f"{INDENT * 2}doc /* {prose_comment(requirement.prose)} */")
+    subject = quote(lower_camel(requirement.parameter))
+    lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
+    if requirement.constraint is not None:
+        if requirement.always:
+            lines.append(f"{INDENT * 2}// always")
+        lines.append(f"{INDENT * 2}require constraint {{")
+        lines.append(
+            f"{INDENT * 3}{render(requirement.constraint, requirement.parameter)}"
+        )
+        lines.append(f"{INDENT * 2}}}")
+    lines.append(f"{INDENT}}}")
+    return lines
+
+
+def requirement_blocks(
+    model: RequirementModel, diagnostics: Diagnostics, file: str
+) -> list[list[str]]:
+    """All requirement definitions; every prose gets one warning (REQ-RQW-013)."""
+    blocks = []
+    for requirement in model.requirements:
+        if requirement.prose:
+            message = f"the prose of requirement '{requirement.id}' is not verified"
+            diagnostics.report(
+                Problem(file, requirement.line, 1, requirement.id, "warning", message)
+            )
+        blocks.append(requirement_block(requirement))
+    return blocks

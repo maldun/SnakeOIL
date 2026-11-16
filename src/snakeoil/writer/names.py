@@ -33,3 +33,13 @@ def quote(name: str) -> str:
         escaped = name.replace("\\", "\\\\").replace("'", "\\'")
         return f"'{escaped}'"
     return name
+
+
+def literal(value: float | str | bool) -> str:
+    """A default value as a SysML literal."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, str):
+        escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+        return f'"{escaped}"'
+    return repr(value)

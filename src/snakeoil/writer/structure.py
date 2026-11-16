@@ -20,7 +20,8 @@ from snakeoil.model import (
     StructureModel,
     UnitType,
 )
-from snakeoil.writer.names import lower_camel, quote, upper_camel
+from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
+from snakeoil.writer.requirements import requirement_blocks
 
 SCALAR_TYPES = {"int": "Integer", "float": "Real", "bool": "Boolean", "str": "String"}
 INDENT = "    "
@@ -29,16 +30,6 @@ INDENT = "    "
 def sysml_type(name: str) -> str:
     """int, float, bool and str become Integer, Real, Boolean and String."""
     return SCALAR_TYPES.get(name) or quote(name)
-
-
-def literal(value: float | str | bool) -> str:
-    """A default value as a SysML literal."""
-    if isinstance(value, bool):
-        return "true" if value else "false"
-    if isinstance(value, str):
-        escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-        return f'"{escaped}"'
-    return repr(value)
 
 
 def port_definition_name(part: PartDef, port: PortDecl | SignaturePort) -> str:
@@ -152,7 +143,7 @@ def write_structure(
     diagnostics: Diagnostics,
     requirements: RequirementModel | None = None,
 ) -> str:
-    """Write the model as SysML v2 text (requirements: stub, not written yet).
+    """Write the model as SysML v2 text (requirements are written after the parts).
 
     Reserved member names give warnings; names that collide give errors.
     """
@@ -164,6 +155,8 @@ def write_structure(
             if isinstance(member, PortDecl | SignaturePort):
                 blocks.append(port_definition(part, member))
         blocks.append(part_definition(part))
+    if requirements is not None:
+        blocks += requirement_blocks(requirements, diagnostics, f"{model.module}.pyio")
     package = quote(upper_camel(model.module))
     lines = [f"package {package} {{", f"{INDENT}private import ScalarValues::*;"]
     for block in blocks:
