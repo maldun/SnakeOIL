@@ -11,6 +11,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
 | T-06 | done | see git log | SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002 (run on the owner's machine, stage 3, 12 s with warm cache) | real runner, tools/Check.java, `__main__`, pins gain `kernel_zip` |
 | T-07 | done | see git log | TC-LIB-001 to TC-LIB-008 | vocabulary module; `attribute[T]` is a PEP 695 type alias, `Port[D, T]` a generic class, `port` marks a function with `__snakeoil_port__` |
+| T-08 | done | see git log | TC-DIA-001 to TC-DIA-007, TC-IFC-004 (stand-in and real) | `Problem` and `Diagnostics`; reserved names start and self (provisional, VAL-003) |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -50,6 +51,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| The text of the reserved-name warning: `the name 'start' is already used by the SysML libraries` | src/snakeoil/diagnostics.py | Fix the wording in REQ-DIA-006 or leave it free |
 | Slice 2 layout rules fixed by tests but in no requirement: unit types are written before parts; a part's port definitions come directly before the part; the out feature of a signature port is named `result` | planned for src/snakeoil/writer/ (T-11) | Add to REQ-SWR-008, 009 and 011 by amendment after slice 2 |
 | The reader ignores the body of a port function (the signature is the model) | planned for src/snakeoil/reader/ (T-09) | Add to REQ-SRD-006 |
 | The checked file is copied to a temporary folder; SysML files that import siblings cannot be checked yet | src/snakeoil/refcheck/runner.py | Add a requirement for multi-file models before the translator needs it |
