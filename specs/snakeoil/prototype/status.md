@@ -11,6 +11,7 @@ Demonstrator deployed at: none yet (paper sketch) · Last updated: round 02 upda
 | Container recipe and pins (N-6) | REQ-ENV-001, REQ-ENV-002 | real | T-01 | see git log | 2026-11-16 | Containerfile, tools/pins.toml |
 | Check one file (verdict, messages, exit codes) | REQ-CHK-001 to 005, 011 | real | T-03 | see git log | 2026-11-16 | runs against a fake runner; real pilot runner in T-06 |
 | Fetch the OMG examples | REQ-CHK-006 to 008 | real | T-04 | see git log | 2026-11-16 | fake downloader in tests; real network download tried in T-06 |
+| Corpus run | REQ-CHK-009, REQ-CHK-010 | real | T-05 | see git log | 2026-11-16 | fake runner in tests |
 | Reference check (pilot in podman) | FR-10, NFR-5 | mock | – | – | 2026-11-16 | Round 03 spike: `Check.java`, Flashlight accepted |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |

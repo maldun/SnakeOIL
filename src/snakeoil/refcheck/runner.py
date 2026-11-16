@@ -1,4 +1,5 @@
 """Running the pilot implementation (real runner follows with task T-06)."""
+
 from pathlib import Path
 from typing import Protocol
 

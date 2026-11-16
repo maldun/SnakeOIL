@@ -1,4 +1,5 @@
 """The pin file with the pilot and example releases (REQ-CHK-007, REQ-CHK-011)."""
+
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path

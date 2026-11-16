@@ -3,6 +3,7 @@
 The examples are EPL-2.0 and are never committed: they land in the untracked
 folder `third_party/omg-examples/<tag>/`.
 """
+
 import shutil
 import tarfile
 import tempfile
@@ -14,9 +15,7 @@ from typing import Protocol, TextIO
 from snakeoil.refcheck.errors import DownloadError
 from snakeoil.refcheck.pins import read_pins
 
-RELEASE_URL = (
-    "https://github.com/Systems-Modeling/SysML-v2-Release/archive/refs/tags/{tag}.tar.gz"
-)
+RELEASE_URL = "https://github.com/Systems-Modeling/SysML-v2-Release/archive/refs/tags/{tag}.tar.gz"
 FAILED = 2
 
 

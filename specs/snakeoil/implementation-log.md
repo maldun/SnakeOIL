@@ -8,6 +8,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-02 | partly done | see git log | TC-ENV-003, -004, -008 (5 of 11 test cases); TC-ENV-005, -006, -007 blocked by A-01 | `./dev` implemented; the six blocked cases fail because of a defect in the protected fake-tool helper |
 | T-03 | done | see git log | TC-CHK-001 to 005, TC-CHK-011 | `check` with transcript parser (tests/unit/test_report_parse.py, 4 new unit tests); real runner stays a stub until T-06 |
 | T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first, so a failed download changes nothing; extraction drops the archive's top folder and uses the `data` tar filter |
+| T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -31,6 +32,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| A file that fails (missing, pilot failure) is not counted as rejected; the summary adds `, N failed` only when N > 0; the corpus exit code follows the same rule as check (failure wins) | src/snakeoil/refcheck/corpus.py | Add to REQ-CHK-010 |
 | The examples are downloaded as the release tarball `archive/refs/tags/<tag>.tar.gz` of the SysML-v2-Release repository (not tried against the network yet) | src/snakeoil/refcheck/fetch.py | State the source URL pattern in REQ-CHK-006 or HR-002; verify in T-06 |
 | A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |
 | With several files, a failure wins over a rejection in the exit code | src/snakeoil/refcheck/cli.py | Add to REQ-CHK-004 (edge case already in the test spec for one file) |
