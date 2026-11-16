@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(tests/acceptance/**)", "Write(tests/acceptance/**)",
+      "Edit(tests/helpers/**)", "Write(tests/helpers/**)",
+      "Edit(tests/smoke/**)", "Write(tests/smoke/**)",
+      "Edit(tests/integration/**)", "Write(tests/integration/**)",
+      "Edit(specs/snakeoil/**/test-requirements.md)", "Write(specs/snakeoil/**/test-requirements.md)",
+      "Edit(stages.yaml)", "Write(stages.yaml)",
+      "Edit(specs/snakeoil/plausibility.yaml)", "Write(specs/snakeoil/plausibility.yaml)",
+      "Edit(specs/snakeoil/deferred.md)", "Write(specs/snakeoil/deferred.md)",
+      "Edit(specs/snakeoil/decomposition.yaml)", "Write(specs/snakeoil/decomposition.yaml)",
+      "Edit(.claude/**)", "Write(.claude/**)"
+    ]
+  }
+}

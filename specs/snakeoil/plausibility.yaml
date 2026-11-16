@@ -1,0 +1,234 @@
+plausibility:
+  hardware:
+    HW-owner: "owner machine: Linux 6.18, Python 3.12.15, podman 5.7.1 rootless, Java 21 runtime, network"
+  references:
+    REF-01:
+      quantity: "pilot run in rootless podman accepts Flashlight and rejects a broken file"
+      value: 1
+      unit: '1'
+      exact: true
+      kind: measured
+      basis: "round 03 spike: specs/snakeoil/prototype/rounds/03/prototype-report.md, Check.java run on 2026-11-16"
+      hardware: HW-owner
+      date: 2026-11-16
+  items:
+    REQ-ENV-001:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:3a357acd0313/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-002:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:b5f32c923283/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-003:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:18ddcaa78120/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-004:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:469f695c0974/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-005:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:3a20208b4b77/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-006:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:58bff285b42f/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-007:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:bdfd5c7abf16/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-ENV-008:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:a96220ed94ea/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-001:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:48cc12225527/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-002:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:da71e2aeaca9/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-003:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:322a0c9ec9a9/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-004:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:313b100ac3f9/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-005:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:5b6ee432855e/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-006:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:489ab646a786/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-007:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:08738c3fa7dd/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-008:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:270215ea3ad9/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-009:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:c7dd4677457a/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-010:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:2a8657d344bc/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    REQ-CHK-011:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:056e9dd4083e/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Round 03 ran the real pilot headless in rootless podman; this requirement needs nothing beyond that."
+    ASM-001:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:117a622052a9/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Python, podman and network were read on the owner's machine on 2026-11-16."
+    ASM-002:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:2ec9a694b7d1/REF-01=04ac190a
+      hardware: HW-owner
+      note: "podman 5.7.1 runs rootless on the owner's machine; the round-03 container run worked."
+    ASM-003:
+      rating: plausible
+      rated_by: "Stefan Reiterer"
+      rated: 2026-11-16
+      basis: [REF-01]
+      evidence_source: spike
+      source: "specs/snakeoil/prototype/rounds/03/prototype-report.md"
+      fingerprint: v2:5840fdcec30d/REF-01=04ac190a
+      hardware: HW-owner
+      note: "Release 2026-09.1 downloaded from its GitHub release page in round 03."
