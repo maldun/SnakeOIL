@@ -94,3 +94,20 @@
 | TR-GEN-001 | test requirement | 724c692b6f97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
 | TR-GEN-002 | test requirement | 978aedf210b2 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
 | TR-GEN-003 | test requirement | 9e64d25c5cf9 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-CHK-001 | check | 3b52f108a76d | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-002 | check | 62711bcf04ba | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-003 | check | 916b6a88eb41 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-004 | check | 3a2932e76bd2 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-005 | check | 4c17e1e72765 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-006 | check | c59dfa5d6359 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-007 | check | 0e6097468145 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-008 | check | 9dcf09933b99 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-009 | check | 16588e4a6363 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-010 | check | 9d1a4eb04650 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TC-CHK-011 | check | 94e053d40868 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| SMOKE-CHK-001 | check | 9261fafd65d8 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| SMOKE-CHK-002 | check | 4adee48d4c30 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TR-CHK-001 | test requirement | 7912b530dbd4 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TR-CHK-002 | test requirement | 43dbbc0c25cf | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TR-CHK-003 | test requirement | 1d4c7c0dad28 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| TR-CHK-004 | test requirement | 1d947e2b2b97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
