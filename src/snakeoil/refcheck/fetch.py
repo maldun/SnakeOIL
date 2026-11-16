@@ -33,7 +33,7 @@ class UrlDownloader:
     def download(self, url: str, dest: Path) -> None:
         try:
             with (
-                urllib.request.urlopen(url, timeout=120) as response,
+                urllib.request.urlopen(url, timeout=300) as response,
                 dest.open("wb") as target,
             ):
                 shutil.copyfileobj(response, target)

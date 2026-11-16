@@ -24,7 +24,7 @@ def main(
     out = stdout or sys.stdout
     project = root or Path.cwd()
     command, *arguments = argv
-    pilot = runner or ContainerRunner()
+    pilot = runner or ContainerRunner(project)
     if command == "check":
         pins = read_pins(project)
         codes = [check_file(Path(a), pilot, pins.pilot_tag, out) for a in arguments]

@@ -2,3 +2,4 @@
 # pilot transcripts (TR-CHK-002).
 pilot_tag = "2026-09.1"
 examples_tag = "2026-09.1"
+kernel_zip = "jupyter-sysml-kernel-0.63.1.zip"

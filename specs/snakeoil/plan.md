@@ -4,7 +4,7 @@
 
 ## Deployment and feedback (M51)
 - Environment for the current-state deployment: the owner's machine (rootless podman 5.7, Python 3.12, network for the first download).
-- Deploy command (works from any commit, never a release): `./dev image && ./dev exec python -m snakeoil.refcheck check <file.sysml>`   Early tasks: T-01 environment, T-02 deploy command (`./dev`).
+- Deploy command (works from any commit, never a release): `./dev image && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file.sysml>` (the checker runs on the host and starts the container itself)   Early tasks: T-01 environment, T-02 deploy command (`./dev`).
 - Refresh cadence: after every green task merge, by hand by the owner; record: specs/snakeoil/deployment/current-state.md
 - Feedback slices: **Slice 1 = T-01 to T-06** (run the pilot on any SysML file from the command line in the container). Covered: REQ-ENV-001 to 008, REQ-CHK-001 to 011. Not done yet: translator, requirements, behavior (slices 2 to 4).
 - Living prototype (M46): `specs/snakeoil/prototype/status.md`; first mock-up built in Explore (rounds 01 to 03); the demonstrator is the current-state deployment.

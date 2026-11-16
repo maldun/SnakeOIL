@@ -9,10 +9,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-03 | done | see git log | TC-CHK-001 to 005, TC-CHK-011 | `check` with transcript parser (tests/unit/test_report_parse.py, 4 new unit tests); real runner stays a stub until T-06 |
 | T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first, so a failed download changes nothing; extraction drops the archive's top folder and uses the `data` tar filter |
 | T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
+| T-06 | done | see git log | SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002 (run on the owner's machine, stage 3, 12 s with warm cache) | real runner, tools/Check.java, `__main__`, pins gain `kernel_zip` |
 
 ## Findings
 | Finding | Task | Covered by test |
 |---|---|---|
+| The plain `eclipse-temurin:21-jdk` tag moved to Ubuntu 26.04 (Python 3.14, no python3.12 packages); the image is pinned to `21-jdk-noble` | T-06 | TC-ENV-001 (names the JDK 21 base) and SMOKE-ENV-001 (python3.12 and javac 21 inside) |
+| The pilot rejects a relative library path in the container (URL-encodes it, then cannot open it); the runner passes an absolute /work path | T-06 | SMOKE-CHK-001, SMOKE-CHK-002 |
+| podman refuses `:Z` relabeling of /tmp itself and would relabel user folders; the runner copies the file into a fresh temporary folder and mounts that | T-06 | none yet: proposed in A-02 |
+| A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
@@ -24,6 +29,14 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: proposed
 - Approved by: pending (a named person; the change is made outside this session)
 
+### A-02: smoke check with a file directly in /tmp (REQ-CHK-001)
+- Found in: T-06
+- Problem: the SELinux relabeling failure for a file directly in /tmp is not covered by any protected check; it was found by hand.
+- Decision (proposed): add a variant of SMOKE-CHK-002 that writes the broken file directly into /tmp (and a scenario in test-spec.md, plus its test requirement).
+- Kind: amendment (new protected check)
+- Status: proposed
+- Approved by: pending
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
@@ -32,6 +45,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| The checked file is copied to a temporary folder; SysML files that import siblings cannot be checked yet | src/snakeoil/refcheck/runner.py | Add a requirement for multi-file models before the translator needs it |
+| The image name is `snakeoil-dev` and the engine is podman, else docker | dev, src/snakeoil/refcheck/runner.py | State in REQ-ENV-003 / REQ-CHK-001 |
 | A file that fails (missing, pilot failure) is not counted as rejected; the summary adds `, N failed` only when N > 0; the corpus exit code follows the same rule as check (failure wins) | src/snakeoil/refcheck/corpus.py | Add to REQ-CHK-010 |
 | The examples are downloaded as the release tarball `archive/refs/tags/<tag>.tar.gz` of the SysML-v2-Release repository (not tried against the network yet) | src/snakeoil/refcheck/fetch.py | State the source URL pattern in REQ-CHK-006 or HR-002; verify in T-06 |
 | A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |

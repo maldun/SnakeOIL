@@ -11,9 +11,14 @@ class Pins:
 
     pilot_tag: str
     examples_tag: str
+    kernel_zip: str = ""
 
 
 def read_pins(root: Path) -> Pins:
     """Read root/tools/pins.toml."""
     data = tomllib.loads((root / "tools" / "pins.toml").read_text())
-    return Pins(pilot_tag=data["pilot_tag"], examples_tag=data["examples_tag"])
+    return Pins(
+        pilot_tag=data["pilot_tag"],
+        examples_tag=data["examples_tag"],
+        kernel_zip=data.get("kernel_zip", ""),
+    )

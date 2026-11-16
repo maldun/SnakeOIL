@@ -1,6 +1,8 @@
 # SnakeOIL development image: Python 3.12 and a Java 21 JDK (REQ-ENV-001, REQ-ENV-002).
+# Ubuntu 24.04 (noble) is pinned on purpose: its system Python is 3.12; the plain
+# 21-jdk tag moved to a newer Ubuntu with Python 3.14.
 # The JDK is needed to compile and run the checker around the OMG pilot implementation.
-FROM docker.io/library/eclipse-temurin:21-jdk
+FROM docker.io/library/eclipse-temurin:21-jdk-noble
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3.12 python3.12-venv \

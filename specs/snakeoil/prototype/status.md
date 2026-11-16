@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: none yet (paper sketch) · Last updated: round 02 update, 2026-11-16
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-06, 2026-11-16
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Demonstrator deployed at: none yet (paper sketch) · Last updated: round 02 upda
 | Check one file (verdict, messages, exit codes) | REQ-CHK-001 to 005, 011 | real | T-03 | see git log | 2026-11-16 | runs against a fake runner; real pilot runner in T-06 |
 | Fetch the OMG examples | REQ-CHK-006 to 008 | real | T-04 | see git log | 2026-11-16 | fake downloader in tests; real network download tried in T-06 |
 | Corpus run | REQ-CHK-009, REQ-CHK-010 | real | T-05 | see git log | 2026-11-16 | fake runner in tests |
-| Reference check (pilot in podman) | FR-10, NFR-5 | mock | – | – | 2026-11-16 | Round 03 spike: `Check.java`, Flashlight accepted |
+| Reference check (pilot in podman) | FR-10, NFR-5, REQ-CHK-001 | real | T-06 | see git log | 2026-11-16 | real pilot in the container; Flashlight accepted, broken file rejected |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
