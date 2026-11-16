@@ -104,3 +104,4 @@ Greenfield; nothing to integrate. The repository holds `COPYING` (GPL v3 text), 
 | R-3: Pilot implementation may be hard to build or run headless in the container | Medium | RESOLVED 2026-11-16 (round 03): runs headless in rootless podman from the release jar; Flashlight accepted, broken file rejected |
 | OQ-7: Which pilot release tag to pin? | Low | Spike used 2026-09.1 (kernel 0.63.1); pin in T-01 |
 | OQ-8: Port signature form and entry/exit effects in SysML (ASM-6) | Medium | Same spike as R-4 |
+| OQ-9: Which Python constructs a constraint body may use (comparisons, and/or/not, implies, all/any, whitelist of calls) | Medium: REQ-SYN-004, REQ-RQT-002 | Decide in the requirement-reader node (N-2.2) requirements; owner |

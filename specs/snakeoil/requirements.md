@@ -51,7 +51,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Language syntax
 - Text: If an attribute, port or constraint parameter in a model has no type annotation, then the SnakeOILSystem shall report a problem naming it.
-- Rationale: Owner decision: type hints everywhere (round 02). Lets type checkers verify models (ASM-7).
+- Rationale: Owner decision: type hints everywhere (round 02). Lets type checkers verify models (ASM-7). The problem is an error, so no output is written (REQ-DGN-005).
 - Parent: FR-1, FR-13
 - Priority: Must
 - Verification method: Test
