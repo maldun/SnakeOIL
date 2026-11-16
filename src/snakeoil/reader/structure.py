@@ -5,6 +5,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 """
 
 import ast
+import math
 from pathlib import Path
 
 from snakeoil.diagnostics import Diagnostics, Problem
@@ -42,6 +43,8 @@ def _literal(node: ast.expr | None) -> tuple[bool, int | float | str | bool | No
     if node is None:
         return True, None
     if isinstance(node, ast.Constant) and isinstance(node.value, int | float | str):
+        if isinstance(node.value, float) and not math.isfinite(node.value):
+            return False, None
         return True, node.value
     if (
         isinstance(node, ast.UnaryOp)

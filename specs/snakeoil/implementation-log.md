@@ -16,6 +16,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-10 | done | see git log | TC-SRD-009 to TC-SRD-012, TC-RDR-003 to TC-RDR-006 | syntax errors, missing annotations, undefined types, unsupported constructs |
 | T-11 | done | see git log | TC-SWR-001 to TC-SWR-012, TC-WRT-001, TC-WRT-002 | `write_structure`; byte-identical to the golden file for the stand-in model of the example |
 | T-12 | done | see git log | TC-TRN-001 to TC-TRN-003; stage 3 on the owner's machine: TC-WRT-003, SMOKE-TRN-001 (all 6 smoke checks pass, 25 s) | `translate` and `python -m snakeoil`; real pilot accepts the translated example |
+| T-13 (A-03) | done | see git log | TC-SWR-013 (123 keywords), TC-SWR-014 (8 cases), TC-SWR-015, TC-SWR-016, TC-SRD-013 | quoting, camel case rule, collision errors, finite defaults; 239 fast tests and 7 stage-3 checks pass in my runs |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -59,6 +60,9 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| Part names and unit type names are written as they are (no camel case), only quoted if needed; a part named like a SysML keyword is quoted (`'state'`) | src/snakeoil/writer/structure.py | State in REQ-SWR-004 and REQ-SWR-010 |
+| The collision message names the source members as `Part.member`; a collision is reported once per pair, with the line of the second member | src/snakeoil/writer/structure.py | Fix the wording in REQ-SWR-015 |
+| Quoting is applied to every name the text writes, including type references and the names of generated port definitions | src/snakeoil/writer/names.py | State in REQ-SWR-013 |
 | The writer runs only if the model has no error, so reserved-name warnings (REQ-SWR-012) appear only for models without errors | src/snakeoil/translate.py | Decide whether reader and writer warnings should be combined (REQ-DGN-004, REQ-TRN-002) |
 | The command line is `python -m snakeoil translate MODEL [-o OUT]`; `-o` writes the file, otherwise the text goes to stdout; problems go to stderr | src/snakeoil/translate.py, __main__.py | State in REQ-TRN-001 |
 | An output file is overwritten without asking | src/snakeoil/translate.py | Decide in REQ-TRN-001 |
@@ -81,7 +85,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).
-- Slice 2 verified with findings (independent agent, specs/snakeoil/verification-report-slice2.md): F-1, F-2, F-3, F-4, F-12 fixed; F-5 and F-6 need new requirements (drafted for review); F-7 to F-11 open, owner decides.
+- Slice 2 verified with findings (independent agent, specs/snakeoil/verification-report-slice2.md): F-1, F-2, F-3, F-4, F-12 fixed; F-5, F-6 fixed by amendment A-03 (names are quoted, collisions are errors, infinite defaults are unsupported); F-7 to F-11 open, owner decides.
 - Slice 2 implemented (T-07 to T-12): 91 fast tests and 6 smoke checks pass in my own runs; not verified yet.
 - Verification of slice 1 (independent agent): verified with findings; F-1, F-2 and F-3 fixed; F-5 to F-9 and F-11 open, owner decides.
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.
