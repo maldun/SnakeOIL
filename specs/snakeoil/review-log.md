@@ -79,3 +79,18 @@
 | REQ-CHK-010 | requirement | 571f72a94982 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
 | REQ-CHK-011 | requirement | b70a987716af | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
 | ASM-003 | assumption | d19b2a2535f2 | Stefan Reiterer | 2026-11-16 | approved | slice 1 node requirements, 2026-11-16; commands via ./dev |
+| TC-ENV-001 | check | fe7eafbf4da5 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-002 | check | 3e7fe0c3f592 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-003 | check | d546a6154561 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-004 | check | 06f321204028 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-005 | check | e0613db6aebf | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-006 | check | a5071af4f516 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-007 | check | 87536bc5295a | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TC-ENV-008 | check | 8b490d83533e | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| SMOKE-ENV-001 | check | 6e59a2232640 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-ENV-001 | test requirement | c2c377e74cec | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-ENV-002 | test requirement | 730168ff4f68 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-ENV-003 | test requirement | 7bf9d7608b91 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-GEN-001 | test requirement | 724c692b6f97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-GEN-002 | test requirement | 978aedf210b2 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
+| TR-GEN-003 | test requirement | 9e64d25c5cf9 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-6, 2026-11-16 |
