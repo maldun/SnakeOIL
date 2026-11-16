@@ -67,7 +67,15 @@
 ## Frozen requirements
 | Requirement | Shared by | Reason |
 |---|---|---|
-| Syntax mapping of the language (FR-1, FR-2, FR-4) | CORE, SNAKE | Owner decision 2026-11-16: freeze the whole syntax mapping; changed only jointly |
+| REQ-SYN-001 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-002 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-003 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-004 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-005 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-006 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-007 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-008 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-009 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 
 ## Agreement
 | Subgoal | Agreed by | Date |

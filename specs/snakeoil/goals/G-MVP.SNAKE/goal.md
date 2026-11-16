@@ -14,7 +14,7 @@
 | ID | Expected outcome | Derived from |
 |---|---|---|
 | OC-1 | As G-MVP OC-4 | OC-4 (parent) |
-| OC-2 | As G-MVP OC-3 (formal part, prose warning) on the Snake requirement | OC-3 (parent) |
+| OC-2 | Given the Snake wall-collision requirement with formal and prose parts, when translated with the CORE translator, then OC-3 of the parent holds for it | OC-3 (parent) |
 
 ## Dependencies and bounds
 | Item | Real or stand-in | Note |
@@ -30,12 +30,12 @@
 ## Scope
 | Item | In/Out | Reason |
 |---|---|---|
-| FR-3 | in | Snake structure |
-| FR-4 | in | wall-collision requirement |
+| FR-3 | out | structure translation is G-MVP.CORE; SNAKE uses it |
+| FR-4 | out | requirement translation is G-MVP.CORE; SNAKE uses it |
 | FR-5 | in | states, transitions, guards |
 | FR-11 | in | game model only |
-| FR-13 | in | diagnostics for behavior constructs |
-| NFR-3 | in | unsupported constructs reported |
+| FR-13 | out | diagnostics are G-MVP.CORE |
+| NFR-3 | out | robustness is G-MVP.CORE |
 | FR-1 | out | provided by G-MVP.CORE |
 | FR-2 | out | provided by G-MVP.CORE |
 | FR-10 | out | provided by G-MVP.CORE |

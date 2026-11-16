@@ -15,7 +15,7 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
 
 ## Requirements
 
@@ -587,16 +587,29 @@
 - Status: Draft
 - History: –
 
-### REQ-REF-005 – Model output acceptance
+### REQ-REF-005 – Thermostat output acceptance
 - Level: top   Subject: SnakeOILSystem
 - Group: Reference check
-- Text: The SysML output of the thermostat and Snake example models shall be accepted by the pilot implementation.
-- Rationale: OC-4 and OC-1: shipped original example and Snake.
-- Parent: FR-2, FR-11, NFR-5
+- Text: The SnakeOILSystem shall produce, from the thermostat example model, SysML accepted by the pilot implementation.
+- Rationale: OC-1: the shipped original example (route B).
+- Parent: FR-2, NFR-5
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REF-005
+- Status: Draft
+- History: –
+
+### REQ-REF-006 – Snake output acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the Snake example model, SysML accepted by the pilot implementation.
+- Rationale: OC-4: the Snake model.
+- Parent: FR-5, FR-11
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-006
 - Status: Draft
 - History: –
 
@@ -653,7 +666,8 @@
 | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
 | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |
 | REQ-REF-004 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-004 | Draft |
-| REQ-REF-005 | top | FR-2, FR-11, NFR-5 | SnakeOILSystem | – | – | TC-REF-005 | Draft |
+| REQ-REF-005 | top | FR-2, NFR-5 | SnakeOILSystem | – | – | TC-REF-005 | Draft |
+| REQ-REF-006 | top | FR-5, FR-11 | SnakeOILSystem | – | – | TC-REF-006 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
