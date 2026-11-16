@@ -47,3 +47,13 @@
 | REQ-DGN-003 | requirement | 1bda30bc928f | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
 | REQ-DGN-004 | requirement | 4a01fe467eda | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
 | REQ-DGN-005 | requirement | ce1322d0e811 | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-REP-001 | requirement | 37a145014b82 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REP-002 | requirement | 44f9c74f99b5 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REP-003 | requirement | ecb9442b062e | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REP-004 | requirement | 64d74354999b | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-001 | requirement | f52a819b80d9 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-002 | requirement | 7783aa250a32 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-003 | requirement | 511d598c739f | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-004 | requirement | 9cae8c988d58 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-005 | requirement | fb38eb55bf33 | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |
+| REQ-REF-006 | requirement | 54b66976539d | Stefan Reiterer | 2026-11-16 | approved | batches 8-9, 2026-11-16 |

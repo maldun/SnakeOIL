@@ -516,7 +516,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Reproducibility and environment
 - Text: When the same model is translated twice, the SnakeOILSystem shall write byte-identical output.
-- Rationale: NFR-2. No timestamps, no random order, no machine names in the output.
+- Rationale: NFR-2, also across machines and Python patch versions: no timestamps, paths, host names or hash-order dependence in the output; line endings are always LF.
 - Parent: NFR-2
 - Priority: Must
 - Verification method: Test
@@ -607,7 +607,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Reference check
 - Text: The SnakeOILSystem shall produce, from the Flashlight example written in the language, SysML accepted by the pilot implementation.
-- Rationale: OC-1 of G-MVP: Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample); the five are chosen in the test spec.
+- Rationale: OC-1 of G-MVP: Flashlight plus six further OMG examples (training lessons 01 to 05, RequirementDerivationExample); the corpus run is REQ-REF-003. The language versions of OMG examples are ports of EPL-2.0 models and stay in the untracked example folder, never in the repository (owner decision 2026-11-16).
 - Parent: FR-10, FR-2
 - Priority: Must
 - Verification method: Test

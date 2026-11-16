@@ -1,0 +1,6 @@
+# Fetched OMG examples and their language ports (EPL-2.0), never committed
+/third_party/
+# Editor swap files
+*.kate-swp
+__pycache__/
+.venv/
