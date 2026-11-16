@@ -1,0 +1,659 @@
+# Requirements: SnakeOIL (system level, N-0)
+
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+
+<!-- System-level requirements of the G-MVP scope. Children refine them (decomposition.yaml). Draft of 2026-11-16. -->
+
+## Groups
+| Order | Group | What it covers | Requirements |
+|---|---|---|---|
+| 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
+| 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-008, REQ-SYN-009 |
+| 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
+| 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
+| 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
+| 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
+| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
+| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005 |
+
+## Requirements
+
+### REQ-SYN-001 – Valid Python source
+- Level: top   Subject: SnakeOILSystem
+- Group: Language syntax
+- Text: The SnakeOILSystem shall accept a model file only if the file is valid Python 3.12 source.
+- Rationale: Editors and style checkers must work unchanged (FR-1). Exceptions are allowed only once a preparser is in use (DR-6); none in G-MVP.
+- Parent: FR-1, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-001
+- Status: Draft
+- History: –
+
+### REQ-SYN-002 – No execution of model code
+- Level: top   Subject: SnakeOILSystem
+- Group: Language syntax
+- Text: The SnakeOILSystem shall read a model file without executing any code in it.
+- Rationale: Safe for untrusted models and identical results everywhere (DR-5, NFR-2, NFR-7). Example: a model containing `open('/etc/passwd')` at top level is read, not run.
+- Parent: HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-002
+- Status: Draft
+- History: –
+
+### REQ-SYN-003 – Type annotation on every feature
+- Level: top   Subject: SnakeOILSystem
+- Group: Language syntax
+- Text: If an attribute, port or constraint parameter in a model has no type annotation, then the SnakeOILSystem shall report a problem naming it.
+- Rationale: Owner decision: type hints everywhere (round 02). Lets type checkers verify models (ASM-7).
+- Parent: FR-1, FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-003
+- Status: Draft
+- History: –
+
+### REQ-SYN-004 – Constraints as functions
+- Level: top   Subject: SnakeOILSystem
+- Group: Language syntax
+- Text: The SnakeOILSystem shall read the formal part of a requirement from a function that returns a boolean value.
+- Rationale: Owner decision OQ-3: functions, lambda for one-liners; strings are not used.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-004
+- Status: Draft
+- History: –
+
+### REQ-SYN-005 – Lambda as one-liner constraint
+- Level: top   Subject: SnakeOILSystem
+- Group: Language syntax
+- Text: The SnakeOILSystem shall accept a lambda expression wherever a constraint function with a single return expression is accepted.
+- Rationale: Owner decision OQ-3; Example: `lambda t: t.speed < 50` equals `def c(t): return t.speed < 50`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-005
+- Status: Draft
+- History: –
+
+### REQ-SYN-006 – State machine as class
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read a state machine from a class derived from StateMachine whose nested classes derived from State are its states.
+- Rationale: Owner decision: inheritance and decorators in the style of contextlib (ASM-4).
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-006
+- Status: Draft
+- History: –
+
+### REQ-SYN-007 – Two port forms
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read a port either from a declaration `Port[direction, type]` or from a decorated function whose parameters are inputs and whose return type is the output.
+- Rationale: ASM-6: the declarative form for one direction, the signature form for several items.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-007
+- Status: Draft
+- History: –
+
+### REQ-SYN-008 – Implication and temporal helpers
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read `implies(a, b)` as logical implication and `always(p)` as a property that holds in every state.
+- Rationale: ASM-8: `and`, `or`, `not` stay plain Python; `always` has no plain SysML expression (documentation form).
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-008
+- Status: Draft
+- History: –
+
+### REQ-SYN-009 – Unit types
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read a named type such as Celsius as a unit type of its base type.
+- Rationale: ASM-7: a unit type keeps the unit in the SysML result instead of a bare Real.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-009
+- Status: Draft
+- History: –
+
+### REQ-STR-001 – SysML package
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: When a model is translated, the SnakeOILSystem shall write one SysML package named after the model module.
+- Rationale: Gives the result a namespace the pilot can load.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-001
+- Status: Draft
+- History: –
+
+### REQ-STR-002 – Scalar library import
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall begin every package with the import of the SysML scalar value library.
+- Rationale: Found in round 03: Integer, Real, Boolean and String fail to resolve without `private import ScalarValues::*;`.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-002
+- Status: Draft
+- History: –
+
+### REQ-STR-003 – Scalar type mapping
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall map the types int, float, bool and str to the SysML types Integer, Real, Boolean and String.
+- Rationale: Round 03: these four names are accepted by the pilot.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-003
+- Status: Draft
+- History: –
+
+### REQ-STR-004 – Part definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write each class derived from Part as a SysML part definition of the same name.
+- Rationale: Example: `class Heater(Part)` gives `part def Heater`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-004
+- Status: Draft
+- History: –
+
+### REQ-STR-005 – Part-typed members
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write a member typed by a Part class as a SysML part usage.
+- Rationale: Round 03: a part-typed member declared as attribute is rejected.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-005
+- Status: Draft
+- History: –
+
+### REQ-STR-006 – Attributes
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write each member typed by a scalar or unit type as a SysML attribute usage.
+- Rationale: Example: `max_safe: attribute[Celsius]` gives `attribute maxSafe : Celsius`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-006
+- Status: Draft
+- History: –
+
+### REQ-STR-007 – Names in SysML style
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write member names in lower camel case and type names unchanged.
+- Rationale: Python snake_case becomes SysML lowerCamelCase: `max_safe` gives `maxSafe`. Keeps PEP 8 in the model and SysML conventions in the output.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-007
+- Status: Draft
+- History: –
+
+### REQ-STR-008 – Declarative ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Port and unit translation
+- Text: The SnakeOILSystem shall write a declarative port as a SysML port definition with one directed feature, plus a port usage typed by it.
+- Rationale: Round 03: a port must be typed by a port definition.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-008
+- Status: Draft
+- History: –
+
+### REQ-STR-009 – Signature ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Port and unit translation
+- Text: The SnakeOILSystem shall write a signature port as a SysML port definition with an in feature per parameter and an out feature for the return value.
+- Rationale: ASM-6 confirmed by the pilot in round 03.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-009
+- Status: Draft
+- History: –
+
+### REQ-STR-010 – Unit type definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Port and unit translation
+- Text: The SnakeOILSystem shall write each unit type as a SysML attribute definition that specializes its base type.
+- Rationale: Example: `attribute def Celsius :> Real;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-STR-010
+- Status: Draft
+- History: –
+
+### REQ-RQT-001 – Requirement definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement translation
+- Text: The SnakeOILSystem shall write each class decorated as Requirement as a SysML requirement definition with the given subject.
+- Rationale: Example: `@Requirement(id=...) class NeverOverheat` with `subject = Thermostat`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-RQT-001
+- Status: Draft
+- History: –
+
+### REQ-RQT-002 – Constraint translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement translation
+- Text: The SnakeOILSystem shall write the constraint function of a requirement as a SysML require constraint with the same logical meaning.
+- Rationale: Comparisons, `and`, `or`, `not`, `implies` are translated; calls outside the whitelist are reported (REQ-DGN-003).
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-RQT-002
+- Status: Draft
+- History: –
+
+### REQ-RQT-003 – Prose as documentation
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement translation
+- Text: The SnakeOILSystem shall write the docstring of a requirement as documentation of the SysML requirement.
+- Rationale: Prose is allowed but not verifiable (FR-4).
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-RQT-003
+- Status: Draft
+- History: –
+
+### REQ-RQT-004 – Unverified prose warning
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement translation
+- Text: When a requirement has prose documentation, the SnakeOILSystem shall warn that the prose is not verified.
+- Rationale: Owner decision: prose carries a warning (Concept, 4).
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-RQT-004
+- Status: Draft
+- History: –
+
+### REQ-RQT-005 – Temporal wrapper
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement translation
+- Text: Where a constraint uses always, the SnakeOILSystem shall write the wrapped expression and mark the always property in a comment.
+- Rationale: SysML has no plain expression for always; checkers read the comment (carried form open until G-CHECK).
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-RQT-005
+- Status: Draft
+- History: –
+
+### REQ-BEH-001 – State definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall write each StateMachine class as a SysML state definition and each nested State class as a state of it.
+- Rationale: Example: `class GameFlow(StateMachine)` gives `state def GameFlow`.
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-001
+- Status: Draft
+- History: –
+
+### REQ-BEH-002 – Initial state
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall write the state marked initial as the target of the entry transition of the state definition.
+- Rationale: Round 03: `entry; then idle;` accepted.
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-002
+- Status: Draft
+- History: –
+
+### REQ-BEH-003 – Entry and exit actions
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall write __enter__ and __exit__ of a state as its entry and exit actions.
+- Rationale: Owner decision: dunder methods as entry/exit (round 01).
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-003
+- Status: Draft
+- History: –
+
+### REQ-BEH-004 – Transitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall write each function decorated as transition as a SysML transition from its source state to its target state.
+- Rationale: Round 03: `transition t first a if cond then b;` accepted.
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-004
+- Status: Draft
+- History: –
+
+### REQ-BEH-005 – Guard translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall write the trigger or guard of a transition as the SysML condition of that transition.
+- Rationale: Guards are functions or lambdas (REQ-SYN-004).
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-005
+- Status: Draft
+- History: –
+
+### REQ-BEH-006 – Guard variables
+- Level: top   Subject: SnakeOILSystem
+- Group: Behavior translation
+- Text: The SnakeOILSystem shall declare every variable used by a guard as a feature of the SysML state definition.
+- Rationale: Round 03: undeclared guard variables are rejected.
+- Parent: FR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-BEH-006
+- Status: Draft
+- History: –
+
+### REQ-DGN-001 – Message with place and name
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a model is wrong, then the SnakeOILSystem shall report the file, the line and the name of the offending element.
+- Rationale: FR-13 outcome: file, line and name of the undefined type.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-001
+- Status: Draft
+- History: –
+
+### REQ-DGN-002 – Undefined types
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a model uses a type that no import or definition provides, then the SnakeOILSystem shall report the undefined type.
+- Rationale: AC-2 of the top-level spec.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-002
+- Status: Draft
+- History: –
+
+### REQ-DGN-003 – Unsupported constructs
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a model uses a construct outside the supported subset, then the SnakeOILSystem shall report it as unsupported.
+- Rationale: NFR-3: never present a partial result as complete.
+- Parent: NFR-3, FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-003
+- Status: Draft
+- History: –
+
+### REQ-DGN-004 – Reserved names
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a name in a model equals a name inherited from the SysML libraries, then the SnakeOILSystem shall report a reserved-name problem.
+- Rationale: Round 03: `start` clashed with an inherited state member (warning).
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-004
+- Status: Draft
+- History: –
+
+### REQ-DGN-005 – No output on error
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a model has a problem of kind error, then the SnakeOILSystem shall write no SysML output.
+- Rationale: NFR-3 and AC-2: no output that looks valid.
+- Parent: NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-005
+- Status: Draft
+- History: –
+
+### REQ-REP-001 – Identical output
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: When the same model is translated twice, the SnakeOILSystem shall write byte-identical output.
+- Rationale: NFR-2. No timestamps, no random order, no machine names in the output.
+- Parent: NFR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REP-001
+- Status: Draft
+- History: –
+
+### REQ-REP-002 – Offline operation
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall translate a model without network access.
+- Rationale: NFR-7; installation may need the network, translation never.
+- Parent: NFR-7
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REP-002
+- Status: Draft
+- History: –
+
+### REQ-REP-003 – One command per check
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall provide one command each for the tests, the style check and the type check.
+- Rationale: HR-004; one command per check, in the container and in a venv.
+- Parent: HR-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REP-003
+- Status: Draft
+- History: –
+
+### REQ-REP-004 – Container recipe
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall provide a container recipe that installs Python 3.12, a Java 21 JDK and the pinned tools.
+- Rationale: HR-004, DR-4.
+- Parent: HR-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REP-004
+- Status: Draft
+- History: –
+
+### REQ-REF-001 – Run the pilot
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: When a SysML file is checked, the SnakeOILSystem shall run the OMG pilot implementation on the file and report accepted or rejected with the pilot's messages.
+- Rationale: HR-002; round 03 shows the pilot runs headless in a container.
+- Parent: HR-002, FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-001
+- Status: Draft
+- History: –
+
+### REQ-REF-002 – Fetch the examples
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall provide a script that downloads the OMG example models into an untracked folder.
+- Rationale: Owner decision: EPL-2.0 examples are never committed (OQ-1).
+- Parent: FR-10, HR-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-002
+- Status: Draft
+- History: –
+
+### REQ-REF-003 – Example corpus run
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: When the example corpus is checked, the SnakeOILSystem shall report accepted or rejected per example file.
+- Rationale: FR-10 outcome: the accepted share per example is reported.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-003
+- Status: Draft
+- History: –
+
+### REQ-REF-004 – Flashlight acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the Flashlight example written in the language, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP: Flashlight plus five more OMG examples; the five are chosen in the test spec.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-004
+- Status: Draft
+- History: –
+
+### REQ-REF-005 – Model output acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SysML output of the thermostat and Snake example models shall be accepted by the pilot implementation.
+- Rationale: OC-4 and OC-1: shipped original example and Snake.
+- Parent: FR-2, FR-11, NFR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REF-005
+- Status: Draft
+- History: –
+
+## Assumptions
+
+### ASM-001 – Toolchain on the owner's machine
+- Text: Python 3.12.15, podman 5.7.1 (rootless) and network access for installation are available.
+- Rationale: Read on 2026-11-16; validation re-checks it.
+- Status: Draft
+
+## Traceability
+| Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-SYN-001 | top | FR-1, HR-001 | SnakeOILSystem | – | – | TC-SYN-001 | Draft |
+| REQ-SYN-002 | top | HR-001 | SnakeOILSystem | – | – | TC-SYN-002 | Draft |
+| REQ-SYN-003 | top | FR-1, FR-13 | SnakeOILSystem | – | – | TC-SYN-003 | Draft |
+| REQ-SYN-004 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-004 | Draft |
+| REQ-SYN-005 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-005 | Draft |
+| REQ-SYN-006 | top | FR-5 | SnakeOILSystem | – | – | TC-SYN-006 | Draft |
+| REQ-SYN-007 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-007 | Draft |
+| REQ-SYN-008 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-008 | Draft |
+| REQ-SYN-009 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-009 | Draft |
+| REQ-STR-001 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-001 | Draft |
+| REQ-STR-002 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-002 | Draft |
+| REQ-STR-003 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-003 | Draft |
+| REQ-STR-004 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-004 | Draft |
+| REQ-STR-005 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-005 | Draft |
+| REQ-STR-006 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-006 | Draft |
+| REQ-STR-007 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-007 | Draft |
+| REQ-STR-008 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-008 | Draft |
+| REQ-STR-009 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-009 | Draft |
+| REQ-STR-010 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-010 | Draft |
+| REQ-RQT-001 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-001 | Draft |
+| REQ-RQT-002 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-002 | Draft |
+| REQ-RQT-003 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-003 | Draft |
+| REQ-RQT-004 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-004 | Draft |
+| REQ-RQT-005 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-005 | Draft |
+| REQ-BEH-001 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-001 | Draft |
+| REQ-BEH-002 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-002 | Draft |
+| REQ-BEH-003 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-003 | Draft |
+| REQ-BEH-004 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-004 | Draft |
+| REQ-BEH-005 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-005 | Draft |
+| REQ-BEH-006 | top | FR-5 | SnakeOILSystem | – | – | TC-BEH-006 | Draft |
+| REQ-DGN-001 | top | FR-13 | SnakeOILSystem | – | – | TC-DGN-001 | Draft |
+| REQ-DGN-002 | top | FR-13 | SnakeOILSystem | – | – | TC-DGN-002 | Draft |
+| REQ-DGN-003 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-003 | Draft |
+| REQ-DGN-004 | top | FR-13 | SnakeOILSystem | – | – | TC-DGN-004 | Draft |
+| REQ-DGN-005 | top | NFR-3 | SnakeOILSystem | – | – | TC-DGN-005 | Draft |
+| REQ-REP-001 | top | NFR-2 | SnakeOILSystem | – | – | TC-REP-001 | Draft |
+| REQ-REP-002 | top | NFR-7 | SnakeOILSystem | – | – | TC-REP-002 | Draft |
+| REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
+| REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
+| REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
+| REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
+| REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |
+| REQ-REF-004 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-004 | Draft |
+| REQ-REF-005 | top | FR-2, FR-11, NFR-5 | SnakeOILSystem | – | – | TC-REF-005 | Draft |
+
+## Won't (this time)
+- Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

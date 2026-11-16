@@ -1,4 +1,5 @@
 # The one record of the SnakeOIL product tree (draft, proposed 2026-11-16, not yet approved).
+# Tree approved by Stefan Reiterer on 2026-11-16 ("this splitting looks sound"); the decomp-baseline tag is set by the owner.
 # Integration order chosen by the owner for MVP speed (reasons on the steps).
 decomposition:
   system: snakeoil
