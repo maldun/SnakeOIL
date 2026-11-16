@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-06, 2026-11-16
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-12, 2026-11-16
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Structure reader (N-2, N-2.1) | REQ-SRD-001 to 008, IF-002, REQ-RDR-001, 002 | real | T-09 | see git log | 2026-11-16 | reads the example into parts, ports, unit types; problems follow in T-10 |
 | Reader problems (N-2, N-2.1) | REQ-SRD-009 to 012, REQ-RDR-003 to 006 | real | T-10 | see git log | 2026-11-16 | wrong models give messages with place and name |
 | Structure writer (N-3, N-3.1) | REQ-SWR-001 to 012, REQ-WRT-001, 002 | real | T-11 | see git log | 2026-11-16 | writes SysML equal to the golden file from the stand-in model |
-| Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
+| Translate command (structure) | REQ-TRN-001 to 003, REQ-WRT-003, FR-2 | real | T-12 | see git log | 2026-11-16 | the example translates and the real pilot accepts it; requirements and behavior follow in slices 3 and 4 |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.
