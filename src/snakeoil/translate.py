@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import TextIO
 
 from snakeoil.diagnostics import Diagnostics
-from snakeoil.reader import read_model
+from snakeoil.reader import read_requirements, read_source
 from snakeoil.writer import write_structure
 
 USAGE = "usage: python -m snakeoil translate MODEL.pyio [-o OUT.sysml]"
@@ -49,8 +49,14 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
         return FAILED
     diagnostics = Diagnostics()
     try:
-        model = read_model(path, diagnostics)
-        text = "" if diagnostics.has_errors else write_structure(model, diagnostics)
+        source = path.read_text(encoding="utf-8-sig")
+        model = read_source(source, str(path), diagnostics)
+        requirements = read_requirements(source, str(path), model, diagnostics)
+        text = (
+            ""
+            if diagnostics.has_errors
+            else write_structure(model, diagnostics, requirements)
+        )
     except UnicodeDecodeError as error:
         print(
             f"cannot read {path}: the file is not valid UTF-8 ({error.reason})",

@@ -20,6 +20,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-14 | done | see git log | TC-LIB-009 to TC-LIB-012 | `requirement`, `implies`, `always`; the example with requirements passes strict mypy |
 | T-15, T-16 | done (one commit) | see git log | TC-RQR-001 to TC-RQR-016, TC-RDR-007 to TC-RDR-009, TC-IFC-006 (stand-in and reader) | requirement reader; the class-form tests already need the expression translation, so both tasks are one commit |
 | T-17 | done | see git log | TC-RQW-001 to TC-RQW-013, TC-WRT-004, TC-WRT-005 | requirement writer with minimal parentheses by KerML precedence; the example equals the golden file byte for byte |
+| T-18 | done | see git log | TC-RQT-001 to TC-RQT-005, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011; stage 3: SMOKE-RQT-001 (all 8 stage-3 checks pass, 58 s) | `translate` reads structure and requirements and writes both; the real pilot accepts the example with requirements |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -90,6 +91,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).
+- Slice 3 implemented (T-14 to T-18): 322 fast tests and 8 stage-3 checks pass in my own runs; not verified yet; plausibility ratings of slices 2 and 3 are due after this first run.
 - Slice 2 verified with findings (independent agent, specs/snakeoil/verification-report-slice2.md): F-1, F-2, F-3, F-4, F-12 fixed; F-5, F-6 fixed by amendment A-03 (names are quoted, collisions are errors, infinite defaults are unsupported); F-7 to F-11 open, owner decides.
 - Slice 2 implemented (T-07 to T-12): 91 fast tests and 6 smoke checks pass in my own runs; not verified yet.
 - Verification of slice 1 (independent agent): verified with findings; F-1, F-2 and F-3 fixed; F-5 to F-9 and F-11 open, owner decides.

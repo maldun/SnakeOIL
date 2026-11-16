@@ -21,6 +21,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Structure writer (N-3, N-3.1) | REQ-SWR-001 to 012, REQ-WRT-001, 002 | real | T-11 | see git log | 2026-11-16 | writes SysML equal to the golden file from the stand-in model |
 | Names in the SysML text (A-03) | REQ-SWR-013 to 015, REQ-SRD-013 | real | T-13 | see git log | 2026-11-16 | keywords, odd names and package names are quoted; collisions are errors |
 | Requirement vocabulary and reader (N-1, N-2.2) | REQ-LIB-009 to 012, REQ-RQR-001 to 016, REQ-RDR-007 to 009, IF-006 | real | T-14, T-15, T-16 | see git log | 2026-11-17 | requirement classes and constraints read into expression trees; writer follows in T-17 |
+| Requirement writer and translate with requirements (N-3.2) | REQ-RQW-001 to 013, REQ-WRT-004, 005, REQ-RQT-001 to 005, REQ-SYN-004, 005, 008, 011 | real | T-17, T-18 | see git log | 2026-11-17 | the example with requirements translates; the real pilot accepts it |
 | Translate command (structure) | REQ-TRN-001 to 003, REQ-WRT-003, FR-2 | real | T-12 | see git log | 2026-11-16 | the example translates and the real pilot accepts it; requirements and behavior follow in slices 3 and 4 |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
