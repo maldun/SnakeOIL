@@ -10,6 +10,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first and unpacks into a staging folder; the target is touched only after the whole archive was read (F-3); extraction drops the archive's top folder and uses the `data` tar filter |
 | T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
 | T-06 | done | see git log | SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002 (run on the owner's machine, stage 3, 12 s with warm cache) | real runner, tools/Check.java, `__main__`, pins gain `kernel_zip` |
+| T-07 | done | see git log | TC-LIB-001 to TC-LIB-008 | vocabulary module; `attribute[T]` is a PEP 695 type alias, `Port[D, T]` a generic class, `port` marks a function with `__snakeoil_port__` |
 
 ## Findings
 | Finding | Task | Covered by test |

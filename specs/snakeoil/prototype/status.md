@@ -14,6 +14,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Fetch the OMG examples | REQ-CHK-006 to 008 | real | T-04 | see git log | 2026-11-16 | fake downloader in tests; real network download tried in T-06 |
 | Corpus run | REQ-CHK-009, REQ-CHK-010 | real | T-05 | see git log | 2026-11-16 | fake runner in tests |
 | Reference check (pilot in podman) | FR-10, NFR-5, REQ-CHK-001 | real | T-06 | see git log | 2026-11-16 | real pilot in the container; Flashlight accepted, broken file rejected |
+| Vocabulary of the language (N-1) | REQ-LIB-001 to 008 | real | T-07 | see git log | 2026-11-16 | Part, attribute, Port, In, Out, port; the example model passes strict mypy |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
