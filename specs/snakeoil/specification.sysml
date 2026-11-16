@@ -1444,6 +1444,40 @@ package Spec_snakeoil {
         dependency 'TR-SL2-008:Applies to:TC-RDR-001' from 'TR-SL2-008' to 'TC-RDR-001';
         dependency 'TR-SL2-008:Applies to:TC-SRD-001' from 'TR-SL2-008' to 'TC-SRD-001';
         dependency 'TR-SL2-008:Requirement:REQ-SRD-001' from 'TR-SL2-008' to 'REQ-SRD-001';
+        requirement def <'TR-SL2-009'> TrSl2009 {
+            doc /* The list of keywords used by the name checks shall be recorded from the real pilot of the pinned release, and re-recorded when the pin changes. */
+            attribute '@Title' = "Recorded keyword list credibility";
+            attribute 'Applies to' = "TC-SWR-013";
+            attribute 'Requirement' = "REQ-SWR-013";
+            attribute 'Group' = "Golden file";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A made-up list would test our own guess, not the pilot (round of 2026-11-16: 123 of 126 tried words rejected).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "contract suite against the real pilot (keyword spike)";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL2-009:Applies to:TC-SWR-013' from 'TR-SL2-009' to 'TC-SWR-013';
+        dependency 'TR-SL2-009:Requirement:REQ-SWR-013' from 'TR-SL2-009' to 'REQ-SWR-013';
+        requirement def <'TR-SL2-010'> TrSl2010 {
+            doc /* The expected names, the collision messages and the rejected default of the name checks shall be asserted as exact values written next to the inputs. */
+            attribute '@Title' = "Names and defaults as known answers credibility";
+            attribute 'Applies to' = "TC-SWR-014, TC-SWR-015, TC-SWR-016, TC-SRD-013";
+            attribute 'Requirement' = "REQ-SWR-014";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The rules are small and exact; any difference matters (findings F-5, F-6).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL2-010:Applies to:TC-SWR-014' from 'TR-SL2-010' to 'TC-SWR-014';
+        dependency 'TR-SL2-010:Applies to:TC-SWR-015' from 'TR-SL2-010' to 'TC-SWR-015';
+        dependency 'TR-SL2-010:Applies to:TC-SWR-016' from 'TR-SL2-010' to 'TC-SWR-016';
+        dependency 'TR-SL2-010:Applies to:TC-SRD-013' from 'TR-SL2-010' to 'TC-SRD-013';
+        dependency 'TR-SL2-010:Requirement:REQ-SWR-014' from 'TR-SL2-010' to 'REQ-SWR-014';
     }
     // file: test-spec.md
     package test_spec {

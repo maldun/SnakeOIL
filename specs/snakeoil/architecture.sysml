@@ -313,4 +313,14 @@ package SnakeOILArchitecture {
     satisfy if002 by system.reader;
     requirement if004 : Spec_snakeoil_nodes_N_4_diagnostics::requirements::If004;
     satisfy if004 by system.diagnostics;
+
+    // amendment A-03 (names): quoting, camel case, collisions, finite defaults
+    requirement reqSwr013Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr013;
+    satisfy reqSwr013Node by system.writer.structureWriter;
+    requirement reqSwr014Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr014;
+    satisfy reqSwr014Node by system.writer.structureWriter;
+    requirement reqSwr015Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr015;
+    satisfy reqSwr015Node by system.writer.structureWriter;
+    requirement reqSrd013Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd013;
+    satisfy reqSrd013Node by system.reader.structureReader;
 }

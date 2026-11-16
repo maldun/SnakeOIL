@@ -238,3 +238,5 @@
 | TC-SWR-015 | check | fd6624ac967b | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
 | TC-SWR-016 | check | 335b76491bb0 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
 | TC-SRD-013 | check | f36939381266 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TR-SL2-009 | test requirement | f3b169389878 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |
+| TR-SL2-010 | test requirement | 0f1e0df3ed08 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |

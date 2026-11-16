@@ -210,3 +210,24 @@
 - Credibility aspect: power and false-alarm rate
 - Verified by: mutation
 - Status: Draft
+### TR-SL2-009 – Recorded keyword list credibility
+- Applies to: TC-SWR-013
+- Requirement: REQ-SWR-013
+- Group: Golden file
+- Kind: setup
+- Text: The list of keywords used by the name checks shall be recorded from the real pilot of the pinned release, and re-recorded when the pin changes.
+- Rationale: A made-up list would test our own guess, not the pilot (round of 2026-11-16: 123 of 126 tried words rejected).
+- Credibility aspect: reference accuracy
+- Verified by: contract suite against the real pilot (keyword spike)
+- Status: Draft
+
+### TR-SL2-010 – Names and defaults as known answers credibility
+- Applies to: TC-SWR-014, TC-SWR-015, TC-SWR-016, TC-SRD-013
+- Requirement: REQ-SWR-014
+- Group: Known answers
+- Kind: unit
+- Text: The expected names, the collision messages and the rejected default of the name checks shall be asserted as exact values written next to the inputs.
+- Rationale: The rules are small and exact; any difference matters (findings F-5, F-6).
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
