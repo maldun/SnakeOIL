@@ -10,6 +10,7 @@ Demonstrator deployed at: none yet (paper sketch) · Last updated: round 02 upda
 | Thermostat original example pair | FR-1, FR-2, FR-3, FR-4, FR-5 | mock | – | – | 2026-11-16 | Round 02; two files, expected SysML now ACCEPTED by the pilot (round 03); type hints, unit type, signature ports |
 | Container recipe and pins (N-6) | REQ-ENV-001, REQ-ENV-002 | real | T-01 | see git log | 2026-11-16 | Containerfile, tools/pins.toml |
 | Check one file (verdict, messages, exit codes) | REQ-CHK-001 to 005, 011 | real | T-03 | see git log | 2026-11-16 | runs against a fake runner; real pilot runner in T-06 |
+| Fetch the OMG examples | REQ-CHK-006 to 008 | real | T-04 | see git log | 2026-11-16 | fake downloader in tests; real network download tried in T-06 |
 | Reference check (pilot in podman) | FR-10, NFR-5 | mock | – | – | 2026-11-16 | Round 03 spike: `Check.java`, Flashlight accepted |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |

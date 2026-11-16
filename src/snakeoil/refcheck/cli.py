@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, TextIO
 
 from snakeoil.refcheck.errors import PilotUnavailable
+from snakeoil.refcheck.fetch import UrlDownloader, fetch_examples
 from snakeoil.refcheck.pins import read_pins
 from snakeoil.refcheck.report import parse_transcript
 from snakeoil.refcheck.runner import ContainerRunner, PilotRunner
@@ -43,7 +44,7 @@ def main(
     root: Path | None = None,
     stdout: TextIO | None = None,
 ) -> int:
-    """Run `check FILE...`; fetch and corpus follow with tasks T-04 and T-05."""
+    """Run `check FILE...` or `fetch`; corpus follows with task T-05."""
     out = stdout or sys.stdout
     project = root or Path.cwd()
     command, *arguments = argv
@@ -52,5 +53,7 @@ def main(
         pilot = runner or ContainerRunner()
         codes = [check_file(Path(a), pilot, pins.pilot_tag, out) for a in arguments]
         return combined_code(codes)
+    if command == "fetch":
+        return fetch_examples(project, downloader or UrlDownloader(), out)
     print(f"unknown or unfinished command: {command}", file=out)
     return FAILED

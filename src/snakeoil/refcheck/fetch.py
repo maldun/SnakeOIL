@@ -1,0 +1,70 @@
+"""Fetching the OMG example models (REQ-CHK-006, REQ-CHK-007, REQ-CHK-008).
+
+The examples are EPL-2.0 and are never committed: they land in the untracked
+folder `third_party/omg-examples/<tag>/`.
+"""
+import shutil
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Protocol, TextIO
+
+from snakeoil.refcheck.errors import DownloadError
+from snakeoil.refcheck.pins import read_pins
+
+RELEASE_URL = (
+    "https://github.com/Systems-Modeling/SysML-v2-Release/archive/refs/tags/{tag}.tar.gz"
+)
+FAILED = 2
+
+
+class Downloader(Protocol):
+    """Downloads one URL into a file."""
+
+    def download(self, url: str, dest: Path) -> None:
+        """Write the content of the URL to dest or raise DownloadError."""
+        ...
+
+
+class UrlDownloader:
+    """Downloader over the network."""
+
+    def download(self, url: str, dest: Path) -> None:
+        try:
+            with (
+                urllib.request.urlopen(url, timeout=120) as response,
+                dest.open("wb") as target,
+            ):
+                shutil.copyfileobj(response, target)
+        except (urllib.error.URLError, OSError) as problem:
+            raise DownloadError(str(problem)) from problem
+
+
+def extract_without_top_folder(archive: Path, target: Path) -> None:
+    """Extract a release archive into target, dropping its top-level folder."""
+    with tarfile.open(archive) as tar:
+        for member in tar.getmembers():
+            parts = Path(member.name).parts[1:]
+            if not parts:
+                continue
+            member.name = str(Path(*parts))
+            tar.extract(member, target, filter="data")
+
+
+def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
+    """Download the examples of the pinned release; return the exit code."""
+    tag = read_pins(root).examples_tag
+    target = root / "third_party" / "omg-examples" / tag
+    with tempfile.TemporaryDirectory() as scratch:
+        archive = Path(scratch) / "release.tar.gz"
+        try:
+            downloader.download(RELEASE_URL.format(tag=tag), archive)
+        except DownloadError as problem:
+            print(f"fetch failed, existing files unchanged: {problem}", file=out)
+            return FAILED
+        target.mkdir(parents=True, exist_ok=True)
+        extract_without_top_folder(archive, target)
+    print(f"fetched release {tag} into {target}", file=out)
+    return 0
