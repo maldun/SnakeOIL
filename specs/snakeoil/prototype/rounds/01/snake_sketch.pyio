@@ -44,7 +44,11 @@ class WallCollisionEndsGame:
 
 @satisfy(WallCollisionEndsGame)
 class GameFlow(StateMachine):
-    """One class per state machine; one nested class per state."""
+    """One class per state machine; one nested class per state.
+
+    Inheritance (StateMachine, State) and decorators (@transition) follow
+    the style of contextlib (AbstractContextManager, @contextmanager).
+    """
     subject = SnakeGame
 
     class Idle(State):

@@ -32,7 +32,10 @@ package SnakeModel {
     state def GameFlow {
         entry; then idle;
         state idle;
-        state running;
+        state running {
+            entry action resetScore;
+            exit action saveHighscore;
+        }
         state over;
         transition start first idle accept keySpace then running;
         transition crash first running if wallHit or selfHit then over;

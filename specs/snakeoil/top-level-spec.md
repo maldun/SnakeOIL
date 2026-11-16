@@ -116,7 +116,7 @@ Greenfield. See `research.md`.
 | OQ-3: Form of formal constraints | High: FR-1, FR-4 | RESOLVED 2026-11-16 by owner: constraints are written as ordinary function definitions; a lambda is the shorthand for one-liners. Strings are not used. Details and limits of the allowed subset are settled in Plan |
 | OQ-4: Which SysML v2 constructs belong to the core set of G-MVP? | Medium | Decide in Plan step 0 (goal) |
 | OQ-5: Required accepted share of OMG examples for G-MVP | Medium | Decide in Plan step 0 |
-| OQ-6: Scope of "executable behavior" | Medium: FR-5 | RESOLVED 2026-11-16 by owner: expressions and functions as well as loops are in scope of the language; the first goal restricts itself (see candidate goals). Guards and triggers are functions or lambdas like constraints. State machines are dedicated classes (proposal, owner to confirm) |
+| OQ-6: Scope of "executable behavior" | Medium: FR-5 | RESOLVED 2026-11-16 by owner: expressions and functions as well as loops are in scope of the language; the first goal restricts itself (see candidate goals). Guards and triggers are functions or lambdas like constraints. State machines are dedicated classes built with inheritance and decorators in the style of the Python standard library's context-manager tools (owner decision 2026-11-16) |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |

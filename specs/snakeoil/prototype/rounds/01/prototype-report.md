@@ -26,6 +26,7 @@ Two files: `snake_sketch.pyio` (Snake structure, one requirement, a state machin
 |---|---|---|---|
 | ASM-1 | Types are `attribute[int]`-style generics | plain annotations `x: int` plus marker defaults | not checked |
 | ASM-2 | Formal constraint is a function definition, lambda for one-liners (owner decision, OQ-3) | string | decided by owner 2026-11-16 |
+| ASM-4 | State machine: base classes (`StateMachine`, `State`, modelled on `contextlib.AbstractContextManager`) plus decorators (`@transition`, as `contextlib` does with `@contextmanager`); owner decision 2026-11-16 | `with`-blocks, class-attribute calls | decided by owner |
 | ASM-3 | SysML snippet syntax is correct | – | not checked against the pilot implementation |
 
 ## Plausibility evidence
