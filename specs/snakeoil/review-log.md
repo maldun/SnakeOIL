@@ -328,3 +328,10 @@
 | TC-RQW-012 | check | 8de42e81c8d0 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
 | TC-RQW-013 | check | 0aa0a25a7996 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
 | SMOKE-RQT-001 | check | 5c611b326410 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TR-SL3-001 | test requirement | 7482d5be90ba | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-002 | test requirement | b5008588b37b | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-003 | test requirement | 52b37a429d1f | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-004 | test requirement | 0049de81ddb8 | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-005 | test requirement | 568d5b8dea7e | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-006 | test requirement | 2072a7a4970b | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-007 | test requirement | 98e639847e79 | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |

@@ -231,3 +231,79 @@
 - Credibility aspect: reference accuracy
 - Verified by: known answer
 - Status: Draft
+### TR-SL3-001 – Slice 3 isolation credibility
+- Applies to: TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005
+- Requirement: REQ-RQR-001
+- Group: Isolation
+- Kind: setup
+- Text: The unit and component checks of slice 3 shall run without network and without a container engine, each in its own temporary folder.
+- Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL3-002 – Hand-counted requirement sources credibility
+- Applies to: TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016
+- Requirement: REQ-RQR-001
+- Group: Known answers
+- Kind: unit
+- Text: The model sources of the reader checks shall be complete small files whose expected line numbers and expression trees are written next to the source and counted by hand.
+- Rationale: The line numbers and the trees are the contract of IF-006; computing them with the same code would prove nothing.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-SL3-003 – Exact requirement text credibility
+- Applies to: TC-RQT-001, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011
+- Requirement: REQ-RQW-010
+- Group: Known answers
+- Kind: unit
+- Text: The expected SysML lines of the requirement checks shall be asserted as exact strings, including every parenthesis.
+- Rationale: The text is the product; the parenthesization rule is the part most likely to be wrong by a character.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-SL3-004 – Golden requirements file accepted by the pilot credibility
+- Applies to: TC-WRT-004, TC-RQT-002, SMOKE-RQT-001
+- Requirement: REQ-WRT-004
+- Group: Golden file
+- Kind: setup
+- Text: The golden SysML file of the example with requirements shall be a file that the real pilot of the pinned release accepted, and it shall be checked again whenever the pin changes.
+- Rationale: A golden file the pilot rejects would make the tests demand invalid output (round 03).
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL3-005 – Strict type check of the example with requirements credibility
+- Applies to: TC-LIB-012
+- Requirement: REQ-LIB-012
+- Group: Type check
+- Kind: setup
+- Text: The type check shall use the strict mode of the mypy version in the lock file on a copy of the committed example.
+- Rationale: Models must pass the checker people use (FR-1).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL3-006 – Requirement model stand-in and reader credibility
+- Applies to: TC-IFC-006
+- Requirement: IF-006
+- Group: Contracts
+- Kind: setup
+- Text: The contract suite of IF-006 shall run the same invariant checks against the stand-in and against the real reader, and the reader shall equal the stand-in for the example.
+- Rationale: The writer checks are built against the stand-in; the suite keeps it honest.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-SL3-007 – Slice 3 smoke conditions credibility
+- Applies to: SMOKE-RQT-001
+- Requirement: REQ-RQT-002
+- Group: Smoke
+- Kind: setup
+- Text: The smoke check of slice 3 shall run on the owner's machine with rootless podman 5.7 or newer, network access and the pins of tools/pins.toml.
+- Rationale: Same reference environment as TR-GEN-002.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft

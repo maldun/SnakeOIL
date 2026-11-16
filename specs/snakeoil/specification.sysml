@@ -1478,6 +1478,199 @@ package Spec_snakeoil {
         dependency 'TR-SL2-010:Applies to:TC-SWR-016' from 'TR-SL2-010' to 'TC-SWR-016';
         dependency 'TR-SL2-010:Applies to:TC-SRD-013' from 'TR-SL2-010' to 'TC-SRD-013';
         dependency 'TR-SL2-010:Requirement:REQ-SWR-014' from 'TR-SL2-010' to 'REQ-SWR-014';
+        requirement def <'TR-SL3-001'> TrSl3001 {
+            doc /* The unit and component checks of slice 3 shall run without network and without a container engine, each in its own temporary folder. */
+            attribute '@Title' = "Slice 3 isolation credibility";
+            attribute 'Applies to' = "TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005";
+            attribute 'Requirement' = "REQ-RQR-001";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-001:Applies to:TC-IFC-006' from 'TR-SL3-001' to 'TC-IFC-006';
+        dependency 'TR-SL3-001:Applies to:TC-LIB-009' from 'TR-SL3-001' to 'TC-LIB-009';
+        dependency 'TR-SL3-001:Applies to:TC-LIB-010' from 'TR-SL3-001' to 'TC-LIB-010';
+        dependency 'TR-SL3-001:Applies to:TC-LIB-011' from 'TR-SL3-001' to 'TC-LIB-011';
+        dependency 'TR-SL3-001:Applies to:TC-RDR-007' from 'TR-SL3-001' to 'TC-RDR-007';
+        dependency 'TR-SL3-001:Applies to:TC-RDR-008' from 'TR-SL3-001' to 'TC-RDR-008';
+        dependency 'TR-SL3-001:Applies to:TC-RDR-009' from 'TR-SL3-001' to 'TC-RDR-009';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-001' from 'TR-SL3-001' to 'TC-RQR-001';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-002' from 'TR-SL3-001' to 'TC-RQR-002';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-003' from 'TR-SL3-001' to 'TC-RQR-003';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-004' from 'TR-SL3-001' to 'TC-RQR-004';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-005' from 'TR-SL3-001' to 'TC-RQR-005';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-006' from 'TR-SL3-001' to 'TC-RQR-006';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-007' from 'TR-SL3-001' to 'TC-RQR-007';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-008' from 'TR-SL3-001' to 'TC-RQR-008';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-009' from 'TR-SL3-001' to 'TC-RQR-009';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-010' from 'TR-SL3-001' to 'TC-RQR-010';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-011' from 'TR-SL3-001' to 'TC-RQR-011';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-012' from 'TR-SL3-001' to 'TC-RQR-012';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-013' from 'TR-SL3-001' to 'TC-RQR-013';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-014' from 'TR-SL3-001' to 'TC-RQR-014';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-015' from 'TR-SL3-001' to 'TC-RQR-015';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-016' from 'TR-SL3-001' to 'TC-RQR-016';
+        dependency 'TR-SL3-001:Applies to:TC-RQT-001' from 'TR-SL3-001' to 'TC-RQT-001';
+        dependency 'TR-SL3-001:Applies to:TC-RQT-002' from 'TR-SL3-001' to 'TC-RQT-002';
+        dependency 'TR-SL3-001:Applies to:TC-RQT-003' from 'TR-SL3-001' to 'TC-RQT-003';
+        dependency 'TR-SL3-001:Applies to:TC-RQT-004' from 'TR-SL3-001' to 'TC-RQT-004';
+        dependency 'TR-SL3-001:Applies to:TC-RQT-005' from 'TR-SL3-001' to 'TC-RQT-005';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-001' from 'TR-SL3-001' to 'TC-RQW-001';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-002' from 'TR-SL3-001' to 'TC-RQW-002';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-003' from 'TR-SL3-001' to 'TC-RQW-003';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-004' from 'TR-SL3-001' to 'TC-RQW-004';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-005' from 'TR-SL3-001' to 'TC-RQW-005';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-006' from 'TR-SL3-001' to 'TC-RQW-006';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-007' from 'TR-SL3-001' to 'TC-RQW-007';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-008' from 'TR-SL3-001' to 'TC-RQW-008';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-009' from 'TR-SL3-001' to 'TC-RQW-009';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-010' from 'TR-SL3-001' to 'TC-RQW-010';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-011' from 'TR-SL3-001' to 'TC-RQW-011';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-012' from 'TR-SL3-001' to 'TC-RQW-012';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-013' from 'TR-SL3-001' to 'TC-RQW-013';
+        dependency 'TR-SL3-001:Applies to:TC-SYN-004' from 'TR-SL3-001' to 'TC-SYN-004';
+        dependency 'TR-SL3-001:Applies to:TC-SYN-005' from 'TR-SL3-001' to 'TC-SYN-005';
+        dependency 'TR-SL3-001:Applies to:TC-SYN-008' from 'TR-SL3-001' to 'TC-SYN-008';
+        dependency 'TR-SL3-001:Applies to:TC-SYN-011' from 'TR-SL3-001' to 'TC-SYN-011';
+        dependency 'TR-SL3-001:Applies to:TC-WRT-004' from 'TR-SL3-001' to 'TC-WRT-004';
+        dependency 'TR-SL3-001:Applies to:TC-WRT-005' from 'TR-SL3-001' to 'TC-WRT-005';
+        dependency 'TR-SL3-001:Requirement:REQ-RQR-001' from 'TR-SL3-001' to 'REQ-RQR-001';
+        requirement def <'TR-SL3-002'> TrSl3002 {
+            doc /* The model sources of the reader checks shall be complete small files whose expected line numbers and expression trees are written next to the source and counted by hand. */
+            attribute '@Title' = "Hand-counted requirement sources credibility";
+            attribute 'Applies to' = "TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016";
+            attribute 'Requirement' = "REQ-RQR-001";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The line numbers and the trees are the contract of IF-006; computing them with the same code would prove nothing.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-002:Applies to:TC-IFC-006' from 'TR-SL3-002' to 'TC-IFC-006';
+        dependency 'TR-SL3-002:Applies to:TC-RDR-007' from 'TR-SL3-002' to 'TC-RDR-007';
+        dependency 'TR-SL3-002:Applies to:TC-RDR-008' from 'TR-SL3-002' to 'TC-RDR-008';
+        dependency 'TR-SL3-002:Applies to:TC-RDR-009' from 'TR-SL3-002' to 'TC-RDR-009';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-001' from 'TR-SL3-002' to 'TC-RQR-001';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-002' from 'TR-SL3-002' to 'TC-RQR-002';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-003' from 'TR-SL3-002' to 'TC-RQR-003';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-004' from 'TR-SL3-002' to 'TC-RQR-004';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-005' from 'TR-SL3-002' to 'TC-RQR-005';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-006' from 'TR-SL3-002' to 'TC-RQR-006';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-007' from 'TR-SL3-002' to 'TC-RQR-007';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-008' from 'TR-SL3-002' to 'TC-RQR-008';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-009' from 'TR-SL3-002' to 'TC-RQR-009';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-010' from 'TR-SL3-002' to 'TC-RQR-010';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-011' from 'TR-SL3-002' to 'TC-RQR-011';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-012' from 'TR-SL3-002' to 'TC-RQR-012';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-013' from 'TR-SL3-002' to 'TC-RQR-013';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-014' from 'TR-SL3-002' to 'TC-RQR-014';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-015' from 'TR-SL3-002' to 'TC-RQR-015';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-016' from 'TR-SL3-002' to 'TC-RQR-016';
+        dependency 'TR-SL3-002:Requirement:REQ-RQR-001' from 'TR-SL3-002' to 'REQ-RQR-001';
+        requirement def <'TR-SL3-003'> TrSl3003 {
+            doc /* The expected SysML lines of the requirement checks shall be asserted as exact strings, including every parenthesis. */
+            attribute '@Title' = "Exact requirement text credibility";
+            attribute 'Applies to' = "TC-RQT-001, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011";
+            attribute 'Requirement' = "REQ-RQW-010";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text is the product; the parenthesization rule is the part most likely to be wrong by a character.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-003:Applies to:TC-RQT-001' from 'TR-SL3-003' to 'TC-RQT-001';
+        dependency 'TR-SL3-003:Applies to:TC-RQT-003' from 'TR-SL3-003' to 'TC-RQT-003';
+        dependency 'TR-SL3-003:Applies to:TC-RQT-004' from 'TR-SL3-003' to 'TC-RQT-004';
+        dependency 'TR-SL3-003:Applies to:TC-RQT-005' from 'TR-SL3-003' to 'TC-RQT-005';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-001' from 'TR-SL3-003' to 'TC-RQW-001';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-002' from 'TR-SL3-003' to 'TC-RQW-002';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-003' from 'TR-SL3-003' to 'TC-RQW-003';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-004' from 'TR-SL3-003' to 'TC-RQW-004';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-005' from 'TR-SL3-003' to 'TC-RQW-005';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-006' from 'TR-SL3-003' to 'TC-RQW-006';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-007' from 'TR-SL3-003' to 'TC-RQW-007';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-008' from 'TR-SL3-003' to 'TC-RQW-008';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-009' from 'TR-SL3-003' to 'TC-RQW-009';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-010' from 'TR-SL3-003' to 'TC-RQW-010';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-011' from 'TR-SL3-003' to 'TC-RQW-011';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-012' from 'TR-SL3-003' to 'TC-RQW-012';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-013' from 'TR-SL3-003' to 'TC-RQW-013';
+        dependency 'TR-SL3-003:Applies to:TC-SYN-004' from 'TR-SL3-003' to 'TC-SYN-004';
+        dependency 'TR-SL3-003:Applies to:TC-SYN-005' from 'TR-SL3-003' to 'TC-SYN-005';
+        dependency 'TR-SL3-003:Applies to:TC-SYN-008' from 'TR-SL3-003' to 'TC-SYN-008';
+        dependency 'TR-SL3-003:Applies to:TC-SYN-011' from 'TR-SL3-003' to 'TC-SYN-011';
+        dependency 'TR-SL3-003:Requirement:REQ-RQW-010' from 'TR-SL3-003' to 'REQ-RQW-010';
+        requirement def <'TR-SL3-004'> TrSl3004 {
+            doc /* The golden SysML file of the example with requirements shall be a file that the real pilot of the pinned release accepted, and it shall be checked again whenever the pin changes. */
+            attribute '@Title' = "Golden requirements file accepted by the pilot credibility";
+            attribute 'Applies to' = "TC-WRT-004, TC-RQT-002, SMOKE-RQT-001";
+            attribute 'Requirement' = "REQ-WRT-004";
+            attribute 'Group' = "Golden file";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A golden file the pilot rejects would make the tests demand invalid output (round 03).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-004:Applies to:TC-WRT-004' from 'TR-SL3-004' to 'TC-WRT-004';
+        dependency 'TR-SL3-004:Applies to:TC-RQT-002' from 'TR-SL3-004' to 'TC-RQT-002';
+        dependency 'TR-SL3-004:Applies to:SMOKE-RQT-001' from 'TR-SL3-004' to 'SMOKE-RQT-001';
+        dependency 'TR-SL3-004:Requirement:REQ-WRT-004' from 'TR-SL3-004' to 'REQ-WRT-004';
+        requirement def <'TR-SL3-005'> TrSl3005 {
+            doc /* The type check shall use the strict mode of the mypy version in the lock file on a copy of the committed example. */
+            attribute '@Title' = "Strict type check of the example with requirements credibility";
+            attribute 'Applies to' = "TC-LIB-012";
+            attribute 'Requirement' = "REQ-LIB-012";
+            attribute 'Group' = "Type check";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models must pass the checker people use (FR-1).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-005:Applies to:TC-LIB-012' from 'TR-SL3-005' to 'TC-LIB-012';
+        dependency 'TR-SL3-005:Requirement:REQ-LIB-012' from 'TR-SL3-005' to 'REQ-LIB-012';
+        requirement def <'TR-SL3-006'> TrSl3006 {
+            doc /* The contract suite of IF-006 shall run the same invariant checks against the stand-in and against the real reader, and the reader shall equal the stand-in for the example. */
+            attribute '@Title' = "Requirement model stand-in and reader credibility";
+            attribute 'Applies to' = "TC-IFC-006";
+            attribute 'Requirement' = "IF-006";
+            attribute 'Group' = "Contracts";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer checks are built against the stand-in; the suite keeps it honest.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL3-006:Applies to:TC-IFC-006' from 'TR-SL3-006' to 'TC-IFC-006';
+        dependency 'TR-SL3-006:Requirement:IF-006' from 'TR-SL3-006' to 'IF-006';
+        requirement def <'TR-SL3-007'> TrSl3007 {
+            doc /* The smoke check of slice 3 shall run on the owner's machine with rootless podman 5.7 or newer, network access and the pins of tools/pins.toml. */
+            attribute '@Title' = "Slice 3 smoke conditions credibility";
+            attribute 'Applies to' = "SMOKE-RQT-001";
+            attribute 'Requirement' = "REQ-RQT-002";
+            attribute 'Group' = "Smoke";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same reference environment as TR-GEN-002.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL3-007:Applies to:SMOKE-RQT-001' from 'TR-SL3-007' to 'SMOKE-RQT-001';
+        dependency 'TR-SL3-007:Requirement:REQ-RQT-002' from 'TR-SL3-007' to 'REQ-RQT-002';
     }
     // file: test-spec.md
     package test_spec {
