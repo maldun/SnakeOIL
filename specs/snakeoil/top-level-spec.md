@@ -1,6 +1,6 @@
 # Top-Level Specification: SnakeOIL
 
-**Status:** Draft
+**Status:** Approved (2026-11-16, Stefan Reiterer)
 **Owner:** Stefan Reiterer   **Date:** 2026-11-16
 **Project / deliverable:** SnakeOIL, an agent-friendly modeling language: a Python dialect that translates into SysML v2. Source of ideas: `input/Concept.md`.
 
