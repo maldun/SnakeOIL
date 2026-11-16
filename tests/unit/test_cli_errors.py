@@ -142,7 +142,10 @@ def test_archive_that_breaks_halfway_leaves_the_target_unchanged(root: Path) -> 
     existing.write_bytes(b"package Keep {}\n")
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
-        for name, data in (("top/a.txt", b"first"), ("top/b.bin", bytes(range(256)) * 800)):
+        for name, data in (
+            ("top/a.txt", b"first"),
+            ("top/b.bin", bytes(range(256)) * 800),
+        ):
             info = tarfile.TarInfo(name)
             info.size = len(data)
             archive.addfile(info, io.BytesIO(data))

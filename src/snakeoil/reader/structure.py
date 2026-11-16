@@ -26,6 +26,12 @@ def _base_names(node: ast.ClassDef) -> list[str]:
     return [base.id for base in node.bases if isinstance(base, ast.Name)]
 
 
+def _unit_base(node: ast.ClassDef) -> str | None:
+    """The scalar a class derives from (`float` for `class Celsius(float)`), if any."""
+    names = _base_names(node)
+    return names[0] if len(node.bases) == 1 and names and names[0] in SCALARS else None
+
+
 def _type_name(annotation: ast.expr | None) -> str | None:
     """The name of a type annotation such as `Celsius`; None if it is no name."""
     return annotation.id if isinstance(annotation, ast.Name) else None
@@ -66,22 +72,55 @@ class _Reader:
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
-        parts = [c for c in classes if "Part" in _base_names(c)]
-        unit_types = [
-            c
-            for c in classes
-            if len(_base_names(c)) == 1 and _base_names(c)[0] in SCALARS
-        ]
-        # Types may be defined later in the file than they are used.
-        self.known |= {c.name for c in parts} | {c.name for c in unit_types}
+        part_names = {
+            c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
+        }
+        self.known |= part_names | {c.name for c in classes if _unit_base(c)}
         for node in classes:
-            if node in parts:
+            kind = self.classify(node, part_names)
+            if kind == "part":
                 model.parts.append(self.part(node))
-            elif node in unit_types:
+            elif kind == "unit":
                 model.unit_types.append(
                     UnitType(node.name, _base_names(node)[0], node.lineno)
                 )
+                self.check_unit_body(node)
         return model
+
+    def classify(self, node: ast.ClassDef, part_names: set[str]) -> str:
+        """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
+        if not node.bases:
+            return "plain"
+        names = _base_names(node)
+        if len(names) != len(node.bases):
+            self.problem(
+                node,
+                node.name,
+                f"unsupported base class of '{node.name}': use a plain name",
+            )
+        elif len(names) > 1:
+            self.problem(
+                node, node.name, f"unsupported: '{node.name}' has several base classes"
+            )
+        elif names[0] == "Part":
+            return "part"
+        elif names[0] in part_names:
+            message = f"unsupported: '{node.name}' derives from the part '{names[0]}'"
+            self.problem(node, node.name, message)
+        elif names[0] in SCALARS:
+            return "unit"
+        else:
+            self.problem(
+                node, node.name, f"unsupported base class '{names[0]}' of '{node.name}'"
+            )
+        return "bad"
+
+    def check_unit_body(self, node: ast.ClassDef) -> None:
+        for statement in node.body:
+            if not (isinstance(statement, ast.Pass) or _is_docstring(statement)):
+                kind = type(statement).__name__
+                message = f"unsupported construct in unit type '{node.name}': {kind}"
+                self.problem(statement, kind, message)
 
     def part(self, node: ast.ClassDef) -> PartDef:
         part = PartDef(node.name, node.lineno, [])
@@ -163,7 +202,19 @@ class _Reader:
             default = None
         return AttributeDef(name, type_name, default, statement.lineno)
 
-    def signature_port(self, function: ast.FunctionDef) -> SignaturePort:
+    def signature_port(self, function: ast.FunctionDef) -> SignaturePort | None:
+        arguments = function.args
+        if (
+            arguments.vararg
+            or arguments.kwarg
+            or arguments.kwonlyargs
+            or arguments.posonlyargs
+            or not arguments.args
+            or arguments.args[0].arg != "self"
+        ):
+            message = f"unsupported parameters of the port '{function.name}': only self and annotated parameters"
+            self.problem(function, function.name, message)
+            return None
         inputs: list[tuple[str, str]] = []
         for argument in function.args.args[1:]:  # the first parameter is self
             if argument.annotation is None:
@@ -209,4 +260,4 @@ def read_source(source: str, file: str, diagnostics: Diagnostics) -> StructureMo
 
 def read_model(path: Path, diagnostics: Diagnostics) -> StructureModel:
     """Read a model file into a structure model."""
-    return read_source(path.read_text(), str(path), diagnostics)
+    return read_source(path.read_text(encoding="utf-8-sig"), str(path), diagnostics)

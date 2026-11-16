@@ -120,7 +120,7 @@
 - Level: low   Subject: StructureReader
 - Group: Problems
 - Text: If the source has a syntax error, then the StructureReader shall report the line and column of the first error.
-- Rationale: Example: a missing colon at line 4 column 18.
+- Rationale: Example: a missing colon at line 4 column 14.
 - Parent: REQ-RDR-003
 - Priority: Must
 - Verification method: Test

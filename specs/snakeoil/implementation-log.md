@@ -28,6 +28,9 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 | Strict mypy rejects a signature port with the body `...` or only a docstring (`empty-body`); `raise NotImplementedError` and `@abstractmethod` pass. The example uses `raise NotImplementedError` | planning of slice 2 | TC-LIB-008 (example passes strict mypy) |
 | Strict mypy rejects a plain literal default on a unit-typed attribute (`max_safe: attribute[Celsius] = 30.0`: float is not Celsius); the example uses a float attribute with a default instead. A later amendment could let `attribute[T]` accept the base type | planning of slice 2 | TC-LIB-008 |
+| `translate m.pyio -o m.pyio` overwrote the model with SysML (slice 2 verification F-1) | after T-12 | tests/unit/test_verification_findings_slice2.py::test_f1 |
+| Non-UTF-8 input and extremely deep input ended with a traceback and exit code 1 (F-2); a byte order mark was rejected (F-3) | after T-12 | test_f2 (2), test_f3 |
+| A subclass of a part, an unknown or several base classes, a body in a unit type, `*args`, keyword-only and non-`self` first parameters of a port were silently ignored (F-4) | after T-12 | test_f4 (9 cases) |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
@@ -77,6 +80,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).
+- Slice 2 verified with findings (independent agent, specs/snakeoil/verification-report-slice2.md): F-1, F-2, F-3, F-4, F-12 fixed; F-5 and F-6 need new requirements (drafted for review); F-7 to F-11 open, owner decides.
 - Slice 2 implemented (T-07 to T-12): 91 fast tests and 6 smoke checks pass in my own runs; not verified yet.
 - Verification of slice 1 (independent agent): verified with findings; F-1, F-2 and F-3 fixed; F-5 to F-9 and F-11 open, owner decides.
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.

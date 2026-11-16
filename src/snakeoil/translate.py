@@ -44,10 +44,25 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     if not path.exists():
         print(f"model file not found: {path}", file=stderr)
         return FAILED
+    if output is not None and output.exists() and output.samefile(path):
+        print(f"the output is the same file as the model: {path}", file=stderr)
+        return FAILED
     diagnostics = Diagnostics()
     try:
         model = read_model(path, diagnostics)
         text = "" if diagnostics.has_errors else write_structure(model, diagnostics)
+    except UnicodeDecodeError as error:
+        print(
+            f"cannot read {path}: the file is not valid UTF-8 ({error.reason})",
+            file=stderr,
+        )
+        return FAILED
+    except (RecursionError, MemoryError):
+        print(
+            f"cannot read {path}: the model is too large or too deeply nested",
+            file=stderr,
+        )
+        return FAILED
     except OSError as error:
         print(f"cannot read {path}: {error}", file=stderr)
         return FAILED
