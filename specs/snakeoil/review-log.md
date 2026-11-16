@@ -228,3 +228,8 @@
 | TR-SL2-006 | test requirement | f271a9fd2c98 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
 | TR-SL2-007 | test requirement | c21f27d300dd | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
 | TR-SL2-008 | test requirement | 24b77bf63c14 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| REQ-SWR-013 | requirement | bf3cbcd15136 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SWR-014 | requirement | 126ef2ce6a96 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SWR-015 | requirement | eeb6029b986c | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SRD-013 | requirement | f4384b7c124b | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SRD-009 | requirement | 1e3c0ef5dce5 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |

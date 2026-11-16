@@ -15,6 +15,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
         //| | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010 |
         //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012 |
+        //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
         //|
         //| ## Requirements
         //|
@@ -234,6 +235,61 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-012:Parent:REQ-WRT-001' from 'REQ-SWR-012' to 'REQ-WRT-001';
         dependency 'REQ-SWR-012:Verified by:TC-SWR-012' from 'REQ-SWR-012' to 'TC-SWR-012';
+        requirement def <'REQ-SWR-013'> ReqSwr013 {
+            doc /* The StructureWriter shall write a name in single quotes if it is a SysML keyword, starts with a digit or contains a character other than an ASCII letter, digit or underscore. */
+            attribute '@Title' = "Quoted names";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Names";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the slice 2 verification (F-5) and the pilot: `part`, `1model` and `größe` are rejected unquoted, `'part'`, `'1model'` and `'größe'` are accepted. A single quote inside a name is escaped with a backslash. Example: member `in` gives `attribute 'in' : Integer;`.";
+            attribute 'Parent' = "REQ-WRT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Provisional' = "VAL-004 – the list of SysML keywords (123 words rejected by pilot 2026-09.1 as names, listed in the test spec)";
+            attribute 'Verified by' = "TC-SWR-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-SWR-013:Parent:REQ-WRT-001' from 'REQ-SWR-013' to 'REQ-WRT-001';
+        dependency 'REQ-SWR-013:Verified by:TC-SWR-013' from 'REQ-SWR-013' to 'TC-SWR-013';
+        requirement def <'REQ-SWR-014'> ReqSwr014 {
+            doc /* The StructureWriter shall remove an underscore between two letters or digits and capitalize the character after it, and keep every other underscore. */
+            attribute '@Title' = "Camel case rule";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Names";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`.";
+            attribute 'Parent' = "REQ-WRT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-SWR-014:Parent:REQ-WRT-001' from 'REQ-SWR-014' to 'REQ-WRT-001';
+        dependency 'REQ-SWR-014:Verified by:TC-SWR-014' from 'REQ-SWR-014' to 'TC-SWR-014';
+        requirement def <'REQ-SWR-015'> ReqSwr015 {
+            doc /* If two definitions of the package, two members of a part or two features of a port definition get the same SysML name, then the StructureWriter shall report an error naming both. */
+            attribute '@Title' = "Name collisions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Names";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the slice 2 verification (F-6): `max_safe` and `maxSafe`, port `p_q` and `pQ` and a signature parameter called `result` all collide; the pilot only warns. Example: error naming `max_safe` and `maxSafe`.";
+            attribute 'Parent' = "REQ-WRT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-015";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-SWR-015:Parent:REQ-WRT-001' from 'REQ-SWR-015' to 'REQ-WRT-001';
+        dependency 'REQ-SWR-015:Verified by:TC-SWR-015' from 'REQ-SWR-015' to 'TC-SWR-015';
         //| ## Assumptions
         //|
         //| none
@@ -253,5 +309,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
         //| | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
         //| | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012 | Draft |
+        //| | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
+        //| | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
+        //| | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
     }
 }

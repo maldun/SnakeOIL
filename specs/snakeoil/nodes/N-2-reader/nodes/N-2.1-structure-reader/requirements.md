@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008 |
-| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012 |
+| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013 |
 
 ## Requirements
 
@@ -168,6 +168,19 @@
 - Status: Draft
 - History: –
 
+### REQ-SRD-013 – Finite defaults
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a float default is not a finite number, then the StructureReader shall report it as unsupported.
+- Rationale: Found by the slice 2 verification (F-5): `1e999` is read as infinity and written as `inf`, which the pilot rejects. Example: `x: attribute[float] = 1e999` at line 5.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-013
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -187,3 +200,4 @@ none
 | REQ-SRD-010 | low | REQ-RDR-004 | StructureReader | – | – | TC-SRD-010 | Draft |
 | REQ-SRD-011 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-011 | Draft |
 | REQ-SRD-012 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-012 | Draft |
+| REQ-SRD-013 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-013 | Draft |

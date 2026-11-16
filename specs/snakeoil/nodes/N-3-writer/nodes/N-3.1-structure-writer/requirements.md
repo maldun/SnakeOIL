@@ -10,6 +10,7 @@
 | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
 | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010 |
 | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012 |
+| 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
 
 ## Requirements
 
@@ -169,6 +170,46 @@
 - Status: Draft
 - History: –
 
+### REQ-SWR-013 – Quoted names
+- Level: low   Subject: StructureWriter
+- Group: Names
+- Text: The StructureWriter shall write a name in single quotes if it is a SysML keyword, starts with a digit or contains a character other than an ASCII letter, digit or underscore.
+- Rationale: Found by the slice 2 verification (F-5) and the pilot: `part`, `1model` and `größe` are rejected unquoted, `'part'`, `'1model'` and `'größe'` are accepted. A single quote inside a name is escaped with a backslash. Example: member `in` gives `attribute 'in' : Integer;`.
+- Parent: REQ-WRT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Provisional: VAL-004 – the list of SysML keywords (123 words rejected by pilot 2026-09.1 as names, listed in the test spec)
+- Verified by: TC-SWR-013
+- Status: Draft
+- History: –
+
+### REQ-SWR-014 – Camel case rule
+- Level: low   Subject: StructureWriter
+- Group: Names
+- Text: The StructureWriter shall remove an underscore between two letters or digits and capitalize the character after it, and keep every other underscore.
+- Rationale: Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`.
+- Parent: REQ-WRT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-014
+- Status: Draft
+- History: –
+
+### REQ-SWR-015 – Name collisions
+- Level: low   Subject: StructureWriter
+- Group: Names
+- Text: If two definitions of the package, two members of a part or two features of a port definition get the same SysML name, then the StructureWriter shall report an error naming both.
+- Rationale: Found by the slice 2 verification (F-6): `max_safe` and `maxSafe`, port `p_q` and `pQ` and a signature parameter called `result` all collide; the pilot only warns. Example: error naming `max_safe` and `maxSafe`.
+- Parent: REQ-WRT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-015
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -188,3 +229,6 @@ none
 | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
 | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
 | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012 | Draft |
+| REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
+| REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
+| REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |

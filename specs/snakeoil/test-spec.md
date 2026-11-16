@@ -82,6 +82,11 @@
 | TC-IFC-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
 | TC-IFC-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
 
+| TC-SWR-013 | REQ-SWR-013 | unit | 1 | keywords, odd names, package names | quoted exactly where needed | exact (stage 1) |
+| TC-SWR-014 | REQ-SWR-014 | unit | 1 | eight member names | camel case rule | exact (stage 1) |
+| TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
+| TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
+
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
 |---|---|---|---|
@@ -111,6 +116,7 @@ none in slice 1 (no performance bound; HR decision).
 | ID | Criterion | How we check | Who | Agreement |
 |---|---|---|---|---|
 | VAL-003 | Further names the SysML libraries inherit (beyond start and self) are added to the reserved-name list as models meet them | Owner reviews the warnings of real models | Stefan Reiterer | descriptive |
+| VAL-004 | The list of SysML keywords that must be quoted (123 words rejected by pilot 2026-09.1) is complete for the models people write; further words are added when found | Owner reviews pilot rejections of real models | Stefan Reiterer | descriptive |
 | VAL-001 | The owner can run `./dev check <file>`-style checks on a SysML file and trusts the verdict | Owner runs the pilot on two own SysML files and compares with the pilot's GUI | Stefan Reiterer | descriptive |
 
 ## Scenarios
@@ -577,3 +583,27 @@ none in slice 1 (no performance bound; HR decision).
 - Given: The example translated by the command line and the real pilot in the container.
 - When: `translate` output is checked with the reference check.
 - Then: The verdict is ACCEPTED (the structure-only thermostat of OC-1).
+
+### TC-SWR-013 – Quoted exactly where needed
+- Verifies: REQ-SWR-013
+- Given: Members named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt), a member `größe`, a plain member, and models named `1model`, `my-model` and `it's`.
+- When: The model is written.
+- Then: Each keyword member is written as `attribute 'word' : Integer;`; `größe` and the part `Größe` are in single quotes; the plain member is not; the packages are `'1model'`, `'My-model'` and `'It\'s'`.
+
+### TC-SWR-014 – Camel case rule
+- Verifies: REQ-SWR-014
+- Given: Members named max_safe, a__b, _x, _, x_, __x__, my_2nd and plain.
+- When: They are written.
+- Then: The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd and plain.
+
+### TC-SWR-015 – One error each naming both
+- Verifies: REQ-SWR-015
+- Given: (1) members max_safe and maxSafe in one part; (2) ports p_q and pQ in one part; (3) a signature port with a parameter result and an output; (4) a part HPowerPort and a part H with a port power.
+- When: Each model is written.
+- Then: Each gives exactly one error, naming both names (for (3) the name result, for (4) the name HPowerPort).
+
+### TC-SRD-013 – Only the infinite one reported
+- Verifies: REQ-SRD-013
+- Given: A part with `x: attribute[float] = 1e999` at line 5 and `y: attribute[float] = 1e-5` at line 6.
+- When: `read_source` is run.
+- Then: One error at line 5 naming x, saying unsupported; none for y.

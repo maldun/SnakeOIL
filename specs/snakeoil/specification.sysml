@@ -2177,6 +2177,47 @@ package Spec_snakeoil {
             attribute 'c6' = "exact (stage 1)";
         }
         //|
+        verification def <'TC-SWR-013'> TcSwr013 {
+            // style: row
+            attribute 'c1' = "TC-SWR-013";
+            attribute 'c2' = "REQ-SWR-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "keywords, odd names, package names";
+            attribute 'c6' = "quoted exactly where needed";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-014'> TcSwr014 {
+            // style: row
+            attribute 'c1' = "TC-SWR-014";
+            attribute 'c2' = "REQ-SWR-014";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "eight member names";
+            attribute 'c6' = "camel case rule";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-015'> TcSwr015 {
+            // style: row
+            attribute 'c1' = "TC-SWR-015";
+            attribute 'c2' = "REQ-SWR-015";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "four collisions";
+            attribute 'c6' = "one error each naming both";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-013'> TcSrd013 {
+            // style: row
+            attribute 'c1' = "TC-SRD-013";
+            attribute 'c2' = "REQ-SRD-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "float defaults 1e999 and 1e-5";
+            attribute 'c6' = "only the infinite one reported";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
         //| |---|---|---|---|
@@ -2264,6 +2305,14 @@ package Spec_snakeoil {
             attribute 'ID' = "VAL-003";
             attribute 'Criterion' = "Further names the SysML libraries inherit (beyond start and self) are added to the reserved-name list as models meet them";
             attribute 'How we check' = "Owner reviews the warnings of real models";
+            attribute 'Who' = "Stefan Reiterer";
+            attribute 'Agreement' = "descriptive";
+        }
+        requirement def <'VAL-004'> Val004 {
+            // style: row
+            attribute 'ID' = "VAL-004";
+            attribute 'Criterion' = "The list of SysML keywords that must be quoted (123 words rejected by pilot 2026-09.1) is complete for the models people write; further words are added when found";
+            attribute 'How we check' = "Owner reviews pilot rejections of real models";
             attribute 'Who' = "Stefan Reiterer";
             attribute 'Agreement' = "descriptive";
         }
@@ -2969,9 +3018,45 @@ package Spec_snakeoil {
             attribute 'Given' = "The example translated by the command line and the real pilot in the container.";
             attribute 'When' = "`translate` output is checked with the reference check.";
             attribute 'Then' = "The verdict is ACCEPTED (the structure-only thermostat of OC-1).";
-            // blank-after: 0
             // derived
             objective { verify 'REQ-REF-005'; }
+        }
+        verification def <'TC-SWR-013#scenario'> TcSwr013Scenario {
+            attribute '@Title' = "Quoted exactly where needed";
+            attribute 'Verifies' = "REQ-SWR-013";
+            attribute 'Given' = "Members named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt), a member `größe`, a plain member, and models named `1model`, `my-model` and `it's`.";
+            attribute 'When' = "The model is written.";
+            attribute 'Then' = "Each keyword member is written as `attribute 'word' : Integer;`; `größe` and the part `Größe` are in single quotes; the plain member is not; the packages are `'1model'`, `'My-model'` and `'It\\'s'`.";
+            // derived
+            objective { verify 'REQ-SWR-013'; }
+        }
+        verification def <'TC-SWR-014#scenario'> TcSwr014Scenario {
+            attribute '@Title' = "Camel case rule";
+            attribute 'Verifies' = "REQ-SWR-014";
+            attribute 'Given' = "Members named max_safe, a__b, _x, _, x_, __x__, my_2nd and plain.";
+            attribute 'When' = "They are written.";
+            attribute 'Then' = "The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd and plain.";
+            // derived
+            objective { verify 'REQ-SWR-014'; }
+        }
+        verification def <'TC-SWR-015#scenario'> TcSwr015Scenario {
+            attribute '@Title' = "One error each naming both";
+            attribute 'Verifies' = "REQ-SWR-015";
+            attribute 'Given' = "(1) members max_safe and maxSafe in one part; (2) ports p_q and pQ in one part; (3) a signature port with a parameter result and an output; (4) a part HPowerPort and a part H with a port power.";
+            attribute 'When' = "Each model is written.";
+            attribute 'Then' = "Each gives exactly one error, naming both names (for (3) the name result, for (4) the name HPowerPort).";
+            // derived
+            objective { verify 'REQ-SWR-015'; }
+        }
+        verification def <'TC-SRD-013#scenario'> TcSrd013Scenario {
+            attribute '@Title' = "Only the infinite one reported";
+            attribute 'Verifies' = "REQ-SRD-013";
+            attribute 'Given' = "A part with `x: attribute[float] = 1e999` at line 5 and `y: attribute[float] = 1e-5` at line 6.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "One error at line 5 naming x, saying unsupported; none for y.";
+            // blank-after: 0
+            // derived
+            objective { verify 'REQ-SRD-013'; }
         }
     }
     // file: top-level-spec.md

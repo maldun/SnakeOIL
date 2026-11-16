@@ -13,7 +13,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008 |
-        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012 |
+        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013 |
         //|
         //| ## Requirements
         //|
@@ -168,7 +168,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: a missing colon at line 4 column 18.";
+            attribute 'Rationale' = "Example: a missing colon at line 4 column 14.";
             attribute 'Parent' = "REQ-RDR-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -233,6 +233,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-012:Parent:REQ-RDR-006' from 'REQ-SRD-012' to 'REQ-RDR-006';
         dependency 'REQ-SRD-012:Verified by:TC-SRD-012' from 'REQ-SRD-012' to 'TC-SRD-012';
+        requirement def <'REQ-SRD-013'> ReqSrd013 {
+            doc /* If a float default is not a finite number, then the StructureReader shall report it as unsupported. */
+            attribute '@Title' = "Finite defaults";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the slice 2 verification (F-5): `1e999` is read as infinity and written as `inf`, which the pilot rejects. Example: `x: attribute[float] = 1e999` at line 5.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'REQ-SRD-013:Parent:REQ-RDR-006' from 'REQ-SRD-013' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-013:Verified by:TC-SRD-013' from 'REQ-SRD-013' to 'TC-SRD-013';
         //| ## Assumptions
         //|
         //| none
@@ -252,5 +270,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-010 | low | REQ-RDR-004 | StructureReader | – | – | TC-SRD-010 | Draft |
         //| | REQ-SRD-011 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-011 | Draft |
         //| | REQ-SRD-012 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-012 | Draft |
+        //| | REQ-SRD-013 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-013 | Draft |
     }
 }
