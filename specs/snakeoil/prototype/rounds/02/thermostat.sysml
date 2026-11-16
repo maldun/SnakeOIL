@@ -30,7 +30,9 @@ package ThermostatModel {
         doc /* Prose hint, unverified: the heater must never run above the safe limit. */
         subject t : Thermostat;
         require constraint {
-            not (t.sensor.reading.celsius > t.maxSafe.celsius) or not t.heater.powerOn
+            // 'always' (temporal) has no plain SysML expression; carried as metadata
+            // for the checkers, the body is the implication:
+            (t.sensor.reading.celsius > t.maxSafe.celsius) implies not t.heater.powerOn
         }
     }
 

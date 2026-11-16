@@ -30,6 +30,7 @@ Does the agreed syntax (constraint as function, state machine as class with deco
 | ASM-5 | Floats map to `Real`, bool to `Boolean` | other numeric types | not checked |
 | ASM-6 | Two port forms: `Port[In|Out, T]` for one direction; `@port def name(a: A, b: B) -> R` where parameters are in-items and the return type is the out-item (several in/out items, or both directions). Proposal for the owner to confirm | one form only | not checked |
 | ASM-7 | Units are named types (`Celsius`), not bare `float`, so the SysML result can use a quantity type; hints must pass a type checker | bare float with unit in a docstring | not checked |
+| ASM-8 | Logic in constraints: `and`/`or`/`not` and comparisons stay standard Python; implication as `implies(a, b)` (function, works on plain bools and type checkers) and `a.implies(b)` (method, only on our expression type); temporal as `always(p)` and `never(p)`; no operator overloading for logic. Owner decision 2026-11-16. Open: how comparisons on model attributes get the expression type so the method form type-checks | operator style `&`, `|`, `>>` | decided by owner |
 | ASM-3 | SysML syntax correct | – | not checked (spike in Plan) |
 
 ## Plausibility evidence

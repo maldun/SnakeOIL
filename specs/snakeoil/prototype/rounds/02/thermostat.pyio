@@ -6,7 +6,7 @@ functions (lambda for one-liners); state machines are classes built with
 inheritance and decorators, in the style of contextlib.
 """
 from snakeoil import (Part, Port, port, Celsius, Requirement, StateMachine, State,
-                      satisfy, transition, attribute, In, Out)
+                      satisfy, transition, attribute, In, Out, implies, always)
 
 
 class Temperature(Part):
@@ -43,7 +43,9 @@ class NeverOverheat:
     @staticmethod
     def constraint(t: Thermostat) -> bool:
         too_hot = t.sensor.reading.celsius > t.max_safe.celsius
-        return (not too_hot) or (not t.heater.power_on)
+        # implies(a, b) is the function form; on our expression type the
+        # method form too_hot.implies(...) is equivalent (owner decision).
+        return always(implies(too_hot, not t.heater.power_on))
 
 
 @satisfy(NeverOverheat)
