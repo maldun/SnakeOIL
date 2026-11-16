@@ -15,6 +15,7 @@ from snakeoil.model import (
     PartDef,
     PartUsage,
     PortDecl,
+    RequirementModel,
     SignaturePort,
     StructureModel,
     UnitType,
@@ -146,8 +147,12 @@ class _Collisions:
                 first[sysml_name] = (source_name, line)
 
 
-def write_structure(model: StructureModel, diagnostics: Diagnostics) -> str:
-    """Write the model as SysML v2 text.
+def write_structure(
+    model: StructureModel,
+    diagnostics: Diagnostics,
+    requirements: RequirementModel | None = None,
+) -> str:
+    """Write the model as SysML v2 text (requirements: stub, not written yet).
 
     Reserved member names give warnings; names that collide give errors.
     """
