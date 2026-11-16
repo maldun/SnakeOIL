@@ -44,12 +44,32 @@ class WallCollisionEndsGame:
 
 @satisfy(WallCollisionEndsGame)
 class GameFlow(StateMachine):
+    """One class per state machine; one nested class per state."""
     subject = SnakeGame
-    idle = state(initial=True)
-    running = state()
-    over = state()
 
-    # guards and triggers are functions; lambda is the one-liner shorthand
-    start = transition(idle, running, trigger=lambda g: g.key_in == 'space')
-    crash = transition(running, over, guard=lambda g: g.wall_hit or g.self_hit)
-    restart = transition(over, idle, trigger=lambda g: g.key_in == 'space')
+    class Idle(State):
+        initial = True
+
+    class Running(State):
+        def __enter__(self, g):      # SysML: entry action
+            g.score = 0
+
+        def __exit__(self, g, *exc):  # SysML: exit action
+            g.save_highscore()
+
+    class Over(State):
+        pass
+
+    # transitions are decorated functions; the function is the guard,
+    # trigger/effect are keyword arguments (convention to be settled in Plan)
+    @transition(Idle, Running, trigger=lambda g: g.key_in == 'space')
+    def start(g):
+        return True
+
+    @transition(Running, Over)
+    def crash(g):
+        return g.wall_hit or g.self_hit
+
+    @transition(Over, Idle, trigger=lambda g: g.key_in == 'space')
+    def restart(g):
+        return True

@@ -18,7 +18,7 @@ Two files: `snake_sketch.pyio` (Snake structure, one requirement, a state machin
 
 ## Findings
 - Parts, attributes, ports and requirements map naturally onto classes, annotations and decorators.
-- State machines are the awkward part: `state(...)` and `transition(...)` class attributes work syntactically, with guards and triggers as functions or lambdas (owner decision), so IDEs can check them.
+- State machines: one class per machine, nested state classes, `__enter__`/`__exit__` as entry/exit actions, decorated transition functions; valid Python (ast.parse check pending). Convention for guard vs. trigger vs. effect still open.
 - Formal constraints as strings lose IDE support; functions keep it (owner chose functions).
 
 ## Assumptions and choices the prototype made
