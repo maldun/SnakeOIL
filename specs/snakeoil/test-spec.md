@@ -27,6 +27,7 @@
 | SMOKE-ENV-001 | REQ-ENV-001 | smoke | real engine on the owner's machine | image builds; python3.12 and javac 21 inside | exit 0 (stage 3) |
 | SMOKE-CHK-001 | REQ-CHK-001 | smoke | real pilot, pinned release, Flashlight example fetched | ACCEPTED | verdict (stage 3) |
 | SMOKE-CHK-002 | REQ-CHK-002 | smoke | real pilot, deliberately broken file | REJECTED with a line and column | verdict (stage 3) |
+| SMOKE-CHK-003 | REQ-CHK-001 | smoke | real pilot, broken file directly in /tmp | REJECTED, not a pilot failure | verdict (stage 3) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -49,6 +50,7 @@ none in slice 1 (no performance bound; HR decision).
 | SMOKE-ENV-001 | REQ-ENV-001 | owner's machine | rootless podman, network | image builds |
 | SMOKE-CHK-001 | REQ-CHK-001 | owner's machine | pinned release fetched | Flashlight accepted |
 | SMOKE-CHK-002 | REQ-CHK-002 | owner's machine | pinned release fetched | broken file rejected |
+| SMOKE-CHK-003 | REQ-CHK-001 | owner's machine | pinned release fetched, file directly in /tmp | file is checked, not refused by the container engine |
 
 ## Validation criteria (checked in Phase 7)
 | ID | Criterion | How we check | Who | Agreement |
@@ -189,3 +191,9 @@ none in slice 1 (no performance bound; HR decision).
 - When: `check` is run on it.
 - Then: The verdict is REJECTED, the exit code 1, and a message with line and column names the undefined type.
 
+### SMOKE-CHK-003 – A file directly in /tmp is checked (amendment A-02)
+- Verifies: REQ-CHK-001
+- Given: The real pilot, a rootless podman with SELinux, and a file with an undefined type written directly into /tmp.
+- When: `check` is run on it.
+- Then: The verdict is REJECTED with exit code 1; it is not reported as a pilot failure (exit code 2).
+- And: No folder of the user (here /tmp) is mounted into the container or relabeled.

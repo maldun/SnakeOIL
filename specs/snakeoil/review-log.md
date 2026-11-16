@@ -111,3 +111,4 @@
 | TR-CHK-002 | test requirement | 43dbbc0c25cf | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
 | TR-CHK-003 | test requirement | 1d4c7c0dad28 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
 | TR-CHK-004 | test requirement | 1d947e2b2b97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| SMOKE-CHK-003 | check | ec7d414c5c36 | Stefan Reiterer | 2026-11-16 | approved | amendment A-02 approved 2026-11-16 |

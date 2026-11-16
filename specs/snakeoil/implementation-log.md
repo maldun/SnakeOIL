@@ -26,16 +26,16 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Recomputed without the product: a hand-made fake with `#!/bin/sh` in a PATH holding only that folder runs; `./dev test` then calls `pytest tests` and returns the fake's exit code 1 (checked in a scratch folder). The same fake with `#!/usr/bin/env bash` exits 127.
 - Decision (proposed): change the shebang in `make_fake_tool` to `#!/bin/sh` (the fake only uses `echo` and `exit`). No requirement, scenario or test requirement changes.
 - Kind: amendment (protected helper)
-- Status: proposed
-- Approved by: pending (a named person; the change is made outside this session)
+- Status: approved
+- Approved by: Stefan Reiterer, 2026-11-16 (the change to the protected helper is applied by the approver)
 
 ### A-02: smoke check with a file directly in /tmp (REQ-CHK-001)
 - Found in: T-06
 - Problem: the SELinux relabeling failure for a file directly in /tmp is not covered by any protected check; it was found by hand.
 - Decision (proposed): add a variant of SMOKE-CHK-002 that writes the broken file directly into /tmp (and a scenario in test-spec.md, plus its test requirement).
 - Kind: amendment (new protected check)
-- Status: proposed
-- Approved by: pending
+- Status: approved
+- Approved by: Stefan Reiterer, 2026-11-16 (the protected test and test requirement are changed by the approver; scenario and test-spec row by this session)
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
