@@ -20,6 +20,17 @@
 - Verified by: contract suite
 - Status: Draft
 
+### TR-ENV-003 – Recipe and lock inspection credibility
+- Applies to: TC-ENV-001, TC-ENV-002
+- Requirement: REQ-ENV-001
+- Group: Fakes
+- Kind: setup
+- Text: The recipe and lock checks shall read the committed files as they are and shall not build an image.
+- Rationale: Stage 0 checks run in seconds; the real build is SMOKE-ENV-001.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
 ### TR-ENV-002 – Dry-run and engine checks credibility
 - Applies to: TC-ENV-003, TC-ENV-004, TC-ENV-008
 - Requirement: REQ-ENV-003
@@ -76,7 +87,7 @@
 - Status: Draft
 
 ### TR-GEN-001 – Stage 0 and 1 checks credibility
-- Applies to: all TC- checks of stage 0 and 1
+- Applies to: TC-ENV-001, TC-ENV-002, TC-ENV-003, TC-ENV-004, TC-ENV-005, TC-ENV-006, TC-ENV-007, TC-ENV-008, TC-CHK-001, TC-CHK-002, TC-CHK-003, TC-CHK-004, TC-CHK-005, TC-CHK-006, TC-CHK-007, TC-CHK-008, TC-CHK-009, TC-CHK-010, TC-CHK-011
 - Requirement: REQ-REP-003
 - Group: Environment
 - Kind: setup
@@ -98,7 +109,7 @@
 - Status: Draft
 
 ### TR-GEN-003 – Each check credibility
-- Applies to: all TC- checks
+- Applies to: TC-ENV-001, TC-ENV-002, TC-ENV-003, TC-ENV-004, TC-ENV-005, TC-ENV-006, TC-ENV-007, TC-ENV-008, TC-CHK-001, TC-CHK-002, TC-CHK-003, TC-CHK-004, TC-CHK-005, TC-CHK-006, TC-CHK-007, TC-CHK-008, TC-CHK-009, TC-CHK-010, TC-CHK-011
 - Requirement: REQ-REP-001
 - Group: Isolation
 - Kind: setup
