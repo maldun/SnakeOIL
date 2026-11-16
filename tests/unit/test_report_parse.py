@@ -1,4 +1,5 @@
 """Unit tests of the pilot transcript parser (REQ-CHK-002, REQ-CHK-003)."""
+
 import pytest
 
 from snakeoil.refcheck.errors import PilotUnavailable

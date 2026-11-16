@@ -18,7 +18,7 @@ def check_file(path: Path, runner: PilotRunner, tag: str, out: TextIO) -> int:
         return FAILED
     try:
         report = parse_transcript(runner.run(path, tag))
-    except PilotUnavailable as problem:
+    except (PilotUnavailable, OSError) as problem:
         print(f"{path}: pilot failed to run: {problem}", file=out)
         return FAILED
     print(f"{path}: {'ACCEPTED' if report.accepted else 'REJECTED'}", file=out)

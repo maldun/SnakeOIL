@@ -11,7 +11,12 @@ from snakeoil.refcheck.runner import PilotRunner
 def run_corpus(listing: Path, root: Path, runner: PilotRunner, out: TextIO) -> int:
     """Check every file named in the list; end with the counts."""
     tag = read_pins(root).pilot_tag
-    names = [line.strip() for line in listing.read_text().splitlines() if line.strip()]
+    try:
+        lines = listing.read_text().splitlines()
+    except OSError as problem:
+        print(f"cannot read the list {listing}: {problem}", file=out)
+        return FAILED
+    names = [line.strip() for line in lines if line.strip()]
     codes = [check_file(Path(name), runner, tag, out) for name in names]
     accepted = codes.count(ACCEPTED)
     failed = codes.count(FAILED)

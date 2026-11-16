@@ -63,7 +63,13 @@ def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
         except DownloadError as problem:
             print(f"fetch failed, existing files unchanged: {problem}", file=out)
             return FAILED
-        target.mkdir(parents=True, exist_ok=True)
-        extract_without_top_folder(archive, target)
+        try:
+            target.mkdir(parents=True, exist_ok=True)
+            extract_without_top_folder(archive, target)
+        except (tarfile.TarError, OSError) as problem:
+            print(
+                f"fetch failed, the archive could not be unpacked: {problem}", file=out
+            )
+            return FAILED
     print(f"fetched release {tag} into {target}", file=out)
     return 0

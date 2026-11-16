@@ -11,6 +11,18 @@ from snakeoil.refcheck.fetch import UrlDownloader, fetch_examples
 from snakeoil.refcheck.pins import read_pins
 from snakeoil.refcheck.runner import ContainerRunner
 
+USAGE = "usage: python -m snakeoil.refcheck check FILE... | corpus LIST | fetch"
+
+
+def pins_problem(project: Path, out: TextIO) -> bool:
+    """Print a message and return True if the pin file cannot be read."""
+    try:
+        read_pins(project)
+    except (OSError, KeyError, ValueError) as problem:
+        print(f"cannot read tools/pins.toml in {project}: {problem!r}", file=out)
+        return True
+    return False
+
 
 def main(
     argv: Sequence[str],
@@ -23,15 +35,21 @@ def main(
     """Run `check FILE...`, `fetch` or `corpus LIST` and return the exit code."""
     out = stdout or sys.stdout
     project = root or Path.cwd()
-    command, *arguments = argv
     pilot = runner or ContainerRunner(project)
-    if command == "check":
-        pins = read_pins(project)
-        codes = [check_file(Path(a), pilot, pins.pilot_tag, out) for a in arguments]
-        return combined_code(codes)
-    if command == "corpus":
-        return run_corpus(Path(arguments[0]), project, pilot, out)
-    if command == "fetch":
-        return fetch_examples(project, downloader or UrlDownloader(), out)
-    print(f"unknown or unfinished command: {command}", file=out)
-    return FAILED
+    match list(argv):
+        case ["check", *files] if files:
+            if pins_problem(project, out):
+                return FAILED
+            tag = read_pins(project).pilot_tag
+            return combined_code([check_file(Path(f), pilot, tag, out) for f in files])
+        case ["corpus", listing]:
+            if pins_problem(project, out):
+                return FAILED
+            return run_corpus(Path(listing), project, pilot, out)
+        case ["fetch"]:
+            if pins_problem(project, out):
+                return FAILED
+            return fetch_examples(project, downloader or UrlDownloader(), out)
+        case _:
+            print(USAGE, file=out)
+            return FAILED

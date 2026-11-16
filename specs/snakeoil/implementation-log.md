@@ -17,6 +17,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | The plain `eclipse-temurin:21-jdk` tag moved to Ubuntu 26.04 (Python 3.14, no python3.12 packages); the image is pinned to `21-jdk-noble` | T-06 | TC-ENV-001 (names the JDK 21 base) and SMOKE-ENV-001 (python3.12 and javac 21 inside) |
 | The pilot rejects a relative library path in the container (URL-encodes it, then cannot open it); the runner passes an absolute /work path | T-06 | SMOKE-CHK-001, SMOKE-CHK-002 |
 | podman refuses `:Z` relabeling of /tmp itself and would relabel user folders; the runner copies the file into a fresh temporary folder and mounts that | T-06 | SMOKE-CHK-003 (A-02, approved and applied) |
+| `check` without a file exited 0 silently; several bad calls crashed with a traceback and exit 1 (verification findings F-1, F-2) | fix after T-06 | tests/unit/test_cli_errors.py (7 cases), written first and seen red |
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 
 ## Plan amendments
@@ -46,12 +47,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
 | The checked file is copied to a temporary folder; SysML files that import siblings cannot be checked yet | src/snakeoil/refcheck/runner.py | Add a requirement for multi-file models before the translator needs it |
+| Usage errors, a missing list file, an unreadable file, a missing pin file and a corrupt archive end with a message and exit code 2 | src/snakeoil/refcheck/cli.py, check.py, corpus.py, fetch.py | Add to REQ-CHK-004 and REQ-CHK-008 |
 | The image name is `snakeoil-dev` and the engine is podman, else docker | dev, src/snakeoil/refcheck/runner.py | State in REQ-ENV-003 / REQ-CHK-001 |
 | A file that fails (missing, pilot failure) is not counted as rejected; the summary adds `, N failed` only when N > 0; the corpus exit code follows the same rule as check (failure wins) | src/snakeoil/refcheck/corpus.py | Add to REQ-CHK-010 |
 | The examples are downloaded as the release tarball `archive/refs/tags/<tag>.tar.gz` of the SysML-v2-Release repository (not tried against the network yet) | src/snakeoil/refcheck/fetch.py | State the source URL pattern in REQ-CHK-006 or HR-002; verify in T-06 |
 | A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |
 | With several files, a failure wins over a rejection in the exit code | src/snakeoil/refcheck/cli.py | Add to REQ-CHK-004 (edge case already in the test spec for one file) |
-| Base image is the `21-jdk` tag of eclipse-temurin, not pinned to a digest | containers/Containerfile | Pin the digest when the pins file gets a section for images |
+| Base image is `eclipse-temurin:21-jdk-noble` (Ubuntu 24.04, Python 3.12), pinned to the tag but not to a digest | containers/Containerfile | Pin the digest when the pins file gets a section for images |
 
 ## Decisions
+- Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).
+- Verification of slice 1 (independent agent): verified with findings; F-1 and F-2 fixed; F-3, F-5 to F-11 open, owner decides.
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.
