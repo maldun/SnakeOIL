@@ -1,4 +1,82 @@
 #!/usr/bin/env bash
-# Stub of the developer entry script (real script comes with task T-02).
-echo "dev: not implemented" >&2
-exit 3
+# Developer entry script of SnakeOIL (REQ-ENV-003 to REQ-ENV-008).
+#
+#   ./dev [--dry-run] test | lint | types | venv | image | exec <command...>
+#
+# Container mode (default) runs the command in the development image on the
+# project folder. DEV_MODE=local runs the tools directly (inside the image and
+# in a virtual environment). --dry-run prints the commands and runs nothing.
+# Only shell builtins are used before the engine check, so a missing engine
+# is reported cleanly.
+
+IMAGE="snakeoil-dev"
+ROOT="$(cd "${BASH_SOURCE[0]%/*}" && pwd)"
+DRY=0
+
+die() { echo "dev: $*" >&2; exit 2; }
+
+# Print the command (dry run) or run it.
+run() {
+    if [ "$DRY" = 1 ]; then printf '%q ' "$@"; printf '\n'; return 0; fi
+    "$@"
+}
+
+find_engine() {
+    if command -v podman >/dev/null 2>&1; then echo podman
+    elif command -v docker >/dev/null 2>&1; then echo docker
+    else return 1
+    fi
+}
+
+# Mount option for SELinux hosts (podman); harmless elsewhere.
+mount_for() { if [ "$1" = podman ]; then echo "$ROOT:/work:Z"; else echo "$ROOT:/work"; fi; }
+
+ensure_image() {
+    "$1" image inspect "$IMAGE" >/dev/null 2>&1 \
+        || "$1" build -t "$IMAGE" -f "$ROOT/containers/Containerfile" "$ROOT"
+}
+
+# Run a command in the container on the project folder.
+in_container() {
+    local engine
+    engine="$(find_engine)" || die "no container engine found (install podman or docker)"
+    [ "$DRY" = 1 ] || ensure_image "$engine" || die "image build failed"
+    run "$engine" run --rm -v "$(mount_for "$engine")" -w /work "$IMAGE" "$@"
+}
+
+# Run a tool locally; a missing tool is named.
+local_tool() {
+    if [ "$DRY" != 1 ] && ! command -v "$1" >/dev/null 2>&1; then
+        die "$1 not found on PATH (run ./dev venv, or use the container)"
+    fi
+    run "$@"
+}
+
+[ "$1" = "--dry-run" ] && { DRY=1; shift; }
+CMD="$1"; shift
+
+case "$CMD" in
+    test|lint|types)
+        if [ "${DEV_MODE:-container}" = local ]; then
+            cd "$ROOT" || die "cannot enter $ROOT"
+            case "$CMD" in
+                test) local_tool pytest tests ;;
+                lint) local_tool ruff check src tests ;;
+                types) local_tool mypy src ;;
+            esac
+        else
+            in_container ./dev "$CMD"
+        fi ;;
+    venv)
+        cd "$ROOT" || die "cannot enter $ROOT"
+        run python3.12 -m venv .venv \
+            && run .venv/bin/pip install -r requirements-dev.lock ;;
+    image)
+        engine="$(find_engine)" || die "no container engine found (install podman or docker)"
+        run "$engine" build -t "$IMAGE" -f "$ROOT/containers/Containerfile" "$ROOT" ;;
+    exec)
+        if [ "${DEV_MODE:-container}" = local ]; then run "$@"; else in_container "$@"; fi ;;
+    *)
+        echo "usage: ./dev [--dry-run] test|lint|types|venv|image|exec <command...>" >&2
+        exit 2 ;;
+esac

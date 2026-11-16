@@ -5,17 +5,26 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Task | Status | Commit | Tests green (reported) | Notes |
 |---|---|---|---|---|
 | T-01 | done | see git log | TC-ENV-001, TC-ENV-002 | Containerfile on Temurin 21 JDK, python3.12 from the distribution, tools from the lock file; pins in tools/pins.toml |
+| T-02 | partly done | see git log | TC-ENV-003, -004, -008 (5 of 11 test cases); TC-ENV-005, -006, -007 blocked by A-01 | `./dev` implemented; the six blocked cases fail because of a defect in the protected fake-tool helper |
 
 ## Findings
 | Finding | Task | Covered by test |
 |---|---|---|
 
 ## Plan amendments
-none
+### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
+- Found in: T-02
+- Problem: `tests/helpers/fake_tools.py` writes fake tools starting with `#!/usr/bin/env bash`. The checks run with PATH set to the fakes folder only, so `env` cannot find `bash` and the fake exits with 127 before ./dev matters. The six cases of TC-ENV-005/006/007 therefore fail whatever ./dev does.
+- Recomputed without the product: a hand-made fake with `#!/bin/sh` in a PATH holding only that folder runs; `./dev test` then calls `pytest tests` and returns the fake's exit code 1 (checked in a scratch folder). The same fake with `#!/usr/bin/env bash` exits 127.
+- Decision (proposed): change the shebang in `make_fake_tool` to `#!/bin/sh` (the fake only uses `echo` and `exit`). No requirement, scenario or test requirement changes.
+- Kind: amendment (protected helper)
+- Status: proposed
+- Approved by: pending (a named person; the change is made outside this session)
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
+| 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | open; T-03 to T-05 continue, T-02 finishes after A-01 |
 
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
