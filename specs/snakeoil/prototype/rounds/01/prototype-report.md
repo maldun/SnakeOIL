@@ -11,21 +11,21 @@ Can the core of a SysML v2 model (parts, ports, requirements with formal constra
 |---|---|---|
 | FR-1 | Python-like source is accepted by standard Python tooling | partly: sketch is valid Python; not yet machine-checked with `ast.parse` |
 | FR-2 | Source translates to SysML v2 text | partly: expected output hand-written, unverified |
-| FR-3 | Requirements carry a formal part, prose is marked unverifiable | partly: constraint as string, see ASM-2 |
+| FR-3 | Requirements carry a formal part, prose is marked unverifiable | partly: constraint as function, see ASM-2 |
 
 ## What was built
 Two files: `snake_sketch.pyio` (Snake structure, one requirement, a state machine) and `snake_expected.sysml` (hand-written expected output). No tooling ran.
 
 ## Findings
 - Parts, attributes, ports and requirements map naturally onto classes, annotations and decorators.
-- State machines are the awkward part: `state(...)` and `transition(...)` class attributes work syntactically, but guards and triggers as strings lose IDE support.
-- Formal constraints as strings also lose IDE support; a restricted Python expression (lambda or comparison on attributes) would keep it.
+- State machines are the awkward part: `state(...)` and `transition(...)` class attributes work syntactically, with guards and triggers as functions or lambdas (owner decision), so IDEs can check them.
+- Formal constraints as strings lose IDE support; functions keep it (owner chose functions).
 
 ## Assumptions and choices the prototype made
 | ID | Assumption or choice | Alternatives | Evidence |
 |---|---|---|---|
 | ASM-1 | Types are `attribute[int]`-style generics | plain annotations `x: int` plus marker defaults | not checked |
-| ASM-2 | Formal constraint is a string | lambda / expression objects, which an IDE can check | not checked |
+| ASM-2 | Formal constraint is a function definition, lambda for one-liners (owner decision, OQ-3) | string | decided by owner 2026-11-16 |
 | ASM-3 | SysML snippet syntax is correct | – | not checked against the pilot implementation |
 
 ## Plausibility evidence
@@ -40,4 +40,4 @@ None measured. Rating: estimate, to be settled in Plan by a spike (parse the ske
 Decided by: <pending>. Only carried items enter Plan.
 
 ## Effect on the TLS
-Risk R-1 (syntax mapping of behavior and constraints) stays open; ASM-2 raised as open question OQ-3.
+Risk R-1 (syntax mapping of behavior and constraints) stays open; OQ-3 resolved by the owner: functions, lambda for one-liners.

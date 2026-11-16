@@ -33,8 +33,13 @@ class SnakeGame(Part):
 class WallCollisionEndsGame:
     """Prose hint, unverified: the game ends when the snake hits a wall."""
     subject = SnakeGame
-    # formal, machine-checkable part:
-    constraint = "snake.head.x < 0 or snake.head.x >= board.width -> game_over"
+    # formal, machine-checkable part (decision OQ-3: function definition;
+    # a lambda is the shorthand for one-liners)
+    @staticmethod
+    def constraint(game: SnakeGame) -> bool:
+        head = game.snake.body[0]
+        hit = head.x < 0 or head.x >= game.board.width
+        return (not hit) or game.game_over
 
 
 @satisfy(WallCollisionEndsGame)
@@ -44,6 +49,7 @@ class GameFlow(StateMachine):
     running = state()
     over = state()
 
-    start = transition(idle, running, trigger="key_in == 'space'")
-    crash = transition(running, over, guard="wall_hit or self_hit")
-    restart = transition(over, idle, trigger="key_in == 'space'")
+    # guards and triggers are functions; lambda is the one-liner shorthand
+    start = transition(idle, running, trigger=lambda g: g.key_in == 'space')
+    crash = transition(running, over, guard=lambda g: g.wall_hit or g.self_hit)
+    restart = transition(over, idle, trigger=lambda g: g.key_in == 'space')

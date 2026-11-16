@@ -19,13 +19,14 @@ All items of section 3, also those for later iterations. The current iteration i
 ### Candidate goals (increments) and proposed first split
 | Candidate goal | What users get (outcome) | Likely in scope | Why this cut (what it lets us check early) |
 |---|---|---|---|
-| G-MVP: thin core compiler | A programmer writes a small model and gets valid SysML v2 text | FR-1, FR-2, FR-3, FR-4, FR-5, FR-10, FR-13 | Checks the central risk, the syntax mapping, against the official examples before anything else |
+| G-MVP.CORE: compile an OMG example | A programmer takes one chosen public OMG example, writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
+| G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
 | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7 | Needs a stable core language; separate risk (formal methods) |
 | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
 | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
 | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
 | G-REVERSE: reverse translation | SysML v2 text turns back into the language | FR-8 | Explicitly later per owner |
-First goal has 7 items (below the ~8 limit): no further split proposed. Decision by the team.
+G-MVP is split by the owner into the two subgoals above (shared requirements FR-1, FR-2, FR-4 are frozen at G-MVP and agreed by both subgoals in Plan). Owner's decision 2026-11-16: the first prototype only needs to compile one OMG example; the full expression and function language follows in later goals.
 
 ## 3. Top-level requirements
 
@@ -112,10 +113,10 @@ Greenfield. See `research.md`.
 | R-2: Reference tooling needs a Java environment | Medium: dependency for validation | Plan: decide dependency and CI |
 | OQ-1: License of the OMG example models (can they be copied into the repo?) | Medium: FR-10 | Read the repository licenses before Plan; owner |
 | OQ-2: Exact SysML v2 syntax of snippets in round 01 | Low | First spike with reference tooling |
-| OQ-3: Should formal constraints be strings or Python expressions? | High: FR-1, FR-4 | Decide with the prototype in Plan; owner |
+| OQ-3: Form of formal constraints | High: FR-1, FR-4 | RESOLVED 2026-11-16 by owner: constraints are written as ordinary function definitions; a lambda is the shorthand for one-liners. Strings are not used. Details and limits of the allowed subset are settled in Plan |
 | OQ-4: Which SysML v2 constructs belong to the core set of G-MVP? | Medium | Decide in Plan step 0 (goal) |
 | OQ-5: Required accepted share of OMG examples for G-MVP | Medium | Decide in Plan step 0 |
-| OQ-6: Does "executable behavior" cover loops only or also expressions and functions? | Medium: FR-5 | Interview, then Plan |
+| OQ-6: Scope of "executable behavior" | Medium: FR-5 | RESOLVED 2026-11-16 by owner: expressions and functions as well as loops are in scope of the language; the first goal restricts itself (see candidate goals). Guards and triggers are functions or lambdas like constraints. State machines are dedicated classes (proposal, owner to confirm) |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
