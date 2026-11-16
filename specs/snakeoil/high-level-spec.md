@@ -32,7 +32,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | DEP-3 | tool | ruff (style, PEP 8) | version fixed in the lock file at setup | FR-1 style checks | Another linter: low effort | HR-004 |
 | DEP-4 | tool | mypy (type check) | version fixed in the lock file at setup | Type hints must pass a checker (ASM-7) | Another checker: low effort | HR-001, HR-004 |
 | DEP-5 | tool | OMG SysML v2 pilot implementation (Java, Maven) | release tag fixed at setup (T-01) | Reference tooling that accepts or rejects SysML v2 text (FR-10, NFR-5) | Pin a different release; no replacement exists | HR-002 |
-| DEP-6 | tool | Java 21 and Maven | Java 21 (host 21.0.10); Maven version fixed in the image | Build and run the pilot implementation | Another JDK 21: low effort | HR-002 |
+| DEP-6 | tool | Java 21 JDK (compiler for the checker) | Java 21 (container image `eclipse-temurin:21-jdk`; host has only a runtime) | Run the pilot's jar and compile the small checker; Maven is only needed to build the pilot from source (round 03) | Another JDK 21: low effort | HR-002 |
 | DEP-7 | data | OMG example models (SysML-v2-Release repository, EPL-2.0) | release tag fixed at setup | Test corpus for FR-10; fetched, never committed | Pin a tag; license obliges the fetch script | HR-002 |
 | DEP-8 | tool | podman | 5.7.1 (host) | Development container | Docker is also installed; the recipe is a plain Containerfile | HR-004 |
 | DEP-9 | licence | LGPL-3.0-or-later for our code; EPL-2.0 for fetched examples | n/a (license texts in COPYING, COPYING.LESSER) | Owner decision | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
@@ -99,7 +99,7 @@ Greenfield; nothing to integrate. The repository holds `COPYING` (GPL v3 text), 
 | Risk / question | Impact | Mitigation / owner |
 |---|---|---|
 | R-1: Syntax mapping of constraints and behavior may not stay valid Python | High | Spikes in step 1b; prototype rounds 01 and 02 |
-| R-2: Method form `a.implies(b)` needs typed expression objects (ASM-8) | Medium | Spike; function form is the fallback |
-| R-3: Pilot implementation may be hard to build or run headless in the container | Medium | Early task: image with pilot, run on one example before any translator code |
-| OQ-7: Which pilot release tag to pin? | Low | T-01 |
+| R-2: Method form `a.implies(b)` needs typed expression objects (ASM-8) | Medium | RESOLVED 2026-11-16 (round 03): function form type-checks; method form only on an explicit wrapper `expr(...)` |
+| R-3: Pilot implementation may be hard to build or run headless in the container | Medium | RESOLVED 2026-11-16 (round 03): runs headless in rootless podman from the release jar; Flashlight accepted, broken file rejected |
+| OQ-7: Which pilot release tag to pin? | Low | Spike used 2026-09.1 (kernel 0.63.1); pin in T-01 |
 | OQ-8: Port signature form and entry/exit effects in SysML (ASM-6) | Medium | Same spike as R-4 |

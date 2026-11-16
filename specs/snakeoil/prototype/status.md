@@ -7,7 +7,8 @@ Demonstrator deployed at: none yet (paper sketch) · Last updated: round 02 upda
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
 | Syntax sketch of Snake | FR-1, FR-2, FR-3 | mock | – | – | 2026-11-16 | Two files, no tooling; round 01 |
-| Thermostat original example pair | FR-1, FR-2, FR-3, FR-4, FR-5 | mock | – | – | 2026-11-16 | Round 02; two files, hand-written expected SysML; updated for type hints, unit type and signature ports |
+| Thermostat original example pair | FR-1, FR-2, FR-3, FR-4, FR-5 | mock | – | – | 2026-11-16 | Round 02; two files, expected SysML now ACCEPTED by the pilot (round 03); type hints, unit type, signature ports |
+| Reference check (pilot in podman) | FR-10, NFR-5 | mock | – | – | 2026-11-16 | Round 03 spike: `Check.java`, Flashlight accepted |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 

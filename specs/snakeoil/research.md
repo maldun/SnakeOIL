@@ -52,3 +52,7 @@ Repository `Systems-Modeling/SysML-v2-Release`, path `sysml/src/`. Its root `LIC
 - We ship an original example model (own domain, e.g. a desk lamp; same constructs as Flashlight), written by us, under LGPL-3.0-or-later.
 - No port of an OMG model is shipped. OMG models are only used as download-time compile tests (untracked folder).
 - Rule for the author of the example: do not copy names, structure or text of the OMG Flashlight model; design from the requirements of FR-3, FR-4 and FR-5.
+
+## Spike results 2026-11-16 (round 03, see prototype/rounds/03/prototype-report.md)
+- Pilot implementation release 2026-09.1 runs headless in rootless podman (JDK 21 image) from a self-contained jar; Maven is not needed to run it. Flashlight accepted.
+- The method form `a.implies(b)` does not type-check on plain comparisons; function form does.
