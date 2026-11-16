@@ -33,3 +33,12 @@ None, greenfield. Intended flow (`input/Concept.md:19-23`): write `.pyio`, compi
 - Contents and size of the OMG example set.
 - Formal checking tools in detail (deferred to Plan).
 - Content of the web results was treated as data and not read in full.
+
+## OMG example models (researched 2026-11-16, GitHub API, not yet cloned)
+Repository `Systems-Modeling/SysML-v2-Release`, path `sysml/src/`. Its root `LICENSE` is the Eclipse Public License 2.0 (GitHub reports EPL-2.0). The pilot implementation repo is reported LGPL-3.0 (different license, see above).
+- `examples/` (22 folders): Analysis, Arrowhead Framework, Association, Camera, Cause and Effect, Comment, Flashlight, Geometry, Import Tests, Individuals, Interaction Sequencing, Mass Roll-up, Metadata, Packet, Requirements, Room Model, Simple Tests, State Space Representation, Timeslice and Snapshot, Variability, Vehicle, v1 Spec Examples.
+- `training/`: numbered lessons from 01 Packages through 25 Transitions and beyond (part definitions, ports, interfaces, actions, states, ...). Only the first 25 were listed.
+- `validation/`: not looked at.
+- Small candidates: `Camera Example` (2 files, about 250 bytes each), `Flashlight Example` (1 file, 1.2 KB), `Requirements Examples` (3 files, about 1 KB each), `Simple Tests` (many one-construct files of 0.2 to 2.5 KB: Part, Constraint, Enumeration, Action, ...), the training lessons 01 to 10.
+- Large: `Vehicle Example` (Annex A SimpleVehicleModel, 73 KB, plus 3 smaller files).
+- OQ-1 (license) partly answered: examples are EPL-2.0, not public domain. Copying them into this LGPL repo is a legal question for the owner; the safe plan is a download script that fetches them into an untracked folder. Not legal advice.
