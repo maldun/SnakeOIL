@@ -76,6 +76,8 @@
 | REQ-SYN-007 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 | REQ-SYN-008 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 | REQ-SYN-009 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-SYN-010 | CORE, SNAKE | as above |
+| REQ-SYN-011 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 
 ## Agreement
 | Subgoal | Agreed by | Date |

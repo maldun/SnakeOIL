@@ -14,3 +14,4 @@
 | REQ-SYN-003 | requirement | 7bf0dfa91474 | Stefan Reiterer | 2026-11-16 | approved | batch 2, 2026-11-16; SYN-003 is an error |
 | REQ-SYN-004 | requirement | 43a973dee9e1 | Stefan Reiterer | 2026-11-16 | approved | batch 2, 2026-11-16; SYN-003 is an error |
 | REQ-SYN-005 | requirement | 3f9ebced53ab | Stefan Reiterer | 2026-11-16 | approved | batch 2, 2026-11-16; SYN-003 is an error |
+| REQ-SYN-006 | requirement | 29e9541ee242 | Stefan Reiterer | 2026-11-16 | approved | batch 3, 2026-11-16 |

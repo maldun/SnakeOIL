@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
-| 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-008, REQ-SYN-009 |
+| 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009 |
 | 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
@@ -103,11 +103,11 @@
 - Status: Draft
 - History: –
 
-### REQ-SYN-007 – Two port forms
+### REQ-SYN-007 – Declarative port form
 - Level: top   Subject: SnakeOILSystem
 - Group: Language forms
-- Text: The SnakeOILSystem shall read a port either from a declaration `Port[direction, type]` or from a decorated function whose parameters are inputs and whose return type is the output.
-- Rationale: ASM-6: the declarative form for one direction, the signature form for several items.
+- Text: The SnakeOILSystem shall read a port from a declaration of the form `Port[direction, type]`.
+- Rationale: ASM-6: the declarative form is for one direction and one type. Example: `power_on: Port[In, bool]`.
 - Parent: FR-3
 - Priority: Must
 - Verification method: Test
@@ -117,11 +117,12 @@
 - Status: Draft
 - History: –
 
-### REQ-SYN-008 – Implication and temporal helpers
+
+### REQ-SYN-008 – Implication
 - Level: top   Subject: SnakeOILSystem
 - Group: Language forms
-- Text: The SnakeOILSystem shall read `implies(a, b)` as logical implication and `always(p)` as a property that holds in every state.
-- Rationale: ASM-8: `and`, `or`, `not` stay plain Python; `always` has no plain SysML expression (documentation form).
+- Text: The SnakeOILSystem shall read `implies(a, b)` as logical implication of b by a.
+- Rationale: ASM-8: `and`, `or`, `not` stay plain Python. The method form `expr(a).implies(b)` is read the same way (round 03).
 - Parent: FR-4
 - Priority: Must
 - Verification method: Test
@@ -134,14 +135,42 @@
 ### REQ-SYN-009 – Unit types
 - Level: top   Subject: SnakeOILSystem
 - Group: Language forms
-- Text: The SnakeOILSystem shall read a named type such as Celsius as a unit type of its base type.
-- Rationale: ASM-7: a unit type keeps the unit in the SysML result instead of a bare Real.
+- Text: The SnakeOILSystem shall read a named type derived from int, float, bool or str as a unit type of that base type.
+- Rationale: ASM-7: a unit type keeps the unit in the SysML result instead of a bare Real. Base types map as in REQ-STR-003.
 - Parent: FR-3
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-009
+- Status: Draft
+- History: –
+
+### REQ-SYN-010 – Signature port form
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read a port from a decorated function whose parameters are its inputs and whose return type is its output.
+- Rationale: ASM-6: the signature form is for several items or both directions. Example: `@port def status(self, setpoint: Celsius) -> Celsius`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-010
+- Status: Draft
+- History: –
+
+### REQ-SYN-011 – Always
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall read `always(p)` as the property that p holds in every state.
+- Rationale: ASM-8: `always` has no plain SysML expression; its SysML form is REQ-RQT-005.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
+- Verified by: TC-SYN-011
 - Status: Draft
 - History: –
 
@@ -632,6 +661,8 @@
 | REQ-SYN-007 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-007 | Draft |
 | REQ-SYN-008 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-008 | Draft |
 | REQ-SYN-009 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-009 | Draft |
+| REQ-SYN-010 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-010 | Draft |
+| REQ-SYN-011 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-011 | Draft |
 | REQ-STR-001 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-001 | Draft |
 | REQ-STR-002 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-002 | Draft |
 | REQ-STR-003 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-003 | Draft |
