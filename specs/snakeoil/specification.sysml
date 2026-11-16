@@ -1126,7 +1126,7 @@ package Spec_snakeoil {
         requirement def <'TR-GEN-002'> TrGen002 {
             doc /* Smoke checks shall run on the owner's machine with rootless podman 5.7 or newer and network access, using the pins of `tools/pins.toml`. */
             attribute '@Title' = "Smoke checks credibility";
-            attribute 'Applies to' = "SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002";
+            attribute 'Applies to' = "SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002, SMOKE-CHK-003";
             attribute 'Requirement' = "REQ-REF-001";
             attribute 'Group' = "Environment";
             attribute 'Kind' = "setup";
@@ -1139,6 +1139,7 @@ package Spec_snakeoil {
         dependency 'TR-GEN-002:Applies to:SMOKE-ENV-001' from 'TR-GEN-002' to 'SMOKE-ENV-001';
         dependency 'TR-GEN-002:Applies to:SMOKE-CHK-001' from 'TR-GEN-002' to 'SMOKE-CHK-001';
         dependency 'TR-GEN-002:Applies to:SMOKE-CHK-002' from 'TR-GEN-002' to 'SMOKE-CHK-002';
+        dependency 'TR-GEN-002:Applies to:SMOKE-CHK-003' from 'TR-GEN-002' to 'SMOKE-CHK-003';
         dependency 'TR-GEN-002:Requirement:REQ-REF-001' from 'TR-GEN-002' to 'REQ-REF-001';
         requirement def <'TR-GEN-003'> TrGen003 {
             doc /* Each check shall work in its own temporary folder and leave the project folder unchanged. */
@@ -1426,6 +1427,17 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-CHK-002'; }
         }
+        verification def <'SMOKE-CHK-003'> SmokeChk003 {
+            // style: row
+            attribute 'Test ID' = "SMOKE-CHK-003";
+            attribute 'Verifies' = "REQ-CHK-001";
+            attribute 'Level' = "smoke";
+            attribute 'Setup / inputs' = "real pilot, broken file directly in /tmp";
+            attribute 'Expected result' = "REJECTED, not a pilot failure";
+            attribute 'Limit / tolerance' = "verdict (stage 3)";
+            // derived
+            objective { verify 'REQ-CHK-001'; }
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -1474,6 +1486,16 @@ package Spec_snakeoil {
             attribute 'Expected result' = "broken file rejected";
             // derived
             objective { verify 'REQ-CHK-002'; }
+        }
+        verification def <'SMOKE-CHK-003'> SmokeChk003 {
+            // style: row
+            attribute 'Test ID' = "SMOKE-CHK-003";
+            attribute 'Verifies' = "REQ-CHK-001";
+            attribute 'Target' = "owner's machine";
+            attribute 'Conditions' = "pinned release fetched, file directly in /tmp";
+            attribute 'Expected result' = "file is checked, not refused by the container engine";
+            // derived
+            objective { verify 'REQ-CHK-001'; }
         }
         //|
         //| ## Validation criteria (checked in Phase 7)
@@ -1687,6 +1709,17 @@ package Spec_snakeoil {
             attribute 'Then' = "The verdict is REJECTED, the exit code 1, and a message with line and column names the undefined type.";
             // derived
             objective { verify 'REQ-CHK-002'; }
+        }
+        verification def <'SMOKE-CHK-003#scenario'> SmokeChk003Scenario {
+            attribute '@Title' = "A file directly in /tmp is checked (amendment A-02)";
+            attribute 'Verifies' = "REQ-CHK-001";
+            attribute 'Given' = "The real pilot, a rootless podman with SELinux, and a file with an undefined type written directly into /tmp.";
+            attribute 'When' = "`check` is run on it.";
+            attribute 'Then' = "The verdict is REJECTED with exit code 1; it is not reported as a pilot failure (exit code 2).";
+            attribute 'And' = "No folder of the user (here /tmp) is mounted into the container or relabeled.";
+            // blank-after: 0
+            // derived
+            objective { verify 'REQ-CHK-001'; }
         }
     }
     // file: top-level-spec.md

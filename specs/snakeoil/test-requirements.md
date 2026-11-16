@@ -98,7 +98,7 @@
 - Status: Draft
 
 ### TR-GEN-002 – Smoke checks credibility
-- Applies to: SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002
+- Applies to: SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002, SMOKE-CHK-003
 - Requirement: REQ-REF-001
 - Group: Environment
 - Kind: setup
