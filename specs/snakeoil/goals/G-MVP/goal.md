@@ -1,0 +1,90 @@
+# Goal G-MVP – First compiler: an OMG example and the Snake model translate
+
+- Kind: iteration
+- Parent: –
+- Statement: A programmer can write a model in the Python-like language and get SysML v2 text that the reference tooling accepts, shown on one official OMG example and on the Snake game model.
+- Exit criterion: VAL-001 and VAL-002 (proposed, see below), both referring to OC-1 to OC-6.
+- Supervision: supervised
+- Accepted by: –
+- Line of work: goal/mvp
+- Subgoals: G-MVP.CORE, G-MVP.SNAKE
+- Status: Proposed
+
+## Outcome criteria
+| ID | Expected outcome | Derived from |
+|---|---|---|
+| OC-1 | Given the OMG Flashlight example written in the language, when it is translated, then the reference tooling accepts the result and a SysML-literate reviewer confirms the same structure | FR-2, FR-3, FR-10, NFR-5 |
+| OC-2 | Given a model file, when opened in an ordinary Python editor with the usual style check, then it is highlighted and checked like Python and every deviation from Python is on a documented list | FR-1 |
+| OC-3 | Given a requirement with a formal part and a prose part, when translated, then the formal part is a checkable constraint, the prose is documentation, and the user is warned that prose is not verified | FR-4 |
+| OC-4 | Given the Snake model (parts, a wall-collision requirement, states idle/running/over with guards), when translated, then all of them appear in the result and the reference tooling accepts it | FR-3, FR-4, FR-5, FR-11 |
+| OC-5 | Given a model with an undefined type or an unsupported construct, when translated, then the user sees file, line and name, and no output is presented as valid | FR-13, NFR-3 |
+| OC-6 | Given one model, when translated twice on two machines, then the results are identical; translating a typical model feels instant while editing; no network is needed | NFR-2, NFR-4, NFR-7 |
+
+## Dependencies and bounds
+| Item (DEP-n / HR-nnn) | Real or stand-in | Note |
+|---|---|---|
+| Reference SysML v2 tooling (OMG pilot implementation) | real | To be confirmed in high-level spec; Java dependency |
+| OMG example models | real, fetched by script | Never committed (EPL-2.0) |
+
+## Split check
+| Suggestion | Decision (split / keep together) | Reason | Date |
+|---|---|---|---|
+| CORE (OMG example) and SNAKE (own model) | split | Owner's decision: different risk (syntax mapping vs behavior) | 2026-11-16 |
+| 13 top-level items in scope | keep as two subgoals | Each subgoal stays below about 8 items | 2026-11-16 |
+
+## Scope
+| Item | In/Out | Reason |
+|---|---|---|
+| FR-1 | in | |
+| FR-2 | in | |
+| FR-3 | in | |
+| FR-4 | in | |
+| FR-5 | partly | Snake needs states, transitions and guards; loops and richer expressions later |
+| FR-6 | out | G-CHECK |
+| FR-7 | out | G-CHECK |
+| FR-8 | out | G-REVERSE, owner: later |
+| FR-9 | out | G-SNAKE (agent implements); here only the model |
+| FR-10 | partly | Flashlight only; other examples later |
+| FR-11 | partly | Snake model only; compiler and sketch app later |
+| FR-12 | out | Needs agent-built products |
+| FR-13 | in | |
+| NFR-1 | out | Validated with users in a later goal |
+| NFR-2 | in | |
+| NFR-3 | in | |
+| NFR-4 | in | |
+| NFR-5 | in | |
+| NFR-6 | out | Needs the finished documentation |
+| NFR-7 | in | |
+
+## Parts
+| Part | Real or stand-in | Notes |
+|---|---|---|
+| Translator (reading, mapping, writing SysML) | real | |
+| Diagnostics | real | |
+| Example fetch script | real | |
+
+## Frozen requirements
+| Requirement | Shared by | Reason |
+|---|---|---|
+| Syntax mapping of the language (FR-1, FR-2, FR-4) | CORE, SNAKE | Both use the same mapping; changed only jointly |
+
+## Agreement
+| Subgoal | Agreed by | Date |
+|---|---|---|
+| G-MVP.CORE | pending | |
+| G-MVP.SNAKE | pending | |
+
+## Phases
+| Phase | State | Record or reason |
+|---|---|---|
+| Explore | done | top-level-spec.md approved 2026-11-16 |
+| Plan | in progress | |
+| Implement | open | |
+| Verify | open | |
+| Commit | open | |
+| Deploy | open | |
+| Validate | open | |
+
+## Joint amendments
+| ID | Requirement | Agreed by | Date |
+|---|---|---|---|
