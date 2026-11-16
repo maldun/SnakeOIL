@@ -1,0 +1,15 @@
+# SnakeOIL development image: Python 3.12 and a Java 21 JDK (REQ-ENV-001, REQ-ENV-002).
+# The JDK is needed to compile and run the checker around the OMG pilot implementation.
+FROM docker.io/library/eclipse-temurin:21-jdk
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3.12 python3.12-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Tools at the versions fixed in the lock file.
+COPY requirements-dev.lock /tmp/requirements-dev.lock
+RUN python3.12 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements-dev.lock
+
+ENV PATH="/opt/venv/bin:${PATH}" DEV_MODE=local
+WORKDIR /work

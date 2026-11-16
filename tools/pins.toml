@@ -1,0 +1,4 @@
+# Pinned releases (HR-002, DEP-5, DEP-7). Change only together with re-recorded
+# pilot transcripts (TR-CHK-002).
+pilot_tag = "2026-09.1"
+examples_tag = "2026-09.1"
