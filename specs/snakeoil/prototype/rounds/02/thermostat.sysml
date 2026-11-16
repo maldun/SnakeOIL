@@ -1,14 +1,23 @@
 // Hand-written expected SysML v2 textual output for thermostat.pyio.
 // UNVERIFIED against the OMG pilot implementation (round 02).
 package ThermostatModel {
+    // Named unit type instead of a bare Real (ASM-7). Library mapping unverified.
+    attribute def Celsius :> ScalarValues::Real;
+
     part def Temperature {
-        attribute celsius : Real;
+        attribute celsius : Celsius;
     }
     part def TemperatureSensor {
         out port reading : Temperature;
     }
+    // Port form 2 (signature, ASM-6): parameters are in-items, return is the out-item.
+    port def StatusPort {
+        in item setpoint : Celsius;
+        out item result : Celsius;
+    }
     part def Heater {
-        in port powerOn : Boolean;
+        in port powerOn : Boolean;   // port form 1: Port[In, bool]
+        port status : StatusPort;    // port form 2: @port def status(setpoint: Celsius) -> Celsius
     }
     part def Thermostat {
         part sensor : TemperatureSensor;

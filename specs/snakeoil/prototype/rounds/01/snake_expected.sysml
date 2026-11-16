@@ -24,7 +24,7 @@ package SnakeModel {
         doc /* Prose hint, unverified: the game ends when the snake hits a wall. */
         subject game : SnakeGame;
         require constraint {
-            // formal part carried over from the .pyio constraint string
+            // formal part carried over from the constraint function in the .pyio file
             snake.head.x < 0 or snake.head.x >= board.width implies gameOver
         }
     }

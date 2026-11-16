@@ -11,7 +11,7 @@ from snakeoil import (Part, Port, port, Celsius, Requirement, StateMachine, Stat
 
 class Temperature(Part):
     """Value in degrees Celsius."""
-    celsius: attribute[float]
+    celsius: attribute[Celsius]
 
 
 class TemperatureSensor(Part):

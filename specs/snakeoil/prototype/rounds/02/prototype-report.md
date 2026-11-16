@@ -21,6 +21,7 @@ Does the agreed syntax (constraint as function, state machine as class with deco
 - Open: a transition's trigger and guard are both needed in some cases; here the trigger lambda carries the condition and the function body returns True. Convention to settle in Plan.
 - Open: assignments inside `__enter__` (`t.heater.power_on = True`) are effects; the SysML sketch names them as actions (`heaterOn`) without a body.
 
+- Updated after owner finding: `Celsius` unit type used for attributes; signature port `status` maps to a `port def` with in/out items in `thermostat.sysml`. Both unverified.
 - Owner finding (2026-11-16): use type hints everywhere. Ports get a second, function-signature form next to `Port[Out, T]`.
 
 ## Assumptions and choices the prototype made
