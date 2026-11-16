@@ -5,7 +5,7 @@ Conventions (owner decisions): constraints, guards and triggers are
 functions (lambda for one-liners); state machines are classes built with
 inheritance and decorators, in the style of contextlib.
 """
-from snakeoil import (Part, Port, Requirement, StateMachine, State,
+from snakeoil import (Part, Port, port, Celsius, Requirement, StateMachine, State,
                       satisfy, transition, attribute, In, Out)
 
 
@@ -19,7 +19,13 @@ class TemperatureSensor(Part):
 
 
 class Heater(Part):
+    # Form 1, declarative: one direction, one type
     power_on: Port[In, bool]
+
+    # Form 2, signature: parameters are "in", the return type is "out".
+    # Natural when a port carries both directions or several items.
+    @port
+    def status(self, setpoint: Celsius) -> Celsius: ...
 
 
 class Thermostat(Part):

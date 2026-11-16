@@ -21,10 +21,14 @@ Does the agreed syntax (constraint as function, state machine as class with deco
 - Open: a transition's trigger and guard are both needed in some cases; here the trigger lambda carries the condition and the function body returns True. Convention to settle in Plan.
 - Open: assignments inside `__enter__` (`t.heater.power_on = True`) are effects; the SysML sketch names them as actions (`heaterOn`) without a body.
 
+- Owner finding (2026-11-16): use type hints everywhere. Ports get a second, function-signature form next to `Port[Out, T]`.
+
 ## Assumptions and choices the prototype made
 | ID | Assumption or choice | Alternatives | Evidence |
 |---|---|---|---|
 | ASM-5 | Floats map to `Real`, bool to `Boolean` | other numeric types | not checked |
+| ASM-6 | Two port forms: `Port[In|Out, T]` for one direction; `@port def name(a: A, b: B) -> R` where parameters are in-items and the return type is the out-item (several in/out items, or both directions). Proposal for the owner to confirm | one form only | not checked |
+| ASM-7 | Units are named types (`Celsius`), not bare `float`, so the SysML result can use a quantity type; hints must pass a type checker | bare float with unit in a docstring | not checked |
 | ASM-3 | SysML syntax correct | – | not checked (spike in Plan) |
 
 ## Plausibility evidence
