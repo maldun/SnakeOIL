@@ -1,0 +1,49 @@
+"""Snake game model (syntax-mapping sketch, round 01, NOT product code).
+
+Valid Python 3 syntax on purpose: it must parse with ast.parse.
+"""
+from snakeoil import (Model, Part, Port, Requirement, StateMachine,
+                      satisfy, state, transition, attribute, In, Out)
+
+
+class Position(Part):
+    """Grid cell."""
+    x: attribute[int]
+    y: attribute[int]
+
+
+class Snake(Part):
+    body: attribute[list[Position]]
+    length: attribute[int]
+
+
+class Board(Part):
+    width: attribute[int] = 20
+    height: attribute[int] = 20
+
+
+class SnakeGame(Part):
+    board: Board
+    snake: Snake
+    key_in: Port[In, str]
+    score_out: Port[Out, int]
+
+
+@Requirement(id="REQ-001")
+class WallCollisionEndsGame:
+    """Prose hint, unverified: the game ends when the snake hits a wall."""
+    subject = SnakeGame
+    # formal, machine-checkable part:
+    constraint = "snake.head.x < 0 or snake.head.x >= board.width -> game_over"
+
+
+@satisfy(WallCollisionEndsGame)
+class GameFlow(StateMachine):
+    subject = SnakeGame
+    idle = state(initial=True)
+    running = state()
+    over = state()
+
+    start = transition(idle, running, trigger="key_in == 'space'")
+    crash = transition(running, over, guard="wall_hit or self_hit")
+    restart = transition(over, idle, trigger="key_in == 'space'")
