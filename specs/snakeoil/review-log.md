@@ -140,3 +140,15 @@
 | REQ-WRT-001 | requirement | 593afe0196b9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
 | REQ-WRT-002 | requirement | 6128bc0a3891 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
 | REQ-WRT-003 | requirement | 835cf3679c44 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-SRD-001 | requirement | 83f410d9cbf1 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-002 | requirement | cf36d00dd186 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-003 | requirement | 0cda23e21206 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-004 | requirement | 01154cb48e72 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-005 | requirement | 7596f6162f64 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-006 | requirement | 61eea05f0939 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-007 | requirement | 91d8ab7eb6b7 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-008 | requirement | 15588642bb53 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-009 | requirement | 134b9d818678 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-010 | requirement | 6cd0a62b0042 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-011 | requirement | 371ac3b3646c | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-012 | requirement | 2674dcbb5c9d | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |

@@ -60,7 +60,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `width: attribute[int] = 20` gives attribute width, type int, default 20.";
+            attribute 'Rationale' = "Example: `width: attribute[int] = 20` gives attribute width, type int, default 20. A default must be a plain int, float, str or bool literal, also a negative number; any other default is unsupported (REQ-SRD-012).";
             attribute 'Parent' = "REQ-RDR-002";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -216,13 +216,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-011:Parent:REQ-RDR-005' from 'REQ-SRD-011' to 'REQ-RDR-005';
         dependency 'REQ-SRD-011:Verified by:TC-SRD-011' from 'REQ-SRD-011' to 'TC-SRD-011';
         requirement def <'REQ-SRD-012'> ReqSrd012 {
-            doc /* If the body of a part contains anything but annotated members, a docstring or a port function, then the StructureReader shall report it as unsupported. */
+            doc /* If the body of a part contains anything but annotated members, a docstring, pass or a port function, then the StructureReader shall report it as unsupported. */
             attribute '@Title' = "Unsupported statement";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: an `if` statement in a Part class.";
+            attribute 'Rationale' = "Example: an `if` statement in a Part class. `pass` is allowed so an empty part can be written `class A(Part): pass`; comments are not statements.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

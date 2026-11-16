@@ -42,7 +42,7 @@
 - Level: low   Subject: StructureReader
 - Group: Reading
 - Text: The StructureReader shall read each member annotated attribute[T] as an attribute with its type and default value.
-- Rationale: Example: `width: attribute[int] = 20` gives attribute width, type int, default 20.
+- Rationale: Example: `width: attribute[int] = 20` gives attribute width, type int, default 20. A default must be a plain int, float, str or bool literal, also a negative number; any other default is unsupported (REQ-SRD-012).
 - Parent: REQ-RDR-002
 - Priority: Must
 - Verification method: Test
@@ -158,8 +158,8 @@
 ### REQ-SRD-012 – Unsupported statement
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If the body of a part contains anything but annotated members, a docstring or a port function, then the StructureReader shall report it as unsupported.
-- Rationale: Example: an `if` statement in a Part class.
+- Text: If the body of a part contains anything but annotated members, a docstring, pass or a port function, then the StructureReader shall report it as unsupported.
+- Rationale: Example: an `if` statement in a Part class. `pass` is allowed so an empty part can be written `class A(Part): pass`; comments are not statements.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
