@@ -8,7 +8,7 @@
 - Accepted by: –
 - Line of work: goal/mvp
 - Subgoals: G-MVP.CORE, G-MVP.SNAKE
-- Status: Proposed
+- Status: Agreed
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -80,8 +80,8 @@
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-MVP.CORE | pending | |
-| G-MVP.SNAKE | pending | |
+| G-MVP.CORE | Stefan Reiterer | 2026-11-16 |
+| G-MVP.SNAKE | Stefan Reiterer | 2026-11-16 |
 
 ## Phases
 | Phase | State | Record or reason |
