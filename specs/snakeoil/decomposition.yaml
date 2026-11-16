@@ -1,0 +1,367 @@
+# The one record of the SnakeOIL product tree (draft, proposed 2026-11-16, not yet approved).
+decomposition:
+  system: snakeoil
+  levels:
+  - top
+  - high
+  - low
+  limits:
+    children_min: 2
+    children_max: 7
+    leaf_tasks: 8
+    leaf_interfaces: 3
+  nodes:
+  - id: N-0
+    name: SnakeOIL
+    level: top
+    subject: SnakeOILSystem
+    folder: specs/snakeoil
+    status: Draft
+    children:
+    - N-1
+    - N-2
+    - N-3
+    - N-4
+    - N-5
+    - N-6
+  - id: N-1
+    name: language-lib
+    level: high
+    subject: LanguageLibrary
+    folder: specs/snakeoil/nodes/N-1-language-lib
+    status: Planned
+    children: []
+    tasks: 6
+    test_stage: 1
+    early_stop: small library of base classes, decorators and helpers; split just
+      in time if it grows
+  - id: N-2
+    name: reader
+    level: high
+    subject: Reader
+    folder: specs/snakeoil/nodes/N-2-reader
+    status: Planned
+    test_stage: 1
+    children:
+    - N-2.1
+    - N-2.2
+    - N-2.3
+    boundary:
+    - interface: IF-001
+      role: consumes
+      child: N-2.1
+    - interface: IF-001
+      role: consumes
+      child: N-2.2
+    - interface: IF-001
+      role: consumes
+      child: N-2.3
+    - interface: IF-004
+      role: consumes
+      child: N-2.1
+    - interface: IF-004
+      role: consumes
+      child: N-2.2
+    - interface: IF-004
+      role: consumes
+      child: N-2.3
+    - interface: IF-002
+      role: provides
+      child: N-2.1
+    - interface: IF-006
+      role: provides
+      child: N-2.2
+    - interface: IF-007
+      role: provides
+      child: N-2.3
+  - id: N-2.1
+    name: structure-reader
+    level: low
+    subject: StructureReader
+    folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
+    status: Planned
+    children: []
+    tasks: 6
+    test_stage: 1
+  - id: N-2.2
+    name: requirement-reader
+    level: low
+    subject: RequirementReader
+    folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader
+    status: Planned
+    children: []
+    tasks: 6
+    test_stage: 1
+  - id: N-2.3
+    name: behavior-reader
+    level: low
+    subject: BehaviorReader
+    folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.3-behavior-reader
+    status: Planned
+    children: []
+    tasks: 6
+    test_stage: 1
+  - id: N-3
+    name: writer
+    level: high
+    subject: Writer
+    folder: specs/snakeoil/nodes/N-3-writer
+    status: Planned
+    test_stage: 1
+    children:
+    - N-3.1
+    - N-3.2
+    - N-3.3
+    boundary:
+    - interface: IF-002
+      role: consumes
+      child: N-3.1
+    - interface: IF-006
+      role: consumes
+      child: N-3.2
+    - interface: IF-007
+      role: consumes
+      child: N-3.3
+    - interface: IF-004
+      role: consumes
+      child: N-3.1
+    - interface: IF-004
+      role: consumes
+      child: N-3.2
+    - interface: IF-004
+      role: consumes
+      child: N-3.3
+    - interface: IF-003
+      role: provides
+      child: N-3.1
+  - id: N-3.1
+    name: structure-writer
+    level: low
+    subject: StructureWriter
+    folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.1-structure-writer
+    status: Planned
+    children: []
+    tasks: 5
+    test_stage: 1
+    leaf_exception: '4 interfaces (IF-002, IF-003, IF-004, IF-008): it assembles the
+      document and owns the fragment sink; the pieces are small'
+  - id: N-3.2
+    name: requirement-writer
+    level: low
+    subject: RequirementWriter
+    folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.2-requirement-writer
+    status: Planned
+    children: []
+    tasks: 5
+    test_stage: 1
+  - id: N-3.3
+    name: behavior-writer
+    level: low
+    subject: BehaviorWriter
+    folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.3-behavior-writer
+    status: Planned
+    children: []
+    tasks: 5
+    test_stage: 1
+  - id: N-4
+    name: diagnostics
+    level: high
+    subject: Diagnostics
+    folder: specs/snakeoil/nodes/N-4-diagnostics
+    status: Planned
+    children: []
+    tasks: 4
+    test_stage: 1
+    early_stop: 'small leaf: problem record, formatting, reserved-name check'
+  - id: N-5
+    name: reference-check
+    level: high
+    subject: ReferenceCheck
+    folder: specs/snakeoil/nodes/N-5-reference-check
+    status: Planned
+    children: []
+    tasks: 6
+    test_stage: 3
+    early_stop: 'small leaf: example fetch script and pilot wrapper; its checks are
+      slow (container), split not needed'
+  - id: N-6
+    name: dev-environment
+    level: high
+    subject: DevEnvironment
+    folder: specs/snakeoil/nodes/N-6-dev-environment
+    status: Planned
+    children: []
+    tasks: 4
+    test_stage: 3
+    early_stop: 'small leaf: container recipe and venv recipe'
+  interfaces:
+  - id: IF-001
+    name: model-vocabulary
+    provider: N-1
+    consumers:
+    - N-2
+    - actor:author
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 1
+      kind: stub
+      location: tests/helpers/mocks/if_001_model_vocabulary.py
+      does:
+      - offers the names a model may import (Part, Port, Requirement, StateMachine,
+        implies, always, expr)
+      does_not:
+      - checks types
+      - runs any behavior
+    suite: tests/acceptance/contract/test_if_001_model_vocabulary.py
+  - id: IF-002
+    name: structure-model
+    provider: N-2
+    consumers:
+    - N-3
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 2
+      kind: fake
+      location: tests/helpers/mocks/if_002_structure_model.py
+      does:
+      - builds the structure model (parts, attributes, ports) of the thermostat and
+        Snake examples from fixed data
+      does_not:
+      - reads any model file
+    suite: tests/acceptance/contract/test_if_002_structure_model.py
+  - id: IF-003
+    name: sysml-text
+    provider: N-3
+    consumers:
+    - N-5
+    - actor:agent
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 1
+      kind: replay
+      location: tests/helpers/mocks/if_003_sysml_text.py
+      does:
+      - returns the pilot-accepted expected SysML files of rounds 01 and 02
+      does_not:
+      - translates anything
+    suite: tests/acceptance/contract/test_if_003_sysml_text.py
+  - id: IF-004
+    name: problem-record
+    provider: N-4
+    consumers:
+    - N-2
+    - N-3
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 1
+      kind: stub
+      location: tests/helpers/mocks/if_004_problem_record.py
+      does:
+      - collects problems with file, line, name and kind
+      does_not:
+      - formats messages
+      - checks reserved names
+    suite: tests/acceptance/contract/test_if_004_problem_record.py
+  - id: IF-005
+    name: check-report
+    provider: N-5
+    consumers:
+    - actor:author
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 1
+      kind: replay
+      location: tests/helpers/mocks/if_005_check_report.py
+      does:
+      - returns recorded accept and reject reports of round 03
+      does_not:
+      - runs the pilot implementation
+    suite: tests/acceptance/contract/test_if_005_check_report.py
+  - id: IF-006
+    name: requirement-model
+    provider: N-2
+    consumers:
+    - N-3
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 2
+      kind: fake
+      location: tests/helpers/mocks/if_006_requirement_model.py
+      does:
+      - builds requirements with formal part and prose from fixed data
+      does_not:
+      - parses constraint functions
+    suite: tests/acceptance/contract/test_if_006_requirement_model.py
+  - id: IF-007
+    name: behavior-model
+    provider: N-2
+    consumers:
+    - N-3
+    decided_by: N-0
+    version: v1
+    mock:
+      complexity: 2
+      kind: fake
+      location: tests/helpers/mocks/if_007_behavior_model.py
+      does:
+      - builds state machines with transitions and guards from fixed data
+      does_not:
+      - parses state machine classes
+    suite: tests/acceptance/contract/test_if_007_behavior_model.py
+  - id: IF-008
+    name: fragment-sink
+    provider: N-3.1
+    consumers:
+    - N-3.2
+    - N-3.3
+    decided_by: N-3
+    version: v1
+    mock:
+      complexity: 1
+      kind: stub
+      location: tests/helpers/mocks/if_008_fragment_sink.py
+      does:
+      - collects SysML text fragments in order
+      does_not:
+      - assembles the package
+    suite: tests/acceptance/contract/test_if_008_fragment_sink.py
+  integration:
+  - node: N-0
+    skeleton: tests/integration/N-0/step_00
+    order:
+    - child: N-1
+      test: tests/integration/N-0/step_01
+    - child: N-4
+      test: tests/integration/N-0/step_02
+    - child: N-6
+      test: tests/integration/N-0/step_03
+    - child: N-5
+      test: tests/integration/N-0/step_04
+    - child: N-2
+      test: tests/integration/N-0/step_05
+    - child: N-3
+      test: tests/integration/N-0/step_06
+  - node: N-2
+    skeleton: tests/integration/N-2/step_00
+    order:
+    - child: N-2.1
+      test: tests/integration/N-2/step_01
+    - child: N-2.2
+      test: tests/integration/N-2/step_02
+    - child: N-2.3
+      test: tests/integration/N-2/step_03
+  - node: N-3
+    skeleton: tests/integration/N-3/step_00
+    order:
+    - child: N-3.2
+      test: tests/integration/N-3/step_01
+    - child: N-3.3
+      test: tests/integration/N-3/step_02
+    - child: N-3.1
+      test: tests/integration/N-3/step_03
