@@ -1498,6 +1498,459 @@ package Spec_snakeoil {
             objective { verify 'REQ-CHK-001'; }
         }
         //|
+        verification def <'TC-LIB-001'> TcLib001 {
+            // style: row
+            attribute 'c1' = "TC-LIB-001";
+            attribute 'c2' = "REQ-LIB-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "import and subclass";
+            attribute 'c5' = "Part is a class a model derives from";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-002'> TcLib002 {
+            // style: row
+            attribute 'c1' = "TC-LIB-002";
+            attribute 'c2' = "REQ-LIB-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "annotations attribute[int], [float], [str]";
+            attribute 'c5' = "annotations evaluate";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-003'> TcLib003 {
+            // style: row
+            attribute 'c1' = "TC-LIB-003";
+            attribute 'c2' = "REQ-LIB-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "annotation Port[In, bool]";
+            attribute 'c5' = "annotation evaluates";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-004'> TcLib004 {
+            // style: row
+            attribute 'c1' = "TC-LIB-004";
+            attribute 'c2' = "REQ-LIB-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "names In and Out";
+            attribute 'c5' = "two different markers";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-005'> TcLib005 {
+            // style: row
+            attribute 'c1' = "TC-LIB-005";
+            attribute 'c2' = "REQ-LIB-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "decorated function";
+            attribute 'c5' = "function stays callable and is marked";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-006'> TcLib006 {
+            // style: row
+            attribute 'c1' = "TC-LIB-006";
+            attribute 'c2' = "REQ-LIB-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "imports of the library modules";
+            attribute 'c5' = "only standard library";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-007'> TcLib007 {
+            // style: row
+            attribute 'c1' = "TC-LIB-007";
+            attribute 'c2' = "REQ-LIB-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "strict type check of the vocabulary module";
+            attribute 'c5' = "no findings";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-008'> TcLib008 {
+            // style: row
+            attribute 'c1' = "TC-LIB-008";
+            attribute 'c2' = "REQ-LIB-008";
+            attribute 'c3' = "component";
+            attribute 'c4' = "strict type check of the example model";
+            attribute 'c5' = "no findings";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-001'> TcDia001 {
+            // style: row
+            attribute 'c1' = "TC-DIA-001";
+            attribute 'c2' = "REQ-DIA-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "one problem record";
+            attribute 'c5' = "six fields readable";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-002'> TcDia002 {
+            // style: row
+            attribute 'c1' = "TC-DIA-002";
+            attribute 'c2' = "REQ-DIA-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "kinds error, warning, info";
+            attribute 'c5' = "only two accepted";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-003'> TcDia003 {
+            // style: row
+            attribute 'c1' = "TC-DIA-003";
+            attribute 'c2' = "REQ-DIA-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "format of one problem";
+            attribute 'c5' = "exact line";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-004'> TcDia004 {
+            // style: row
+            attribute 'c1' = "TC-DIA-004";
+            attribute 'c2' = "REQ-DIA-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "three problems";
+            attribute 'c5' = "order kept";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-005'> TcDia005 {
+            // style: row
+            attribute 'c1' = "TC-DIA-005";
+            attribute 'c2' = "REQ-DIA-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "warnings only, then an error";
+            attribute 'c5' = "flag follows";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-006'> TcDia006 {
+            // style: row
+            attribute 'c1' = "TC-DIA-006";
+            attribute 'c2' = "REQ-DIA-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "names start and speed";
+            attribute 'c5' = "warning for start only";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-DIA-007'> TcDia007 {
+            // style: row
+            attribute 'c1' = "TC-DIA-007";
+            attribute 'c2' = "REQ-DIA-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "reserved-name list";
+            attribute 'c5' = "contains start and self";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-001'> TcRdr001 {
+            // style: row
+            attribute 'c1' = "TC-RDR-001";
+            attribute 'c2' = "REQ-RDR-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "model that writes a marker file at top level";
+            attribute 'c5' = "marker not written, model read";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-002'> TcRdr002 {
+            // style: row
+            attribute 'c1' = "TC-RDR-002";
+            attribute 'c2' = "REQ-RDR-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "the example model";
+            attribute 'c5' = "parts and unit type read";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-003'> TcRdr003 {
+            // style: row
+            attribute 'c1' = "TC-RDR-003";
+            attribute 'c2' = "REQ-RDR-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "file with a syntax error";
+            attribute 'c5' = "error at the position";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-004'> TcRdr004 {
+            // style: row
+            attribute 'c1' = "TC-RDR-004";
+            attribute 'c2' = "REQ-RDR-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "member without annotation";
+            attribute 'c5' = "error naming it";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-005'> TcRdr005 {
+            // style: row
+            attribute 'c1' = "TC-RDR-005";
+            attribute 'c2' = "REQ-RDR-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "annotation with an unknown type";
+            attribute 'c5' = "error naming the type";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-006'> TcRdr006 {
+            // style: row
+            attribute 'c1' = "TC-RDR-006";
+            attribute 'c2' = "REQ-RDR-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "if statement in a Part body";
+            attribute 'c5' = "unsupported error";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-001'> TcSrd001 {
+            // style: row
+            attribute 'c1' = "TC-SRD-001";
+            attribute 'c2' = "REQ-SRD-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "source with a top-level call";
+            attribute 'c5' = "call is not run";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-002'> TcSrd002 {
+            // style: row
+            attribute 'c1' = "TC-SRD-002";
+            attribute 'c2' = "REQ-SRD-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "class Heater(Part) at line 6";
+            attribute 'c5' = "part definition with name and line";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-003'> TcSrd003 {
+            // style: row
+            attribute 'c1' = "TC-SRD-003";
+            attribute 'c2' = "REQ-SRD-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "attributes with and without defaults";
+            attribute 'c5' = "type and default";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-004'> TcSrd004 {
+            // style: row
+            attribute 'c1' = "TC-SRD-004";
+            attribute 'c2' = "REQ-SRD-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "member typed by a part class";
+            attribute 'c5' = "part usage";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-005'> TcSrd005 {
+            // style: row
+            attribute 'c1' = "TC-SRD-005";
+            attribute 'c2' = "REQ-SRD-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "Port[In, bool] and Port[Out, Celsius]";
+            attribute 'c5' = "two ports";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-006'> TcSrd006 {
+            // style: row
+            attribute 'c1' = "TC-SRD-006";
+            attribute 'c2' = "REQ-SRD-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "@port function with two inputs and a return";
+            attribute 'c5' = "inputs and output";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-007'> TcSrd007 {
+            // style: row
+            attribute 'c1' = "TC-SRD-007";
+            attribute 'c2' = "REQ-SRD-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "class Celsius(float)";
+            attribute 'c5' = "unit type";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-008'> TcSrd008 {
+            // style: row
+            attribute 'c1' = "TC-SRD-008";
+            attribute 'c2' = "REQ-SRD-008";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "parts and members out of alphabetical order";
+            attribute 'c5' = "source order kept";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-009'> TcSrd009 {
+            // style: row
+            attribute 'c1' = "TC-SRD-009";
+            attribute 'c2' = "REQ-SRD-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "missing colon at line 4 column 18";
+            attribute 'c5' = "position of the first error";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-010'> TcSrd010 {
+            // style: row
+            attribute 'c1' = "TC-SRD-010";
+            attribute 'c2' = "REQ-SRD-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "`x = 5` in a Part class at line 5";
+            attribute 'c5' = "error naming member and line";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-011'> TcSrd011 {
+            // style: row
+            attribute 'c1' = "TC-SRD-011";
+            attribute 'c2' = "REQ-SRD-011";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "attribute[Foo] with Foo undefined";
+            attribute 'c5' = "error naming the type";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-012'> TcSrd012 {
+            // style: row
+            attribute 'c1' = "TC-SRD-012";
+            attribute 'c2' = "REQ-SRD-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "if statement; pass; docstring";
+            attribute 'c5' = "unsupported only for the if";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-001'> TcWrt001 {
+            // style: row
+            attribute 'c1' = "TC-WRT-001";
+            attribute 'c2' = "REQ-WRT-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "structure model of the example";
+            attribute 'c5' = "SysML text for it";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-002'> TcWrt002 {
+            // style: row
+            attribute 'c1' = "TC-WRT-002";
+            attribute 'c2' = "REQ-WRT-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "same model written twice";
+            attribute 'c5' = "identical text";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-001'> TcSwr001 {
+            // style: row
+            attribute 'c1' = "TC-SWR-001";
+            attribute 'c2' = "REQ-SWR-001";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "module thermostat_structure";
+            attribute 'c5' = "package ThermostatStructure";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-002'> TcSwr002 {
+            // style: row
+            attribute 'c1' = "TC-SWR-002";
+            attribute 'c2' = "REQ-SWR-002";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "any model";
+            attribute 'c5' = "import is the first line in the package";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-003'> TcSwr003 {
+            // style: row
+            attribute 'c1' = "TC-SWR-003";
+            attribute 'c2' = "REQ-SWR-003";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "attributes of type int, float, bool, str";
+            attribute 'c5' = "four SysML types";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-004'> TcSwr004 {
+            // style: row
+            attribute 'c1' = "TC-SWR-004";
+            attribute 'c2' = "REQ-SWR-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "one part Heater";
+            attribute 'c5' = "part def Heater";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-005'> TcSwr005 {
+            // style: row
+            attribute 'c1' = "TC-SWR-005";
+            attribute 'c2' = "REQ-SWR-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "part usage sensor of type Sensor";
+            attribute 'c5' = "part usage line";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-006'> TcSwr006 {
+            // style: row
+            attribute 'c1' = "TC-SWR-006";
+            attribute 'c2' = "REQ-SWR-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "attributes with defaults of each kind";
+            attribute 'c5' = "literal rules";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-007'> TcSwr007 {
+            // style: row
+            attribute 'c1' = "TC-SWR-007";
+            attribute 'c2' = "REQ-SWR-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "member max_safe";
+            attribute 'c5' = "maxSafe";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-008'> TcSwr008 {
+            // style: row
+            attribute 'c1' = "TC-SWR-008";
+            attribute 'c2' = "REQ-SWR-008";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "port power_on of Heater, In bool";
+            attribute 'c5' = "port def and usage";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-009'> TcSwr009 {
+            // style: row
+            attribute 'c1' = "TC-SWR-009";
+            attribute 'c2' = "REQ-SWR-009";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "signature port status(setpoint: Celsius) -> Celsius";
+            attribute 'c5' = "in and out features";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-010'> TcSwr010 {
+            // style: row
+            attribute 'c1' = "TC-SWR-010";
+            attribute 'c2' = "REQ-SWR-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "unit type Celsius(float)";
+            attribute 'c5' = "attribute def";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-011'> TcSwr011 {
+            // style: row
+            attribute 'c1' = "TC-SWR-011";
+            attribute 'c2' = "REQ-SWR-011";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "layout of the example";
+            attribute 'c5' = "golden text";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-012'> TcSwr012 {
+            // style: row
+            attribute 'c1' = "TC-SWR-012";
+            attribute 'c2' = "REQ-SWR-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "member named start";
+            attribute 'c5' = "warning to the Diagnostics";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-001'> TcTrn001 {
+            // style: row
+            attribute 'c1' = "TC-TRN-001";
+            attribute 'c2' = "REQ-TRN-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "translate the example to stdout and with -o";
+            attribute 'c5' = "same text as the golden file";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-002'> TcTrn002 {
+            // style: row
+            attribute 'c1' = "TC-TRN-002";
+            attribute 'c2' = "REQ-TRN-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "clean model, model with an error, unreadable file";
+            attribute 'c5' = "0, 1, 2";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-003'> TcTrn003 {
+            // style: row
+            attribute 'c1' = "TC-TRN-003";
+            attribute 'c2' = "REQ-TRN-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "missing model file";
+            attribute 'c5' = "path named, exit 2";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        //| | CS-IF-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
+        //| | CS-IF-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
+        //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
         //| |---|---|---|---|
@@ -1556,10 +2009,38 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-CHK-001'; }
         }
+        verification def <'TC-WRT-003'> TcWrt003 {
+            // style: row
+            attribute 'Test ID' = "TC-WRT-003";
+            attribute 'Verifies' = "REQ-WRT-003";
+            attribute 'Target' = "owner's machine";
+            attribute 'Conditions' = "pinned release fetched, image built";
+            attribute 'Expected result' = "translated example accepted";
+            // derived
+            objective { verify 'REQ-WRT-003'; }
+        }
+        verification def <'SMOKE-TRN-001'> SmokeTrn001 {
+            // style: row
+            attribute 'Test ID' = "SMOKE-TRN-001";
+            attribute 'Verifies' = "REQ-REF-005";
+            attribute 'Target' = "owner's machine";
+            attribute 'Conditions' = "same";
+            attribute 'Expected result' = "translate output of the example accepted";
+            // derived
+            objective { verify 'REQ-REF-005'; }
+        }
         //|
         //| ## Validation criteria (checked in Phase 7)
         //| | ID | Criterion | How we check | Who | Agreement |
         //| |---|---|---|---|---|
+        requirement def <'VAL-003'> Val003 {
+            // style: row
+            attribute 'ID' = "VAL-003";
+            attribute 'Criterion' = "Further names the SysML libraries inherit (beyond start and self) are added to the reserved-name list as models meet them";
+            attribute 'How we check' = "Owner reviews the warnings of real models";
+            attribute 'Who' = "Stefan Reiterer";
+            attribute 'Agreement' = "descriptive";
+        }
         requirement def <'VAL-001'> Val001 {
             // style: row
             attribute 'ID' = "VAL-001";
@@ -1776,9 +2257,489 @@ package Spec_snakeoil {
             attribute 'When' = "`check` is run on it.";
             attribute 'Then' = "The verdict is REJECTED with exit code 1; it is not reported as a pilot failure (exit code 2).";
             attribute 'And' = "No folder of the user (here /tmp) is mounted into the container or relabeled.";
-            // blank-after: 0
             // derived
             objective { verify 'REQ-CHK-001'; }
+        }
+        verification def <'TC-LIB-001#scenario'> TcLib001Scenario {
+            attribute '@Title' = "Part is a class a model derives from";
+            attribute 'Verifies' = "REQ-LIB-001";
+            attribute 'Given' = "The library `snakeoil`.";
+            attribute 'When' = "`from snakeoil import Part` and `class Heater(Part): pass` are run.";
+            attribute 'Then' = "Heater is a subclass of Part.";
+            // derived
+            objective { verify 'REQ-LIB-001'; }
+        }
+        verification def <'TC-LIB-002#scenario'> TcLib002Scenario {
+            attribute '@Title' = "Annotations evaluate";
+            attribute 'Verifies' = "REQ-LIB-002";
+            attribute 'Given' = "The library.";
+            attribute 'When' = "`attribute[int]`, `attribute[float]` and `attribute[str]` are evaluated as annotations.";
+            attribute 'Then' = "All three evaluate without error.";
+            // derived
+            objective { verify 'REQ-LIB-002'; }
+        }
+        verification def <'TC-LIB-003#scenario'> TcLib003Scenario {
+            attribute '@Title' = "Annotation evaluates";
+            attribute 'Verifies' = "REQ-LIB-003";
+            attribute 'Given' = "The library.";
+            attribute 'When' = "`Port[In, bool]` and `Port[Out, float]` are evaluated as annotations.";
+            attribute 'Then' = "Both evaluate without error.";
+            // derived
+            objective { verify 'REQ-LIB-003'; }
+        }
+        verification def <'TC-LIB-004#scenario'> TcLib004Scenario {
+            attribute '@Title' = "Two different markers";
+            attribute 'Verifies' = "REQ-LIB-004";
+            attribute 'Given' = "The library.";
+            attribute 'When' = "In and Out are compared.";
+            attribute 'Then' = "Both exist and In is not Out.";
+            // derived
+            objective { verify 'REQ-LIB-004'; }
+        }
+        verification def <'TC-LIB-005#scenario'> TcLib005Scenario {
+            attribute '@Title' = "Function stays callable and is marked";
+            attribute 'Verifies' = "REQ-LIB-005";
+            attribute 'Given' = "A function `status(self, x: float) -> float` decorated with `port`.";
+            attribute 'When' = "The decorated function is called with arguments and inspected.";
+            attribute 'Then' = "It returns what the function returns and carries the marker the reader looks for.";
+            // derived
+            objective { verify 'REQ-LIB-005'; }
+        }
+        verification def <'TC-LIB-006#scenario'> TcLib006Scenario {
+            attribute '@Title' = "Only standard library";
+            attribute 'Verifies' = "REQ-LIB-006";
+            attribute 'Given' = "The source files of the vocabulary module.";
+            attribute 'When' = "Their import statements are read from the syntax tree.";
+            attribute 'Then' = "Every imported top-level module is part of the Python standard library or of snakeoil.";
+            // derived
+            objective { verify 'REQ-LIB-006'; }
+        }
+        verification def <'TC-LIB-007#scenario'> TcLib007Scenario {
+            attribute '@Title' = "No findings";
+            attribute 'Verifies' = "REQ-LIB-007";
+            attribute 'Given' = "The vocabulary module of the library.";
+            attribute 'When' = "The strict type checker is run on it.";
+            attribute 'Then' = "It reports no findings.";
+            // derived
+            objective { verify 'REQ-LIB-007'; }
+        }
+        verification def <'TC-LIB-008#scenario'> TcLib008Scenario {
+            attribute '@Title' = "No findings";
+            attribute 'Verifies' = "REQ-LIB-008";
+            attribute 'Given' = "The example model `examples/thermostat_structure.pyio` copied to a .py file.";
+            attribute 'When' = "The strict type checker is run on the copy.";
+            attribute 'Then' = "It reports no findings.";
+            // derived
+            objective { verify 'REQ-LIB-008'; }
+        }
+        verification def <'TC-DIA-001#scenario'> TcDia001Scenario {
+            attribute '@Title' = "Six fields readable";
+            attribute 'Verifies' = "REQ-DIA-001";
+            attribute 'Given' = "A problem with file m.pyio, line 4, column 5, name Foo, kind error, message undefined type.";
+            attribute 'When' = "The problem is reported to a Diagnostics and read back.";
+            attribute 'Then' = "File, line, column, name, kind and message are the given values.";
+            // derived
+            objective { verify 'REQ-DIA-001'; }
+        }
+        verification def <'TC-DIA-002#scenario'> TcDia002Scenario {
+            attribute '@Title' = "Only two accepted";
+            attribute 'Verifies' = "REQ-DIA-002";
+            attribute 'Given' = "A Diagnostics.";
+            attribute 'When' = "Problems of kind error, warning and info are reported.";
+            attribute 'Then' = "error and warning are accepted; info raises a ValueError.";
+            // derived
+            objective { verify 'REQ-DIA-002'; }
+        }
+        verification def <'TC-DIA-003#scenario'> TcDia003Scenario {
+            attribute '@Title' = "Exact line";
+            attribute 'Verifies' = "REQ-DIA-003";
+            attribute 'Given' = "The problem of TC-DIA-001.";
+            attribute 'When' = "The problem is formatted.";
+            attribute 'Then' = "The result is `m.pyio:4:5: error: undefined type [Foo]`.";
+            // derived
+            objective { verify 'REQ-DIA-003'; }
+        }
+        verification def <'TC-DIA-004#scenario'> TcDia004Scenario {
+            attribute '@Title' = "Order kept";
+            attribute 'Verifies' = "REQ-DIA-004";
+            attribute 'Given' = "Problems A, B, C reported in this order, B at an earlier line than A.";
+            attribute 'When' = "The problems are listed.";
+            attribute 'Then' = "The list is A, B, C (reporting order, not line order).";
+            // derived
+            objective { verify 'REQ-DIA-004'; }
+        }
+        verification def <'TC-DIA-005#scenario'> TcDia005Scenario {
+            attribute '@Title' = "Flag follows";
+            attribute 'Verifies' = "REQ-DIA-005";
+            attribute 'Given' = "A Diagnostics with one warning.";
+            attribute 'When' = "The error flag is read, then an error is reported and it is read again.";
+            attribute 'Then' = "False for the warning only, True after the error.";
+            // derived
+            objective { verify 'REQ-DIA-005'; }
+        }
+        verification def <'TC-DIA-006#scenario'> TcDia006Scenario {
+            attribute '@Title' = "Warning for start only";
+            attribute 'Verifies' = "REQ-DIA-006";
+            attribute 'Given' = "A Diagnostics.";
+            attribute 'When' = "The names `start` and `speed` are checked at line 7 column 9.";
+            attribute 'Then' = "One warning naming `start` at 7:9 is recorded; none for `speed`.";
+            // derived
+            objective { verify 'REQ-DIA-006'; }
+        }
+        verification def <'TC-DIA-007#scenario'> TcDia007Scenario {
+            attribute '@Title' = "Contains start and self";
+            attribute 'Verifies' = "REQ-DIA-007";
+            attribute 'Given' = "The reserved-name list.";
+            attribute 'When' = "It is read.";
+            attribute 'Then' = "It contains `start` and `self`.";
+            // derived
+            objective { verify 'REQ-DIA-007'; }
+        }
+        verification def <'TC-RDR-001#scenario'> TcRdr001Scenario {
+            attribute '@Title' = "Marker not written, model read";
+            attribute 'Verifies' = "REQ-RDR-001";
+            attribute 'Given' = "A model file whose top level writes a marker file next to it, and then defines a Part class.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "The marker file does not exist, and the Part class is in the model.";
+            // derived
+            objective { verify 'REQ-RDR-001'; }
+        }
+        verification def <'TC-RDR-002#scenario'> TcRdr002Scenario {
+            attribute '@Title' = "Parts and unit type read";
+            attribute 'Verifies' = "REQ-RDR-002";
+            attribute 'Given' = "The example model `examples/thermostat_structure.pyio`.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "The model has the parts TemperatureSensor, Heater and Thermostat in this order and the unit type Celsius; no problem is reported.";
+            // derived
+            objective { verify 'REQ-RDR-002'; }
+        }
+        verification def <'TC-RDR-003#scenario'> TcRdr003Scenario {
+            attribute '@Title' = "Error at the position";
+            attribute 'Verifies' = "REQ-RDR-003";
+            attribute 'Given' = "A model file with a missing colon at line 4.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "An error is reported at line 4 and no part is returned.";
+            // derived
+            objective { verify 'REQ-RDR-003'; }
+        }
+        verification def <'TC-RDR-004#scenario'> TcRdr004Scenario {
+            attribute '@Title' = "Error naming it";
+            attribute 'Verifies' = "REQ-RDR-004";
+            attribute 'Given' = "A Part class with the member `x = 5`.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "An error names `x` and its line.";
+            // derived
+            objective { verify 'REQ-RDR-004'; }
+        }
+        verification def <'TC-RDR-005#scenario'> TcRdr005Scenario {
+            attribute '@Title' = "Error naming the type";
+            attribute 'Verifies' = "REQ-RDR-005";
+            attribute 'Given' = "A Part class with `x: attribute[Foo]` and no Foo.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "An error names `Foo`.";
+            // derived
+            objective { verify 'REQ-RDR-005'; }
+        }
+        verification def <'TC-RDR-006#scenario'> TcRdr006Scenario {
+            attribute '@Title' = "Unsupported error";
+            attribute 'Verifies' = "REQ-RDR-006";
+            attribute 'Given' = "A Part class with an `if` statement in its body.";
+            attribute 'When' = "`read_model` is run on it.";
+            attribute 'Then' = "An error says the construct is unsupported, with its line.";
+            // derived
+            objective { verify 'REQ-RDR-006'; }
+        }
+        verification def <'TC-SRD-001#scenario'> TcSrd001Scenario {
+            attribute '@Title' = "Call is not run";
+            attribute 'Verifies' = "REQ-SRD-001";
+            attribute 'Given' = "Model source whose top level calls a function that records a call.";
+            attribute 'When' = "`read_source` is run on it.";
+            attribute 'Then' = "The function was never called.";
+            // derived
+            objective { verify 'REQ-SRD-001'; }
+        }
+        verification def <'TC-SRD-002#scenario'> TcSrd002Scenario {
+            attribute '@Title' = "Part definition with name and line";
+            attribute 'Verifies' = "REQ-SRD-002";
+            attribute 'Given' = "Model source with `class Heater(Part)` at line 6 and a class that is not a Part.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "One part definition Heater at line 6; the other class is not a part.";
+            // derived
+            objective { verify 'REQ-SRD-002'; }
+        }
+        verification def <'TC-SRD-003#scenario'> TcSrd003Scenario {
+            attribute '@Title' = "Type and default";
+            attribute 'Verifies' = "REQ-SRD-003";
+            attribute 'Given' = "A part with `width: attribute[int] = 20`, `name: attribute[str] = \"a\"`, `ok: attribute[bool] = True`, `gain: attribute[float] = -1.5` and `x: attribute[int]`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "Five attributes with types int, str, bool, float, int and defaults 20, \"a\", True, -1.5 and none; a default like `2 * 10` is reported as unsupported.";
+            // derived
+            objective { verify 'REQ-SRD-003'; }
+        }
+        verification def <'TC-SRD-004#scenario'> TcSrd004Scenario {
+            attribute '@Title' = "Part usage";
+            attribute 'Verifies' = "REQ-SRD-004";
+            attribute 'Given' = "Parts Sensor and Thermostat; Thermostat has `sensor: Sensor`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "Thermostat has a part usage `sensor` of type Sensor.";
+            // derived
+            objective { verify 'REQ-SRD-004'; }
+        }
+        verification def <'TC-SRD-005#scenario'> TcSrd005Scenario {
+            attribute '@Title' = "Two ports";
+            attribute 'Verifies' = "REQ-SRD-005";
+            attribute 'Given' = "A part with `a: Port[In, bool]` and `b: Port[Out, Celsius]`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "Port a with direction In and type bool; port b with direction Out and type Celsius.";
+            // derived
+            objective { verify 'REQ-SRD-005'; }
+        }
+        verification def <'TC-SRD-006#scenario'> TcSrd006Scenario {
+            attribute '@Title' = "Inputs and output";
+            attribute 'Verifies' = "REQ-SRD-006";
+            attribute 'Given' = "A part with `@port def status(self, setpoint: Celsius, limit: float) -> Celsius: ...`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "A signature port status with inputs setpoint:Celsius and limit:float and output Celsius; `self` is not an input.";
+            // derived
+            objective { verify 'REQ-SRD-006'; }
+        }
+        verification def <'TC-SRD-007#scenario'> TcSrd007Scenario {
+            attribute '@Title' = "Unit type";
+            attribute 'Verifies' = "REQ-SRD-007";
+            attribute 'Given' = "Model source with `class Celsius(float)` and `class Name(str)`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "Unit types Celsius with base float and Name with base str.";
+            // derived
+            objective { verify 'REQ-SRD-007'; }
+        }
+        verification def <'TC-SRD-008#scenario'> TcSrd008Scenario {
+            attribute '@Title' = "Source order kept";
+            attribute 'Verifies' = "REQ-SRD-008";
+            attribute 'Given' = "Parts Zed, Alpha with members b, a.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "Parts are Zed, Alpha and members b, a (source order).";
+            // derived
+            objective { verify 'REQ-SRD-008'; }
+        }
+        verification def <'TC-SRD-009#scenario'> TcSrd009Scenario {
+            attribute '@Title' = "Position of the first error";
+            attribute 'Verifies' = "REQ-SRD-009";
+            attribute 'Given' = "Source `class A(Part)` without the colon at line 4.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "An error with line 4 and the column of the syntax error is reported.";
+            // derived
+            objective { verify 'REQ-SRD-009'; }
+        }
+        verification def <'TC-SRD-010#scenario'> TcSrd010Scenario {
+            attribute '@Title' = "Error naming member and line";
+            attribute 'Verifies' = "REQ-SRD-010";
+            attribute 'Given' = "A Part class with `x = 5` at line 5.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "An error names `x` at line 5.";
+            // derived
+            objective { verify 'REQ-SRD-010'; }
+        }
+        verification def <'TC-SRD-011#scenario'> TcSrd011Scenario {
+            attribute '@Title' = "Error naming the type";
+            attribute 'Verifies' = "REQ-SRD-011";
+            attribute 'Given' = "A Part class with `x: attribute[Foo]`.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "An error names `Foo`; a unit type or a part defined later in the file is accepted as known.";
+            // derived
+            objective { verify 'REQ-SRD-011'; }
+        }
+        verification def <'TC-SRD-012#scenario'> TcSrd012Scenario {
+            attribute '@Title' = "Unsupported only for the if";
+            attribute 'Verifies' = "REQ-SRD-012";
+            attribute 'Given' = "Three Part classes: one with an `if` statement, one with `pass`, one with a docstring only.";
+            attribute 'When' = "`read_source` is run.";
+            attribute 'Then' = "An unsupported error for the `if` only; `pass` and the docstring are accepted.";
+            // derived
+            objective { verify 'REQ-SRD-012'; }
+        }
+        verification def <'TC-WRT-001#scenario'> TcWrt001Scenario {
+            attribute '@Title' = "SysML text for it";
+            attribute 'Verifies' = "REQ-WRT-001";
+            attribute 'Given' = "The structure model read from the example.";
+            attribute 'When' = "`write_structure` is run on it.";
+            attribute 'Then' = "The text starts with `package ThermostatStructure {` and contains a part definition for each part.";
+            // derived
+            objective { verify 'REQ-WRT-001'; }
+        }
+        verification def <'TC-WRT-002#scenario'> TcWrt002Scenario {
+            attribute '@Title' = "Identical text";
+            attribute 'Verifies' = "REQ-WRT-002";
+            attribute 'Given' = "One structure model.";
+            attribute 'When' = "`write_structure` is run twice.";
+            attribute 'Then' = "The two texts are identical.";
+            // derived
+            objective { verify 'REQ-WRT-002'; }
+        }
+        verification def <'TC-WRT-003#scenario'> TcWrt003Scenario {
+            attribute '@Title' = "ACCEPTED";
+            attribute 'Verifies' = "REQ-WRT-003";
+            attribute 'Given' = "The example translated by `write_structure` and the real pilot in the container.";
+            attribute 'When' = "The text is checked with the reference check.";
+            attribute 'Then' = "The verdict is ACCEPTED.";
+            // derived
+            objective { verify 'REQ-WRT-003'; }
+        }
+        verification def <'TC-SWR-001#scenario'> TcSwr001Scenario {
+            attribute '@Title' = "Package ThermostatStructure";
+            attribute 'Verifies' = "REQ-SWR-001";
+            attribute 'Given' = "A model with module name thermostat_structure.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The first line is `package ThermostatStructure {`.";
+            // derived
+            objective { verify 'REQ-SWR-001'; }
+        }
+        verification def <'TC-SWR-002#scenario'> TcSwr002Scenario {
+            attribute '@Title' = "Import is the first line in the package";
+            attribute 'Verifies' = "REQ-SWR-002";
+            attribute 'Given' = "A model with one part.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The first line inside the package is `    private import ScalarValues::*;`.";
+            // derived
+            objective { verify 'REQ-SWR-002'; }
+        }
+        verification def <'TC-SWR-003#scenario'> TcSwr003Scenario {
+            attribute '@Title' = "Four SysML types";
+            attribute 'Verifies' = "REQ-SWR-003";
+            attribute 'Given' = "A part with attributes of type int, float, bool and str.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The attribute types are Integer, Real, Boolean and String.";
+            // derived
+            objective { verify 'REQ-SWR-003'; }
+        }
+        verification def <'TC-SWR-004#scenario'> TcSwr004Scenario {
+            attribute '@Title' = "Part def Heater";
+            attribute 'Verifies' = "REQ-SWR-004";
+            attribute 'Given' = "A model with the part Heater.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The text contains `part def Heater {` and its closing brace.";
+            // derived
+            objective { verify 'REQ-SWR-004'; }
+        }
+        verification def <'TC-SWR-005#scenario'> TcSwr005Scenario {
+            attribute '@Title' = "Part usage line";
+            attribute 'Verifies' = "REQ-SWR-005";
+            attribute 'Given' = "A part Thermostat with the part usage sensor : Sensor.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The text contains `part sensor : Sensor;` inside `part def Thermostat`.";
+            // derived
+            objective { verify 'REQ-SWR-005'; }
+        }
+        verification def <'TC-SWR-006#scenario'> TcSwr006Scenario {
+            attribute '@Title' = "Literal rules";
+            attribute 'Verifies' = "REQ-SWR-006";
+            attribute 'Given' = "A part with width:int=20, gain:float=-1.5, ok:bool=True, name:str=\"a\\\"b\".";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The lines are `attribute width : Integer = 20;`, `attribute gain : Real = -1.5;`, `attribute ok : Boolean = true;` and `attribute name : String = \"a\\\"b\";`.";
+            // derived
+            objective { verify 'REQ-SWR-006'; }
+        }
+        verification def <'TC-SWR-007#scenario'> TcSwr007Scenario {
+            attribute '@Title' = "MaxSafe";
+            attribute 'Verifies' = "REQ-SWR-007";
+            attribute 'Given' = "A part with the member max_safe and one with already camel-cased name Speed.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "`max_safe` is written `maxSafe`; type names are unchanged.";
+            // derived
+            objective { verify 'REQ-SWR-007'; }
+        }
+        verification def <'TC-SWR-008#scenario'> TcSwr008Scenario {
+            attribute '@Title' = "Port def and usage";
+            attribute 'Verifies' = "REQ-SWR-008";
+            attribute 'Given' = "A part Heater with the declarative port power_on, In, bool.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The text has `port def HeaterPowerOnPort {` with `in powerOn : Boolean;` and the usage `port powerOn : HeaterPowerOnPort;`; the port definition comes before `part def Heater`.";
+            // derived
+            objective { verify 'REQ-SWR-008'; }
+        }
+        verification def <'TC-SWR-009#scenario'> TcSwr009Scenario {
+            attribute '@Title' = "In and out features";
+            attribute 'Verifies' = "REQ-SWR-009";
+            attribute 'Given' = "A part Heater with the signature port status(setpoint: Celsius) -> Celsius.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "`port def HeaterStatusPort` has `in setpoint : Celsius;` and `out result : Celsius;`, and the part has `port status : HeaterStatusPort;`.";
+            // derived
+            objective { verify 'REQ-SWR-009'; }
+        }
+        verification def <'TC-SWR-010#scenario'> TcSwr010Scenario {
+            attribute '@Title' = "Attribute def";
+            attribute 'Verifies' = "REQ-SWR-010";
+            attribute 'Given' = "A unit type Celsius with base float.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The text contains `attribute def Celsius :> Real;` before the first part.";
+            // derived
+            objective { verify 'REQ-SWR-010'; }
+        }
+        verification def <'TC-SWR-011#scenario'> TcSwr011Scenario {
+            attribute '@Title' = "Golden text";
+            attribute 'Verifies' = "REQ-SWR-011";
+            attribute 'Given' = "The structure model of the example.";
+            attribute 'When' = "It is written.";
+            attribute 'Then' = "The text is byte-identical to the golden file (four-space indent, LF, one blank line between definitions, ends with one LF).";
+            // derived
+            objective { verify 'REQ-SWR-011'; }
+        }
+        verification def <'TC-SWR-012#scenario'> TcSwr012Scenario {
+            attribute '@Title' = "Warning to the Diagnostics";
+            attribute 'Verifies' = "REQ-SWR-012";
+            attribute 'Given' = "A part with the member `start: attribute[int]`.";
+            attribute 'When' = "It is written with a Diagnostics.";
+            attribute 'Then' = "A warning naming `start` is recorded and the text is still written.";
+            // derived
+            objective { verify 'REQ-SWR-012'; }
+        }
+        verification def <'TC-TRN-001#scenario'> TcTrn001Scenario {
+            attribute '@Title' = "Same text as the golden file";
+            attribute 'Verifies' = "REQ-TRN-001";
+            attribute 'Given' = "The example model and an output path.";
+            attribute 'When' = "`translate examples/thermostat_structure.pyio` and `translate ... -o out.sysml` are run.";
+            attribute 'Then' = "Without -o the text on standard output equals the golden file; with -o the file equals the golden file and standard output is empty.";
+            // derived
+            objective { verify 'REQ-TRN-001'; }
+        }
+        verification def <'TC-TRN-002#scenario'> TcTrn002Scenario {
+            attribute '@Title' = "0, 1, 2";
+            attribute 'Verifies' = "REQ-TRN-002";
+            attribute 'Given' = "A clean model, a model with an undefined type and a file that cannot be read.";
+            attribute 'When' = "`translate` is run on each.";
+            attribute 'Then' = "The exit codes are 0, 1 and 2; for the model with the error nothing is written to standard output.";
+            // derived
+            objective { verify 'REQ-TRN-002'; }
+        }
+        verification def <'TC-TRN-003#scenario'> TcTrn003Scenario {
+            attribute '@Title' = "Path named, exit 2";
+            attribute 'Verifies' = "REQ-TRN-003";
+            attribute 'Given' = "No file nope.pyio.";
+            attribute 'When' = "`translate nope.pyio` is run.";
+            attribute 'Then' = "The path nope.pyio is named and the exit code is 2.";
+            // derived
+            objective { verify 'REQ-TRN-003'; }
+        }
+        //| ### CS-IF-002 – Same invariants
+        //| - Verifies: IF-002
+        //| - Given: The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.
+        //| - When: The same invariant checks run on both.
+        //| - Then: Both provide parts, unit types, members in source order and line numbers for every element.
+        //|
+        //| ### CS-IF-004 – Same invariants
+        //| - Verifies: IF-004
+        //| - Given: The fake problem sink (the stand-in of IF-004) and the real Diagnostics.
+        //| - When: The same checks run on both.
+        //| - Then: Both keep reporting order, accept the kinds error and warning and refuse others.
+        //|
+        verification def <'SMOKE-TRN-001#scenario'> SmokeTrn001Scenario {
+            attribute '@Title' = "ACCEPTED";
+            attribute 'Verifies' = "REQ-REF-005";
+            attribute 'Given' = "The example translated by the command line and the real pilot in the container.";
+            attribute 'When' = "`translate` output is checked with the reference check.";
+            attribute 'Then' = "The verdict is ACCEPTED (the structure-only thermostat of OC-1).";
+            // blank-after: 0
+            // derived
+            objective { verify 'REQ-REF-005'; }
         }
     }
     // file: top-level-spec.md

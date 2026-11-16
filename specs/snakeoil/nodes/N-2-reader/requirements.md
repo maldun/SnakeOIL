@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006 |
 
 ## Requirements
@@ -90,6 +90,19 @@
 - Status: Draft
 - History: –
 
+### IF-002 – Structure model interface
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall provide the structure model as a list of unit types and a list of parts, each with its name and line, in source order.
+- Rationale: Contract between reader and writer (IF-002). The stand-in is the fake structure-model builder of the writer's checks; the contract is described in contracts/IF-002-structure-model.md.
+- Parent: REQ-RDR-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: CS-IF-002
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -103,3 +116,4 @@ none
 | REQ-RDR-004 | high | REQ-SYN-003 | Reader | – | – | TC-RDR-004 | Draft |
 | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
 | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
+| IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | CS-IF-002 | Draft |

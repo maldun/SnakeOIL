@@ -12,7 +12,7 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Problem record | What a problem carries and how it reads | REQ-DIA-001, REQ-DIA-002, REQ-DIA-003, REQ-DIA-004, REQ-DIA-005 |
+        //| | 1 | Problem record | What a problem carries and how it reads | REQ-DIA-001, REQ-DIA-002, REQ-DIA-003, REQ-DIA-004, REQ-DIA-005, IF-004 |
         //| | 2 | Reserved names | Names the SysML libraries already use | REQ-DIA-006, REQ-DIA-007 |
         //|
         //| ## Requirements
@@ -144,6 +144,24 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
         }
         dependency 'REQ-DIA-007:Parent:REQ-DGN-004' from 'REQ-DIA-007' to 'REQ-DGN-004';
         dependency 'REQ-DIA-007:Verified by:TC-DIA-007' from 'REQ-DIA-007' to 'TC-DIA-007';
+        requirement def <'IF-004'> If004 {
+            doc /* The Diagnostics shall accept a problem record from any node and keep it in reporting order. */
+            attribute '@Title' = "Problem record interface";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Diagnostics"; // joined
+            attribute 'Group' = "Problem record";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between the nodes and the diagnostics (IF-004). The stand-in is the fake problem sink; see contracts/IF-004-problem-record.md.";
+            attribute 'Parent' = "REQ-DIA-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
+            attribute 'Verified by' = "CS-IF-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'IF-004:Parent:REQ-DIA-001' from 'IF-004' to 'REQ-DIA-001';
+        dependency 'IF-004:Verified by:CS-IF-004' from 'IF-004' to 'CS-IF-004';
         //| ## Assumptions
         //|
         //| none
@@ -158,5 +176,6 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
         //| | REQ-DIA-005 | high | REQ-DGN-005 | Diagnostics | – | – | TC-DIA-005 | Draft |
         //| | REQ-DIA-006 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-006 | Draft |
         //| | REQ-DIA-007 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-007 | Draft |
+        //| | IF-004 | high | REQ-DIA-001 | Diagnostics | – | IF-004 | CS-IF-004 | Draft |
     }
 }

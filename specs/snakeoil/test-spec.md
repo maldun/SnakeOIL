@@ -29,6 +29,59 @@
 | SMOKE-CHK-002 | REQ-CHK-002 | smoke | real pilot, deliberately broken file | REJECTED with a line and column | verdict (stage 3) |
 | SMOKE-CHK-003 | REQ-CHK-001 | smoke | real pilot, broken file directly in /tmp | REJECTED, not a pilot failure | verdict (stage 3) |
 
+| TC-LIB-001 | REQ-LIB-001 | unit | import and subclass | Part is a class a model derives from | exact (stage 1) |
+| TC-LIB-002 | REQ-LIB-002 | unit | annotations attribute[int], [float], [str] | annotations evaluate | exact (stage 1) |
+| TC-LIB-003 | REQ-LIB-003 | unit | annotation Port[In, bool] | annotation evaluates | exact (stage 1) |
+| TC-LIB-004 | REQ-LIB-004 | unit | names In and Out | two different markers | exact (stage 1) |
+| TC-LIB-005 | REQ-LIB-005 | unit | decorated function | function stays callable and is marked | exact (stage 1) |
+| TC-LIB-006 | REQ-LIB-006 | unit | imports of the library modules | only standard library | exact (stage 1) |
+| TC-LIB-007 | REQ-LIB-007 | component | strict type check of the vocabulary module | no findings | exact (stage 1) |
+| TC-LIB-008 | REQ-LIB-008 | component | strict type check of the example model | no findings | exact (stage 1) |
+| TC-DIA-001 | REQ-DIA-001 | unit | one problem record | six fields readable | exact (stage 1) |
+| TC-DIA-002 | REQ-DIA-002 | unit | kinds error, warning, info | only two accepted | exact (stage 1) |
+| TC-DIA-003 | REQ-DIA-003 | unit | format of one problem | exact line | exact (stage 1) |
+| TC-DIA-004 | REQ-DIA-004 | unit | three problems | order kept | exact (stage 1) |
+| TC-DIA-005 | REQ-DIA-005 | unit | warnings only, then an error | flag follows | exact (stage 1) |
+| TC-DIA-006 | REQ-DIA-006 | unit | names start and speed | warning for start only | exact (stage 1) |
+| TC-DIA-007 | REQ-DIA-007 | unit | reserved-name list | contains start and self | exact (stage 1) |
+| TC-RDR-001 | REQ-RDR-001 | component | model that writes a marker file at top level | marker not written, model read | exact (stage 1) |
+| TC-RDR-002 | REQ-RDR-002 | component | the example model | parts and unit type read | exact (stage 1) |
+| TC-RDR-003 | REQ-RDR-003 | component | file with a syntax error | error at the position | exact (stage 1) |
+| TC-RDR-004 | REQ-RDR-004 | component | member without annotation | error naming it | exact (stage 1) |
+| TC-RDR-005 | REQ-RDR-005 | component | annotation with an unknown type | error naming the type | exact (stage 1) |
+| TC-RDR-006 | REQ-RDR-006 | component | if statement in a Part body | unsupported error | exact (stage 1) |
+| TC-SRD-001 | REQ-SRD-001 | unit | source with a top-level call | call is not run | exact (stage 1) |
+| TC-SRD-002 | REQ-SRD-002 | unit | class Heater(Part) at line 6 | part definition with name and line | exact (stage 1) |
+| TC-SRD-003 | REQ-SRD-003 | unit | attributes with and without defaults | type and default | exact (stage 1) |
+| TC-SRD-004 | REQ-SRD-004 | unit | member typed by a part class | part usage | exact (stage 1) |
+| TC-SRD-005 | REQ-SRD-005 | unit | Port[In, bool] and Port[Out, Celsius] | two ports | exact (stage 1) |
+| TC-SRD-006 | REQ-SRD-006 | unit | @port function with two inputs and a return | inputs and output | exact (stage 1) |
+| TC-SRD-007 | REQ-SRD-007 | unit | class Celsius(float) | unit type | exact (stage 1) |
+| TC-SRD-008 | REQ-SRD-008 | unit | parts and members out of alphabetical order | source order kept | exact (stage 1) |
+| TC-SRD-009 | REQ-SRD-009 | unit | missing colon at line 4 column 18 | position of the first error | exact (stage 1) |
+| TC-SRD-010 | REQ-SRD-010 | unit | `x = 5` in a Part class at line 5 | error naming member and line | exact (stage 1) |
+| TC-SRD-011 | REQ-SRD-011 | unit | attribute[Foo] with Foo undefined | error naming the type | exact (stage 1) |
+| TC-SRD-012 | REQ-SRD-012 | unit | if statement; pass; docstring | unsupported only for the if | exact (stage 1) |
+| TC-WRT-001 | REQ-WRT-001 | component | structure model of the example | SysML text for it | exact (stage 1) |
+| TC-WRT-002 | REQ-WRT-002 | component | same model written twice | identical text | exact (stage 1) |
+| TC-SWR-001 | REQ-SWR-001 | unit | module thermostat_structure | package ThermostatStructure | exact (stage 1) |
+| TC-SWR-002 | REQ-SWR-002 | unit | any model | import is the first line in the package | exact (stage 1) |
+| TC-SWR-003 | REQ-SWR-003 | unit | attributes of type int, float, bool, str | four SysML types | exact (stage 1) |
+| TC-SWR-004 | REQ-SWR-004 | unit | one part Heater | part def Heater | exact (stage 1) |
+| TC-SWR-005 | REQ-SWR-005 | unit | part usage sensor of type Sensor | part usage line | exact (stage 1) |
+| TC-SWR-006 | REQ-SWR-006 | unit | attributes with defaults of each kind | literal rules | exact (stage 1) |
+| TC-SWR-007 | REQ-SWR-007 | unit | member max_safe | maxSafe | exact (stage 1) |
+| TC-SWR-008 | REQ-SWR-008 | unit | port power_on of Heater, In bool | port def and usage | exact (stage 1) |
+| TC-SWR-009 | REQ-SWR-009 | unit | signature port status(setpoint: Celsius) -> Celsius | in and out features | exact (stage 1) |
+| TC-SWR-010 | REQ-SWR-010 | unit | unit type Celsius(float) | attribute def | exact (stage 1) |
+| TC-SWR-011 | REQ-SWR-011 | unit | layout of the example | golden text | exact (stage 1) |
+| TC-SWR-012 | REQ-SWR-012 | unit | member named start | warning to the Diagnostics | exact (stage 1) |
+| TC-TRN-001 | REQ-TRN-001 | component | translate the example to stdout and with -o | same text as the golden file | exact (stage 1) |
+| TC-TRN-002 | REQ-TRN-002 | component | clean model, model with an error, unreadable file | 0, 1, 2 | exact (stage 1) |
+| TC-TRN-003 | REQ-TRN-003 | component | missing model file | path named, exit 2 | exact (stage 1) |
+| CS-IF-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
+| CS-IF-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
+
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
 |---|---|---|---|
@@ -51,10 +104,13 @@ none in slice 1 (no performance bound; HR decision).
 | SMOKE-CHK-001 | REQ-CHK-001 | owner's machine | pinned release fetched | Flashlight accepted |
 | SMOKE-CHK-002 | REQ-CHK-002 | owner's machine | pinned release fetched | broken file rejected |
 | SMOKE-CHK-003 | REQ-CHK-001 | owner's machine | pinned release fetched, file directly in /tmp | file is checked, not refused by the container engine |
+| TC-WRT-003 | REQ-WRT-003 | owner's machine | pinned release fetched, image built | translated example accepted |
+| SMOKE-TRN-001 | REQ-REF-005 | owner's machine | same | translate output of the example accepted |
 
 ## Validation criteria (checked in Phase 7)
 | ID | Criterion | How we check | Who | Agreement |
 |---|---|---|---|---|
+| VAL-003 | Further names the SysML libraries inherit (beyond start and self) are added to the reserved-name list as models meet them | Owner reviews the warnings of real models | Stefan Reiterer | descriptive |
 | VAL-001 | The owner can run `./dev check <file>`-style checks on a SysML file and trusts the verdict | Owner runs the pilot on two own SysML files and compares with the pilot's GUI | Stefan Reiterer | descriptive |
 
 ## Scenarios
@@ -197,3 +253,327 @@ none in slice 1 (no performance bound; HR decision).
 - When: `check` is run on it.
 - Then: The verdict is REJECTED with exit code 1; it is not reported as a pilot failure (exit code 2).
 - And: No folder of the user (here /tmp) is mounted into the container or relabeled.
+
+### TC-LIB-001 – Part is a class a model derives from
+- Verifies: REQ-LIB-001
+- Given: The library `snakeoil`.
+- When: `from snakeoil import Part` and `class Heater(Part): pass` are run.
+- Then: Heater is a subclass of Part.
+
+### TC-LIB-002 – Annotations evaluate
+- Verifies: REQ-LIB-002
+- Given: The library.
+- When: `attribute[int]`, `attribute[float]` and `attribute[str]` are evaluated as annotations.
+- Then: All three evaluate without error.
+
+### TC-LIB-003 – Annotation evaluates
+- Verifies: REQ-LIB-003
+- Given: The library.
+- When: `Port[In, bool]` and `Port[Out, float]` are evaluated as annotations.
+- Then: Both evaluate without error.
+
+### TC-LIB-004 – Two different markers
+- Verifies: REQ-LIB-004
+- Given: The library.
+- When: In and Out are compared.
+- Then: Both exist and In is not Out.
+
+### TC-LIB-005 – Function stays callable and is marked
+- Verifies: REQ-LIB-005
+- Given: A function `status(self, x: float) -> float` decorated with `port`.
+- When: The decorated function is called with arguments and inspected.
+- Then: It returns what the function returns and carries the marker the reader looks for.
+
+### TC-LIB-006 – Only standard library
+- Verifies: REQ-LIB-006
+- Given: The source files of the vocabulary module.
+- When: Their import statements are read from the syntax tree.
+- Then: Every imported top-level module is part of the Python standard library or of snakeoil.
+
+### TC-LIB-007 – No findings
+- Verifies: REQ-LIB-007
+- Given: The vocabulary module of the library.
+- When: The strict type checker is run on it.
+- Then: It reports no findings.
+
+### TC-LIB-008 – No findings
+- Verifies: REQ-LIB-008
+- Given: The example model `examples/thermostat_structure.pyio` copied to a .py file.
+- When: The strict type checker is run on the copy.
+- Then: It reports no findings.
+
+### TC-DIA-001 – Six fields readable
+- Verifies: REQ-DIA-001
+- Given: A problem with file m.pyio, line 4, column 5, name Foo, kind error, message undefined type.
+- When: The problem is reported to a Diagnostics and read back.
+- Then: File, line, column, name, kind and message are the given values.
+
+### TC-DIA-002 – Only two accepted
+- Verifies: REQ-DIA-002
+- Given: A Diagnostics.
+- When: Problems of kind error, warning and info are reported.
+- Then: error and warning are accepted; info raises a ValueError.
+
+### TC-DIA-003 – Exact line
+- Verifies: REQ-DIA-003
+- Given: The problem of TC-DIA-001.
+- When: The problem is formatted.
+- Then: The result is `m.pyio:4:5: error: undefined type [Foo]`.
+
+### TC-DIA-004 – Order kept
+- Verifies: REQ-DIA-004
+- Given: Problems A, B, C reported in this order, B at an earlier line than A.
+- When: The problems are listed.
+- Then: The list is A, B, C (reporting order, not line order).
+
+### TC-DIA-005 – Flag follows
+- Verifies: REQ-DIA-005
+- Given: A Diagnostics with one warning.
+- When: The error flag is read, then an error is reported and it is read again.
+- Then: False for the warning only, True after the error.
+
+### TC-DIA-006 – Warning for start only
+- Verifies: REQ-DIA-006
+- Given: A Diagnostics.
+- When: The names `start` and `speed` are checked at line 7 column 9.
+- Then: One warning naming `start` at 7:9 is recorded; none for `speed`.
+
+### TC-DIA-007 – Contains start and self
+- Verifies: REQ-DIA-007
+- Given: The reserved-name list.
+- When: It is read.
+- Then: It contains `start` and `self`.
+
+### TC-RDR-001 – Marker not written, model read
+- Verifies: REQ-RDR-001
+- Given: A model file whose top level writes a marker file next to it, and then defines a Part class.
+- When: `read_model` is run on it.
+- Then: The marker file does not exist, and the Part class is in the model.
+
+### TC-RDR-002 – Parts and unit type read
+- Verifies: REQ-RDR-002
+- Given: The example model `examples/thermostat_structure.pyio`.
+- When: `read_model` is run on it.
+- Then: The model has the parts TemperatureSensor, Heater and Thermostat in this order and the unit type Celsius; no problem is reported.
+
+### TC-RDR-003 – Error at the position
+- Verifies: REQ-RDR-003
+- Given: A model file with a missing colon at line 4.
+- When: `read_model` is run on it.
+- Then: An error is reported at line 4 and no part is returned.
+
+### TC-RDR-004 – Error naming it
+- Verifies: REQ-RDR-004
+- Given: A Part class with the member `x = 5`.
+- When: `read_model` is run on it.
+- Then: An error names `x` and its line.
+
+### TC-RDR-005 – Error naming the type
+- Verifies: REQ-RDR-005
+- Given: A Part class with `x: attribute[Foo]` and no Foo.
+- When: `read_model` is run on it.
+- Then: An error names `Foo`.
+
+### TC-RDR-006 – Unsupported error
+- Verifies: REQ-RDR-006
+- Given: A Part class with an `if` statement in its body.
+- When: `read_model` is run on it.
+- Then: An error says the construct is unsupported, with its line.
+
+### TC-SRD-001 – Call is not run
+- Verifies: REQ-SRD-001
+- Given: Model source whose top level calls a function that records a call.
+- When: `read_source` is run on it.
+- Then: The function was never called.
+
+### TC-SRD-002 – Part definition with name and line
+- Verifies: REQ-SRD-002
+- Given: Model source with `class Heater(Part)` at line 6 and a class that is not a Part.
+- When: `read_source` is run.
+- Then: One part definition Heater at line 6; the other class is not a part.
+
+### TC-SRD-003 – Type and default
+- Verifies: REQ-SRD-003
+- Given: A part with `width: attribute[int] = 20`, `name: attribute[str] = "a"`, `ok: attribute[bool] = True`, `gain: attribute[float] = -1.5` and `x: attribute[int]`.
+- When: `read_source` is run.
+- Then: Five attributes with types int, str, bool, float, int and defaults 20, "a", True, -1.5 and none; a default like `2 * 10` is reported as unsupported.
+
+### TC-SRD-004 – Part usage
+- Verifies: REQ-SRD-004
+- Given: Parts Sensor and Thermostat; Thermostat has `sensor: Sensor`.
+- When: `read_source` is run.
+- Then: Thermostat has a part usage `sensor` of type Sensor.
+
+### TC-SRD-005 – Two ports
+- Verifies: REQ-SRD-005
+- Given: A part with `a: Port[In, bool]` and `b: Port[Out, Celsius]`.
+- When: `read_source` is run.
+- Then: Port a with direction In and type bool; port b with direction Out and type Celsius.
+
+### TC-SRD-006 – Inputs and output
+- Verifies: REQ-SRD-006
+- Given: A part with `@port def status(self, setpoint: Celsius, limit: float) -> Celsius: ...`.
+- When: `read_source` is run.
+- Then: A signature port status with inputs setpoint:Celsius and limit:float and output Celsius; `self` is not an input.
+
+### TC-SRD-007 – Unit type
+- Verifies: REQ-SRD-007
+- Given: Model source with `class Celsius(float)` and `class Name(str)`.
+- When: `read_source` is run.
+- Then: Unit types Celsius with base float and Name with base str.
+
+### TC-SRD-008 – Source order kept
+- Verifies: REQ-SRD-008
+- Given: Parts Zed, Alpha with members b, a.
+- When: `read_source` is run.
+- Then: Parts are Zed, Alpha and members b, a (source order).
+
+### TC-SRD-009 – Position of the first error
+- Verifies: REQ-SRD-009
+- Given: Source `class A(Part)` without the colon at line 4.
+- When: `read_source` is run.
+- Then: An error with line 4 and the column of the syntax error is reported.
+
+### TC-SRD-010 – Error naming member and line
+- Verifies: REQ-SRD-010
+- Given: A Part class with `x = 5` at line 5.
+- When: `read_source` is run.
+- Then: An error names `x` at line 5.
+
+### TC-SRD-011 – Error naming the type
+- Verifies: REQ-SRD-011
+- Given: A Part class with `x: attribute[Foo]`.
+- When: `read_source` is run.
+- Then: An error names `Foo`; a unit type or a part defined later in the file is accepted as known.
+
+### TC-SRD-012 – Unsupported only for the if
+- Verifies: REQ-SRD-012
+- Given: Three Part classes: one with an `if` statement, one with `pass`, one with a docstring only.
+- When: `read_source` is run.
+- Then: An unsupported error for the `if` only; `pass` and the docstring are accepted.
+
+### TC-WRT-001 – SysML text for it
+- Verifies: REQ-WRT-001
+- Given: The structure model read from the example.
+- When: `write_structure` is run on it.
+- Then: The text starts with `package ThermostatStructure {` and contains a part definition for each part.
+
+### TC-WRT-002 – Identical text
+- Verifies: REQ-WRT-002
+- Given: One structure model.
+- When: `write_structure` is run twice.
+- Then: The two texts are identical.
+
+### TC-WRT-003 – ACCEPTED
+- Verifies: REQ-WRT-003
+- Given: The example translated by `write_structure` and the real pilot in the container.
+- When: The text is checked with the reference check.
+- Then: The verdict is ACCEPTED.
+
+### TC-SWR-001 – Package ThermostatStructure
+- Verifies: REQ-SWR-001
+- Given: A model with module name thermostat_structure.
+- When: It is written.
+- Then: The first line is `package ThermostatStructure {`.
+
+### TC-SWR-002 – Import is the first line in the package
+- Verifies: REQ-SWR-002
+- Given: A model with one part.
+- When: It is written.
+- Then: The first line inside the package is `    private import ScalarValues::*;`.
+
+### TC-SWR-003 – Four SysML types
+- Verifies: REQ-SWR-003
+- Given: A part with attributes of type int, float, bool and str.
+- When: It is written.
+- Then: The attribute types are Integer, Real, Boolean and String.
+
+### TC-SWR-004 – Part def Heater
+- Verifies: REQ-SWR-004
+- Given: A model with the part Heater.
+- When: It is written.
+- Then: The text contains `part def Heater {` and its closing brace.
+
+### TC-SWR-005 – Part usage line
+- Verifies: REQ-SWR-005
+- Given: A part Thermostat with the part usage sensor : Sensor.
+- When: It is written.
+- Then: The text contains `part sensor : Sensor;` inside `part def Thermostat`.
+
+### TC-SWR-006 – Literal rules
+- Verifies: REQ-SWR-006
+- Given: A part with width:int=20, gain:float=-1.5, ok:bool=True, name:str="a\"b".
+- When: It is written.
+- Then: The lines are `attribute width : Integer = 20;`, `attribute gain : Real = -1.5;`, `attribute ok : Boolean = true;` and `attribute name : String = "a\"b";`.
+
+### TC-SWR-007 – MaxSafe
+- Verifies: REQ-SWR-007
+- Given: A part with the member max_safe and one with already camel-cased name Speed.
+- When: It is written.
+- Then: `max_safe` is written `maxSafe`; type names are unchanged.
+
+### TC-SWR-008 – Port def and usage
+- Verifies: REQ-SWR-008
+- Given: A part Heater with the declarative port power_on, In, bool.
+- When: It is written.
+- Then: The text has `port def HeaterPowerOnPort {` with `in powerOn : Boolean;` and the usage `port powerOn : HeaterPowerOnPort;`; the port definition comes before `part def Heater`.
+
+### TC-SWR-009 – In and out features
+- Verifies: REQ-SWR-009
+- Given: A part Heater with the signature port status(setpoint: Celsius) -> Celsius.
+- When: It is written.
+- Then: `port def HeaterStatusPort` has `in setpoint : Celsius;` and `out result : Celsius;`, and the part has `port status : HeaterStatusPort;`.
+
+### TC-SWR-010 – Attribute def
+- Verifies: REQ-SWR-010
+- Given: A unit type Celsius with base float.
+- When: It is written.
+- Then: The text contains `attribute def Celsius :> Real;` before the first part.
+
+### TC-SWR-011 – Golden text
+- Verifies: REQ-SWR-011
+- Given: The structure model of the example.
+- When: It is written.
+- Then: The text is byte-identical to the golden file (four-space indent, LF, one blank line between definitions, ends with one LF).
+
+### TC-SWR-012 – Warning to the Diagnostics
+- Verifies: REQ-SWR-012
+- Given: A part with the member `start: attribute[int]`.
+- When: It is written with a Diagnostics.
+- Then: A warning naming `start` is recorded and the text is still written.
+
+### TC-TRN-001 – Same text as the golden file
+- Verifies: REQ-TRN-001
+- Given: The example model and an output path.
+- When: `translate examples/thermostat_structure.pyio` and `translate ... -o out.sysml` are run.
+- Then: Without -o the text on standard output equals the golden file; with -o the file equals the golden file and standard output is empty.
+
+### TC-TRN-002 – 0, 1, 2
+- Verifies: REQ-TRN-002
+- Given: A clean model, a model with an undefined type and a file that cannot be read.
+- When: `translate` is run on each.
+- Then: The exit codes are 0, 1 and 2; for the model with the error nothing is written to standard output.
+
+### TC-TRN-003 – Path named, exit 2
+- Verifies: REQ-TRN-003
+- Given: No file nope.pyio.
+- When: `translate nope.pyio` is run.
+- Then: The path nope.pyio is named and the exit code is 2.
+
+### CS-IF-002 – Same invariants
+- Verifies: IF-002
+- Given: The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.
+- When: The same invariant checks run on both.
+- Then: Both provide parts, unit types, members in source order and line numbers for every element.
+
+### CS-IF-004 – Same invariants
+- Verifies: IF-004
+- Given: The fake problem sink (the stand-in of IF-004) and the real Diagnostics.
+- When: The same checks run on both.
+- Then: Both keep reporting order, accept the kinds error and warning and refuse others.
+
+### SMOKE-TRN-001 – ACCEPTED
+- Verifies: REQ-REF-005
+- Given: The example translated by the command line and the real pilot in the container.
+- When: `translate` output is checked with the reference check.
+- Then: The verdict is ACCEPTED (the structure-only thermostat of OC-1).

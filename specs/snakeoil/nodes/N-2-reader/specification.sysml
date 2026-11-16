@@ -12,7 +12,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002 |
+        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002 |
         //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006 |
         //|
         //| ## Requirements
@@ -125,6 +125,24 @@ package Spec_snakeoil_nodes_N_2_reader {
         }
         dependency 'REQ-RDR-006:Parent:REQ-DGN-003' from 'REQ-RDR-006' to 'REQ-DGN-003';
         dependency 'REQ-RDR-006:Verified by:TC-RDR-006' from 'REQ-RDR-006' to 'TC-RDR-006';
+        requirement def <'IF-002'> If002 {
+            doc /* The Reader shall provide the structure model as a list of unit types and a list of parts, each with its name and line, in source order. */
+            attribute '@Title' = "Structure model interface";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between reader and writer (IF-002). The stand-in is the fake structure-model builder of the writer's checks; the contract is described in contracts/IF-002-structure-model.md.";
+            attribute 'Parent' = "REQ-RDR-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
+            attribute 'Verified by' = "CS-IF-002";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
+        }
+        dependency 'IF-002:Parent:REQ-RDR-002' from 'IF-002' to 'REQ-RDR-002';
+        dependency 'IF-002:Verified by:CS-IF-002' from 'IF-002' to 'CS-IF-002';
         //| ## Assumptions
         //|
         //| none
@@ -138,5 +156,6 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-004 | high | REQ-SYN-003 | Reader | – | – | TC-RDR-004 | Draft |
         //| | REQ-RDR-005 | high | REQ-DGN-002 | Reader | – | – | TC-RDR-005 | Draft |
         //| | REQ-RDR-006 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-006 | Draft |
+        //| | IF-002 | high | REQ-RDR-002 | Reader | – | IF-002 | CS-IF-002 | Draft |
     }
 }

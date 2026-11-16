@@ -87,3 +87,85 @@
 - Done when: all slice 1 tests green incl. stage 3, `status.md` rows `real`, current-state record written
 - Feedback slice: Slice 1 (owner runs the check on two own SysML files, VAL-001)
 - Notes: first download of the pilot kernel is 126 MB; cached under third_party/.
+
+
+---
+
+# Slice 2: structure translation (G-MVP.CORE)
+
+**Requirements:** nodes N-1, N-2, N-2.1, N-3, N-3.1, N-4 and REQ-TRN-001..003   **Status:** Draft
+
+## Deployment and feedback (M51)
+- Deploy command: `./dev image && PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat_structure.pyio -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
+- Refresh cadence: after every green task merge, by hand by the owner; record: specs/snakeoil/deployment/current-state.md
+- Feedback slice: **Slice 2 = T-07 to T-12.** Covered: REQ-LIB-001..008, REQ-DIA-001..007, REQ-RDR-001..006, REQ-SRD-001..012, REQ-WRT-001..003, REQ-SWR-001..012, REQ-TRN-001..003. Not done yet: requirements and behavior translation (slices 3 and 4).
+- Living prototype: `specs/snakeoil/prototype/status.md`; the demonstrator is the translate command.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-07 | REQ-LIB-001..008 | TC-LIB-001..008 | – |
+| T-08 | REQ-DIA-001..007, IF-004 | TC-DIA-001..007, CS-IF-004 | – |
+| T-09 | REQ-SRD-001..008, IF-002, REQ-RDR-001, 002 | TC-SRD-001..008, TC-RDR-001, TC-RDR-002, CS-IF-002 | T-07, T-08 |
+| T-10 | REQ-SRD-009..012, REQ-RDR-003..006 | TC-SRD-009..012, TC-RDR-003..006 | T-09 |
+| T-11 | REQ-SWR-001..012, REQ-WRT-001, 002 | TC-SWR-001..012, TC-WRT-001, TC-WRT-002 | T-07, T-08 |
+| T-12 | REQ-TRN-001..003, REQ-WRT-003 | TC-TRN-001..003, TC-WRT-003, SMOKE-TRN-001 | T-10, T-11 |
+
+## Tasks
+
+### T-07: Vocabulary of the language
+- Implements: REQ-LIB-001 to REQ-LIB-008
+- Tests to turn green: TC-LIB-001 to TC-LIB-008
+- Touches: src/snakeoil/__init__.py, src/snakeoil/vocabulary.py, examples/thermostat_structure.pyio (exists)
+- Must not touch: protected material, src/snakeoil/refcheck
+- Depends on: –
+- Demonstrator after this task: a model file imports `Part`, `Port`, `In`, `Out`, `attribute`, `port` and passes the strict type check.
+- Done when: listed tests green, others unchanged, `status.md` row set
+- Notes: attribute[T] and Port[D, T] are generic aliases for the type checker; nothing is executed by the reader.
+
+### T-08: Diagnostics
+- Implements: REQ-DIA-001 to REQ-DIA-007, IF-004
+- Tests to turn green: TC-DIA-001 to TC-DIA-007, CS-IF-004
+- Touches: src/snakeoil/diagnostics.py
+- Must not touch: protected material
+- Depends on: –
+- Demonstrator after this task: problems print as `file:line:column: kind: message [name]`.
+- Done when: listed tests green, others unchanged, `status.md` row set
+
+### T-09: Structure model and reading the structure
+- Implements: REQ-SRD-001 to REQ-SRD-008, IF-002, REQ-RDR-001, REQ-RDR-002
+- Tests to turn green: TC-SRD-001 to TC-SRD-008, TC-RDR-001, TC-RDR-002, CS-IF-002
+- Touches: src/snakeoil/model.py, src/snakeoil/reader/
+- Must not touch: protected material
+- Depends on: T-07, T-08
+- Demonstrator after this task: the example model is read into parts, ports and unit types.
+- Done when: listed tests green, others unchanged, `status.md` row set
+
+### T-10: Reader problems
+- Implements: REQ-SRD-009 to REQ-SRD-012, REQ-RDR-003 to REQ-RDR-006
+- Tests to turn green: TC-SRD-009 to TC-SRD-012, TC-RDR-003 to TC-RDR-006
+- Touches: src/snakeoil/reader/
+- Must not touch: protected material
+- Depends on: T-09
+- Demonstrator after this task: wrong models give messages with place and name.
+- Done when: listed tests green, others unchanged, `status.md` row set
+
+### T-11: Structure writer
+- Implements: REQ-SWR-001 to REQ-SWR-012, REQ-WRT-001, REQ-WRT-002
+- Tests to turn green: TC-SWR-001 to TC-SWR-012, TC-WRT-001, TC-WRT-002
+- Touches: src/snakeoil/writer/
+- Must not touch: protected material
+- Depends on: T-07, T-08
+- Demonstrator after this task: a hand-built structure model is written as SysML text equal to the golden file.
+- Done when: listed tests green, others unchanged, `status.md` row set
+- Notes: built against the fake structure-model builder (IF-002 stand-in), not against the reader.
+
+### T-12: Translate command and smoke
+- Implements: REQ-TRN-001 to REQ-TRN-003, REQ-WRT-003
+- Tests to turn green: TC-TRN-001 to TC-TRN-003, TC-WRT-003, SMOKE-TRN-001 (stage 3)
+- Touches: src/snakeoil/translate.py, src/snakeoil/__main__.py
+- Must not touch: protected material
+- Depends on: T-10, T-11
+- Demonstrator after this task: **slice 2 complete**: `translate` turns the example into SysML that the real pilot accepts.
+- Done when: all slice 2 tests green incl. stage 3, `status.md` rows `real`, current-state record updated
+- Feedback slice: Slice 2 (owner translates a model of their own, VAL-001)

@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Problem record | What a problem carries and how it reads | REQ-DIA-001, REQ-DIA-002, REQ-DIA-003, REQ-DIA-004, REQ-DIA-005 |
+| 1 | Problem record | What a problem carries and how it reads | REQ-DIA-001, REQ-DIA-002, REQ-DIA-003, REQ-DIA-004, REQ-DIA-005, IF-004 |
 | 2 | Reserved names | Names the SysML libraries already use | REQ-DIA-006, REQ-DIA-007 |
 
 ## Requirements
@@ -104,6 +104,19 @@
 - Status: Draft
 - History: –
 
+### IF-004 – Problem record interface
+- Level: high   Subject: Diagnostics
+- Group: Problem record
+- Text: The Diagnostics shall accept a problem record from any node and keep it in reporting order.
+- Rationale: Contract between the nodes and the diagnostics (IF-004). The stand-in is the fake problem sink; see contracts/IF-004-problem-record.md.
+- Parent: REQ-DIA-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: CS-IF-004
+- Status: Draft
+- History: –
+
 ## Assumptions
 
 none
@@ -118,3 +131,4 @@ none
 | REQ-DIA-005 | high | REQ-DGN-005 | Diagnostics | – | – | TC-DIA-005 | Draft |
 | REQ-DIA-006 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-006 | Draft |
 | REQ-DIA-007 | high | REQ-DGN-004 | Diagnostics | – | – | TC-DIA-007 | Draft |
+| IF-004 | high | REQ-DIA-001 | Diagnostics | – | IF-004 | CS-IF-004 | Draft |
