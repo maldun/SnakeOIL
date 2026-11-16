@@ -124,3 +124,40 @@ def test_missing_pin_file_is_reported(tmp_path: Path) -> None:
     # Then the missing pin file is named and the exit code is 2
     assert "pins.toml" in output
     assert code == 2
+
+
+@pytest.mark.req("REQ-CHK-008")
+def test_archive_that_breaks_halfway_leaves_the_target_unchanged(root: Path) -> None:
+    """A truncated archive adds nothing to the target folder (finding F-3).
+
+    Example: the first file unpacks fine, the second is cut off; the first file
+    must not be left behind.
+    """
+    import io
+    import tarfile
+
+    # Given an existing example file and an archive cut off inside its second file
+    existing = root / "third_party" / "omg-examples" / "T1" / "keep.sysml"
+    existing.parent.mkdir(parents=True)
+    existing.write_bytes(b"package Keep {}\n")
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        for name, data in (("top/a.txt", b"first"), ("top/b.bin", bytes(range(256)) * 800)):
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    cut = buffer.getvalue()[: len(buffer.getvalue()) // 2]
+
+    class Truncated(FakeDownloader):
+        def download(self, url: str, dest: Path) -> None:
+            dest.write_bytes(cut)
+
+    # When fetch is run
+    code, output = run(root, "fetch", downloader=Truncated())
+
+    # Then the failure is reported and the exit code is 2
+    assert "fail" in output.lower()
+    assert code == 2
+    # And nothing of the archive was written, the existing file is unchanged
+    assert not (existing.parent / "a.txt").exists()
+    assert existing.read_bytes() == b"package Keep {}\n"

@@ -9,6 +9,7 @@ import tarfile
 import tempfile
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
 from typing import Protocol, TextIO
 
@@ -63,10 +64,13 @@ def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
         except DownloadError as problem:
             print(f"fetch failed, existing files unchanged: {problem}", file=out)
             return FAILED
+        # Unpack into a staging folder first; the target is touched only after
+        # the whole archive was read, so a broken archive changes nothing.
+        staging = Path(scratch) / "unpacked"
         try:
-            target.mkdir(parents=True, exist_ok=True)
-            extract_without_top_folder(archive, target)
-        except (tarfile.TarError, OSError) as problem:
+            extract_without_top_folder(archive, staging)
+            shutil.copytree(staging, target, dirs_exist_ok=True)
+        except (tarfile.TarError, OSError, EOFError, zlib.error) as problem:
             print(
                 f"fetch failed, the archive could not be unpacked: {problem}", file=out
             )

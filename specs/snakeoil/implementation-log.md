@@ -7,7 +7,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-01 | done | see git log | TC-ENV-001, TC-ENV-002 | Containerfile on Temurin 21 JDK, python3.12 from the distribution, tools from the lock file; pins in tools/pins.toml |
 | T-02 | done | see git log | TC-ENV-003 to TC-ENV-008 (all 11 test cases) after A-01 | `./dev` implemented; unblocked by amendment A-01 |
 | T-03 | done | see git log | TC-CHK-001 to 005, TC-CHK-011 | `check` with transcript parser (tests/unit/test_report_parse.py, 4 new unit tests); real runner stays a stub until T-06 |
-| T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first, so a failed download changes nothing; extraction drops the archive's top folder and uses the `data` tar filter |
+| T-04 | done | see git log | TC-CHK-006, TC-CHK-007, TC-CHK-008 | `fetch` downloads into a scratch folder first and unpacks into a staging folder; the target is touched only after the whole archive was read (F-3); extraction drops the archive's top folder and uses the `data` tar filter |
 | T-05 | done | see git log | TC-CHK-009, TC-CHK-010 | `corpus`; `check_file` moved to `check.py` so check and corpus share it |
 | T-06 | done | see git log | SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002 (run on the owner's machine, stage 3, 12 s with warm cache) | real runner, tools/Check.java, `__main__`, pins gain `kernel_zip` |
 
@@ -18,6 +18,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | The pilot rejects a relative library path in the container (URL-encodes it, then cannot open it); the runner passes an absolute /work path | T-06 | SMOKE-CHK-001, SMOKE-CHK-002 |
 | podman refuses `:Z` relabeling of /tmp itself and would relabel user folders; the runner copies the file into a fresh temporary folder and mounts that | T-06 | SMOKE-CHK-003 (A-02, approved and applied) |
 | `check` without a file exited 0 silently; several bad calls crashed with a traceback and exit 1 (verification findings F-1, F-2) | fix after T-06 | tests/unit/test_cli_errors.py (7 cases), written first and seen red |
+| A broken archive (cut off inside a file) left already unpacked files in the target and raised an uncaught EOFError (verification finding F-3) | fix after T-06 | tests/unit/test_cli_errors.py::test_archive_that_breaks_halfway_leaves_the_target_unchanged, written first and seen red |
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 
 ## Plan amendments
@@ -57,5 +58,5 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).
-- Verification of slice 1 (independent agent): verified with findings; F-1 and F-2 fixed; F-3, F-5 to F-11 open, owner decides.
+- Verification of slice 1 (independent agent): verified with findings; F-1, F-2 and F-3 fixed; F-5 to F-9 and F-11 open, owner decides.
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.
