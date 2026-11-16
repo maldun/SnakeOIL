@@ -3,7 +3,7 @@
 Valid Python 3 syntax on purpose: it must parse with ast.parse.
 """
 from snakeoil import (Model, Part, Port, Requirement, StateMachine,
-                      satisfy, state, transition, attribute, In, Out)
+                      satisfy, state, transition, on_entry, on_exit, attribute, In, Out)
 
 
 class Position(Part):
@@ -55,10 +55,12 @@ class GameFlow(StateMachine):
         initial = True
 
     class Running(State):
-        def __enter__(self, g):      # SysML: entry action
+        @on_entry                    # SysML: entry action
+        def reset_score(g):
             g.score = 0
 
-        def __exit__(self, g, *exc):  # SysML: exit action
+        @on_exit                     # SysML: exit action
+        def save_highscore(g):
             g.save_highscore()
 
     class Over(State):

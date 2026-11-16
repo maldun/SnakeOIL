@@ -6,7 +6,7 @@ functions (lambda for one-liners); state machines are classes built with
 inheritance and decorators, in the style of contextlib.
 """
 from snakeoil import (Part, Port, port, Celsius, Requirement, StateMachine, State,
-                      satisfy, transition, attribute, In, Out, implies, always)
+                      satisfy, transition, on_entry, on_exit, attribute, In, Out, implies, always)
 
 
 class Temperature(Part):
@@ -57,10 +57,12 @@ class HeatingControl(StateMachine):
         initial = True
 
     class Heating(State):
-        def __enter__(self, t):
+        @on_entry
+        def heater_on(t):
             t.heater.power_on = True
 
-        def __exit__(self, t, *exc):
+        @on_exit
+        def heater_off(t):
             t.heater.power_on = False
 
     class Fault(State):

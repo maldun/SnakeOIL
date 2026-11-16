@@ -36,3 +36,8 @@
 | REQ-RQT-003 | requirement | 984e43c3534f | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
 | REQ-RQT-004 | requirement | 6850cf1c04ad | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
 | REQ-RQT-005 | requirement | 67a3d0bab5cc | Stefan Reiterer | 2026-11-16 | approved | batch 5, 2026-11-16 |
+| REQ-BEH-001 | requirement | 49e115ade992 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
+| REQ-BEH-002 | requirement | fc460385c469 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
+| REQ-BEH-004 | requirement | 38d733410229 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
+| REQ-BEH-005 | requirement | 1bb289d1d082 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
+| REQ-BEH-006 | requirement | 6edaf1696e33 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |

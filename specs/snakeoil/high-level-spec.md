@@ -105,3 +105,4 @@ Greenfield; nothing to integrate. The repository holds `COPYING` (GPL v3 text), 
 | OQ-7: Which pilot release tag to pin? | Low | Spike used 2026-09.1 (kernel 0.63.1); pin in T-01 |
 | OQ-8: Port signature form and entry/exit effects in SysML (ASM-6) | Medium | Same spike as R-4 |
 | OQ-9: Which Python constructs a constraint body may use (comparisons, and/or/not, implies, all/any, whitelist of calls) | Medium: REQ-SYN-004, REQ-RQT-002 | Decide in the requirement-reader node (N-2.2) requirements; owner |
+| OQ-10: Entry/exit decorator names (`@on_entry`/`@on_exit` proposed) and what happens to the method body in the SysML result (name only, comment, or translated assignments) | Medium: REQ-BEH-003 | Decide in node N-2.3 / N-3.3 requirements; owner |

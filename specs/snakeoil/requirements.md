@@ -398,8 +398,8 @@
 ### REQ-BEH-003 – Entry and exit actions
 - Level: top   Subject: SnakeOILSystem
 - Group: Behavior translation
-- Text: The SnakeOILSystem shall write __enter__ and __exit__ of a state as its entry and exit actions.
-- Rationale: Owner decision: dunder methods as entry/exit (round 01).
+- Text: The SnakeOILSystem shall write a method of a state decorated as entry or as exit as the entry action or the exit action of that state.
+- Rationale: Owner decision 2026-11-16: the `__enter__` and `__exit__` methods are dropped; decorators are used, as for transitions. Handling of the method body is open (OQ-10).
 - Parent: FR-5
 - Priority: Must
 - Verification method: Test
@@ -424,8 +424,8 @@
 ### REQ-BEH-005 – Guard translation
 - Level: top   Subject: SnakeOILSystem
 - Group: Behavior translation
-- Text: The SnakeOILSystem shall write the trigger or guard of a transition as the SysML condition of that transition.
-- Rationale: Guards are functions or lambdas (REQ-SYN-004).
+- Text: The SnakeOILSystem shall write the trigger and the guard of a transition as one SysML condition, joined with and when both exist.
+- Rationale: Owner decision: one condition for now; separating accept-trigger and guard is a later amendment. Guards are functions or lambdas (REQ-SYN-004).
 - Parent: FR-5
 - Priority: Must
 - Verification method: Test
