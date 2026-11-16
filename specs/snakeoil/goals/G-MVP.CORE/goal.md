@@ -28,7 +28,7 @@
 ## Split check
 | Suggestion | Decision | Reason | Date |
 |---|---|---|---|
-| none | keep together | 11 items below the limits; to be re-counted after the requirements are written | 2026-11-16 |
+| further split front end / writer | keep together (owner) | Tightly linked; re-count after step 1b | 2026-11-16 |
 
 ## Scope
 | Item | In/Out | Reason |
@@ -38,7 +38,7 @@
 | FR-3 | in |  |
 | FR-4 | in |  |
 | FR-5 | out | behavior is G-MVP.SNAKE (re-check in step 1b if Flashlight needs it) |
-| FR-10 | in | Flashlight only |
+| FR-10 | in | Flashlight plus five more OMG examples |
 | FR-13 | in |  |
 | NFR-2 | in |  |
 | NFR-3 | in |  |

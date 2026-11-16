@@ -1,0 +1,41 @@
+# Prototype report: original example pair, round 02
+
+Status: Prototype (reviewable draft, no product guarantees until parts are `real`) · Location: `specs/snakeoil/prototype/rounds/02/` · Mock-up code: none (two files) · Date: 2026-11-16
+Scope: shipped original example (route B) and G-MVP · Budget: one sitting · Status table: `specs/snakeoil/prototype/status.md`
+
+## Question
+Does the agreed syntax (constraint as function, state machine as class with decorators, `__enter__`/`__exit__` as entry/exit actions) work for a second, original model, and what SysML v2 text should it give?
+
+## Hard requirements (top-level only)
+| ID | Outcome (from the TLS) | Met? |
+|---|---|---|
+| FR-1 | Source is handled by ordinary Python tooling | partly: parses with `ast.parse`; style check not run |
+| FR-2 | Source translates to SysML v2 text | partly: expected output hand-written, unverified |
+| FR-3, FR-4, FR-5 | Parts, requirement with formal part and prose, states with guards | partly: present in the pair |
+
+## What was built
+`thermostat.pyio` (parts, one requirement, one state machine with three states) and `thermostat.sysml` (hand-written expected output). Original design by the owner's route B decision; not derived from any OMG model. No tooling ran besides `ast.parse`.
+
+## Findings
+- The agreed conventions fit a second model without change.
+- Open: a transition's trigger and guard are both needed in some cases; here the trigger lambda carries the condition and the function body returns True. Convention to settle in Plan.
+- Open: assignments inside `__enter__` (`t.heater.power_on = True`) are effects; the SysML sketch names them as actions (`heaterOn`) without a body.
+
+## Assumptions and choices the prototype made
+| ID | Assumption or choice | Alternatives | Evidence |
+|---|---|---|---|
+| ASM-5 | Floats map to `Real`, bool to `Boolean` | other numeric types | not checked |
+| ASM-3 | SysML syntax correct | – | not checked (spike in Plan) |
+
+## Plausibility evidence
+None measured.
+
+## Carry-over (the developer decides)
+| Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
+|---|---|---|---|
+| Thermostat pair | `thermostat.pyio`, `thermostat.sysml` | pending | proposed as the shipped original example |
+
+Decided by: <pending>.
+
+## Effect on the TLS
+None; confirms R-1 mitigation direction.

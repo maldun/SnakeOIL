@@ -1,0 +1,73 @@
+"""Room thermostat: original example model of SnakeOIL (round 02).
+
+Valid Python 3 syntax on purpose: it must parse with ast.parse.
+Conventions (owner decisions): constraints, guards and triggers are
+functions (lambda for one-liners); state machines are classes built with
+inheritance and decorators, in the style of contextlib.
+"""
+from snakeoil import (Part, Port, Requirement, StateMachine, State,
+                      satisfy, transition, attribute, In, Out)
+
+
+class Temperature(Part):
+    """Value in degrees Celsius."""
+    celsius: attribute[float]
+
+
+class TemperatureSensor(Part):
+    reading: Port[Out, Temperature]
+
+
+class Heater(Part):
+    power_on: Port[In, bool]
+
+
+class Thermostat(Part):
+    sensor: TemperatureSensor
+    heater: Heater
+    target: attribute[Temperature]
+    max_safe: attribute[Temperature]
+
+
+@Requirement(id="REQ-T-001")
+class NeverOverheat:
+    """Prose hint, unverified: the heater must never run above the safe limit."""
+    subject = Thermostat
+
+    @staticmethod
+    def constraint(t: Thermostat) -> bool:
+        too_hot = t.sensor.reading.celsius > t.max_safe.celsius
+        return (not too_hot) or (not t.heater.power_on)
+
+
+@satisfy(NeverOverheat)
+class HeatingControl(StateMachine):
+    """Idle, Heating, Fault."""
+    subject = Thermostat
+
+    class Idle(State):
+        initial = True
+
+    class Heating(State):
+        def __enter__(self, t):
+            t.heater.power_on = True
+
+        def __exit__(self, t, *exc):
+            t.heater.power_on = False
+
+    class Fault(State):
+        pass
+
+    @transition(Idle, Heating,
+                trigger=lambda t: t.sensor.reading.celsius < t.target.celsius - 0.5)
+    def start_heating(t):
+        return True
+
+    @transition(Heating, Idle,
+                trigger=lambda t: t.sensor.reading.celsius >= t.target.celsius)
+    def target_reached(t):
+        return True
+
+    @transition(Heating, Fault)
+    def overheat(t):
+        return t.sensor.reading.celsius > t.max_safe.celsius
