@@ -32,7 +32,7 @@ Scope: high-level spec risks R-2 (method form of `implies`) and R-3 (pilot imple
 | ASM-3 | SysML snippets are syntactically valid | – | confirmed for the thermostat and Snake files with the pilot, 2026-11-16 |
 | ASM-8 | Implication: `implies(a, b)` function is the base form; the method form needs an explicit wrapper `expr(...)`, a plain comparison has no method | typed proxies for attributes (not tried) | mypy spike, this round |
 | ASM-10 | Owner 2026-11-16: wrapper is ok. Fallback if the valid-Python design gets too cumbersome: a SageMath-style preparser (source text rewritten before parsing); not used now, because it breaks IDE and style tools for the files that use it | operator overloading | decided by owner |
-| ASM-11 | Entry and exit actions are methods decorated `@on_entry` and `@on_exit` (names to confirm); the `__enter__`/`__exit__` form of round 01 is dropped. Owner decision 2026-11-16 | dunder methods | decided by owner |
+| ASM-11 | Entry and exit actions are methods decorated `@on_entry` and `@on_exit` (names confirmed by the owner 2026-11-16); the `__enter__`/`__exit__` form of round 01 is dropped. Owner decision 2026-11-16 | dunder methods | decided by owner |
 | ASM-9 | Reference check uses the release jar in a container; no Maven needed for running | Build from source with Maven | spike R-3 |
 
 ## Carry-over (the developer decides)

@@ -41,3 +41,9 @@
 | REQ-BEH-004 | requirement | 38d733410229 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
 | REQ-BEH-005 | requirement | 1bb289d1d082 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
 | REQ-BEH-006 | requirement | 6edaf1696e33 | Stefan Reiterer | 2026-11-16 | approved | batch 6, 2026-11-16; BEH-005 join rule |
+| REQ-BEH-003 | requirement | d129d7d12298 | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-DGN-001 | requirement | 3c9740521bf6 | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-DGN-002 | requirement | 2ba75cd9a06d | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-DGN-003 | requirement | 1bda30bc928f | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-DGN-004 | requirement | 4a01fe467eda | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |
+| REQ-DGN-005 | requirement | ce1322d0e811 | Stefan Reiterer | 2026-11-16 | approved | batch 7, 2026-11-16 |

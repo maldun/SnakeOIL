@@ -398,8 +398,8 @@
 ### REQ-BEH-003 – Entry and exit actions
 - Level: top   Subject: SnakeOILSystem
 - Group: Behavior translation
-- Text: The SnakeOILSystem shall write a method of a state decorated as entry or as exit as the entry action or the exit action of that state.
-- Rationale: Owner decision 2026-11-16: the `__enter__` and `__exit__` methods are dropped; decorators are used, as for transitions. Handling of the method body is open (OQ-10).
+- Text: The SnakeOILSystem shall write a method of a state decorated with on_entry or on_exit as the entry action or the exit action of that state.
+- Rationale: Owner decisions 2026-11-16: decorators `@on_entry` and `@on_exit` replace `__enter__`/`__exit__`; the SysML result holds the action name only and the Python body as a comment, real action bodies come in a later goal.
 - Parent: FR-5
 - Priority: Must
 - Verification method: Test
@@ -490,7 +490,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Problems and diagnostics
 - Text: If a name in a model equals a name inherited from the SysML libraries, then the SnakeOILSystem shall report a reserved-name problem.
-- Rationale: Round 03: `start` clashed with an inherited state member (warning).
+- Rationale: Round 03: `start` clashed with an inherited state member and the pilot only warned. Owner decision: the problem is a warning, output is still written.
 - Parent: FR-13
 - Priority: Must
 - Verification method: Test
