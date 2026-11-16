@@ -1,9 +1,6 @@
-"""Writing a structure model as SysML text (stub: real code in task T-11)."""
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Writing a structure model as SysML text (N-3)."""
 
-from snakeoil.diagnostics import Diagnostics
-from snakeoil.model import StructureModel
+from snakeoil.writer.structure import write_structure
 
-
-def write_structure(model: StructureModel, diagnostics: Diagnostics) -> str:
-    """Write the model as SysML v2 text (stub: returns an empty text)."""
-    return ""
+__all__ = ["write_structure"]

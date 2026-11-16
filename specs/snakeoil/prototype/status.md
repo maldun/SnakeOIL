@@ -18,6 +18,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Diagnostics (N-4) | REQ-DIA-001 to 007, IF-004 | real | T-08 | see git log | 2026-11-16 | problem record, format, order, reserved names |
 | Structure reader (N-2, N-2.1) | REQ-SRD-001 to 008, IF-002, REQ-RDR-001, 002 | real | T-09 | see git log | 2026-11-16 | reads the example into parts, ports, unit types; problems follow in T-10 |
 | Reader problems (N-2, N-2.1) | REQ-SRD-009 to 012, REQ-RDR-003 to 006 | real | T-10 | see git log | 2026-11-16 | wrong models give messages with place and name |
+| Structure writer (N-3, N-3.1) | REQ-SWR-001 to 012, REQ-WRT-001, 002 | real | T-11 | see git log | 2026-11-16 | writes SysML equal to the golden file from the stand-in model |
 | Compiler | FR-1, FR-2 | not yet | – | – | – | first tasks of G-MVP |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
