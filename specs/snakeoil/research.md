@@ -47,3 +47,8 @@ Repository `Systems-Modeling/SysML-v2-Release`, path `sysml/src/`. Its root `LIC
 - First compile target of G-MVP.CORE: `examples/Flashlight Example/Flashlight Example.sysml`.
 - OMG examples are fetched by a download script into an untracked folder (add to `.gitignore` in Plan), never committed.
 - Open: shipping our own rewrite of Flashlight. Two routes, owner to choose: (a) a faithful port of the OMG model is a derivative work; ship it in its own folder under EPL-2.0 with the notice and a pointer to the original; (b) an original example (different domain, written by us, same constructs) shipped under our license, with the OMG model used only as a download-time test. Not legal advice.
+
+## Decision 2026-11-16 (owner): shipped example is original (route B)
+- We ship an original example model (own domain, e.g. a desk lamp; same constructs as Flashlight), written by us, under LGPL-3.0-or-later.
+- No port of an OMG model is shipped. OMG models are only used as download-time compile tests (untracked folder).
+- Rule for the author of the example: do not copy names, structure or text of the OMG Flashlight model; design from the requirements of FR-3, FR-4 and FR-5.
