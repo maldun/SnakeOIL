@@ -1,12 +1,334 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
-"""The requirement reader (N-2.2). Stub: real code comes with task T-16."""
+"""The requirement reader: requirement classes and their constraints (N-2.2).
 
-from snakeoil.diagnostics import Diagnostics
-from snakeoil.model import RequirementModel, StructureModel
+A requirement is a class decorated with `requirement(id=...)`. Its constraint is
+read from the syntax tree into an expression tree (IF-006); nothing is run.
+A requirement with a problem is reported once and left out of the model.
+"""
+
+import ast
+import math
+
+from snakeoil.diagnostics import Diagnostics, Problem
+from snakeoil.model import (
+    AttributeDef,
+    BinOp,
+    BoolOp,
+    Compare,
+    Const,
+    Expr,
+    Implies,
+    Neg,
+    Not,
+    PartDef,
+    PartUsage,
+    Path,
+    RequirementDef,
+    RequirementModel,
+    StructureModel,
+)
+
+COMPARE_OPS = {
+    ast.Lt: "<",
+    ast.LtE: "<=",
+    ast.Eq: "==",
+    ast.NotEq: "!=",
+    ast.GtE: ">=",
+    ast.Gt: ">",
+}
+ARITHMETIC_OPS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
+
+
+class _Stop(Exception):
+    """A problem in one requirement: reported once, the requirement is dropped."""
+
+    def __init__(self, node: ast.AST, name: str, message: str) -> None:
+        super().__init__(message)
+        self.node, self.name, self.message = node, name, message
+
+
+def _unsupported(node: ast.AST, what: str) -> _Stop:
+    return _Stop(node, type(node).__name__, f"unsupported {what}")
+
+
+def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
+    """(is a requirement, its id or None)."""
+    for decorator in node.decorator_list:
+        if isinstance(decorator, ast.Name) and decorator.id == "requirement":
+            return True, None
+        if (
+            isinstance(decorator, ast.Call)
+            and isinstance(decorator.func, ast.Name)
+            and decorator.func.id == "requirement"
+        ):
+            for keyword in decorator.keywords:
+                value = keyword.value
+                if keyword.arg == "id" and isinstance(value, ast.Constant):
+                    return True, value.value if isinstance(value.value, str) else None
+            return True, None
+    return False, None
+
+
+class _Reader:
+    def __init__(
+        self, file: str, structure: StructureModel, diagnostics: Diagnostics
+    ) -> None:
+        self.file = file
+        self.parts = {part.name: part for part in structure.parts}
+        self.diagnostics = diagnostics
+
+    def report(self, node: ast.AST, name: str, message: str) -> None:
+        line = getattr(node, "lineno", 0)
+        column = getattr(node, "col_offset", 0) + 1
+        self.diagnostics.report(
+            Problem(self.file, line, column, name, "error", message)
+        )
+
+    def requirement(
+        self, node: ast.ClassDef, requirement_id: str | None
+    ) -> RequirementDef | None:
+        declared, subject = self.subject(node)
+        if requirement_id is None:
+            self.report(node, node.name, f"requirement '{node.name}' has no id")
+        if not declared:
+            self.report(node, node.name, f"requirement '{node.name}' has no subject")
+        if requirement_id is None or subject is None:
+            return None
+        try:
+            parameter, constraint, always = self.constraint(node, subject)
+        except _Stop as stop:
+            self.report(stop.node, stop.name, stop.message)
+            return None
+        prose = ast.get_docstring(node, clean=True)
+        return RequirementDef(
+            requirement_id,
+            node.name,
+            prose,
+            subject.name,
+            parameter,
+            constraint,
+            always,
+            node.lineno,
+        )
+
+    def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
+        """(a subject is declared, its part); an unknown part is reported here."""
+        for statement in node.body:
+            if (
+                isinstance(statement, ast.Assign)
+                and len(statement.targets) == 1
+                and isinstance(statement.targets[0], ast.Name)
+                and statement.targets[0].id == "subject"
+                and isinstance(statement.value, ast.Name)
+            ):
+                part = self.parts.get(statement.value.id)
+                if part is None:
+                    name = statement.value.id
+                    self.report(statement, name, f"undefined type '{name}'")
+                return True, part
+        return False, None
+
+    def constraint(
+        self, node: ast.ClassDef, subject: PartDef
+    ) -> tuple[str, Expr | None, bool]:
+        for statement in node.body:
+            if (
+                isinstance(statement, ast.FunctionDef)
+                and statement.name == "constraint"
+            ):
+                return self.function(statement, subject)
+            if (
+                isinstance(statement, ast.Assign)
+                and len(statement.targets) == 1
+                and isinstance(statement.targets[0], ast.Name)
+                and statement.targets[0].id == "constraint"
+            ):
+                if not isinstance(statement.value, ast.Lambda):
+                    raise _unsupported(
+                        statement.value, "constraint: a function or a lambda is needed"
+                    )
+                return self.lambda_(statement.value, subject)
+        return "t", None, False
+
+    def function(
+        self, function: ast.FunctionDef, subject: PartDef
+    ) -> tuple[str, Expr, bool]:
+        arguments = function.args
+        if (
+            len(arguments.args) != 1
+            or arguments.vararg
+            or arguments.kwarg
+            or arguments.kwonlyargs
+        ):
+            raise _unsupported(function, "constraint: exactly one parameter is needed")
+        argument = arguments.args[0]
+        annotation = argument.annotation
+        if not (isinstance(annotation, ast.Name) and annotation.id == subject.name):
+            message = f"parameter '{argument.arg}' needs the type annotation '{subject.name}' (the subject part)"
+            raise _Stop(argument, argument.arg, message)
+        body = list(function.body)
+        if (
+            body
+            and isinstance(body[0], ast.Expr)
+            and isinstance(body[0].value, ast.Constant)
+        ):
+            body = body[1:]
+        if (
+            len(body) != 1
+            or not isinstance(body[0], ast.Return)
+            or body[0].value is None
+        ):
+            offender = (
+                body[0] if body and not isinstance(body[0], ast.Return) else function
+            )
+            raise _unsupported(
+                offender, "statement in a constraint: only one return is allowed"
+            )
+        return self.expression(body[0].value, argument.arg, subject)
+
+    def lambda_(self, lam: ast.Lambda, subject: PartDef) -> tuple[str, Expr, bool]:
+        arguments = lam.args
+        if (
+            len(arguments.args) != 1
+            or arguments.vararg
+            or arguments.kwarg
+            or arguments.kwonlyargs
+        ):
+            raise _unsupported(lam, "constraint: exactly one parameter is needed")
+        return self.expression(lam.body, arguments.args[0].arg, subject)
+
+    def expression(
+        self, node: ast.expr, parameter: str, subject: PartDef
+    ) -> tuple[str, Expr, bool]:
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "always"
+            and len(node.args) == 1
+            and not node.keywords
+        ):
+            return (
+                parameter,
+                _Expressions(parameter, subject, self.parts).tree(node.args[0]),
+                True,
+            )
+        return parameter, _Expressions(parameter, subject, self.parts).tree(node), False
+
+
+class _Expressions:
+    """Translation of one constraint expression."""
+
+    def __init__(
+        self, parameter: str, subject: PartDef, parts: dict[str, PartDef]
+    ) -> None:
+        self.parameter, self.subject, self.parts = parameter, subject, parts
+
+    def tree(self, node: ast.expr) -> Expr:
+        if isinstance(node, ast.Compare):
+            return self.compare(node)
+        if isinstance(node, ast.BoolOp):
+            op = "and" if isinstance(node.op, ast.And) else "or"
+            return BoolOp(op, [self.tree(v) for v in node.values])
+        if isinstance(node, ast.UnaryOp):
+            return self.unary(node)
+        if isinstance(node, ast.BinOp):
+            symbol = ARITHMETIC_OPS.get(type(node.op))
+            if symbol is None:
+                raise _unsupported(node, f"operator {type(node.op).__name__}")
+            return BinOp(symbol, self.tree(node.left), self.tree(node.right))
+        if isinstance(node, ast.Constant):
+            return self.constant(node)
+        if isinstance(node, ast.Attribute):
+            return self.path(node)
+        if isinstance(node, ast.Call):
+            return self.call(node)
+        raise _unsupported(node, f"construct {type(node).__name__} in a constraint")
+
+    def compare(self, node: ast.Compare) -> Expr:
+        operands = [self.tree(node.left), *[self.tree(c) for c in node.comparators]]
+        comparisons: list[Expr] = []
+        for index, operator in enumerate(node.ops):
+            symbol = COMPARE_OPS.get(type(operator))
+            if symbol is None:
+                raise _unsupported(node, f"comparison {type(operator).__name__}")
+            comparisons.append(Compare(symbol, operands[index], operands[index + 1]))
+        return comparisons[0] if len(comparisons) == 1 else BoolOp("and", comparisons)
+
+    def unary(self, node: ast.UnaryOp) -> Expr:
+        if isinstance(node.op, ast.Not):
+            return Not(self.tree(node.operand))
+        if isinstance(node.op, ast.USub):
+            operand = node.operand
+            number = operand.value if isinstance(operand, ast.Constant) else None
+            if isinstance(number, int | float) and not isinstance(number, bool):
+                return self.constant(ast.Constant(value=-number))
+            return Neg(self.tree(operand))
+        raise _unsupported(node, f"operator {type(node.op).__name__}")
+
+    def constant(self, node: ast.Constant) -> Const:
+        value = node.value
+        if isinstance(value, bool | int | str) or (
+            isinstance(value, float) and math.isfinite(value)
+        ):
+            return Const(value)
+        raise _unsupported(node, "literal")
+
+    def call(self, node: ast.Call) -> Expr:
+        if (
+            isinstance(node.func, ast.Name)
+            and node.func.id == "implies"
+            and len(node.args) == 2
+            and not node.keywords
+        ):
+            return Implies(self.tree(node.args[0]), self.tree(node.args[1]))
+        if isinstance(node.func, ast.Name) and node.func.id == "always":
+            raise _unsupported(node, "use of always: only around the whole constraint")
+        raise _unsupported(node, "call in a constraint: only implies and always")
+
+    def path(self, node: ast.Attribute) -> Path:
+        names: list[str] = []
+        current: ast.expr = node
+        while isinstance(current, ast.Attribute):
+            names.append(current.attr)
+            current = current.value
+        if not (isinstance(current, ast.Name) and current.id == self.parameter):
+            raise _unsupported(node, "path: it must start at the parameter")
+        names.reverse()
+        part = self.subject
+        for index, name in enumerate(names):
+            member = next((m for m in part.members if m.name == name), None)
+            last = index == len(names) - 1
+            if member is None:
+                raise _Stop(
+                    node, name, f"unknown member '{name}' of part '{part.name}'"
+                )
+            if isinstance(member, AttributeDef) and last:
+                break
+            if isinstance(member, PartUsage) and not last:
+                part = self.parts[member.type]
+                continue
+            kind = type(member).__name__
+            raise _unsupported(
+                node, f"member '{name}' ({kind}) in a path: only attributes of parts"
+            )
+        return Path(names)
 
 
 def read_requirements(
     source: str, file: str, structure: StructureModel, diagnostics: Diagnostics
 ) -> RequirementModel:
-    """Read the requirement classes of a model (stub: returns no requirement)."""
-    return RequirementModel()
+    """Read the requirement classes of a model; problems go to the diagnostics."""
+    try:
+        tree = ast.parse(source, filename=file)
+    except SyntaxError:
+        return RequirementModel()  # the structure reader has reported it
+    reader = _Reader(file, structure, diagnostics)
+    model = RequirementModel()
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            is_requirement, requirement_id = _decorator_id(node)
+            if is_requirement:
+                requirement = reader.requirement(node, requirement_id)
+                if requirement is not None:
+                    model.requirements.append(requirement)
+    return model
