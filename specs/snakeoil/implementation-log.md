@@ -13,6 +13,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-07 | done | see git log | TC-LIB-001 to TC-LIB-008 | vocabulary module; `attribute[T]` is a PEP 695 type alias, `Port[D, T]` a generic class, `port` marks a function with `__snakeoil_port__` |
 | T-08 | done | see git log | TC-DIA-001 to TC-DIA-007, TC-IFC-004 (stand-in and real) | `Problem` and `Diagnostics`; reserved names start and self (provisional, VAL-003) |
 | T-09 | done | see git log | TC-SRD-001 to TC-SRD-008, TC-RDR-001, TC-RDR-002, TC-IFC-002 (stand-in and reader) | `read_source`, `read_model`; the unsupported-default problem of TC-SRD-003 was done here, the other problems follow in T-10 |
+| T-10 | done | see git log | TC-SRD-009 to TC-SRD-012, TC-RDR-003 to TC-RDR-006 | syntax errors, missing annotations, undefined types, unsupported constructs |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -52,6 +53,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
 |---|---|---|
+| A syntax error gives one error with the name `syntax` and an empty model; a missing parameter annotation of a signature port is reported and that parameter is left out; an unsupported type expression (for example `attribute[list[int]]`) is reported as unsupported; an unsupported port direction is reported | src/snakeoil/reader/structure.py | Add to REQ-SRD-009 to REQ-SRD-012 |
 | A class counts as a part only if it names `Part` as a direct base; a class derived from a part class of the model is not read yet | src/snakeoil/reader/structure.py | Add part inheritance (`part def B :> A`) as a requirement before models need it |
 | The decorator is recognized by the name `port` and the base class by the name `Part`, `attribute[...]` and `Port[...]` by name; imports are not followed or checked | src/snakeoil/reader/structure.py | State in REQ-SYN-007 / REQ-SRD-002 |
 | The text of the reserved-name warning: `the name 'start' is already used by the SysML libraries` | src/snakeoil/diagnostics.py | Fix the wording in REQ-DIA-006 or leave it free |

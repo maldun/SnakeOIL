@@ -54,6 +54,7 @@ class _Reader:
     def __init__(self, file: str, diagnostics: Diagnostics) -> None:
         self.file = file
         self.diagnostics = diagnostics
+        self.known: set[str] = set(SCALARS)
 
     def problem(self, node: ast.AST, name: str, message: str) -> None:
         line = getattr(node, "lineno", 0)
@@ -65,56 +66,91 @@ class _Reader:
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
-        part_names = {c.name for c in classes if "Part" in _base_names(c)}
+        parts = [c for c in classes if "Part" in _base_names(c)]
+        unit_types = [
+            c
+            for c in classes
+            if len(_base_names(c)) == 1 and _base_names(c)[0] in SCALARS
+        ]
+        # Types may be defined later in the file than they are used.
+        self.known |= {c.name for c in parts} | {c.name for c in unit_types}
         for node in classes:
-            bases = _base_names(node)
-            if "Part" in bases:
-                model.parts.append(self.part(node, part_names))
-            elif len(bases) == 1 and bases[0] in SCALARS:
-                model.unit_types.append(UnitType(node.name, bases[0], node.lineno))
+            if node in parts:
+                model.parts.append(self.part(node))
+            elif node in unit_types:
+                model.unit_types.append(
+                    UnitType(node.name, _base_names(node)[0], node.lineno)
+                )
         return model
 
-    def part(self, node: ast.ClassDef, part_names: set[str]) -> PartDef:
+    def part(self, node: ast.ClassDef) -> PartDef:
         part = PartDef(node.name, node.lineno, [])
         for statement in node.body:
-            member = self.member(statement, part_names)
+            member = self.member(statement, node.name)
             if member is not None:
                 part.members.append(member)
         return part
 
-    def member(self, statement: ast.stmt, part_names: set[str]) -> Member | None:
+    def member(self, statement: ast.stmt, part: str) -> Member | None:
         if isinstance(statement, ast.AnnAssign) and isinstance(
             statement.target, ast.Name
         ):
-            return self.annotated(statement, statement.target.id, part_names)
+            return self.annotated(statement, statement.target.id)
+        if isinstance(statement, ast.Assign):
+            for target in statement.targets:
+                if isinstance(target, ast.Name):
+                    message = f"member '{target.id}' has no type annotation"
+                    self.problem(statement, target.id, message)
+            return None
         if isinstance(statement, ast.FunctionDef) and any(
             isinstance(d, ast.Name) and d.id == "port" for d in statement.decorator_list
         ):
             return self.signature_port(statement)
+        if isinstance(statement, ast.Pass) or _is_docstring(statement):
+            return None
+        kind = type(statement).__name__
+        self.problem(statement, kind, f"unsupported construct in part '{part}': {kind}")
         return None
 
-    def annotated(
-        self, statement: ast.AnnAssign, name: str, part_names: set[str]
-    ) -> Member | None:
+    def type_name(self, annotation: ast.expr | None, context: str) -> str | None:
+        """A known type name, or None after reporting the problem."""
+        if isinstance(annotation, ast.Name):
+            if annotation.id in self.known:
+                return annotation.id
+            self.problem(annotation, annotation.id, f"undefined type '{annotation.id}'")
+            return None
+        if annotation is not None:
+            self.problem(
+                annotation, context, f"unsupported type expression for '{context}'"
+            )
+        return None
+
+    def annotated(self, statement: ast.AnnAssign, name: str) -> Member | None:
         annotation = statement.annotation
         if isinstance(annotation, ast.Subscript) and isinstance(
             annotation.value, ast.Name
         ):
             kind, inner = annotation.value.id, annotation.slice
             if kind == "attribute":
-                return self.attribute(statement, name, _type_name(inner))
+                return self.attribute(statement, name, self.type_name(inner, name))
             if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
                 direction = _type_name(inner.elts[0])
-                port_type = _type_name(inner.elts[1])
-                if direction in ("In", "Out") and port_type:
+                port_type = self.type_name(inner.elts[1], name)
+                if direction not in ("In", "Out"):
+                    self.problem(
+                        statement, name, f"unsupported port direction for '{name}'"
+                    )
+                elif port_type:
                     return PortDecl(
                         name, direction.lower(), port_type, statement.lineno
                     )
+                return None
+            self.problem(statement, name, f"unsupported annotation for '{name}'")
             return None
-        type_name = _type_name(annotation)
-        if type_name in part_names and type_name is not None:
-            return PartUsage(name, type_name, statement.lineno)
-        return None
+        type_name = self.type_name(annotation, name)
+        if type_name is None:
+            return None
+        return PartUsage(name, type_name, statement.lineno)
 
     def attribute(
         self, statement: ast.AnnAssign, name: str, type_name: str | None
@@ -128,15 +164,47 @@ class _Reader:
         return AttributeDef(name, type_name, default, statement.lineno)
 
     def signature_port(self, function: ast.FunctionDef) -> SignaturePort:
-        arguments = function.args.args[1:]  # the first parameter is self
-        inputs = [(a.arg, _type_name(a.annotation) or "") for a in arguments]
-        output = _type_name(function.returns)
+        inputs: list[tuple[str, str]] = []
+        for argument in function.args.args[1:]:  # the first parameter is self
+            if argument.annotation is None:
+                message = f"parameter '{argument.arg}' has no type annotation"
+                self.problem(argument, argument.arg, message)
+                continue
+            inputs.append(
+                (argument.arg, self.type_name(argument.annotation, argument.arg) or "")
+            )
+        output = None
+        if function.returns is not None and not (
+            isinstance(function.returns, ast.Constant)
+            and function.returns.value is None
+        ):
+            output = self.type_name(function.returns, function.name)
         return SignaturePort(function.name, inputs, output, function.lineno)
 
 
+def _is_docstring(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and isinstance(statement.value.value, str)
+    )
+
+
 def read_source(source: str, file: str, diagnostics: Diagnostics) -> StructureModel:
-    """Read model source text into a structure model."""
-    return _Reader(file, diagnostics).read(ast.parse(source, filename=file))
+    """Read model source text into a structure model.
+
+    A source that is not valid Python gives an error at the first syntax error
+    and an empty model; other problems are reported while the rest is still read.
+    """
+    try:
+        tree = ast.parse(source, filename=file)
+    except SyntaxError as error:
+        problem = Problem(
+            file, error.lineno or 0, error.offset or 0, "syntax", "error", error.msg
+        )
+        diagnostics.report(problem)
+        return StructureModel(module=Path(file).stem)
+    return _Reader(file, diagnostics).read(tree)
 
 
 def read_model(path: Path, diagnostics: Diagnostics) -> StructureModel:
