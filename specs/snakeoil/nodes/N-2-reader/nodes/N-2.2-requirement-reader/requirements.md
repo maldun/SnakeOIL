@@ -55,8 +55,8 @@
 ### REQ-RQR-004 – Constraint function
 - Level: low   Subject: RequirementReader
 - Group: Requirement classes
-- Text: The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of one return statement.
-- Rationale: Owner decision OQ-3: functions. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.
+- Text: The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of an optional docstring and one return statement.
+- Rationale: Owner decisions: functions (OQ-3); a docstring in the function is allowed and ignored, the class docstring is the prose. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.
 - Parent: REQ-RDR-008
 - Priority: Must
 - Verification method: Test
@@ -94,8 +94,8 @@
 ### REQ-RQR-007 – Comparisons
 - Level: low   Subject: RequirementReader
 - Group: Constraint expressions
-- Text: The RequirementReader shall read the comparisons <, <=, ==, != , >= and > between two expressions.
-- Rationale: Example: `t.target < t.limit`.
+- Text: The RequirementReader shall read the comparisons <, <=, ==, !=, >= and >, and a chain such as a < b < c as a < b and b < c.
+- Rationale: Owner decision 2026-11-16: chained comparisons are translated. Example: `t.low < t.target < t.high` gives `t.low < t.target and t.target < t.high`.
 - Parent: REQ-RDR-008
 - Priority: Must
 - Verification method: Test

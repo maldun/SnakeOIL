@@ -73,13 +73,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-003:Parent:REQ-RDR-007' from 'REQ-RQR-003' to 'REQ-RDR-007';
         dependency 'REQ-RQR-003:Verified by:TC-RQR-003' from 'REQ-RQR-003' to 'TC-RQR-003';
         requirement def <'REQ-RQR-004'> ReqRqr004 {
-            doc /* The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of one return statement. */
+            doc /* The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of an optional docstring and one return statement. */
             attribute '@Title' = "Constraint function";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Requirement classes";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Owner decision OQ-3: functions. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.";
+            attribute 'Rationale' = "Owner decisions: functions (OQ-3); a docstring in the function is allowed and ignored, the class docstring is the prose. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.";
             attribute 'Parent' = "REQ-RDR-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -127,13 +127,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-006:Parent:REQ-RDR-008' from 'REQ-RQR-006' to 'REQ-RDR-008';
         dependency 'REQ-RQR-006:Verified by:TC-RQR-006' from 'REQ-RQR-006' to 'TC-RQR-006';
         requirement def <'REQ-RQR-007'> ReqRqr007 {
-            doc /* The RequirementReader shall read the comparisons <, <=, ==, != , >= and > between two expressions. */
+            doc /* The RequirementReader shall read the comparisons <, <=, ==, !=, >= and >, and a chain such as a < b < c as a < b and b < c. */
             attribute '@Title' = "Comparisons";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Constraint expressions";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `t.target < t.limit`.";
+            attribute 'Rationale' = "Owner decision 2026-11-16: chained comparisons are translated. Example: `t.low < t.target < t.high` gives `t.low < t.target and t.target < t.high`.";
             attribute 'Parent' = "REQ-RDR-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

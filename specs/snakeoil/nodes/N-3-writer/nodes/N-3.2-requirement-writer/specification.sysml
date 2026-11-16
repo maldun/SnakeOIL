@@ -163,13 +163,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-008:Parent:REQ-WRT-004' from 'REQ-RQW-008' to 'REQ-WRT-004';
         dependency 'REQ-RQW-008:Verified by:TC-RQW-008' from 'REQ-RQW-008' to 'TC-RQW-008';
         requirement def <'REQ-RQW-009'> ReqRqw009 {
-            doc /* The RequirementWriter shall write the implication of b by a as (a) implies (b). */
+            doc /* The RequirementWriter shall write the implication of b by a as a implies b. */
             attribute '@Title' = "Implication";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
             attribute 'Group' = "Expressions";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Pilot form confirmed in round 03: `implies`.";
+            attribute 'Rationale' = "Pilot form confirmed in round 03: `implies`; the operands follow REQ-RQW-010. Example: `t.hysteresis > 1.0 implies t.target < 20.0`.";
             attribute 'Parent' = "REQ-WRT-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -181,13 +181,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-009:Parent:REQ-WRT-004' from 'REQ-RQW-009' to 'REQ-WRT-004';
         dependency 'REQ-RQW-009:Verified by:TC-RQW-009' from 'REQ-RQW-009' to 'TC-RQW-009';
         requirement def <'REQ-RQW-010'> ReqRqw010 {
-            doc /* The RequirementWriter shall put parentheses so that the written expression has the same meaning as the source expression. */
+            doc /* The RequirementWriter shall parenthesize an operand only if its operator binds looser than the surrounding operator, binds equally and stands on the right, or is the operand of not or a negation. */
             attribute '@Title' = "Parentheses";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
             attribute 'Group' = "Expressions";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `not (a or b)` and `(x + 1) * 2` keep their grouping.";
+            attribute 'Rationale' = "Owner decision: minimal parentheses. Binding, loosest first, from the KerML grammar: implies, or, and, equality (== !=), relational (< <= > >=), additive, multiplicative, unary. Python's `not` binds looser than a comparison, SysML's tighter, so `not (a == b)` keeps its parentheses. Examples: `a and b or c`, `(a or b) and c`, `a - (b - c)`, `-(a + b)`.";
             attribute 'Parent' = "REQ-WRT-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

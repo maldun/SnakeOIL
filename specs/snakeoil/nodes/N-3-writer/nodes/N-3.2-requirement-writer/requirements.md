@@ -120,8 +120,8 @@
 ### REQ-RQW-009 – Implication
 - Level: low   Subject: RequirementWriter
 - Group: Expressions
-- Text: The RequirementWriter shall write the implication of b by a as (a) implies (b).
-- Rationale: Pilot form confirmed in round 03: `implies`.
+- Text: The RequirementWriter shall write the implication of b by a as a implies b.
+- Rationale: Pilot form confirmed in round 03: `implies`; the operands follow REQ-RQW-010. Example: `t.hysteresis > 1.0 implies t.target < 20.0`.
 - Parent: REQ-WRT-004
 - Priority: Must
 - Verification method: Test
@@ -133,8 +133,8 @@
 ### REQ-RQW-010 – Parentheses
 - Level: low   Subject: RequirementWriter
 - Group: Expressions
-- Text: The RequirementWriter shall put parentheses so that the written expression has the same meaning as the source expression.
-- Rationale: Example: `not (a or b)` and `(x + 1) * 2` keep their grouping.
+- Text: The RequirementWriter shall parenthesize an operand only if its operator binds looser than the surrounding operator, binds equally and stands on the right, or is the operand of not or a negation.
+- Rationale: Owner decision: minimal parentheses. Binding, loosest first, from the KerML grammar: implies, or, and, equality (== !=), relational (< <= > >=), additive, multiplicative, unary. Python's `not` binds looser than a comparison, SysML's tighter, so `not (a == b)` keeps its parentheses. Examples: `a and b or c`, `(a or b) and c`, `a - (b - c)`, `-(a + b)`.
 - Parent: REQ-WRT-004
 - Priority: Must
 - Verification method: Test

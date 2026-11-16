@@ -240,3 +240,42 @@
 | TC-SRD-013 | check | f36939381266 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
 | TR-SL2-009 | test requirement | f3b169389878 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |
 | TR-SL2-010 | test requirement | 0f1e0df3ed08 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |
+| REQ-LIB-009 | requirement | 4032edb1a06d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-010 | requirement | 7beed20c138d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-011 | requirement | 4364a6efae14 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-012 | requirement | f554267230f5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-007 | requirement | 131b2dc939f4 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-008 | requirement | 1577ea0087c2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-009 | requirement | 166d40c76901 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| IF-006 | requirement | 69b64aa60db5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-WRT-004 | requirement | 8735855fc67c | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-WRT-005 | requirement | 96406224cdfa | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-001 | requirement | 66b2c9dbf163 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-002 | requirement | e7e6dc21c5cc | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-003 | requirement | a0384ba28c93 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-004 | requirement | 1df3289a3ae3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-005 | requirement | db1a386035d1 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-006 | requirement | 2252761ec129 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-007 | requirement | 36b05f7589fb | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-008 | requirement | b88acd26c560 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-009 | requirement | b974edb0c232 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-010 | requirement | e71917a0d9b2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-011 | requirement | 3d0965514c06 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-012 | requirement | ec2773d6e0fa | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-013 | requirement | 252358b1b9e5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-014 | requirement | def5ed9819a3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-015 | requirement | 04028d8160df | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-016 | requirement | 6d23b52bdb87 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-001 | requirement | af6fdf4b231f | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-002 | requirement | e9ad99a6e798 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-003 | requirement | ed63e0e0ba1b | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-004 | requirement | 1cfa405101d3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-005 | requirement | dec8edb02341 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-006 | requirement | 74a346499f2d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-007 | requirement | caa621aad201 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-008 | requirement | 66f3a17674ca | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-009 | requirement | fb2100335c18 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-010 | requirement | 0ae2d4d8ba50 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-011 | requirement | 9143474b5ab2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-012 | requirement | 444c666ebc4e | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-013 | requirement | 7e0e2d8604e4 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
