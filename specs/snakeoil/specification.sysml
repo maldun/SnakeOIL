@@ -2183,7 +2183,17 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-013";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "keywords, odd names, package names";
+            attribute 'c5' = "the 123 recorded keywords as member names";
+            attribute 'c6' = "each written in single quotes";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-016'> TcSwr016 {
+            // style: row
+            attribute 'c1' = "TC-SWR-016";
+            attribute 'c2' = "REQ-SWR-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "odd names and package names";
             attribute 'c6' = "quoted exactly where needed";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -3022,11 +3032,20 @@ package Spec_snakeoil {
             objective { verify 'REQ-REF-005'; }
         }
         verification def <'TC-SWR-013#scenario'> TcSwr013Scenario {
-            attribute '@Title' = "Quoted exactly where needed";
+            attribute '@Title' = "Each recorded keyword is written in single quotes";
             attribute 'Verifies' = "REQ-SWR-013";
-            attribute 'Given' = "Members named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt), a member `größe`, a plain member, and models named `1model`, `my-model` and `it's`.";
+            attribute 'Given' = "A part with one member named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt).";
             attribute 'When' = "The model is written.";
-            attribute 'Then' = "Each keyword member is written as `attribute 'word' : Integer;`; `größe` and the part `Größe` are in single quotes; the plain member is not; the packages are `'1model'`, `'My-model'` and `'It\\'s'`.";
+            attribute 'Then' = "Each member is written as `attribute 'word' : Integer;`.";
+            // derived
+            objective { verify 'REQ-SWR-013'; }
+        }
+        verification def <'TC-SWR-016#scenario'> TcSwr016Scenario {
+            attribute '@Title' = "Odd names and package names are quoted, plain names are not";
+            attribute 'Verifies' = "REQ-SWR-013";
+            attribute 'Given' = "A member `größe`, a part `Größe`, a plain member `plain_x`, and models named `1model`, `my-model` and `it's`.";
+            attribute 'When' = "Each model is written.";
+            attribute 'Then' = "`größe` and `Größe` are in single quotes; `plainX` is not; the packages are `'1model'`, `'My-model'` and `'It\\'s'`.";
             // derived
             objective { verify 'REQ-SWR-013'; }
         }

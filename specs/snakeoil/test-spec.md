@@ -82,7 +82,8 @@
 | TC-IFC-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
 | TC-IFC-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
 
-| TC-SWR-013 | REQ-SWR-013 | unit | 1 | keywords, odd names, package names | quoted exactly where needed | exact (stage 1) |
+| TC-SWR-013 | REQ-SWR-013 | unit | 1 | the 123 recorded keywords as member names | each written in single quotes | exact (stage 1) |
+| TC-SWR-016 | REQ-SWR-013 | unit | 1 | odd names and package names | quoted exactly where needed | exact (stage 1) |
 | TC-SWR-014 | REQ-SWR-014 | unit | 1 | eight member names | camel case rule | exact (stage 1) |
 | TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
 | TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
@@ -584,11 +585,17 @@ none in slice 1 (no performance bound; HR decision).
 - When: `translate` output is checked with the reference check.
 - Then: The verdict is ACCEPTED (the structure-only thermostat of OC-1).
 
-### TC-SWR-013 – Quoted exactly where needed
+### TC-SWR-013 – Each recorded keyword is written in single quotes
 - Verifies: REQ-SWR-013
-- Given: Members named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt), a member `größe`, a plain member, and models named `1model`, `my-model` and `it's`.
+- Given: A part with one member named like each of the 123 SysML keywords the pilot rejects (tests/helpers/sysml_keywords.txt).
 - When: The model is written.
-- Then: Each keyword member is written as `attribute 'word' : Integer;`; `größe` and the part `Größe` are in single quotes; the plain member is not; the packages are `'1model'`, `'My-model'` and `'It\'s'`.
+- Then: Each member is written as `attribute 'word' : Integer;`.
+
+### TC-SWR-016 – Odd names and package names are quoted, plain names are not
+- Verifies: REQ-SWR-013
+- Given: A member `größe`, a part `Größe`, a plain member `plain_x`, and models named `1model`, `my-model` and `it's`.
+- When: Each model is written.
+- Then: `größe` and `Größe` are in single quotes; `plainX` is not; the packages are `'1model'`, `'My-model'` and `'It\'s'`.
 
 ### TC-SWR-014 – Camel case rule
 - Verifies: REQ-SWR-014
