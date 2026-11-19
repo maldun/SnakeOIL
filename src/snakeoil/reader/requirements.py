@@ -98,6 +98,7 @@ class _Reader:
         self.file = file
         self.parts = {part.name: part for part in structure.parts}
         self.diagnostics = diagnostics
+        self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
 
     def report(
@@ -105,7 +106,13 @@ class _Reader:
     ) -> None:
         line = getattr(node, "lineno", 0)
         column = getattr(node, "col_offset", 0) + 1
-        self.diagnostics.report(Problem(self.file, line, column, name, kind, message))
+        self.pending.append(Problem(self.file, line, column, name, kind, message))
+
+    def flush(self) -> None:
+        """Hand the problems to the diagnostics in the order of their lines (REQ-RQR-028)."""
+        for problem in sorted(self.pending, key=lambda p: (p.line, p.column)):
+            self.diagnostics.report(problem)
+        self.pending.clear()
 
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
@@ -447,4 +454,5 @@ def read_requirements(
             requirement = reader.requirement(node, requirement_id)
             if requirement is not None:
                 model.requirements.append(requirement)
+    reader.flush()
     return model
