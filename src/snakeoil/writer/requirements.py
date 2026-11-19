@@ -139,7 +139,7 @@ def requirement_block(requirement: RequirementDef) -> list[str]:
     """The lines of one requirement definition."""
     short = requirement.id.replace("\\", "\\\\").replace("'", "\\'")
     lines = [f"{INDENT}requirement def <'{short}'> {quote(requirement.name)} {{"]
-    if requirement.prose:
+    if requirement.prose and requirement.prose.strip():
         lines.extend(prose_lines(requirement.prose, INDENT * 2))
     subject = quote(lower_camel(requirement.parameter))
     lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
@@ -161,7 +161,7 @@ def requirement_blocks(
     """All requirement definitions; every prose gets one warning (REQ-RQW-013)."""
     blocks = []
     for requirement in model.requirements:
-        if requirement.prose:
+        if requirement.prose and requirement.prose.strip():
             message = f"the prose of requirement '{requirement.id}' is not verified"
             diagnostics.report(
                 Problem(file, requirement.line, 1, requirement.id, "warning", message)

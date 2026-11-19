@@ -120,6 +120,9 @@
 | TC-RQR-022 | REQ-RQR-022 | unit | 1 | a requirement class in a function or in a class is an error naming it | as in the scenario | exact (stage 1) |
 | TC-RQR-023 | REQ-RQR-023 | unit | 1 | a subject not written as subject = Part is an error that shows the form | as in the scenario | exact (stage 1) |
 | TC-RQR-024 | REQ-RQR-024 | unit | 1 | a constraint function without staticmethod is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-025 | REQ-RQR-025 | unit | 1 | a second subject declaration is an error at its line | as in the scenario | exact (stage 1) |
+| TC-RQR-026 | REQ-RQR-026 | unit | 1 | two requirement decorators on one class are an error | as in the scenario | exact (stage 1) |
+| TC-RQR-027 | REQ-RQR-027 | unit | 1 | an extra decorator or async on the constraint function is an error | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -880,6 +883,24 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a requirement with `def constraint(t: T) -> bool` without the decorator at line 24
 - When: it is read
 - Then: an error names the class at line 24 and mentions staticmethod, and the requirement is not in the model
+
+### TC-RQR-025 – A second subject declaration is an error at its line
+- Verifies: REQ-RQR-025
+- Given: a requirement with `subject = T` at lines 23 and 24
+- When: it is read
+- Then: an error names the class at line 24 and the requirement is not in the model
+
+### TC-RQR-026 – Two requirement decorators on one class are an error
+- Verifies: REQ-RQR-026
+- Given: a class with `@requirement(id="R1")` and `@requirement(id="R2")`
+- When: it is read
+- Then: an error names the class at its class line and says more than one decorator, and the requirement is not in the model
+
+### TC-RQR-027 – An extra decorator or async on the constraint function is an error
+- Verifies: REQ-RQR-027
+- Given: a constraint with decorators `@staticmethod` and `@cache` and the function at line 26, and an `async def` constraint at line 25
+- When: they are read
+- Then: each error names the class at the function line, and neither requirement is in the model
 
 ### TC-RQT-001 – The example gives three requirement definitions with id and name
 - Verifies: REQ-RQT-001

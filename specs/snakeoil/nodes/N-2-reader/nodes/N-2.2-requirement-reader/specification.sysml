@@ -14,7 +14,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| |---|---|---|---|
         //| | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
         //| | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
-        //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024 |
+        //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027 |
         //|
         //| ## Requirements
         //|
@@ -61,7 +61,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Requirement classes";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Prose is documentation and is not verified (REQ-RQT-003, REQ-RQT-004).";
+            attribute 'Rationale' = "Prose is documentation and is not verified (REQ-RQT-003, REQ-RQT-004). A docstring of only blank lines is no prose (A-07, amendments verification F-2).";
             attribute 'Parent' = "REQ-RDR-007";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -450,6 +450,60 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-024:Parent:REQ-RDR-009' from 'REQ-RQR-024' to 'REQ-RDR-009';
         dependency 'REQ-RQR-024:Verified by:TC-RQR-024' from 'REQ-RQR-024' to 'TC-RQR-024';
+        requirement def <'REQ-RQR-025'> ReqRqr025 {
+            doc /* If a requirement class declares its subject more than once, then the RequirementReader shall report an error naming the class and the line of the second declaration. */
+            attribute '@Title' = "One subject";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the verification of A-04 to A-06 (F-3): the first subject won silently. Owner decision 2026-11-19: report it. Example: `subject = T` at lines 23 and 24 gives an error at line 24.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-025";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
+        }
+        dependency 'REQ-RQR-025:Parent:REQ-RDR-009' from 'REQ-RQR-025' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-025:Verified by:TC-RQR-025' from 'REQ-RQR-025' to 'TC-RQR-025';
+        requirement def <'REQ-RQR-026'> ReqRqr026 {
+            doc /* If a class has more than one requirement decorator, then the RequirementReader shall report an error naming the class. */
+            attribute '@Title' = "One requirement decorator";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the verification of A-04 to A-06 (F-3): the first decorator won silently and the second id was lost. Example: `@requirement(id=\"R1\")` and `@requirement(id=\"R2\")` on class `X`.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-026";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
+        }
+        dependency 'REQ-RQR-026:Parent:REQ-RDR-009' from 'REQ-RQR-026' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-026:Verified by:TC-RQR-026' from 'REQ-RQR-026' to 'TC-RQR-026';
+        requirement def <'REQ-RQR-027'> ReqRqr027 {
+            doc /* If a constraint function is asynchronous or has a decorator other than staticmethod, then the RequirementReader shall report an error naming the class and the function line. */
+            attribute '@Title' = "Plain static method";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found by the verification of A-04 to A-06 (F-3): an extra decorator was accepted unseen, and `async def constraint` was ignored with the misleading warning \"has no constraint\". Example: `@staticmethod` and `@cache` on `def constraint` at line 26.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-027";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
+        }
+        dependency 'REQ-RQR-027:Parent:REQ-RDR-009' from 'REQ-RQR-027' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-027:Verified by:TC-RQR-027' from 'REQ-RQR-027' to 'TC-RQR-027';
         //| ## Assumptions
         //|
         //| none
@@ -481,5 +535,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-022 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-022 | Draft |
         //| | REQ-RQR-023 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-023 | Draft |
         //| | REQ-RQR-024 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-024 | Draft |
+        //| | REQ-RQR-025 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-025 | Draft |
+        //| | REQ-RQR-026 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-026 | Draft |
+        //| | REQ-RQR-027 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-027 | Draft |
     }
 }

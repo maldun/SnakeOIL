@@ -107,3 +107,20 @@ def test_verification_f1_no_comment_mark_survives_in_prose(
 
     assert break_marks(prose) == written
     assert "/*" not in break_marks(prose) and "*/" not in break_marks(prose)
+
+
+@pytest.mark.req("REQ-RQR-003")
+def test_amendments_f2_blank_docstring_is_no_prose(tmp_path: Path) -> None:
+    """Amendments verification F-2: a docstring of only blank lines gives no doc and no warning.
+
+    Example: a docstring of three blank lines.
+    """
+    model = tmp_path / "m.pyio"
+    model.write_text(
+        HEADER
+        + '@requirement(id="R1")\nclass C:\n    """\n\n    \n    """\n\n    subject = T\n'
+    )
+    out, err = io.StringIO(), io.StringIO()
+    main([str(model)], stdout=out, stderr=err)
+    assert "doc" not in out.getvalue()
+    assert "prose" not in err.getvalue()

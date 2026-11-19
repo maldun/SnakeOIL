@@ -86,6 +86,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved
 - Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; TC-RQR-022..024 red, then green)
 
+### A-07: more silent forms of requirement classes (REQ-RQR-025, 026, 027, TC-RQR-025..027) and a blank docstring
+- Found in: verification of A-04 to A-06 (`verification-report-amendments-a04-a06.md`, F-2, F-3)
+- Problem F-3: a subject declared twice, a class with two requirement decorators and a constraint function with an extra decorator are accepted unseen; `async def constraint` is ignored with the misleading warning "has no constraint".
+- Decision (owner, 2026-11-19): make each an error: REQ-RQR-025 (one subject), REQ-RQR-026 (one requirement decorator), REQ-RQR-027 (plain static method: no async, no other decorator); checks TC-RQR-025..027.
+- F-2 (no new requirement, owner decision 2026-11-19: do it): a docstring of only blank lines is no prose, so there is no doc block and no prose warning; stated in the rationale of REQ-RQR-003; regression test in tests/unit.
+- Kind: amendment (new requirements and checks; protected files change by the approver)
+- Status: proposed
+- Approved by: pending
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|

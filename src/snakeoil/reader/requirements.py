@@ -126,6 +126,8 @@ class _Reader:
                 "warning",
             )
         prose = ast.get_docstring(node, clean=True)
+        if prose is not None and not prose.strip():
+            prose = None  # only blank lines: no prose (A-07)
         return RequirementDef(
             requirement_id,
             node.name,

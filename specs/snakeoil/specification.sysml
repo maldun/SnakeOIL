@@ -2795,6 +2795,36 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RQR-025'> TcRqr025 {
+            // style: row
+            attribute 'c1' = "TC-RQR-025";
+            attribute 'c2' = "REQ-RQR-025";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a second subject declaration is an error at its line";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-026'> TcRqr026 {
+            // style: row
+            attribute 'c1' = "TC-RQR-026";
+            attribute 'c2' = "REQ-RQR-026";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "two requirement decorators on one class are an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-027'> TcRqr027 {
+            // style: row
+            attribute 'c1' = "TC-RQR-027";
+            attribute 'c2' = "REQ-RQR-027";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an extra decorator or async on the constraint function is an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQT-001'> TcRqt001 {
             // style: row
             attribute 'c1' = "TC-RQT-001";
@@ -4218,6 +4248,33 @@ package Spec_snakeoil {
             attribute 'Then' = "an error names the class at line 24 and mentions staticmethod, and the requirement is not in the model";
             // derived
             objective { verify 'REQ-RQR-024'; }
+        }
+        verification def <'TC-RQR-025#scenario'> TcRqr025Scenario {
+            attribute '@Title' = "A second subject declaration is an error at its line";
+            attribute 'Verifies' = "REQ-RQR-025";
+            attribute 'Given' = "a requirement with `subject = T` at lines 23 and 24";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the class at line 24 and the requirement is not in the model";
+            // derived
+            objective { verify 'REQ-RQR-025'; }
+        }
+        verification def <'TC-RQR-026#scenario'> TcRqr026Scenario {
+            attribute '@Title' = "Two requirement decorators on one class are an error";
+            attribute 'Verifies' = "REQ-RQR-026";
+            attribute 'Given' = "a class with `@requirement(id=\"R1\")` and `@requirement(id=\"R2\")`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the class at its class line and says more than one decorator, and the requirement is not in the model";
+            // derived
+            objective { verify 'REQ-RQR-026'; }
+        }
+        verification def <'TC-RQR-027#scenario'> TcRqr027Scenario {
+            attribute '@Title' = "An extra decorator or async on the constraint function is an error";
+            attribute 'Verifies' = "REQ-RQR-027";
+            attribute 'Given' = "a constraint with decorators `@staticmethod` and `@cache` and the function at line 26, and an `async def` constraint at line 25";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "each error names the class at the function line, and neither requirement is in the model";
+            // derived
+            objective { verify 'REQ-RQR-027'; }
         }
         verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
             attribute '@Title' = "The example gives three requirement definitions with id and name";
