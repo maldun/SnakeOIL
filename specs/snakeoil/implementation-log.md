@@ -23,6 +23,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-18 | done | see git log | TC-RQT-001 to TC-RQT-005, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011; stage 3: SMOKE-RQT-001 (all 8 stage-3 checks pass, 58 s) | `translate` reads structure and requirements and writes both; the real pilot accepts the example with requirements |
 | A-04 | done | see git log | TC-RQR-017, TC-RQR-018, TC-RQR-019 | repeated or empty id and a second constraint are errors, no constraint is a warning (slice 3 findings F-1, F-2, F-3); 325 fast tests pass in my run |
 | A-05 | done | see git log | TC-RQR-020, TC-RQR-021, TC-RQW-012, TC-RQW-014, TC-RQW-015 | prose as block comment with kept lines, both comment marks broken, parameter `<part>_unconstrained`, `-True` unsupported (findings F-7, F-8); the real pilot accepts a model with block prose and a requirement without constraint |
+| A-06 | done | see git log | TC-RQR-022, TC-RQR-023, TC-RQR-024; tests/unit/test_verification_findings_slice3.py (F-5, 5 cases, red first) | nested requirement class, wrong subject form and constraint without staticmethod are errors (F-4); problem names are source names and writer warnings carry the file name given to translate (F-5); `translate.main` split, ruff C901 limit 10 enabled (F-6); 337 fast tests and 8 stage-3 checks pass in my runs |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -81,8 +82,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - F-5 (no requirement change, owner decision 2026-11-19: fix names): the problem name in brackets is the source name instead of an AST class name (the member name for a port in a path, the class or function name, else the source text of the construct, at most 40 characters); writer warnings carry the file name given to translate instead of `<module>.pyio` (optional argument of `write_structure`). Tests in tests/unit, red first.
 - F-6 (no requirement change, owner decision 2026-11-19): split `translate.main` below complexity 10 and enable ruff rule C901 in `pyproject.toml` (owner reviews the config change).
 - Kind: amendment (new requirements and checks; protected files change by the approver)
-- Status: proposed
-- Approved by: pending
+- Status: approved
+- Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; TC-RQR-022..024 red, then green)
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |

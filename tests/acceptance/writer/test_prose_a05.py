@@ -46,5 +46,5 @@ def test_tc_rqw_015_comment_end_in_prose_is_broken() -> None:
     # Then both marks are broken
     assert "        doc /* ends * / here */" in lines
     assert "        doc /* a / * b */" in lines
-    assert "        doc /* x / * * / y */" in lines
+    assert "        doc /* x / ** / y */" in lines
     assert not any("*/ here" in line for line in lines)

@@ -34,6 +34,25 @@ def parse(argv: Sequence[str]) -> tuple[Path, Path | None] | None:
     return Path(arguments[0]), output
 
 
+def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str | None:
+    """The SysML text of the model, or None after a message when it cannot be read."""
+    try:
+        source = path.read_text(encoding="utf-8-sig")
+        model = read_source(source, str(path), diagnostics)
+        requirements = read_requirements(source, str(path), model, diagnostics)
+        if diagnostics.has_errors:
+            return ""
+        return write_structure(model, diagnostics, requirements, str(path))
+    except UnicodeDecodeError as error:
+        reason = f"the file is not valid UTF-8 ({error.reason})"
+    except (RecursionError, MemoryError):
+        reason = "the model is too large or too deeply nested"
+    except OSError as error:
+        reason = str(error)
+    print(f"cannot read {path}: {reason}", file=stderr)
+    return None
+
+
 def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     """Translate one model file; problems go to stderr, the text to stdout or a file."""
     call = parse(argv)
@@ -48,29 +67,8 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
         print(f"the output is the same file as the model: {path}", file=stderr)
         return FAILED
     diagnostics = Diagnostics()
-    try:
-        source = path.read_text(encoding="utf-8-sig")
-        model = read_source(source, str(path), diagnostics)
-        requirements = read_requirements(source, str(path), model, diagnostics)
-        text = (
-            ""
-            if diagnostics.has_errors
-            else write_structure(model, diagnostics, requirements)
-        )
-    except UnicodeDecodeError as error:
-        print(
-            f"cannot read {path}: the file is not valid UTF-8 ({error.reason})",
-            file=stderr,
-        )
-        return FAILED
-    except (RecursionError, MemoryError):
-        print(
-            f"cannot read {path}: the model is too large or too deeply nested",
-            file=stderr,
-        )
-        return FAILED
-    except OSError as error:
-        print(f"cannot read {path}: {error}", file=stderr)
+    text = read_and_write(path, diagnostics, stderr)
+    if text is None:
         return FAILED
     for problem in diagnostics.problems:
         print(diagnostics.format(problem), file=stderr)

@@ -79,8 +79,11 @@ def part_definition(part: PartDef) -> list[str]:
 class _Collisions:
     """Finds names that become equal in the SysML text (REQ-SWR-015)."""
 
-    def __init__(self, model: StructureModel, diagnostics: Diagnostics) -> None:
+    def __init__(
+        self, model: StructureModel, diagnostics: Diagnostics, file: str
+    ) -> None:
         self.model = model
+        self.file = file
         self.diagnostics = diagnostics
         self.reported: set[frozenset[str]] = set()
 
@@ -92,9 +95,7 @@ class _Collisions:
             return
         self.reported.add(key)
         message = f"'{names[0]}' and '{names[1]}' in {where} both become '{sysml_name}'"
-        problem = Problem(
-            f"{self.model.module}.pyio", line, 1, names[1], "error", message
-        )
+        problem = Problem(self.file, line, 1, names[1], "error", message)
         self.diagnostics.report(problem)
 
     def find(self) -> None:
@@ -142,21 +143,24 @@ def write_structure(
     model: StructureModel,
     diagnostics: Diagnostics,
     requirements: RequirementModel | None = None,
+    file: str | None = None,
 ) -> str:
     """Write the model as SysML v2 text (requirements are written after the parts).
 
-    Reserved member names give warnings; names that collide give errors.
+    Reserved member names give warnings; names that collide give errors. `file` is the
+    name problems are reported with; without it the module name plus `.pyio`.
     """
-    _Collisions(model, diagnostics).find()
+    file = file or f"{model.module}.pyio"
+    _Collisions(model, diagnostics, file).find()
     blocks: list[list[str]] = [unit_type(unit) for unit in model.unit_types]
     for part in model.parts:
         for member in part.members:
-            diagnostics.check_name(member.name, f"{model.module}.pyio", member.line, 1)
+            diagnostics.check_name(member.name, file, member.line, 1)
             if isinstance(member, PortDecl | SignaturePort):
                 blocks.append(port_definition(part, member))
         blocks.append(part_definition(part))
     if requirements is not None:
-        blocks += requirement_blocks(requirements, diagnostics, f"{model.module}.pyio")
+        blocks += requirement_blocks(requirements, diagnostics, file)
     package = quote(upper_camel(model.module))
     lines = [f"package {package} {{", f"{INDENT}private import ScalarValues::*;"]
     for block in blocks:

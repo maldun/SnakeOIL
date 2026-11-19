@@ -27,6 +27,7 @@ from snakeoil.model import (
     RequirementModel,
     StructureModel,
 )
+from snakeoil.reader.source import source_name
 
 COMPARE_OPS = {
     ast.Lt: "<",
@@ -48,7 +49,7 @@ class _Stop(Exception):
 
 
 def _unsupported(node: ast.AST, what: str) -> _Stop:
-    return _Stop(node, type(node).__name__, f"unsupported {what}")
+    return _Stop(node, source_name(node), f"unsupported {what}")
 
 
 def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
@@ -67,6 +68,17 @@ def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
                     return True, value.value if isinstance(value.value, str) else None
             return True, None
     return False, None
+
+
+def _assigned_name(statement: ast.stmt) -> str | None:
+    """The name a simple assignment or annotated assignment sets, else None."""
+    if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+        target = statement.targets[0]
+    elif isinstance(statement, ast.AnnAssign):
+        target = statement.target
+    else:
+        return None
+    return target.id if isinstance(target, ast.Name) else None
 
 
 class _Reader:
@@ -92,7 +104,11 @@ class _Reader:
         if requirement_id is None:
             self.report(node, node.name, f"requirement '{node.name}' has no id")
         if not declared:
-            self.report(node, node.name, f"requirement '{node.name}' has no subject")
+            self.report(
+                node,
+                node.name,
+                f"requirement '{node.name}' has no subject: write subject = Part",
+            )
         if requirement_id is not None and not self.unique(node, requirement_id):
             return None
         if requirement_id is None or subject is None:
@@ -139,11 +155,12 @@ class _Reader:
     def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
         """(a subject is declared, its part); an unknown part is reported here."""
         for statement in node.body:
+            target = _assigned_name(statement)
+            if target != "subject":
+                continue
             if (
                 isinstance(statement, ast.Assign)
                 and len(statement.targets) == 1
-                and isinstance(statement.targets[0], ast.Name)
-                and statement.targets[0].id == "subject"
                 and isinstance(statement.value, ast.Name)
             ):
                 part = self.parts.get(statement.value.id)
@@ -151,6 +168,13 @@ class _Reader:
                     name = statement.value.id
                     self.report(statement, name, f"undefined type '{name}'")
                 return True, part
+            self.report(
+                node,
+                node.name,
+                f"requirement '{node.name}' has a subject that is not written"
+                " as subject = Part",
+            )
+            return True, None
         return False, None
 
     def constraint(
@@ -183,6 +207,15 @@ class _Reader:
             return unconstrained, None, False
         member = members[0]
         if isinstance(member, ast.FunctionDef):
+            if not any(
+                isinstance(d, ast.Name) and d.id == "staticmethod"
+                for d in member.decorator_list
+            ):
+                raise _Stop(
+                    member,
+                    node.name,
+                    f"the constraint of '{node.name}' must be a staticmethod",
+                )
             return self.function(member, subject)
         assert isinstance(member, ast.Assign)
         if not isinstance(member.value, ast.Lambda):
@@ -350,9 +383,11 @@ class _Expressions:
             if isinstance(member, PartUsage) and not last:
                 part = self.parts[member.type]
                 continue
-            kind = type(member).__name__
-            raise _unsupported(
-                node, f"member '{name}' ({kind}) in a path: only attributes of parts"
+            kind = "part" if isinstance(member, PartUsage) else "port"
+            raise _Stop(
+                node,
+                name,
+                f"unsupported member '{name}' ({kind}) in a path: only attributes of parts",
             )
         return Path(names)
 
@@ -367,6 +402,18 @@ def read_requirements(
         return RequirementModel()  # the structure reader has reported it
     reader = _Reader(file, structure, diagnostics)
     model = RequirementModel()
+    top = {id(node) for node in tree.body}
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.ClassDef)
+            and id(node) not in top
+            and _decorator_id(node)[0]
+        ):
+            reader.report(
+                node,
+                node.name,
+                f"requirement class '{node.name}' must be at the top level of the file",
+            )
     for node in tree.body:
         if isinstance(node, ast.ClassDef):
             is_requirement, requirement_id = _decorator_id(node)

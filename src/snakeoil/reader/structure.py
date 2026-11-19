@@ -19,6 +19,7 @@ from snakeoil.model import (
     StructureModel,
     UnitType,
 )
+from snakeoil.reader.source import source_name
 
 SCALARS = ("int", "float", "bool", "str")
 
@@ -123,7 +124,7 @@ class _Reader:
             if not (isinstance(statement, ast.Pass) or _is_docstring(statement)):
                 kind = type(statement).__name__
                 message = f"unsupported construct in unit type '{node.name}': {kind}"
-                self.problem(statement, kind, message)
+                self.problem(statement, source_name(statement), message)
 
     def part(self, node: ast.ClassDef) -> PartDef:
         part = PartDef(node.name, node.lineno, [])
@@ -151,7 +152,8 @@ class _Reader:
         if isinstance(statement, ast.Pass) or _is_docstring(statement):
             return None
         kind = type(statement).__name__
-        self.problem(statement, kind, f"unsupported construct in part '{part}': {kind}")
+        message = f"unsupported construct in part '{part}': {kind}"
+        self.problem(statement, source_name(statement), message)
         return None
 
     def type_name(self, annotation: ast.expr | None, context: str) -> str | None:

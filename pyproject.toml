@@ -19,6 +19,12 @@ markers = [
 line-length = 88
 src = ["src", "tests"]
 
+[tool.ruff.lint]
+extend-select = ["C901"]  # complexity limit of 10 (slice 3 finding F-6)
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
