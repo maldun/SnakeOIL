@@ -21,7 +21,12 @@ from snakeoil.model import (
 from snakeoil.writer import write_structure
 from tests.helpers.mocks.if_002_structure_model import example_model
 
-GOLDEN = Path(__file__).resolve().parents[2] / "helpers" / "golden" / "thermostat_structure.sysml"
+GOLDEN = (
+    Path(__file__).resolve().parents[2]
+    / "helpers"
+    / "golden"
+    / "thermostat_structure.sysml"
+)
 
 
 def write(model: StructureModel) -> tuple[str, Diagnostics]:
@@ -219,7 +224,9 @@ def test_tc_swr_008_declarative_port_becomes_port_definition_and_usage() -> None
     assert "        in powerOn : Boolean;" in lines
     assert "        port powerOn : HeaterPowerOnPort;" in lines
     # And the port definition comes before the part definition
-    assert lines.index("    port def HeaterPowerOnPort {") < lines.index("    part def Heater {")
+    assert lines.index("    port def HeaterPowerOnPort {") < lines.index(
+        "    part def Heater {"
+    )
 
 
 @pytest.mark.req("REQ-SWR-009")
@@ -253,7 +260,9 @@ def test_tc_swr_010_unit_type_is_an_attribute_definition_of_its_base() -> None:
     Example: written before the first part.
     """
     # Given a unit type Celsius with base float and one part
-    model = StructureModel("m", [UnitType("Celsius", "float", 1)], [PartDef("A", 5, [])])
+    model = StructureModel(
+        "m", [UnitType("Celsius", "float", 1)], [PartDef("A", 5, [])]
+    )
 
     # When it is written
     text, _ = write(model)
@@ -261,7 +270,9 @@ def test_tc_swr_010_unit_type_is_an_attribute_definition_of_its_base() -> None:
     # Then the definition is there and comes before the first part definition
     lines = text.splitlines()
     assert "    attribute def Celsius :> Real;" in lines
-    assert lines.index("    attribute def Celsius :> Real;") < lines.index("    part def A {")
+    assert lines.index("    attribute def Celsius :> Real;") < lines.index(
+        "    part def A {"
+    )
 
 
 @pytest.mark.req("REQ-SWR-011")

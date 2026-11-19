@@ -30,7 +30,9 @@ def pilot_verdict(path: Path) -> tuple[int, str]:
 
 
 @pytest.mark.req("REQ-WRT-003")
-def test_tc_wrt_003_written_example_is_accepted_by_the_real_pilot(tmp_path: Path) -> None:
+def test_tc_wrt_003_written_example_is_accepted_by_the_real_pilot(
+    tmp_path: Path,
+) -> None:
     """TC-WRT-003: the SysML written from the read example is accepted by the pilot.
 
     Example: verdict ACCEPTED, exit code 0.
@@ -50,14 +52,18 @@ def test_tc_wrt_003_written_example_is_accepted_by_the_real_pilot(tmp_path: Path
 
 
 @pytest.mark.req("REQ-REF-005")
-def test_smoke_trn_001_translate_output_is_accepted_by_the_real_pilot(tmp_path: Path) -> None:
+def test_smoke_trn_001_translate_output_is_accepted_by_the_real_pilot(
+    tmp_path: Path,
+) -> None:
     """SMOKE-TRN-001: `translate` on the example gives SysML the pilot accepts.
 
     Example: the structure-only thermostat of OC-1.
     """
     # Given the translate command run on the example with an output file
     target = tmp_path / "out.sysml"
-    code = translate([str(EXAMPLE), "-o", str(target)], stdout=io.StringIO(), stderr=io.StringIO())
+    code = translate(
+        [str(EXAMPLE), "-o", str(target)], stdout=io.StringIO(), stderr=io.StringIO()
+    )
     assert code == 0
 
     # When the output is checked with the reference check

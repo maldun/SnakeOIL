@@ -7,7 +7,9 @@ from tests.helpers.mocks.if_004_problem_record import FakeDiagnostics
 
 
 @pytest.mark.req("IF-004")
-@pytest.mark.parametrize("sink_type", [FakeDiagnostics, Diagnostics], ids=["stand-in", "real"])
+@pytest.mark.parametrize(
+    "sink_type", [FakeDiagnostics, Diagnostics], ids=["stand-in", "real"]
+)
 def test_tc_ifc_004_both_sinks_obey_the_contract(sink_type: type) -> None:
     """TC-IFC-004: order, kinds, error flag and format are the same for both.
 

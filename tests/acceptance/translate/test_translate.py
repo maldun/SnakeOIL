@@ -47,7 +47,9 @@ def test_tc_trn_002_exit_codes_0_1_2(tmp_path: Path) -> None:
     """
     # Given a clean model, a model with an undefined type and a path that cannot be read
     bad = tmp_path / "bad.pyio"
-    bad.write_text("from snakeoil import Part, attribute\n\n\nclass A(Part):\n    x: attribute[Foo]\n")
+    bad.write_text(
+        "from snakeoil import Part, attribute\n\n\nclass A(Part):\n    x: attribute[Foo]\n"
+    )
     unreadable = tmp_path / "folder"
     unreadable.mkdir()
 

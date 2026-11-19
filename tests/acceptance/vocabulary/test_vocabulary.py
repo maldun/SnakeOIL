@@ -125,7 +125,11 @@ def mypy(target: Path) -> subprocess.CompletedProcess[str]:
     """Run the strict type checker of the locked version on one file."""
     return subprocess.run(
         [sys.executable, "-m", "mypy", "--strict", str(target)],
-        cwd=ROOT, env={**os.environ}, check=False, capture_output=True, text=True,
+        cwd=ROOT,
+        env={**os.environ},
+        check=False,
+        capture_output=True,
+        text=True,
     )
 
 

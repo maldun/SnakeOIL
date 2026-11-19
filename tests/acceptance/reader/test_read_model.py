@@ -57,7 +57,11 @@ def test_tc_rdr_002_example_is_read_into_parts_and_unit_type() -> None:
     model = read_model(EXAMPLE, diagnostics)
 
     # Then the parts, the unit type and no problem are as expected
-    assert [p.name for p in model.parts] == ["TemperatureSensor", "Heater", "Thermostat"]
+    assert [p.name for p in model.parts] == [
+        "TemperatureSensor",
+        "Heater",
+        "Thermostat",
+    ]
     assert [u.name for u in model.unit_types] == ["Celsius"]
     assert diagnostics.problems == []
 
@@ -92,7 +96,9 @@ def test_tc_rdr_004_member_without_annotation_is_named(tmp_path: Path) -> None:
     _, diagnostics = read_text(tmp_path, text)
 
     # Then an error names x
-    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [("error", "x", 5)]
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "x", 5)
+    ]
 
 
 @pytest.mark.req("REQ-RDR-005")

@@ -23,7 +23,9 @@ def test_tc_dia_001_record_keeps_all_six_fields() -> None:
     # Then every field is the given value
     assert (problem.file, problem.line, problem.column) == ("m.pyio", 4, 5)
     assert (problem.name, problem.kind, problem.message) == (
-        "Foo", "error", "undefined type",
+        "Foo",
+        "error",
+        "undefined type",
     )
 
 

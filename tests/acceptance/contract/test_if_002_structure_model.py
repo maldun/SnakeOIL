@@ -29,7 +29,9 @@ def test_tc_ifc_002_both_providers_obey_the_contract(name: str) -> None:
     # When the contract invariants are checked
     # Then parts and unit types are in source order with lines
     assert [p.line for p in model.parts] == sorted(p.line for p in model.parts)
-    assert [u.line for u in model.unit_types] == sorted(u.line for u in model.unit_types)
+    assert [u.line for u in model.unit_types] == sorted(
+        u.line for u in model.unit_types
+    )
     for part in model.parts:
         assert part.line > 0
         # And members are in source order with lines

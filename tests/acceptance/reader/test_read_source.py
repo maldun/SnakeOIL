@@ -155,7 +155,9 @@ def test_tc_srd_006_signature_port_has_inputs_and_output() -> None:
 
     # Then inputs are setpoint and limit, the output is Celsius, at line 10
     assert model.parts[0].members == [  # type: ignore[attr-defined]
-        SignaturePort("status", [("setpoint", "Celsius"), ("limit", "float")], "Celsius", 10)
+        SignaturePort(
+            "status", [("setpoint", "Celsius"), ("limit", "float")], "Celsius", 10
+        )
     ]
     assert diagnostics.problems == []
 
@@ -262,7 +264,7 @@ def test_tc_srd_012_only_unsupported_statements_are_reported() -> None:
     # Given three parts: one with an if (line 5), one with pass, one with a docstring
     source = (
         "from snakeoil import Part\n\n\nclass A(Part):\n    if True:\n        pass\n\n\n"
-        "class B(Part):\n    pass\n\n\nclass C(Part):\n    \"\"\"Only a docstring.\"\"\"\n"
+        'class B(Part):\n    pass\n\n\nclass C(Part):\n    """Only a docstring."""\n'
     )
 
     # When read_source is run
