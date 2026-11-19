@@ -70,9 +70,9 @@ see G-MVP
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | empty | scope given by G-MVP |
-| Plan | in progress | |
-| Implement | in progress | slice 1 (T-01 to T-06) done, see specs/snakeoil/implementation-log.md; slices 2 and 3 (translator: structure, requirements) not planned yet |
-| Verify | open | |
-| Commit | open | |
+| Plan | in progress | slices 1 to 3 planned and approved; the corpus slice (OC-1, OC-2) is not planned yet |
+| Implement | in progress | slices 1 to 3 (T-01 to T-18) and amendments A-01 to A-07 done, see specs/snakeoil/implementation-log.md; the corpus slice (OC-1, OC-2) is open |
+| Verify | in progress | slices 1 to 3 and the amendments verified independently with findings, fixed or decided (specs/snakeoil/verification-report-*.md); the goal as a whole after the corpus slice |
+| Commit | in progress | slices 1 to 3 merged into goal/mvp by the owner, fast-forward to ff2ffc1 (2026-11-19); the goal's own Commit after the corpus slice |
 | Deploy | empty | nothing users can reach alone (reason to confirm) |
 | Validate | open | |

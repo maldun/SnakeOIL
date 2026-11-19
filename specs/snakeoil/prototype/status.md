@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-12, 2026-11-16
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: merge of slices 1 to 3 into goal/mvp, 2026-11-19
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
