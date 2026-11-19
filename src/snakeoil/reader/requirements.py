@@ -52,6 +52,16 @@ def _unsupported(node: ast.AST, what: str) -> _Stop:
     return _Stop(node, source_name(node), f"unsupported {what}")
 
 
+def _requirement_decorators(node: ast.ClassDef) -> int:
+    """How many requirement decorators a class has."""
+    count = 0
+    for decorator in node.decorator_list:
+        target = decorator.func if isinstance(decorator, ast.Call) else decorator
+        if isinstance(target, ast.Name) and target.id == "requirement":
+            count += 1
+    return count
+
+
 def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
     """(is a requirement, its id or None)."""
     for decorator in node.decorator_list:
@@ -156,28 +166,34 @@ class _Reader:
 
     def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
         """(a subject is declared, its part); an unknown part is reported here."""
-        for statement in node.body:
-            target = _assigned_name(statement)
-            if target != "subject":
-                continue
-            if (
-                isinstance(statement, ast.Assign)
-                and len(statement.targets) == 1
-                and isinstance(statement.value, ast.Name)
-            ):
-                part = self.parts.get(statement.value.id)
-                if part is None:
-                    name = statement.value.id
-                    self.report(statement, name, f"undefined type '{name}'")
-                return True, part
+        statements = [s for s in node.body if _assigned_name(s) == "subject"]
+        if not statements:
+            return False, None
+        if len(statements) > 1:
             self.report(
-                node,
+                statements[1],
                 node.name,
-                f"requirement '{node.name}' has a subject that is not written"
-                " as subject = Part",
+                f"requirement '{node.name}' declares its subject more than once",
             )
             return True, None
-        return False, None
+        statement = statements[0]
+        if (
+            isinstance(statement, ast.Assign)
+            and len(statement.targets) == 1
+            and isinstance(statement.value, ast.Name)
+        ):
+            part = self.parts.get(statement.value.id)
+            if part is None:
+                name = statement.value.id
+                self.report(statement, name, f"undefined type '{name}'")
+            return True, part
+        self.report(
+            node,
+            node.name,
+            f"requirement '{node.name}' has a subject that is not written"
+            " as subject = Part",
+        )
+        return True, None
 
     def constraint(
         self, node: ast.ClassDef, subject: PartDef
@@ -186,7 +202,7 @@ class _Reader:
             statement
             for statement in node.body
             if (
-                isinstance(statement, ast.FunctionDef)
+                isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef)
                 and statement.name == "constraint"
             )
             or (
@@ -208,16 +224,18 @@ class _Reader:
             )
             return unconstrained, None, False
         member = members[0]
-        if isinstance(member, ast.FunctionDef):
-            if not any(
-                isinstance(d, ast.Name) and d.id == "staticmethod"
-                for d in member.decorator_list
-            ):
+        if isinstance(member, ast.FunctionDef | ast.AsyncFunctionDef):
+            plain = isinstance(member, ast.FunctionDef) and [
+                d.id for d in member.decorator_list if isinstance(d, ast.Name)
+            ] == ["staticmethod"]
+            if not plain or len(member.decorator_list) != 1:
                 raise _Stop(
                     member,
                     node.name,
-                    f"the constraint of '{node.name}' must be a staticmethod",
+                    f"the constraint of '{node.name}' must be a plain staticmethod:"
+                    " not async and no other decorator",
                 )
+            assert isinstance(member, ast.FunctionDef)
             return self.function(member, subject)
         assert isinstance(member, ast.Assign)
         if not isinstance(member.value, ast.Lambda):
@@ -405,22 +423,28 @@ def read_requirements(
     reader = _Reader(file, structure, diagnostics)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
-    for node in ast.walk(tree):
-        if (
-            isinstance(node, ast.ClassDef)
-            and id(node) not in top
-            and _decorator_id(node)[0]
-        ):
+    classes = sorted(
+        (node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)),
+        key=lambda node: node.lineno,
+    )
+    for node in classes:
+        is_requirement, requirement_id = _decorator_id(node)
+        if not is_requirement:
+            continue
+        if id(node) not in top:
             reader.report(
                 node,
                 node.name,
                 f"requirement class '{node.name}' must be at the top level of the file",
             )
-    for node in tree.body:
-        if isinstance(node, ast.ClassDef):
-            is_requirement, requirement_id = _decorator_id(node)
-            if is_requirement:
-                requirement = reader.requirement(node, requirement_id)
-                if requirement is not None:
-                    model.requirements.append(requirement)
+        elif _requirement_decorators(node) > 1:
+            reader.report(
+                node,
+                node.name,
+                f"class '{node.name}' has more than one requirement decorator",
+            )
+        else:
+            requirement = reader.requirement(node, requirement_id)
+            if requirement is not None:
+                model.requirements.append(requirement)
     return model
