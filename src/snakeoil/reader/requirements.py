@@ -52,32 +52,39 @@ def _unsupported(node: ast.AST, what: str) -> _Stop:
     return _Stop(node, source_name(node), f"unsupported {what}")
 
 
-def _requirement_decorators(node: ast.ClassDef) -> int:
-    """How many requirement decorators a class has."""
-    count = 0
-    for decorator in node.decorator_list:
-        target = decorator.func if isinstance(decorator, ast.Call) else decorator
-        if isinstance(target, ast.Name) and target.id == "requirement":
-            count += 1
-    return count
+def _form(decorator: ast.expr) -> str | None:
+    """'known' for `requirement` and `snakeoil.requirement`, 'unknown' for any other
+    dotted name that ends in `requirement`, else None (REQ-RQR-029)."""
+    target = decorator.func if isinstance(decorator, ast.Call) else decorator
+    if isinstance(target, ast.Name):
+        return "known" if target.id == "requirement" else None
+    if isinstance(target, ast.Attribute) and target.attr == "requirement":
+        base = target.value
+        return (
+            "known"
+            if isinstance(base, ast.Name) and base.id == "snakeoil"
+            else "unknown"
+        )
+    return None
+
+
+def _requirement_decorators(node: ast.ClassDef) -> list[ast.expr]:
+    """The decorators that are written as a requirement decorator, in any form."""
+    return [d for d in node.decorator_list if _form(d) is not None]
 
 
 def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
-    """(is a requirement, its id or None)."""
-    for decorator in node.decorator_list:
-        if isinstance(decorator, ast.Name) and decorator.id == "requirement":
-            return True, None
-        if (
-            isinstance(decorator, ast.Call)
-            and isinstance(decorator.func, ast.Name)
-            and decorator.func.id == "requirement"
-        ):
-            for keyword in decorator.keywords:
-                value = keyword.value
-                if keyword.arg == "id" and isinstance(value, ast.Constant):
-                    return True, value.value if isinstance(value.value, str) else None
-            return True, None
-    return False, None
+    """(has a requirement decorator, the id of the first one or None)."""
+    found = _requirement_decorators(node)
+    if not found:
+        return False, None
+    first = found[0]
+    if isinstance(first, ast.Call):
+        for keyword in first.keywords:
+            value = keyword.value
+            if keyword.arg == "id" and isinstance(value, ast.Constant):
+                return True, value.value if isinstance(value.value, str) else None
+    return True, None
 
 
 def _assigned_name(statement: ast.stmt) -> str | None:
@@ -155,6 +162,11 @@ class _Reader:
             always,
             node.lineno,
         )
+
+    def reserve(self, node: ast.ClassDef, requirement_id: str | None) -> None:
+        """Every class with a requirement decorator reserves its id (REQ-RQR-017)."""
+        if requirement_id:
+            self.ids.setdefault(requirement_id, node.lineno)
 
     def unique(self, node: ast.ClassDef, requirement_id: str) -> bool:
         """An id is not empty and not used by an earlier requirement (REQ-RQR-017)."""
@@ -438,17 +450,25 @@ def read_requirements(
         is_requirement, requirement_id = _decorator_id(node)
         if not is_requirement:
             continue
+        reader.reserve(node, requirement_id)
         if id(node) not in top:
             reader.report(
                 node,
                 node.name,
                 f"requirement class '{node.name}' must be at the top level of the file",
             )
-        elif _requirement_decorators(node) > 1:
+        elif len(found := _requirement_decorators(node)) > 1:
             reader.report(
                 node,
                 node.name,
                 f"class '{node.name}' has more than one requirement decorator",
+            )
+        elif _form(found[0]) == "unknown":
+            reader.report(
+                node,
+                node.name,
+                f"class '{node.name}' has an unknown form of the requirement decorator: "
+                "write @requirement or @snakeoil.requirement",
             )
         else:
             requirement = reader.requirement(node, requirement_id)

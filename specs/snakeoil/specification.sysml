@@ -2855,6 +2855,36 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RQR-029'> TcRqr029 {
+            // style: row
+            attribute 'c1' = "TC-RQR-029";
+            attribute 'c2' = "REQ-RQR-029";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a decorator in an unknown requirement form is an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-030'> TcRqr030 {
+            // style: row
+            attribute 'c1' = "TC-RQR-030";
+            attribute 'c2' = "REQ-RQR-017";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "every class with a requirement decorator reserves its id";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-031'> TcRqr031 {
+            // style: row
+            attribute 'c1' = "TC-RQR-031";
+            attribute 'c2' = "REQ-RQR-001, REQ-RQR-026";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the attribute form is a requirement decorator and counts for REQ-RQR-026";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQT-001'> TcRqt001 {
             // style: row
             attribute 'c1' = "TC-RQT-001";
@@ -4314,6 +4344,33 @@ package Spec_snakeoil {
             attribute 'Then' = "the three errors come in the order of lines 22, 29 and 35";
             // derived
             objective { verify 'REQ-RQR-028'; }
+        }
+        verification def <'TC-RQR-029#scenario'> TcRqr029Scenario {
+            attribute '@Title' = "A decorator in an unknown requirement form is an error";
+            attribute 'Verifies' = "REQ-RQR-029";
+            attribute 'Given' = "`@sn.requirement(id=\"R1\")`, `@sn.requirement` and `@a.b.requirement(id=\"R1\")` on class X (class line 22)";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "each gives one error naming X at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model";
+            // derived
+            objective { verify 'REQ-RQR-029'; }
+        }
+        verification def <'TC-RQR-030#scenario'> TcRqr030Scenario {
+            attribute '@Title' = "Every class with a requirement decorator reserves its id";
+            attribute 'Verifies' = "REQ-RQR-017";
+            attribute 'Given' = "id R2 on a class with two decorators (line 23), id R3 on a class in a function (line 36), id R4 on a class with an unknown form (line 46), each repeated by a later top-level class";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the repeats at lines 29, 41 and 51 are errors that name lines 23, 36 and 46";
+            // derived
+            objective { verify 'REQ-RQR-017'; }
+        }
+        verification def <'TC-RQR-031#scenario'> TcRqr031Scenario {
+            attribute '@Title' = "The attribute form is a requirement decorator";
+            attribute 'Verifies' = "REQ-RQR-001, REQ-RQR-026";
+            attribute 'Given' = "`@snakeoil.requirement(id=\"R1\")` on class X, `@snakeoil.requirement` without id on class Y, and `@requirement` plus `@snakeoil.requirement` on one class";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "X is a requirement with id R1 and line 22, Y gives a \"no id\" error, and the class with both forms gives the \"more than one\" error at line 23";
+            // derived
+            objective { verify 'REQ-RQR-001'; verify 'REQ-RQR-026'; }
         }
         verification def <'TC-RDR-010#scenario'> TcRdr010Scenario {
             attribute '@Title' = "A problem is named by the source name or the source text cut at 40 characters";

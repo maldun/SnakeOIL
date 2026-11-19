@@ -9,20 +9,20 @@
 |---|---|---|---|
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
-| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028 |
+| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
 
 ## Requirements
 
 ### REQ-RQR-001 – Requirement class
 - Level: low   Subject: RequirementReader
 - Group: Requirement classes
-- Text: The RequirementReader shall read each class decorated with requirement as a requirement with its id, its name and its line.
-- Rationale: Example: `@requirement(id="REQ-T-001") class TargetBelowLimit:` gives id REQ-T-001, name TargetBelowLimit.
+- Text: The RequirementReader shall read each class decorated with `requirement` or `snakeoil.requirement` as a requirement with its id, its name and its line.
+- Rationale: Example: `@requirement(id="REQ-T-001") class TargetBelowLimit:` gives id REQ-T-001, name TargetBelowLimit. A-09 (A-07 verification F-2): the attribute form `@snakeoil.requirement(id=..)` is read the same way; before, it was silently ignored.
 - Parent: REQ-RDR-007
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-RQR-001
+- Verified by: TC-RQR-001, TC-RQR-031
 - Status: Draft
 - History: –
 
@@ -224,13 +224,13 @@
 ### REQ-RQR-017 – Unique and non-empty id
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a requirement has an empty id or the same id as an earlier requirement, then the RequirementReader shall report an error naming the id and the lines involved.
-- Rationale: Found by the slice 3 verification (F-1, F-3): the id is the traceability key and a repeat breaks it silently. Owner decision 2026-11-19: only ids are checked; equal requirement names are allowed (two requirements may differ in one detail) and stay pilot warnings. Example: `R1` at lines 10 and 20 gives an error at line 20 naming line 10; an empty id gives an error at its own line.
+- Text: If a requirement has an empty id or the same id as an earlier requirement or as an earlier class with a requirement decorator, then the RequirementReader shall report an error naming the id and the lines involved.
+- Rationale: Found by the slice 3 verification (F-1, F-3): the id is the traceability key and a repeat breaks it silently. A-09 (A-07 verification F-5): every class with a requirement decorator reserves its id, also when it is dropped (nested, two decorators, unknown decorator form, errors), so a later repeat is always an error. Owner decision 2026-11-19: only ids are checked; equal requirement names are allowed (two requirements may differ in one detail) and stay pilot warnings. Example: `R1` at lines 10 and 20 gives an error at line 20 naming line 10; an empty id gives an error at its own line.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-RQR-017
+- Verified by: TC-RQR-017, TC-RQR-030
 - Status: Draft
 - History: A-04 (found by the slice 3 verification, F-1, F-3), 2026-11-19
 
@@ -341,13 +341,13 @@
 ### REQ-RQR-026 – One requirement decorator
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a class has more than one requirement decorator, then the RequirementReader shall report an error naming the class.
+- Text: If a class has more than one requirement decorator (in either form), then the RequirementReader shall report an error naming the class.
 - Rationale: Found by the verification of A-04 to A-06 (F-3): the first decorator won silently and the second id was lost. Example: `@requirement(id="R1")` and `@requirement(id="R2")` on class `X`.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-RQR-026
+- Verified by: TC-RQR-026, TC-RQR-031
 - Status: Draft
 - History: A-07 (amendments verification F-3), 2026-11-19
 
@@ -377,6 +377,19 @@
 - Status: Draft
 - History: A-07 (amendments verification F-4), 2026-11-19
 
+### REQ-RQR-029 – Unknown decorator form
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a class has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming the class, with the two accepted forms, and shall not read the class.
+- Rationale: Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Other decorators (for example `@dataclass`) and plain classes are left alone. Example: `@sn.requirement(id="R1")` on class `X` gives an error at the class line.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-029
+- Status: Draft
+- History: A-09, 2026-11-19
+
 ## Assumptions
 
 none
@@ -384,7 +397,7 @@ none
 ## Traceability
 | Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
 |---|---|---|---|---|---|---|---|
-| REQ-RQR-001 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-001 | Draft |
+| REQ-RQR-001 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-001, TC-RQR-031 | Draft |
 | REQ-RQR-002 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-002 | Draft |
 | REQ-RQR-003 | low | REQ-RDR-007 | RequirementReader | – | – | TC-RQR-003 | Draft |
 | REQ-RQR-004 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-004 | Draft |
@@ -400,7 +413,7 @@ none
 | REQ-RQR-014 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-014 | Draft |
 | REQ-RQR-015 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-015 | Draft |
 | REQ-RQR-016 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-016 | Draft |
-| REQ-RQR-017 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-017 | Draft |
+| REQ-RQR-017 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-017, TC-RQR-030 | Draft |
 | REQ-RQR-018 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-018 | Draft |
 | REQ-RQR-019 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-019 | Draft |
 | REQ-RQR-020 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-020 | Draft |
@@ -409,6 +422,7 @@ none
 | REQ-RQR-023 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-023 | Draft |
 | REQ-RQR-024 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-024 | Draft |
 | REQ-RQR-025 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-025 | Draft |
-| REQ-RQR-026 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-026 | Draft |
+| REQ-RQR-026 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-026, TC-RQR-031 | Draft |
 | REQ-RQR-027 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-027 | Draft |
 | REQ-RQR-028 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-028 | Draft |
+| REQ-RQR-029 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-029 | Draft |

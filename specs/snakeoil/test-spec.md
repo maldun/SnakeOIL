@@ -125,6 +125,9 @@
 | TC-RQR-026 | REQ-RQR-026 | unit | 1 | two requirement decorators on one class are an error | as in the scenario | exact (stage 1) |
 | TC-RQR-027 | REQ-RQR-027 | unit | 1 | an extra decorator or async on the constraint function is an error | as in the scenario | exact (stage 1) |
 | TC-RQR-028 | REQ-RQR-028 | unit | 1 | problems of requirement classes come in line order, nested classes included | as in the scenario | exact (stage 1) |
+| TC-RQR-029 | REQ-RQR-029 | unit | 1 | a decorator in an unknown requirement form is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-030 | REQ-RQR-017 | unit | 1 | every class with a requirement decorator reserves its id | as in the scenario | exact (stage 1) |
+| TC-RQR-031 | REQ-RQR-001, REQ-RQR-026 | unit | 1 | the attribute form is a requirement decorator and counts for REQ-RQR-026 | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -909,6 +912,24 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a requirement without id at line 22, a requirement class in a function at line 29 and another requirement without id at line 35
 - When: they are read
 - Then: the three errors come in the order of lines 22, 29 and 35
+
+### TC-RQR-029 – A decorator in an unknown requirement form is an error
+- Verifies: REQ-RQR-029
+- Given: `@sn.requirement(id="R1")`, `@sn.requirement` and `@a.b.requirement(id="R1")` on class X (class line 22)
+- When: each is read
+- Then: each gives one error naming X at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model
+
+### TC-RQR-030 – Every class with a requirement decorator reserves its id
+- Verifies: REQ-RQR-017
+- Given: id R2 on a class with two decorators (line 23), id R3 on a class in a function (line 36), id R4 on a class with an unknown form (line 46), each repeated by a later top-level class
+- When: they are read
+- Then: the repeats at lines 29, 41 and 51 are errors that name lines 23, 36 and 46
+
+### TC-RQR-031 – The attribute form is a requirement decorator
+- Verifies: REQ-RQR-001, REQ-RQR-026
+- Given: `@snakeoil.requirement(id="R1")` on class X, `@snakeoil.requirement` without id on class Y, and `@requirement` plus `@snakeoil.requirement` on one class
+- When: they are read
+- Then: X is a requirement with id R1 and line 22, Y gives a "no id" error, and the class with both forms gives the "more than one" error at line 23
 
 ### TC-RDR-010 – A problem is named by the source name or the source text cut at 40 characters
 - Verifies: REQ-RDR-010
