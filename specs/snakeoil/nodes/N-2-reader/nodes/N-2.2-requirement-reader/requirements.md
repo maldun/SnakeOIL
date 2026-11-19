@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
-| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021 |
+| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024 |
 
 ## Requirements
 
@@ -286,6 +286,45 @@
 - Status: Draft
 - History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
 
+### REQ-RQR-022 – Requirement at the top level
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a class decorated with requirement is not at the top level of the file, then the RequirementReader shall report an error naming the class.
+- Rationale: Found by the slice 3 verification (F-4): a requirement class inside a function or a class was ignored without a message. Owner decision 2026-11-19: report each silently ignored form. Example: class `X` in a function at line 23 gives an error at line 23.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-022
+- Status: Draft
+- History: A-06 (slice 3 verification F-4), 2026-11-19
+
+### REQ-RQR-023 – Form of the subject
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a requirement has a subject that is not written as the assignment subject = Part, then the RequirementReader shall report an error that shows this form.
+- Rationale: Found by the slice 3 verification (F-4): `subject: type[T] = T` was reported only as "no subject". The message for a missing subject also shows the form. Example: error at line 22 naming `X` and `subject = Part`.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-023
+- Status: Draft
+- History: A-06 (slice 3 verification F-4), 2026-11-19
+
+### REQ-RQR-024 – Static method constraint
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If a constraint function is not a static method, then the RequirementReader shall report an error naming the class and the function line.
+- Rationale: Found by the slice 3 verification (F-4): REQ-RQR-004 asks for a static method, but a plain function with one parameter was accepted. Example: `def constraint(t: T)` without `@staticmethod` at line 24 gives an error at line 24.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-024
+- Status: Draft
+- History: A-06 (slice 3 verification F-4), 2026-11-19
+
 ## Assumptions
 
 none
@@ -314,3 +353,6 @@ none
 | REQ-RQR-019 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-019 | Draft |
 | REQ-RQR-020 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-020 | Draft |
 | REQ-RQR-021 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-021 | Draft |
+| REQ-RQR-022 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-022 | Draft |
+| REQ-RQR-023 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-023 | Draft |
+| REQ-RQR-024 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-024 | Draft |

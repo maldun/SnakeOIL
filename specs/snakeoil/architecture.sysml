@@ -387,6 +387,12 @@ package SnakeOILArchitecture {
     satisfy reqRqr020Node by system.reader.requirementReader;
     requirement reqRqr021Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr021;
     satisfy reqRqr021Node by system.reader.requirementReader;
+    requirement reqRqr022Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr022;
+    satisfy reqRqr022Node by system.reader.requirementReader;
+    requirement reqRqr023Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr023;
+    satisfy reqRqr023Node by system.reader.requirementReader;
+    requirement reqRqr024Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr024;
+    satisfy reqRqr024Node by system.reader.requirementReader;
     requirement reqRqw001Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::requirements::ReqRqw001;
     satisfy reqRqw001Node by system.writer.requirementWriter;
     requirement reqRqw002Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::requirements::ReqRqw002;

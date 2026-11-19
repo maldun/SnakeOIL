@@ -74,6 +74,16 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved
 - Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; the checks were red, then green). One expectation of TC-RQW-015 was wrong (`x /**/ y` gives `x / ** / y`, not `x / * * / y`) and is corrected in the staged test
 
+### A-06: silent forms of requirement classes (REQ-RQR-022, 023, 024, TC-RQR-022..024) and two fixes without requirement change
+- Found in: verification of slice 3 (`verification-report-slice3.md`, F-4, F-5, F-6)
+- Problem F-4: a requirement class inside a function or class is ignored, `subject: type[T] = T` is reported only as "no subject", a constraint function without `@staticmethod` is accepted.
+- Decision (owner, 2026-11-19): report each. New low-level requirements REQ-RQR-022 (top level), REQ-RQR-023 (form of the subject, also in the message for a missing subject), REQ-RQR-024 (static method); checks TC-RQR-022..024.
+- F-5 (no requirement change, owner decision 2026-11-19: fix names): the problem name in brackets is the source name instead of an AST class name (the member name for a port in a path, the class or function name, else the source text of the construct, at most 40 characters); writer warnings carry the file name given to translate instead of `<module>.pyio` (optional argument of `write_structure`). Tests in tests/unit, red first.
+- F-6 (no requirement change, owner decision 2026-11-19): split `translate.main` below complexity 10 and enable ruff rule C901 in `pyproject.toml` (owner reviews the config change).
+- Kind: amendment (new requirements and checks; protected files change by the approver)
+- Status: proposed
+- Approved by: pending
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|

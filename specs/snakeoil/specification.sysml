@@ -2759,6 +2759,36 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RQR-022'> TcRqr022 {
+            // style: row
+            attribute 'c1' = "TC-RQR-022";
+            attribute 'c2' = "REQ-RQR-022";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement class in a function or in a class is an error naming it";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-023'> TcRqr023 {
+            // style: row
+            attribute 'c1' = "TC-RQR-023";
+            attribute 'c2' = "REQ-RQR-023";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a subject not written as subject = Part is an error that shows the form";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-024'> TcRqr024 {
+            // style: row
+            attribute 'c1' = "TC-RQR-024";
+            attribute 'c2' = "REQ-RQR-024";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a constraint function without staticmethod is an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQT-001'> TcRqt001 {
             // style: row
             attribute 'c1' = "TC-RQT-001";
@@ -4155,6 +4185,33 @@ package Spec_snakeoil {
             attribute 'Then' = "the first gives an unsupported error at line 24, the second is a logical negation without a problem";
             // derived
             objective { verify 'REQ-RQR-021'; }
+        }
+        verification def <'TC-RQR-022#scenario'> TcRqr022Scenario {
+            attribute '@Title' = "A requirement class in a function or in a class is an error naming it";
+            attribute 'Verifies' = "REQ-RQR-022";
+            attribute 'Given' = "a requirement class inside a function and another inside a class, each at line 23";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model";
+            // derived
+            objective { verify 'REQ-RQR-022'; }
+        }
+        verification def <'TC-RQR-023#scenario'> TcRqr023Scenario {
+            attribute '@Title' = "A subject not written as subject = Part is an error that shows the form";
+            attribute 'Verifies' = "REQ-RQR-023";
+            attribute 'Given' = "a requirement with `subject: type[T] = T`, one with `subject = \"T\"` and one without subject";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "each gives one error naming its class that shows `subject = Part`";
+            // derived
+            objective { verify 'REQ-RQR-023'; }
+        }
+        verification def <'TC-RQR-024#scenario'> TcRqr024Scenario {
+            attribute '@Title' = "A constraint function without staticmethod is an error";
+            attribute 'Verifies' = "REQ-RQR-024";
+            attribute 'Given' = "a requirement with `def constraint(t: T) -> bool` without the decorator at line 24";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the class at line 24 and mentions staticmethod, and the requirement is not in the model";
+            // derived
+            objective { verify 'REQ-RQR-024'; }
         }
         verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
             attribute '@Title' = "The example gives three requirement definitions with id and name";

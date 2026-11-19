@@ -117,6 +117,9 @@
 | TC-RQR-019 | REQ-RQR-019 | unit | 1 | a second constraint member is an error at its line | as in the scenario | exact (stage 1) |
 | TC-RQR-020 | REQ-RQR-020 | unit | 1 | a requirement without constraint has a parameter named after the part and _unconstrained | as in the scenario | exact (stage 1) |
 | TC-RQR-021 | REQ-RQR-021 | unit | 1 | arithmetic negation of a bool literal is unsupported; not True is fine | as in the scenario | exact (stage 1) |
+| TC-RQR-022 | REQ-RQR-022 | unit | 1 | a requirement class in a function or in a class is an error naming it | as in the scenario | exact (stage 1) |
+| TC-RQR-023 | REQ-RQR-023 | unit | 1 | a subject not written as subject = Part is an error that shows the form | as in the scenario | exact (stage 1) |
+| TC-RQR-024 | REQ-RQR-024 | unit | 1 | a constraint function without staticmethod is an error | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -859,6 +862,24 @@ none in slice 1 (no performance bound; HR decision).
 - Given: constraints `-True` at line 24 and `not True`
 - When: they are read
 - Then: the first gives an unsupported error at line 24, the second is a logical negation without a problem
+
+### TC-RQR-022 – A requirement class in a function or in a class is an error naming it
+- Verifies: REQ-RQR-022
+- Given: a requirement class inside a function and another inside a class, each at line 23
+- When: they are read
+- Then: each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model
+
+### TC-RQR-023 – A subject not written as subject = Part is an error that shows the form
+- Verifies: REQ-RQR-023
+- Given: a requirement with `subject: type[T] = T`, one with `subject = "T"` and one without subject
+- When: they are read
+- Then: each gives one error naming its class that shows `subject = Part`
+
+### TC-RQR-024 – A constraint function without staticmethod is an error
+- Verifies: REQ-RQR-024
+- Given: a requirement with `def constraint(t: T) -> bool` without the decorator at line 24
+- When: it is read
+- Then: an error names the class at line 24 and mentions staticmethod, and the requirement is not in the model
 
 ### TC-RQT-001 – The example gives three requirement definitions with id and name
 - Verifies: REQ-RQT-001
