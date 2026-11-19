@@ -2555,6 +2555,16 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RDR-010'> TcRdr010 {
+            // style: row
+            attribute 'c1' = "TC-RDR-010";
+            attribute 'c2' = "REQ-RDR-010";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a problem is named by the source name or the source text cut at 40 characters";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQR-001'> TcRqr001 {
             // style: row
             attribute 'c1' = "TC-RQR-001";
@@ -2822,6 +2832,16 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "an extra decorator or async on the constraint function is an error";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-028'> TcRqr028 {
+            // style: row
+            attribute 'c1' = "TC-RQR-028";
+            attribute 'c2' = "REQ-RQR-028";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "problems of requirement classes come in line order, nested classes included";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -4275,6 +4295,24 @@ package Spec_snakeoil {
             attribute 'Then' = "each error names the class at the function line, and neither requirement is in the model";
             // derived
             objective { verify 'REQ-RQR-027'; }
+        }
+        verification def <'TC-RQR-028#scenario'> TcRqr028Scenario {
+            attribute '@Title' = "Problems of requirement classes come in line order, nested classes included";
+            attribute 'Verifies' = "REQ-RQR-028";
+            attribute 'Given' = "a requirement without id at line 22, a requirement class in a function at line 29 and another requirement without id at line 35";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the three errors come in the order of lines 22, 29 and 35";
+            // derived
+            objective { verify 'REQ-RQR-028'; }
+        }
+        verification def <'TC-RDR-010#scenario'> TcRdr010Scenario {
+            attribute '@Title' = "A problem is named by the source name or the source text cut at 40 characters";
+            attribute 'Verifies' = "REQ-RDR-010";
+            attribute 'Given' = "the statement `print('x')` in a part, and a constraint with an unsupported operation on a sum of five paths";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the first problem is named `print('x')`, the second is named by its source text with length 40 ending in three dots";
+            // derived
+            objective { verify 'REQ-RDR-010'; }
         }
         verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
             attribute '@Title' = "The example gives three requirement definitions with id and name";

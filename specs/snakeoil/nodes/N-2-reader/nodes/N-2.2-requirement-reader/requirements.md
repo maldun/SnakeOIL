@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
-| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027 |
+| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028 |
 
 ## Requirements
 
@@ -364,6 +364,19 @@
 - Status: Draft
 - History: A-07 (amendments verification F-3), 2026-11-19
 
+### REQ-RQR-028 – Problems in line order
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: The RequirementReader shall report the problems of the requirement classes of one file in the order of their lines.
+- Rationale: Found by the verification of A-04 to A-06 (F-4): errors for nested requirement classes came before all others. Owner decision 2026-11-19: file order. Example: errors at lines 22, 29 (nested class) and 35 are reported in this order.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-028
+- Status: Draft
+- History: A-07 (amendments verification F-4), 2026-11-19
+
 ## Assumptions
 
 none
@@ -398,3 +411,4 @@ none
 | REQ-RQR-025 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-025 | Draft |
 | REQ-RQR-026 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-026 | Draft |
 | REQ-RQR-027 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-027 | Draft |
+| REQ-RQR-028 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-028 | Draft |

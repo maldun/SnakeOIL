@@ -96,6 +96,7 @@
 | TC-RDR-007 | REQ-RDR-007 | unit | 1 | the example gives its three requirements in source order | as in the scenario | exact (stage 1) |
 | TC-RDR-008 | REQ-RDR-008 | unit | 1 | the constraints of the example are the expected trees | as in the scenario | exact (stage 1) |
 | TC-RDR-009 | REQ-RDR-009 | unit | 1 | a requirement with a wrong constraint gives a problem with line and name | as in the scenario | exact (stage 1) |
+| TC-RDR-010 | REQ-RDR-010 | unit | 1 | a problem is named by the source name or the source text cut at 40 characters | as in the scenario | exact (stage 1) |
 | TC-RQR-001 | REQ-RQR-001 | unit | 1 | a decorated class is a requirement with id, name and line | as in the scenario | exact (stage 1) |
 | TC-RQR-002 | REQ-RQR-002 | unit | 1 | `subject = T` names the subject part | as in the scenario | exact (stage 1) |
 | TC-RQR-003 | REQ-RQR-003 | unit | 1 | the docstring, cleaned of indentation, is the prose; none gives None | as in the scenario | exact (stage 1) |
@@ -123,6 +124,7 @@
 | TC-RQR-025 | REQ-RQR-025 | unit | 1 | a second subject declaration is an error at its line | as in the scenario | exact (stage 1) |
 | TC-RQR-026 | REQ-RQR-026 | unit | 1 | two requirement decorators on one class are an error | as in the scenario | exact (stage 1) |
 | TC-RQR-027 | REQ-RQR-027 | unit | 1 | an extra decorator or async on the constraint function is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-028 | REQ-RQR-028 | unit | 1 | problems of requirement classes come in line order, nested classes included | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -901,6 +903,18 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a constraint with decorators `@staticmethod` and `@cache` and the function at line 26, and an `async def` constraint at line 25
 - When: they are read
 - Then: each error names the class at the function line, and neither requirement is in the model
+
+### TC-RQR-028 – Problems of requirement classes come in line order, nested classes included
+- Verifies: REQ-RQR-028
+- Given: a requirement without id at line 22, a requirement class in a function at line 29 and another requirement without id at line 35
+- When: they are read
+- Then: the three errors come in the order of lines 22, 29 and 35
+
+### TC-RDR-010 – A problem is named by the source name or the source text cut at 40 characters
+- Verifies: REQ-RDR-010
+- Given: the statement `print('x')` in a part, and a constraint with an unsupported operation on a sum of five paths
+- When: they are read
+- Then: the first problem is named `print('x')`, the second is named by its source text with length 40 ending in three dots
 
 ### TC-RQT-001 – The example gives three requirement definitions with id and name
 - Verifies: REQ-RQT-001

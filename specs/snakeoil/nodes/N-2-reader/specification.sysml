@@ -13,7 +13,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006 |
-        //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009 |
+        //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
         //|
         //| ## Requirements
         //|
@@ -197,6 +197,24 @@ package Spec_snakeoil_nodes_N_2_reader {
         }
         dependency 'REQ-RDR-009:Parent:REQ-DGN-003' from 'REQ-RDR-009' to 'REQ-DGN-003';
         dependency 'REQ-RDR-009:Verified by:TC-RDR-009' from 'REQ-RDR-009' to 'TC-RDR-009';
+        requirement def <'REQ-RDR-010'> ReqRdr010 {
+            doc /* When the Reader reports a problem about a construct, it shall name the problem after the class, function or member concerned, else after the source text of the construct cut at 40 characters. */
+            attribute '@Title' = "Problem names";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Owner decision 2026-11-19 (F-5 of the slice 3 verification; written down by F-4 of the verification of A-04 to A-06): the name in brackets is what the author wrote, not a class of the syntax tree. Example: `print('x')` in a part gives `[print('x')]`; a constraint expression longer than 40 characters ends with three dots at length 40.";
+            attribute 'Parent' = "REQ-DGN-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RDR-010";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-4), 2026-11-19";
+        }
+        dependency 'REQ-RDR-010:Parent:REQ-DGN-001' from 'REQ-RDR-010' to 'REQ-DGN-001';
+        dependency 'REQ-RDR-010:Verified by:TC-RDR-010' from 'REQ-RDR-010' to 'TC-RDR-010';
         requirement def <'IF-006'> If006 {
             doc /* The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order. */
             attribute '@Title' = "Requirement model interface";
@@ -232,6 +250,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-007 | high | REQ-RQT-001 | Reader | – | – | TC-RDR-007 | Draft |
         //| | REQ-RDR-008 | high | REQ-SYN-004 | Reader | – | – | TC-RDR-008 | Draft |
         //| | REQ-RDR-009 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-009 | Draft |
+        //| | REQ-RDR-010 | high | REQ-DGN-001 | Reader | – | – | TC-RDR-010 | Draft |
         //| | IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |
     }
 }
