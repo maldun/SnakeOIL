@@ -1,0 +1,38 @@
+# Prototype test RESULTS (agent-written). Declaration: prototype-tests.yaml. Run log: prototype/runs/2026-11-19-prototype-tests.md
+prototype_results:
+  PRT-01:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 6b638482804e
+  PRT-02:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 50d0e01121ea
+  PRT-03:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 2fb5b5d2332c
+  PRT-04:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 3b5a787f24b0
+  PRT-05:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 9b547cc3c015
+  PRT-06:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 0047b85acdc2

@@ -100,7 +100,7 @@
 - Refresh cadence: after every green task merge, by hand by the owner; record: specs/snakeoil/deployment/current-state.md
 - Feedback slice: **Slice 2 = T-07 to T-12.** Covered: REQ-LIB-001..008, REQ-DIA-001..007, REQ-RDR-001..006, REQ-SRD-001..012, REQ-WRT-001..003, REQ-SWR-001..012, REQ-TRN-001..003. Not done yet: requirements and behavior translation (slices 3 and 4).
 - Living prototype: `specs/snakeoil/prototype/status.md`; the demonstrator is the translate command.
-- Plausibility (L2b): the ratings of the slice 2 requirements are deferred by the owner (Stefan Reiterer, 2026-11-16) until the first prototype run of `translate` on the example ("if it works it is plausible"). Accepted risk, owner Stefan Reiterer; follow-up: rate the slice 2 items right after T-12, before Verify.
+- Plausibility (L2b): superseded by prototype tests, see "Amendment: prototype tests" at the end of this file (was: ratings of slice 2 deferred by the owner on 2026-11-16).
 
 ## Task list
 | Task | Implements | Green when | Depends on |
@@ -181,7 +181,7 @@
 ## Deployment and feedback (M51)
 - Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat.pyio -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
 - Feedback slice: **Slice 3 = T-14 to T-17.** Covered: requirements with formal constraints and prose, `implies`, `always`. Not done yet: state machines and guards (slice 4), the OMG example corpus.
-- Plausibility (L2b): slice 3 ratings are rated by the owner after the first run of `translate` on `examples/thermostat.pyio` (as for slice 2).
+- Plausibility (L2b): superseded by prototype tests, see "Amendment: prototype tests" at the end of this file.
 - Design decisions of the owner (2026-11-16): `@requirement(id=...)` lower case; minimal expression subset (OQ-9); no locals and no ports in constraints yet; `// always` marker comment; chained comparisons become `and`; minimal parentheses by precedence.
 
 ## Task list
@@ -220,3 +220,17 @@
 - Implements: REQ-RQT-001 to REQ-RQT-005, REQ-SYN-004, 005, 008, 011
 - Touches: src/snakeoil/translate.py
 - Demonstrator after this task: **slice 3 complete**: `translate` turns the example with requirements into SysML the real pilot accepts.
+
+# Amendment: prototype tests replace plausibility ratings (2026-11-19)
+
+**Why:** The workflow skills changed (`plan-phase/references/prototype-tests.md`, blueprint M15/M46). Feasibility is no longer rated by a person; it is shown by running things. Every requirement and assumption is covered by a prototype test (`PRT-nn`, repeatable command, recorded result) or carries a waiver that a person decides. `req_plausibility.py` no longer exists in the skills.
+
+**What changes for SnakeOIL**
+- The deferred ratings of slices 2 and 3 are not needed. The accepted risk recorded for them is closed: the evidence is the runs of `translate` and the real pilot, which have worked.
+- New file `specs/snakeoil/prototype-tests.yaml` (declaration, protected, installed by the owner): 6 tests (PRT-01..06) cover 100 of the 108 requirements and assumptions; 8 waivers are proposed (ENV-003, 004, 008, REP-002, CHK-009, 010, REF-003, ASM-001). A staged draft is in the session scratchpad; waivers show "TO BE CONFIRMED" until the owner decides them.
+- New file `specs/snakeoil/prototype-results.yaml` (agent-written): one entry per test with outcome, hardware, date and source; fingerprints stored with `req_prototype_tests.py --fingerprint --update`. Run the checks once after the install and record the results; the runs of 2026-11-19 (thermostat translation accepted by the pilot; round 01 and 02 SysML accepted) are the first evidence.
+- `plausibility.yaml` (slice 1 ratings) is kept as history, no longer maintained. The deny rule for it in `.claude/settings.json` stays; a rule for `prototype-tests.yaml` is to be added by the owner.
+- Open items change: "rate plausibility of slices 2 and 3" is replaced by "install and confirm `prototype-tests.yaml`, then record results".
+- Open: PRT-05 proves only that the SysML target form of the Snake state machine is accepted; reading the class and decorator form is a spike of slice 4. REQ-CHK-009, 010, REQ-REF-003 wait for the corpus slice.
+
+**Status:** Proposed. Approval by the owner: pending.
