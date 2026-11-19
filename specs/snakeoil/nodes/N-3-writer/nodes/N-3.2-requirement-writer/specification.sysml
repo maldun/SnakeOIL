@@ -271,13 +271,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-014:Parent:REQ-WRT-004' from 'REQ-RQW-014' to 'REQ-WRT-004';
         dependency 'REQ-RQW-014:Verified by:TC-RQW-014' from 'REQ-RQW-014' to 'TC-RQW-014';
         requirement def <'REQ-RQW-015'> ReqRqw015 {
-            doc /* The RequirementWriter shall write a comment end inside the prose with a space between the asterisk and the slash. */
-            attribute '@Title' = "Comment end in prose";
+            doc /* The RequirementWriter shall write each comment start or comment end inside the prose with a space between its two characters. */
+            attribute '@Title' = "Comment marks in prose";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
             attribute 'Group' = "Prose";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Moved here from the rationale of REQ-RQW-012 (F-7). The comment start `/*` inside prose is kept, because the KerML comment does not nest (the pilot accepted it). Example: `ends */ here` gives `ends * / here`.";
+            attribute 'Rationale' = "Moved here from the rationale of REQ-RQW-012 (F-7). Owner decision 2026-11-19: both marks are broken, so the rule is the same for both and nothing in the prose looks like a comment mark to a reader or a tool (the pilot would accept `/*`, because the KerML comment does not nest). Example: `ends */ here` gives `ends * / here`, `a /* b` gives `a / * b`.";
             attribute 'Parent' = "REQ-WRT-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

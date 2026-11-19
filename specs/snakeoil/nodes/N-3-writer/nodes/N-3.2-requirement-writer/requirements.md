@@ -195,11 +195,11 @@
 - Status: Draft
 - History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
 
-### REQ-RQW-015 – Comment end in prose
+### REQ-RQW-015 – Comment marks in prose
 - Level: low   Subject: RequirementWriter
 - Group: Prose
-- Text: The RequirementWriter shall write a comment end inside the prose with a space between the asterisk and the slash.
-- Rationale: Moved here from the rationale of REQ-RQW-012 (F-7). The comment start `/*` inside prose is kept, because the KerML comment does not nest (the pilot accepted it). Example: `ends */ here` gives `ends * / here`.
+- Text: The RequirementWriter shall write each comment start or comment end inside the prose with a space between its two characters.
+- Rationale: Moved here from the rationale of REQ-RQW-012 (F-7). Owner decision 2026-11-19: both marks are broken, so the rule is the same for both and nothing in the prose looks like a comment mark to a reader or a tool (the pilot would accept `/*`, because the KerML comment does not nest). Example: `ends */ here` gives `ends * / here`, `a /* b` gives `a / * b`.
 - Parent: REQ-WRT-004
 - Priority: Must
 - Verification method: Test

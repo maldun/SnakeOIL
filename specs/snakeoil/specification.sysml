@@ -2947,7 +2947,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQW-015";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`*/` inside prose is written `* /`";
+            attribute 'c5' = "`*/` and `/*` inside prose are written `* /` and `/ *`";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -4312,11 +4312,11 @@ package Spec_snakeoil {
             objective { verify 'REQ-RQW-014'; }
         }
         verification def <'TC-RQW-015#scenario'> TcRqw015Scenario {
-            attribute '@Title' = "`*/` inside prose is written `* /`";
+            attribute '@Title' = "`*/` and `/*` inside prose are written `* /` and `/ *`";
             attribute 'Verifies' = "REQ-RQW-015";
-            attribute 'Given' = "a requirement with the prose \"ends */ here\" and one with \"a /* b\"";
+            attribute 'Given' = "requirements with the prose \"ends */ here\", \"a /* b\" and \"x /**/ y\"";
             attribute 'When' = "they are written";
-            attribute 'Then' = "the first gives `doc /* ends * / here */`, no line of the output ends the comment early, and the second keeps `/*`";
+            attribute 'Then' = "the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / * * / y */`, and no line of the output ends the comment early";
             // derived
             objective { verify 'REQ-RQW-015'; }
         }

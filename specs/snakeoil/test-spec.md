@@ -136,7 +136,7 @@
 | TC-RQW-012 | REQ-RQW-012 | unit | 1 | one line of prose becomes `doc /* text */` | as in the scenario | exact (stage 1) |
 | TC-RQW-013 | REQ-RQW-013 | unit | 1 | one warning per requirement with prose; none without | as in the scenario | exact (stage 1) |
 | TC-RQW-014 | REQ-RQW-014 | unit | 1 | prose of several lines is a block comment with one line per prose line | as in the scenario | exact (stage 1) |
-| TC-RQW-015 | REQ-RQW-015 | unit | 1 | `*/` inside prose is written `* /` | as in the scenario | exact (stage 1) |
+| TC-RQW-015 | REQ-RQW-015 | unit | 1 | `*/` and `/*` inside prose are written `* /` and `/ *` | as in the scenario | exact (stage 1) |
 | TC-SYN-004 | REQ-SYN-004 | component | 1 | a static method constraint is translated | as in the scenario | exact (stage 1) |
 | TC-SYN-005 | REQ-SYN-005 | component | 1 | a lambda constraint gives the same text as the function | as in the scenario | exact (stage 1) |
 | TC-SYN-008 | REQ-SYN-008 | component | 1 | implies(a, b) gives `a implies b` | as in the scenario | exact (stage 1) |
@@ -969,11 +969,11 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is written
 - Then: the lines `doc /*`, ` * First line.`, ` *`, ` * More text.` and ` */` follow each other, indented under the block
 
-### TC-RQW-015 – `*/` inside prose is written `* /`
+### TC-RQW-015 – `*/` and `/*` inside prose are written `* /` and `/ *`
 - Verifies: REQ-RQW-015
-- Given: a requirement with the prose "ends */ here" and one with "a /* b"
+- Given: requirements with the prose "ends */ here", "a /* b" and "x /**/ y"
 - When: they are written
-- Then: the first gives `doc /* ends * / here */`, no line of the output ends the comment early, and the second keeps `/*`
+- Then: the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / * * / y */`, and no line of the output ends the comment early
 
 ### TC-RQW-013 – One warning per requirement with prose; none without
 - Verifies: REQ-RQW-013
