@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
-| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019 |
+| 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021 |
 
 ## Requirements
 
@@ -134,7 +134,7 @@
 - Level: low   Subject: RequirementReader
 - Group: Constraint expressions
 - Text: The RequirementReader shall read int, float, bool and str literals.
-- Rationale: Example: `0.5`, `True`, `"x"`.
+- Rationale: Example: `0.5`, `True`, `"x"`. A minus directly before a numeric literal is part of the literal; `- -2` is read as the negation of the literal -2 and written `-(-2)` (A-05, F-8).
 - Parent: REQ-RDR-008
 - Priority: Must
 - Verification method: Test
@@ -260,6 +260,32 @@
 - Status: Draft
 - History: A-04 (found by the slice 3 verification, F-2), 2026-11-19
 
+### REQ-RQR-020 – Name without constraint
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part, with a lower case first letter and the suffix _unconstrained.
+- Rationale: Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. Example: subject `Thermostat` gives `thermostat_unconstrained`.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-020
+- Status: Draft
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+
+### REQ-RQR-021 – Negated bool
+- Level: low   Subject: RequirementReader
+- Group: Problems
+- Text: If arithmetic negation is applied to a bool literal, then the RequirementReader shall report it as unsupported.
+- Rationale: Owner decision 2026-11-19 (F-8): Python allows `-True` because True is 1, but the model should not depend on that. `not True` is the logical negation and stays supported. Example: `-True` at line 24 gives an unsupported error at line 24.
+- Parent: REQ-RDR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-021
+- Status: Draft
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+
 ## Assumptions
 
 none
@@ -286,3 +312,5 @@ none
 | REQ-RQR-017 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-017 | Draft |
 | REQ-RQR-018 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-018 | Draft |
 | REQ-RQR-019 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-019 | Draft |
+| REQ-RQR-020 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-020 | Draft |
+| REQ-RQR-021 | low | REQ-RDR-008 | RequirementReader | – | – | TC-RQR-021 | Draft |

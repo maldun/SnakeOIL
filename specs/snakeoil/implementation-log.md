@@ -65,6 +65,14 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved
 - Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; the three checks were red, then green with the reader change)
 
+### A-05: prose line breaks, name without constraint, negated bool (REQ-RQW-012, 014, 015, REQ-RQR-020, 021, TC-RQW-012, 014, 015, TC-RQR-020, 021)
+- Found in: verification of slice 3 (`verification-report-slice3.md`, F-7, F-8)
+- Problem: the prose is joined to one line, the `*/` rule sits only in a rationale, the placeholder parameter `t` of a requirement without constraint says nothing, and `-True` is accepted (True is 1 in Python).
+- Decision (owner, 2026-11-19): prose keeps its lines as a `doc /* ... */` block with an asterisk per line (`//` lines were tried against the pilot: `doc //` is a syntax error and plain `//` lines are dropped, so the prose would no longer be model data); `*/` becomes `* /` (REQ-RQW-015); the parameter without constraint is `<part with lower case first letter>_unconstrained` (REQ-RQR-020); arithmetic negation of a bool literal is unsupported, `not True` stays (REQ-RQR-021); `- -2` is documented in the rationale of REQ-RQR-010. REQ-RQW-012 now covers one line of prose; its check TC-RQW-012 changes.
+- Kind: amendment (new requirements and checks, a changed protected check; protected files change by the approver)
+- Status: proposed
+- Approved by: pending
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|

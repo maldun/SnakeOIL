@@ -115,6 +115,8 @@
 | TC-RQR-017 | REQ-RQR-017 | unit | 1 | an empty or repeated id is an error naming the id and the lines | as in the scenario | exact (stage 1) |
 | TC-RQR-018 | REQ-RQR-018 | unit | 1 | a requirement without constraint gives a warning, exit code 0 | as in the scenario | exact (stage 1) |
 | TC-RQR-019 | REQ-RQR-019 | unit | 1 | a second constraint member is an error at its line | as in the scenario | exact (stage 1) |
+| TC-RQR-020 | REQ-RQR-020 | unit | 1 | a requirement without constraint has a parameter named after the part and _unconstrained | as in the scenario | exact (stage 1) |
+| TC-RQR-021 | REQ-RQR-021 | unit | 1 | arithmetic negation of a bool literal is unsupported; not True is fine | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -131,8 +133,10 @@
 | TC-RQW-009 | REQ-RQW-009 | unit | 1 | the implication of b by a is `a implies b` | as in the scenario | exact (stage 1) |
 | TC-RQW-010 | REQ-RQW-010 | unit | 1 | parentheses by binding strength; not and negation parenthesize operations | as in the scenario | exact (stage 1) |
 | TC-RQW-011 | REQ-RQW-011 | unit | 1 | `t.maxSafe`, `t.sensor.limitX` | as in the scenario | exact (stage 1) |
-| TC-RQW-012 | REQ-RQW-012 | unit | 1 | the prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it | as in the scenario | exact (stage 1) |
+| TC-RQW-012 | REQ-RQW-012 | unit | 1 | one line of prose becomes `doc /* text */` | as in the scenario | exact (stage 1) |
 | TC-RQW-013 | REQ-RQW-013 | unit | 1 | one warning per requirement with prose; none without | as in the scenario | exact (stage 1) |
+| TC-RQW-014 | REQ-RQW-014 | unit | 1 | prose of several lines is a block comment with one line per prose line | as in the scenario | exact (stage 1) |
+| TC-RQW-015 | REQ-RQW-015 | unit | 1 | `*/` inside prose is written `* /` | as in the scenario | exact (stage 1) |
 | TC-SYN-004 | REQ-SYN-004 | component | 1 | a static method constraint is translated | as in the scenario | exact (stage 1) |
 | TC-SYN-005 | REQ-SYN-005 | component | 1 | a lambda constraint gives the same text as the function | as in the scenario | exact (stage 1) |
 | TC-SYN-008 | REQ-SYN-008 | component | 1 | implies(a, b) gives `a implies b` | as in the scenario | exact (stage 1) |
@@ -844,6 +848,18 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is read
 - Then: an error names the class at line 15
 
+### TC-RQR-020 – A requirement without constraint has a parameter named after the part
+- Verifies: REQ-RQR-020
+- Given: a requirement on subject T without constraint
+- When: it is read
+- Then: its parameter is `t_unconstrained`; for a part named Thermostat it would be `thermostat_unconstrained`
+
+### TC-RQR-021 – Arithmetic negation of a bool literal is unsupported
+- Verifies: REQ-RQR-021
+- Given: constraints `-True` at line 24 and `not True`
+- When: they are read
+- Then: the first gives an unsupported error at line 24, the second is a logical negation without a problem
+
 ### TC-RQT-001 – The example gives three requirement definitions with id and name
 - Verifies: REQ-RQT-001
 - Given: the example with three requirements
@@ -941,11 +957,23 @@ none in slice 1 (no performance bound; HR decision).
 - When: they are written
 - Then: the members are in lower camel case, separated by dots
 
-### TC-RQW-012 – The prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it
+### TC-RQW-012 – One line of prose becomes `doc /* text */`
 - Verifies: REQ-RQW-012
-- Given: a requirement with two-paragraph prose and one with a comment end in it
+- Given: a requirement with the prose "Prose hint." and one without prose
 - When: they are written
-- Then: the doc lines are on one line each, the comment end is broken
+- Then: the first has the line `doc /* Prose hint. */` in its block, the second has no doc line
+
+### TC-RQW-014 – Prose of several lines is a block comment with one line per prose line
+- Verifies: REQ-RQW-014
+- Given: a requirement with the prose "First line.\n\nMore text."
+- When: it is written
+- Then: the lines `doc /*`, ` * First line.`, ` *`, ` * More text.` and ` */` follow each other, indented under the block
+
+### TC-RQW-015 – `*/` inside prose is written `* /`
+- Verifies: REQ-RQW-015
+- Given: a requirement with the prose "ends */ here" and one with "a /* b"
+- When: they are written
+- Then: the first gives `doc /* ends * / here */`, no line of the output ends the comment early, and the second keeps `/*`
 
 ### TC-RQW-013 – One warning per requirement with prose; none without
 - Verifies: REQ-RQW-013

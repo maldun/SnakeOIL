@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Requirement definitions | The requirement as SysML | REQ-RQW-001, REQ-RQW-002, REQ-RQW-003, REQ-RQW-004, REQ-RQW-005 |
 | 2 | Expressions | Writing constraint expressions | REQ-RQW-006, REQ-RQW-007, REQ-RQW-008, REQ-RQW-009, REQ-RQW-010, REQ-RQW-011 |
-| 3 | Prose | Prose and its warning | REQ-RQW-012, REQ-RQW-013 |
+| 3 | Prose | Prose and its warning | REQ-RQW-012, REQ-RQW-013, REQ-RQW-014, REQ-RQW-015 |
 
 ## Requirements
 
@@ -160,14 +160,14 @@
 - Level: low   Subject: RequirementWriter
 - Group: Prose
 - Text: The RequirementWriter shall write the prose of a requirement as a doc comment of the requirement definition.
-- Rationale: REQ-RQT-003. The comment end `*/` inside prose is escaped.
+- Rationale: REQ-RQT-003. Prose of one line is written as `doc /* text */`; longer prose follows REQ-RQW-014. Wording changed by A-05 (the lines are no longer joined).
 - Parent: REQ-WRT-004
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-012
 - Status: Draft
-- History: –
+- History: A-05, 2026-11-19: rationale and check changed; line handling moved to REQ-RQW-014, the comment end to REQ-RQW-015
 
 ### REQ-RQW-013 – Prose warning
 - Level: low   Subject: RequirementWriter
@@ -181,6 +181,32 @@
 - Verified by: TC-RQW-013
 - Status: Draft
 - History: –
+
+### REQ-RQW-014 – Prose lines
+- Level: low   Subject: RequirementWriter
+- Group: Prose
+- Text: When the prose has more than one line, the RequirementWriter shall write one doc comment line per prose line, each starting with an asterisk, and the comment end on its own line.
+- Rationale: Owner decision 2026-11-19 (F-7): line breaks of the prose are kept; `//` lines were rejected because the pilot drops them, so the prose would no longer be model data (`doc //` is a syntax error). A blank prose line is written as a line with only the asterisk. Example: `doc /*`, ` * First line.`, ` *`, ` * More text.`, ` */`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-014
+- Status: Draft
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+
+### REQ-RQW-015 – Comment end in prose
+- Level: low   Subject: RequirementWriter
+- Group: Prose
+- Text: The RequirementWriter shall write a comment end inside the prose with a space between the asterisk and the slash.
+- Rationale: Moved here from the rationale of REQ-RQW-012 (F-7). The comment start `/*` inside prose is kept, because the KerML comment does not nest (the pilot accepted it). Example: `ends */ here` gives `ends * / here`.
+- Parent: REQ-WRT-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQW-015
+- Status: Draft
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
 
 ## Assumptions
 
@@ -202,3 +228,5 @@ none
 | REQ-RQW-011 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-011 | Draft |
 | REQ-RQW-012 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-012 | Draft |
 | REQ-RQW-013 | low | REQ-WRT-005 | RequirementWriter | – | – | TC-RQW-013 | Draft |
+| REQ-RQW-014 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-014 | Draft |
+| REQ-RQW-015 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-015 | Draft |

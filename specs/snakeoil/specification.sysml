@@ -1481,7 +1481,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL3-001'> TrSl3001 {
             doc /* The unit and component checks of slice 3 shall run without network and without a container engine, each in its own temporary folder. */
             attribute '@Title' = "Slice 3 isolation credibility";
-            attribute 'Applies to' = "TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005";
+            attribute 'Applies to' = "TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005";
             attribute 'Requirement' = "REQ-RQR-001";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -1514,6 +1514,9 @@ package Spec_snakeoil {
         dependency 'TR-SL3-001:Applies to:TC-RQR-014' from 'TR-SL3-001' to 'TC-RQR-014';
         dependency 'TR-SL3-001:Applies to:TC-RQR-015' from 'TR-SL3-001' to 'TC-RQR-015';
         dependency 'TR-SL3-001:Applies to:TC-RQR-016' from 'TR-SL3-001' to 'TC-RQR-016';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-017' from 'TR-SL3-001' to 'TC-RQR-017';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-018' from 'TR-SL3-001' to 'TC-RQR-018';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-019' from 'TR-SL3-001' to 'TC-RQR-019';
         dependency 'TR-SL3-001:Applies to:TC-RQT-001' from 'TR-SL3-001' to 'TC-RQT-001';
         dependency 'TR-SL3-001:Applies to:TC-RQT-002' from 'TR-SL3-001' to 'TC-RQT-002';
         dependency 'TR-SL3-001:Applies to:TC-RQT-003' from 'TR-SL3-001' to 'TC-RQT-003';
@@ -1542,7 +1545,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL3-002'> TrSl3002 {
             doc /* The model sources of the reader checks shall be complete small files whose expected line numbers and expression trees are written next to the source and counted by hand. */
             attribute '@Title' = "Hand-counted requirement sources credibility";
-            attribute 'Applies to' = "TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016";
+            attribute 'Applies to' = "TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019";
             attribute 'Requirement' = "REQ-RQR-001";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -1572,6 +1575,9 @@ package Spec_snakeoil {
         dependency 'TR-SL3-002:Applies to:TC-RQR-014' from 'TR-SL3-002' to 'TC-RQR-014';
         dependency 'TR-SL3-002:Applies to:TC-RQR-015' from 'TR-SL3-002' to 'TC-RQR-015';
         dependency 'TR-SL3-002:Applies to:TC-RQR-016' from 'TR-SL3-002' to 'TC-RQR-016';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-017' from 'TR-SL3-002' to 'TC-RQR-017';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-018' from 'TR-SL3-002' to 'TC-RQR-018';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-019' from 'TR-SL3-002' to 'TC-RQR-019';
         dependency 'TR-SL3-002:Requirement:REQ-RQR-001' from 'TR-SL3-002' to 'REQ-RQR-001';
         requirement def <'TR-SL3-003'> TrSl3003 {
             doc /* The expected SysML lines of the requirement checks shall be asserted as exact strings, including every parenthesis. */
@@ -2725,6 +2731,26 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RQR-020'> TcRqr020 {
+            // style: row
+            attribute 'c1' = "TC-RQR-020";
+            attribute 'c2' = "REQ-RQR-020";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement without constraint has a parameter named after the part and _unconstrained";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-021'> TcRqr021 {
+            // style: row
+            attribute 'c1' = "TC-RQR-021";
+            attribute 'c2' = "REQ-RQR-021";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "arithmetic negation of a bool literal is unsupported; not True is fine";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQT-001'> TcRqt001 {
             // style: row
             attribute 'c1' = "TC-RQT-001";
@@ -2891,7 +2917,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQW-012";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "the prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it";
+            attribute 'c5' = "one line of prose becomes `doc /* text */`";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -2902,6 +2928,26 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "one warning per requirement with prose; none without";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-014'> TcRqw014 {
+            // style: row
+            attribute 'c1' = "TC-RQW-014";
+            attribute 'c2' = "REQ-RQW-014";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "prose of several lines is a block comment with one line per prose line";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQW-015'> TcRqw015 {
+            // style: row
+            attribute 'c1' = "TC-RQW-015";
+            attribute 'c2' = "REQ-RQW-015";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`*/` inside prose is written `* /`";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -4084,6 +4130,24 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-RQR-019'; }
         }
+        verification def <'TC-RQR-020#scenario'> TcRqr020Scenario {
+            attribute '@Title' = "A requirement without constraint has a parameter named after the part";
+            attribute 'Verifies' = "REQ-RQR-020";
+            attribute 'Given' = "a requirement on subject T without constraint";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "its parameter is `t_unconstrained`; for a part named Thermostat it would be `thermostat_unconstrained`";
+            // derived
+            objective { verify 'REQ-RQR-020'; }
+        }
+        verification def <'TC-RQR-021#scenario'> TcRqr021Scenario {
+            attribute '@Title' = "Arithmetic negation of a bool literal is unsupported";
+            attribute 'Verifies' = "REQ-RQR-021";
+            attribute 'Given' = "constraints `-True` at line 24 and `not True`";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the first gives an unsupported error at line 24, the second is a logical negation without a problem";
+            // derived
+            objective { verify 'REQ-RQR-021'; }
+        }
         verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
             attribute '@Title' = "The example gives three requirement definitions with id and name";
             attribute 'Verifies' = "REQ-RQT-001";
@@ -4230,13 +4294,31 @@ package Spec_snakeoil {
             objective { verify 'REQ-RQW-011'; }
         }
         verification def <'TC-RQW-012#scenario'> TcRqw012Scenario {
-            attribute '@Title' = "The prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it";
+            attribute '@Title' = "One line of prose becomes `doc /* text */`";
             attribute 'Verifies' = "REQ-RQW-012";
-            attribute 'Given' = "a requirement with two-paragraph prose and one with a comment end in it";
+            attribute 'Given' = "a requirement with the prose \"Prose hint.\" and one without prose";
             attribute 'When' = "they are written";
-            attribute 'Then' = "the doc lines are on one line each, the comment end is broken";
+            attribute 'Then' = "the first has the line `doc /* Prose hint. */` in its block, the second has no doc line";
             // derived
             objective { verify 'REQ-RQW-012'; }
+        }
+        verification def <'TC-RQW-014#scenario'> TcRqw014Scenario {
+            attribute '@Title' = "Prose of several lines is a block comment with one line per prose line";
+            attribute 'Verifies' = "REQ-RQW-014";
+            attribute 'Given' = "a requirement with the prose \"First line.\\n\\nMore text.\"";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the lines `doc /*`, ` * First line.`, ` *`, ` * More text.` and ` */` follow each other, indented under the block";
+            // derived
+            objective { verify 'REQ-RQW-014'; }
+        }
+        verification def <'TC-RQW-015#scenario'> TcRqw015Scenario {
+            attribute '@Title' = "`*/` inside prose is written `* /`";
+            attribute 'Verifies' = "REQ-RQW-015";
+            attribute 'Given' = "a requirement with the prose \"ends */ here\" and one with \"a /* b\"";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the first gives `doc /* ends * / here */`, no line of the output ends the comment early, and the second keeps `/*`";
+            // derived
+            objective { verify 'REQ-RQW-015'; }
         }
         verification def <'TC-RQW-013#scenario'> TcRqw013Scenario {
             attribute '@Title' = "One warning per requirement with prose; none without";
