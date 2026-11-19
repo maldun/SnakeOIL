@@ -31,17 +31,11 @@
 ## Scope
 | Item | In/Out | Reason |
 |---|---|---|
-| FR-1 | in | only what the six examples need |
-| FR-2 | in | |
-| FR-3 | in | specialization, multiplicity, subsetting, redefinition, `ref` |
-| FR-4 | in | requirement derivation and satisfy of RequirementDerivationExample |
-| FR-10 | in | the six further examples |
-| FR-13 | in | |
-| NFR-2 | in | |
-| NFR-3 | in | |
-| NFR-5 | in | |
+| FR-10 | in | the six further examples; the new language constructs they need get new requirements with parent FR-10, so they belong to this goal alone |
+| FR-1, FR-2, FR-3, FR-4, FR-13 | out | provided by G-MVP.CORE; this goal extends them only through its own FR-10 requirements |
+| NFR-2, NFR-3, NFR-5, NFR-7 | out | provided by G-MVP.CORE |
 | FR-5 | out | behavior is G-MVP.SNAKE |
-| FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, NFR-1, NFR-4, NFR-6, NFR-7 | out | later goals or provided by G-MVP.CORE |
+| FR-6, FR-7, FR-8, FR-9, FR-11, FR-12, NFR-1, NFR-4, NFR-6 | out | later goals |
 
 ## Parts
 | Part | Real or stand-in | Notes |

@@ -79,6 +79,21 @@
 | REQ-SYN-009 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 | REQ-SYN-010 | CORE, SNAKE | as above |
 | REQ-SYN-011 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-CHK-001 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-002 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-003 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-004 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-005 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-006 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-007 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-008 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-009 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-010 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-011 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-001 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-002 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-003 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-004 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
 
 ## Agreement
 | Subgoal | Agreed by | Date |

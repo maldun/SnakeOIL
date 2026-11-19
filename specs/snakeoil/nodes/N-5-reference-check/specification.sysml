@@ -31,6 +31,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-001";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -49,6 +50,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-002";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -67,6 +69,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-003";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -85,6 +88,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-004";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -103,6 +107,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-005";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -121,6 +126,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-006";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -139,6 +145,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-007";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -157,6 +164,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -175,6 +183,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-009";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -193,6 +202,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-010";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -211,6 +221,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-011";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";

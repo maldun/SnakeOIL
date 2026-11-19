@@ -574,6 +574,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
 - Verified by: TC-REF-001
 - Status: Draft
 - History: –
@@ -587,6 +588,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
 - Verified by: TC-REF-002
 - Status: Draft
 - History: –
@@ -600,6 +602,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
 - Verified by: TC-REF-003
 - Status: Draft
 - History: –
@@ -613,6 +616,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Frozen: G-MVP
 - Verified by: TC-REF-004
 - Status: Draft
 - History: –

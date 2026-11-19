@@ -790,6 +790,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-001";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -809,6 +810,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-002";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -828,6 +830,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-003";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
@@ -846,6 +849,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-004";
             attribute 'Status' = "Draft";
             attribute 'History' = "–";
