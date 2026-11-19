@@ -54,7 +54,60 @@ class SignaturePort:
     line: int
 
 
-Member = AttributeDef | PartUsage | PortDecl | SignaturePort
+@dataclass
+class AttributeType:
+    """An attribute definition: `class Light(Attribute)` (IF-002 v2)."""
+
+    name: str
+    line: int
+
+
+@dataclass
+class PortDefinition:
+    """A port definition: `class LightPort(PortDef)`; the features are its Port members."""
+
+    name: str
+    features: list[PortDecl]
+    line: int
+
+
+@dataclass
+class PortUsage:
+    """A member typed by a port definition of the model; conjugated for `Conjugate[P]`."""
+
+    name: str
+    type: str
+    conjugated: bool
+    line: int
+
+
+@dataclass
+class Interface:
+    """An interface: `connect(A.p, B.q)`; an end is (nested part name, port name)."""
+
+    name: str
+    ends: tuple[tuple[str, str], tuple[str, str]]
+    line: int
+
+
+@dataclass
+class NestedPart:
+    """A part usage with its own members: a class nested in a part class."""
+
+    name: str
+    line: int
+    members: list["Member"] = field(default_factory=list)
+
+
+Member = (
+    AttributeDef
+    | PartUsage
+    | PortDecl
+    | SignaturePort
+    | PortUsage
+    | NestedPart
+    | Interface
+)
 
 
 @dataclass
@@ -73,6 +126,8 @@ class StructureModel:
     module: str
     unit_types: list[UnitType] = field(default_factory=list)
     parts: list[PartDef] = field(default_factory=list)
+    attribute_types: list[AttributeType] = field(default_factory=list)  # IF-002 v2
+    port_defs: list[PortDefinition] = field(default_factory=list)  # IF-002 v2
 
 
 @dataclass

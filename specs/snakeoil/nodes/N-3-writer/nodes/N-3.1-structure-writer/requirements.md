@@ -8,8 +8,8 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
-| 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010 |
-| 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012 |
+| 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
+| 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
 | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
 
 ## Requirements
@@ -210,6 +210,84 @@
 - Status: Draft
 - History: –
 
+### REQ-SWR-016 – Attribute definitions
+- Level: low   Subject: StructureWriter
+- Group: Structure elements
+- Text: The StructureWriter shall write each attribute definition as `attribute def Name;`.
+- Rationale: Example: `attribute def Light;`.
+- Parent: REQ-WRT-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-017
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SWR-017 – Port definitions
+- Level: low   Subject: StructureWriter
+- Group: Structure elements
+- Text: The StructureWriter shall write each port definition with one `in` or `out` feature per member, typed by the written type name.
+- Rationale: Example: `port def LightPort { out light : Light; }`.
+- Parent: REQ-WRT-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-018
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SWR-018 – Typed and conjugated port usages
+- Level: low   Subject: StructureWriter
+- Group: Structure elements
+- Text: The StructureWriter shall write a port usage as `port name : Type;`, with a tilde before the type if it is conjugated.
+- Rationale: Example: `port lightPort : ~LightPort;`.
+- Parent: REQ-WRT-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-019
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SWR-019 – Nested part usages
+- Level: low   Subject: StructureWriter
+- Group: Structure elements
+- Text: The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in lower camel case.
+- Rationale: Example: `ReflectingSource` gives `part reflectingSource {`.
+- Parent: REQ-WRT-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-020
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SWR-020 – Interfaces
+- Level: low   Subject: StructureWriter
+- Group: Structure elements
+- Text: The StructureWriter shall write each interface as `interface name connect a.p to b.q;`.
+- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort;`.
+- Parent: REQ-WRT-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-021
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SWR-021 – Order of definitions
+- Level: low   Subject: StructureWriter
+- Group: Layout and problems
+- Text: The StructureWriter shall write unit types, attribute definitions and port definitions before the part definitions, each kind in source order.
+- Rationale: Keeps the output the same for the same model (REQ-WRT-002). The port definitions that the reader derives from a part's own ports keep their place before that part (REQ-SWR-008). Example: `Request` before `RequestPort` before `Room`.
+- Parent: REQ-WRT-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-022
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
 ## Assumptions
 
 none
@@ -232,3 +310,9 @@ none
 | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
 | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
 | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
+| REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
+| REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |
+| REQ-SWR-018 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-019 | Draft |
+| REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020 | Draft |
+| REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
+| REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |

@@ -221,6 +221,60 @@
 - Touches: src/snakeoil/translate.py
 - Demonstrator after this task: **slice 3 complete**: `translate` turns the example with requirements into SysML the real pilot accepts.
 
+# Slice 4: Flashlight structure (G-MVP.CORE, OC-1 and OC-2 for Flashlight, first half)
+
+**Requirements:** nodes N-1 (LIB-013..017), N-2 (RDR-011), N-2.1 (SRD-014..022), N-3 (WRT-006), N-3.1 (SWR-016..021) and REQ-SYN-012..016, REQ-STR-011..015, REQ-REF-004 (structure half)   **Status:** Draft
+
+Numbering: the earlier text called state machines "slice 4". After the owner's decision of 2026-11-19 (Flashlight first, in two halves; the six further examples are G-MVP.CORPUS) the slices are: **4 = Flashlight structure (this one), 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake (states, transitions, guards, G-MVP.SNAKE)**. Design sheet: `slice4-design.md`.
+
+## Deployment and feedback (M51)
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_structure.pyio -o /tmp/lamp.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp.sysml`
+- Feedback slice: **Slice 4 = T-19 to T-23.** Covered: attribute and port definitions, typed and conjugated ports, nested part usages, interfaces (structure half of Flashlight). Not done yet: `action`, `perform`, `succession flow` (slice 5), states (slice 6), the six further OMG examples (G-MVP.CORPUS).
+- Prototype tests: PRT-07 (the pilot accepts the SysML target form of the structure half), PRT-08 (the Python forms pass strict mypy and ruff); results recorded in `prototype/runs/2026-11-19-prototype-tests.md`.
+- Design decisions of the owner (2026-11-19): nested class = part usage; `Conjugate[P]` (not `~P`, which mypy rejects); `connect(A.p, B.q)` for interfaces; a top-level usage becomes a part definition (deviation D-1); ports stay out of `third_party/` EPL-2.0 files.
+- Order of work: the protected checks of this slice are staged for the owner (`install-a10.sh`: tests, golden file, test requirements TR-SL4-001, 002, contract IF-002 v2); then `plan-baseline-slice4`.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-19 | REQ-LIB-013..017, REQ-SYN-012, 013 | TC-LIB-013..017 | – |
+| T-20 | REQ-SRD-014..017, 022, REQ-RDR-011 (part) | TC-SRD-014..017, 022, IF-002 v2 checks | T-19 |
+| T-21 | REQ-SRD-018..021, REQ-RDR-011 | TC-SRD-018..021, TC-RDR-011 | T-20 |
+| T-22 | REQ-SWR-016..021, REQ-WRT-006 | TC-SWR-017..022, TC-WRT-006 | T-19 |
+| T-23 | REQ-STR-011..015, REQ-REF-004 (structure half), deviation list | TC-TRN-004, SMOKE-TRN-002 (stage 3), TC-REF-004 (stage 4, skipped without the port) | T-21, T-22 |
+
+## Tasks
+
+### T-19: Names of the vocabulary
+- Implements: REQ-LIB-013 to REQ-LIB-017, REQ-SYN-012, REQ-SYN-013
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_structure.pyio (exists)
+- Demonstrator after this task: the lamp example passes the strict type check and ruff (OC-2).
+
+### T-20: Reading attribute and port definitions
+- Implements: REQ-SRD-014 to REQ-SRD-017, REQ-SRD-022, part of REQ-RDR-011
+- Touches: src/snakeoil/reader/structure.py (attribute definitions count as known type names, port definitions are known port types)
+- Demonstrator after this task: `read_model` on the lamp example shows the definitions and the typed and conjugated ports.
+
+### T-21: Reading nested parts and interfaces
+- Implements: REQ-SRD-018 to REQ-SRD-021, REQ-RDR-011
+- Touches: src/snakeoil/reader/structure.py
+- Demonstrator after this task: the lamp example is read completely, with no problem.
+
+### T-22: Writing the new elements
+- Implements: REQ-SWR-016 to REQ-SWR-021, REQ-WRT-006
+- Touches: src/snakeoil/writer/structure.py (the collision check also covers the new definitions)
+- Notes: built against hand-made models (stand-in of IF-002 v2), exact lines as in the scenarios.
+- Demonstrator after this task: the hand-made lamp model is written equal to the golden file.
+
+### T-23: Translate, pilot, Flashlight port
+- Implements: REQ-STR-011 to REQ-STR-015, REQ-REF-004 (structure half)
+- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight_structure.pyio` (untracked, written by hand), `docs/` deviation list D-1..D-3
+- Demonstrator after this task: **slice 4 complete**: `translate` turns the Flashlight port (structure half) into SysML that the real pilot accepts.
+- Done when: all slice 4 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
+- Feedback slice: Slice 4 (owner writes the Flashlight structure in the language, VAL-001)
+
+---
+
 # Amendment: prototype tests replace plausibility ratings (2026-11-19)
 
 **Why:** The workflow skills changed (`plan-phase/references/prototype-tests.md`, blueprint M15/M46). Feasibility is no longer rated by a person; it is shown by running things. Every requirement and assumption is covered by a prototype test (`PRT-nn`, repeatable command, recorded result) or carries a waiver that a person decides. `req_plausibility.py` no longer exists in the skills.

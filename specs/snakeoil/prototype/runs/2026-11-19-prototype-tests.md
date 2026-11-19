@@ -12,3 +12,12 @@ Hardware HW-owner (Linux 6.18, Python 3.12.15, podman 5.7.1 rootless), branch `g
 | PRT-06 | `translate` of a model with an unsupported construct (line 4, column 5) and an undefined type (line 5, column 8): both reported with file, line, column and name in one run, exit 1, no output file | pass |
 
 Limits: PRT-04 and PRT-06 test the reader through the acceptance and unit suites and one hand-written broken model; the pilot version and the run count are single runs, so uncertainty is not stated. Timing was not part of any test.
+
+## Slice 4 additions (2026-11-19)
+
+| Test | Result | Evidence |
+|---|---|---|
+| PRT-07 pilot accepts the SysML of the Flashlight structure half | pass | `python -m snakeoil.refcheck check flash_structure.sysml` (scratchpad, hand-written: attribute defs, port defs with `out`, nested part usages, conjugated ports `~`, `interface ... connect ... to ...;`): `ACCEPTED`, pilot release 2026-09.1 |
+| PRT-08 the Python forms pass strict mypy and ruff | pass | spike file with a stub vocabulary (`Attribute`, `PortDef`, `Port`, `Out`, `type Conjugate[P] = P`, `connect(...)`) and the lamp forms: `mypy --strict`: no issues; `ruff check`: all checks passed. `~P` in an annotation is rejected by mypy (reason for `Conjugate[P]`) |
+
+Fingerprints and the entries of `prototype-results.yaml` are added with `req_prototype_tests.py --fingerprint --update` after the owner installs the declaration (PRT-07, PRT-08 are in the staged `prototype-tests.yaml`).

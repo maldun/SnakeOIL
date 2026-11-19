@@ -13,8 +13,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
-        //| | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010 |
-        //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012 |
+        //| | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
+        //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
         //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
         //|
         //| ## Requirements
@@ -290,6 +290,114 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-015:Parent:REQ-WRT-001' from 'REQ-SWR-015' to 'REQ-WRT-001';
         dependency 'REQ-SWR-015:Verified by:TC-SWR-015' from 'REQ-SWR-015' to 'TC-SWR-015';
+        requirement def <'REQ-SWR-016'> ReqSwr016 {
+            doc /* The StructureWriter shall write each attribute definition as `attribute def Name;`. */
+            attribute '@Title' = "Attribute definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Structure elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute def Light;`.";
+            attribute 'Parent' = "REQ-WRT-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-017";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-016:Parent:REQ-WRT-006' from 'REQ-SWR-016' to 'REQ-WRT-006';
+        dependency 'REQ-SWR-016:Verified by:TC-SWR-017' from 'REQ-SWR-016' to 'TC-SWR-017';
+        requirement def <'REQ-SWR-017'> ReqSwr017 {
+            doc /* The StructureWriter shall write each port definition with one `in` or `out` feature per member, typed by the written type name. */
+            attribute '@Title' = "Port definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Structure elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `port def LightPort { out light : Light; }`.";
+            attribute 'Parent' = "REQ-WRT-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-017:Parent:REQ-WRT-006' from 'REQ-SWR-017' to 'REQ-WRT-006';
+        dependency 'REQ-SWR-017:Verified by:TC-SWR-018' from 'REQ-SWR-017' to 'TC-SWR-018';
+        requirement def <'REQ-SWR-018'> ReqSwr018 {
+            doc /* The StructureWriter shall write a port usage as `port name : Type;`, with a tilde before the type if it is conjugated. */
+            attribute '@Title' = "Typed and conjugated port usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Structure elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `port lightPort : ~LightPort;`.";
+            attribute 'Parent' = "REQ-WRT-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-019";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-018:Parent:REQ-WRT-006' from 'REQ-SWR-018' to 'REQ-WRT-006';
+        dependency 'REQ-SWR-018:Verified by:TC-SWR-019' from 'REQ-SWR-018' to 'TC-SWR-019';
+        requirement def <'REQ-SWR-019'> ReqSwr019 {
+            doc /* The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in lower camel case. */
+            attribute '@Title' = "Nested part usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Structure elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `ReflectingSource` gives `part reflectingSource {`.";
+            attribute 'Parent' = "REQ-WRT-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-019:Parent:REQ-WRT-006' from 'REQ-SWR-019' to 'REQ-WRT-006';
+        dependency 'REQ-SWR-019:Verified by:TC-SWR-020' from 'REQ-SWR-019' to 'TC-SWR-020';
+        requirement def <'REQ-SWR-020'> ReqSwr020 {
+            doc /* The StructureWriter shall write each interface as `interface name connect a.p to b.q;`. */
+            attribute '@Title' = "Interfaces";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Structure elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort;`.";
+            attribute 'Parent' = "REQ-WRT-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-021";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-020:Parent:REQ-WRT-006' from 'REQ-SWR-020' to 'REQ-WRT-006';
+        dependency 'REQ-SWR-020:Verified by:TC-SWR-021' from 'REQ-SWR-020' to 'TC-SWR-021';
+        requirement def <'REQ-SWR-021'> ReqSwr021 {
+            doc /* The StructureWriter shall write unit types, attribute definitions and port definitions before the part definitions, each kind in source order. */
+            attribute '@Title' = "Order of definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Keeps the output the same for the same model (REQ-WRT-002). The port definitions that the reader derives from a part's own ports keep their place before that part (REQ-SWR-008). Example: `Request` before `RequestPort` before `Room`.";
+            attribute 'Parent' = "REQ-WRT-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-022";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SWR-021:Parent:REQ-WRT-002' from 'REQ-SWR-021' to 'REQ-WRT-002';
+        dependency 'REQ-SWR-021:Verified by:TC-SWR-022' from 'REQ-SWR-021' to 'TC-SWR-022';
         //| ## Assumptions
         //|
         //| none
@@ -312,5 +420,11 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
         //| | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
         //| | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
+        //| | REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
+        //| | REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |
+        //| | REQ-SWR-018 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-019 | Draft |
+        //| | REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020 | Draft |
+        //| | REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
+        //| | REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |
     }
 }

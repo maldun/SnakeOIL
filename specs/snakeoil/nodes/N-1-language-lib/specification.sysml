@@ -12,7 +12,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011 |
+        //| | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017 |
         //| | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
         //|
         //| ## Requirements
@@ -233,6 +233,96 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-012:Parent:REQ-SYN-003' from 'REQ-LIB-012' to 'REQ-SYN-003';
         dependency 'REQ-LIB-012:Verified by:TC-LIB-012' from 'REQ-LIB-012' to 'TC-LIB-012';
+        requirement def <'REQ-LIB-013'> ReqLib013 {
+            doc /* The LanguageLib shall provide the class Attribute as the base class of attribute definitions. */
+            attribute '@Title' = "Attribute base class";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class OnOffCmd(Attribute): ...`.";
+            attribute 'Parent' = "REQ-SYN-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-LIB-013:Parent:REQ-SYN-012' from 'REQ-LIB-013' to 'REQ-SYN-012';
+        dependency 'REQ-LIB-013:Verified by:TC-LIB-013' from 'REQ-LIB-013' to 'TC-LIB-013';
+        requirement def <'REQ-LIB-014'> ReqLib014 {
+            doc /* The LanguageLib shall provide the class PortDef as the base class of port definitions. */
+            attribute '@Title' = "Port definition base class";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class LightPort(PortDef)`.";
+            attribute 'Parent' = "REQ-SYN-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-LIB-014:Parent:REQ-SYN-013' from 'REQ-LIB-014' to 'REQ-SYN-013';
+        dependency 'REQ-LIB-014:Verified by:TC-LIB-014' from 'REQ-LIB-014' to 'TC-LIB-014';
+        requirement def <'REQ-LIB-015'> ReqLib015 {
+            doc /* The LanguageLib shall provide the generic marker Conjugate[P] for annotations, so that the strict type check accepts it. */
+            attribute '@Title' = "Conjugate marker";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`~P` is rejected by mypy in an annotation (owner decision 2026-11-19). Example: `light_port: Conjugate[LightPort]`.";
+            attribute 'Parent' = "REQ-SYN-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-015";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-LIB-015:Parent:REQ-SYN-014' from 'REQ-LIB-015' to 'REQ-SYN-014';
+        dependency 'REQ-LIB-015:Verified by:TC-LIB-015' from 'REQ-LIB-015' to 'TC-LIB-015';
+        requirement def <'REQ-LIB-016'> ReqLib016 {
+            doc /* The LanguageLib shall provide the function connect(first, second) that takes two port references. */
+            attribute '@Title' = "Connect function";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)` passes the strict type check.";
+            attribute 'Parent' = "REQ-SYN-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-016";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-LIB-016:Parent:REQ-SYN-016' from 'REQ-LIB-016' to 'REQ-SYN-016';
+        dependency 'REQ-LIB-016:Verified by:TC-LIB-016' from 'REQ-LIB-016' to 'TC-LIB-016';
+        requirement def <'REQ-LIB-017'> ReqLib017 {
+            doc /* The LanguageLib shall let a model with port definitions, nested parts and interfaces pass the strict type check and the style check without findings. */
+            attribute '@Title' = "Port model type check";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyio`.";
+            attribute 'Parent' = "REQ-SYN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-017";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-LIB-017:Parent:REQ-SYN-003' from 'REQ-LIB-017' to 'REQ-SYN-003';
+        dependency 'REQ-LIB-017:Verified by:TC-LIB-017' from 'REQ-LIB-017' to 'TC-LIB-017';
         //| ## Assumptions
         //|
         //| none
@@ -252,5 +342,10 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-010 | high | REQ-SYN-008 | LanguageLib | – | – | TC-LIB-010 | Draft |
         //| | REQ-LIB-011 | high | REQ-SYN-011 | LanguageLib | – | – | TC-LIB-011 | Draft |
         //| | REQ-LIB-012 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-012 | Draft |
+        //| | REQ-LIB-013 | high | REQ-SYN-012 | LanguageLib | – | – | TC-LIB-013 | Draft |
+        //| | REQ-LIB-014 | high | REQ-SYN-013 | LanguageLib | – | – | TC-LIB-014 | Draft |
+        //| | REQ-LIB-015 | high | REQ-SYN-014 | LanguageLib | – | – | TC-LIB-015 | Draft |
+        //| | REQ-LIB-016 | high | REQ-SYN-016 | LanguageLib | – | – | TC-LIB-016 | Draft |
+        //| | REQ-LIB-017 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-017 | Draft |
     }
 }

@@ -12,8 +12,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008 |
-        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013 |
+        //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
+        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022 |
         //|
         //| ## Requirements
         //|
@@ -251,6 +251,168 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-013:Parent:REQ-RDR-006' from 'REQ-SRD-013' to 'REQ-RDR-006';
         dependency 'REQ-SRD-013:Verified by:TC-SRD-013' from 'REQ-SRD-013' to 'TC-SRD-013';
+        requirement def <'REQ-SRD-014'> ReqSrd014 {
+            doc /* The StructureReader shall read each class derived from Attribute as an attribute definition with its name and line. */
+            attribute '@Title' = "Attribute definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class Light(Attribute)` at line 8.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-014:Parent:REQ-RDR-011' from 'REQ-SRD-014' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-014:Verified by:TC-SRD-014' from 'REQ-SRD-014' to 'TC-SRD-014';
+        requirement def <'REQ-SRD-015'> ReqSrd015 {
+            doc /* The StructureReader shall read each class derived from PortDef as a port definition with its Port[direction, T] members as features, in source order. */
+            attribute '@Title' = "Port definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `light: Port[Out, Light]` gives the feature light, out, type Light.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-015";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-015:Parent:REQ-RDR-011' from 'REQ-SRD-015' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-015:Verified by:TC-SRD-015' from 'REQ-SRD-015' to 'TC-SRD-015';
+        requirement def <'REQ-SRD-016'> ReqSrd016 {
+            doc /* The StructureReader shall read a member annotated with a port definition of the model as a port usage typed by it. */
+            attribute '@Title' = "Typed port usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `on_off_cmd_port: OnOffCmdPort` in User.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-016";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-016:Parent:REQ-RDR-011' from 'REQ-SRD-016' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-016:Verified by:TC-SRD-016' from 'REQ-SRD-016' to 'TC-SRD-016';
+        requirement def <'REQ-SRD-017'> ReqSrd017 {
+            doc /* The StructureReader shall read a member annotated Conjugate[P] for a port definition P of the model as a conjugated port usage typed by P. */
+            attribute '@Title' = "Conjugated port usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `light_port: Conjugate[LightPort]`.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-017";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-017:Parent:REQ-RDR-011' from 'REQ-SRD-017' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-017:Verified by:TC-SRD-017' from 'REQ-SRD-017' to 'TC-SRD-017';
+        requirement def <'REQ-SRD-018'> ReqSrd018 {
+            doc /* The StructureReader shall read each class derived from Part and nested in a part class as a part usage with its own members in source order. */
+            attribute '@Title' = "Nested part usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Nesting may be several levels deep. Example: `User` inside `Context`.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-018:Parent:REQ-RDR-011' from 'REQ-SRD-018' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-018:Verified by:TC-SRD-018' from 'REQ-SRD-018' to 'TC-SRD-018';
+        requirement def <'REQ-SRD-019'> ReqSrd019 {
+            doc /* The StructureReader shall read the assignment of connect(A.p, B.q) in a part class as an interface with its name, its two ends and its line. */
+            attribute '@Title' = "Interfaces";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An end is the name of a nested part and one of its ports. Example: ends User/on_off_cmd_port and Flashlight/on_off_cmd_port.";
+            attribute 'Parent' = "REQ-RDR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-019";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-019:Parent:REQ-RDR-011' from 'REQ-SRD-019' to 'REQ-RDR-011';
+        dependency 'REQ-SRD-019:Verified by:TC-SRD-019' from 'REQ-SRD-019' to 'TC-SRD-019';
+        requirement def <'REQ-SRD-020'> ReqSrd020 {
+            doc /* If an end of connect is not a port of a nested part of the same part class, then the StructureReader shall report an error naming the end and its line. */
+            attribute '@Title' = "Unknown interface end";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-020:Parent:REQ-RDR-006' from 'REQ-SRD-020' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-020:Verified by:TC-SRD-020' from 'REQ-SRD-020' to 'TC-SRD-020';
+        requirement def <'REQ-SRD-021'> ReqSrd021 {
+            doc /* If Conjugate is applied to a type that is not a port definition of the model, then the StructureReader shall report an error naming the type and its line. */
+            attribute '@Title' = "Conjugate of a non-port";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `Conjugate[float]`.";
+            attribute 'Parent' = "REQ-RDR-005";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-021";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-021:Parent:REQ-RDR-005' from 'REQ-SRD-021' to 'REQ-RDR-005';
+        dependency 'REQ-SRD-021:Verified by:TC-SRD-021' from 'REQ-SRD-021' to 'TC-SRD-021';
+        requirement def <'REQ-SRD-022'> ReqSrd022 {
+            doc /* If an attribute definition or a port definition has a member that is not a Port[direction, T] feature of a port definition, then the StructureReader shall report an error naming the member and its line. */
+            attribute '@Title' = "Unsupported member of a definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `x: float` in a PortDef class.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-022";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SRD-022:Parent:REQ-RDR-006' from 'REQ-SRD-022' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-022:Verified by:TC-SRD-022' from 'REQ-SRD-022' to 'TC-SRD-022';
         //| ## Assumptions
         //|
         //| none
@@ -271,5 +433,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-011 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-011 | Draft |
         //| | REQ-SRD-012 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-012 | Draft |
         //| | REQ-SRD-013 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-013 | Draft |
+        //| | REQ-SRD-014 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-014 | Draft |
+        //| | REQ-SRD-015 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-015 | Draft |
+        //| | REQ-SRD-016 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-016 | Draft |
+        //| | REQ-SRD-017 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-017 | Draft |
+        //| | REQ-SRD-018 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-018 | Draft |
+        //| | REQ-SRD-019 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-019 | Draft |
+        //| | REQ-SRD-020 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-020 | Draft |
+        //| | REQ-SRD-021 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-021 | Draft |
+        //| | REQ-SRD-022 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-022 | Draft |
     }
 }

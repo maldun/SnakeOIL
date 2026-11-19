@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005 |
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006 |
 
 ## Requirements
 
@@ -76,6 +76,19 @@
 - Status: Draft
 - History: –
 
+### REQ-WRT-006 – Port, attribute and nesting forms in SysML
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the additions of the structure model as SysML text accepted by the pilot.
+- Rationale: Flashlight structure half is accepted by the pilot (prototype test PRT-07).
+- Parent: REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-006
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
 ## Assumptions
 
 none
@@ -88,3 +101,4 @@ none
 | REQ-WRT-003 | high | REQ-REF-005 | Writer | – | – | TC-WRT-003 | Draft |
 | REQ-WRT-004 | high | REQ-RQT-002 | Writer | – | – | TC-WRT-004 | Draft |
 | REQ-WRT-005 | high | REQ-RQT-004 | Writer | – | – | TC-WRT-005 | Draft |
+| REQ-WRT-006 | high | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | Writer | – | – | TC-WRT-006 | Draft |

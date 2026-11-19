@@ -66,7 +66,9 @@ def member_line(part: PartDef, member: Member) -> str:
         return f"{INDENT * 2}{text};"
     if isinstance(member, PartUsage):
         return f"{INDENT * 2}part {name} : {sysml_type(member.type)};"
-    return f"{INDENT * 2}port {name} : {quote(port_definition_name(part, member))};"
+    if isinstance(member, PortDecl | SignaturePort):
+        return f"{INDENT * 2}port {name} : {quote(port_definition_name(part, member))};"
+    raise NotImplementedError(f"slice 4: {type(member).__name__} is not written yet")
 
 
 def part_definition(part: PartDef) -> list[str]:

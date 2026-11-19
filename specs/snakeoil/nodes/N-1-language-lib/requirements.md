@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011 |
+| 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017 |
 | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
 
 ## Requirements
@@ -168,6 +168,71 @@
 - Status: Draft
 - History: –
 
+### REQ-LIB-013 – Attribute base class
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the class Attribute as the base class of attribute definitions.
+- Rationale: Example: `class OnOffCmd(Attribute): ...`.
+- Parent: REQ-SYN-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-013
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-LIB-014 – Port definition base class
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the class PortDef as the base class of port definitions.
+- Rationale: Example: `class LightPort(PortDef)`.
+- Parent: REQ-SYN-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-014
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-LIB-015 – Conjugate marker
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the generic marker Conjugate[P] for annotations, so that the strict type check accepts it.
+- Rationale: `~P` is rejected by mypy in an annotation (owner decision 2026-11-19). Example: `light_port: Conjugate[LightPort]`.
+- Parent: REQ-SYN-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-015
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-LIB-016 – Connect function
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall provide the function connect(first, second) that takes two port references.
+- Rationale: Example: `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)` passes the strict type check.
+- Parent: REQ-SYN-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-016
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-LIB-017 – Port model type check
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary
+- Text: The LanguageLib shall let a model with port definitions, nested parts and interfaces pass the strict type check and the style check without findings.
+- Rationale: OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyio`.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-017
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
 ## Assumptions
 
 none
@@ -187,3 +252,8 @@ none
 | REQ-LIB-010 | high | REQ-SYN-008 | LanguageLib | – | – | TC-LIB-010 | Draft |
 | REQ-LIB-011 | high | REQ-SYN-011 | LanguageLib | – | – | TC-LIB-011 | Draft |
 | REQ-LIB-012 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-012 | Draft |
+| REQ-LIB-013 | high | REQ-SYN-012 | LanguageLib | – | – | TC-LIB-013 | Draft |
+| REQ-LIB-014 | high | REQ-SYN-013 | LanguageLib | – | – | TC-LIB-014 | Draft |
+| REQ-LIB-015 | high | REQ-SYN-014 | LanguageLib | – | – | TC-LIB-015 | Draft |
+| REQ-LIB-016 | high | REQ-SYN-016 | LanguageLib | – | – | TC-LIB-016 | Draft |
+| REQ-LIB-017 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-017 | Draft |

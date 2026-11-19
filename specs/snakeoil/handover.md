@@ -72,7 +72,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 **Needed for the goal**
 1. Verify slice 3 independently (fresh context).
 2. Rate plausibility of slices 2 and 3 (owner); then `req_plausibility.py --fingerprint --update` is done by the owner because `plausibility.yaml` is protected.
-3. Plan and build slice 4: state machines, transitions, guards, entry/exit, the Snake model (G-MVP.SNAKE). Requirements REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006, OC-4 exist at system level; node requirements for N-2.3 (behavior-reader) and N-3.3 (behavior-writer) are not written.
+3. Slice 4 (Flashlight structure) is planned (design sheet `slice4-design.md`, requirements, scenarios, red tests staged in the session scratchpad `stage/a10`, `install-a10.sh` for the owner); then slice 5 (Flashlight actions), then slice 6 (Snake: states, transitions, guards, G-MVP.SNAKE). The six further OMG examples are the subgoal G-MVP.CORPUS (agreement pending). Original item 3 text: Plan and build slice 4: state machines, transitions, guards, entry/exit, the Snake model (G-MVP.SNAKE). Requirements REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006, OC-4 exist at system level; node requirements for N-2.3 (behavior-reader) and N-3.3 (behavior-writer) are not written.
 4. G-MVP exit criterion: compile the OMG Flashlight example and six more. This needs reading real SysML-heavy examples as models in our language (a hand-written `.pyio` version per example, kept in `third_party/`), and probably more constructs than slices 1 to 3 cover. Plan it as its own slice; REQ-REF-003, REQ-REF-004 are the requirements.
 5. Review gates still open: commit phase (merge `goal/mvp.core` into `goal/mvp`, then `main`, tag a version) and later deploy/validate; the owner merges.
 

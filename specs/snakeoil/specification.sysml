@@ -13,7 +13,7 @@ package Spec_snakeoil {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
-        //| | 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009 |
+        //| | 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009, REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 |
         //| | 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
         //| | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
@@ -22,6 +22,7 @@ package Spec_snakeoil {
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
+        //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //|
         //| ## Requirements
         //|
@@ -237,6 +238,106 @@ package Spec_snakeoil {
         }
         dependency 'REQ-SYN-011:Parent:FR-4' from 'REQ-SYN-011' to 'FR-4';
         dependency 'REQ-SYN-011:Verified by:TC-SYN-011' from 'REQ-SYN-011' to 'TC-SYN-011';
+        requirement def <'REQ-SYN-012'> ReqSyn012 {
+            doc /* The SnakeOILSystem shall accept a class derived from Attribute as the definition of an attribute type. */
+            attribute '@Title' = "Attribute definition class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Language forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `attribute def OnOffCmd;`. Example: `class OnOffCmd(Attribute): ...`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-014, TC-LIB-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SYN-012:Parent:FR-3' from 'REQ-SYN-012' to 'FR-3';
+        dependency 'REQ-SYN-012:Parent:HR-001' from 'REQ-SYN-012' to 'HR-001';
+        dependency 'REQ-SYN-012:Verified by:TC-SRD-014' from 'REQ-SYN-012' to 'TC-SRD-014';
+        dependency 'REQ-SYN-012:Verified by:TC-LIB-013' from 'REQ-SYN-012' to 'TC-LIB-013';
+        requirement def <'REQ-SYN-013'> ReqSyn013 {
+            doc /* The SnakeOILSystem shall accept a class derived from PortDef, with Port[direction, T] members, as the definition of a port. */
+            attribute '@Title' = "Port definition class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Language forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `port def OnOffCmdPort { out onOffCmd : OnOffCmd; }`. Example: `on_off_cmd: Port[Out, OnOffCmd]` in a PortDef class.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-015, TC-LIB-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SYN-013:Parent:FR-3' from 'REQ-SYN-013' to 'FR-3';
+        dependency 'REQ-SYN-013:Parent:HR-001' from 'REQ-SYN-013' to 'HR-001';
+        dependency 'REQ-SYN-013:Verified by:TC-SRD-015' from 'REQ-SYN-013' to 'TC-SRD-015';
+        dependency 'REQ-SYN-013:Verified by:TC-LIB-014' from 'REQ-SYN-013' to 'TC-LIB-014';
+        requirement def <'REQ-SYN-014'> ReqSyn014 {
+            doc /* The SnakeOILSystem shall accept a member annotated with a port definition, or with Conjugate[P] for a port definition P, as a port. */
+            attribute '@Title' = "Typed and conjugated ports";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Language forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "SysML writes the opposite side of a port as `~P`; a type checker rejects `~P` in an annotation, so the marker is `Conjugate[P]` (owner decision 2026-11-19). Example: `light_port: Conjugate[LightPort]`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-016, TC-SRD-017, TC-LIB-015";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SYN-014:Parent:FR-3' from 'REQ-SYN-014' to 'FR-3';
+        dependency 'REQ-SYN-014:Parent:HR-001' from 'REQ-SYN-014' to 'HR-001';
+        dependency 'REQ-SYN-014:Verified by:TC-SRD-016' from 'REQ-SYN-014' to 'TC-SRD-016';
+        dependency 'REQ-SYN-014:Verified by:TC-SRD-017' from 'REQ-SYN-014' to 'TC-SRD-017';
+        dependency 'REQ-SYN-014:Verified by:TC-LIB-015' from 'REQ-SYN-014' to 'TC-LIB-015';
+        requirement def <'REQ-SYN-015'> ReqSyn015 {
+            doc /* The SnakeOILSystem shall accept a class derived from Part and nested in a part class as a part usage with its own members. */
+            attribute '@Title' = "Nested part usage";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Language forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `part user { ... }` without a part definition (owner decision 2026-11-19). Example: `class User(Part)` inside `class Context(Part)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SYN-015:Parent:FR-3' from 'REQ-SYN-015' to 'FR-3';
+        dependency 'REQ-SYN-015:Parent:HR-001' from 'REQ-SYN-015' to 'HR-001';
+        dependency 'REQ-SYN-015:Verified by:TC-SRD-018' from 'REQ-SYN-015' to 'TC-SRD-018';
+        requirement def <'REQ-SYN-016'> ReqSyn016 {
+            doc /* The SnakeOILSystem shall accept an assignment of connect(first, second) in a part class as an interface between two ports of its nested parts. */
+            attribute '@Title' = "Interface between ports";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Language forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort`. Example: `user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-019, TC-LIB-016";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-SYN-016:Parent:FR-3' from 'REQ-SYN-016' to 'FR-3';
+        dependency 'REQ-SYN-016:Parent:HR-001' from 'REQ-SYN-016' to 'HR-001';
+        dependency 'REQ-SYN-016:Verified by:TC-SRD-019' from 'REQ-SYN-016' to 'TC-SRD-019';
+        dependency 'REQ-SYN-016:Verified by:TC-LIB-016' from 'REQ-SYN-016' to 'TC-LIB-016';
         requirement def <'REQ-STR-001'> ReqStr001 {
             doc /* When a model is translated, the SnakeOILSystem shall write one SysML package named after the model module. */
             attribute '@Title' = "SysML package";
@@ -417,6 +518,101 @@ package Spec_snakeoil {
         }
         dependency 'REQ-STR-010:Parent:FR-3' from 'REQ-STR-010' to 'FR-3';
         dependency 'REQ-STR-010:Verified by:TC-STR-010' from 'REQ-STR-010' to 'TC-STR-010';
+        requirement def <'REQ-STR-011'> ReqStr011 {
+            doc /* The SnakeOILSystem shall write each class derived from Attribute as a SysML attribute definition of the same name. */
+            attribute '@Title' = "Attribute definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure definitions and nesting";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class Light(Attribute)` gives `attribute def Light;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-017, TC-TRN-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-STR-011:Parent:FR-3' from 'REQ-STR-011' to 'FR-3';
+        dependency 'REQ-STR-011:Verified by:TC-SWR-017' from 'REQ-STR-011' to 'TC-SWR-017';
+        dependency 'REQ-STR-011:Verified by:TC-TRN-004' from 'REQ-STR-011' to 'TC-TRN-004';
+        requirement def <'REQ-STR-012'> ReqStr012 {
+            doc /* The SnakeOILSystem shall write each class derived from PortDef as a SysML port definition with one directed feature per member. */
+            attribute '@Title' = "Port definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure definitions and nesting";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class LightPort(PortDef)` with `light: Port[Out, Light]` gives `port def LightPort { out light : Light; }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-018, TC-TRN-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-STR-012:Parent:FR-3' from 'REQ-STR-012' to 'FR-3';
+        dependency 'REQ-STR-012:Verified by:TC-SWR-018' from 'REQ-STR-012' to 'TC-SWR-018';
+        dependency 'REQ-STR-012:Verified by:TC-TRN-004' from 'REQ-STR-012' to 'TC-TRN-004';
+        requirement def <'REQ-STR-013'> ReqStr013 {
+            doc /* The SnakeOILSystem shall write a port typed by a port definition as a port usage, with a tilde before the type if it is conjugated. */
+            attribute '@Title' = "Typed and conjugated ports";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure definitions and nesting";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `port lightPort : LightPort;` and `port lightPort : ~LightPort;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-019, TC-TRN-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-STR-013:Parent:FR-3' from 'REQ-STR-013' to 'FR-3';
+        dependency 'REQ-STR-013:Verified by:TC-SWR-019' from 'REQ-STR-013' to 'TC-SWR-019';
+        dependency 'REQ-STR-013:Verified by:TC-TRN-004' from 'REQ-STR-013' to 'TC-TRN-004';
+        requirement def <'REQ-STR-014'> ReqStr014 {
+            doc /* The SnakeOILSystem shall write each nested part class as a SysML part usage with its members inside it. */
+            attribute '@Title' = "Nested part usages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure definitions and nesting";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class User(Part)` in `Context` gives `part user { port onOffCmdPort : OnOffCmdPort; }` in `part def Context`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-020, TC-TRN-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-STR-014:Parent:FR-3' from 'REQ-STR-014' to 'FR-3';
+        dependency 'REQ-STR-014:Verified by:TC-SWR-020' from 'REQ-STR-014' to 'TC-SWR-020';
+        dependency 'REQ-STR-014:Verified by:TC-TRN-004' from 'REQ-STR-014' to 'TC-TRN-004';
+        requirement def <'REQ-STR-015'> ReqStr015 {
+            doc /* The SnakeOILSystem shall write each connect assignment as a SysML interface between its two ports. */
+            attribute '@Title' = "Interfaces";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure definitions and nesting";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-021, TC-TRN-004";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 4 draft, 2026-11-19";
+        }
+        dependency 'REQ-STR-015:Parent:FR-3' from 'REQ-STR-015' to 'FR-3';
+        dependency 'REQ-STR-015:Verified by:TC-SWR-021' from 'REQ-STR-015' to 'TC-SWR-021';
+        dependency 'REQ-STR-015:Verified by:TC-TRN-004' from 'REQ-STR-015' to 'TC-TRN-004';
         requirement def <'REQ-RQT-001'> ReqRqt001 {
             doc /* The SnakeOILSystem shall write each class decorated as Requirement as a SysML requirement definition with the given subject. */
             attribute '@Title' = "Requirement definitions";
@@ -973,6 +1169,11 @@ package Spec_snakeoil {
         //| | REQ-SYN-009 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-009 | Draft |
         //| | REQ-SYN-010 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-010 | Draft |
         //| | REQ-SYN-011 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-011 | Draft |
+        //| | REQ-SYN-012 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-014, TC-LIB-013 | Draft |
+        //| | REQ-SYN-013 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-015, TC-LIB-014 | Draft |
+        //| | REQ-SYN-014 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-016, TC-SRD-017, TC-LIB-015 | Draft |
+        //| | REQ-SYN-015 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-018 | Draft |
+        //| | REQ-SYN-016 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-019, TC-LIB-016 | Draft |
         //| | REQ-STR-001 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-001 | Draft |
         //| | REQ-STR-002 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-002 | Draft |
         //| | REQ-STR-003 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-003 | Draft |
@@ -983,6 +1184,11 @@ package Spec_snakeoil {
         //| | REQ-STR-008 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-008 | Draft |
         //| | REQ-STR-009 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-009 | Draft |
         //| | REQ-STR-010 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-010 | Draft |
+        //| | REQ-STR-011 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-017, TC-TRN-004 | Draft |
+        //| | REQ-STR-012 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-018, TC-TRN-004 | Draft |
+        //| | REQ-STR-013 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-019, TC-TRN-004 | Draft |
+        //| | REQ-STR-014 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-020, TC-TRN-004 | Draft |
+        //| | REQ-STR-015 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-021, TC-TRN-004 | Draft |
         //| | REQ-RQT-001 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-001 | Draft |
         //| | REQ-RQT-002 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-002 | Draft |
         //| | REQ-RQT-003 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-003 | Draft |
@@ -3155,6 +3361,256 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-LIB-013'> TcLib013 {
+            // style: row
+            attribute 'c1' = "TC-LIB-013";
+            attribute 'c2' = "REQ-LIB-013";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class derived from Attribute is a valid class";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-014'> TcLib014 {
+            // style: row
+            attribute 'c1' = "TC-LIB-014";
+            attribute 'c2' = "REQ-LIB-014";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class derived from PortDef with a Port member is a valid class";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-015'> TcLib015 {
+            // style: row
+            attribute 'c1' = "TC-LIB-015";
+            attribute 'c2' = "REQ-LIB-015";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an annotation Conjugate[P] passes strict mypy";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-016'> TcLib016 {
+            // style: row
+            attribute 'c1' = "TC-LIB-016";
+            attribute 'c2' = "REQ-LIB-016";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "connect(first, second) passes strict mypy and can be assigned";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-017'> TcLib017 {
+            // style: row
+            attribute 'c1' = "TC-LIB-017";
+            attribute 'c2' = "REQ-LIB-017";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the lamp example passes strict mypy and the style check";
+            attribute 'c6' = "no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-014'> TcSrd014 {
+            // style: row
+            attribute 'c1' = "TC-SRD-014";
+            attribute 'c2' = "REQ-SRD-014";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`class Beam(Attribute)` at line 4";
+            attribute 'c6' = "one attribute definition, name Beam, line 4";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-015'> TcSrd015 {
+            // style: row
+            attribute 'c1' = "TC-SRD-015";
+            attribute 'c2' = "REQ-SRD-015";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a PortDef class with two Port members";
+            attribute 'c6' = "two features in source order with direction and type";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-016'> TcSrd016 {
+            // style: row
+            attribute 'c1' = "TC-SRD-016";
+            attribute 'c2' = "REQ-SRD-016";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part member annotated with a port definition";
+            attribute 'c6' = "a port usage typed by it, not conjugated";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-017'> TcSrd017 {
+            // style: row
+            attribute 'c1' = "TC-SRD-017";
+            attribute 'c2' = "REQ-SRD-017";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part member annotated Conjugate[P]";
+            attribute 'c6' = "a port usage typed by P, conjugated";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-018'> TcSrd018 {
+            // style: row
+            attribute 'c1' = "TC-SRD-018";
+            attribute 'c2' = "REQ-SRD-018";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part class with two nested part classes, one nested again";
+            attribute 'c6' = "nested usages with members in source order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-019'> TcSrd019 {
+            // style: row
+            attribute 'c1' = "TC-SRD-019";
+            attribute 'c2' = "REQ-SRD-019";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`connect(Person.signal_port, Lamp.signal_port)` in a part class";
+            attribute 'c6' = "an interface with name, two ends, line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-020'> TcSrd020 {
+            // style: row
+            attribute 'c1' = "TC-SRD-020";
+            attribute 'c2' = "REQ-SRD-020";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "connect with an end that is no port of a nested part";
+            attribute 'c6' = "error naming the end and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-021'> TcSrd021 {
+            // style: row
+            attribute 'c1' = "TC-SRD-021";
+            attribute 'c2' = "REQ-SRD-021";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Conjugate[float] and Conjugate[Room]";
+            attribute 'c6' = "one error each, naming the type";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-022'> TcSrd022 {
+            // style: row
+            attribute 'c1' = "TC-SRD-022";
+            attribute 'c2' = "REQ-SRD-022";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an attribute definition with a member; a port definition with a non-port member";
+            attribute 'c6' = "one error each, naming the member";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-011'> TcRdr011 {
+            // style: row
+            attribute 'c1' = "TC-RDR-011";
+            attribute 'c2' = "REQ-RDR-011";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the lamp example read as a whole";
+            attribute 'c6' = "two attribute definitions, two port definitions, one part with three nested usages and one interface";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-017'> TcSwr017 {
+            // style: row
+            attribute 'c1' = "TC-SWR-017";
+            attribute 'c2' = "REQ-SWR-016";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an attribute definition Beam";
+            attribute 'c6' = "`attribute def Beam;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-018'> TcSwr018 {
+            // style: row
+            attribute 'c1' = "TC-SWR-018";
+            attribute 'c2' = "REQ-SWR-017";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a port definition with an out and an in feature";
+            attribute 'c6' = "`port def` block with both features typed";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-019'> TcSwr019 {
+            // style: row
+            attribute 'c1' = "TC-SWR-019";
+            attribute 'c2' = "REQ-SWR-018";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a typed port usage and a conjugated one";
+            attribute 'c6' = "`port p : T;` and `port p : ~T;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-020'> TcSwr020 {
+            // style: row
+            attribute 'c1' = "TC-SWR-020";
+            attribute 'c2' = "REQ-SWR-019";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a nested part ReflectingSource with one port, nested twice";
+            attribute 'c6' = "`part reflectingSource {` with the members one step deeper";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-021'> TcSwr021 {
+            // style: row
+            attribute 'c1' = "TC-SWR-021";
+            attribute 'c2' = "REQ-SWR-020";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "one interface";
+            attribute 'c6' = "`interface personToLamp connect person.signalPort to lamp.signalPort;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-022'> TcSwr022 {
+            // style: row
+            attribute 'c1' = "TC-SWR-022";
+            attribute 'c2' = "REQ-SWR-021";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with a part first in the source and attribute and port definitions after it";
+            attribute 'c6' = "definitions written before the part";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-006'> TcWrt006 {
+            // style: row
+            attribute 'c1' = "TC-WRT-006";
+            attribute 'c2' = "REQ-WRT-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure model of the lamp example (stand-in)";
+            attribute 'c6' = "the text equals the golden text of TC-TRN-004";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-004'> TcTrn004 {
+            // style: row
+            attribute 'c1' = "TC-TRN-004";
+            attribute 'c2' = "REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate `examples/lamp_structure.pyio`";
+            attribute 'c6' = "exit 0 and the text of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'SMOKE-TRN-002'> SmokeTrn002 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-002";
+            attribute 'c2' = "REQ-WRT-006";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated lamp example checked by the real pilot";
+            attribute 'c6' = "ACCEPTED";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'TC-REF-004'> TcRef004 {
+            // style: row
+            attribute 'c1' = "TC-REF-004";
+            attribute 'c2' = "REQ-REF-004";
+            attribute 'c3' = "large";
+            attribute 'c4' = "4";
+            attribute 'c5' = "the Flashlight port from third_party/ (skipped if it is not fetched), structure half";
+            attribute 'c6' = "ACCEPTED";
+            attribute 'c7' = "verdict (stage 4)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -4623,9 +5079,265 @@ package Spec_snakeoil {
             attribute 'Given' = "the example requirements";
             attribute 'When' = "they are written";
             attribute 'Then' = "there is one warning for each of REQ-T-001 and REQ-T-002";
-            // blank-after: 0
             // derived
             objective { verify 'REQ-WRT-005'; }
+        }
+        verification def <'TC-LIB-013#scenario'> TcLib013Scenario {
+            attribute '@Title' = "A class derived from Attribute is valid";
+            attribute 'Verifies' = "REQ-LIB-013";
+            attribute 'Given' = "`class Request(Attribute): ...` in a module that imports Attribute from snakeoil";
+            attribute 'When' = "the module is imported";
+            attribute 'Then' = "the class exists and is a subclass of Attribute";
+            // derived
+            objective { verify 'REQ-LIB-013'; }
+        }
+        verification def <'TC-LIB-014#scenario'> TcLib014Scenario {
+            attribute '@Title' = "A class derived from PortDef is valid";
+            attribute 'Verifies' = "REQ-LIB-014";
+            attribute 'Given' = "`class RequestPort(PortDef)` with the member `request: Port[Out, Request]`";
+            attribute 'When' = "the module is imported";
+            attribute 'Then' = "the class exists and is a subclass of PortDef";
+            // derived
+            objective { verify 'REQ-LIB-014'; }
+        }
+        verification def <'TC-LIB-015#scenario'> TcLib015Scenario {
+            attribute '@Title' = "Conjugate[P] passes strict mypy";
+            attribute 'Verifies' = "REQ-LIB-015";
+            attribute 'Given' = "a part class with the member `request_port: Conjugate[RequestPort]` in a file";
+            attribute 'When' = "strict mypy is run on the file";
+            attribute 'Then' = "it reports no findings";
+            // derived
+            objective { verify 'REQ-LIB-015'; }
+        }
+        verification def <'TC-LIB-016#scenario'> TcLib016Scenario {
+            attribute '@Title' = "connect passes strict mypy";
+            attribute 'Verifies' = "REQ-LIB-016";
+            attribute 'Given' = "a part class with two nested parts and `person_to_lamp = connect(Person.request_port, Lamp.request_port)`";
+            attribute 'When' = "strict mypy is run on the file";
+            attribute 'Then' = "it reports no findings, and `connect` returns without error when called with two values";
+            // derived
+            objective { verify 'REQ-LIB-016'; }
+        }
+        verification def <'TC-LIB-017#scenario'> TcLib017Scenario {
+            attribute '@Title' = "The lamp example passes strict mypy and the style check";
+            attribute 'Verifies' = "REQ-LIB-017";
+            attribute 'Given' = "the example `examples/lamp_structure.pyio` copied to a .py file";
+            attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
+            attribute 'Then' = "both report no findings";
+            // derived
+            objective { verify 'REQ-LIB-017'; }
+        }
+        verification def <'TC-SRD-014#scenario'> TcSrd014Scenario {
+            attribute '@Title' = "An attribute definition is read";
+            attribute 'Verifies' = "REQ-SRD-014";
+            attribute 'Given' = "a file with `class Beam(Attribute): ...` at line 4";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the model has one attribute definition Beam at line 4 and no problem";
+            // derived
+            objective { verify 'REQ-SRD-014'; }
+        }
+        verification def <'TC-SRD-015#scenario'> TcSrd015Scenario {
+            attribute '@Title' = "A port definition with two features";
+            attribute 'Verifies' = "REQ-SRD-015";
+            attribute 'Given' = "a file with `class DrivePort(PortDef)` having `speed: Port[In, float]` and `state: Port[Out, str]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the model has one port definition DrivePort with the features (speed, in, float) and (state, out, str) in this order";
+            // derived
+            objective { verify 'REQ-SRD-015'; }
+        }
+        verification def <'TC-SRD-016#scenario'> TcSrd016Scenario {
+            attribute '@Title' = "A typed port usage";
+            attribute 'Verifies' = "REQ-SRD-016";
+            attribute 'Given' = "a port definition RequestPort and a part Person with the member `request_port: RequestPort`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Person has the port usage request_port typed RequestPort, not conjugated";
+            // derived
+            objective { verify 'REQ-SRD-016'; }
+        }
+        verification def <'TC-SRD-017#scenario'> TcSrd017Scenario {
+            attribute '@Title' = "A conjugated port usage";
+            attribute 'Verifies' = "REQ-SRD-017";
+            attribute 'Given' = "the same with the member `request_port: Conjugate[RequestPort]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the member is a port usage typed RequestPort, conjugated";
+            // derived
+            objective { verify 'REQ-SRD-017'; }
+        }
+        verification def <'TC-SRD-018#scenario'> TcSrd018Scenario {
+            attribute '@Title' = "Nested part usages";
+            attribute 'Verifies' = "REQ-SRD-018";
+            attribute 'Given' = "a part Room with nested parts Person and Lamp, and Lamp with a nested part Bulb";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Room has the usages person and lamp in this order, lamp has the usage bulb, each with its own members, and Room is the only part definition";
+            // derived
+            objective { verify 'REQ-SRD-018'; }
+        }
+        verification def <'TC-SRD-019#scenario'> TcSrd019Scenario {
+            attribute '@Title' = "An interface";
+            attribute 'Verifies' = "REQ-SRD-019";
+            attribute 'Given' = "Room with the nested parts Person and Lamp (each with a port request_port) and `person_to_lamp = connect(Person.request_port, Lamp.request_port)` at line 15";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Room has an interface person_to_lamp with the ends (Person, request_port) and (Lamp, request_port) at line 15";
+            // derived
+            objective { verify 'REQ-SRD-019'; }
+        }
+        verification def <'TC-SRD-020#scenario'> TcSrd020Scenario {
+            attribute '@Title' = "An unknown interface end is an error";
+            attribute 'Verifies' = "REQ-SRD-020";
+            attribute 'Given' = "the same Room with `connect(Person.nothing, Lamp.request_port)` at line 15";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names `Person.nothing` at line 15, and Room has no interface";
+            // derived
+            objective { verify 'REQ-SRD-020'; }
+        }
+        verification def <'TC-SRD-021#scenario'> TcSrd021Scenario {
+            attribute '@Title' = "Conjugate of a non-port is an error";
+            attribute 'Verifies' = "REQ-SRD-021";
+            attribute 'Given' = "a part with `a: Conjugate[float]` at line 8 and `b: Conjugate[Room]` (a part) at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two errors name float and Room at lines 8 and 9";
+            // derived
+            objective { verify 'REQ-SRD-021'; }
+        }
+        verification def <'TC-SRD-022#scenario'> TcSrd022Scenario {
+            attribute '@Title' = "Unsupported member of a definition is an error";
+            attribute 'Verifies' = "REQ-SRD-022";
+            attribute 'Given' = "an Attribute class with `x: float` at line 5 and a PortDef class with `y: float` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two errors name x at line 5 and y at line 9";
+            // derived
+            objective { verify 'REQ-SRD-022'; }
+        }
+        verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
+            attribute '@Title' = "The lamp example is read as a whole";
+            attribute 'Verifies' = "REQ-RDR-011";
+            attribute 'Given' = "the example `examples/lamp_structure.pyio`";
+            attribute 'When' = "read_model is run on it";
+            attribute 'Then' = "two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem";
+            // derived
+            objective { verify 'REQ-RDR-011'; }
+        }
+        verification def <'TC-SWR-017#scenario'> TcSwr017Scenario {
+            attribute '@Title' = "Attribute definition";
+            attribute 'Verifies' = "REQ-SWR-016";
+            attribute 'Given' = "an attribute definition Glow";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `attribute def Glow;`";
+            // derived
+            objective { verify 'REQ-SWR-016'; }
+        }
+        verification def <'TC-SWR-018#scenario'> TcSwr018Scenario {
+            attribute '@Title' = "Port definition with features";
+            attribute 'Verifies' = "REQ-SWR-017";
+            attribute 'Given' = "a port definition DrivePort with the features (speed, in, float) and (state, out, str)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `port def DrivePort {` with `in speed : Real;` and `out state : String;` and `}`";
+            // derived
+            objective { verify 'REQ-SWR-017'; }
+        }
+        verification def <'TC-SWR-019#scenario'> TcSwr019Scenario {
+            attribute '@Title' = "Typed and conjugated port usages";
+            attribute 'Verifies' = "REQ-SWR-018";
+            attribute 'Given' = "a part with the port usage request_port typed RequestPort and one conjugated";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `port requestPort : RequestPort;` and `port requestPort : ~RequestPort;` inside the part";
+            // derived
+            objective { verify 'REQ-SWR-018'; }
+        }
+        verification def <'TC-SWR-020#scenario'> TcSwr020Scenario {
+            attribute '@Title' = "Nested part usages";
+            attribute 'Verifies' = "REQ-SWR-019";
+            attribute 'Given' = "a part Room with the nested part ReflectingSource (one conjugated port glow_port of type GlowPort) and in it a nested part Spot (one attribute size of type float)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part reflectingSource {` one step deeper than `part def Room {`, its port line `port glowPort : ~GlowPort;`, then `part spot {` with `attribute size : Real;` one step deeper again, each closed with `}`";
+            // derived
+            objective { verify 'REQ-SWR-019'; }
+        }
+        verification def <'TC-SWR-021#scenario'> TcSwr021Scenario {
+            attribute '@Title' = "Interface";
+            attribute 'Verifies' = "REQ-SWR-020";
+            attribute 'Given' = "an interface person_to_lamp with the ends (Person, request_port) and (Lamp, request_port)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `interface personToLamp connect person.requestPort to lamp.requestPort;`";
+            // derived
+            objective { verify 'REQ-SWR-020'; }
+        }
+        verification def <'TC-SWR-022#scenario'> TcSwr022Scenario {
+            attribute '@Title' = "Order of definitions";
+            attribute 'Verifies' = "REQ-SWR-021";
+            attribute 'Given' = "a model whose source has the part Room first and then the attribute definition Request and the port definition RequestPort";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `attribute def Request;` before `port def RequestPort` before `part def Room`";
+            // derived
+            objective { verify 'REQ-SWR-021'; }
+        }
+        verification def <'TC-WRT-006#scenario'> TcWrt006Scenario {
+            attribute '@Title' = "The lamp example is written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-006";
+            attribute 'Given' = "the structure model of the lamp example (built by hand as a stand-in for the reader)";
+            attribute 'When' = "write_structure is run";
+            attribute 'Then' = "the text equals the text of TC-TRN-004 byte for byte";
+            // derived
+            objective { verify 'REQ-WRT-006'; }
+        }
+        verification def <'TC-TRN-004#scenario'> TcTrn004Scenario {
+            attribute '@Title' = "The lamp example is translated";
+            attribute 'Verifies' = "REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015";
+            attribute 'Given' = "`examples/lamp_structure.pyio`";
+            attribute 'When' = "`translate` is run on it";
+            attribute 'Then' = "the exit code is 0 and the output is exactly:";
+            //| ```
+            //| package LampStructure {
+            //|     private import ScalarValues::*;
+            //|
+            //|     attribute def Request;
+            //|
+            //|     attribute def Glow;
+            //|
+            //|     port def RequestPort {
+            //|         out request : Request;
+            //|     }
+            //|
+            //|     port def GlowPort {
+            //|         out glow : Glow;
+            //|     }
+            //|
+            //|     part def Room {
+            //|         part person {
+            //|             port requestPort : RequestPort;
+            //|         }
+            //|         part lamp {
+            //|             port requestPort : ~RequestPort;
+            //|             port glowPort : GlowPort;
+            //|         }
+            //|         part wall {
+            //|             port glowPort : ~GlowPort;
+            //|         }
+            //|         interface personToLamp connect person.requestPort to lamp.requestPort;
+            //|     }
+            //| }
+            //| ```
+            // derived
+            objective { verify 'REQ-STR-011'; verify 'REQ-STR-012'; verify 'REQ-STR-013'; verify 'REQ-STR-014'; verify 'REQ-STR-015'; }
+        }
+        verification def <'SMOKE-TRN-002#scenario'> SmokeTrn002Scenario {
+            attribute '@Title' = "The pilot accepts the translated lamp example";
+            attribute 'Verifies' = "REQ-WRT-006";
+            attribute 'Given' = "the output of TC-TRN-004 written to a file";
+            attribute 'When' = "the real pilot checks it (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED";
+            // derived
+            objective { verify 'REQ-WRT-006'; }
+        }
+        verification def <'TC-REF-004#scenario'> TcRef004Scenario {
+            attribute '@Title' = "The Flashlight structure half is accepted";
+            attribute 'Verifies' = "REQ-REF-004";
+            attribute 'Given' = "the port of the OMG Flashlight example in `third_party/omg-examples/` (not committed; the check is skipped if it is absent), structure half";
+            attribute 'When' = "it is translated and the result is checked by the pilot";
+            attribute 'Then' = "the verdict is ACCEPTED, and the deviations D-1 to D-3 of `slice4-design.md` are the only differences in structure";
+            // blank-after: 0
+            // derived
+            objective { verify 'REQ-REF-004'; }
         }
     }
     // file: top-level-spec.md

@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
 
 ## Requirements
@@ -168,6 +168,19 @@
 - Status: Draft
 - History: –
 
+### REQ-RDR-011 – Port, attribute and nesting forms in the model
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall hand attribute definitions, port definitions, conjugated and typed port usages, nested part usages and interfaces to the Writer in the structure model.
+- Rationale: IF-002 is extended by amendment A-10 (slice 4); the additions keep the old fields.
+- Parent: REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-011
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
 ## Assumptions
 
 none
@@ -186,4 +199,5 @@ none
 | REQ-RDR-008 | high | REQ-SYN-004 | Reader | – | – | TC-RDR-008 | Draft |
 | REQ-RDR-009 | high | REQ-DGN-003 | Reader | – | – | TC-RDR-009 | Draft |
 | REQ-RDR-010 | high | REQ-DGN-001 | Reader | – | – | TC-RDR-010 | Draft |
+| REQ-RDR-011 | high | REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 | Reader | – | – | TC-RDR-011 | Draft |
 | IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |

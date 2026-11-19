@@ -154,6 +154,31 @@
 | TC-SYN-011 | REQ-SYN-011 | component | 1 | always(p) gives the marker and p | as in the scenario | exact (stage 1) |
 | TC-WRT-004 | REQ-WRT-004 | unit | 1 | structure and requirements of the example equal the golden file | as in the scenario | exact (stage 1) |
 | TC-WRT-005 | REQ-WRT-005 | unit | 1 | the example gives two warnings, one per requirement with prose | as in the scenario | exact (stage 1) |
+| TC-LIB-013 | REQ-LIB-013 | unit | 1 | a class derived from Attribute is a valid class | as in the scenario | exact (stage 1) |
+| TC-LIB-014 | REQ-LIB-014 | unit | 1 | a class derived from PortDef with a Port member is a valid class | as in the scenario | exact (stage 1) |
+| TC-LIB-015 | REQ-LIB-015 | component | 1 | an annotation Conjugate[P] passes strict mypy | as in the scenario | exact (stage 1) |
+| TC-LIB-016 | REQ-LIB-016 | component | 1 | connect(first, second) passes strict mypy and can be assigned | as in the scenario | exact (stage 1) |
+| TC-LIB-017 | REQ-LIB-017 | component | 1 | the lamp example passes strict mypy and the style check | no findings | exact (stage 1) |
+| TC-SRD-014 | REQ-SRD-014 | unit | 1 | `class Beam(Attribute)` at line 4 | one attribute definition, name Beam, line 4 | exact (stage 1) |
+| TC-SRD-015 | REQ-SRD-015 | unit | 1 | a PortDef class with two Port members | two features in source order with direction and type | exact (stage 1) |
+| TC-SRD-016 | REQ-SRD-016 | unit | 1 | a part member annotated with a port definition | a port usage typed by it, not conjugated | exact (stage 1) |
+| TC-SRD-017 | REQ-SRD-017 | unit | 1 | a part member annotated Conjugate[P] | a port usage typed by P, conjugated | exact (stage 1) |
+| TC-SRD-018 | REQ-SRD-018 | unit | 1 | a part class with two nested part classes, one nested again | nested usages with members in source order | exact (stage 1) |
+| TC-SRD-019 | REQ-SRD-019 | unit | 1 | `connect(Person.signal_port, Lamp.signal_port)` in a part class | an interface with name, two ends, line | exact (stage 1) |
+| TC-SRD-020 | REQ-SRD-020 | unit | 1 | connect with an end that is no port of a nested part | error naming the end and its line | exact (stage 1) |
+| TC-SRD-021 | REQ-SRD-021 | unit | 1 | Conjugate[float] and Conjugate[Room] | one error each, naming the type | exact (stage 1) |
+| TC-SRD-022 | REQ-SRD-022 | unit | 1 | an attribute definition with a member; a port definition with a non-port member | one error each, naming the member | exact (stage 1) |
+| TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
+| TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
+| TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
+| TC-SWR-019 | REQ-SWR-018 | unit | 1 | a typed port usage and a conjugated one | `port p : T;` and `port p : ~T;` | exact (stage 1) |
+| TC-SWR-020 | REQ-SWR-019 | unit | 1 | a nested part ReflectingSource with one port, nested twice | `part reflectingSource {` with the members one step deeper | exact (stage 1) |
+| TC-SWR-021 | REQ-SWR-020 | unit | 1 | one interface | `interface personToLamp connect person.signalPort to lamp.signalPort;` | exact (stage 1) |
+| TC-SWR-022 | REQ-SWR-021 | unit | 1 | a model with a part first in the source and attribute and port definitions after it | definitions written before the part | exact (stage 1) |
+| TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
+| TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
+| SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
+| TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight port from third_party/ (skipped if it is not fetched), structure half | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -1093,3 +1118,184 @@ none in slice 1 (no performance bound; HR decision).
 - Given: the example requirements
 - When: they are written
 - Then: there is one warning for each of REQ-T-001 and REQ-T-002
+
+### TC-LIB-013 – A class derived from Attribute is valid
+- Verifies: REQ-LIB-013
+- Given: `class Request(Attribute): ...` in a module that imports Attribute from snakeoil
+- When: the module is imported
+- Then: the class exists and is a subclass of Attribute
+
+### TC-LIB-014 – A class derived from PortDef is valid
+- Verifies: REQ-LIB-014
+- Given: `class RequestPort(PortDef)` with the member `request: Port[Out, Request]`
+- When: the module is imported
+- Then: the class exists and is a subclass of PortDef
+
+### TC-LIB-015 – Conjugate[P] passes strict mypy
+- Verifies: REQ-LIB-015
+- Given: a part class with the member `request_port: Conjugate[RequestPort]` in a file
+- When: strict mypy is run on the file
+- Then: it reports no findings
+
+### TC-LIB-016 – connect passes strict mypy
+- Verifies: REQ-LIB-016
+- Given: a part class with two nested parts and `person_to_lamp = connect(Person.request_port, Lamp.request_port)`
+- When: strict mypy is run on the file
+- Then: it reports no findings, and `connect` returns without error when called with two values
+
+### TC-LIB-017 – The lamp example passes strict mypy and the style check
+- Verifies: REQ-LIB-017
+- Given: the example `examples/lamp_structure.pyio` copied to a .py file
+- When: strict mypy and ruff (the rules of the project) are run on the copy
+- Then: both report no findings
+
+### TC-SRD-014 – An attribute definition is read
+- Verifies: REQ-SRD-014
+- Given: a file with `class Beam(Attribute): ...` at line 4
+- When: it is read
+- Then: the model has one attribute definition Beam at line 4 and no problem
+
+### TC-SRD-015 – A port definition with two features
+- Verifies: REQ-SRD-015
+- Given: a file with `class DrivePort(PortDef)` having `speed: Port[In, float]` and `state: Port[Out, str]`
+- When: it is read
+- Then: the model has one port definition DrivePort with the features (speed, in, float) and (state, out, str) in this order
+
+### TC-SRD-016 – A typed port usage
+- Verifies: REQ-SRD-016
+- Given: a port definition RequestPort and a part Person with the member `request_port: RequestPort`
+- When: it is read
+- Then: Person has the port usage request_port typed RequestPort, not conjugated
+
+### TC-SRD-017 – A conjugated port usage
+- Verifies: REQ-SRD-017
+- Given: the same with the member `request_port: Conjugate[RequestPort]`
+- When: it is read
+- Then: the member is a port usage typed RequestPort, conjugated
+
+### TC-SRD-018 – Nested part usages
+- Verifies: REQ-SRD-018
+- Given: a part Room with nested parts Person and Lamp, and Lamp with a nested part Bulb
+- When: it is read
+- Then: Room has the usages person and lamp in this order, lamp has the usage bulb, each with its own members, and Room is the only part definition
+
+### TC-SRD-019 – An interface
+- Verifies: REQ-SRD-019
+- Given: Room with the nested parts Person and Lamp (each with a port request_port) and `person_to_lamp = connect(Person.request_port, Lamp.request_port)` at line 15
+- When: it is read
+- Then: Room has an interface person_to_lamp with the ends (Person, request_port) and (Lamp, request_port) at line 15
+
+### TC-SRD-020 – An unknown interface end is an error
+- Verifies: REQ-SRD-020
+- Given: the same Room with `connect(Person.nothing, Lamp.request_port)` at line 15
+- When: it is read
+- Then: one error names `Person.nothing` at line 15, and Room has no interface
+
+### TC-SRD-021 – Conjugate of a non-port is an error
+- Verifies: REQ-SRD-021
+- Given: a part with `a: Conjugate[float]` at line 8 and `b: Conjugate[Room]` (a part) at line 9
+- When: it is read
+- Then: two errors name float and Room at lines 8 and 9
+
+### TC-SRD-022 – Unsupported member of a definition is an error
+- Verifies: REQ-SRD-022
+- Given: an Attribute class with `x: float` at line 5 and a PortDef class with `y: float` at line 9
+- When: it is read
+- Then: two errors name x at line 5 and y at line 9
+
+### TC-RDR-011 – The lamp example is read as a whole
+- Verifies: REQ-RDR-011
+- Given: the example `examples/lamp_structure.pyio`
+- When: read_model is run on it
+- Then: two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem
+
+### TC-SWR-017 – Attribute definition
+- Verifies: REQ-SWR-016
+- Given: an attribute definition Glow
+- When: it is written
+- Then: the text has `attribute def Glow;`
+
+### TC-SWR-018 – Port definition with features
+- Verifies: REQ-SWR-017
+- Given: a port definition DrivePort with the features (speed, in, float) and (state, out, str)
+- When: it is written
+- Then: the text has `port def DrivePort {` with `in speed : Real;` and `out state : String;` and `}`
+
+### TC-SWR-019 – Typed and conjugated port usages
+- Verifies: REQ-SWR-018
+- Given: a part with the port usage request_port typed RequestPort and one conjugated
+- When: it is written
+- Then: the text has `port requestPort : RequestPort;` and `port requestPort : ~RequestPort;` inside the part
+
+### TC-SWR-020 – Nested part usages
+- Verifies: REQ-SWR-019
+- Given: a part Room with the nested part ReflectingSource (one conjugated port glow_port of type GlowPort) and in it a nested part Spot (one attribute size of type float)
+- When: it is written
+- Then: the text has `part reflectingSource {` one step deeper than `part def Room {`, its port line `port glowPort : ~GlowPort;`, then `part spot {` with `attribute size : Real;` one step deeper again, each closed with `}`
+
+### TC-SWR-021 – Interface
+- Verifies: REQ-SWR-020
+- Given: an interface person_to_lamp with the ends (Person, request_port) and (Lamp, request_port)
+- When: it is written
+- Then: the text has `interface personToLamp connect person.requestPort to lamp.requestPort;`
+
+### TC-SWR-022 – Order of definitions
+- Verifies: REQ-SWR-021
+- Given: a model whose source has the part Room first and then the attribute definition Request and the port definition RequestPort
+- When: it is written
+- Then: the text has `attribute def Request;` before `port def RequestPort` before `part def Room`
+
+### TC-WRT-006 – The lamp example is written as the golden text
+- Verifies: REQ-WRT-006
+- Given: the structure model of the lamp example (built by hand as a stand-in for the reader)
+- When: write_structure is run
+- Then: the text equals the text of TC-TRN-004 byte for byte
+
+### TC-TRN-004 – The lamp example is translated
+- Verifies: REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015
+- Given: `examples/lamp_structure.pyio`
+- When: `translate` is run on it
+- Then: the exit code is 0 and the output is exactly:
+```
+package LampStructure {
+    private import ScalarValues::*;
+
+    attribute def Request;
+
+    attribute def Glow;
+
+    port def RequestPort {
+        out request : Request;
+    }
+
+    port def GlowPort {
+        out glow : Glow;
+    }
+
+    part def Room {
+        part person {
+            port requestPort : RequestPort;
+        }
+        part lamp {
+            port requestPort : ~RequestPort;
+            port glowPort : GlowPort;
+        }
+        part wall {
+            port glowPort : ~GlowPort;
+        }
+        interface personToLamp connect person.requestPort to lamp.requestPort;
+    }
+}
+```
+
+### SMOKE-TRN-002 – The pilot accepts the translated lamp example
+- Verifies: REQ-WRT-006
+- Given: the output of TC-TRN-004 written to a file
+- When: the real pilot checks it (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED
+
+### TC-REF-004 – The Flashlight structure half is accepted
+- Verifies: REQ-REF-004
+- Given: the port of the OMG Flashlight example in `third_party/omg-examples/` (not committed; the check is skipped if it is absent), structure half
+- When: it is translated and the result is checked by the pilot
+- Then: the verdict is ACCEPTED, and the deviations D-1 to D-3 of `slice4-design.md` are the only differences in structure

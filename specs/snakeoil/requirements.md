@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
-| 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009 |
+| 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009, REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 |
 | 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
@@ -17,6 +17,7 @@
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
+| 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 
 ## Requirements
 
@@ -175,6 +176,71 @@
 - Status: Draft
 - History: –
 
+### REQ-SYN-012 – Attribute definition class
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall accept a class derived from Attribute as the definition of an attribute type.
+- Rationale: Flashlight has `attribute def OnOffCmd;`. Example: `class OnOffCmd(Attribute): ...`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-014, TC-LIB-013
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SYN-013 – Port definition class
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall accept a class derived from PortDef, with Port[direction, T] members, as the definition of a port.
+- Rationale: Flashlight has `port def OnOffCmdPort { out onOffCmd : OnOffCmd; }`. Example: `on_off_cmd: Port[Out, OnOffCmd]` in a PortDef class.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-015, TC-LIB-014
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SYN-014 – Typed and conjugated ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall accept a member annotated with a port definition, or with Conjugate[P] for a port definition P, as a port.
+- Rationale: SysML writes the opposite side of a port as `~P`; a type checker rejects `~P` in an annotation, so the marker is `Conjugate[P]` (owner decision 2026-11-19). Example: `light_port: Conjugate[LightPort]`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-016, TC-SRD-017, TC-LIB-015
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SYN-015 – Nested part usage
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall accept a class derived from Part and nested in a part class as a part usage with its own members.
+- Rationale: Flashlight has `part user { ... }` without a part definition (owner decision 2026-11-19). Example: `class User(Part)` inside `class Context(Part)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-018
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-SYN-016 – Interface between ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Language forms
+- Text: The SnakeOILSystem shall accept an assignment of connect(first, second) in a part class as an interface between two ports of its nested parts.
+- Rationale: Flashlight has `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort`. Example: `user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-019, TC-LIB-016
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure translation
@@ -304,6 +370,71 @@
 - Verified by: TC-STR-010
 - Status: Draft
 - History: –
+
+### REQ-STR-011 – Attribute definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure definitions and nesting
+- Text: The SnakeOILSystem shall write each class derived from Attribute as a SysML attribute definition of the same name.
+- Rationale: Example: `class Light(Attribute)` gives `attribute def Light;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-017, TC-TRN-004
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-STR-012 – Port definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure definitions and nesting
+- Text: The SnakeOILSystem shall write each class derived from PortDef as a SysML port definition with one directed feature per member.
+- Rationale: Example: `class LightPort(PortDef)` with `light: Port[Out, Light]` gives `port def LightPort { out light : Light; }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-018, TC-TRN-004
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-STR-013 – Typed and conjugated ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure definitions and nesting
+- Text: The SnakeOILSystem shall write a port typed by a port definition as a port usage, with a tilde before the type if it is conjugated.
+- Rationale: Example: `port lightPort : LightPort;` and `port lightPort : ~LightPort;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-019, TC-TRN-004
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-STR-014 – Nested part usages
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure definitions and nesting
+- Text: The SnakeOILSystem shall write each nested part class as a SysML part usage with its members inside it.
+- Rationale: Example: `class User(Part)` in `Context` gives `part user { port onOffCmdPort : OnOffCmdPort; }` in `part def Context`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-020, TC-TRN-004
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
+
+### REQ-STR-015 – Interfaces
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure definitions and nesting
+- Text: The SnakeOILSystem shall write each connect assignment as a SysML interface between its two ports.
+- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-021, TC-TRN-004
+- Status: Draft
+- History: slice 4 draft, 2026-11-19
 
 ### REQ-RQT-001 – Requirement definitions
 - Level: top   Subject: SnakeOILSystem
@@ -707,6 +838,11 @@
 | REQ-SYN-009 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-009 | Draft |
 | REQ-SYN-010 | top | FR-3 | SnakeOILSystem | – | – | TC-SYN-010 | Draft |
 | REQ-SYN-011 | top | FR-4 | SnakeOILSystem | – | – | TC-SYN-011 | Draft |
+| REQ-SYN-012 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-014, TC-LIB-013 | Draft |
+| REQ-SYN-013 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-015, TC-LIB-014 | Draft |
+| REQ-SYN-014 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-016, TC-SRD-017, TC-LIB-015 | Draft |
+| REQ-SYN-015 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-018 | Draft |
+| REQ-SYN-016 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-019, TC-LIB-016 | Draft |
 | REQ-STR-001 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-001 | Draft |
 | REQ-STR-002 | top | FR-2 | SnakeOILSystem | – | – | TC-STR-002 | Draft |
 | REQ-STR-003 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-003 | Draft |
@@ -717,6 +853,11 @@
 | REQ-STR-008 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-008 | Draft |
 | REQ-STR-009 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-009 | Draft |
 | REQ-STR-010 | top | FR-3 | SnakeOILSystem | – | – | TC-STR-010 | Draft |
+| REQ-STR-011 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-017, TC-TRN-004 | Draft |
+| REQ-STR-012 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-018, TC-TRN-004 | Draft |
+| REQ-STR-013 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-019, TC-TRN-004 | Draft |
+| REQ-STR-014 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-020, TC-TRN-004 | Draft |
+| REQ-STR-015 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-021, TC-TRN-004 | Draft |
 | REQ-RQT-001 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-001 | Draft |
 | REQ-RQT-002 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-002 | Draft |
 | REQ-RQT-003 | top | FR-4 | SnakeOILSystem | – | – | TC-RQT-003 | Draft |
