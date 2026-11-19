@@ -177,7 +177,10 @@ class _Reader:
                 f"requirement '{node.name}' has more than one constraint",
             )
         if not members:
-            return "t", None, False
+            unconstrained = (
+                f"{subject.name[:1].lower()}{subject.name[1:]}_unconstrained"
+            )
+            return unconstrained, None, False
         member = members[0]
         if isinstance(member, ast.FunctionDef):
             return self.function(member, subject)
@@ -298,6 +301,8 @@ class _Expressions:
         if isinstance(node.op, ast.USub):
             operand = node.operand
             number = operand.value if isinstance(operand, ast.Constant) else None
+            if isinstance(number, bool):
+                raise _unsupported(node, "negation of a bool: use not")
             if isinstance(number, int | float) and not isinstance(number, bool):
                 return self.constant(ast.Constant(value=-number))
             return Neg(self.tree(operand))

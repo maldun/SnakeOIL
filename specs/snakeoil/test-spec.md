@@ -973,7 +973,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-RQW-015
 - Given: requirements with the prose "ends */ here", "a /* b" and "x /**/ y"
 - When: they are written
-- Then: the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / * * / y */`, and no line of the output ends the comment early
+- Then: the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / ** / y */`, and no line of the output ends the comment early
 
 ### TC-RQW-013 – One warning per requirement with prose; none without
 - Verifies: REQ-RQW-013

@@ -7,6 +7,8 @@ relational (< <= > >=), additive, multiplicative, unary. Python's `not` binds
 looser than a comparison, SysML's tighter, so `not (a == b)` keeps its parentheses.
 """
 
+import re
+
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     BinOp,
@@ -113,9 +115,21 @@ def render(expression: Expr, parameter: str) -> str:
     raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
 
 
-def prose_comment(prose: str) -> str:
-    """The prose on one line; a comment end inside it cannot end the comment."""
-    return " ".join(prose.split()).replace("*/", "* /")
+COMMENT_MARK = re.compile(r"/\*|\*/")
+
+
+def break_marks(text: str) -> str:
+    """A comment start or end inside the prose gets a space, so it is none (REQ-RQW-015)."""
+    return str(COMMENT_MARK.sub(lambda mark: f"{mark[0][0]} {mark[0][1]}", text))
+
+
+def prose_lines(prose: str, indent: str) -> list[str]:
+    """The doc comment of the prose: one line for one line, else a block (REQ-RQW-012, 014)."""
+    lines = [line.rstrip() for line in prose.strip().splitlines()]
+    if len(lines) == 1:
+        return [f"{indent}doc /* {break_marks(lines[0])} */"]
+    block = [f"{indent} * {break_marks(line)}".rstrip() for line in lines]
+    return [f"{indent}doc /*", *block, f"{indent} */"]
 
 
 def requirement_block(requirement: RequirementDef) -> list[str]:
@@ -123,7 +137,7 @@ def requirement_block(requirement: RequirementDef) -> list[str]:
     short = requirement.id.replace("\\", "\\\\").replace("'", "\\'")
     lines = [f"{INDENT}requirement def <'{short}'> {quote(requirement.name)} {{"]
     if requirement.prose:
-        lines.append(f"{INDENT * 2}doc /* {prose_comment(requirement.prose)} */")
+        lines.extend(prose_lines(requirement.prose, INDENT * 2))
     subject = quote(lower_camel(requirement.parameter))
     lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
     if requirement.constraint is not None:

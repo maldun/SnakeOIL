@@ -311,22 +311,18 @@ def test_tc_rqw_011_paths_are_the_parameter_and_camel_case_members() -> None:
 
 
 @pytest.mark.req("REQ-RQW-012")
-def test_tc_rqw_012_prose_is_a_doc_comment_on_one_line() -> None:
-    """TC-RQW-012: the prose becomes `doc /* ... */`; lines are joined; `*/` cannot end it.
+def test_tc_rqw_012_one_line_of_prose_is_a_doc_comment() -> None:
+    """TC-RQW-012: one line of prose becomes `doc /* text */`.
 
-    Example: "First line.\\n\\nMore text." gives `doc /* First line. More text. */`.
+    Example: "Prose hint." gives `doc /* Prose hint. */`; no prose gives no doc line.
     """
-    # Given a requirement with two-paragraph prose and one with a comment end in it
+    # Given a requirement with one line of prose and one without prose
     # When they are written
-    lines, _ = write(
-        req(a, prose="First line.\n\nMore text."),
-        req(a, prose="ends */ here", id="R2", name="D"),
-    )
+    lines, _ = write(req(a, prose="Prose hint."), req(a, id="R2", name="D"))
 
-    # Then the doc lines are on one line each, the comment end is broken
-    assert "        doc /* First line. More text. */" in lines
-    assert "        doc /* ends * / here */" in lines
-    assert not any("*/ here" in line for line in lines)
+    # Then the first has the doc line, and there is exactly one doc line
+    assert "        doc /* Prose hint. */" in lines
+    assert sum(1 for line in lines if line.strip().startswith("doc")) == 1
 
 
 @pytest.mark.req("REQ-RQW-013")

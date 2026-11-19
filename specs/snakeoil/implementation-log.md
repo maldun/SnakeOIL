@@ -22,6 +22,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-17 | done | see git log | TC-RQW-001 to TC-RQW-013, TC-WRT-004, TC-WRT-005 | requirement writer with minimal parentheses by KerML precedence; the example equals the golden file byte for byte |
 | T-18 | done | see git log | TC-RQT-001 to TC-RQT-005, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011; stage 3: SMOKE-RQT-001 (all 8 stage-3 checks pass, 58 s) | `translate` reads structure and requirements and writes both; the real pilot accepts the example with requirements |
 | A-04 | done | see git log | TC-RQR-017, TC-RQR-018, TC-RQR-019 | repeated or empty id and a second constraint are errors, no constraint is a warning (slice 3 findings F-1, F-2, F-3); 325 fast tests pass in my run |
+| A-05 | done | see git log | TC-RQR-020, TC-RQR-021, TC-RQW-012, TC-RQW-014, TC-RQW-015 | prose as block comment with kept lines, both comment marks broken, parameter `<part>_unconstrained`, `-True` unsupported (findings F-7, F-8); the real pilot accepts a model with block prose and a requirement without constraint |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -70,8 +71,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Problem: the prose is joined to one line, the `*/` rule sits only in a rationale, the placeholder parameter `t` of a requirement without constraint says nothing, and `-True` is accepted (True is 1 in Python).
 - Decision (owner, 2026-11-19): prose keeps its lines as a `doc /* ... */` block with an asterisk per line (`//` lines were tried against the pilot: `doc //` is a syntax error and plain `//` lines are dropped, so the prose would no longer be model data); `*/` becomes `* /` and `/*` becomes `/ *`, one consistent rule (REQ-RQW-015); the parameter without constraint is `<part with lower case first letter>_unconstrained` (REQ-RQR-020); arithmetic negation of a bool literal is unsupported, `not True` stays (REQ-RQR-021); `- -2` is documented in the rationale of REQ-RQR-010. REQ-RQW-012 now covers one line of prose; its check TC-RQW-012 changes.
 - Kind: amendment (new requirements and checks, a changed protected check; protected files change by the approver)
-- Status: proposed
-- Approved by: pending
+- Status: approved
+- Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; the checks were red, then green). One expectation of TC-RQW-015 was wrong (`x /**/ y` gives `x / ** / y`, not `x / * * / y`) and is corrected in the staged test
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |

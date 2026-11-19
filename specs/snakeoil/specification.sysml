@@ -1481,7 +1481,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL3-001'> TrSl3001 {
             doc /* The unit and component checks of slice 3 shall run without network and without a container engine, each in its own temporary folder. */
             attribute '@Title' = "Slice 3 isolation credibility";
-            attribute 'Applies to' = "TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005";
+            attribute 'Applies to' = "TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQR-020, TC-RQR-021, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-RQW-014, TC-RQW-015, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005";
             attribute 'Requirement' = "REQ-RQR-001";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -1517,6 +1517,8 @@ package Spec_snakeoil {
         dependency 'TR-SL3-001:Applies to:TC-RQR-017' from 'TR-SL3-001' to 'TC-RQR-017';
         dependency 'TR-SL3-001:Applies to:TC-RQR-018' from 'TR-SL3-001' to 'TC-RQR-018';
         dependency 'TR-SL3-001:Applies to:TC-RQR-019' from 'TR-SL3-001' to 'TC-RQR-019';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-020' from 'TR-SL3-001' to 'TC-RQR-020';
+        dependency 'TR-SL3-001:Applies to:TC-RQR-021' from 'TR-SL3-001' to 'TC-RQR-021';
         dependency 'TR-SL3-001:Applies to:TC-RQT-001' from 'TR-SL3-001' to 'TC-RQT-001';
         dependency 'TR-SL3-001:Applies to:TC-RQT-002' from 'TR-SL3-001' to 'TC-RQT-002';
         dependency 'TR-SL3-001:Applies to:TC-RQT-003' from 'TR-SL3-001' to 'TC-RQT-003';
@@ -1535,6 +1537,8 @@ package Spec_snakeoil {
         dependency 'TR-SL3-001:Applies to:TC-RQW-011' from 'TR-SL3-001' to 'TC-RQW-011';
         dependency 'TR-SL3-001:Applies to:TC-RQW-012' from 'TR-SL3-001' to 'TC-RQW-012';
         dependency 'TR-SL3-001:Applies to:TC-RQW-013' from 'TR-SL3-001' to 'TC-RQW-013';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-014' from 'TR-SL3-001' to 'TC-RQW-014';
+        dependency 'TR-SL3-001:Applies to:TC-RQW-015' from 'TR-SL3-001' to 'TC-RQW-015';
         dependency 'TR-SL3-001:Applies to:TC-SYN-004' from 'TR-SL3-001' to 'TC-SYN-004';
         dependency 'TR-SL3-001:Applies to:TC-SYN-005' from 'TR-SL3-001' to 'TC-SYN-005';
         dependency 'TR-SL3-001:Applies to:TC-SYN-008' from 'TR-SL3-001' to 'TC-SYN-008';
@@ -1545,7 +1549,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL3-002'> TrSl3002 {
             doc /* The model sources of the reader checks shall be complete small files whose expected line numbers and expression trees are written next to the source and counted by hand. */
             attribute '@Title' = "Hand-counted requirement sources credibility";
-            attribute 'Applies to' = "TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019";
+            attribute 'Applies to' = "TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQR-020, TC-RQR-021";
             attribute 'Requirement' = "REQ-RQR-001";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -1578,11 +1582,13 @@ package Spec_snakeoil {
         dependency 'TR-SL3-002:Applies to:TC-RQR-017' from 'TR-SL3-002' to 'TC-RQR-017';
         dependency 'TR-SL3-002:Applies to:TC-RQR-018' from 'TR-SL3-002' to 'TC-RQR-018';
         dependency 'TR-SL3-002:Applies to:TC-RQR-019' from 'TR-SL3-002' to 'TC-RQR-019';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-020' from 'TR-SL3-002' to 'TC-RQR-020';
+        dependency 'TR-SL3-002:Applies to:TC-RQR-021' from 'TR-SL3-002' to 'TC-RQR-021';
         dependency 'TR-SL3-002:Requirement:REQ-RQR-001' from 'TR-SL3-002' to 'REQ-RQR-001';
         requirement def <'TR-SL3-003'> TrSl3003 {
             doc /* The expected SysML lines of the requirement checks shall be asserted as exact strings, including every parenthesis. */
             attribute '@Title' = "Exact requirement text credibility";
-            attribute 'Applies to' = "TC-RQT-001, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011";
+            attribute 'Applies to' = "TC-RQT-001, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-RQW-014, TC-RQW-015, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011";
             attribute 'Requirement' = "REQ-RQW-010";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -1609,6 +1615,8 @@ package Spec_snakeoil {
         dependency 'TR-SL3-003:Applies to:TC-RQW-011' from 'TR-SL3-003' to 'TC-RQW-011';
         dependency 'TR-SL3-003:Applies to:TC-RQW-012' from 'TR-SL3-003' to 'TC-RQW-012';
         dependency 'TR-SL3-003:Applies to:TC-RQW-013' from 'TR-SL3-003' to 'TC-RQW-013';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-014' from 'TR-SL3-003' to 'TC-RQW-014';
+        dependency 'TR-SL3-003:Applies to:TC-RQW-015' from 'TR-SL3-003' to 'TC-RQW-015';
         dependency 'TR-SL3-003:Applies to:TC-SYN-004' from 'TR-SL3-003' to 'TC-SYN-004';
         dependency 'TR-SL3-003:Applies to:TC-SYN-005' from 'TR-SL3-003' to 'TC-SYN-005';
         dependency 'TR-SL3-003:Applies to:TC-SYN-008' from 'TR-SL3-003' to 'TC-SYN-008';
@@ -4316,7 +4324,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-RQW-015";
             attribute 'Given' = "requirements with the prose \"ends */ here\", \"a /* b\" and \"x /**/ y\"";
             attribute 'When' = "they are written";
-            attribute 'Then' = "the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / * * / y */`, and no line of the output ends the comment early";
+            attribute 'Then' = "the first gives `doc /* ends * / here */`, the second gives `doc /* a / * b */`, the third `doc /* x / ** / y */`, and no line of the output ends the comment early";
             // derived
             objective { verify 'REQ-RQW-015'; }
         }
