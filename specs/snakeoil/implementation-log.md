@@ -27,7 +27,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | after A-06 | done | see git log | tests/unit/test_verification_findings_slice3.py (4 new cases) | amendments verification F-1 fixed: `break_marks` puts a space at every slash-asterisk joint, so `/*/` and `*/*` leave no comment mark; mirror regenerated (F-5). Open for the owner: F-2, F-3, F-4, F-6 of `verification-report-amendments-a04-a06.md` |
 | A-07 | done | see git log | TC-RQR-025, 026, 027, 028, TC-RDR-010; tests/unit F-2 case | second subject, second requirement decorator and a non-plain constraint function are errors; requirement problems in line order; blank docstring is no prose; 347 fast tests and 8 stage-3 checks pass in my runs |
 | after A-07 | done | see git log | tests/unit/test_verification_findings_slice3.py (1 new case, red first) | A-07 verification F-1 fixed: the requirement reader buffers its problems and reports them in line order (also inside one class and for classes nested in classes); F-3 mirror regenerated, F-4 test readability. Open for the owner: F-2 (`@snakeoil.requirement` ignored), F-5 (reserved ids) of `verification-report-a07.md` |
-| A-09 | proposed | see git log | TC-RQR-029, 030, 031 (staged, red first) | `@snakeoil.requirement` is read, other dotted forms are errors, every decorated class reserves its id; fast suite 348 passed, the 6 new checks pass when installed |
+| A-09 | done | see git log | TC-RQR-029, 030, 031 (staged, red first) | `@snakeoil.requirement` is read, other dotted forms are errors, every decorated class reserves its id; fast suite 348 passed, the 6 new checks pass when installed |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -113,8 +113,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Decision (owner, 2026-11-19): the attribute form `@snakeoil.requirement` is a requirement decorator (REQ-RQR-001, counts for REQ-RQR-026, TC-RQR-031). Any other dotted decorator ending in `requirement` is an error (new REQ-RQR-029, TC-RQR-029); plain classes and other decorators stay unflagged. Every class with a requirement decorator reserves its id (REQ-RQR-017, TC-RQR-030).
 - Protected files to install by the approver: `tests/acceptance/reader/test_requirement_a09.py` (new) and `specs/snakeoil/test-requirements.md` (Applies-to of TR-SL3-001 and TR-SL3-002 extended by TC-RQR-029..031), staged as `install-a09.sh`.
 - Kind: amendment (new requirement and checks; protected files change by the approver)
-- Status: proposed (code written after the red run: 6 new checks failed before, pass after)
-- Approved by: pending
+- Status: approved and installed (2026-11-19); the 6 new checks were red before the fix and pass (354 fast tests)
+- Approved by: maldun, 2026-11-19
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
