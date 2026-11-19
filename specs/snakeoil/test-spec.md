@@ -112,6 +112,9 @@
 | TC-RQR-014 | REQ-RQR-014 | unit | 1 | a path member that does not exist is an error naming it | as in the scenario | exact (stage 1) |
 | TC-RQR-015 | REQ-RQR-015 | unit | 1 | a construct outside the subset is an unsupported error at its line | as in the scenario | exact (stage 1) |
 | TC-RQR-016 | REQ-RQR-016 | unit | 1 | no id or no subject is an error naming the class | as in the scenario | exact (stage 1) |
+| TC-RQR-017 | REQ-RQR-017 | unit | 1 | an empty or repeated id is an error naming the id and the lines | as in the scenario | exact (stage 1) |
+| TC-RQR-018 | REQ-RQR-018 | unit | 1 | a requirement without constraint gives a warning, exit code 0 | as in the scenario | exact (stage 1) |
+| TC-RQR-019 | REQ-RQR-019 | unit | 1 | a second constraint member is an error at its line | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
 | TC-RQT-002 | REQ-RQT-002 | component | 1 | the whole text equals the golden file the real pilot accepted | as in the scenario | exact (stage 1) |
 | TC-RQT-003 | REQ-RQT-003 | component | 1 | the prose of the first two requirements is a doc comment | as in the scenario | exact (stage 1) |
@@ -822,6 +825,24 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a requirement without id and one without subject
 - When: they are read
 - Then: each error names its class and neither requirement is in the model
+
+### TC-RQR-017 – An empty or repeated id is an error naming the id and the lines
+- Verifies: REQ-RQR-017
+- Given: three requirements: `R1` at line 10, `R1` again at line 20, and one with id `""` at line 30
+- When: they are read
+- Then: an error at line 20 names `R1` and line 10, an error at line 30 says the id is empty, and two requirements with equal names but different ids give no error
+
+### TC-RQR-018 – A requirement without constraint gives a warning
+- Verifies: REQ-RQR-018
+- Given: a requirement class `T` at line 12 with a misspelled `constrant` and no other constraint
+- When: it is read and translated
+- Then: a warning names `T` at line 12, the requirement is in the model with no constraint, and the exit code is 0
+
+### TC-RQR-019 – A second constraint member is an error at its line
+- Verifies: REQ-RQR-019
+- Given: a requirement class with a lambda `constraint` at line 14 and another at line 15
+- When: it is read
+- Then: an error names the class at line 15
 
 ### TC-RQT-001 – The example gives three requirement definitions with id and name
 - Verifies: REQ-RQT-001

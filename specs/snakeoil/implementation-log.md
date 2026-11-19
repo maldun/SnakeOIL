@@ -56,6 +56,14 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved
 - Approved by: Stefan Reiterer, 2026-11-16 (the protected test and test requirement are changed by the approver; scenario and test-spec row by this session)
 
+### A-04: duplicate ids and missing constraints of requirements (REQ-RQR-017, 018, 019, TC-RQR-017..019)
+- Found in: verification of slice 3 (`verification-report-slice3.md`, F-1, F-2, F-3)
+- Problem: two requirements with the same id, an empty id, a requirement without a recognized constraint and a second `constraint` member are accepted without a message (exit 0). The id is the traceability key.
+- Decision (proposed): three new low-level requirements in N-2.2: REQ-RQR-017 (repeated or empty id is an error), REQ-RQR-018 (no constraint is a warning), REQ-RQR-019 (second constraint is an error), with checks TC-RQR-017..019. Owner decisions of 2026-11-19: ids only (equal requirement names and names equal to a part stay pilot warnings, because two requirements may differ in one detail); no constraint is a warning, so prose-only requirements stay possible. F-4 to F-8 stay open (owner decides).
+- Kind: amendment (new requirements, new checks; protected files test-requirements.md and tests/acceptance change by the approver)
+- Status: proposed
+- Approved by: pending
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|

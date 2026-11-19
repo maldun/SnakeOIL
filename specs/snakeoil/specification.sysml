@@ -2695,6 +2695,36 @@ package Spec_snakeoil {
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-RQR-017'> TcRqr017 {
+            // style: row
+            attribute 'c1' = "TC-RQR-017";
+            attribute 'c2' = "REQ-RQR-017";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an empty or repeated id is an error naming the id and the lines";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-018'> TcRqr018 {
+            // style: row
+            attribute 'c1' = "TC-RQR-018";
+            attribute 'c2' = "REQ-RQR-018";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement without constraint gives a warning, exit code 0";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-019'> TcRqr019 {
+            // style: row
+            attribute 'c1' = "TC-RQR-019";
+            attribute 'c2' = "REQ-RQR-019";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a second constraint member is an error at its line";
+            attribute 'c6' = "as in the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQT-001'> TcRqt001 {
             // style: row
             attribute 'c1' = "TC-RQT-001";
@@ -4026,6 +4056,33 @@ package Spec_snakeoil {
             attribute 'Then' = "each error names its class and neither requirement is in the model";
             // derived
             objective { verify 'REQ-RQR-016'; }
+        }
+        verification def <'TC-RQR-017#scenario'> TcRqr017Scenario {
+            attribute '@Title' = "An empty or repeated id is an error naming the id and the lines";
+            attribute 'Verifies' = "REQ-RQR-017";
+            attribute 'Given' = "three requirements: `R1` at line 10, `R1` again at line 20, and one with id `\"\"` at line 30";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "an error at line 20 names `R1` and line 10, an error at line 30 says the id is empty, and two requirements with equal names but different ids give no error";
+            // derived
+            objective { verify 'REQ-RQR-017'; }
+        }
+        verification def <'TC-RQR-018#scenario'> TcRqr018Scenario {
+            attribute '@Title' = "A requirement without constraint gives a warning";
+            attribute 'Verifies' = "REQ-RQR-018";
+            attribute 'Given' = "a requirement class `T` at line 12 with a misspelled `constrant` and no other constraint";
+            attribute 'When' = "it is read and translated";
+            attribute 'Then' = "a warning names `T` at line 12, the requirement is in the model with no constraint, and the exit code is 0";
+            // derived
+            objective { verify 'REQ-RQR-018'; }
+        }
+        verification def <'TC-RQR-019#scenario'> TcRqr019Scenario {
+            attribute '@Title' = "A second constraint member is an error at its line";
+            attribute 'Verifies' = "REQ-RQR-019";
+            attribute 'Given' = "a requirement class with a lambda `constraint` at line 14 and another at line 15";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error names the class at line 15";
+            // derived
+            objective { verify 'REQ-RQR-019'; }
         }
         verification def <'TC-RQT-001#scenario'> TcRqt001Scenario {
             attribute '@Title' = "The example gives three requirement definitions with id and name";
