@@ -103,8 +103,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Problem: stage 0 of `stages.yaml` fails on 9 protected test files (tests/acceptance: contract IF-002 and IF-004, diagnostics, reader read_model and read_source, translate, vocabulary, writer write_structure; tests/smoke/test_slice2.py). They were staged by hand without `ruff format`. The content is correct.
 - Decision (proposed): replace the 9 files by formatted copies. Proof that nothing else changes: `check_a08.py` compares the syntax tree of each staged copy with the file in the repository (all 9 the same). Staged as install-a08.sh; the approver runs it. Future staged tests are formatted before they are handed over.
 - Kind: amendment (protected checks, formatting only)
-- Status: proposed
-- Approved by: pending
+- Status: approved and installed (2026-11-19)
+- Approved by: maldun
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
