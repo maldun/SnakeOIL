@@ -7,7 +7,7 @@
 - Supervision: supervised
 - Accepted by: –
 - Line of work: goal/mvp
-- Subgoals: G-MVP.CORE, G-MVP.SNAKE
+- Subgoals: G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS
 - Status: Agreed
 
 ## Outcome criteria
@@ -32,6 +32,7 @@
 | CORE (OMG example) and SNAKE (own model) | split | Owner's decision: different risk (syntax mapping vs behavior) | 2026-11-16 |
 | 13 top-level items in scope | keep as two subgoals | Each subgoal stays below about 8 items | 2026-11-16 |
 | Order: SNAKE after CORE's first slice | decided | SNAKE uses a stand-in translator core until CORE merges its first slice | 2026-11-16 |
+| Corpus slice: seven OMG examples at once | split: CORE keeps Flashlight; the six further examples (training lessons 01 to 05, RequirementDerivationExample) become G-MVP.CORPUS | Owner decision 2026-11-19: start with one example; the integration of the others is its own subgoal (they need many more language constructs: specialization, subsetting, redefinition, packages, derivation) | 2026-11-19 |
 
 ## Scope
 | Item | In/Out | Reason |
@@ -45,7 +46,7 @@
 | FR-7 | out | G-CHECK |
 | FR-8 | out | G-REVERSE, owner: later |
 | FR-9 | out | G-SNAKE (agent implements); here only the model |
-| FR-10 | partly | Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample); all others later |
+| FR-10 | partly | Flashlight (G-MVP.CORE) plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample, G-MVP.CORPUS); all others later |
 | FR-11 | partly | Snake model only; compiler and sketch app later |
 | FR-12 | out | Needs agent-built products |
 | FR-13 | in | |
@@ -84,6 +85,7 @@
 |---|---|---|
 | G-MVP.CORE | Stefan Reiterer | 2026-11-16 |
 | G-MVP.SNAKE | Stefan Reiterer | 2026-11-16 |
+| G-MVP.CORPUS | pending (owner decision of 2026-11-19 recorded in the split check; agreement to be confirmed by the owner) | |
 
 ## Phases
 | Phase | State | Record or reason |
