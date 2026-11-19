@@ -28,6 +28,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A-07 | done | see git log | TC-RQR-025, 026, 027, 028, TC-RDR-010; tests/unit F-2 case | second subject, second requirement decorator and a non-plain constraint function are errors; requirement problems in line order; blank docstring is no prose; 347 fast tests and 8 stage-3 checks pass in my runs |
 | after A-07 | done | see git log | tests/unit/test_verification_findings_slice3.py (1 new case, red first) | A-07 verification F-1 fixed: the requirement reader buffers its problems and reports them in line order (also inside one class and for classes nested in classes); F-3 mirror regenerated, F-4 test readability. Open for the owner: F-2 (`@snakeoil.requirement` ignored), F-5 (reserved ids) of `verification-report-a07.md` |
 | A-09 | done | see git log | TC-RQR-029, 030, 031 (staged, red first) | `@snakeoil.requirement` is read, other dotted forms are errors, every decorated class reserves its id; fast suite 348 passed, the 6 new checks pass when installed |
+| T-19 | done | see git log | TC-LIB-013 to TC-LIB-017 | `Attribute`, `PortDef`, `Conjugate[P]`, `Interface` and `connect` in the vocabulary; the lamp example passes strict mypy and ruff (OC-2); the other 18 slice 4 checks stay red until T-20 to T-22; 361 pass |
 
 ## Findings
 | Finding | Task | Covered by test |

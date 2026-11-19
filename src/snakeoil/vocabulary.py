@@ -29,6 +29,37 @@ class Port[D, T]:
     """Annotation of a declarative port: `power_on: Port[In, bool]`."""
 
 
+class Attribute:
+    """Base class of the definitions of attribute types: `class Light(Attribute)` (REQ-LIB-013)."""
+
+
+class PortDef:
+    """Base class of port definitions: `class LightPort(PortDef)` (REQ-LIB-014).
+
+    Its members are annotated `Port[direction, T]`.
+    """
+
+
+type Conjugate[P] = P
+"""Annotation of the opposite side of a port: `light_port: Conjugate[LightPort]`.
+
+SysML writes `~LightPort`; a type checker rejects that in an annotation (REQ-LIB-015).
+"""
+
+
+class Interface:
+    """What `connect` returns: the interface between two ports (REQ-LIB-016)."""
+
+
+def connect(first: object, second: object) -> Interface:
+    """Connect two ports of nested parts: `link = connect(User.out_port, Lamp.in_port)`.
+
+    The reader looks at the syntax only; the arguments are never evaluated in a
+    translation (REQ-LIB-016).
+    """
+    return Interface()
+
+
 def port[F: Callable[..., object]](function: F) -> F:
     """Mark a method as a signature port.
 
@@ -64,12 +95,17 @@ def always(p: bool) -> bool:
 
 
 __all__ = [
+    "Attribute",
+    "Conjugate",
     "In",
+    "Interface",
     "Out",
     "Part",
     "Port",
+    "PortDef",
     "always",
     "attribute",
+    "connect",
     "implies",
     "port",
     "requirement",
