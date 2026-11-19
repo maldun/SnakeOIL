@@ -29,6 +29,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | after A-07 | done | see git log | tests/unit/test_verification_findings_slice3.py (1 new case, red first) | A-07 verification F-1 fixed: the requirement reader buffers its problems and reports them in line order (also inside one class and for classes nested in classes); F-3 mirror regenerated, F-4 test readability. Open for the owner: F-2 (`@snakeoil.requirement` ignored), F-5 (reserved ids) of `verification-report-a07.md` |
 | A-09 | done | see git log | TC-RQR-029, 030, 031 (staged, red first) | `@snakeoil.requirement` is read, other dotted forms are errors, every decorated class reserves its id; fast suite 348 passed, the 6 new checks pass when installed |
 | T-19 | done | see git log | TC-LIB-013 to TC-LIB-017 | `Attribute`, `PortDef`, `Conjugate[P]`, `Interface` and `connect` in the vocabulary; the lamp example passes strict mypy and ruff (OC-2); the other 18 slice 4 checks stay red until T-20 to T-22; 361 pass |
+| T-20 | done | see git log | TC-SRD-014 to 017, 021, 022 | reader: attribute definitions, port definitions with features, typed and conjugated port usages, Conjugate of a non-port is an error; `...` accepted as an empty body in parts and definitions; 367 pass, 12 red (T-21, T-22) |
 
 ## Findings
 | Finding | Task | Covered by test |

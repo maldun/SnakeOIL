@@ -11,10 +11,13 @@ from pathlib import Path
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     AttributeDef,
+    AttributeType,
     Member,
     PartDef,
     PartUsage,
     PortDecl,
+    PortDefinition,
+    PortUsage,
     SignaturePort,
     StructureModel,
     UnitType,
@@ -32,6 +35,17 @@ def _unit_base(node: ast.ClassDef) -> str | None:
     """The scalar a class derives from (`float` for `class Celsius(float)`), if any."""
     names = _base_names(node)
     return names[0] if len(node.bases) == 1 and names and names[0] in SCALARS else None
+
+
+def _only_base(node: ast.ClassDef, base: str) -> bool:
+    return _base_names(node) == [base] and len(node.bases) == 1
+
+
+def _subscripted(annotation: ast.expr | None) -> str | None:
+    """The name before the brackets of `Port[...]`; None for any other annotation."""
+    if isinstance(annotation, ast.Subscript) and isinstance(annotation.value, ast.Name):
+        return annotation.value.id
+    return None
 
 
 def _type_name(annotation: ast.expr | None) -> str | None:
@@ -65,6 +79,7 @@ class _Reader:
         self.file = file
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
+        self.port_defs: set[str] = set()
 
     def problem(self, node: ast.AST, name: str, message: str) -> None:
         line = getattr(node, "lineno", 0)
@@ -79,7 +94,11 @@ class _Reader:
         part_names = {
             c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
         }
-        self.known |= part_names | {c.name for c in classes if _unit_base(c)}
+        attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
+        self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
+        self.known |= (
+            part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
+        )
         for node in classes:
             kind = self.classify(node, part_names)
             if kind == "part":
@@ -89,6 +108,11 @@ class _Reader:
                     UnitType(node.name, _base_names(node)[0], node.lineno)
                 )
                 self.check_unit_body(node)
+            elif kind == "attribute":
+                model.attribute_types.append(AttributeType(node.name, node.lineno))
+                self.check_attribute_body(node)
+            elif kind == "portdef":
+                model.port_defs.append(self.port_definition(node))
         return model
 
     def classify(self, node: ast.ClassDef, part_names: set[str]) -> str:
@@ -108,6 +132,10 @@ class _Reader:
             )
         elif names[0] == "Part":
             return "part"
+        elif names[0] == "Attribute":
+            return "attribute"
+        elif names[0] == "PortDef":
+            return "portdef"
         elif names[0] in part_names:
             message = f"unsupported: '{node.name}' derives from the part '{names[0]}'"
             self.problem(node, node.name, message)
@@ -125,6 +153,48 @@ class _Reader:
                 kind = type(statement).__name__
                 message = f"unsupported construct in unit type '{node.name}': {kind}"
                 self.problem(statement, source_name(statement), message)
+
+    def check_attribute_body(self, node: ast.ClassDef) -> None:
+        for statement in node.body:
+            if not (
+                isinstance(statement, ast.Pass)
+                or _is_docstring(statement)
+                or _is_ellipsis(statement)
+            ):
+                self.unsupported_member(
+                    statement, f"attribute definition '{node.name}'"
+                )
+
+    def unsupported_member(self, statement: ast.stmt, owner: str) -> None:
+        if isinstance(statement, ast.AnnAssign) and isinstance(
+            statement.target, ast.Name
+        ):
+            name = statement.target.id
+        else:
+            name = source_name(statement)
+        self.problem(statement, name, f"unsupported member in {owner}: '{name}'")
+
+    def port_definition(self, node: ast.ClassDef) -> PortDefinition:
+        definition = PortDefinition(node.name, [], node.lineno)
+        for statement in node.body:
+            if (
+                isinstance(statement, ast.Pass)
+                or _is_docstring(statement)
+                or _is_ellipsis(statement)
+            ):
+                continue
+            member = None
+            if (
+                isinstance(statement, ast.AnnAssign)
+                and isinstance(statement.target, ast.Name)
+                and _subscripted(statement.annotation) == "Port"
+            ):
+                member = self.annotated(statement, statement.target.id)
+            else:
+                self.unsupported_member(statement, f"port definition '{node.name}'")
+            if isinstance(member, PortDecl):
+                definition.features.append(member)
+        return definition
 
     def part(self, node: ast.ClassDef) -> PartDef:
         part = PartDef(node.name, node.lineno, [])
@@ -149,7 +219,11 @@ class _Reader:
             isinstance(d, ast.Name) and d.id == "port" for d in statement.decorator_list
         ):
             return self.signature_port(statement)
-        if isinstance(statement, ast.Pass) or _is_docstring(statement):
+        if (
+            isinstance(statement, ast.Pass)
+            or _is_docstring(statement)
+            or _is_ellipsis(statement)
+        ):
             return None
         kind = type(statement).__name__
         message = f"unsupported construct in part '{part}': {kind}"
@@ -175,6 +249,8 @@ class _Reader:
             annotation.value, ast.Name
         ):
             kind, inner = annotation.value.id, annotation.slice
+            if kind == "Conjugate":
+                return self.conjugated(statement, name, inner)
             if kind == "attribute":
                 return self.attribute(statement, name, self.type_name(inner, name))
             if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
@@ -191,10 +267,26 @@ class _Reader:
                 return None
             self.problem(statement, name, f"unsupported annotation for '{name}'")
             return None
+        if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
+            return PortUsage(name, annotation.id, False, statement.lineno)
         type_name = self.type_name(annotation, name)
         if type_name is None:
             return None
         return PartUsage(name, type_name, statement.lineno)
+
+    def conjugated(
+        self, statement: ast.AnnAssign, name: str, inner: ast.expr
+    ) -> PortUsage | None:
+        if isinstance(inner, ast.Name) and inner.id in self.port_defs:
+            return PortUsage(name, inner.id, True, statement.lineno)
+        if isinstance(inner, ast.Name) and inner.id in self.known:
+            message = f"Conjugate needs a port definition, '{inner.id}' is none"
+            self.problem(inner, inner.id, message)
+        elif isinstance(inner, ast.Name):
+            self.problem(inner, inner.id, f"undefined type '{inner.id}'")
+        else:
+            self.problem(inner, name, f"unsupported type expression for '{name}'")
+        return None
 
     def attribute(
         self, statement: ast.AnnAssign, name: str, type_name: str | None
@@ -236,6 +328,14 @@ class _Reader:
         ):
             output = self.type_name(function.returns, function.name)
         return SignaturePort(function.name, inputs, output, function.lineno)
+
+
+def _is_ellipsis(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and statement.value.value is Ellipsis
+    )
 
 
 def _is_docstring(statement: ast.stmt) -> bool:
