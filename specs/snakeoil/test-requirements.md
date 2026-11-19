@@ -124,7 +124,7 @@
 - Verified by: inspection
 - Status: Draft
 ### TR-SL2-001 – Slice 2 isolation credibility
-- Applies to: TC-LIB-001, TC-LIB-002, TC-LIB-003, TC-LIB-004, TC-LIB-005, TC-LIB-006, TC-DIA-001, TC-DIA-002, TC-DIA-003, TC-DIA-004, TC-DIA-005, TC-DIA-006, TC-DIA-007, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-WRT-001, TC-WRT-002, TC-TRN-001, TC-TRN-002, TC-TRN-003
+- Applies to: TC-LIB-001, TC-LIB-002, TC-LIB-003, TC-LIB-004, TC-LIB-005, TC-LIB-006, TC-DIA-001, TC-DIA-002, TC-DIA-003, TC-DIA-004, TC-DIA-005, TC-DIA-006, TC-DIA-007, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-WRT-001, TC-WRT-002, TC-TRN-001, TC-TRN-002, TC-TRN-003, TC-LIB-013, TC-LIB-014, TC-SRD-014, TC-SRD-015, TC-SRD-016, TC-SRD-017, TC-SRD-018, TC-SRD-019, TC-SRD-020, TC-SRD-021, TC-SRD-022, TC-RDR-011, TC-WRT-006, TC-TRN-004, TC-SWR-017, TC-SWR-018, TC-SWR-019, TC-SWR-020, TC-SWR-021, TC-SWR-022
 - Requirement: REQ-SRD-001
 - Group: Isolation
 - Kind: setup
@@ -135,7 +135,7 @@
 - Status: Draft
 
 ### TR-SL2-002 – Hand-counted model sources credibility
-- Applies to: TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006
+- Applies to: TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-014, TC-SRD-015, TC-SRD-016, TC-SRD-017, TC-SRD-018, TC-SRD-019, TC-SRD-020, TC-SRD-021, TC-SRD-022, TC-RDR-011
 - Requirement: REQ-SRD-002
 - Group: Known answers
 - Kind: unit
@@ -146,7 +146,7 @@
 - Status: Draft
 
 ### TR-SL2-003 – Exact output text credibility
-- Applies to: TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-DIA-003
+- Applies to: TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-DIA-003, TC-SWR-017, TC-SWR-018, TC-SWR-019, TC-SWR-020, TC-SWR-021, TC-SWR-022, TC-WRT-006, TC-TRN-004
 - Requirement: REQ-SWR-011
 - Group: Known answers
 - Kind: unit
@@ -157,7 +157,7 @@
 - Status: Draft
 
 ### TR-SL2-004 – Golden SysML accepted by the pilot credibility
-- Applies to: TC-SWR-011, TC-TRN-001, TC-WRT-003, SMOKE-TRN-001
+- Applies to: TC-SWR-011, TC-TRN-001, TC-WRT-003, SMOKE-TRN-001, TC-WRT-006, TC-TRN-004, SMOKE-TRN-002
 - Requirement: REQ-SWR-011
 - Group: Golden file
 - Kind: setup
@@ -168,7 +168,7 @@
 - Status: Draft
 
 ### TR-SL2-005 – Strict type checker settings credibility
-- Applies to: TC-LIB-007, TC-LIB-008
+- Applies to: TC-LIB-007, TC-LIB-008, TC-LIB-015, TC-LIB-016, TC-LIB-017
 - Requirement: REQ-LIB-007
 - Group: Type check
 - Kind: setup
@@ -190,7 +190,7 @@
 - Status: Draft
 
 ### TR-SL2-007 – Slice 2 smoke conditions credibility
-- Applies to: TC-WRT-003, SMOKE-TRN-001
+- Applies to: TC-WRT-003, SMOKE-TRN-001, SMOKE-TRN-002
 - Requirement: REQ-REF-005
 - Group: Smoke
 - Kind: setup
@@ -307,3 +307,26 @@
 - Credibility aspect: measurement conditions
 - Verified by: inspection
 - Status: Draft
+
+### TR-SL4-001 – Lamp example is a faithful stand-in credibility
+- Applies to: TC-LIB-017, TC-RDR-011, TC-WRT-006, TC-TRN-004, SMOKE-TRN-002
+- Requirement: REQ-STR-014
+- Group: Stand-in fidelity
+- Kind: setup
+- Text: The lamp example shall use every structure construct of the Flashlight structure half (attribute definitions, port definitions with an out feature, typed and conjugated ports, nested part usages, one interface) and no other construct.
+- Rationale: The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work.
+- Credibility aspect: stand-in fidelity
+- Verified by: review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate
+- Status: Draft
+
+### TR-SL4-002 – Flashlight reference data credibility
+- Applies to: TC-REF-004
+- Requirement: REQ-REF-004
+- Group: Reference data
+- Kind: setup
+- Text: The Flashlight check shall use the example of the pinned release fetched by the fetch script and the pilot of the pinned release, and shall be skipped, not passed, if the example is absent.
+- Rationale: The check must not claim acceptance of a file it did not read; the pin makes the result repeatable.
+- Credibility aspect: reference accuracy
+- Verified by: the check reads the pin file and skips with a message if the example folder is missing
+- Status: Draft
+
