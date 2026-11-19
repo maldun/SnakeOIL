@@ -24,6 +24,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A-04 | done | see git log | TC-RQR-017, TC-RQR-018, TC-RQR-019 | repeated or empty id and a second constraint are errors, no constraint is a warning (slice 3 findings F-1, F-2, F-3); 325 fast tests pass in my run |
 | A-05 | done | see git log | TC-RQR-020, TC-RQR-021, TC-RQW-012, TC-RQW-014, TC-RQW-015 | prose as block comment with kept lines, both comment marks broken, parameter `<part>_unconstrained`, `-True` unsupported (findings F-7, F-8); the real pilot accepts a model with block prose and a requirement without constraint |
 | A-06 | done | see git log | TC-RQR-022, TC-RQR-023, TC-RQR-024; tests/unit/test_verification_findings_slice3.py (F-5, 5 cases, red first) | nested requirement class, wrong subject form and constraint without staticmethod are errors (F-4); problem names are source names and writer warnings carry the file name given to translate (F-5); `translate.main` split, ruff C901 limit 10 enabled (F-6); 337 fast tests and 8 stage-3 checks pass in my runs |
+| after A-06 | done | see git log | tests/unit/test_verification_findings_slice3.py (4 new cases) | amendments verification F-1 fixed: `break_marks` puts a space at every slash-asterisk joint, so `/*/` and `*/*` leave no comment mark; mirror regenerated (F-5). Open for the owner: F-2, F-3, F-4, F-6 of `verification-report-amendments-a04-a06.md` |
 
 ## Findings
 | Finding | Task | Covered by test |

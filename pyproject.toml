@@ -4,6 +4,7 @@ version = "0.0.0"
 description = "SnakeOIL: a Python dialect that compiles into SysML v2"
 requires-python = ">=3.12"
 license = "LGPL-3.0-or-later"
+authors = [{ name = "Stefan Reiterer" }]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

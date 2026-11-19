@@ -84,3 +84,26 @@ def test_f5_writer_warning_carries_the_file_name_given(tmp_path: Path) -> None:
     )
     warnings = [line for line in err.getvalue().splitlines() if "prose" in line]
     assert warnings and warnings[0].startswith(f"{model}:")
+
+
+@pytest.mark.req("REQ-RQW-015")
+@pytest.mark.parametrize(
+    ("prose", "written"),
+    [
+        ("/*/", "/ * /"),
+        ("*/*", "* / *"),
+        ("/**/", "/ ** /"),
+        ("a */ b /* c", "a * / b / * c"),
+    ],
+)
+def test_verification_f1_no_comment_mark_survives_in_prose(
+    prose: str, written: str
+) -> None:
+    """Amendments verification F-1: `/*/` used to become `/ */`, which ends the comment.
+
+    Example: every place where a slash meets an asterisk gets a space.
+    """
+    from snakeoil.writer.requirements import break_marks
+
+    assert break_marks(prose) == written
+    assert "/*" not in break_marks(prose) and "*/" not in break_marks(prose)

@@ -115,12 +115,15 @@ def render(expression: Expr, parameter: str) -> str:
     raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
 
 
-COMMENT_MARK = re.compile(r"/\*|\*/")
+COMMENT_JOINT = re.compile(r"(?<=/)(?=\*)|(?<=\*)(?=/)")
 
 
 def break_marks(text: str) -> str:
-    """A comment start or end inside the prose gets a space, so it is none (REQ-RQW-015)."""
-    return str(COMMENT_MARK.sub(lambda mark: f"{mark[0][0]} {mark[0][1]}", text))
+    """A space wherever a slash meets an asterisk: no comment mark is left (REQ-RQW-015).
+
+    Zero-width matches also cover overlapping marks such as `/*/`.
+    """
+    return COMMENT_JOINT.sub(" ", text)
 
 
 def prose_lines(prose: str, indent: str) -> list[str]:
