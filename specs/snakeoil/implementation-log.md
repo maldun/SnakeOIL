@@ -21,6 +21,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-15, T-16 | done (one commit) | see git log | TC-RQR-001 to TC-RQR-016, TC-RDR-007 to TC-RDR-009, TC-IFC-006 (stand-in and reader) | requirement reader; the class-form tests already need the expression translation, so both tasks are one commit |
 | T-17 | done | see git log | TC-RQW-001 to TC-RQW-013, TC-WRT-004, TC-WRT-005 | requirement writer with minimal parentheses by KerML precedence; the example equals the golden file byte for byte |
 | T-18 | done | see git log | TC-RQT-001 to TC-RQT-005, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011; stage 3: SMOKE-RQT-001 (all 8 stage-3 checks pass, 58 s) | `translate` reads structure and requirements and writes both; the real pilot accepts the example with requirements |
+| A-04 | done | see git log | TC-RQR-017, TC-RQR-018, TC-RQR-019 | repeated or empty id and a second constraint are errors, no constraint is a warning (slice 3 findings F-1, F-2, F-3); 325 fast tests pass in my run |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -61,8 +62,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Problem: two requirements with the same id, an empty id, a requirement without a recognized constraint and a second `constraint` member are accepted without a message (exit 0). The id is the traceability key.
 - Decision (proposed): three new low-level requirements in N-2.2: REQ-RQR-017 (repeated or empty id is an error), REQ-RQR-018 (no constraint is a warning), REQ-RQR-019 (second constraint is an error), with checks TC-RQR-017..019. Owner decisions of 2026-11-19: ids only (equal requirement names and names equal to a part stay pilot warnings, because two requirements may differ in one detail); no constraint is a warning, so prose-only requirements stay possible. F-4 to F-8 stay open (owner decides).
 - Kind: amendment (new requirements, new checks; protected files test-requirements.md and tests/acceptance change by the approver)
-- Status: proposed
-- Approved by: pending
+- Status: approved
+- Approved by: Stefan Reiterer, 2026-11-19 (installed the protected files; the three checks were red, then green with the reader change)
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |

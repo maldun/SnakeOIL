@@ -76,13 +76,14 @@ class _Reader:
         self.file = file
         self.parts = {part.name: part for part in structure.parts}
         self.diagnostics = diagnostics
+        self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
 
-    def report(self, node: ast.AST, name: str, message: str) -> None:
+    def report(
+        self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None:
         line = getattr(node, "lineno", 0)
         column = getattr(node, "col_offset", 0) + 1
-        self.diagnostics.report(
-            Problem(self.file, line, column, name, "error", message)
-        )
+        self.diagnostics.report(Problem(self.file, line, column, name, kind, message))
 
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
@@ -92,6 +93,8 @@ class _Reader:
             self.report(node, node.name, f"requirement '{node.name}' has no id")
         if not declared:
             self.report(node, node.name, f"requirement '{node.name}' has no subject")
+        if requirement_id is not None and not self.unique(node, requirement_id):
+            return None
         if requirement_id is None or subject is None:
             return None
         try:
@@ -99,6 +102,13 @@ class _Reader:
         except _Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
+        if constraint is None:
+            self.report(
+                node,
+                node.name,
+                f"requirement '{node.name}' has no constraint",
+                "warning",
+            )
         prose = ast.get_docstring(node, clean=True)
         return RequirementDef(
             requirement_id,
@@ -110,6 +120,21 @@ class _Reader:
             always,
             node.lineno,
         )
+
+    def unique(self, node: ast.ClassDef, requirement_id: str) -> bool:
+        """An id is not empty and not used by an earlier requirement (REQ-RQR-017)."""
+        if requirement_id == "":
+            self.report(node, node.name, f"requirement '{node.name}' has an empty id")
+            return False
+        first = self.ids.setdefault(requirement_id, node.lineno)
+        if first != node.lineno:
+            self.report(
+                node,
+                node.name,
+                f"requirement id '{requirement_id}' is already used at line {first}",
+            )
+            return False
+        return True
 
     def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
         """(a subject is declared, its part); an unknown part is reported here."""
@@ -131,24 +156,37 @@ class _Reader:
     def constraint(
         self, node: ast.ClassDef, subject: PartDef
     ) -> tuple[str, Expr | None, bool]:
-        for statement in node.body:
+        members = [
+            statement
+            for statement in node.body
             if (
                 isinstance(statement, ast.FunctionDef)
                 and statement.name == "constraint"
-            ):
-                return self.function(statement, subject)
-            if (
+            )
+            or (
                 isinstance(statement, ast.Assign)
                 and len(statement.targets) == 1
                 and isinstance(statement.targets[0], ast.Name)
                 and statement.targets[0].id == "constraint"
-            ):
-                if not isinstance(statement.value, ast.Lambda):
-                    raise _unsupported(
-                        statement.value, "constraint: a function or a lambda is needed"
-                    )
-                return self.lambda_(statement.value, subject)
-        return "t", None, False
+            )
+        ]
+        if len(members) > 1:
+            raise _Stop(
+                members[1],
+                node.name,
+                f"requirement '{node.name}' has more than one constraint",
+            )
+        if not members:
+            return "t", None, False
+        member = members[0]
+        if isinstance(member, ast.FunctionDef):
+            return self.function(member, subject)
+        assert isinstance(member, ast.Assign)
+        if not isinstance(member.value, ast.Lambda):
+            raise _unsupported(
+                member.value, "constraint: a function or a lambda is needed"
+            )
+        return self.lambda_(member.value, subject)
 
     def function(
         self, function: ast.FunctionDef, subject: PartDef
