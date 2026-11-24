@@ -146,23 +146,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-007:Parent:REQ-WRT-001' from 'REQ-SWR-007' to 'REQ-WRT-001';
         dependency 'REQ-SWR-007:Verified by:TC-SWR-007' from 'REQ-SWR-007' to 'TC-SWR-007';
         requirement def <'REQ-SWR-008'> ReqSwr008 {
-            doc /* The StructureWriter shall write a declarative port as a port definition named after the part and the port, with one directed feature, and a port usage typed by it. */
+            doc /* The StructureWriter shall write a declarative port as a port definition named after its owner and the port, with one directed feature, and a port usage typed by it. */
             attribute '@Title' = "Declarative port definitions";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-STR-008. The port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.";
+            attribute 'Rationale' = "REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; the port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`; the same port in the nested part Coil of Heater gives `port def HeaterCoilPowerOnPort`. The same rule holds for signature ports (REQ-SWR-009).";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-008";
+            attribute 'Verified by' = "TC-SWR-008, TC-SWR-023";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SWR-008:Parent:REQ-WRT-001' from 'REQ-SWR-008' to 'REQ-WRT-001';
         dependency 'REQ-SWR-008:Verified by:TC-SWR-008' from 'REQ-SWR-008' to 'TC-SWR-008';
+        dependency 'REQ-SWR-008:Verified by:TC-SWR-023' from 'REQ-SWR-008' to 'TC-SWR-023';
         requirement def <'REQ-SWR-009'> ReqSwr009 {
             doc /* The StructureWriter shall write a signature port as a port definition with one in feature per input and one out feature for the output. */
             attribute '@Title' = "Signature port definitions";
@@ -345,23 +346,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-018:Parent:REQ-WRT-006' from 'REQ-SWR-018' to 'REQ-WRT-006';
         dependency 'REQ-SWR-018:Verified by:TC-SWR-019' from 'REQ-SWR-018' to 'TC-SWR-019';
         requirement def <'REQ-SWR-019'> ReqSwr019 {
-            doc /* The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in lower camel case. */
+            doc /* The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in camel case with a lower-case first letter. */
             attribute '@Title' = "Nested part usages";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `ReflectingSource` gives `part reflectingSource {`.";
+            attribute 'Rationale' = "Example: `ReflectingSource` gives `part reflectingSource {`. The first letter is lower-cased also if the class name has no underscore.";
             attribute 'Parent' = "REQ-WRT-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-020";
+            attribute 'Verified by' = "TC-SWR-020, TC-SWR-023";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SWR-019:Parent:REQ-WRT-006' from 'REQ-SWR-019' to 'REQ-WRT-006';
         dependency 'REQ-SWR-019:Verified by:TC-SWR-020' from 'REQ-SWR-019' to 'TC-SWR-020';
+        dependency 'REQ-SWR-019:Verified by:TC-SWR-023' from 'REQ-SWR-019' to 'TC-SWR-023';
         requirement def <'REQ-SWR-020'> ReqSwr020 {
             doc /* The StructureWriter shall write each interface as `interface name connect a.p to b.q;`. */
             attribute '@Title' = "Interfaces";
@@ -412,7 +414,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-005 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-005 | Draft |
         //| | REQ-SWR-006 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-006 | Draft |
         //| | REQ-SWR-007 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-007 | Draft |
-        //| | REQ-SWR-008 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-008 | Draft |
+        //| | REQ-SWR-008 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-008, TC-SWR-023 | Draft |
         //| | REQ-SWR-009 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-009 | Draft |
         //| | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
         //| | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
@@ -423,7 +425,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
         //| | REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |
         //| | REQ-SWR-018 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-019 | Draft |
-        //| | REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020 | Draft |
+        //| | REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020, TC-SWR-023 | Draft |
         //| | REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
         //| | REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |
     }

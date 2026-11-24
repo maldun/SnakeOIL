@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022 |
+| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
 
 ## Requirements
 
@@ -236,15 +236,15 @@
 ### REQ-SRD-018 – Nested part usages
 - Level: low   Subject: StructureReader
 - Group: Reading
-- Text: The StructureReader shall read each class derived from Part and nested in a part class as a part usage with its own members in source order.
-- Rationale: Nesting may be several levels deep. Example: `User` inside `Context`.
+- Text: The StructureReader shall read each class nested in a part class, whose only base is Part and which has no keyword in its class header, as a part usage with its own members in source order.
+- Rationale: Nesting may be several levels deep. Example: `User` inside `Context`. A nested class with another or a second base, or with a header keyword such as `metaclass=`, is no part usage and is an error (REQ-SRD-023). A nested requirement class is reported only by the requirement reader (REQ-RQR-022).
 - Parent: REQ-RDR-011
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-018
+- Verified by: TC-SRD-018, TC-SRD-024
 - Status: Draft
-- History: slice 4 draft, 2026-11-19
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
 
 ### REQ-SRD-019 – Interfaces
 - Level: low   Subject: StructureReader
@@ -262,15 +262,15 @@
 ### REQ-SRD-020 – Unknown interface end
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If an end of connect is not a port of a nested part of the same part class, then the StructureReader shall report an error naming the end and its line.
-- Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`.
+- Text: If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line.
+- Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-020
+- Verified by: TC-SRD-020, TC-SRD-023
 - Status: Draft
-- History: slice 4 draft, 2026-11-19
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
 
 ### REQ-SRD-021 – Conjugate of a non-port
 - Level: low   Subject: StructureReader
@@ -298,6 +298,84 @@
 - Status: Draft
 - History: slice 4 draft, 2026-11-19
 
+### REQ-SRD-023 – Nested class that is no part usage
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a class nested in a part class has a base other than Part alone, or a keyword in its class header, then the StructureReader shall report an error naming the class and its line.
+- Rationale: Example: `class E(Part, metaclass=type)`. No such class is read as a part usage.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-024
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
+### REQ-SRD-024 – Malformed interface statement
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a connect assignment in a part class has no single name as its target, is not written as `connect(...)` with the imported name, or does not have exactly two ports as positional arguments, then the StructureReader shall report an error naming the statement and its line.
+- Rationale: Examples: `a, b = connect(A.p, B.q)`, `snakeoil.connect(A.p, B.q)`, `connect(A.p)`. No such statement is dropped silently.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-025
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
+### REQ-SRD-025 – Interface from a port to itself
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If both ends of a connect are the same port, then the StructureReader shall read the interface and report a warning naming the interface and its line.
+- Rationale: Owner decision 2026-11-24. The SysML pilot (2026-09.1) accepts such an interface and no rule against it was found in the standard, so the translation goes on. Repeated interfaces over the same two ports are accepted without a message; two interfaces of the same name are an error (REQ-SWR-015). Example: `echo = connect(A.p, A.p)`.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-026
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
+### REQ-SRD-026 – Connect outside a part class
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a connect assignment stands at the top level of a file, then the StructureReader shall report an error naming the assigned name and its line.
+- Rationale: Owner decision 2026-11-24. An interface belongs inside the part class that holds the ports. Example: `x = connect(Room.A.p, Room.A.p)` at the top level.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-027
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
+### REQ-SRD-027 – Ignored top-level statements
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line.
+- Rationale: Owner decision 2026-11-24. Function definitions stay silent, because a function may hold a class that the requirement reader reports itself (TC-RQR-022). Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-028
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
+### REQ-SRD-028 – Default on a port definition feature
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a feature of a port definition has a default value, then the StructureReader shall report an error naming the feature and its line.
+- Rationale: A port feature has no default in this slice. Example: `a: Port[Out, float] = 1.0`.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-029
+- Status: Draft
+- History: A-11 approved 2026-11-25 (maldun)
+
 ## Assumptions
 
 none
@@ -322,8 +400,14 @@ none
 | REQ-SRD-015 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-015 | Draft |
 | REQ-SRD-016 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-016 | Draft |
 | REQ-SRD-017 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-017 | Draft |
-| REQ-SRD-018 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-018 | Draft |
+| REQ-SRD-018 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-018, TC-SRD-024 | Draft |
 | REQ-SRD-019 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-019 | Draft |
-| REQ-SRD-020 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-020 | Draft |
+| REQ-SRD-020 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-020, TC-SRD-023 | Draft |
 | REQ-SRD-021 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-021 | Draft |
 | REQ-SRD-022 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-022 | Draft |
+| REQ-SRD-023 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-024 | Draft |
+| REQ-SRD-024 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-025 | Draft |
+| REQ-SRD-025 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-026 | Draft |
+| REQ-SRD-026 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-027 | Draft |
+| REQ-SRD-027 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-028 | Draft |
+| REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |

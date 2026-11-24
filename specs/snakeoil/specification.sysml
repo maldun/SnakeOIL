@@ -40,8 +40,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-001:Parent:FR-1' from 'REQ-SYN-001' to 'FR-1';
         dependency 'REQ-SYN-001:Parent:HR-001' from 'REQ-SYN-001' to 'HR-001';
@@ -60,8 +60,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved confirmed in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-002:Parent:HR-001' from 'REQ-SYN-002' to 'HR-001';
         dependency 'REQ-SYN-002:Verified by:TC-SYN-002' from 'REQ-SYN-002' to 'TC-SYN-002';
@@ -79,8 +79,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-003:Parent:FR-1' from 'REQ-SYN-003' to 'FR-1';
         dependency 'REQ-SYN-003:Parent:FR-13' from 'REQ-SYN-003' to 'FR-13';
@@ -99,8 +99,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-004:Parent:FR-4' from 'REQ-SYN-004' to 'FR-4';
         dependency 'REQ-SYN-004:Verified by:TC-SYN-004' from 'REQ-SYN-004' to 'TC-SYN-004';
@@ -118,8 +118,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-005:Parent:FR-4' from 'REQ-SYN-005' to 'FR-4';
         dependency 'REQ-SYN-005:Verified by:TC-SYN-005' from 'REQ-SYN-005' to 'TC-SYN-005';
@@ -137,8 +137,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-006:Parent:FR-5' from 'REQ-SYN-006' to 'FR-5';
         dependency 'REQ-SYN-006:Verified by:TC-SYN-006' from 'REQ-SYN-006' to 'TC-SYN-006';
@@ -156,8 +156,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
             // blank-after: 2
         }
         dependency 'REQ-SYN-007:Parent:FR-3' from 'REQ-SYN-007' to 'FR-3';
@@ -176,8 +176,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-008";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-008:Parent:FR-4' from 'REQ-SYN-008' to 'FR-4';
         dependency 'REQ-SYN-008:Verified by:TC-SYN-008' from 'REQ-SYN-008' to 'TC-SYN-008';
@@ -195,8 +195,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-009:Parent:FR-3' from 'REQ-SYN-009' to 'FR-3';
         dependency 'REQ-SYN-009:Verified by:TC-SYN-009' from 'REQ-SYN-009' to 'TC-SYN-009';
@@ -214,8 +214,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-010:Parent:FR-3' from 'REQ-SYN-010' to 'FR-3';
         dependency 'REQ-SYN-010:Verified by:TC-SYN-010' from 'REQ-SYN-010' to 'TC-SYN-010';
@@ -233,8 +233,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-011:Parent:FR-4' from 'REQ-SYN-011' to 'FR-4';
         dependency 'REQ-SYN-011:Verified by:TC-SYN-011' from 'REQ-SYN-011' to 'TC-SYN-011';
@@ -251,8 +251,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-014, TC-LIB-013";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-012:Parent:FR-3' from 'REQ-SYN-012' to 'FR-3';
         dependency 'REQ-SYN-012:Parent:HR-001' from 'REQ-SYN-012' to 'HR-001';
@@ -271,8 +271,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-015, TC-LIB-014";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-013:Parent:FR-3' from 'REQ-SYN-013' to 'FR-3';
         dependency 'REQ-SYN-013:Parent:HR-001' from 'REQ-SYN-013' to 'HR-001';
@@ -291,8 +291,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-016, TC-SRD-017, TC-LIB-015";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-014:Parent:FR-3' from 'REQ-SYN-014' to 'FR-3';
         dependency 'REQ-SYN-014:Parent:HR-001' from 'REQ-SYN-014' to 'HR-001';
@@ -312,8 +312,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-018";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-015:Parent:FR-3' from 'REQ-SYN-015' to 'FR-3';
         dependency 'REQ-SYN-015:Parent:HR-001' from 'REQ-SYN-015' to 'HR-001';
@@ -331,8 +331,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-019, TC-LIB-016";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-SYN-016:Parent:FR-3' from 'REQ-SYN-016' to 'FR-3';
         dependency 'REQ-SYN-016:Parent:HR-001' from 'REQ-SYN-016' to 'HR-001';
@@ -351,8 +351,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-001:Parent:FR-2' from 'REQ-STR-001' to 'FR-2';
         dependency 'REQ-STR-001:Verified by:TC-STR-001' from 'REQ-STR-001' to 'TC-STR-001';
@@ -369,8 +369,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-002:Parent:FR-2' from 'REQ-STR-002' to 'FR-2';
         dependency 'REQ-STR-002:Verified by:TC-STR-002' from 'REQ-STR-002' to 'TC-STR-002';
@@ -387,8 +387,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-003:Parent:FR-3' from 'REQ-STR-003' to 'FR-3';
         dependency 'REQ-STR-003:Verified by:TC-STR-003' from 'REQ-STR-003' to 'TC-STR-003';
@@ -405,8 +405,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-004:Parent:FR-3' from 'REQ-STR-004' to 'FR-3';
         dependency 'REQ-STR-004:Verified by:TC-STR-004' from 'REQ-STR-004' to 'TC-STR-004';
@@ -423,8 +423,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-005:Parent:FR-3' from 'REQ-STR-005' to 'FR-3';
         dependency 'REQ-STR-005:Verified by:TC-STR-005' from 'REQ-STR-005' to 'TC-STR-005';
@@ -441,8 +441,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-006:Parent:FR-3' from 'REQ-STR-006' to 'FR-3';
         dependency 'REQ-STR-006:Verified by:TC-STR-006' from 'REQ-STR-006' to 'TC-STR-006';
@@ -459,8 +459,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-007:Parent:FR-2' from 'REQ-STR-007' to 'FR-2';
         dependency 'REQ-STR-007:Verified by:TC-STR-007' from 'REQ-STR-007' to 'TC-STR-007';
@@ -477,8 +477,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-008";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-008:Parent:FR-3' from 'REQ-STR-008' to 'FR-3';
         dependency 'REQ-STR-008:Verified by:TC-STR-008' from 'REQ-STR-008' to 'TC-STR-008';
@@ -495,8 +495,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-009:Parent:FR-3' from 'REQ-STR-009' to 'FR-3';
         dependency 'REQ-STR-009:Verified by:TC-STR-009' from 'REQ-STR-009' to 'TC-STR-009';
@@ -513,8 +513,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-010:Parent:FR-3' from 'REQ-STR-010' to 'FR-3';
         dependency 'REQ-STR-010:Verified by:TC-STR-010' from 'REQ-STR-010' to 'TC-STR-010';
@@ -531,8 +531,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-017, TC-TRN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-011:Parent:FR-3' from 'REQ-STR-011' to 'FR-3';
         dependency 'REQ-STR-011:Verified by:TC-SWR-017' from 'REQ-STR-011' to 'TC-SWR-017';
@@ -550,8 +550,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-018, TC-TRN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-012:Parent:FR-3' from 'REQ-STR-012' to 'FR-3';
         dependency 'REQ-STR-012:Verified by:TC-SWR-018' from 'REQ-STR-012' to 'TC-SWR-018';
@@ -569,8 +569,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-019, TC-TRN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-013:Parent:FR-3' from 'REQ-STR-013' to 'FR-3';
         dependency 'REQ-STR-013:Verified by:TC-SWR-019' from 'REQ-STR-013' to 'TC-SWR-019';
@@ -588,8 +588,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-020, TC-TRN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-014:Parent:FR-3' from 'REQ-STR-014' to 'FR-3';
         dependency 'REQ-STR-014:Verified by:TC-SWR-020' from 'REQ-STR-014' to 'TC-SWR-020';
@@ -607,8 +607,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-021, TC-TRN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-STR-015:Parent:FR-3' from 'REQ-STR-015' to 'FR-3';
         dependency 'REQ-STR-015:Verified by:TC-SWR-021' from 'REQ-STR-015' to 'TC-SWR-021';
@@ -626,8 +626,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-RQT-001:Parent:FR-4' from 'REQ-RQT-001' to 'FR-4';
         dependency 'REQ-RQT-001:Verified by:TC-RQT-001' from 'REQ-RQT-001' to 'TC-RQT-001';
@@ -644,8 +644,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-RQT-002:Parent:FR-4' from 'REQ-RQT-002' to 'FR-4';
         dependency 'REQ-RQT-002:Verified by:TC-RQT-002' from 'REQ-RQT-002' to 'TC-RQT-002';
@@ -662,8 +662,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-RQT-003:Parent:FR-4' from 'REQ-RQT-003' to 'FR-4';
         dependency 'REQ-RQT-003:Verified by:TC-RQT-003' from 'REQ-RQT-003' to 'TC-RQT-003';
@@ -680,8 +680,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-RQT-004:Parent:FR-4' from 'REQ-RQT-004' to 'FR-4';
         dependency 'REQ-RQT-004:Verified by:TC-RQT-004' from 'REQ-RQT-004' to 'TC-RQT-004';
@@ -698,8 +698,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-RQT-005:Parent:FR-4' from 'REQ-RQT-005' to 'FR-4';
         dependency 'REQ-RQT-005:Verified by:TC-RQT-005' from 'REQ-RQT-005' to 'TC-RQT-005';
@@ -716,8 +716,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-001:Parent:FR-5' from 'REQ-BEH-001' to 'FR-5';
         dependency 'REQ-BEH-001:Verified by:TC-BEH-001' from 'REQ-BEH-001' to 'TC-BEH-001';
@@ -734,8 +734,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-002:Parent:FR-5' from 'REQ-BEH-002' to 'FR-5';
         dependency 'REQ-BEH-002:Verified by:TC-BEH-002' from 'REQ-BEH-002' to 'TC-BEH-002';
@@ -752,8 +752,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-003:Parent:FR-5' from 'REQ-BEH-003' to 'FR-5';
         dependency 'REQ-BEH-003:Verified by:TC-BEH-003' from 'REQ-BEH-003' to 'TC-BEH-003';
@@ -770,8 +770,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-004:Parent:FR-5' from 'REQ-BEH-004' to 'FR-5';
         dependency 'REQ-BEH-004:Verified by:TC-BEH-004' from 'REQ-BEH-004' to 'TC-BEH-004';
@@ -788,8 +788,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-005:Parent:FR-5' from 'REQ-BEH-005' to 'FR-5';
         dependency 'REQ-BEH-005:Verified by:TC-BEH-005' from 'REQ-BEH-005' to 'TC-BEH-005';
@@ -806,8 +806,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-BEH-006:Parent:FR-5' from 'REQ-BEH-006' to 'FR-5';
         dependency 'REQ-BEH-006:Verified by:TC-BEH-006' from 'REQ-BEH-006' to 'TC-BEH-006';
@@ -824,8 +824,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-DGN-001:Parent:FR-13' from 'REQ-DGN-001' to 'FR-13';
         dependency 'REQ-DGN-001:Verified by:TC-DGN-001' from 'REQ-DGN-001' to 'TC-DGN-001';
@@ -842,8 +842,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-DGN-002:Parent:FR-13' from 'REQ-DGN-002' to 'FR-13';
         dependency 'REQ-DGN-002:Verified by:TC-DGN-002' from 'REQ-DGN-002' to 'TC-DGN-002';
@@ -860,8 +860,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-DGN-003:Parent:NFR-3' from 'REQ-DGN-003' to 'NFR-3';
         dependency 'REQ-DGN-003:Parent:FR-13' from 'REQ-DGN-003' to 'FR-13';
@@ -879,8 +879,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-DGN-004:Parent:FR-13' from 'REQ-DGN-004' to 'FR-13';
         dependency 'REQ-DGN-004:Verified by:TC-DGN-004' from 'REQ-DGN-004' to 'TC-DGN-004';
@@ -897,8 +897,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-DGN-005:Parent:NFR-3' from 'REQ-DGN-005' to 'NFR-3';
         dependency 'REQ-DGN-005:Verified by:TC-DGN-005' from 'REQ-DGN-005' to 'TC-DGN-005';
@@ -915,8 +915,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REP-001:Parent:NFR-2' from 'REQ-REP-001' to 'NFR-2';
         dependency 'REQ-REP-001:Verified by:TC-REP-001' from 'REQ-REP-001' to 'TC-REP-001';
@@ -933,8 +933,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REP-002:Parent:NFR-7' from 'REQ-REP-002' to 'NFR-7';
         dependency 'REQ-REP-002:Verified by:TC-REP-002' from 'REQ-REP-002' to 'TC-REP-002';
@@ -951,8 +951,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REP-003:Parent:HR-004' from 'REQ-REP-003' to 'HR-004';
         dependency 'REQ-REP-003:Verified by:TC-REP-003' from 'REQ-REP-003' to 'TC-REP-003';
@@ -969,8 +969,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REP-004:Parent:HR-004' from 'REQ-REP-004' to 'HR-004';
         dependency 'REQ-REP-004:Verified by:TC-REP-004' from 'REQ-REP-004' to 'TC-REP-004';
@@ -988,8 +988,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-001:Parent:HR-002' from 'REQ-REF-001' to 'HR-002';
         dependency 'REQ-REF-001:Parent:FR-10' from 'REQ-REF-001' to 'FR-10';
@@ -1008,8 +1008,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-002:Parent:FR-10' from 'REQ-REF-002' to 'FR-10';
         dependency 'REQ-REF-002:Parent:HR-003' from 'REQ-REF-002' to 'HR-003';
@@ -1028,8 +1028,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-003:Parent:FR-10' from 'REQ-REF-003' to 'FR-10';
         dependency 'REQ-REF-003:Verified by:TC-REF-003' from 'REQ-REF-003' to 'TC-REF-003';
@@ -1047,8 +1047,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-004:Parent:FR-10' from 'REQ-REF-004' to 'FR-10';
         dependency 'REQ-REF-004:Parent:FR-2' from 'REQ-REF-004' to 'FR-2';
@@ -1066,8 +1066,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REF-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-005:Parent:FR-2' from 'REQ-REF-005' to 'FR-2';
         dependency 'REQ-REF-005:Parent:NFR-5' from 'REQ-REF-005' to 'NFR-5';
@@ -1085,8 +1085,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REF-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-REF-006:Parent:FR-5' from 'REQ-REF-006' to 'FR-5';
         dependency 'REQ-REF-006:Parent:FR-11' from 'REQ-REF-006' to 'FR-11';
@@ -1104,8 +1104,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-TRN-001:Parent:FR-2' from 'REQ-TRN-001' to 'FR-2';
         dependency 'REQ-TRN-001:Verified by:TC-TRN-001' from 'REQ-TRN-001' to 'TC-TRN-001';
@@ -1122,8 +1122,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-TRN-002:Parent:FR-13' from 'REQ-TRN-002' to 'FR-13';
         dependency 'REQ-TRN-002:Parent:NFR-3' from 'REQ-TRN-002' to 'NFR-3';
@@ -1141,8 +1141,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
         dependency 'REQ-TRN-003:Parent:FR-13' from 'REQ-TRN-003' to 'FR-13';
         dependency 'REQ-TRN-003:Verified by:TC-TRN-003' from 'REQ-TRN-003' to 'TC-TRN-003';
@@ -3579,6 +3579,76 @@ package Spec_snakeoil {
             attribute 'c6' = "one error each, naming the member";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-023'> TcSrd023 {
+            // style: row
+            attribute 'c1' = "TC-SRD-023";
+            attribute 'c2' = "REQ-SRD-020";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a connect before its nested part; a connect with the end path `Outer.Inner.p`";
+            attribute 'c6' = "one error per end, naming it, at the statement line; no interface";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-024'> TcSrd024 {
+            // style: row
+            attribute 'c1' = "TC-SRD-024";
+            attribute 'c2' = "REQ-SRD-023, REQ-SRD-018";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`class E(Part, metaclass=type)` nested in a part";
+            attribute 'c6' = "one error naming E at its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-025'> TcSrd025 {
+            // style: row
+            attribute 'c1' = "TC-SRD-025";
+            attribute 'c2' = "REQ-SRD-024";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`a, b = connect(...)` and `snakeoil.connect(...)` in a part";
+            attribute 'c6' = "one error each; the second names connect";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-026'> TcSrd026 {
+            // style: row
+            attribute 'c1' = "TC-SRD-026";
+            attribute 'c2' = "REQ-SRD-025";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`echo = connect(A.p, A.p)`";
+            attribute 'c6' = "one warning at the line; the interface is written";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-027'> TcSrd027 {
+            // style: row
+            attribute 'c1' = "TC-SRD-027";
+            attribute 'c2' = "REQ-SRD-026";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`x = connect(...)` at the top level";
+            attribute 'c6' = "one error naming x";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-028'> TcSrd028 {
+            // style: row
+            attribute 'c1' = "TC-SRD-028";
+            attribute 'c2' = "REQ-SRD-027";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`y = 5`, `print(\"hi\")` and a function at the top level";
+            attribute 'c6' = "warnings for the first two, none for the function";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-029'> TcSrd029 {
+            // style: row
+            attribute 'c1' = "TC-SRD-029";
+            attribute 'c2' = "REQ-SRD-028";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`a: Port[Out, float] = 1.0` in a port definition";
+            attribute 'c6' = "one error naming a";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RDR-011'> TcRdr011 {
             // style: row
             attribute 'c1' = "TC-RDR-011";
@@ -3647,6 +3717,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a model with a part first in the source and attribute and port definitions after it";
             attribute 'c6' = "definitions written before the part";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-023'> TcSwr023 {
+            // style: row
+            attribute 'c1' = "TC-SWR-023";
+            attribute 'c2' = "REQ-SWR-008, REQ-SWR-019";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a nested part Coil of Heater with a declarative port power_on; a nested part whose class name has no underscore";
+            attribute 'c6' = "`port def HeaterCoilPowerOnPort` is written and used; the usage is `part coil {`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-WRT-006'> TcWrt006 {
@@ -5286,6 +5366,69 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-SRD-022'; }
         }
+        verification def <'TC-SRD-023#scenario'> TcSrd023Scenario {
+            attribute '@Title' = "Interface ends must be direct nested parts that come first";
+            attribute 'Verifies' = "REQ-SRD-020";
+            attribute 'Given' = "a part Room with a connect at line 9 that names the nested part A, which comes at line 10; and a part with a connect over the path `Outer.Inner.p`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error per end names it at the statement line, and no interface is read";
+            // derived
+            objective { verify 'REQ-SRD-020'; }
+        }
+        verification def <'TC-SRD-024#scenario'> TcSrd024Scenario {
+            attribute '@Title' = "Nested class that is no part usage";
+            attribute 'Verifies' = "REQ-SRD-023, REQ-SRD-018";
+            attribute 'Given' = "a part with the nested class `E(Part, metaclass=type)` at line 5";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names E at line 5";
+            // derived
+            objective { verify 'REQ-SRD-023'; verify 'REQ-SRD-018'; }
+        }
+        verification def <'TC-SRD-025#scenario'> TcSrd025Scenario {
+            attribute '@Title' = "Malformed interface statements";
+            attribute 'Verifies' = "REQ-SRD-024";
+            attribute 'Given' = "a part with `a, b = connect(A.p, B.p)` and one with `c = snakeoil.connect(A.p, A.p)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each at the statement line; the message of the second names connect";
+            // derived
+            objective { verify 'REQ-SRD-024'; }
+        }
+        verification def <'TC-SRD-026#scenario'> TcSrd026Scenario {
+            attribute '@Title' = "A port connected to itself";
+            attribute 'Verifies' = "REQ-SRD-025";
+            attribute 'Given' = "a part with the nested part A (port p) and `echo = connect(A.p, A.p)` at line 12";
+            attribute 'When' = "it is read and written";
+            attribute 'Then' = "one warning names echo at line 12 and the text has `interface echo connect a.p to a.p;`";
+            // derived
+            objective { verify 'REQ-SRD-025'; }
+        }
+        verification def <'TC-SRD-027#scenario'> TcSrd027Scenario {
+            attribute '@Title' = "Connect outside a part class";
+            attribute 'Verifies' = "REQ-SRD-026";
+            attribute 'Given' = "`x = connect(Room.A.p, Room.A.p)` at the top level at line 12";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names x at line 12";
+            // derived
+            objective { verify 'REQ-SRD-026'; }
+        }
+        verification def <'TC-SRD-028#scenario'> TcSrd028Scenario {
+            attribute '@Title' = "Ignored top-level statements";
+            attribute 'Verifies' = "REQ-SRD-027";
+            attribute 'Given' = "a file with a docstring, two imports, `y = 5` at line 4, `print(\"hi\")` at line 5 and a function at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two warnings, at lines 4 and 5, and none for the docstring, the imports and the function";
+            // derived
+            objective { verify 'REQ-SRD-027'; }
+        }
+        verification def <'TC-SRD-029#scenario'> TcSrd029Scenario {
+            attribute '@Title' = "Default on a port definition feature";
+            attribute 'Verifies' = "REQ-SRD-028";
+            attribute 'Given' = "a port definition with `a: Port[Out, float] = 1.0` at line 5";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names a at line 5";
+            // derived
+            objective { verify 'REQ-SRD-028'; }
+        }
         verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
             attribute '@Title' = "The lamp example is read as a whole";
             attribute 'Verifies' = "REQ-RDR-011";
@@ -5348,6 +5491,15 @@ package Spec_snakeoil {
             attribute 'Then' = "the text has `attribute def Request;` before `port def RequestPort` before `part def Room`";
             // derived
             objective { verify 'REQ-SWR-021'; }
+        }
+        verification def <'TC-SWR-023#scenario'> TcSwr023Scenario {
+            attribute '@Title' = "Port definitions of nested ports and usage names";
+            attribute 'Verifies' = "REQ-SWR-008, REQ-SWR-019";
+            attribute 'Given' = "a part Heater with the nested part Coil that has a declarative port power_on, and a nested part named Spot";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `port def HeaterCoilPowerOnPort {`, the port usage `port powerOn : HeaterCoilPowerOnPort;` inside `part coil {`, and `part spot {`";
+            // derived
+            objective { verify 'REQ-SWR-008'; verify 'REQ-SWR-019'; }
         }
         verification def <'TC-WRT-006#scenario'> TcWrt006Scenario {
             attribute '@Title' = "The lamp example is written as the golden text";

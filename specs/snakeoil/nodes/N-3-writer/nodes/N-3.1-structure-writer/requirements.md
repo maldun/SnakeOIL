@@ -108,15 +108,15 @@
 ### REQ-SWR-008 – Declarative port definitions
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write a declarative port as a port definition named after the part and the port, with one directed feature, and a port usage typed by it.
-- Rationale: REQ-STR-008. The port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`.
+- Text: The StructureWriter shall write a declarative port as a port definition named after its owner and the port, with one directed feature, and a port usage typed by it.
+- Rationale: REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; the port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`; the same port in the nested part Coil of Heater gives `port def HeaterCoilPowerOnPort`. The same rule holds for signature ports (REQ-SWR-009).
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-008
+- Verified by: TC-SWR-008, TC-SWR-023
 - Status: Draft
-- History: –
+- History: A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
 
 ### REQ-SWR-009 – Signature port definitions
 - Level: low   Subject: StructureWriter
@@ -252,15 +252,15 @@
 ### REQ-SWR-019 – Nested part usages
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in lower camel case.
-- Rationale: Example: `ReflectingSource` gives `part reflectingSource {`.
+- Text: The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in camel case with a lower-case first letter.
+- Rationale: Example: `ReflectingSource` gives `part reflectingSource {`. The first letter is lower-cased also if the class name has no underscore.
 - Parent: REQ-WRT-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-020
+- Verified by: TC-SWR-020, TC-SWR-023
 - Status: Draft
-- History: slice 4 draft, 2026-11-19
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
 
 ### REQ-SWR-020 – Interfaces
 - Level: low   Subject: StructureWriter
@@ -302,7 +302,7 @@ none
 | REQ-SWR-005 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-005 | Draft |
 | REQ-SWR-006 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-006 | Draft |
 | REQ-SWR-007 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-007 | Draft |
-| REQ-SWR-008 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-008 | Draft |
+| REQ-SWR-008 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-008, TC-SWR-023 | Draft |
 | REQ-SWR-009 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-009 | Draft |
 | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
 | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
@@ -313,6 +313,6 @@ none
 | REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
 | REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |
 | REQ-SWR-018 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-019 | Draft |
-| REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020 | Draft |
+| REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020, TC-SWR-023 | Draft |
 | REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
 | REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |

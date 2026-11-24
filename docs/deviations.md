@@ -9,3 +9,4 @@ Needed for OC-2 (every example construct is either expressible or on this list).
 | D-3 | `action`, `perform`, `succession flow` | not yet expressible | planned for slice 5, not dropped |
 | D-4 | spaces in names (`package 'Flashlight Example'`) | the package name comes from the file name (`flashlight_structure` gives `FlashlightStructure`) | a Python module name has no spaces |
 | D-5 | `connect` ends written as paths (`user.onOffCmdPort`) | `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)` with the nested classes | `Conjugate[P]` and `connect(...)` are the forms mypy accepts (`~P` is rejected) |
+| D-6 | a path through nested parts as an interface end (`user.arm.port`) | only a direct nested part and its port: `connect(A.p, B.q)`; a deeper path is an error | limit of slice 4 (REQ-SRD-020); planned if a corpus example needs it |

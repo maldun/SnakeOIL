@@ -92,7 +92,7 @@ def test_f3_a_reserved_name_in_a_nested_part_gives_a_warning() -> None:
     assert summary(problems) == [("warning", "start", 6)]
 
 
-@pytest.mark.req("REQ-SRD-019")
+@pytest.mark.req("REQ-SRD-024")
 def test_f7a_a_connect_with_a_tuple_target_is_an_error() -> None:
     """F-7a: `a, b = connect(...)` is not silently dropped.
 
@@ -114,7 +114,7 @@ def test_f7a_a_connect_with_a_tuple_target_is_an_error() -> None:
     assert [(p.kind, p.line) for p in problems] == [("error", 15)]
 
 
-@pytest.mark.req("REQ-SRD-019")
+@pytest.mark.req("REQ-SRD-024")
 def test_f7b_a_dotted_connect_gets_a_hint() -> None:
     """F-7b: `snakeoil.connect(...)` says to use `connect(...)`.
 
@@ -139,7 +139,7 @@ def test_f7b_a_dotted_connect_gets_a_hint() -> None:
     assert "annotation" not in problem.message
 
 
-@pytest.mark.req("REQ-SRD-018")
+@pytest.mark.req("REQ-SRD-023")
 def test_f7c_class_keywords_of_a_nested_part_are_an_error() -> None:
     """F-7c: `class E(Part, metaclass=type)` is not a plain nested part.
 
@@ -176,7 +176,7 @@ def test_f7d_a_requirement_class_in_a_part_gets_one_error() -> None:
     assert "top level" in problem.message
 
 
-@pytest.mark.req("REQ-SRD-022")
+@pytest.mark.req("REQ-SRD-028")
 def test_f7e_a_default_on_a_port_definition_feature_is_an_error() -> None:
     """F-7e: a default value of a port definition feature is not silently ignored.
 

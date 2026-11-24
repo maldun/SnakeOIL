@@ -17,7 +17,7 @@ ROOM = (
 )
 
 
-@pytest.mark.req("REQ-SRD-019")
+@pytest.mark.req("REQ-SRD-025")
 def test_f6_a_port_connected_to_itself_is_accepted_with_a_warning() -> None:
     """F-6 (5): `connect(A.p, A.p)` is written and gives a warning naming the interface.
 
@@ -38,7 +38,7 @@ def test_f6_a_port_connected_to_itself_is_accepted_with_a_warning() -> None:
     assert "interface echo connect a.p to a.p;" in text
 
 
-@pytest.mark.req("REQ-SRD-019")
+@pytest.mark.req("REQ-SRD-026")
 def test_f6_a_connect_outside_a_part_class_is_an_error() -> None:
     """F-6 (6): a top-level `x = connect(...)` is an error, not silently dropped.
 
@@ -57,7 +57,7 @@ def test_f6_a_connect_outside_a_part_class_is_an_error() -> None:
     assert "part class" in problem.message
 
 
-@pytest.mark.req("REQ-SRD-001")
+@pytest.mark.req("REQ-SRD-027")
 def test_f6_other_top_level_statements_give_a_warning() -> None:
     """F-6 (6): an assignment or a call at the top level is ignored with a warning; a function is not.
 
@@ -138,3 +138,31 @@ def test_f6_an_end_deeper_than_one_nested_part_is_an_error() -> None:
         ("error", 13),
     ]
     assert all("Part.port" in p.message for p in diagnostics.problems)
+
+
+@pytest.mark.req("REQ-SWR-008")
+def test_f6_port_definitions_of_nested_ports_are_named_by_the_owner_path() -> None:
+    """F-6 (4): a nested port's definition is named owner path + port + Port; usage names start lower-case.
+
+    Example: `HeaterCoilPowerOnPort` for power_on in Coil of Heater; the nested part Spot is `spot`.
+    """
+    # Given a part Heater with the nested parts Coil (a declarative port) and Spot
+    source = (
+        "from snakeoil import In, Part, Port\n\n\n"
+        "class Heater(Part):\n"
+        "    class Coil(Part):\n        power_on: Port[In, bool]\n\n"
+        "    class Spot(Part): ...\n"
+    )
+
+    # When it is read and written
+    diagnostics = Diagnostics()
+    text = write_structure(read_source(source, "m.pyio", diagnostics), diagnostics)
+
+    # Then the definition, its use and the usage names are as in the scenario
+    assert diagnostics.problems == []
+    assert (
+        "    port def HeaterCoilPowerOnPort {\n        in powerOn : Boolean;\n" in text
+    )
+    assert "            port powerOn : HeaterCoilPowerOnPort;\n" in text
+    assert "        part coil {\n" in text
+    assert "        part spot {\n" in text

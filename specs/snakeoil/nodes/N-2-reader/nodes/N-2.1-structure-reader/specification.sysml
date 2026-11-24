@@ -13,7 +13,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022 |
+        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
         //|
         //| ## Requirements
         //|
@@ -324,23 +324,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-017:Parent:REQ-RDR-011' from 'REQ-SRD-017' to 'REQ-RDR-011';
         dependency 'REQ-SRD-017:Verified by:TC-SRD-017' from 'REQ-SRD-017' to 'TC-SRD-017';
         requirement def <'REQ-SRD-018'> ReqSrd018 {
-            doc /* The StructureReader shall read each class derived from Part and nested in a part class as a part usage with its own members in source order. */
+            doc /* The StructureReader shall read each class nested in a part class, whose only base is Part and which has no keyword in its class header, as a part usage with its own members in source order. */
             attribute '@Title' = "Nested part usages";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Nesting may be several levels deep. Example: `User` inside `Context`.";
+            attribute 'Rationale' = "Nesting may be several levels deep. Example: `User` inside `Context`. A nested class with another or a second base, or with a header keyword such as `metaclass=`, is no part usage and is an error (REQ-SRD-023). A nested requirement class is reported only by the requirement reader (REQ-RQR-022).";
             attribute 'Parent' = "REQ-RDR-011";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-018";
+            attribute 'Verified by' = "TC-SRD-018, TC-SRD-024";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SRD-018:Parent:REQ-RDR-011' from 'REQ-SRD-018' to 'REQ-RDR-011';
         dependency 'REQ-SRD-018:Verified by:TC-SRD-018' from 'REQ-SRD-018' to 'TC-SRD-018';
+        dependency 'REQ-SRD-018:Verified by:TC-SRD-024' from 'REQ-SRD-018' to 'TC-SRD-024';
         requirement def <'REQ-SRD-019'> ReqSrd019 {
             doc /* The StructureReader shall read the assignment of connect(A.p, B.q) in a part class as an interface with its name, its two ends and its line. */
             attribute '@Title' = "Interfaces";
@@ -360,23 +361,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-019:Parent:REQ-RDR-011' from 'REQ-SRD-019' to 'REQ-RDR-011';
         dependency 'REQ-SRD-019:Verified by:TC-SRD-019' from 'REQ-SRD-019' to 'TC-SRD-019';
         requirement def <'REQ-SRD-020'> ReqSrd020 {
-            doc /* If an end of connect is not a port of a nested part of the same part class, then the StructureReader shall report an error naming the end and its line. */
+            doc /* If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
             attribute '@Title' = "Unknown interface end";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`.";
+            attribute 'Rationale' = "Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-020";
+            attribute 'Verified by' = "TC-SRD-020, TC-SRD-023";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SRD-020:Parent:REQ-RDR-006' from 'REQ-SRD-020' to 'REQ-RDR-006';
         dependency 'REQ-SRD-020:Verified by:TC-SRD-020' from 'REQ-SRD-020' to 'TC-SRD-020';
+        dependency 'REQ-SRD-020:Verified by:TC-SRD-023' from 'REQ-SRD-020' to 'TC-SRD-023';
         requirement def <'REQ-SRD-021'> ReqSrd021 {
             doc /* If Conjugate is applied to a type that is not a port definition of the model, then the StructureReader shall report an error naming the type and its line. */
             attribute '@Title' = "Conjugate of a non-port";
@@ -413,6 +415,114 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-022:Parent:REQ-RDR-006' from 'REQ-SRD-022' to 'REQ-RDR-006';
         dependency 'REQ-SRD-022:Verified by:TC-SRD-022' from 'REQ-SRD-022' to 'TC-SRD-022';
+        requirement def <'REQ-SRD-023'> ReqSrd023 {
+            doc /* If a class nested in a part class has a base other than Part alone, or a keyword in its class header, then the StructureReader shall report an error naming the class and its line. */
+            attribute '@Title' = "Nested class that is no part usage";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class E(Part, metaclass=type)`. No such class is read as a part usage.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-024";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-023:Parent:REQ-RDR-006' from 'REQ-SRD-023' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-023:Verified by:TC-SRD-024' from 'REQ-SRD-023' to 'TC-SRD-024';
+        requirement def <'REQ-SRD-024'> ReqSrd024 {
+            doc /* If a connect assignment in a part class has no single name as its target, is not written as `connect(...)` with the imported name, or does not have exactly two ports as positional arguments, then the StructureReader shall report an error naming the statement and its line. */
+            attribute '@Title' = "Malformed interface statement";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Examples: `a, b = connect(A.p, B.q)`, `snakeoil.connect(A.p, B.q)`, `connect(A.p)`. No such statement is dropped silently.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-025";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-024:Parent:REQ-RDR-006' from 'REQ-SRD-024' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-024:Verified by:TC-SRD-025' from 'REQ-SRD-024' to 'TC-SRD-025';
+        requirement def <'REQ-SRD-025'> ReqSrd025 {
+            doc /* If both ends of a connect are the same port, then the StructureReader shall read the interface and report a warning naming the interface and its line. */
+            attribute '@Title' = "Interface from a port to itself";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Owner decision 2026-11-24. The SysML pilot (2026-09.1) accepts such an interface and no rule against it was found in the standard, so the translation goes on. Repeated interfaces over the same two ports are accepted without a message; two interfaces of the same name are an error (REQ-SWR-015). Example: `echo = connect(A.p, A.p)`.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-026";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-025:Parent:REQ-RDR-006' from 'REQ-SRD-025' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-025:Verified by:TC-SRD-026' from 'REQ-SRD-025' to 'TC-SRD-026';
+        requirement def <'REQ-SRD-026'> ReqSrd026 {
+            doc /* If a connect assignment stands at the top level of a file, then the StructureReader shall report an error naming the assigned name and its line. */
+            attribute '@Title' = "Connect outside a part class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Owner decision 2026-11-24. An interface belongs inside the part class that holds the ports. Example: `x = connect(Room.A.p, Room.A.p)` at the top level.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-027";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-026:Parent:REQ-RDR-006' from 'REQ-SRD-026' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-026:Verified by:TC-SRD-027' from 'REQ-SRD-026' to 'TC-SRD-027';
+        requirement def <'REQ-SRD-027'> ReqSrd027 {
+            doc /* If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line. */
+            attribute '@Title' = "Ignored top-level statements";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Owner decision 2026-11-24. Function definitions stay silent, because a function may hold a class that the requirement reader reports itself (TC-RQR-022). Example: `y = 5` and `print(\"hi\")`. Nothing is executed (REQ-SRD-001).";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-028";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-027:Parent:REQ-RDR-006' from 'REQ-SRD-027' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-027:Verified by:TC-SRD-028' from 'REQ-SRD-027' to 'TC-SRD-028';
+        requirement def <'REQ-SRD-028'> ReqSrd028 {
+            doc /* If a feature of a port definition has a default value, then the StructureReader shall report an error naming the feature and its line. */
+            attribute '@Title' = "Default on a port definition feature";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A port feature has no default in this slice. Example: `a: Port[Out, float] = 1.0`.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-029";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun)";
+        }
+        dependency 'REQ-SRD-028:Parent:REQ-RDR-006' from 'REQ-SRD-028' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-028:Verified by:TC-SRD-029' from 'REQ-SRD-028' to 'TC-SRD-029';
         //| ## Assumptions
         //|
         //| none
@@ -437,10 +547,16 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-015 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-015 | Draft |
         //| | REQ-SRD-016 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-016 | Draft |
         //| | REQ-SRD-017 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-017 | Draft |
-        //| | REQ-SRD-018 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-018 | Draft |
+        //| | REQ-SRD-018 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-018, TC-SRD-024 | Draft |
         //| | REQ-SRD-019 | low | REQ-RDR-011 | StructureReader | – | – | TC-SRD-019 | Draft |
-        //| | REQ-SRD-020 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-020 | Draft |
+        //| | REQ-SRD-020 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-020, TC-SRD-023 | Draft |
         //| | REQ-SRD-021 | low | REQ-RDR-005 | StructureReader | – | – | TC-SRD-021 | Draft |
         //| | REQ-SRD-022 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-022 | Draft |
+        //| | REQ-SRD-023 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-024 | Draft |
+        //| | REQ-SRD-024 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-025 | Draft |
+        //| | REQ-SRD-025 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-026 | Draft |
+        //| | REQ-SRD-026 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-027 | Draft |
+        //| | REQ-SRD-027 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-028 | Draft |
+        //| | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
     }
 }

@@ -136,6 +136,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved and applied (2026-11-24)
 - Approved by: maldun, 2026-11-24
 
+### A-11: behavior of slice 4 that only the code defined (REQ-SRD-018, 020, 023 to 028, REQ-SWR-008, 019; TC-SRD-023 to 029, TC-SWR-023)
+- Found in: slice 4 verification, finding F-6 (`verification-report-slice4.md`)
+- Decision (owner, 2026-11-24 and 2026-11-25): items 1 to 4 keep the code's behavior and get wording; item 5 (a port connected to itself) is accepted with a warning; item 6 (top level): error for `connect`, warning for other statements except imports, docstring, classes and functions. Draft and wording: `amendment-a11-slice4-behavior.md`.
+- Applied (2026-11-25): requirement files of N-2.1 and N-3.1, `test-spec.md` (summary rows and scenarios), `architecture.sysml` (satisfy links for REQ-SRD-023 to 028), `docs/deviations.md` (D-6), mirrors regenerated. The checks are free unit tests (`tests/unit/test_f6_decisions_slice4.py`, `test_verification_findings_slice4.py`); markers point to the new IDs.
+- Open for the owner: install `dev-staging/a11-test-requirements.patch` (protected `test-requirements.md`: the new checks into the `Applies to:` lines of the test requirements that cover TC-SRD-022 and TC-SWR-022); optional promotion of the checks to protected acceptance tests.
+- Kind: amendment (wording follows behavior; new problem requirements)
+- Status: approved and applied, except the protected file
+- Approved by: maldun, 2026-11-25
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
@@ -169,12 +178,12 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |
 | With several files, a failure wins over a rejection in the exit code | src/snakeoil/refcheck/cli.py | Add to REQ-CHK-004 (edge case already in the test spec for one file) |
 | Base image is `eclipse-temurin:21-jdk-noble` (Ubuntu 24.04, Python 3.12), pinned to the tag but not to a digest | containers/Containerfile | Pin the digest when the pins file gets a section for images |
-| Slice 4 (verification F-6): an interface end must name a direct nested part of the same part class that comes before the `connect` line, and a port of it; `A.A.p` is an error | src/snakeoil/reader/structure.py | Add to REQ-SRD-020 |
-| Slice 4 (F-6): a nested class counts as a part usage only if `Part` is its only base and it has no keywords in the header; other forms are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-018 |
-| Slice 4 (F-6): the usage name of a nested part is the class name in lower camel case with the first letter always lower case; port definitions generated for nested ports are named owner path plus port name plus `Port` (`CtxARPort`) | src/snakeoil/writer/structure.py | Add to REQ-SWR-019 and REQ-SWR-008 |
-| Slice 4 (F-6): `connect(A.p, A.p)` and repeated interfaces over the same ports are accepted (the pilot accepts both); identical ends give a warning "both ends of 'x' are the same port" (owner decision 2026-11-24, tests/unit/test_f6_decisions_slice4.py) | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 |
-| Slice 4 (F-6): a top-level `x = connect(...)` is an error ("must be inside a part class"); any other top-level statement except imports, the docstring, classes and function definitions gets the warning "not part of the model and is ignored" (owner decision 2026-11-24, level 2; functions stay silent because protected TC-RQR-022, 028 and 030 hold requirement classes in top-level functions) | src/snakeoil/reader/structure.py | Add to REQ-SRD-001 and REQ-SRD-019 |
-| Slice 4 (F-7): `a, b = connect(...)`, `snakeoil.connect(...)` and a default on a port definition feature are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 and REQ-SRD-022 |
+| Slice 4 (verification F-6): an interface end must name a direct nested part of the same part class that comes before the `connect` line, and a port of it; `A.A.p` is an error | src/snakeoil/reader/structure.py | Specified in A-11 |
+| Slice 4 (F-6): a nested class counts as a part usage only if `Part` is its only base and it has no keywords in the header; other forms are errors | src/snakeoil/reader/structure.py | Specified in A-11 |
+| Slice 4 (F-6): the usage name of a nested part is the class name in lower camel case with the first letter always lower case; port definitions generated for nested ports are named owner path plus port name plus `Port` (`CtxARPort`) | src/snakeoil/writer/structure.py | Specified in A-11 |
+| Slice 4 (F-6): `connect(A.p, A.p)` and repeated interfaces over the same ports are accepted (the pilot accepts both); identical ends give a warning "both ends of 'x' are the same port" (owner decision 2026-11-24, tests/unit/test_f6_decisions_slice4.py) | src/snakeoil/reader/structure.py | Specified in A-11 (REQ-SRD-025) |
+| Slice 4 (F-6): a top-level `x = connect(...)` is an error ("must be inside a part class"); any other top-level statement except imports, the docstring, classes and function definitions gets the warning "not part of the model and is ignored" (owner decision 2026-11-24, level 2; functions stay silent because protected TC-RQR-022, 028 and 030 hold requirement classes in top-level functions) | src/snakeoil/reader/structure.py | Specified in A-11 (REQ-SRD-026, 027) |
+| Slice 4 (F-7): `a, b = connect(...)`, `snakeoil.connect(...)` and a default on a port definition feature are errors | src/snakeoil/reader/structure.py | Specified in A-11 |
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).

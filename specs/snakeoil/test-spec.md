@@ -168,6 +168,13 @@
 | TC-SRD-020 | REQ-SRD-020 | unit | 1 | connect with an end that is no port of a nested part | error naming the end and its line | exact (stage 1) |
 | TC-SRD-021 | REQ-SRD-021 | unit | 1 | Conjugate[float] and Conjugate[Room] | one error each, naming the type | exact (stage 1) |
 | TC-SRD-022 | REQ-SRD-022 | unit | 1 | an attribute definition with a member; a port definition with a non-port member | one error each, naming the member | exact (stage 1) |
+| TC-SRD-023 | REQ-SRD-020 | unit | 1 | a connect before its nested part; a connect with the end path `Outer.Inner.p` | one error per end, naming it, at the statement line; no interface | exact (stage 1) |
+| TC-SRD-024 | REQ-SRD-023, REQ-SRD-018 | unit | 1 | `class E(Part, metaclass=type)` nested in a part | one error naming E at its line | exact (stage 1) |
+| TC-SRD-025 | REQ-SRD-024 | unit | 1 | `a, b = connect(...)` and `snakeoil.connect(...)` in a part | one error each; the second names connect | exact (stage 1) |
+| TC-SRD-026 | REQ-SRD-025 | unit | 1 | `echo = connect(A.p, A.p)` | one warning at the line; the interface is written | exact (stage 1) |
+| TC-SRD-027 | REQ-SRD-026 | unit | 1 | `x = connect(...)` at the top level | one error naming x | exact (stage 1) |
+| TC-SRD-028 | REQ-SRD-027 | unit | 1 | `y = 5`, `print("hi")` and a function at the top level | warnings for the first two, none for the function | exact (stage 1) |
+| TC-SRD-029 | REQ-SRD-028 | unit | 1 | `a: Port[Out, float] = 1.0` in a port definition | one error naming a | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -175,6 +182,7 @@
 | TC-SWR-020 | REQ-SWR-019 | unit | 1 | a nested part ReflectingSource with one port, nested twice | `part reflectingSource {` with the members one step deeper | exact (stage 1) |
 | TC-SWR-021 | REQ-SWR-020 | unit | 1 | one interface | `interface personToLamp connect person.signalPort to lamp.signalPort;` | exact (stage 1) |
 | TC-SWR-022 | REQ-SWR-021 | unit | 1 | a model with a part first in the source and attribute and port definitions after it | definitions written before the part | exact (stage 1) |
+| TC-SWR-023 | REQ-SWR-008, REQ-SWR-019 | unit | 1 | a nested part Coil of Heater with a declarative port power_on; a nested part whose class name has no underscore | `port def HeaterCoilPowerOnPort` is written and used; the usage is `part coil {` | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
@@ -1203,6 +1211,48 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is read
 - Then: two errors name x at line 5 and y at line 9
 
+### TC-SRD-023 – Interface ends must be direct nested parts that come first
+- Verifies: REQ-SRD-020
+- Given: a part Room with a connect at line 9 that names the nested part A, which comes at line 10; and a part with a connect over the path `Outer.Inner.p`
+- When: it is read
+- Then: one error per end names it at the statement line, and no interface is read
+
+### TC-SRD-024 – Nested class that is no part usage
+- Verifies: REQ-SRD-023, REQ-SRD-018
+- Given: a part with the nested class `E(Part, metaclass=type)` at line 5
+- When: it is read
+- Then: one error names E at line 5
+
+### TC-SRD-025 – Malformed interface statements
+- Verifies: REQ-SRD-024
+- Given: a part with `a, b = connect(A.p, B.p)` and one with `c = snakeoil.connect(A.p, A.p)`
+- When: it is read
+- Then: one error each at the statement line; the message of the second names connect
+
+### TC-SRD-026 – A port connected to itself
+- Verifies: REQ-SRD-025
+- Given: a part with the nested part A (port p) and `echo = connect(A.p, A.p)` at line 12
+- When: it is read and written
+- Then: one warning names echo at line 12 and the text has `interface echo connect a.p to a.p;`
+
+### TC-SRD-027 – Connect outside a part class
+- Verifies: REQ-SRD-026
+- Given: `x = connect(Room.A.p, Room.A.p)` at the top level at line 12
+- When: it is read
+- Then: one error names x at line 12
+
+### TC-SRD-028 – Ignored top-level statements
+- Verifies: REQ-SRD-027
+- Given: a file with a docstring, two imports, `y = 5` at line 4, `print("hi")` at line 5 and a function at line 6
+- When: it is read
+- Then: two warnings, at lines 4 and 5, and none for the docstring, the imports and the function
+
+### TC-SRD-029 – Default on a port definition feature
+- Verifies: REQ-SRD-028
+- Given: a port definition with `a: Port[Out, float] = 1.0` at line 5
+- When: it is read
+- Then: one error names a at line 5
+
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
 - Given: the example `examples/lamp_structure.pyio`
@@ -1244,6 +1294,12 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a model whose source has the part Room first and then the attribute definition Request and the port definition RequestPort
 - When: it is written
 - Then: the text has `attribute def Request;` before `port def RequestPort` before `part def Room`
+
+### TC-SWR-023 – Port definitions of nested ports and usage names
+- Verifies: REQ-SWR-008, REQ-SWR-019
+- Given: a part Heater with the nested part Coil that has a declarative port power_on, and a nested part named Spot
+- When: it is written
+- Then: the text has `port def HeaterCoilPowerOnPort {`, the port usage `port powerOn : HeaterCoilPowerOnPort;` inside `part coil {`, and `part spot {`
 
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006
