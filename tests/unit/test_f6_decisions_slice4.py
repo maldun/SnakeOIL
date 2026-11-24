@@ -83,3 +83,58 @@ def test_f6_other_top_level_statements_give_a_warning() -> None:
         ("warning", 5),
     ]
     assert all("ignored" in p.message for p in diagnostics.problems)
+
+
+@pytest.mark.req("REQ-SRD-020")
+def test_f6_a_connect_before_its_nested_parts_is_an_error() -> None:
+    """F-6 (1): an interface end must name a nested part that comes earlier in the class.
+
+    Example: `early = connect(A.p, A.p)` at line 9, before class A at line 10.
+    """
+    # Given a part whose connect comes before the nested part
+    source = (
+        HEADER
+        + "class P(PortDef):\n    x: Port[Out, float]\n\n\n"  # 4-7
+        + "class Room(Part):\n"  # 8
+        + "    early = connect(A.p, A.p)\n"  # 9
+        + "    class A(Part):\n        p: P\n"  # 10-11
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+
+    # Then the ends are errors and Room has no interface
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "A.p", 9),
+        ("error", "A.p", 9),
+    ]
+    assert [type(m).__name__ for m in model.parts[0].members] == ["NestedPart"]
+
+
+@pytest.mark.req("REQ-SRD-020")
+def test_f6_an_end_deeper_than_one_nested_part_is_an_error() -> None:
+    """F-6 (2): only a direct nested part and its port can be an end; `Outer.Inner.p` is not.
+
+    Example: `deep = connect(Outer.Inner.p, Outer.Inner.p)` at line 14.
+    """
+    # Given a part with a part nested two levels deep and a connect over the path
+    source = (
+        HEADER
+        + "class P(PortDef):\n    x: Port[Out, float]\n\n\n"  # 4-7
+        + "class Room(Part):\n"  # 8
+        + "    class Outer(Part):\n"  # 9
+        + "        class Inner(Part):\n            p: P\n\n"  # 10-12
+        + "    deep = connect(Outer.Inner.p, Outer.Inner.p)\n"  # 13
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    read_source(source, "m.pyio", diagnostics)
+
+    # Then each end is an error that asks for Part.port
+    assert [(p.kind, p.line) for p in diagnostics.problems] == [
+        ("error", 13),
+        ("error", 13),
+    ]
+    assert all("Part.port" in p.message for p in diagnostics.problems)
