@@ -36,3 +36,50 @@ def test_f6_a_port_connected_to_itself_is_accepted_with_a_warning() -> None:
     assert (problem.kind, problem.name, problem.line) == ("warning", "echo", 12)
     assert "same port" in problem.message
     assert "interface echo connect a.p to a.p;" in text
+
+
+@pytest.mark.req("REQ-SRD-019")
+def test_f6_a_connect_outside_a_part_class_is_an_error() -> None:
+    """F-6 (6): a top-level `x = connect(...)` is an error, not silently dropped.
+
+    Example: the statement at line 12.
+    """
+    # Given a model with a connect at the top level
+    source = HEADER + ROOM + "x = connect(Room.A.p, Room.A.p)\n"
+
+    # When it is read
+    diagnostics = Diagnostics()
+    read_source(source, "m.pyio", diagnostics)
+
+    # Then one error names the interface and says where it belongs
+    (problem,) = diagnostics.problems
+    assert (problem.kind, problem.name, problem.line) == ("error", "x", 12)
+    assert "part class" in problem.message
+
+
+@pytest.mark.req("REQ-SRD-001")
+def test_f6_other_top_level_statements_give_a_warning() -> None:
+    """F-6 (6): an assignment or a call at the top level is ignored with a warning; a function is not.
+
+    Example: `y = 5` at line 4 and `print("hi")` at line 5; the function at line 6 is allowed.
+    """
+    # Given a model with two statements that are no part of it, and allowed ones
+    source = (
+        '"""Docstring."""\n'  # 1
+        "import os\n"  # 2
+        "from snakeoil import Part\n"  # 3
+        "y = 5\n"  # 4
+        'print("hi")\n'  # 5
+        "def helper() -> int:\n    return 1\n"  # 6-7
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    read_source(source, "m.pyio", diagnostics)
+
+    # Then each statement gets a warning at its line and the function none
+    assert [(p.kind, p.line) for p in diagnostics.problems] == [
+        ("warning", 4),
+        ("warning", 5),
+    ]
+    assert all("ignored" in p.message for p in diagnostics.problems)

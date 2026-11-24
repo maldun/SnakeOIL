@@ -173,7 +173,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 4 (F-6): a nested class counts as a part usage only if `Part` is its only base and it has no keywords in the header; other forms are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-018 |
 | Slice 4 (F-6): the usage name of a nested part is the class name in lower camel case with the first letter always lower case; port definitions generated for nested ports are named owner path plus port name plus `Port` (`CtxARPort`) | src/snakeoil/writer/structure.py | Add to REQ-SWR-019 and REQ-SWR-008 |
 | Slice 4 (F-6): `connect(A.p, A.p)` and repeated interfaces over the same ports are accepted (the pilot accepts both); identical ends give a warning "both ends of 'x' are the same port" (owner decision 2026-11-24, tests/unit/test_f6_decisions_slice4.py) | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 |
-| Slice 4 (F-6): `x = connect(...)` outside a part class is not read | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 |
+| Slice 4 (F-6): a top-level `x = connect(...)` is an error ("must be inside a part class"); any other top-level statement except imports, the docstring, classes and function definitions gets the warning "not part of the model and is ignored" (owner decision 2026-11-24, level 2; functions stay silent because protected TC-RQR-022, 028 and 030 hold requirement classes in top-level functions) | src/snakeoil/reader/structure.py | Add to REQ-SRD-001 and REQ-SRD-019 |
 | Slice 4 (F-7): `a, b = connect(...)`, `snakeoil.connect(...)` and a default on a port definition feature are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 and REQ-SRD-022 |
 
 ## Decisions

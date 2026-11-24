@@ -93,6 +93,8 @@ class _Reader:
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
+        for statement in tree.body:
+            self.check_top_level(statement)
         part_names = {
             c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
         }
@@ -116,6 +118,26 @@ class _Reader:
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
         return model
+
+    def check_top_level(self, statement: ast.stmt) -> None:
+        """Only imports, the docstring and classes are model; the rest is ignored."""
+        if isinstance(
+            statement,
+            ast.ClassDef
+            | ast.Import
+            | ast.ImportFrom
+            | ast.FunctionDef
+            | ast.AsyncFunctionDef,  # helpers may hold requirement classes (TC-RQR-022)
+        ) or _is_docstring(statement):
+            return
+        if isinstance(statement, ast.Assign) and _connect_call(statement.value):
+            target = statement.targets[0]
+            name = target.id if isinstance(target, ast.Name) else "connect"
+            message = f"connect(...) must be inside a part class, '{name}' is not read"
+            self.problem(statement, name, message)
+            return
+        message = "this statement is not part of the model and is ignored"
+        self.problem(statement, source_name(statement), message, "warning")
 
     def classify(self, node: ast.ClassDef, part_names: set[str]) -> str:
         """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
