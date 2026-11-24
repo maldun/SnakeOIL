@@ -30,6 +30,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A-09 | done | see git log | TC-RQR-029, 030, 031 (staged, red first) | `@snakeoil.requirement` is read, other dotted forms are errors, every decorated class reserves its id; fast suite 348 passed, the 6 new checks pass when installed |
 | T-19 | done | see git log | TC-LIB-013 to TC-LIB-017 | `Attribute`, `PortDef`, `Conjugate[P]`, `Interface` and `connect` in the vocabulary; the lamp example passes strict mypy and ruff (OC-2); the other 18 slice 4 checks stay red until T-20 to T-22; 361 pass |
 | T-20 | done | see git log | TC-SRD-014 to 017, 021, 022 | reader: attribute definitions, port definitions with features, typed and conjugated port usages, Conjugate of a non-port is an error; `...` accepted as an empty body in parts and definitions; 367 pass, 12 red (T-21, T-22) |
+| T-21 | done | see git log | TC-SRD-018 to 020, TC-RDR-011 | reader: classes nested in a part class (any depth) become `NestedPart`, `name = connect(A.p, B.q)` becomes `Interface`; an end that is no port of an earlier nested part is an error naming `A.p`; a nested class not derived from Part only is an error; 371 pass, 8 red (T-22, T-23) |
 
 ## Findings
 | Finding | Task | Covered by test |

@@ -12,7 +12,9 @@ from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     AttributeDef,
     AttributeType,
+    Interface,
     Member,
+    NestedPart,
     PartDef,
     PartUsage,
     PortDecl,
@@ -197,12 +199,68 @@ class _Reader:
         return definition
 
     def part(self, node: ast.ClassDef) -> PartDef:
-        part = PartDef(node.name, node.lineno, [])
+        return PartDef(node.name, node.lineno, self.members(node))
+
+    def members(self, node: ast.ClassDef) -> list[Member]:
+        """The members of a part class in source order, nested parts included."""
+        members: list[Member] = []
         for statement in node.body:
-            member = self.member(statement, node.name)
+            member = self.nested_or_member(statement, node, members)
             if member is not None:
-                part.members.append(member)
-        return part
+                members.append(member)
+        return members
+
+    def nested_or_member(
+        self, statement: ast.stmt, owner: ast.ClassDef, before: list[Member]
+    ) -> Member | None:
+        if isinstance(statement, ast.ClassDef):
+            return self.nested_part(statement)
+        if _is_connect(statement):
+            assert isinstance(statement, ast.Assign)
+            return self.interface(statement, before)
+        return self.member(statement, owner.name)
+
+    def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
+        if not _only_base(node, "Part"):
+            self.problem(
+                node,
+                node.name,
+                f"unsupported: nested class '{node.name}' must derive from Part only",
+            )
+            return None
+        return NestedPart(node.name, node.lineno, self.members(node))
+
+    def interface(
+        self, statement: ast.Assign, before: list[Member]
+    ) -> Interface | None:
+        call = statement.value
+        assert isinstance(call, ast.Call) and isinstance(statement.targets[0], ast.Name)
+        name = statement.targets[0].id
+        if len(call.args) != 2 or call.keywords:
+            self.problem(statement, name, f"connect of '{name}' needs two ports")
+            return None
+        ends = [self.interface_end(arg, before) for arg in call.args]
+        if ends[0] is None or ends[1] is None:
+            return None
+        return Interface(name, (ends[0], ends[1]), statement.lineno)
+
+    def interface_end(
+        self, arg: ast.expr, before: list[Member]
+    ) -> tuple[str, str] | None:
+        """(nested part, port) of `Part.port`, or None after reporting an error."""
+        if not (isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name)):
+            self.problem(arg, source_name(arg), "an end of connect must be Part.port")
+            return None
+        part, port = arg.value.id, arg.attr
+        nested = [m for m in before if isinstance(m, NestedPart) and m.name == part]
+        if nested and any(
+            isinstance(m, PortUsage) and m.name == port for m in nested[0].members
+        ):
+            return part, port
+        self.problem(
+            arg, f"{part}.{port}", f"'{part}.{port}' is no port of a nested part"
+        )
+        return None
 
     def member(self, statement: ast.stmt, part: str) -> Member | None:
         if isinstance(statement, ast.AnnAssign) and isinstance(
@@ -328,6 +386,17 @@ class _Reader:
         ):
             output = self.type_name(function.returns, function.name)
         return SignaturePort(function.name, inputs, output, function.lineno)
+
+
+def _is_connect(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Assign)
+        and len(statement.targets) == 1
+        and isinstance(statement.targets[0], ast.Name)
+        and isinstance(statement.value, ast.Call)
+        and isinstance(statement.value.func, ast.Name)
+        and statement.value.func.id == "connect"
+    )
 
 
 def _is_ellipsis(statement: ast.stmt) -> bool:
