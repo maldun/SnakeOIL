@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-Written 2026-11-19 at commit `4f9e3a6` on branch `goal/mvp` (slice 4 under way). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Written 2026-11-24 at commit `f92d1c8` on branch `goal/mvp` (slice 4 implemented and verified, findings fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
@@ -11,17 +11,17 @@ SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual no
 | Goal | State |
 |---|---|
 | G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
-| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 3 implemented (1 and 2 verified, 3 not). **Slice 4 (Flashlight structure) in implementation: T-19 and T-20 done, T-21 to T-23 open** |
+| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `-a07.md`, `-amendments-a04-a06.md`). **Slice 4 (Flashlight structure) done: T-19 to T-23 and the fixes of F-1 to F-8; F-6 (unspecified behavior) waits for the owner** |
 | G-MVP.SNAKE: states, transitions, guards, the Snake model | Not started (now slice 6; N-2.3 and N-3.3 requirements not written) |
 | G-MVP.CORPUS: six further OMG examples (FR-10) | Goal written, scope narrowed to FR-10, not planned |
 
 Slice numbering (proposed, not explicitly confirmed): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
 
-What `translate` does today: reads a `.pyio` model (parts, attributes, ports in two forms, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot implementation accepts. State machines are not translated yet.
+What `translate` does today: reads a `.pyio` model (parts, attributes, ports in several forms, attribute and port definitions, typed and conjugated ports, nested part usages, interfaces via `connect`, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot accepts. State machines and actions are not translated yet.
 
-Slice 4 so far: the library names `Attribute`, `PortDef`, `Conjugate[P]`, `Interface`, `connect` (T-19) and the reader for attribute defs, port defs with features, typed and conjugated ports (T-20). Forms and deviations D-1 to D-3: `slice4-design.md`. `Conjugate[...]` stays (owner decision, mypy rejects `~P`).
+Slice 4 (structure half of Flashlight): library names `Attribute`, `PortDef`, `Conjugate[P]`, `Interface`, `connect` (T-19), reader (T-20, T-21), writer (T-22), translate and the Flashlight port (T-23). Forms and deviations: `slice4-design.md`, `docs/deviations.md` (D-1 to D-5; D-4 and D-5 were added by me, confirm them). `Conjugate[...]` stays (owner decision, mypy rejects `~P`). Amendment A-10: TC-SWR-018 expects `out 'state' : String;` because `state` is a SysML keyword.
 
-Evidence (my own run at `4f9e3a6`): 367 fast tests pass, 12 fail on purpose (red slice 4 checks: TC-SRD-018 to 020, TC-RDR-011 for T-21; the writer and translate checks TC-SWR-017 to 022, TC-WRT-006, TC-TRN-004 for T-22 and T-23). Ruff and strict mypy clean. Large checks not run since slice 3.
+Evidence (my own runs at `f92d1c8`): 388 fast tests pass; the 10 large checks pass against the real pilot (including SMOKE-TRN-002 and TC-REF-004 with the Flashlight structure port in `third_party/omg-ports/`, untracked). Ruff and strict mypy clean. The slice 4 fixes (new `tests/unit/test_verification_findings_slice4.py`) were written by me and are not yet verified independently.
 
 ## Try it
 
@@ -74,12 +74,13 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 ## Open items
 
 **Needed for the goal**
-1. **T-21** reader: classes nested in a part class become `NestedPart` (any depth), `name = connect(A.p, B.q)` becomes `Interface` (unknown or non-port end: error naming `A.p`, SRD-018 to 020, RDR-011). Then **T-22** writer (SWR-016 to 021, WRT-006, order: unit types, attribute defs, port defs, part defs; the collision check extends over nesting; `member_line` in `writer/structure.py` raises `NotImplementedError` for the new members until then). Then **T-23** translate end to end (TC-TRN-004, SMOKE-TRN-002 stage 3), Flashlight port in `third_party/omg-ports/flashlight_structure.pyio` (untracked), TC-REF-004 stage 4, deviation list as a document. Procedure: red tests are protected and installed; log each task in `implementation-log.md`, one commit per task with `Task:` and `Requirements:` lines.
-2. Owner steps open: confirm G-MVP.CORPUS agreement (GL4); install the staged `prototype-tests.yaml` with `install-prototype-tests.sh` (scratchpad `stage/`, may be gone) and decide the new waivers marked "TO BE CONFIRMED"; run fingerprints and results for PRT-07 and PRT-08; push `origin/goal/mvp` and `origin/goal/mvp.core` (behind); review the slice 4 plan batches; confirm the slice renumbering.
-3. Verify slice 3 independently (fresh context); rate plausibility of slices 2 and 3 (owner).
-4. Slice 5 (Flashlight actions), slice 6 (Snake; REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006, OC-4 exist at system level), then plan G-MVP.CORPUS.
-5. Commit phase (merge `goal/mvp.core` into `goal/mvp`, then `main`, tag a version); the owner merges. Before a subgoal merge run `goal_check.py --parent-ref`.
-6. Known older gaps: `trace_check` errors (TC-BEH, TC-DGN, TC-REF-001..003 missing) pre-exist; the IF-006 contract location check and the system-level REQ-SYN checks are open.
+1. Slice 4 is done (T-19 to T-23, verified, findings F-1 to F-8 fixed except the owner decisions below).
+2. Owner steps open: decide the F-6 behaviors of slice 4 (listed in `implementation-log.md`, "Unspecified behavior", rows marked slice 4: connect order, sole `Part` base, usage-name casing, duplicate interfaces accepted) and confirm deviations D-4 and D-5; delete the untracked `dev-staging/` folder; confirm G-MVP.CORPUS agreement (GL4); install the staged `prototype-tests.yaml` with `install-prototype-tests.sh` (scratchpad `stage/`, may be gone) and decide the new waivers marked "TO BE CONFIRMED"; run fingerprints and results for PRT-07 and PRT-08; push `origin/goal/mvp` and `origin/goal/mvp.core` (behind); review the slice 4 plan batches; confirm the slice renumbering.
+3. Slice 3 was verified independently on 2026-11-19 (`verification-report-slice3.md`, follow-ups A-04 to A-07, A-09); a refresh at the current HEAD is optional. Plausibility ratings are replaced by prototype tests (amendment in `plan.md`).
+4. New idea from the owner, not yet scoped: a subgoal to use Python metaprogramming and dynamic typing to generate SysML more efficiently. It conflicts with DR-5 (models are never executed). Candidate: a sandboxed generator stage that expands a model into a plain `.pyio` that the static reader reads (DR-6 escape hatch), or a restricted declarative subset. Open questions for the owner: what "efficient" means, strict mypy compatibility, which file is the source of truth, sandbox or subset. Needs explore-phase and a recorded decision on DR-5 and DR-6 first.
+5. Slice 5 (Flashlight actions), slice 6 (Snake; REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006, OC-4 exist at system level), then plan G-MVP.CORPUS.
+6. Commit phase (merge `goal/mvp.core` into `goal/mvp`, then `main`, tag a version); the owner merges. Before a subgoal merge run `goal_check.py --parent-ref`.
+7. Known older gaps: `trace_check` errors (TC-BEH, TC-DGN, TC-REF-001..003 missing) pre-exist; the IF-006 contract location check and the system-level REQ-SYN checks are open.
 
 **Lower findings, owner decides**
 - Slice 1: F-5 (no check covers real downloads), F-6 (half-unpacked pilot cache counts as complete, no container timeout), F-7 (unspecified behavior: image never rebuilt, `exec` without command exits 0, corpus list handling), F-8, F-9 (no checksums, transcript provenance), F-11 (no contract suite for the fake tools).
@@ -90,9 +91,10 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 
 ## Next steps I would take
 
-1. T-21, T-22, T-23 in this order, each test-first against the installed red checks, then `run-tests.sh all` equivalent: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
-2. Independent verification of slice 4 (and 3) by a fresh agent; amendments so far: A-08, A-09 (reader requirement forms), logged in `implementation-log.md`.
-3. Slice 5, slice 6, CORPUS planning, then the commit phase.
+1. The owner steps in open item 2 (F-6 decisions, D-4 and D-5, delete `dev-staging/`, GL4 for CORPUS, pushes, review of the prototype tests).
+2. Independent verification of the slice 4 fixes (small: `git diff 92f6ae5..f92d1c8`) and, if wanted, a refresh of slice 3, by a fresh agent.
+3. Decide about the metaprogramming subgoal (explore-phase first), then slice 5 (Flashlight actions), slice 6, CORPUS planning.
+4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.
 
