@@ -33,6 +33,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-21 | done | see git log | TC-SRD-018 to 020, TC-RDR-011 | reader: classes nested in a part class (any depth) become `NestedPart`, `name = connect(A.p, B.q)` becomes `Interface`; an end that is no port of an earlier nested part is an error naming `A.p`; a nested class not derived from Part only is an error; 371 pass, 8 red (T-22, T-23) |
 | A-10 | done | see git log | TC-SWR-018 (amended) | expected feature line quoted: `out 'state' : String;` |
 | T-22 | done | see git log | TC-SWR-017 to 022, TC-WRT-006, TC-TRN-004 | writer: attribute defs, port defs with features, typed and conjugated port usages, nested part usages (lower camel, any depth), interfaces; order unit types, attribute defs, port defs, parts; collision check covers the new definitions and nested members; 379 pass |
+| T-23 | done | see git log | TC-TRN-004, SMOKE-TRN-002 (real pilot ACCEPTED), TC-REF-004 (real pilot ACCEPTED, port present) | no change to `translate.py` needed; Flashlight structure port written in `third_party/omg-ports/` (untracked); deviations D-1 to D-5 in `docs/deviations.md` (D-4, D-5 added); status.md and current-state updated; 379 fast pass, the 2 large slice 4 checks pass. Slice 4 complete, not yet verified |
 
 ## Findings
 | Finding | Task | Covered by test |

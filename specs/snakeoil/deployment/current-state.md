@@ -1,9 +1,9 @@
-# Current-state deployment: SnakeOIL (slices 1 to 3, merged into goal/mvp)
+# Current-state deployment: SnakeOIL (slices 1 to 4)
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **State:** branch `goal/mvp` at the merge of `goal/mvp.core` (ff2ffc1), slices 1 to 3 implemented (T-01 to T-18) and amendments A-01 to A-07; all verified independently with findings (fixed or decided, see the verification reports)
-- **Date:** 2026-11-19
+- **State:** branch `goal/mvp`, slices 1 to 4 implemented (T-01 to T-23) and amendments A-01 to A-10; slices 1 and 2 verified independently, slices 3 and 4 not yet
+- **Date:** 2026-11-24
 
 ## Try it
 ```bash
@@ -18,6 +18,7 @@ Without `-o` the SysML text goes to standard output. Problems go to standard err
 Write your own model like `examples/thermostat.pyio`: parts (`class X(Part)`), attributes (`attribute[T]`), ports (`Port[In, T]` or a `@port` function), unit types (`class Celsius(float)`), and requirements (`@requirement(id=...)` classes with a docstring as prose, `subject = Part` and a `constraint` function or lambda built from comparisons, and/or/not, + - * /, `implies(a, b)` and `always(p)`). Prose gives a warning that it is not verified.
 
 ## What it covers and what not (see prototype/status.md)
-- Covered: slice 1 (container recipe, `./dev`, reference check), slice 2 (vocabulary, diagnostics, structure reader and writer, translate command) and slice 3 (requirements with prose and constraints).
-- Not yet: state machines and guards (slice 4), the OMG example corpus (G-MVP exit criterion), formal checks.
+- Covered: slice 4 (structure half of Flashlight: attribute and port definitions, typed and conjugated ports, nested parts, interfaces; deviations in `docs/deviations.md`), slice 1 (container recipe, `./dev`, reference check), slice 2 (vocabulary, diagnostics, structure reader and writer, translate command) and slice 3 (requirements with prose and constraints).
+- Not yet: Flashlight actions (slice 5), state machines and guards (slice 6), the OMG example corpus (G-MVP exit criterion), formal checks.
 - Real runs on 2026-11-19: the example `examples/thermostat.pyio` translates and the real pilot accepts the result; a faulty model gives two messages and exit code 1.
+- Real runs on 2026-11-24: `examples/lamp_structure.pyio` and the Flashlight structure port (`third_party/omg-ports/`, untracked) translate and the real pilot accepts both.

@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: merge of slices 1 to 3 into goal/mvp, 2026-11-19
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-23 (slice 4), 2026-11-24
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Requirement ids and constraints checked (A-04) | REQ-RQR-017 to 019 | real | A-04 | see git log | 2026-11-19 | repeated or empty id, second constraint: error; no constraint: warning |
 | Requirement class forms and messages (A-05, A-06) | REQ-RQW-012, 014, 015, REQ-RQR-020 to 024 | real | A-05, A-06 | see git log | 2026-11-19 | prose as block comment, unconstrained name, silent forms reported, source names in messages |
 | Translate command (structure) | REQ-TRN-001 to 003, REQ-WRT-003, FR-2 | real | T-12 | see git log | 2026-11-16 | the example translates and the real pilot accepts it; requirements and behavior follow in slices 3 and 4 |
+| Flashlight structure (N-1, N-2.1, N-3.1; slice 4) | REQ-LIB-013 to 017, REQ-SRD-014 to 022, REQ-SWR-016 to 021, REQ-WRT-006, REQ-STR-011 to 015, REQ-RDR-011, REQ-REF-004 (structure half) | real | T-19 to T-23 | see git log | 2026-11-24 | attribute and port definitions, typed and conjugated ports, nested parts, interfaces; the lamp example and the Flashlight structure port are accepted by the real pilot; actions follow in slice 5; deviations: docs/deviations.md |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.
