@@ -11,7 +11,7 @@ SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual no
 | Goal | State |
 |---|---|
 | G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
-| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `-a07.md`, `-amendments-a04-a06.md`). **Slice 4 (Flashlight structure) done: T-19 to T-23 and the fixes of F-1 to F-8; F-6 (unspecified behavior) waits for the owner** |
+| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `-a07.md`, `-amendments-a04-a06.md`). **Slice 4 (Flashlight structure) done: T-19 to T-23 and the fixes of F-1 to F-8 and amendment A-11 (F-6, specified)** |
 | G-MVP.SNAKE: states, transitions, guards, the Snake model | Not started (now slice 6; N-2.3 and N-3.3 requirements not written) |
 | G-MVP.CORPUS: six further OMG examples (FR-10) | Goal written, scope narrowed to FR-10, not planned |
 
