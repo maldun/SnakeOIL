@@ -83,12 +83,12 @@ class _Reader:
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
 
-    def problem(self, node: ast.AST, name: str, message: str) -> None:
+    def problem(
+        self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None:
         line = getattr(node, "lineno", 0)
         column = getattr(node, "col_offset", 0) + 1
-        self.diagnostics.report(
-            Problem(self.file, line, column, name, "error", message)
-        )
+        self.diagnostics.report(Problem(self.file, line, column, name, kind, message))
 
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
@@ -265,6 +265,9 @@ class _Reader:
         ends = [self.interface_end(arg, before) for arg in call.args]
         if ends[0] is None or ends[1] is None:
             return None
+        if ends[0] == ends[1]:
+            message = f"both ends of '{name}' are the same port"
+            self.problem(statement, name, message, "warning")
         return Interface(name, (ends[0], ends[1]), statement.lineno)
 
     def interface_end(

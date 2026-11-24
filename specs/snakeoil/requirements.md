@@ -32,8 +32,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-002 – No execution of model code
 - Level: top   Subject: SnakeOILSystem
@@ -46,8 +46,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved confirmed in Emacs on 2026-11-24
 
 ### REQ-SYN-003 – Type annotation on every feature
 - Level: top   Subject: SnakeOILSystem
@@ -60,8 +60,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-004 – Constraints as functions
 - Level: top   Subject: SnakeOILSystem
@@ -74,8 +74,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-005 – Lambda as one-liner constraint
 - Level: top   Subject: SnakeOILSystem
@@ -88,8 +88,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-006 – State machine as class
 - Level: top   Subject: SnakeOILSystem
@@ -102,8 +102,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-007 – Declarative port form
 - Level: top   Subject: SnakeOILSystem
@@ -116,8 +116,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 
 ### REQ-SYN-008 – Implication
@@ -131,8 +131,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-009 – Unit types
 - Level: top   Subject: SnakeOILSystem
@@ -145,8 +145,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-010 – Signature port form
 - Level: top   Subject: SnakeOILSystem
@@ -159,8 +159,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-011 – Always
 - Level: top   Subject: SnakeOILSystem
@@ -173,8 +173,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-012 – Attribute definition class
 - Level: top   Subject: SnakeOILSystem
@@ -186,8 +186,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-014, TC-LIB-013
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-013 – Port definition class
 - Level: top   Subject: SnakeOILSystem
@@ -199,8 +199,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-015, TC-LIB-014
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-014 – Typed and conjugated ports
 - Level: top   Subject: SnakeOILSystem
@@ -212,8 +212,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-016, TC-SRD-017, TC-LIB-015
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-015 – Nested part usage
 - Level: top   Subject: SnakeOILSystem
@@ -225,8 +225,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-018
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-SYN-016 – Interface between ports
 - Level: top   Subject: SnakeOILSystem
@@ -238,8 +238,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-019, TC-LIB-016
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
@@ -251,8 +251,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-002 – Scalar library import
 - Level: top   Subject: SnakeOILSystem
@@ -264,8 +264,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-003 – Scalar type mapping
 - Level: top   Subject: SnakeOILSystem
@@ -277,8 +277,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-004 – Part definitions
 - Level: top   Subject: SnakeOILSystem
@@ -290,8 +290,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-005 – Part-typed members
 - Level: top   Subject: SnakeOILSystem
@@ -303,8 +303,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-006 – Attributes
 - Level: top   Subject: SnakeOILSystem
@@ -316,8 +316,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-007 – Names in SysML style
 - Level: top   Subject: SnakeOILSystem
@@ -329,8 +329,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-008 – Declarative ports
 - Level: top   Subject: SnakeOILSystem
@@ -342,8 +342,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-009 – Signature ports
 - Level: top   Subject: SnakeOILSystem
@@ -355,8 +355,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-010 – Unit type definitions
 - Level: top   Subject: SnakeOILSystem
@@ -368,8 +368,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-011 – Attribute definitions
 - Level: top   Subject: SnakeOILSystem
@@ -381,8 +381,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-017, TC-TRN-004
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-012 – Port definitions
 - Level: top   Subject: SnakeOILSystem
@@ -394,8 +394,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-018, TC-TRN-004
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-013 – Typed and conjugated ports
 - Level: top   Subject: SnakeOILSystem
@@ -407,8 +407,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-019, TC-TRN-004
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-014 – Nested part usages
 - Level: top   Subject: SnakeOILSystem
@@ -420,8 +420,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-020, TC-TRN-004
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-STR-015 – Interfaces
 - Level: top   Subject: SnakeOILSystem
@@ -433,8 +433,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-021, TC-TRN-004
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
 ### REQ-RQT-001 – Requirement definitions
 - Level: top   Subject: SnakeOILSystem
@@ -446,8 +446,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-RQT-002 – Constraint translation
 - Level: top   Subject: SnakeOILSystem
@@ -459,8 +459,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-RQT-003 – Prose as documentation
 - Level: top   Subject: SnakeOILSystem
@@ -472,8 +472,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-RQT-004 – Unverified prose warning
 - Level: top   Subject: SnakeOILSystem
@@ -485,8 +485,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-RQT-005 – Temporal wrapper
 - Level: top   Subject: SnakeOILSystem
@@ -498,8 +498,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-001 – State definitions
 - Level: top   Subject: SnakeOILSystem
@@ -511,8 +511,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-002 – Initial state
 - Level: top   Subject: SnakeOILSystem
@@ -524,8 +524,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-003 – Entry and exit actions
 - Level: top   Subject: SnakeOILSystem
@@ -537,8 +537,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-004 – Transitions
 - Level: top   Subject: SnakeOILSystem
@@ -550,8 +550,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-005 – Guard translation
 - Level: top   Subject: SnakeOILSystem
@@ -563,8 +563,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-BEH-006 – Guard variables
 - Level: top   Subject: SnakeOILSystem
@@ -576,8 +576,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-DGN-001 – Message with place and name
 - Level: top   Subject: SnakeOILSystem
@@ -589,8 +589,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-DGN-002 – Undefined types
 - Level: top   Subject: SnakeOILSystem
@@ -602,8 +602,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-DGN-003 – Unsupported constructs
 - Level: top   Subject: SnakeOILSystem
@@ -615,8 +615,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-DGN-004 – Reserved names
 - Level: top   Subject: SnakeOILSystem
@@ -628,8 +628,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-DGN-005 – No output on error
 - Level: top   Subject: SnakeOILSystem
@@ -641,8 +641,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -654,8 +654,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REP-002 – Offline operation
 - Level: top   Subject: SnakeOILSystem
@@ -667,8 +667,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REP-003 – One command per check
 - Level: top   Subject: SnakeOILSystem
@@ -680,8 +680,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REP-004 – Container recipe
 - Level: top   Subject: SnakeOILSystem
@@ -693,8 +693,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
@@ -707,8 +707,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-002 – Fetch the examples
 - Level: top   Subject: SnakeOILSystem
@@ -721,8 +721,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-003 – Example corpus run
 - Level: top   Subject: SnakeOILSystem
@@ -735,8 +735,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-004 – Flashlight acceptance
 - Level: top   Subject: SnakeOILSystem
@@ -749,8 +749,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-005 – Thermostat output acceptance
 - Level: top   Subject: SnakeOILSystem
@@ -762,8 +762,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REF-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-REF-006 – Snake output acceptance
 - Level: top   Subject: SnakeOILSystem
@@ -775,8 +775,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REF-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-TRN-001 – Output location
 - Level: top   Subject: SnakeOILSystem
@@ -788,8 +788,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-TRN-002 – Exit codes
 - Level: top   Subject: SnakeOILSystem
@@ -801,8 +801,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ### REQ-TRN-003 – Missing model file
 - Level: top   Subject: SnakeOILSystem
@@ -814,8 +814,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24
 
 ## Assumptions
 

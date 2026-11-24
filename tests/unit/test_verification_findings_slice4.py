@@ -211,5 +211,5 @@ def test_f8_two_interfaces_of_one_name_are_told_apart() -> None:
     _, problems = translate(body)
 
     # Then the message says interface
-    (problem,) = problems
+    (problem,) = [p for p in problems if p.kind == "error"]
     assert "interface" in problem.message
