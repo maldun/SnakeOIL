@@ -5309,7 +5309,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-017";
             attribute 'Given' = "a port definition DrivePort with the features (speed, in, float) and (state, out, str)";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `port def DrivePort {` with `in speed : Real;` and `out state : String;` and `}`";
+            attribute 'Then' = "the text has `port def DrivePort {` with `in speed : Real;` and `out 'state' : String;` and `}` (state is a SysML keyword, so the writer quotes it, REQ-SWR-013)";
             // derived
             objective { verify 'REQ-SWR-017'; }
         }

@@ -240,7 +240,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Subject' = "Reader"; // joined
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "IF-002 is extended by amendment A-10 (slice 4); the additions keep the old fields.";
+            attribute 'Rationale' = "IF-002 is extended to v2 by the slice 4 plan (no amendment: planned before implementation); the additions keep the old fields.";
             attribute 'Parent' = "REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

@@ -50,6 +50,11 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Non-UTF-8 input and extremely deep input ended with a traceback and exit code 1 (F-2); a byte order mark was rejected (F-3) | after T-12 | test_f2 (2), test_f3 |
 | A subclass of a part, an unknown or several base classes, a body in a unit type, `*args`, keyword-only and non-`self` first parameters of a port were silently ignored (F-4) | after T-12 | test_f4 (9 cases) |
 | Overlapping real pilot runs failed at random (slice 1 finding F-7, seen again in the slice 2 report): every run relabeled the whole project folder with the private SELinux label `:Z`. The runner now mounts only the pilot folder and a temporary copy of the file, with the shared label `z` | after T-12 | tests/unit/test_runner_concurrency.py (8 overlapping real runs, red before, green three times after), tests/unit/test_runner_mounts.py |
+| Slice 4 verification F-1: ports declared in a nested part wrote a reference to a port definition that was never emitted (the pilot rejected it) | after T-23 | tests/unit/test_verification_findings_slice4.py::test_f1 |
+| Slice 4 verification F-2: colliding features of a declared port definition gave no error (REQ-SWR-015) | after T-23 | test_f2 |
+| Slice 4 verification F-3: no reserved-name warning for members of nested parts | after T-23 | test_f3 |
+| Slice 4 verification F-7: `a, b = connect(...)` dropped silently, `snakeoil.connect(...)` gave a misleading message, class keywords of a nested part ignored, a nested requirement class got two errors, a default on a port definition feature ignored | after T-23 | test_f7a to test_f7e |
+| Slice 4 verification F-8: two interfaces of one name were not told apart in the collision message | after T-23 | test_f8 |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
@@ -164,6 +169,12 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A transcript without a verdict line counts as a pilot failure (exit code 2) | src/snakeoil/refcheck/report.py | Add to REQ-CHK-004: output without a verdict means the pilot failed to run |
 | With several files, a failure wins over a rejection in the exit code | src/snakeoil/refcheck/cli.py | Add to REQ-CHK-004 (edge case already in the test spec for one file) |
 | Base image is `eclipse-temurin:21-jdk-noble` (Ubuntu 24.04, Python 3.12), pinned to the tag but not to a digest | containers/Containerfile | Pin the digest when the pins file gets a section for images |
+| Slice 4 (verification F-6): an interface end must name a direct nested part of the same part class that comes before the `connect` line, and a port of it; `A.A.p` is an error | src/snakeoil/reader/structure.py | Add to REQ-SRD-020 |
+| Slice 4 (F-6): a nested class counts as a part usage only if `Part` is its only base and it has no keywords in the header; other forms are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-018 |
+| Slice 4 (F-6): the usage name of a nested part is the class name in lower camel case with the first letter always lower case; port definitions generated for nested ports are named owner path plus port name plus `Port` (`CtxARPort`) | src/snakeoil/writer/structure.py | Add to REQ-SWR-019 and REQ-SWR-008 |
+| Slice 4 (F-6): `connect(A.p, A.p)` and repeated interfaces over the same ports are accepted (the pilot accepts them) | src/snakeoil/reader/structure.py | Decide, then add to REQ-SRD-019 |
+| Slice 4 (F-6): `x = connect(...)` outside a part class is not read | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 |
+| Slice 4 (F-7): `a, b = connect(...)`, `snakeoil.connect(...)` and a default on a port definition feature are errors | src/snakeoil/reader/structure.py | Add to REQ-SRD-019 and REQ-SRD-022 |
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).

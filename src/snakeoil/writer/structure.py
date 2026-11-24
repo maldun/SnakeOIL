@@ -36,16 +36,30 @@ def sysml_type(name: str) -> str:
     return SCALAR_TYPES.get(name) or quote(name)
 
 
-def port_definition_name(part: PartDef, port: PortDecl | SignaturePort) -> str:
-    return f"{part.name}{upper_camel(port.name)}Port"
+def port_definition_name(owner: str, port: PortDecl | SignaturePort) -> str:
+    """`owner` is the part name, plus the names of the nested parts around the port."""
+    return f"{owner}{upper_camel(port.name)}Port"
+
+
+def generated_ports(
+    owner: str, members: list[Member]
+) -> list[tuple[str, PortDecl | SignaturePort]]:
+    """The declared ports of the members and of all nested parts, with their owner."""
+    found: list[tuple[str, PortDecl | SignaturePort]] = []
+    for member in members:
+        if isinstance(member, PortDecl | SignaturePort):
+            found.append((owner, member))
+        elif isinstance(member, NestedPart):
+            found += generated_ports(owner + member.name, member.members)
+    return found
 
 
 def unit_type(unit: UnitType) -> list[str]:
     return [f"{INDENT}attribute def {quote(unit.name)} :> {sysml_type(unit.base)};"]
 
 
-def port_definition(part: PartDef, port: PortDecl | SignaturePort) -> list[str]:
-    lines = [f"{INDENT}port def {quote(port_definition_name(part, port))} {{"]
+def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
+    lines = [f"{INDENT}port def {quote(port_definition_name(owner, port))} {{"]
     if isinstance(port, PortDecl):
         feature = f"{port.direction} {quote(lower_camel(port.name))} : {sysml_type(port.type)};"
         lines.append(f"{INDENT * 2}{feature}")
@@ -88,14 +102,15 @@ def declared_port_definition(definition: PortDefinition) -> list[str]:
     return lines
 
 
-def member_lines(part: PartDef, member: Member, depth: int = 2) -> list[str]:
+def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     pad = INDENT * depth
     name = quote(lower_camel(member.name))
     if isinstance(member, NestedPart):
         name = quote(usage_name(member.name))
+        inside = owner + member.name
         inner = [
-            line for m in member.members for line in member_lines(part, m, depth + 1)
+            line for m in member.members for line in member_lines(inside, m, depth + 1)
         ]
         return [f"{pad}part {name} {{", *inner, f"{pad}}}"]
     if isinstance(member, Interface):
@@ -113,13 +128,13 @@ def member_lines(part: PartDef, member: Member, depth: int = 2) -> list[str]:
         return [f"{pad}{text};"]
     if isinstance(member, PartUsage):
         return [f"{pad}part {name} : {sysml_type(member.type)};"]
-    return [f"{pad}port {name} : {quote(port_definition_name(part, member))};"]
+    return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
 
 
 def part_definition(part: PartDef) -> list[str]:
     lines = [f"{INDENT}part def {quote(part.name)} {{"]
     for member in part.members:
-        lines += member_lines(part, member)
+        lines += member_lines(part.name, member)
     lines.append(f"{INDENT}}}")
     return lines
 
@@ -148,51 +163,49 @@ class _Collisions:
 
     def find(self) -> None:
         """Check package definitions, members of each part and features of ports."""
+        ports = [
+            (port_definition_name(owner, m), f"{owner}.{m.name}", m.line)
+            for p in self.model.parts
+            for owner, m in generated_ports(p.name, p.members)
+        ]
         self.within(
             [(u.name, u.name, u.line) for u in self.model.unit_types]
             + [(a.name, a.name, a.line) for a in self.model.attribute_types]
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
             + [(p.name, p.name, p.line) for p in self.model.parts]
-            + [
-                (port_definition_name(p, m), f"{p.name}.{m.name}", m.line)
-                for p in self.model.parts
-                for m in p.members
-                if isinstance(m, PortDecl | SignaturePort)
-            ],
+            + ports,
             "the package",
         )
-        for part in self.model.parts:
+        for definition in self.model.port_defs:
             self.within(
                 [
-                    (member_name(m), f"{part.name}.{m.name}", m.line)
-                    for m in part.members
+                    (lower_camel(f.name), f"{definition.name}.{f.name}", f.line)
+                    for f in definition.features
                 ],
-                f"part '{part.name}'",
+                f"port definition '{definition.name}'",
             )
-            self.nested(part.members)
-            for member in part.members:
-                if isinstance(member, SignaturePort):
-                    features = [
-                        (lower_camel(n), n, member.line) for n, _ in member.inputs
-                    ]
-                    if member.output is not None:
-                        features.append(
-                            ("result", f"{part.name}.{member.name}.result", member.line)
-                        )
-                    self.within(features, f"port '{member.name}' of '{part.name}'")
+        for part in self.model.parts:
+            self.members(part.name, part.members, f"part '{part.name}'")
 
-    def nested(self, members: list[Member]) -> None:
-        """Check the members of every nested part, at any depth."""
+    def members(self, owner: str, members: list[Member], where: str) -> None:
+        """Check the members of a part and, below it, of every nested part."""
+        self.within(
+            [(member_name(m), source_label(owner, m), m.line) for m in members], where
+        )
         for member in members:
             if isinstance(member, NestedPart):
-                self.within(
-                    [
-                        (member_name(m), f"{member.name}.{m.name}", m.line)
-                        for m in member.members
-                    ],
+                self.members(
+                    owner + member.name,
+                    member.members,
                     f"nested part '{member.name}'",
                 )
-                self.nested(member.members)
+            elif isinstance(member, SignaturePort):
+                features = [(lower_camel(n), n, member.line) for n, _ in member.inputs]
+                if member.output is not None:
+                    features.append(
+                        ("result", f"{owner}.{member.name}.result", member.line)
+                    )
+                self.within(features, f"port '{member.name}' of '{owner}'")
 
     def within(self, items: list[tuple[str, str, int]], where: str) -> None:
         first: dict[str, tuple[str, int]] = {}
@@ -201,6 +214,20 @@ class _Collisions:
                 self.error(line, (first[sysml_name][0], source_name), where, sysml_name)
             else:
                 first[sysml_name] = (source_name, line)
+
+
+def source_label(owner: str, member: Member) -> str:
+    """How a member is named in a collision message; interfaces say so."""
+    suffix = " (interface)" if isinstance(member, Interface) else ""
+    return f"{owner}.{member.name}{suffix}"
+
+
+def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -> None:
+    """Warn for member names the SysML libraries use, also in nested parts (REQ-SWR-012)."""
+    for member in members:
+        diagnostics.check_name(member.name, file, member.line, 1)
+        if isinstance(member, NestedPart):
+            check_reserved(member.members, diagnostics, file)
 
 
 def write_structure(
@@ -220,10 +247,10 @@ def write_structure(
     blocks += [attribute_definition(a.name) for a in model.attribute_types]
     blocks += [declared_port_definition(d) for d in model.port_defs]
     for part in model.parts:
-        for member in part.members:
-            diagnostics.check_name(member.name, file, member.line, 1)
-            if isinstance(member, PortDecl | SignaturePort):
-                blocks.append(port_definition(part, member))
+        check_reserved(part.members, diagnostics, file)
+        blocks += [
+            port_definition(o, m) for o, m in generated_ports(part.name, part.members)
+        ]
         blocks.append(part_definition(part))
     if requirements is not None:
         blocks += requirement_blocks(requirements, diagnostics, file)

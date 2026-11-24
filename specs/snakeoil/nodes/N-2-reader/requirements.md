@@ -172,7 +172,7 @@
 - Level: high   Subject: Reader
 - Group: Reading
 - Text: The Reader shall hand attribute definitions, port definitions, conjugated and typed port usages, nested part usages and interfaces to the Writer in the structure model.
-- Rationale: IF-002 is extended by amendment A-10 (slice 4); the additions keep the old fields.
+- Rationale: IF-002 is extended to v2 by the slice 4 plan (no amendment: planned before implementation); the additions keep the old fields.
 - Parent: REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016
 - Priority: Must
 - Verification method: Test

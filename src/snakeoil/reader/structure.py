@@ -192,6 +192,12 @@ class _Reader:
                 and _subscripted(statement.annotation) == "Port"
             ):
                 member = self.annotated(statement, statement.target.id)
+                if statement.value is not None:
+                    name = statement.target.id
+                    self.problem(
+                        statement, name, f"unsupported default value of '{name}'"
+                    )
+                    member = None
             else:
                 self.unsupported_member(statement, f"port definition '{node.name}'")
             if isinstance(member, PortDecl):
@@ -215,13 +221,14 @@ class _Reader:
     ) -> Member | None:
         if isinstance(statement, ast.ClassDef):
             return self.nested_part(statement)
-        if _is_connect(statement):
-            assert isinstance(statement, ast.Assign)
+        if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
         return self.member(statement, owner.name)
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
-        if not _only_base(node, "Part"):
+        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+            return None  # the requirement reader reports it: not at the top level
+        if node.keywords or not _only_base(node, "Part"):
             self.problem(
                 node,
                 node.name,
@@ -234,8 +241,24 @@ class _Reader:
         self, statement: ast.Assign, before: list[Member]
     ) -> Interface | None:
         call = statement.value
-        assert isinstance(call, ast.Call) and isinstance(statement.targets[0], ast.Name)
-        name = statement.targets[0].id
+        target = statement.targets[0]
+        if not (
+            isinstance(call, ast.Call)
+            and len(statement.targets) == 1
+            and isinstance(target, ast.Name)
+        ):
+            self.problem(
+                statement, "connect", "assign connect(...) to exactly one name"
+            )
+            return None
+        name = target.id
+        if not isinstance(call.func, ast.Name):
+            self.problem(
+                statement,
+                name,
+                f"write connect(...) with the imported name, in '{name}'",
+            )
+            return None
         if len(call.args) != 2 or call.keywords:
             self.problem(statement, name, f"connect of '{name}' needs two ports")
             return None
@@ -388,15 +411,20 @@ class _Reader:
         return SignaturePort(function.name, inputs, output, function.lineno)
 
 
-def _is_connect(statement: ast.stmt) -> bool:
-    return (
-        isinstance(statement, ast.Assign)
-        and len(statement.targets) == 1
-        and isinstance(statement.targets[0], ast.Name)
-        and isinstance(statement.value, ast.Call)
-        and isinstance(statement.value.func, ast.Name)
-        and statement.value.func.id == "connect"
+def _connect_call(node: ast.expr) -> bool:
+    """A call of `connect` or of an attribute named `connect` (`snakeoil.connect`)."""
+    if not isinstance(node, ast.Call):
+        return False
+    func = node.func
+    return (isinstance(func, ast.Name) and func.id == "connect") or (
+        isinstance(func, ast.Attribute) and func.attr == "connect"
     )
+
+
+def _is_requirement_decorator(node: ast.expr) -> bool:
+    target = node.func if isinstance(node, ast.Call) else node
+    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
+    return name == "requirement"
 
 
 def _is_ellipsis(statement: ast.stmt) -> bool:
