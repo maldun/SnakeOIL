@@ -94,7 +94,7 @@ def test_tc_swr_017_an_attribute_definition_is_written() -> None:
 def test_tc_swr_018_a_port_definition_has_one_directed_feature_per_member() -> None:
     """TC-SWR-018: a port definition with an in and an out feature gives both, typed.
 
-    Example: `in speed : Real;` and `out state : String;`.
+    Example: `in speed : Real;` and `out 'state' : String;` (state is a SysML keyword, so it is quoted).
     """
     # Given a port definition DrivePort with the features speed and state
     model = StructureModel(
@@ -118,7 +118,7 @@ def test_tc_swr_018_a_port_definition_has_one_directed_feature_per_member() -> N
     assert (
         "    port def DrivePort {\n"
         "        in speed : Real;\n"
-        "        out state : String;\n"
+        "        out 'state' : String;\n"
         "    }\n"
     ) in text
 

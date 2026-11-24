@@ -31,6 +31,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | T-19 | done | see git log | TC-LIB-013 to TC-LIB-017 | `Attribute`, `PortDef`, `Conjugate[P]`, `Interface` and `connect` in the vocabulary; the lamp example passes strict mypy and ruff (OC-2); the other 18 slice 4 checks stay red until T-20 to T-22; 361 pass |
 | T-20 | done | see git log | TC-SRD-014 to 017, 021, 022 | reader: attribute definitions, port definitions with features, typed and conjugated port usages, Conjugate of a non-port is an error; `...` accepted as an empty body in parts and definitions; 367 pass, 12 red (T-21, T-22) |
 | T-21 | done | see git log | TC-SRD-018 to 020, TC-RDR-011 | reader: classes nested in a part class (any depth) become `NestedPart`, `name = connect(A.p, B.q)` becomes `Interface`; an end that is no port of an earlier nested part is an error naming `A.p`; a nested class not derived from Part only is an error; 371 pass, 8 red (T-22, T-23) |
+| A-10 | done | see git log | TC-SWR-018 (amended) | expected feature line quoted: `out 'state' : String;` |
+| T-22 | done | see git log | TC-SWR-017 to 022, TC-WRT-006, TC-TRN-004 | writer: attribute defs, port defs with features, typed and conjugated port usages, nested part usages (lower camel, any depth), interfaces; order unit types, attribute defs, port defs, parts; collision check covers the new definitions and nested members; 379 pass |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -119,10 +121,20 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved and installed (2026-11-19); the 6 new checks were red before the fix and pass (354 fast tests)
 - Approved by: maldun, 2026-11-19
 
+### A-10: the feature `state` of TC-SWR-018 is quoted (REQ-SWR-013, REQ-SWR-017, TC-SWR-018)
+- Found in: T-22 (stop condition: protected test contradicts a requirement)
+- Problem: TC-SWR-018 expected `out state : String;`, but `state` is a SysML keyword (`tests/helpers/sysml_keywords.txt`). The real pilot (2026-09.1) REJECTS it ("A state must be typed by state definitions.") and ACCEPTS `out 'state' : Real;`. REQ-SWR-013 requires the quoted form.
+- Decision (owner, 2026-11-24): keep the feature name `state` and expect `out 'state' : String;`; this also gives the port definition feature path a keyword-quoting check.
+- Protected files changed by the owner: `tests/acceptance/writer/test_write_structure_slice4.py`, `specs/snakeoil/test-spec.md` (TC-SWR-018).
+- Kind: amendment (test expectation)
+- Status: approved and applied (2026-11-24)
+- Approved by: maldun, 2026-11-24
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
 | 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | approved and applied the same day; T-02 finished |
+| 2026-11-24 | T-22 | a protected test contradicts a requirement and the pilot (TC-SWR-018, `state`) | maldun (A-10) | approved and applied the same day; T-22 finished |
 
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |

@@ -1219,7 +1219,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-SWR-017
 - Given: a port definition DrivePort with the features (speed, in, float) and (state, out, str)
 - When: it is written
-- Then: the text has `port def DrivePort {` with `in speed : Real;` and `out state : String;` and `}`
+- Then: the text has `port def DrivePort {` with `in speed : Real;` and `out 'state' : String;` and `}` (state is a SysML keyword, so the writer quotes it, REQ-SWR-013)
 
 ### TC-SWR-019 – Typed and conjugated port usages
 - Verifies: REQ-SWR-018
