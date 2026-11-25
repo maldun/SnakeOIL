@@ -348,3 +348,8 @@
 | REQ-STR-018 | requirement | 124e64fe6486 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
 | REQ-STR-019 | requirement | 2b284d08e934 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
 | REQ-STR-020 | requirement | 939bb1ab628e | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| group:N-1-language-lib:Action vocabulary | group | f266dda3819c | maldun | 2026-11-25 | approved | batch 3, 2026-11-25 |
+| REQ-LIB-018 | requirement | 79f0bd8c0688 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-019 | requirement | c439fa9bcd89 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-020 | requirement | 913993559fa4 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-021 | requirement | 4f1431aa4d50 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
