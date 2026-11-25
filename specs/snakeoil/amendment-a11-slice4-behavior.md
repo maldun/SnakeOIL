@@ -1,6 +1,6 @@
 # Amendment A-11 (approved): behavior of slice 4 that only the code defined
 
-Status: **approved by maldun, 2026-11-25** and applied: the wording is in the requirement files of N-2.1 and N-3.1, the scenarios in `test-spec.md`, the satisfy links in `architecture.sysml`, the D-6 row in `docs/deviations.md`, the mirrors regenerated. Open for the owner: the protected `test-requirements.md` change (`dev-staging/a11-test-requirements.patch`). The requirements stay `Draft` (a status is set by people).
+Status: **approved by maldun, 2026-11-25** and applied: the wording is in the requirement files of N-2.1 and N-3.1, the scenarios in `test-spec.md`, the satisfy links in `architecture.sysml`, the D-6 row in `docs/deviations.md`, the mirrors regenerated. The protected `test-requirements.md` change was applied by maldun (commit 3a4c794; confirmed 2026-11-25). The requirements stay `Draft` (a status is set by people).
 Kind: wording amendment (specification follows implemented behavior; two behaviors were decided by the owner on 2026-11-24).
 Source: slice 4 verification, finding F-6 (`verification-report-slice4.md`), rows "Slice 4 (F-6)" in the "Unspecified behavior" table of `implementation-log.md`.
 Drafted: 2026-11-25. Requirements stay `Draft` until the owner approves them.

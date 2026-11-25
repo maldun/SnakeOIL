@@ -140,7 +140,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Found in: slice 4 verification, finding F-6 (`verification-report-slice4.md`)
 - Decision (owner, 2026-11-24 and 2026-11-25): items 1 to 4 keep the code's behavior and get wording; item 5 (a port connected to itself) is accepted with a warning; item 6 (top level): error for `connect`, warning for other statements except imports, docstring, classes and functions. Draft and wording: `amendment-a11-slice4-behavior.md`.
 - Applied (2026-11-25): requirement files of N-2.1 and N-3.1, `test-spec.md` (summary rows and scenarios), `architecture.sysml` (satisfy links for REQ-SRD-023 to 028), `docs/deviations.md` (D-6), mirrors regenerated. The checks are free unit tests (`tests/unit/test_f6_decisions_slice4.py`, `test_verification_findings_slice4.py`); markers point to the new IDs.
-- Open for the owner: install `dev-staging/a11-test-requirements.patch` (protected `test-requirements.md`: the new checks into the `Applies to:` lines of the test requirements that cover TC-SRD-022 and TC-SWR-022); optional promotion of the checks to protected acceptance tests.
+- Done by maldun (commit 3a4c794, confirmed 2026-11-25): the protected `test-requirements.md` change (the new checks in the `Applies to:` lines of the test requirements that cover TC-SRD-022 and TC-SWR-022). Open for the owner: optional promotion of the checks to protected acceptance tests.
 - Kind: amendment (wording follows behavior; new problem requirements)
 - Status: approved and applied, except the protected file
 - Approved by: maldun, 2026-11-25
