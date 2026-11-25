@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-Written 2026-11-25 at commit `3a4c794` (the next commit is this handover) on branch `goal/mvp` (slice 4 implemented and verified, findings fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Written 2026-11-25 on branch `goal/mvp` (slice 4 done and verified independently; slice 5 planning is in progress: requirements written, review batches 1 to 4a approved, 4b open). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
@@ -11,17 +11,25 @@ SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual no
 | Goal | State |
 |---|---|
 | G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
-| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `-a07.md`, `-amendments-a04-a06.md`). **Slice 4 (Flashlight structure) done: T-19 to T-23 and the fixes of F-1 to F-8 and amendment A-11 (F-6, specified)** |
+| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `verification-report-slice4-fixes.md` (verdict proposed Verified, V-1 and V-2 closed), `-a07.md`, `-amendments-a04-a06.md`). **Slice 5 (Flashlight actions) is in Plan** (see below) |
 | G-MVP.SNAKE: states, transitions, guards, the Snake model | Not started (now slice 6; N-2.3 and N-3.3 requirements not written) |
 | G-MVP.CORPUS: six further OMG examples (FR-10) | Goal written, scope narrowed to FR-10, not planned |
 
-Slice numbering (proposed, not explicitly confirmed): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
+Slice numbering (confirmed by the owner 2026-11-25): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
 
 What `translate` does today: reads a `.pyio` model (parts, attributes, ports in several forms, attribute and port definitions, typed and conjugated ports, nested part usages, interfaces via `connect`, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot accepts. State machines and actions are not translated yet.
 
 Slice 4 (structure half of Flashlight): library names `Attribute`, `PortDef`, `Conjugate[P]`, `Interface`, `connect` (T-19), reader (T-20, T-21), writer (T-22), translate and the Flashlight port (T-23). Forms and deviations: `slice4-design.md`, `docs/deviations.md` (D-1 to D-5; D-4 and D-5 were added by me, confirm them). `Conjugate[...]` stays (owner decision, mypy rejects `~P`). Amendment A-10: TC-SWR-018 expects `out 'state' : String;` because `state` is a SysML keyword.
 
 Evidence (my own runs at `3a4c794`): 394 fast tests pass; the 10 large checks pass against the real pilot (including SMOKE-TRN-002 and TC-REF-004 with the Flashlight structure port in `third_party/omg-ports/`, untracked). Ruff and strict mypy clean. The slice 4 fixes (`tests/unit/test_verification_findings_slice4.py`, `test_f6_decisions_slice4.py`) were written by me and are not yet verified independently. Amendment A-11 (owner approved 2026-11-25) put the F-6 behavior into the requirements (REQ-SRD-018, 020, 023 to 028, REQ-SWR-008, 019; TC-SRD-023 to 029, TC-SWR-023); the requirements stay `Draft`. Trace check: 39 errors, 41 warnings, all older gaps (BEH, DGN, REF, REP, STR-001..010, SYN, and TR-SL4-001/002 whose group names are missing in the protected `test-requirements.md` Groups table).
+
+## Slice 5 (Flashlight actions): where planning stands
+
+Design sheet: `specs/snakeoil/slice5-design.md` (read it first). Owner decisions 2026-11-25: package-level action = **class plus instance** (`class IlluminateRegion(Action)` is `action def`, `illuminate_region = IlluminateRegion()` is the `action` usage; the pilot rejects `perform` through a definition, spike run by me); untyped parameters stay untyped (bare `In`/`Out` annotation, `Param[In, T]` when typed); library names `Action`, `Param`, `flow`, `perform` and the binding form `perform(usage.Nested, p=port.feature)` as a bare statement, `connect(a, b, perform=usage.flow)` for interfaces. The pilot accepts the def-plus-usage SysML of the whole Flashlight example (spike, to be recorded as PRT-09).
+
+Written and committed (all `Draft`, 37 requirements, `satisfy` links in `architecture.sysml`, mirrors regenerated): REQ-SYN-017..022, REQ-STR-016..020, REQ-LIB-018..021, REQ-RDR-012, REQ-WRT-007, REQ-SRD-029..040, REQ-SWR-022..029. Review log (`review-log.md`), approved by maldun 2026-11-25: groups Action forms (batch 1), Action translation (2), Action vocabulary (3), Action reading (4a). **Open: batch 4b "Action problems" (REQ-SRD-036..040) is marked discuss, item by item**; my two questions: should a module-level class with `Action` plus another base be an error (a new REQ-SRD-041, as REQ-SRD-039 does for nested classes), and is the reader fine without its own rule for equal names (the writer's REQ-SWR-029 catches them). Not yet reviewed: group Action elements (REQ-SWR-022..027) and Action layout and problems (REQ-SWR-028, 029) of the writer, then the rest of Plan.
+
+Still to do for the plan package: (1) finish the review batches; (2) Step 3: scenarios and `TC-` blocks in `test-spec.md` for TC-LIB-018..021, TC-SRD-030..040, TC-SWR-024..031, TC-RDR-012, TC-WRT-007, TC-TRN-005 (the requirements point at them; `trace_check` reports them missing until then) and test requirements TR-SL5; (3) an original look-alike example in `examples/`, the Flashlight port in `third_party/omg-ports/flashlight.pyio` (untracked); (4) staged for the owner (protected): contract IF-002 v3 (model elements for actions), extension of TC-REF-004 to the full Flashlight example (REQ-REF-004 is frozen, do not edit it), new protected tests and `stages.yaml` rows; (5) red tests, tag `plan-baseline-slice5`, tasks T-24..T-28 in `plan.md` (sketch is in the design sheet; T-24 includes the spike of bare `In` and of a port name used in a binding before it has a value, with mypy strict and ruff; if it fails, come back to the owner); (6) deviation D-7 (class plus instance) replaces D-3 when slice 5 is done. The Status lines of the new requirements are for people to set.
 
 ## Try it
 
@@ -92,8 +100,8 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 ## Next steps I would take
 
 1. The owner steps in open item 2 (D-4 and D-5, TR-SL4 groups, GL4 for CORPUS, pushes, review of the prototype tests).
-2. Independent verification of the slice 4 fixes (small: `git diff 92f6ae5..f92d1c8`) and, if wanted, a refresh of slice 3, by a fresh agent.
-3. Decide the open questions of the patterns goal (`ideas/patterns-goal-notes.md`) and run its explore phase; slice 5 (Flashlight actions), slice 6, CORPUS planning.
+2. Slice 4 fixes were verified independently (2026-11-25, `verification-report-slice4-fixes.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 requirements.
+3. Finish slice 5 planning (section above), then implement T-24..T-28. Later: decide the open questions of the patterns goal (`ideas/patterns-goal-notes.md`) and run its explore phase; slice 6, CORPUS planning.
 4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.
