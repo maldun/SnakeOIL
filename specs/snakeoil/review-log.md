@@ -342,3 +342,9 @@
 | REQ-SYN-020 | requirement | 5426b7a8444f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
 | REQ-SYN-021 | requirement | 46ff95bf628f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
 | REQ-SYN-022 | requirement | 9e0bae1ed7f9 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| group:Action translation | group | 74a5512cbdc7 | maldun | 2026-11-25 | approved | batch 2, 2026-11-25 |
+| REQ-STR-016 | requirement | 03b075150558 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-017 | requirement | db9914e05cc1 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-018 | requirement | 124e64fe6486 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-019 | requirement | 2b284d08e934 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-020 | requirement | 939bb1ab628e | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
