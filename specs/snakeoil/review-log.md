@@ -353,3 +353,12 @@
 | REQ-LIB-019 | requirement | c439fa9bcd89 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
 | REQ-LIB-020 | requirement | 913993559fa4 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
 | REQ-LIB-021 | requirement | 4f1431aa4d50 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action reading | group | 5abd995e868c | maldun | 2026-11-25 | approved | batch 4a, 2026-11-25 |
+| REQ-SRD-029 | requirement | fddd20a3bfe8 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-030 | requirement | 5d9076fa79b5 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-031 | requirement | ff737aa903e2 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-032 | requirement | e474c87be618 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-033 | requirement | 747c5f4fb44e | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-034 | requirement | a4533042c17b | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-035 | requirement | 1ae6dda833a1 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action problems | group | 1e7821e1b93e | maldun | 2026-11-25 | discuss | batch 4b deep dive |
