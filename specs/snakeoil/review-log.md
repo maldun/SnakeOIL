@@ -335,3 +335,10 @@
 | TR-SL3-005 | test requirement | 568d5b8dea7e | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
 | TR-SL3-006 | test requirement | 2072a7a4970b | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
 | TR-SL3-007 | test requirement | 98e639847e79 | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| group:Action forms | group | 463f8623638e | maldun | 2026-11-25 | approved | batch 1, 2026-11-25 |
+| REQ-SYN-017 | requirement | 0d23b794484f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-018 | requirement | 919c1b02d237 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-019 | requirement | 2a6687731b54 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-020 | requirement | 5426b7a8444f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-021 | requirement | 46ff95bf628f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-022 | requirement | 9e0bae1ed7f9 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
