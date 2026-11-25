@@ -12,7 +12,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011 |
+        //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012 |
         //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
         //|
         //| ## Requirements
@@ -255,6 +255,29 @@ package Spec_snakeoil_nodes_N_2_reader {
         dependency 'REQ-RDR-011:Parent:REQ-SYN-015' from 'REQ-RDR-011' to 'REQ-SYN-015';
         dependency 'REQ-RDR-011:Parent:REQ-SYN-016' from 'REQ-RDR-011' to 'REQ-SYN-016';
         dependency 'REQ-RDR-011:Verified by:TC-RDR-011' from 'REQ-RDR-011' to 'TC-RDR-011';
+        requirement def <'REQ-RDR-012'> ReqRdr012 {
+            doc /* The Reader shall hand action definitions, action usages, parameters, succession flows and performs to the Writer in the structure model. */
+            attribute '@Title' = "Action forms in the model";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-002 is extended to v3 by the slice 5 plan (planned before implementation, no amendment); the additions keep the old fields. The contract file is protected and staged for the owner.";
+            attribute 'Parent' = "REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RDR-012";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-017' from 'REQ-RDR-012' to 'REQ-SYN-017';
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-018' from 'REQ-RDR-012' to 'REQ-SYN-018';
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-019' from 'REQ-RDR-012' to 'REQ-SYN-019';
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-020' from 'REQ-RDR-012' to 'REQ-SYN-020';
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-021' from 'REQ-RDR-012' to 'REQ-SYN-021';
+        dependency 'REQ-RDR-012:Parent:REQ-SYN-022' from 'REQ-RDR-012' to 'REQ-SYN-022';
+        dependency 'REQ-RDR-012:Verified by:TC-RDR-012' from 'REQ-RDR-012' to 'TC-RDR-012';
         //| ## Assumptions
         //|
         //| none
@@ -275,5 +298,6 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-010 | high | REQ-DGN-001 | Reader | – | – | TC-RDR-010 | Draft |
         //| | REQ-RDR-011 | high | REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 | Reader | – | – | TC-RDR-011 | Draft |
         //| | IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |
+        //| | REQ-RDR-012 | high | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | Reader | – | – | TC-RDR-012 | Draft |
     }
 }

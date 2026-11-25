@@ -14,6 +14,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| |---|---|---|---|
         //| | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017 |
         //| | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
+        //| | 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
         //|
         //| ## Requirements
         //|
@@ -323,6 +324,80 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-017:Parent:REQ-SYN-003' from 'REQ-LIB-017' to 'REQ-SYN-003';
         dependency 'REQ-LIB-017:Verified by:TC-LIB-017' from 'REQ-LIB-017' to 'TC-LIB-017';
+        requirement def <'REQ-LIB-018'> ReqLib018 {
+            doc /* The LanguageLib shall provide the base class Action for the action definitions of a model. */
+            attribute '@Title' = "Action base class";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Action vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-001. Example: `class IlluminateRegion(Action)`.";
+            attribute 'Parent' = "REQ-SYN-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-LIB-018:Parent:REQ-SYN-017' from 'REQ-LIB-018' to 'REQ-SYN-017';
+        dependency 'REQ-LIB-018:Verified by:TC-LIB-018' from 'REQ-LIB-018' to 'TC-LIB-018';
+        requirement def <'REQ-LIB-019'> ReqLib019 {
+            doc /* The LanguageLib shall provide the generic annotation Param[D, T] for typed parameters and accept In and Out alone as annotations for untyped parameters. */
+            attribute '@Title' = "Parameter annotation";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Action vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `light: Param[Out, Light]` and `on_off_cmd: In` pass the strict type check.";
+            attribute 'Parent' = "REQ-SYN-019";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-019";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-LIB-019:Parent:REQ-SYN-019' from 'REQ-LIB-019' to 'REQ-SYN-019';
+        dependency 'REQ-LIB-019:Verified by:TC-LIB-019' from 'REQ-LIB-019' to 'TC-LIB-019';
+        requirement def <'REQ-LIB-020'> ReqLib020 {
+            doc /* The LanguageLib shall provide the function flow(first, second) and the function perform(action, **bindings), and the keyword perform of connect. */
+            attribute '@Title' = "Flow and perform functions";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Action vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: all three forms of REQ-SYN-020 to REQ-SYN-022 pass the strict type check.";
+            attribute 'Parent' = "REQ-SYN-020, REQ-SYN-021, REQ-SYN-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-LIB-020:Parent:REQ-SYN-020' from 'REQ-LIB-020' to 'REQ-SYN-020';
+        dependency 'REQ-LIB-020:Parent:REQ-SYN-021' from 'REQ-LIB-020' to 'REQ-SYN-021';
+        dependency 'REQ-LIB-020:Parent:REQ-SYN-022' from 'REQ-LIB-020' to 'REQ-SYN-022';
+        dependency 'REQ-LIB-020:Verified by:TC-LIB-020' from 'REQ-LIB-020' to 'TC-LIB-020';
+        requirement def <'REQ-LIB-021'> ReqLib021 {
+            doc /* The LanguageLib shall let a model with action definitions, parameters, flows and performs pass the strict type check and the style check without findings. */
+            attribute '@Title' = "Action model type check";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Action vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: the action look-alike in `examples/`. Spike in T-24: bare `In`, and a port name used in a perform binding before it has a value.";
+            attribute 'Parent' = "REQ-SYN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-021";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-LIB-021:Parent:REQ-SYN-003' from 'REQ-LIB-021' to 'REQ-SYN-003';
+        dependency 'REQ-LIB-021:Verified by:TC-LIB-021' from 'REQ-LIB-021' to 'TC-LIB-021';
         //| ## Assumptions
         //|
         //| none
@@ -347,5 +422,9 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-015 | high | REQ-SYN-014 | LanguageLib | – | – | TC-LIB-015 | Draft |
         //| | REQ-LIB-016 | high | REQ-SYN-016 | LanguageLib | – | – | TC-LIB-016 | Draft |
         //| | REQ-LIB-017 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-017 | Draft |
+        //| | REQ-LIB-018 | high | REQ-SYN-017 | LanguageLib | – | – | TC-LIB-018 | Draft |
+        //| | REQ-LIB-019 | high | REQ-SYN-019 | LanguageLib | – | – | TC-LIB-019 | Draft |
+        //| | REQ-LIB-020 | high | REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | LanguageLib | – | – | TC-LIB-020 | Draft |
+        //| | REQ-LIB-021 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-021 | Draft |
     }
 }

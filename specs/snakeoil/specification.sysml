@@ -23,6 +23,8 @@ package Spec_snakeoil {
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
+        //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
+        //| | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
         //|
         //| ## Requirements
         //|
@@ -1146,6 +1148,220 @@ package Spec_snakeoil {
         }
         dependency 'REQ-TRN-003:Parent:FR-13' from 'REQ-TRN-003' to 'FR-13';
         dependency 'REQ-TRN-003:Verified by:TC-TRN-003' from 'REQ-TRN-003' to 'TC-TRN-003';
+        requirement def <'REQ-SYN-017'> ReqSyn017 {
+            doc /* The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows. */
+            attribute '@Title' = "Action definition class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-030, TC-LIB-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-017:Parent:FR-3' from 'REQ-SYN-017' to 'FR-3';
+        dependency 'REQ-SYN-017:Parent:HR-001' from 'REQ-SYN-017' to 'HR-001';
+        dependency 'REQ-SYN-017:Verified by:TC-SRD-030' from 'REQ-SYN-017' to 'TC-SRD-030';
+        dependency 'REQ-SYN-017:Verified by:TC-LIB-018' from 'REQ-SYN-017' to 'TC-LIB-018';
+        requirement def <'REQ-SYN-018'> ReqSyn018 {
+            doc /* The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class. */
+            attribute '@Title' = "Action usage statement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-033";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-018:Parent:FR-3' from 'REQ-SYN-018' to 'FR-3';
+        dependency 'REQ-SYN-018:Parent:HR-001' from 'REQ-SYN-018' to 'HR-001';
+        dependency 'REQ-SYN-018:Verified by:TC-SRD-033' from 'REQ-SYN-018' to 'TC-SRD-033';
+        requirement def <'REQ-SYN-019'> ReqSyn019 {
+            doc /* The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter. */
+            attribute '@Title' = "Action parameters";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-031, TC-LIB-019";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-019:Parent:FR-3' from 'REQ-SYN-019' to 'FR-3';
+        dependency 'REQ-SYN-019:Parent:HR-001' from 'REQ-SYN-019' to 'HR-001';
+        dependency 'REQ-SYN-019:Verified by:TC-SRD-031' from 'REQ-SYN-019' to 'TC-SRD-031';
+        dependency 'REQ-SYN-019:Verified by:TC-LIB-019' from 'REQ-SYN-019' to 'TC-LIB-019';
+        requirement def <'REQ-SYN-020'> ReqSyn020 {
+            doc /* The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions. */
+            attribute '@Title' = "Succession flow";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-032, TC-LIB-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-020:Parent:FR-3' from 'REQ-SYN-020' to 'FR-3';
+        dependency 'REQ-SYN-020:Parent:HR-001' from 'REQ-SYN-020' to 'HR-001';
+        dependency 'REQ-SYN-020:Verified by:TC-SRD-032' from 'REQ-SYN-020' to 'TC-SRD-032';
+        dependency 'REQ-SYN-020:Verified by:TC-LIB-020' from 'REQ-SYN-020' to 'TC-LIB-020';
+        requirement def <'REQ-SYN-021'> ReqSyn021 {
+            doc /* The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters. */
+            attribute '@Title' = "Perform statement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-034, TC-LIB-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-021:Parent:FR-3' from 'REQ-SYN-021' to 'FR-3';
+        dependency 'REQ-SYN-021:Parent:HR-001' from 'REQ-SYN-021' to 'HR-001';
+        dependency 'REQ-SYN-021:Verified by:TC-SRD-034' from 'REQ-SYN-021' to 'TC-SRD-034';
+        dependency 'REQ-SYN-021:Verified by:TC-LIB-020' from 'REQ-SYN-021' to 'TC-LIB-020';
+        requirement def <'REQ-SYN-022'> ReqSyn022 {
+            doc /* The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface. */
+            attribute '@Title' = "Perform in an interface";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-035, TC-LIB-020";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SYN-022:Parent:FR-3' from 'REQ-SYN-022' to 'FR-3';
+        dependency 'REQ-SYN-022:Parent:HR-001' from 'REQ-SYN-022' to 'HR-001';
+        dependency 'REQ-SYN-022:Verified by:TC-SRD-035' from 'REQ-SYN-022' to 'TC-SRD-035';
+        dependency 'REQ-SYN-022:Verified by:TC-LIB-020' from 'REQ-SYN-022' to 'TC-LIB-020';
+        requirement def <'REQ-STR-016'> ReqStr016 {
+            doc /* The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside. */
+            attribute '@Title' = "Action definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-024, TC-TRN-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-STR-016:Parent:FR-3' from 'REQ-STR-016' to 'FR-3';
+        dependency 'REQ-STR-016:Verified by:TC-SWR-024' from 'REQ-STR-016' to 'TC-SWR-024';
+        dependency 'REQ-STR-016:Verified by:TC-TRN-005' from 'REQ-STR-016' to 'TC-TRN-005';
+        requirement def <'REQ-STR-017'> ReqStr017 {
+            doc /* The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition. */
+            attribute '@Title' = "Action usages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `action illuminateRegion : IlluminateRegion;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-027, TC-TRN-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-STR-017:Parent:FR-3' from 'REQ-STR-017' to 'FR-3';
+        dependency 'REQ-STR-017:Verified by:TC-SWR-027' from 'REQ-STR-017' to 'TC-SWR-027';
+        dependency 'REQ-STR-017:Verified by:TC-TRN-005' from 'REQ-STR-017' to 'TC-TRN-005';
+        requirement def <'REQ-STR-018'> ReqStr018 {
+            doc /* The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters. */
+            attribute '@Title' = "Succession flows";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-026, TC-TRN-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-STR-018:Parent:FR-3' from 'REQ-STR-018' to 'FR-3';
+        dependency 'REQ-STR-018:Verified by:TC-SWR-026' from 'REQ-STR-018' to 'TC-SWR-026';
+        dependency 'REQ-STR-018:Verified by:TC-TRN-005' from 'REQ-STR-018' to 'TC-TRN-005';
+        requirement def <'REQ-STR-019'> ReqStr019 {
+            doc /* The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument. */
+            attribute '@Title' = "Performs with bindings";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-028, TC-TRN-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-STR-019:Parent:FR-3' from 'REQ-STR-019' to 'FR-3';
+        dependency 'REQ-STR-019:Verified by:TC-SWR-028' from 'REQ-STR-019' to 'TC-SWR-028';
+        dependency 'REQ-STR-019:Verified by:TC-TRN-005' from 'REQ-STR-019' to 'TC-TRN-005';
+        requirement def <'REQ-STR-020'> ReqStr020 {
+            doc /* The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface. */
+            attribute '@Title' = "Performs in interfaces";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-029, TC-TRN-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-STR-020:Parent:FR-3' from 'REQ-STR-020' to 'FR-3';
+        dependency 'REQ-STR-020:Verified by:TC-SWR-029' from 'REQ-STR-020' to 'TC-SWR-029';
+        dependency 'REQ-STR-020:Verified by:TC-TRN-005' from 'REQ-STR-020' to 'TC-TRN-005';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -1218,6 +1434,17 @@ package Spec_snakeoil {
         //| | REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
         //| | REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
         //| | REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
+        //| | REQ-SYN-017 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-030, TC-LIB-018 | Draft |
+        //| | REQ-SYN-018 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-033 | Draft |
+        //| | REQ-SYN-019 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-031, TC-LIB-019 | Draft |
+        //| | REQ-SYN-020 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-032, TC-LIB-020 | Draft |
+        //| | REQ-SYN-021 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-034, TC-LIB-020 | Draft |
+        //| | REQ-SYN-022 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-035, TC-LIB-020 | Draft |
+        //| | REQ-STR-016 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-024, TC-TRN-005 | Draft |
+        //| | REQ-STR-017 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-027, TC-TRN-005 | Draft |
+        //| | REQ-STR-018 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-026, TC-TRN-005 | Draft |
+        //| | REQ-STR-019 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-028, TC-TRN-005 | Draft |
+        //| | REQ-STR-020 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-029, TC-TRN-005 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

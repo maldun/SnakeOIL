@@ -45,7 +45,7 @@ illuminate_region = IlluminateRegion()            # action illuminateRegion : Il
 class Context(Part):
     class User(Part):
         on_off_cmd_port: OnOffCmdPort
-        send = perform(illuminate_region.send_on_off_cmd, on_off_cmd=on_off_cmd_port.on_off_cmd)
+        perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)
         # perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }
     ...
     user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port,
@@ -60,7 +60,7 @@ class Context(Part):
 | class nested in an action class | `action name { ... }` | like nested part usages (REQ-SYN-015) |
 | `name: Param[In or Out, T]` in an action | `in/out name : T;` | like `Port[In/Out, T]` |
 | `name = flow(A.p, B.q)` in an action | `succession flow name from a.p to b.q;` | ends are parameters of nested actions, like `connect` (D-6 limit applies) |
-| `name = perform(Action.Nested, p=port.feature)` in a part | `perform action.nested { out/in p = port.feature; }` | direction comes from the action's parameter |
+| statement `perform(usage.Nested, p=port.feature)` in a part | `perform action.nested { out/in p = port.feature; }` | direction comes from the action's parameter |
 | `connect(..., perform=Action.flow)` | `interface ... { perform action.flow; }` | |
 
 ## Points for the owner to decide

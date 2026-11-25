@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017 |
 | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
+| 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
 
 ## Requirements
 
@@ -233,6 +234,58 @@
 - Status: Draft
 - History: slice 4 draft, 2026-11-19
 
+### REQ-LIB-018 – Action base class
+- Level: high   Subject: LanguageLib
+- Group: Action vocabulary
+- Text: The LanguageLib shall provide the base class Action for the action definitions of a model.
+- Rationale: IF-001. Example: `class IlluminateRegion(Action)`.
+- Parent: REQ-SYN-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-018
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-LIB-019 – Parameter annotation
+- Level: high   Subject: LanguageLib
+- Group: Action vocabulary
+- Text: The LanguageLib shall provide the generic annotation Param[D, T] for typed parameters and accept In and Out alone as annotations for untyped parameters.
+- Rationale: Example: `light: Param[Out, Light]` and `on_off_cmd: In` pass the strict type check.
+- Parent: REQ-SYN-019
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-019
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-LIB-020 – Flow and perform functions
+- Level: high   Subject: LanguageLib
+- Group: Action vocabulary
+- Text: The LanguageLib shall provide the function flow(first, second) and the function perform(action, **bindings), and the keyword perform of connect.
+- Rationale: Example: all three forms of REQ-SYN-020 to REQ-SYN-022 pass the strict type check.
+- Parent: REQ-SYN-020, REQ-SYN-021, REQ-SYN-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-020
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-LIB-021 – Action model type check
+- Level: high   Subject: LanguageLib
+- Group: Action vocabulary
+- Text: The LanguageLib shall let a model with action definitions, parameters, flows and performs pass the strict type check and the style check without findings.
+- Rationale: OC-2: the usual checks of the host language work on these forms. Example: the action look-alike in `examples/`. Spike in T-24: bare `In`, and a port name used in a perform binding before it has a value.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-021
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
 ## Assumptions
 
 none
@@ -257,3 +310,7 @@ none
 | REQ-LIB-015 | high | REQ-SYN-014 | LanguageLib | – | – | TC-LIB-015 | Draft |
 | REQ-LIB-016 | high | REQ-SYN-016 | LanguageLib | – | – | TC-LIB-016 | Draft |
 | REQ-LIB-017 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-017 | Draft |
+| REQ-LIB-018 | high | REQ-SYN-017 | LanguageLib | – | – | TC-LIB-018 | Draft |
+| REQ-LIB-019 | high | REQ-SYN-019 | LanguageLib | – | – | TC-LIB-019 | Draft |
+| REQ-LIB-020 | high | REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | LanguageLib | – | – | TC-LIB-020 | Draft |
+| REQ-LIB-021 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-021 | Draft |

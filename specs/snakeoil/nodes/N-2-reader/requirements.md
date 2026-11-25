@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
 
 ## Requirements
@@ -181,6 +181,19 @@
 - Status: Draft
 - History: slice 4 draft, 2026-11-19
 
+### REQ-RDR-012 – Action forms in the model
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall hand action definitions, action usages, parameters, succession flows and performs to the Writer in the structure model.
+- Rationale: IF-002 is extended to v3 by the slice 5 plan (planned before implementation, no amendment); the additions keep the old fields. The contract file is protected and staged for the owner.
+- Parent: REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-012
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
 ## Assumptions
 
 none
@@ -201,3 +214,4 @@ none
 | REQ-RDR-010 | high | REQ-DGN-001 | Reader | – | – | TC-RDR-010 | Draft |
 | REQ-RDR-011 | high | REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 | Reader | – | – | TC-RDR-011 | Draft |
 | IF-006 | high | REQ-RDR-007 | Reader | – | – | TC-IFC-006 | Draft |
+| REQ-RDR-012 | high | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | Reader | – | – | TC-RDR-012 | Draft |

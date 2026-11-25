@@ -16,6 +16,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
         //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
         //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
+        //| | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
+        //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
         //|
         //| ## Requirements
         //|
@@ -400,6 +402,150 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-021:Parent:REQ-WRT-002' from 'REQ-SWR-021' to 'REQ-WRT-002';
         dependency 'REQ-SWR-021:Verified by:TC-SWR-022' from 'REQ-SWR-021' to 'TC-SWR-022';
+        requirement def <'REQ-SWR-022'> ReqSwr022 {
+            doc /* The StructureWriter shall write an action definition as `action def Name { ... }` and a nested action as `action name { ... }`, with the members one indentation step deeper. */
+            attribute '@Title' = "Action definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The nested name is in camel case with a lower-case first letter (REQ-SWR-019). Example: `action sendOnOffCmd {`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-024";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-022:Parent:REQ-WRT-007' from 'REQ-SWR-022' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-022:Verified by:TC-SWR-024' from 'REQ-SWR-022' to 'TC-SWR-024';
+        requirement def <'REQ-SWR-023'> ReqSwr023 {
+            doc /* The StructureWriter shall write a parameter as `in name : Type;` or `out name : Type;`, and without ` : Type` if it has no type. */
+            attribute '@Title' = "Parameters";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `out light : Light;` and `in onOffCmd;`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-025";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-023:Parent:REQ-WRT-007' from 'REQ-SWR-023' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-023:Verified by:TC-SWR-025' from 'REQ-SWR-023' to 'TC-SWR-025';
+        requirement def <'REQ-SWR-024'> ReqSwr024 {
+            doc /* The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it. */
+            attribute '@Title' = "Succession flows";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-026";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-024:Parent:REQ-WRT-007' from 'REQ-SWR-024' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-024:Verified by:TC-SWR-026' from 'REQ-SWR-024' to 'TC-SWR-026';
+        requirement def <'REQ-SWR-025'> ReqSwr025 {
+            doc /* The StructureWriter shall write an action usage as `action name : Type;` with its name in camel case with a lower-case first letter. */
+            attribute '@Title' = "Action usages";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `illuminate_region` gives `action illuminateRegion : IlluminateRegion;`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-027";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-025:Parent:REQ-WRT-007' from 'REQ-SWR-025' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-025:Verified by:TC-SWR-027' from 'REQ-SWR-025' to 'TC-SWR-027';
+        requirement def <'REQ-SWR-026'> ReqSwr026 {
+            doc /* The StructureWriter shall write a perform as `perform usage.action;`, or as a block with one `in` or `out` binding `name = port.feature;` per binding. */
+            attribute '@Title' = "Performs";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The direction is the one of the parameter. Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-028";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-026:Parent:REQ-WRT-007' from 'REQ-SWR-026' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-026:Verified by:TC-SWR-028' from 'REQ-SWR-026' to 'TC-SWR-028';
+        requirement def <'REQ-SWR-027'> ReqSwr027 {
+            doc /* The StructureWriter shall write an interface with a perform as the interface line without the semicolon, followed by a block with the perform. */
+            attribute '@Title' = "Performs in interfaces";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` then `perform illuminateRegion.onOffCmdFlow;` then `}`.";
+            attribute 'Parent' = "REQ-WRT-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-029";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-027:Parent:REQ-WRT-007' from 'REQ-SWR-027' to 'REQ-WRT-007';
+        dependency 'REQ-SWR-027:Verified by:TC-SWR-029' from 'REQ-SWR-027' to 'TC-SWR-029';
+        requirement def <'REQ-SWR-028'> ReqSwr028 {
+            doc /* The StructureWriter shall write the action definitions, each followed by its usages, after the port definitions and before the part definitions, in source order. */
+            attribute '@Title' = "Order of action definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Keeps the output the same for the same model (REQ-WRT-002). Extends REQ-SWR-021.";
+            attribute 'Parent' = "REQ-WRT-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-030";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-028:Parent:REQ-WRT-002' from 'REQ-SWR-028' to 'REQ-WRT-002';
+        dependency 'REQ-SWR-028:Verified by:TC-SWR-030' from 'REQ-SWR-028' to 'TC-SWR-030';
+        requirement def <'REQ-SWR-029'> ReqSwr029 {
+            doc /* If two members of one action, or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
+            attribute '@Title' = "Name collisions in actions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Action layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Extends REQ-SWR-022's names to the collision rule of REQ-SWR-014 and REQ-SWR-015. Example: `my_x` and `myX`.";
+            attribute 'Parent' = "REQ-SWR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-031";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SWR-029:Parent:REQ-SWR-015' from 'REQ-SWR-029' to 'REQ-SWR-015';
+        dependency 'REQ-SWR-029:Verified by:TC-SWR-031' from 'REQ-SWR-029' to 'TC-SWR-031';
         //| ## Assumptions
         //|
         //| none
@@ -428,5 +574,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020, TC-SWR-023 | Draft |
         //| | REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
         //| | REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |
+        //| | REQ-SWR-022 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-024 | Draft |
+        //| | REQ-SWR-023 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-025 | Draft |
+        //| | REQ-SWR-024 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-026 | Draft |
+        //| | REQ-SWR-025 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-027 | Draft |
+        //| | REQ-SWR-026 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-028 | Draft |
+        //| | REQ-SWR-027 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-029 | Draft |
+        //| | REQ-SWR-028 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-030 | Draft |
+        //| | REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031 | Draft |
     }
 }

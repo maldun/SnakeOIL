@@ -9,6 +9,8 @@
 |---|---|---|---|
 | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
 | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
+| 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
+| 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040 |
 
 ## Requirements
 
@@ -376,6 +378,162 @@
 - Status: Draft
 - History: A-11 approved 2026-11-25 (maldun)
 
+### REQ-SRD-029 – Action definitions
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read each module-level class whose only base is Action, and which has no keyword in its class header, as an action definition with its members in source order.
+- Rationale: Example: `IlluminateRegion`. A class with another or a second base is no action definition (REQ-SRD-039).
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-030
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-030 – Nested actions
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read each class nested in an action class, whose only base is Action, as an action usage with its own parameters in source order.
+- Rationale: Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name in lower camel case.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-030
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-031 – Action parameters
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read a member annotated Param[D, T] as a parameter with direction D and type T, and a member annotated In or Out alone as a parameter of that direction without a type.
+- Rationale: Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition or unit type of the model.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-031
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-032 – Succession flows
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read the assignment of flow(A.p, B.q) in an action class as a succession flow with its name, its two ends and its line.
+- Rationale: An end is a nested action and one of its parameters. Example: ends SendOnOffCmd/on_off_cmd and ProduceDirectedLight/on_off_cmd.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-032
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-033 – Action usage statements
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read the module-level assignment name = Class() with Class an action class of the model as an action usage with its name, its type and its line.
+- Rationale: Example: `illuminate_region = IlluminateRegion()`.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-033
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-034 – Performs in parts
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read the statement perform(u.A, p=v) in a part class as a perform with the usage u, the nested action A, its bindings and its line.
+- Rationale: A binding is a parameter name of A and a port of the part with one of its features. The direction is the one of the parameter. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)`.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-034
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-035 – Performs in interfaces
+- Level: low   Subject: StructureReader
+- Group: Action reading
+- Text: The StructureReader shall read the keyword perform=u.f of a connect call as a perform of the flow f of the action usage u inside that interface.
+- Rationale: Example: `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)`.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-035
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-036 – Unknown action or parameter
+- Level: low   Subject: StructureReader
+- Group: Action problems
+- Text: If a perform, flow or binding names an action usage, nested action, flow or parameter that does not exist, then the StructureReader shall report an error with that name and line.
+- Rationale: Example: `perform(illuminate_region.Nothing)` gives an error naming `Nothing`.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-036
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-037 – Binding value that is no port feature
+- Level: low   Subject: StructureReader
+- Group: Action problems
+- Text: If the value of a binding is not a port of the same part with one of its features, then the StructureReader shall report an error with the line of the perform.
+- Rationale: Only that form is allowed in slice 5 (owner decision 2026-11-25). Example: `on_off_cmd=5` is an error.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-037
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-038 – Malformed action statement
+- Level: low   Subject: StructureReader
+- Group: Action problems
+- Text: If a flow, perform or action usage statement has a wrong number or kind of arguments, then the StructureReader shall report an error with its line and read nothing from it.
+- Rationale: Example: `flow(SendOnOffCmd.on_off_cmd)` with one end, a perform without an action, `x = IlluminateRegion(1)`.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-038
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-039 – Nested class that is no action
+- Level: low   Subject: StructureReader
+- Group: Action problems
+- Text: If a class nested in an action class has another base than Action, a second base or a header keyword, then the StructureReader shall report an error with its name and line.
+- Rationale: Same rule as REQ-SRD-023 for parts. A module-level class with such a base is handled by its own reader (REQ-SRD-029 reads only Action).
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-039
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SRD-040 – Flow end through nested levels
+- Level: low   Subject: StructureReader
+- Group: Action problems
+- Text: If an end of a flow is not a parameter of a direct nested action, then the StructureReader shall report an error with the line of the flow.
+- Rationale: Limit of slice 5, like D-6 for interface ends. Example: `flow(A.B.p, C.q)` is an error.
+- Parent: REQ-RDR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-040
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
 ## Assumptions
 
 none
@@ -411,3 +569,15 @@ none
 | REQ-SRD-026 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-027 | Draft |
 | REQ-SRD-027 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-028 | Draft |
 | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
+| REQ-SRD-029 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
+| REQ-SRD-030 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
+| REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031 | Draft |
+| REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032 | Draft |
+| REQ-SRD-033 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-033 | Draft |
+| REQ-SRD-034 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-034 | Draft |
+| REQ-SRD-035 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-035 | Draft |
+| REQ-SRD-036 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-036 | Draft |
+| REQ-SRD-037 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-037 | Draft |
+| REQ-SRD-038 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-038 | Draft |
+| REQ-SRD-039 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-039 | Draft |
+| REQ-SRD-040 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-040 | Draft |

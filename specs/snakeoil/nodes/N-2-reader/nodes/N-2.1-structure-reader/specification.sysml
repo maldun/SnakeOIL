@@ -14,6 +14,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| |---|---|---|---|
         //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
         //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
+        //| | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
+        //| | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040 |
         //|
         //| ## Requirements
         //|
@@ -523,6 +525,222 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-028:Parent:REQ-RDR-006' from 'REQ-SRD-028' to 'REQ-RDR-006';
         dependency 'REQ-SRD-028:Verified by:TC-SRD-029' from 'REQ-SRD-028' to 'TC-SRD-029';
+        requirement def <'REQ-SRD-029'> ReqSrd029 {
+            doc /* The StructureReader shall read each module-level class whose only base is Action, and which has no keyword in its class header, as an action definition with its members in source order. */
+            attribute '@Title' = "Action definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `IlluminateRegion`. A class with another or a second base is no action definition (REQ-SRD-039).";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-030";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-029:Parent:REQ-RDR-012' from 'REQ-SRD-029' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-029:Verified by:TC-SRD-030' from 'REQ-SRD-029' to 'TC-SRD-030';
+        requirement def <'REQ-SRD-030'> ReqSrd030 {
+            doc /* The StructureReader shall read each class nested in an action class, whose only base is Action, as an action usage with its own parameters in source order. */
+            attribute '@Title' = "Nested actions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name in lower camel case.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-030";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-030:Parent:REQ-RDR-012' from 'REQ-SRD-030' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-030:Verified by:TC-SRD-030' from 'REQ-SRD-030' to 'TC-SRD-030';
+        requirement def <'REQ-SRD-031'> ReqSrd031 {
+            doc /* The StructureReader shall read a member annotated Param[D, T] as a parameter with direction D and type T, and a member annotated In or Out alone as a parameter of that direction without a type. */
+            attribute '@Title' = "Action parameters";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition or unit type of the model.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-031";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-031:Parent:REQ-RDR-012' from 'REQ-SRD-031' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-031:Verified by:TC-SRD-031' from 'REQ-SRD-031' to 'TC-SRD-031';
+        requirement def <'REQ-SRD-032'> ReqSrd032 {
+            doc /* The StructureReader shall read the assignment of flow(A.p, B.q) in an action class as a succession flow with its name, its two ends and its line. */
+            attribute '@Title' = "Succession flows";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An end is a nested action and one of its parameters. Example: ends SendOnOffCmd/on_off_cmd and ProduceDirectedLight/on_off_cmd.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-032";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-032:Parent:REQ-RDR-012' from 'REQ-SRD-032' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-032:Verified by:TC-SRD-032' from 'REQ-SRD-032' to 'TC-SRD-032';
+        requirement def <'REQ-SRD-033'> ReqSrd033 {
+            doc /* The StructureReader shall read the module-level assignment name = Class() with Class an action class of the model as an action usage with its name, its type and its line. */
+            attribute '@Title' = "Action usage statements";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `illuminate_region = IlluminateRegion()`.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-033";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-033:Parent:REQ-RDR-012' from 'REQ-SRD-033' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-033:Verified by:TC-SRD-033' from 'REQ-SRD-033' to 'TC-SRD-033';
+        requirement def <'REQ-SRD-034'> ReqSrd034 {
+            doc /* The StructureReader shall read the statement perform(u.A, p=v) in a part class as a perform with the usage u, the nested action A, its bindings and its line. */
+            attribute '@Title' = "Performs in parts";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A binding is a parameter name of A and a port of the part with one of its features. The direction is the one of the parameter. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)`.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-034";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-034:Parent:REQ-RDR-012' from 'REQ-SRD-034' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-034:Verified by:TC-SRD-034' from 'REQ-SRD-034' to 'TC-SRD-034';
+        requirement def <'REQ-SRD-035'> ReqSrd035 {
+            doc /* The StructureReader shall read the keyword perform=u.f of a connect call as a perform of the flow f of the action usage u inside that interface. */
+            attribute '@Title' = "Performs in interfaces";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)`.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-035";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-035:Parent:REQ-RDR-012' from 'REQ-SRD-035' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-035:Verified by:TC-SRD-035' from 'REQ-SRD-035' to 'TC-SRD-035';
+        requirement def <'REQ-SRD-036'> ReqSrd036 {
+            doc /* If a perform, flow or binding names an action usage, nested action, flow or parameter that does not exist, then the StructureReader shall report an error with that name and line. */
+            attribute '@Title' = "Unknown action or parameter";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `perform(illuminate_region.Nothing)` gives an error naming `Nothing`.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-036";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-036:Parent:REQ-RDR-012' from 'REQ-SRD-036' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-036:Verified by:TC-SRD-036' from 'REQ-SRD-036' to 'TC-SRD-036';
+        requirement def <'REQ-SRD-037'> ReqSrd037 {
+            doc /* If the value of a binding is not a port of the same part with one of its features, then the StructureReader shall report an error with the line of the perform. */
+            attribute '@Title' = "Binding value that is no port feature";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Only that form is allowed in slice 5 (owner decision 2026-11-25). Example: `on_off_cmd=5` is an error.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-037";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-037:Parent:REQ-RDR-012' from 'REQ-SRD-037' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-037:Verified by:TC-SRD-037' from 'REQ-SRD-037' to 'TC-SRD-037';
+        requirement def <'REQ-SRD-038'> ReqSrd038 {
+            doc /* If a flow, perform or action usage statement has a wrong number or kind of arguments, then the StructureReader shall report an error with its line and read nothing from it. */
+            attribute '@Title' = "Malformed action statement";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `flow(SendOnOffCmd.on_off_cmd)` with one end, a perform without an action, `x = IlluminateRegion(1)`.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-038";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-038:Parent:REQ-RDR-012' from 'REQ-SRD-038' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-038:Verified by:TC-SRD-038' from 'REQ-SRD-038' to 'TC-SRD-038';
+        requirement def <'REQ-SRD-039'> ReqSrd039 {
+            doc /* If a class nested in an action class has another base than Action, a second base or a header keyword, then the StructureReader shall report an error with its name and line. */
+            attribute '@Title' = "Nested class that is no action";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same rule as REQ-SRD-023 for parts. A module-level class with such a base is handled by its own reader (REQ-SRD-029 reads only Action).";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-039";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-039:Parent:REQ-RDR-012' from 'REQ-SRD-039' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-039:Verified by:TC-SRD-039' from 'REQ-SRD-039' to 'TC-SRD-039';
+        requirement def <'REQ-SRD-040'> ReqSrd040 {
+            doc /* If an end of a flow is not a parameter of a direct nested action, then the StructureReader shall report an error with the line of the flow. */
+            attribute '@Title' = "Flow end through nested levels";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Action problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Limit of slice 5, like D-6 for interface ends. Example: `flow(A.B.p, C.q)` is an error.";
+            attribute 'Parent' = "REQ-RDR-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-040";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25";
+        }
+        dependency 'REQ-SRD-040:Parent:REQ-RDR-012' from 'REQ-SRD-040' to 'REQ-RDR-012';
+        dependency 'REQ-SRD-040:Verified by:TC-SRD-040' from 'REQ-SRD-040' to 'TC-SRD-040';
         //| ## Assumptions
         //|
         //| none
@@ -558,5 +776,17 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-026 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-027 | Draft |
         //| | REQ-SRD-027 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-028 | Draft |
         //| | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
+        //| | REQ-SRD-029 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
+        //| | REQ-SRD-030 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
+        //| | REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031 | Draft |
+        //| | REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032 | Draft |
+        //| | REQ-SRD-033 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-033 | Draft |
+        //| | REQ-SRD-034 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-034 | Draft |
+        //| | REQ-SRD-035 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-035 | Draft |
+        //| | REQ-SRD-036 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-036 | Draft |
+        //| | REQ-SRD-037 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-037 | Draft |
+        //| | REQ-SRD-038 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-038 | Draft |
+        //| | REQ-SRD-039 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-039 | Draft |
+        //| | REQ-SRD-040 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-040 | Draft |
     }
 }

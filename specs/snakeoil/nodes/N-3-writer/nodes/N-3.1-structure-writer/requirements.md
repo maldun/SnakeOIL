@@ -11,6 +11,8 @@
 | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
 | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
 | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
+| 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
+| 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
 
 ## Requirements
 
@@ -288,6 +290,110 @@
 - Status: Draft
 - History: slice 4 draft, 2026-11-19
 
+### REQ-SWR-022 – Action definitions
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write an action definition as `action def Name { ... }` and a nested action as `action name { ... }`, with the members one indentation step deeper.
+- Rationale: The nested name is in camel case with a lower-case first letter (REQ-SWR-019). Example: `action sendOnOffCmd {`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-024
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-023 – Parameters
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write a parameter as `in name : Type;` or `out name : Type;`, and without ` : Type` if it has no type.
+- Rationale: Example: `out light : Light;` and `in onOffCmd;`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-025
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-024 – Succession flows
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it.
+- Rationale: Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-026
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-025 – Action usages
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write an action usage as `action name : Type;` with its name in camel case with a lower-case first letter.
+- Rationale: Example: `illuminate_region` gives `action illuminateRegion : IlluminateRegion;`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-027
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-026 – Performs
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write a perform as `perform usage.action;`, or as a block with one `in` or `out` binding `name = port.feature;` per binding.
+- Rationale: The direction is the one of the parameter. Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-028
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-027 – Performs in interfaces
+- Level: low   Subject: StructureWriter
+- Group: Action elements
+- Text: The StructureWriter shall write an interface with a perform as the interface line without the semicolon, followed by a block with the perform.
+- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` then `perform illuminateRegion.onOffCmdFlow;` then `}`.
+- Parent: REQ-WRT-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-029
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-028 – Order of action definitions
+- Level: low   Subject: StructureWriter
+- Group: Action layout and problems
+- Text: The StructureWriter shall write the action definitions, each followed by its usages, after the port definitions and before the part definitions, in source order.
+- Rationale: Keeps the output the same for the same model (REQ-WRT-002). Extends REQ-SWR-021.
+- Parent: REQ-WRT-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-030
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SWR-029 – Name collisions in actions
+- Level: low   Subject: StructureWriter
+- Group: Action layout and problems
+- Text: If two members of one action, or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
+- Rationale: Extends REQ-SWR-022's names to the collision rule of REQ-SWR-014 and REQ-SWR-015. Example: `my_x` and `myX`.
+- Parent: REQ-SWR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-031
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
 ## Assumptions
 
 none
@@ -316,3 +422,11 @@ none
 | REQ-SWR-019 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-020, TC-SWR-023 | Draft |
 | REQ-SWR-020 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-021 | Draft |
 | REQ-SWR-021 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-022 | Draft |
+| REQ-SWR-022 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-024 | Draft |
+| REQ-SWR-023 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-025 | Draft |
+| REQ-SWR-024 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-026 | Draft |
+| REQ-SWR-025 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-027 | Draft |
+| REQ-SWR-026 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-028 | Draft |
+| REQ-SWR-027 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-029 | Draft |
+| REQ-SWR-028 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-030 | Draft |
+| REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031 | Draft |

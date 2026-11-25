@@ -18,6 +18,8 @@
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
+| 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
+| 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
 
 ## Requirements
 
@@ -817,6 +819,149 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
+### REQ-SYN-017 – Action definition class
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows.
+- Rationale: Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-030, TC-LIB-018
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SYN-018 – Action usage statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class.
+- Rationale: A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-033
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SYN-019 – Action parameters
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter.
+- Rationale: Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-031, TC-LIB-019
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SYN-020 – Succession flow
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions.
+- Rationale: Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-032, TC-LIB-020
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SYN-021 – Perform statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters.
+- Rationale: Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-034, TC-LIB-020
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-SYN-022 – Perform in an interface
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface.
+- Rationale: Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-035, TC-LIB-020
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-STR-016 – Action definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside.
+- Rationale: Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-024, TC-TRN-005
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-STR-017 – Action usages
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition.
+- Rationale: Example: `action illuminateRegion : IlluminateRegion;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-027, TC-TRN-005
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-STR-018 – Succession flows
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters.
+- Rationale: Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-026, TC-TRN-005
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-STR-019 – Performs with bindings
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument.
+- Rationale: Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-028, TC-TRN-005
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
+### REQ-STR-020 – Performs in interfaces
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface.
+- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-029, TC-TRN-005
+- Status: Draft
+- History: slice 5 draft, 2026-11-25
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -887,6 +1032,17 @@
 | REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
 | REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
 | REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
+| REQ-SYN-017 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-030, TC-LIB-018 | Draft |
+| REQ-SYN-018 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-033 | Draft |
+| REQ-SYN-019 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-031, TC-LIB-019 | Draft |
+| REQ-SYN-020 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-032, TC-LIB-020 | Draft |
+| REQ-SYN-021 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-034, TC-LIB-020 | Draft |
+| REQ-SYN-022 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-035, TC-LIB-020 | Draft |
+| REQ-STR-016 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-024, TC-TRN-005 | Draft |
+| REQ-STR-017 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-027, TC-TRN-005 | Draft |
+| REQ-STR-018 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-026, TC-TRN-005 | Draft |
+| REQ-STR-019 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-028, TC-TRN-005 | Draft |
+| REQ-STR-020 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-029, TC-TRN-005 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
