@@ -175,6 +175,18 @@
 | TC-SRD-027 | REQ-SRD-026 | unit | 1 | `x = connect(...)` at the top level | one error naming x | exact (stage 1) |
 | TC-SRD-028 | REQ-SRD-027 | unit | 1 | `y = 5`, `print("hi")` and a function at the top level | warnings for the first two, none for the function | exact (stage 1) |
 | TC-SRD-029 | REQ-SRD-028 | unit | 1 | `a: Port[Out, float] = 1.0` in a port definition | one error naming a | exact (stage 1) |
+| TC-SRD-030 | REQ-SRD-029, REQ-SRD-030 | unit | 1 | a module-level `class IlluminateRegion(Action)` with the nested classes `SendOnOffCmd(Action)` and `ProduceDirectedLight(Action)` | one action definition with two nested action usages sendOnOffCmd and produceDirectedLight, in source order | exact (stage 1) |
+| TC-SRD-031 | REQ-SRD-031 | unit | 1 | nested actions with `on_off_cmd: Param[Out, OnOffCmd]`, `on_off_cmd: In` and `light: Param[Out, Light]` | three parameters: out typed OnOffCmd, in untyped, out typed Light | exact (stage 1) |
+| TC-SRD-032 | REQ-SRD-032 | unit | 1 | `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)` in an action class at line 12 | one flow named on_off_cmd_flow with the two ends and line 12 | exact (stage 1) |
+| TC-SRD-033 | REQ-SRD-033 | unit | 1 | `illuminate_region = IlluminateRegion()` at the top level at line 20 | one action usage illuminate_region of type IlluminateRegion at line 20 | exact (stage 1) |
+| TC-SRD-034 | REQ-SRD-034 | unit | 1 | `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` in a part with the port on_off_cmd_port | one perform with usage, nested action, one binding of direction out, and its line | exact (stage 1) |
+| TC-SRD-035 | REQ-SRD-035 | unit | 1 | `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)` | one interface with the perform of the flow on_off_cmd_flow of illuminate_region | exact (stage 1) |
+| TC-SRD-036 | REQ-SRD-036 | unit | 1 | `perform(illuminate_region.Nothing)`, a flow end with the unknown parameter `SendOnOffCmd.nothing`, a binding `nothing=port.f` | one error each, naming Nothing, nothing and nothing, with the line | exact (stage 1) |
+| TC-SRD-037 | REQ-SRD-037 | unit | 1 | bindings `on_off_cmd=5` and `on_off_cmd=other_part.port.feature` | one error each at the line of the perform | exact (stage 1) |
+| TC-SRD-038 | REQ-SRD-038 | unit | 1 | `flow(SendOnOffCmd.on_off_cmd)`, `perform()` and `x = IlluminateRegion(1)` | one error each at its line; nothing is read from the statements | exact (stage 1) |
+| TC-SRD-039 | REQ-SRD-039 | unit | 1 | nested classes `E(Part)`, `F(Action, Part)` and `G(Action, metaclass=type)` in an action class | one error each, naming the class at its line | exact (stage 1) |
+| TC-SRD-040 | REQ-SRD-040 | unit | 1 | `flow(A.B.p, C.q)` in an action class at line 15 | one error at line 15 | exact (stage 1) |
+| TC-SRD-041 | REQ-SRD-041 | unit | 1 | module-level classes `X(Action, Part)` and `Y(Action, metaclass=type)` | one error each, naming the class at its line; no action definition is read | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -1252,6 +1264,78 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a port definition with `a: Port[Out, float] = 1.0` at line 5
 - When: it is read
 - Then: one error names a at line 5
+
+### TC-SRD-030 – Action definition and nested actions
+- Verifies: REQ-SRD-029, REQ-SRD-030
+- Given: a file with `class IlluminateRegion(Action)` at module level, holding the nested classes `SendOnOffCmd(Action)` and `ProduceDirectedLight(Action)`
+- When: it is read
+- Then: one action definition IlluminateRegion with the action usages sendOnOffCmd and produceDirectedLight in source order, and no problem
+
+### TC-SRD-031 – Action parameters
+- Verifies: REQ-SRD-031
+- Given: the nested actions `SendOnOffCmd` with `on_off_cmd: Param[Out, OnOffCmd]`, `ProduceDirectedLight` with `on_off_cmd: In` and `light: Param[Out, Light]`, where OnOffCmd and Light are attribute definitions of the model
+- When: it is read
+- Then: three parameters: on_off_cmd out with type OnOffCmd, on_off_cmd in without a type, light out with type Light
+
+### TC-SRD-032 – Succession flow
+- Verifies: REQ-SRD-032
+- Given: an action class with the nested actions SendOnOffCmd and ProduceDirectedLight, and `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)` at line 12
+- When: it is read
+- Then: one flow named on_off_cmd_flow from SendOnOffCmd/on_off_cmd to ProduceDirectedLight/on_off_cmd at line 12
+
+### TC-SRD-033 – Action usage statement
+- Verifies: REQ-SRD-033
+- Given: the action class IlluminateRegion and `illuminate_region = IlluminateRegion()` at the top level at line 20
+- When: it is read
+- Then: one action usage illuminate_region of type IlluminateRegion at line 20
+
+### TC-SRD-034 – Perform in a part
+- Verifies: REQ-SRD-034
+- Given: a part with the port on_off_cmd_port (feature on_off_cmd) and the statement `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` at line 9, where SendOnOffCmd has the out parameter on_off_cmd
+- When: it is read
+- Then: one perform of illuminate_region and SendOnOffCmd with the binding on_off_cmd = on_off_cmd_port.on_off_cmd, direction out, at line 9
+
+### TC-SRD-035 – Perform in an interface
+- Verifies: REQ-SRD-035
+- Given: a part with the nested parts User and Flashlight and `user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)`
+- When: it is read
+- Then: one interface user_to_flashlight holding the perform of on_off_cmd_flow of illuminate_region
+
+### TC-SRD-036 – Unknown action or parameter
+- Verifies: REQ-SRD-036
+- Given: `perform(illuminate_region.Nothing)` at line 9, a flow with the end `SendOnOffCmd.nothing` at line 12, and a perform binding `nothing=on_off_cmd_port.on_off_cmd` at line 10
+- When: it is read
+- Then: one error each, naming Nothing, nothing and nothing, at the line of the statement
+
+### TC-SRD-037 – Binding value that is no port feature
+- Verifies: REQ-SRD-037
+- Given: a perform with the binding `on_off_cmd=5` at line 9 and one with `on_off_cmd=other_part.port.feature` at line 10
+- When: it is read
+- Then: one error each at the line of the perform; no binding is read from them
+
+### TC-SRD-038 – Malformed action statement
+- Verifies: REQ-SRD-038
+- Given: `flow(SendOnOffCmd.on_off_cmd)` at line 12 in an action class, `perform()` at line 9 in a part, and `x = IlluminateRegion(1)` at line 21 at the top level
+- When: it is read
+- Then: one error each at its line, and nothing is read from the three statements
+
+### TC-SRD-039 – Nested class that is no action
+- Verifies: REQ-SRD-039
+- Given: an action class with the nested classes `E(Part)` at line 5, `F(Action, Part)` at line 6 and `G(Action, metaclass=type)` at line 7
+- When: it is read
+- Then: one error each, naming E, F and G at its line; no nested action is read from them
+
+### TC-SRD-040 – Flow end through nested levels
+- Verifies: REQ-SRD-040
+- Given: an action class with `flow(A.B.p, C.q)` at line 15
+- When: it is read
+- Then: one error at line 15 and no flow is read
+
+### TC-SRD-041 – Module-level class with Action and another base
+- Verifies: REQ-SRD-041
+- Given: the module-level classes `X(Action, Part)` at line 3 and `Y(Action, metaclass=type)` at line 6
+- When: it is read
+- Then: one error each, naming X at line 3 and Y at line 6; no action definition is read
 
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
