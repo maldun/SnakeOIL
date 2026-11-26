@@ -24,8 +24,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-002 – Part classes
 - Level: low   Subject: StructureReader
@@ -37,8 +37,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-003 – Attributes
 - Level: low   Subject: StructureReader
@@ -50,8 +50,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-004 – Part usages
 - Level: low   Subject: StructureReader
@@ -63,8 +63,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-005 – Declarative ports
 - Level: low   Subject: StructureReader
@@ -76,8 +76,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-006 – Signature ports
 - Level: low   Subject: StructureReader
@@ -89,8 +89,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-007 – Unit types
 - Level: low   Subject: StructureReader
@@ -102,8 +102,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-008 – Source order
 - Level: low   Subject: StructureReader
@@ -115,8 +115,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-009 – Syntax error position
 - Level: low   Subject: StructureReader
@@ -128,8 +128,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-010 – Missing annotation member
 - Level: low   Subject: StructureReader
@@ -141,8 +141,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-011 – Undefined type member
 - Level: low   Subject: StructureReader
@@ -154,8 +154,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-012 – Unsupported statement
 - Level: low   Subject: StructureReader
@@ -167,8 +167,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-012
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-013 – Finite defaults
 - Level: low   Subject: StructureReader
@@ -180,8 +180,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-013
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-014 – Attribute definitions
 - Level: low   Subject: StructureReader
@@ -193,8 +193,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-014
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-015 – Port definitions
 - Level: low   Subject: StructureReader
@@ -206,8 +206,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-015
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-016 – Typed port usages
 - Level: low   Subject: StructureReader
@@ -219,8 +219,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-016
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-017 – Conjugated port usages
 - Level: low   Subject: StructureReader
@@ -232,8 +232,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-017
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-018 – Nested part usages
 - Level: low   Subject: StructureReader
@@ -245,8 +245,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-018, TC-SRD-024
-- Status: Draft
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-019 – Interfaces
 - Level: low   Subject: StructureReader
@@ -258,8 +258,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-019
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-020 – Unknown interface end
 - Level: low   Subject: StructureReader
@@ -271,8 +271,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-020, TC-SRD-023
-- Status: Draft
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-021 – Conjugate of a non-port
 - Level: low   Subject: StructureReader
@@ -284,8 +284,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-021
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-022 – Unsupported member of a definition
 - Level: low   Subject: StructureReader
@@ -297,8 +297,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-022
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-023 – Nested class that is no part usage
 - Level: low   Subject: StructureReader
@@ -310,8 +310,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-024
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-024 – Malformed interface statement
 - Level: low   Subject: StructureReader
@@ -323,8 +323,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-025
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-025 – Interface from a port to itself
 - Level: low   Subject: StructureReader
@@ -336,8 +336,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-026
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-026 – Connect outside a part class
 - Level: low   Subject: StructureReader
@@ -349,8 +349,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-027
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-027 – Ignored top-level statements
 - Level: low   Subject: StructureReader
@@ -362,8 +362,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-028
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-028 – Default on a port definition feature
 - Level: low   Subject: StructureReader
@@ -375,8 +375,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-029
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun)
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-029 – Action definitions
 - Level: low   Subject: StructureReader
@@ -388,8 +388,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-030
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-030 – Nested actions
 - Level: low   Subject: StructureReader
@@ -401,8 +401,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-030
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-031 – Action parameters
 - Level: low   Subject: StructureReader
@@ -414,8 +414,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-031
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-032 – Succession flows
 - Level: low   Subject: StructureReader
@@ -427,8 +427,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-032
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-033 – Action usage statements
 - Level: low   Subject: StructureReader
@@ -440,8 +440,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-033
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-034 – Performs in parts
 - Level: low   Subject: StructureReader
@@ -453,8 +453,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-034
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-035 – Performs in interfaces
 - Level: low   Subject: StructureReader
@@ -466,8 +466,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-035
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-036 – Unknown action or parameter
 - Level: low   Subject: StructureReader
@@ -479,8 +479,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-036
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-037 – Binding value that is no port feature
 - Level: low   Subject: StructureReader
@@ -492,8 +492,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-037
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-038 – Malformed action statement
 - Level: low   Subject: StructureReader
@@ -505,8 +505,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-038
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-039 – Nested class that is no action
 - Level: low   Subject: StructureReader
@@ -518,8 +518,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-039
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-040 – Flow end through nested levels
 - Level: low   Subject: StructureReader
@@ -531,8 +531,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-040
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SRD-041 – Module-level class with Action and another base
 - Level: low   Subject: StructureReader
@@ -544,8 +544,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-041
-- Status: Draft
-- History: slice 5 draft, 2026-11-26
+- Status: Approved
+- History: slice 5 draft, 2026-11-26; Approved in batch in Emacs on 2026-11-27
 
 ## Assumptions
 
