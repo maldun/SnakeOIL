@@ -195,6 +195,14 @@
 | TC-SWR-021 | REQ-SWR-020 | unit | 1 | one interface | `interface personToLamp connect person.signalPort to lamp.signalPort;` | exact (stage 1) |
 | TC-SWR-022 | REQ-SWR-021 | unit | 1 | a model with a part first in the source and attribute and port definitions after it | definitions written before the part | exact (stage 1) |
 | TC-SWR-023 | REQ-SWR-008, REQ-SWR-019 | unit | 1 | a nested part Coil of Heater with a declarative port power_on; a nested part whose class name has no underscore | `port def HeaterCoilPowerOnPort` is written and used; the usage is `part coil {` | exact (stage 1) |
+| TC-SWR-024 | REQ-SWR-022 | unit | 1 | an action definition IlluminateRegion with a nested action SendOnOffCmd that has one out parameter on_off_cmd of type OnOffCmd | the text has `action def IlluminateRegion {` and, one step deeper, `action sendOnOffCmd {` with `out onOffCmd : OnOffCmd;` one step deeper again, each closed with `}` | exact (stage 1) |
+| TC-SWR-025 | REQ-SWR-023 | unit | 1 | a nested action with the typed out parameter light of type Light and the untyped in parameter on_off_cmd | the text has `out light : Light;` and `in onOffCmd;` | exact (stage 1) |
+| TC-SWR-026 | REQ-SWR-024 | unit | 1 | an action IlluminateRegion with the nested actions ProduceDirectedLight and ReflectLight and the flow light_flow from ProduceDirectedLight.light to ReflectLight.light | inside `action def IlluminateRegion {` the text has `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;` | exact (stage 1) |
+| TC-SWR-027 | REQ-SWR-025 | unit | 1 | the action definition IlluminateRegion and the usage illuminate_region of it | the text has `action illuminateRegion : IlluminateRegion;` directly after the closing `}` of the definition | exact (stage 1) |
+| TC-SWR-028 | REQ-SWR-026 | unit | 1 | a part with the port on_off_cmd_port, a perform of illuminate_region.SendOnOffCmd with the out binding on_off_cmd = on_off_cmd_port.on_off_cmd, and a perform of illuminate_region.ReflectLight without a binding | the text has `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;` one step deeper and `}`, and `perform illuminateRegion.reflectLight;` | exact (stage 1) |
+| TC-SWR-029 | REQ-SWR-027 | unit | 1 | an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region | the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}` | exact (stage 1) |
+| TC-SWR-030 | REQ-SWR-028 | unit | 1 | a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort | the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context` | exact (stage 1) |
+| TC-SWR-031 | REQ-SWR-029 | unit | 1 | an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse` | one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
@@ -1384,6 +1392,54 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a part Heater with the nested part Coil that has a declarative port power_on, and a nested part named Spot
 - When: it is written
 - Then: the text has `port def HeaterCoilPowerOnPort {`, the port usage `port powerOn : HeaterCoilPowerOnPort;` inside `part coil {`, and `part spot {`
+
+### TC-SWR-024 – Action definitions
+- Verifies: REQ-SWR-022
+- Given: an action definition IlluminateRegion with a nested action SendOnOffCmd that has one out parameter on_off_cmd of type OnOffCmd
+- When: it is written
+- Then: the text has `action def IlluminateRegion {` and, one step deeper, `action sendOnOffCmd {` with `out onOffCmd : OnOffCmd;` one step deeper again, each closed with `}`
+
+### TC-SWR-025 – Parameters
+- Verifies: REQ-SWR-023
+- Given: a nested action with the typed out parameter light of type Light and the untyped in parameter on_off_cmd
+- When: it is written
+- Then: the text has `out light : Light;` and `in onOffCmd;`
+
+### TC-SWR-026 – Succession flows
+- Verifies: REQ-SWR-024
+- Given: an action IlluminateRegion with the nested actions ProduceDirectedLight and ReflectLight and the flow light_flow from ProduceDirectedLight.light to ReflectLight.light
+- When: it is written
+- Then: inside `action def IlluminateRegion {` the text has `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`
+
+### TC-SWR-027 – Action usages
+- Verifies: REQ-SWR-025
+- Given: the action definition IlluminateRegion and the usage illuminate_region of it
+- When: it is written
+- Then: the text has `action illuminateRegion : IlluminateRegion;` directly after the closing `}` of the definition
+
+### TC-SWR-028 – Performs
+- Verifies: REQ-SWR-026
+- Given: a part with the port on_off_cmd_port, a perform of illuminate_region.SendOnOffCmd with the out binding on_off_cmd = on_off_cmd_port.on_off_cmd, and a perform of illuminate_region.ReflectLight without a binding
+- When: it is written
+- Then: the text has `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;` one step deeper and `}`, and `perform illuminateRegion.reflectLight;`
+
+### TC-SWR-029 – Performs in interfaces
+- Verifies: REQ-SWR-027
+- Given: an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region
+- When: it is written
+- Then: the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}`
+
+### TC-SWR-030 – Order of action definitions
+- Verifies: REQ-SWR-028
+- Given: a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort
+- When: it is written
+- Then: the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`
+
+### TC-SWR-031 – Name collisions in actions
+- Verifies: REQ-SWR-029
+- Given: an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse`
+- When: it is written
+- Then: one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid
 
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006
