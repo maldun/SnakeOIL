@@ -26,8 +26,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-002 – Scalar import
 - Level: low   Subject: StructureWriter
@@ -39,8 +39,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-003 – Scalar types
 - Level: low   Subject: StructureWriter
@@ -52,8 +52,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-004 – Part definitions
 - Level: low   Subject: StructureWriter
@@ -65,8 +65,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-005 – Part usages
 - Level: low   Subject: StructureWriter
@@ -78,8 +78,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-006 – Attribute usages
 - Level: low   Subject: StructureWriter
@@ -91,8 +91,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-007 – Member names
 - Level: low   Subject: StructureWriter
@@ -104,8 +104,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-008 – Declarative port definitions
 - Level: low   Subject: StructureWriter
@@ -117,8 +117,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-008, TC-SWR-023
-- Status: Draft
-- History: A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
+- Status: Approved
+- History: A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-009 – Signature port definitions
 - Level: low   Subject: StructureWriter
@@ -130,8 +130,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-010 – Unit type definitions
 - Level: low   Subject: StructureWriter
@@ -143,8 +143,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-011 – Layout
 - Level: low   Subject: StructureWriter
@@ -156,8 +156,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-012 – Reserved name warning
 - Level: low   Subject: StructureWriter
@@ -169,8 +169,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-012
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-013 – Quoted names
 - Level: low   Subject: StructureWriter
@@ -183,8 +183,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Provisional: VAL-004 – the list of SysML keywords (123 words rejected by pilot 2026-09.1 as names, listed in the test spec)
 - Verified by: TC-SWR-013
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-014 – Camel case rule
 - Level: low   Subject: StructureWriter
@@ -196,8 +196,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-014
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-015 – Name collisions
 - Level: low   Subject: StructureWriter
@@ -209,8 +209,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-015
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-016 – Attribute definitions
 - Level: low   Subject: StructureWriter
@@ -222,8 +222,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-017
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-017 – Port definitions
 - Level: low   Subject: StructureWriter
@@ -235,8 +235,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-018
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-018 – Typed and conjugated port usages
 - Level: low   Subject: StructureWriter
@@ -248,8 +248,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-019
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-019 – Nested part usages
 - Level: low   Subject: StructureWriter
@@ -261,8 +261,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-020, TC-SWR-023
-- Status: Draft
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-020 – Interfaces
 - Level: low   Subject: StructureWriter
@@ -274,8 +274,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-021
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-021 – Order of definitions
 - Level: low   Subject: StructureWriter
@@ -287,8 +287,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-022
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-022 – Action definitions
 - Level: low   Subject: StructureWriter
@@ -300,8 +300,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-024
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-023 – Parameters
 - Level: low   Subject: StructureWriter
@@ -313,8 +313,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-025
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-024 – Succession flows
 - Level: low   Subject: StructureWriter
@@ -326,8 +326,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-026
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-025 – Action usages
 - Level: low   Subject: StructureWriter
@@ -339,8 +339,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-027
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-026 – Performs
 - Level: low   Subject: StructureWriter
@@ -352,8 +352,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-028
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-027 – Performs in interfaces
 - Level: low   Subject: StructureWriter
@@ -365,8 +365,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-029
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-028 – Order of action definitions
 - Level: low   Subject: StructureWriter
@@ -378,8 +378,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-030
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ### REQ-SWR-029 – Name collisions in actions
 - Level: low   Subject: StructureWriter
@@ -391,8 +391,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-031
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
 
 ## Assumptions
 

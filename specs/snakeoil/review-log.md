@@ -377,3 +377,13 @@
 | REQ-SRD-039 | requirement | 743ad0091f72 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
 | REQ-SRD-040 | requirement | 524f08a0ec3e | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
 | REQ-SRD-041 | requirement | 5496a139c29f | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Action elements | group | b7d5958e2ca7 | maldun | 2026-11-27 | approved | batch 5a, 2026-11-27 |
+| REQ-SWR-022 | requirement | 8b8b8fd1ac0d | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-023 | requirement | a8a45f5ebd14 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-024 | requirement | e511cc180296 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-025 | requirement | 0b2438121f18 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-026 | requirement | 3ca874ce52b0 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-027 | requirement | 7db14ce046a2 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems | group | 64d0de23750a | maldun | 2026-11-27 | approved | batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| REQ-SWR-028 | requirement | 76c4ae21c376 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| REQ-SWR-029 | requirement | 338b9b471f1c | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
