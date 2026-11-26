@@ -319,7 +319,7 @@
 ### REQ-SWR-024 – Succession flows
 - Level: low   Subject: StructureWriter
 - Group: Action elements
-- Text: The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it.
+- Text: The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it, with the name the StructureReader gives the flow.
 - Rationale: Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.
 - Parent: REQ-WRT-007
 - Priority: Must
@@ -384,8 +384,8 @@
 ### REQ-SWR-029 – Name collisions in actions
 - Level: low   Subject: StructureWriter
 - Group: Action layout and problems
-- Text: If two members of one action, or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
-- Rationale: Extends REQ-SWR-022's names to the collision rule of REQ-SWR-014 and REQ-SWR-015. Example: `my_x` and `myX`.
+- Text: If two members of one action (parameters, nested actions or flows), or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
+- Rationale: Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace. Example: `my_x` and `myX`.
 - Parent: REQ-SWR-015
 - Priority: Must
 - Verification method: Test

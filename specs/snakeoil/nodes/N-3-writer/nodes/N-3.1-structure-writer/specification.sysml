@@ -439,7 +439,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-023:Parent:REQ-WRT-007' from 'REQ-SWR-023' to 'REQ-WRT-007';
         dependency 'REQ-SWR-023:Verified by:TC-SWR-025' from 'REQ-SWR-023' to 'TC-SWR-025';
         requirement def <'REQ-SWR-024'> ReqSwr024 {
-            doc /* The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it. */
+            doc /* The StructureWriter shall write a flow as `succession flow name from a.p to b.q;` in the action that holds it, with the name the StructureReader gives the flow. */
             attribute '@Title' = "Succession flows";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -529,13 +529,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-028:Parent:REQ-WRT-002' from 'REQ-SWR-028' to 'REQ-WRT-002';
         dependency 'REQ-SWR-028:Verified by:TC-SWR-030' from 'REQ-SWR-028' to 'TC-SWR-030';
         requirement def <'REQ-SWR-029'> ReqSwr029 {
-            doc /* If two members of one action, or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
+            doc /* If two members of one action (parameters, nested actions or flows), or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
             attribute '@Title' = "Name collisions in actions";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Action layout and problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Extends REQ-SWR-022's names to the collision rule of REQ-SWR-014 and REQ-SWR-015. Example: `my_x` and `myX`.";
+            attribute 'Rationale' = "Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace. Example: `my_x` and `myX`.";
             attribute 'Parent' = "REQ-SWR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
