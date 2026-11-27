@@ -21,3 +21,11 @@ Limits: PRT-04 and PRT-06 test the reader through the acceptance and unit suites
 | PRT-08 the Python forms pass strict mypy and ruff | pass | spike file with a stub vocabulary (`Attribute`, `PortDef`, `Port`, `Out`, `type Conjugate[P] = P`, `connect(...)`) and the lamp forms: `mypy --strict`: no issues; `ruff check`: all checks passed. `~P` in an annotation is rejected by mypy (reason for `Conjugate[P]`) |
 
 Fingerprints and the entries of `prototype-results.yaml` are added with `req_prototype_tests.py --fingerprint --update` after the owner installs the declaration (PRT-07, PRT-08 are in the staged `prototype-tests.yaml`).
+
+## Slice 5 addition (2026-11-27)
+
+| Test | Result | Evidence |
+|---|---|---|
+| PRT-09 the pilot accepts the def-plus-usage SysML of the whole Flashlight example | pass | `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-09-flashlight-def-usage.sysml`: `ACCEPTED`, pilot release 2026-09.1. The file is the expected output for the Flashlight port: `action def IlluminateRegion` with nested actions, untyped `in onOffCmd;`, two succession flows, `action illuminateRegion : IlluminateRegion;`, performs with bindings in three parts, `perform` in the interface body. First spike 2026-11-25 (an `action def` alone is rejected: `Couldn't resolve reference to Feature 'illuminateRegion'`); the text of `examples/lamp_actions.pyio` was accepted 2026-11-27 |
+
+The declaration of PRT-09 is staged (`prototype-tests-prt09.yaml` in the scratchpad `stage/`) for the owner, because `prototype-tests.yaml` is protected and not yet installed. The entry in `prototype-results.yaml` and its fingerprint follow after the install (`req_prototype_tests.py --fingerprint --update --ids PRT-09`).
