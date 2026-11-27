@@ -29,3 +29,14 @@ Fingerprints and the entries of `prototype-results.yaml` are added with `req_pro
 | PRT-09 the pilot accepts the def-plus-usage SysML of the whole Flashlight example | pass | `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-09-flashlight-def-usage.sysml`: `ACCEPTED`, pilot release 2026-09.1. The file is the expected output for the Flashlight port: `action def IlluminateRegion` with nested actions, untyped `in onOffCmd;`, two succession flows, `action illuminateRegion : IlluminateRegion;`, performs with bindings in three parts, `perform` in the interface body. First spike 2026-11-25 (an `action def` alone is rejected: `Couldn't resolve reference to Feature 'illuminateRegion'`); the text of `examples/lamp_actions.pyio` was accepted 2026-11-27 |
 
 The declaration of PRT-09 is staged (`prototype-tests-prt09.yaml` in the scratchpad `stage/`) for the owner, because `prototype-tests.yaml` is protected and not yet installed. The entry in `prototype-results.yaml` and its fingerprint follow after the install (`req_prototype_tests.py --fingerprint --update --ids PRT-09`).
+
+## Re-runs and new tests, 2026-11-27 (HW-owner, `goal/mvp`)
+
+| Test | Result | Evidence |
+|---|---|---|
+| PRT-07 (command made repeatable) | pass | `refcheck check tests/helpers/golden/lamp_structure.sysml`: ACCEPTED (pilot 2026-09.1) |
+| PRT-08 | pass | copy of `examples/lamp_structure.pyio` as .py: `mypy --strict`: no issues; `ruff check`: all checks passed |
+| PRT-10 the Python forms of the actions pass strict mypy and ruff | pass | copy of `examples/lamp_actions.pyio`: `mypy --strict`: no issues; `ruff check`: all checks passed (with `# noqa: F821` on the bindings, D-8) |
+| PRT-11 reader and writer give the golden text for the action look-alike | pass | `translate examples/lamp_actions.pyio \| cmp - tests/helpers/golden/lamp_actions.sysml`: identical |
+
+The declaration of PRT-01..08, 10 and 11 is a reconstruction proposed in `proposed-prototype-tests-prt01-08.yaml` (the original was never installed). PRT-01..06 were not re-run today; their fingerprints are stale because requirements changed since 2026-11-19.

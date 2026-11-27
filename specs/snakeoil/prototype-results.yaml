@@ -42,3 +42,27 @@ prototype_results:
     date: 2026-11-27
     source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
     fingerprint: ff30de88cdd1
+  PRT-07:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 8b9a7963a7f3
+  PRT-08:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: b8d0cebe3cd2
+  PRT-10:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: e77538c56317
+  PRT-11:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: cca1f2c09b5d
