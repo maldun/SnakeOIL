@@ -139,6 +139,9 @@ class ActionReader:
         return NestedAction(node.name, node.lineno, self.members(node))
 
     def parameter(self, statement: ast.AnnAssign, name: str) -> ActionParam | None:
+        if statement.value is not None:
+            self.host.problem(statement, name, f"unsupported default value of '{name}'")
+            return None
         annotation = statement.annotation
         if isinstance(annotation, ast.Name) and annotation.id in ("In", "Out"):
             return ActionParam(name, annotation.id.lower(), None, statement.lineno)
@@ -181,10 +184,13 @@ class ActionReader:
                 statement, name, f"flow '{name}' needs two parameter ends"
             )
             return None
-        ends = [self.flow_end(statement, name, arg, before) for arg in call.args]
-        if ends[0] is None or ends[1] is None:
+        first = self.flow_end(statement, name, call.args[0], before)
+        if first is None:
             return None
-        return ActionFlow(name, (ends[0], ends[1]), statement.lineno)
+        second = self.flow_end(statement, name, call.args[1], before)
+        if second is None:
+            return None
+        return ActionFlow(name, (first, second), statement.lineno)
 
     def flow_end(
         self,

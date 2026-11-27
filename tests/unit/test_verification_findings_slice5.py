@@ -262,3 +262,55 @@ def test_f5_a_part_class_is_no_parameter_type() -> None:
     ]
     params = [m for m in model.action_defs[0].members if isinstance(m, ActionParam)]
     assert [p.name for p in params] == ["level"]
+
+
+@pytest.mark.req("REQ-SRD-038")
+def test_f8_a_malformed_flow_end_is_reported_once() -> None:
+    """F-8: `flow(A, B)` gives one error at its line, not one per end.
+
+    Example: one error naming the flow `bad`.
+    """
+    # Given an action class with a flow whose ends are no parameters
+    source = (
+        "from snakeoil import Action, Out, flow\n\n\n"
+        "class Act(Action):\n"
+        "    class A(Action):\n        p: Out\n\n"
+        "    class B(Action):\n        p: Out\n\n"
+        "    bad = flow(A, B)\n"
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    read_source(source, "m.pyio", diagnostics)
+
+    # Then the error is reported once
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "bad", 11)
+    ]
+
+
+@pytest.mark.req("REQ-SRD-031")
+def test_f8_a_default_on_a_parameter_is_an_error() -> None:
+    """F-8: `p: Param[In, Cmd] = 3` is an error naming p, like a default on a port feature.
+
+    Example: one error naming p at its line; the parameter is not read.
+    """
+    # Given a parameter with a default value
+    source = (
+        "from snakeoil import Action, Attribute, In, Param\n\n\n"
+        "class Cmd(Attribute): ...\n\n\n"
+        "class A(Action):\n"
+        "    p: Param[In, Cmd] = 3\n"
+        "    q: In\n"
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+
+    # Then the default is an error and only q is read
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "p", 8)
+    ]
+    params = [m for m in model.action_defs[0].members if isinstance(m, ActionParam)]
+    assert [p.name for p in params] == ["q"]
