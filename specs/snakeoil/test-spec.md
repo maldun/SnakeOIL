@@ -188,6 +188,10 @@
 | TC-SRD-040 | REQ-SRD-040 | unit | 1 | `flow(A.B.p, C.q)` in an action class at line 15 | one error at line 15 | exact (stage 1) |
 | TC-SRD-041 | REQ-SRD-041 | unit | 1 | module-level classes `X(Action, Part)` and `Y(Action, metaclass=type)` | one error each, naming the class at its line; no action definition is read | exact (stage 1) |
 | TC-SRD-042 | REQ-SRD-031 | unit | 1 | `lamp: Param[In, Lamp]` with Lamp a part, and `level: Param[In, float]` | one error naming Lamp at the line; the float parameter is read | exact (stage 1) |
+| TC-SRD-043 | REQ-SRD-031 (A-14) | unit | 1 | `p: Param[In, Cmd] = 3` and `q: In` in an action class | one error naming p at its line; only q is read | exact (stage 1) |
+| TC-SRD-044 | REQ-SRD-038 (A-14) | unit | 1 | `bad = flow(A, B)` with two nested actions | one error naming bad at its line, not one per end | exact (stage 1) |
+| TC-SRD-045 | REQ-SRD-032 (A-14) | unit | 1 | `late = flow(C.p, B.p)` where C is defined after the flow | one error naming C at the line of the flow; no flow is read | exact (stage 1) |
+| TC-SRD-046 | REQ-SRD-004 (A-15) | unit | 1 | the part members `q: float`, `t: Celsius` (unit type), `g: Glow` (attribute definition), `lamp: Lamp` (part) and `r: attribute[float]` | one error each for q, t and g naming the member, at its line; lamp and r are read | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -1385,6 +1389,30 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a part class `Lamp`, an action class with `lamp: Param[In, Lamp]` at line 8 and `level: Param[In, float]`
 - When: it is read
 - Then: one error naming Lamp at line 8, no parameter lamp, and the parameter level of type float
+
+### TC-SRD-043 – A default on an action parameter is an error
+- Verifies: REQ-SRD-031 (wording proposed in A-14)
+- Given: an action class with `p: Param[In, Cmd] = 3` at line 8 and `q: In`
+- When: it is read
+- Then: one error naming p at line 8; the parameter q is read and p is not
+
+### TC-SRD-044 – A malformed flow end is reported once
+- Verifies: REQ-SRD-038 (A-14)
+- Given: an action class with the nested actions A and B and `bad = flow(A, B)` at line 11
+- When: it is read
+- Then: one error naming bad at line 11 (not one error per end) and no flow is read
+
+### TC-SRD-045 – A flow end must come before the flow
+- Verifies: REQ-SRD-032 (wording proposed in A-14)
+- Given: an action class with the nested action B, then `late = flow(C.p, B.p)` at line 8, then the nested action C
+- When: it is read
+- Then: one error naming C at line 8 and no flow is read
+
+### TC-SRD-046 – A member typed by a scalar, unit type or attribute definition is an error
+- Verifies: REQ-SRD-004 (wording proposed in A-15)
+- Given: a part class with the members `q: float` at line 15, `t: Celsius` at line 16, `g: Glow` at line 17, `lamp: Lamp` and `r: attribute[float]`, where Celsius is a unit type, Glow an attribute definition and Lamp a part class
+- When: it is read
+- Then: one error each for q, t and g naming the member, at its line; lamp and r are read
 
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011

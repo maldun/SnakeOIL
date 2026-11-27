@@ -266,7 +266,7 @@ def test_f5_a_part_class_is_no_parameter_type() -> None:
 
 @pytest.mark.req("REQ-SRD-038")
 def test_f8_a_malformed_flow_end_is_reported_once() -> None:
-    """F-8: `flow(A, B)` gives one error at its line, not one per end.
+    """TC-SRD-044, F-8: `flow(A, B)` gives one error at its line, not one per end.
 
     Example: one error naming the flow `bad`.
     """
@@ -291,7 +291,7 @@ def test_f8_a_malformed_flow_end_is_reported_once() -> None:
 
 @pytest.mark.req("REQ-SRD-031")
 def test_f8_a_default_on_a_parameter_is_an_error() -> None:
-    """F-8: `p: Param[In, Cmd] = 3` is an error naming p, like a default on a port feature.
+    """TC-SRD-043, F-8: `p: Param[In, Cmd] = 3` is an error naming p, like a default on a port feature.
 
     Example: one error naming p at its line; the parameter is not read.
     """
@@ -318,7 +318,7 @@ def test_f8_a_default_on_a_parameter_is_an_error() -> None:
 
 @pytest.mark.req("REQ-SRD-004")
 def test_o1_a_bare_scalar_member_is_an_error() -> None:
-    """O-1: `q: float`, `t: Celsius` (unit type) and `g: Glow` (attribute definition) in a part are errors.
+    """TC-SRD-046, O-1: `q: float`, `t: Celsius` (unit type) and `g: Glow` (attribute definition) in a part are errors.
 
     Example: one error each naming the member; `lamp: Lamp` and `r: attribute[float]` stay valid.
     """
@@ -348,3 +348,29 @@ def test_o1_a_bare_scalar_member_is_an_error() -> None:
     ]
     room = next(p for p in model.parts if p.name == "Room")
     assert [m.name for m in room.members if hasattr(m, "name")] == ["lamp", "r"]
+
+
+@pytest.mark.req("REQ-SRD-032")
+def test_f8_a_flow_end_that_comes_after_the_flow_is_an_error() -> None:
+    """TC-SRD-045: a flow end naming a nested action defined after the flow is an error.
+
+    Example: one error naming C at the line of the flow; no flow is read.
+    """
+    # Given a flow whose first end names a nested action that comes later in the class body
+    source = (
+        "from snakeoil import Action, In, Out, flow\n\n\n"
+        "class Act(Action):\n"
+        "    class B(Action):\n        p: In\n\n"
+        "    late = flow(C.p, B.p)\n\n"
+        "    class C(Action):\n        p: Out\n"
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+
+    # Then there is one error naming C at the flow's line and no flow
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "C", 8)
+    ]
+    assert [m for m in model.action_defs[0].members if isinstance(m, ActionFlow)] == []
