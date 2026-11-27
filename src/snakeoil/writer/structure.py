@@ -10,9 +10,11 @@ names that become equal are an error (REQ-SWR-015).
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
+    ActionMember,
     AttributeDef,
     Interface,
     Member,
+    NestedAction,
     NestedPart,
     PartDef,
     PartUsage,
@@ -24,6 +26,12 @@ from snakeoil.model import (
     SignaturePort,
     StructureModel,
     UnitType,
+)
+from snakeoil.writer.actions import (
+    action_block,
+    action_usage_name,
+    interface_perform_line,
+    perform_lines,
 )
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.requirements import requirement_blocks
@@ -108,7 +116,7 @@ def declared_port_definition(definition: PortDefinition) -> list[str]:
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     if isinstance(member, Perform):
-        return []  # written in T-27
+        return perform_lines(member, INDENT * depth)
     pad = INDENT * depth
     name = quote(lower_camel(member.name))
     if isinstance(member, NestedPart):
@@ -122,7 +130,14 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
         (a_part, a_port), (b_part, b_port) = member.ends
         a_end = f"{quote(usage_name(a_part))}.{quote(lower_camel(a_port))}"
         b_end = f"{quote(usage_name(b_part))}.{quote(lower_camel(b_port))}"
-        return [f"{pad}interface {name} connect {a_end} to {b_end};"]
+        line = f"{pad}interface {name} connect {a_end} to {b_end}"
+        if member.perform is None:
+            return [f"{line};"]
+        return [
+            f"{line} {{",
+            interface_perform_line(member.perform, pad + INDENT),
+            f"{pad}}}",
+        ]
     if isinstance(member, PortUsage):
         tilde = "~" if member.conjugated else ""
         return [f"{pad}port {name} : {tilde}{quote(member.type)};"]
@@ -134,6 +149,14 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     if isinstance(member, PartUsage):
         return [f"{pad}part {name} : {sysml_type(member.type)};"]
     return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+
+
+def action_blocks(model: StructureModel) -> list[list[str]]:
+    """Each action definition with its usages, in source order (REQ-SWR-028)."""
+    return [
+        action_block(d, [u for u in model.action_usages if u.type == d.name])
+        for d in model.action_defs
+    ]
 
 
 def part_definition(part: PartDef) -> list[str]:
@@ -178,6 +201,7 @@ class _Collisions:
             + [(a.name, a.name, a.line) for a in self.model.attribute_types]
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
             + [(p.name, p.name, p.line) for p in self.model.parts]
+            + [(d.name, d.name, d.line) for d in self.model.action_defs]
             + ports,
             "the package",
         )
@@ -191,11 +215,38 @@ class _Collisions:
             )
         for part in self.model.parts:
             self.members(part.name, part.members, f"part '{part.name}'")
+        self.actions()
+
+    def actions(self) -> None:
+        """Check the members of each action and the action usages (REQ-SWR-029)."""
+        for definition in self.model.action_defs:
+            self.action_members(definition.name, definition.members)
+        self.within(
+            [
+                (action_usage_name(u.name), u.name, u.line)
+                for u in self.model.action_usages
+            ],
+            "the action usages",
+        )
+
+    def action_members(self, owner: str, members: list[ActionMember]) -> None:
+        self.within(
+            [(_action_member_name(m), f"{owner}.{m.name}", m.line) for m in members],
+            f"action '{owner}'",
+        )
+        for member in members:
+            if isinstance(member, NestedAction):
+                self.action_members(f"{owner}.{member.name}", member.members)
 
     def members(self, owner: str, members: list[Member], where: str) -> None:
         """Check the members of a part and, below it, of every nested part."""
         self.within(
-            [(member_name(m), source_label(owner, m), m.line) for m in members], where
+            [
+                (member_name(m), source_label(owner, m), m.line)
+                for m in members
+                if not isinstance(m, Perform)
+            ],
+            where,
         )
         for member in members:
             if isinstance(member, NestedPart):
@@ -219,6 +270,12 @@ class _Collisions:
                 self.error(line, (first[sysml_name][0], source_name), where, sysml_name)
             else:
                 first[sysml_name] = (source_name, line)
+
+
+def _action_member_name(member: ActionMember) -> str:
+    if isinstance(member, NestedAction):
+        return action_usage_name(member.name)
+    return lower_camel(member.name)
 
 
 def source_label(owner: str, member: Member) -> str:
@@ -253,6 +310,7 @@ def write_structure(
     blocks: list[list[str]] = [unit_type(unit) for unit in model.unit_types]
     blocks += [attribute_definition(a.name) for a in model.attribute_types]
     blocks += [declared_port_definition(d) for d in model.port_defs]
+    blocks += action_blocks(model)
     for part in model.parts:
         check_reserved(part.members, diagnostics, file)
         blocks += [
