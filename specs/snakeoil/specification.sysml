@@ -1463,9 +1463,12 @@ package Spec_snakeoil {
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008 |
         //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003 |
         //| | 7 | Golden file | – | TR-SL2-004 |
-        //| | 8 | Type check | – | TR-SL2-005 |
+        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003 |
         //| | 9 | Contracts | – | TR-SL2-006 |
         //| | 10 | Smoke | – | TR-SL2-007 |
+        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001 |
+        //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
+        //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
             doc /* The fake tools shall be executables that record their arguments and exit with a code given by the test. */
@@ -1478,7 +1481,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Real pytest, ruff and mypy would make the tests depend on the tools' own result; the exit code mapping is what is under test.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "contract suite";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-ENV-001:Applies to:TC-ENV-005' from 'TR-ENV-001' to 'TC-ENV-005';
         dependency 'TR-ENV-001:Applies to:TC-ENV-006' from 'TR-ENV-001' to 'TC-ENV-006';
@@ -1495,7 +1498,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 0 checks run in seconds; the real build is SMOKE-ENV-001.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-ENV-003:Applies to:TC-ENV-001' from 'TR-ENV-003' to 'TC-ENV-001';
         dependency 'TR-ENV-003:Applies to:TC-ENV-002' from 'TR-ENV-003' to 'TC-ENV-002';
@@ -1511,7 +1514,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks must stay below 2 minutes and need no engine (M27).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-ENV-002:Applies to:TC-ENV-003' from 'TR-ENV-002' to 'TC-ENV-003';
         dependency 'TR-ENV-002:Applies to:TC-ENV-004' from 'TR-ENV-002' to 'TC-ENV-004';
@@ -1528,7 +1531,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The verdict logic must be tested against the real output format, including a warning-only accepted case (round 03).";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "contract suite against the real pilot (SMOKE-CHK-001, SMOKE-CHK-002)";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CHK-001:Applies to:TC-CHK-001' from 'TR-CHK-001' to 'TC-CHK-001';
         dependency 'TR-CHK-001:Applies to:TC-CHK-002' from 'TR-CHK-001' to 'TC-CHK-002';
@@ -1551,7 +1554,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A new pilot release may change message wording or format.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "review";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CHK-002:Applies to:TC-CHK-001' from 'TR-CHK-002' to 'TC-CHK-001';
         dependency 'TR-CHK-002:Applies to:TC-CHK-002' from 'TR-CHK-002' to 'TC-CHK-002';
@@ -1568,7 +1571,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks run offline (NFR-7 spirit) and must exercise the real error path.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "contract suite";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CHK-003:Applies to:TC-CHK-006' from 'TR-CHK-003' to 'TC-CHK-006';
         dependency 'TR-CHK-003:Applies to:TC-CHK-007' from 'TR-CHK-003' to 'TC-CHK-007';
@@ -1585,7 +1588,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Scripts and CI depend on the numbers.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CHK-004:Applies to:TC-CHK-004' from 'TR-CHK-004' to 'TC-CHK-004';
         dependency 'TR-CHK-004:Applies to:TC-CHK-005' from 'TR-CHK-004' to 'TC-CHK-005';
@@ -1602,7 +1605,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Reproducible and fast (stage 1: under 2 minutes).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-GEN-001:Applies to:TC-ENV-001' from 'TR-GEN-001' to 'TC-ENV-001';
         dependency 'TR-GEN-001:Applies to:TC-ENV-002' from 'TR-GEN-001' to 'TC-ENV-002';
@@ -1635,7 +1638,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Reference environment of ASM-001; slow stage 3 checks.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-GEN-002:Applies to:SMOKE-ENV-001' from 'TR-GEN-002' to 'SMOKE-ENV-001';
         dependency 'TR-GEN-002:Applies to:SMOKE-CHK-001' from 'TR-GEN-002' to 'SMOKE-CHK-001';
@@ -1653,7 +1656,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Checks must not depend on each other's files.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-GEN-003:Applies to:TC-ENV-001' from 'TR-GEN-003' to 'TC-ENV-001';
@@ -1687,7 +1690,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-001:Applies to:TC-LIB-001' from 'TR-SL2-001' to 'TC-LIB-001';
         dependency 'TR-SL2-001:Applies to:TC-LIB-002' from 'TR-SL2-001' to 'TC-LIB-002';
@@ -1777,7 +1780,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The line numbers are the contract of IF-002; counting them by the same code would prove nothing.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-002:Applies to:TC-SRD-001' from 'TR-SL2-002' to 'TC-SRD-001';
         dependency 'TR-SL2-002:Applies to:TC-SRD-002' from 'TR-SL2-002' to 'TC-SRD-002';
@@ -1826,7 +1829,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The text is the product; any difference matters.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-003:Applies to:TC-SWR-001' from 'TR-SL2-003' to 'TC-SWR-001';
         dependency 'TR-SL2-003:Applies to:TC-SWR-002' from 'TR-SL2-003' to 'TC-SWR-002';
@@ -1862,7 +1865,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A golden file the pilot rejects would make the tests demand invalid output (round 03).";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "contract suite against the real pilot (TC-WRT-003)";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-004:Applies to:TC-SWR-011' from 'TR-SL2-004' to 'TC-SWR-011';
         dependency 'TR-SL2-004:Applies to:TC-TRN-001' from 'TR-SL2-004' to 'TC-TRN-001';
@@ -1884,7 +1887,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Models must pass the checker people use (FR-1, ASM-7); a looser mode would hide findings.";
             attribute 'Credibility aspect' = "numerical settings";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-005:Applies to:TC-LIB-007' from 'TR-SL2-005' to 'TC-LIB-007';
         dependency 'TR-SL2-005:Applies to:TC-LIB-008' from 'TR-SL2-005' to 'TC-LIB-008';
@@ -1903,7 +1906,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Writer checks are built against the stand-in; the suite keeps it honest (decomposition rules).";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "contract suite";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-006:Applies to:TC-IFC-002' from 'TR-SL2-006' to 'TC-IFC-002';
         dependency 'TR-SL2-006:Applies to:TC-IFC-004' from 'TR-SL2-006' to 'TC-IFC-004';
@@ -1919,7 +1922,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Same reference environment as TR-GEN-002.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-007:Applies to:TC-WRT-003' from 'TR-SL2-007' to 'TC-WRT-003';
         dependency 'TR-SL2-007:Applies to:SMOKE-TRN-001' from 'TR-SL2-007' to 'SMOKE-TRN-001';
@@ -1936,7 +1939,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Absence of a trace is the only evidence that the model was not executed.";
             attribute 'Credibility aspect' = "power and false-alarm rate";
             attribute 'Verified by' = "mutation";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-SL2-008:Applies to:TC-RDR-001' from 'TR-SL2-008' to 'TC-RDR-001';
@@ -1953,7 +1956,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A made-up list would test our own guess, not the pilot (round of 2026-11-16: 123 of 126 tried words rejected).";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "contract suite against the real pilot (keyword spike)";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL2-009:Applies to:TC-SWR-013' from 'TR-SL2-009' to 'TC-SWR-013';
         dependency 'TR-SL2-009:Requirement:REQ-SWR-013' from 'TR-SL2-009' to 'REQ-SWR-013';
@@ -1968,7 +1971,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The rules are small and exact; any difference matters (findings F-5, F-6).";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-SL2-010:Applies to:TC-SWR-014' from 'TR-SL2-010' to 'TC-SWR-014';
@@ -1987,7 +1990,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-001:Applies to:TC-IFC-006' from 'TR-SL3-001' to 'TC-IFC-006';
         dependency 'TR-SL3-001:Applies to:TC-LIB-009' from 'TR-SL3-001' to 'TC-LIB-009';
@@ -2066,7 +2069,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The line numbers and the trees are the contract of IF-006; computing them with the same code would prove nothing.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-002:Applies to:TC-IFC-006' from 'TR-SL3-002' to 'TC-IFC-006';
         dependency 'TR-SL3-002:Applies to:TC-RDR-007' from 'TR-SL3-002' to 'TC-RDR-007';
@@ -2116,7 +2119,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The text is the product; the parenthesization rule is the part most likely to be wrong by a character.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-003:Applies to:TC-RQT-001' from 'TR-SL3-003' to 'TC-RQT-001';
         dependency 'TR-SL3-003:Applies to:TC-RQT-003' from 'TR-SL3-003' to 'TC-RQT-003';
@@ -2153,7 +2156,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A golden file the pilot rejects would make the tests demand invalid output (round 03).";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-004:Applies to:TC-WRT-004' from 'TR-SL3-004' to 'TC-WRT-004';
         dependency 'TR-SL3-004:Applies to:TC-RQT-002' from 'TR-SL3-004' to 'TC-RQT-002';
@@ -2170,7 +2173,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Models must pass the checker people use (FR-1).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-005:Applies to:TC-LIB-012' from 'TR-SL3-005' to 'TC-LIB-012';
         dependency 'TR-SL3-005:Requirement:REQ-LIB-012' from 'TR-SL3-005' to 'REQ-LIB-012';
@@ -2185,7 +2188,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The writer checks are built against the stand-in; the suite keeps it honest.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-006:Applies to:TC-IFC-006' from 'TR-SL3-006' to 'TC-IFC-006';
         dependency 'TR-SL3-006:Requirement:IF-006' from 'TR-SL3-006' to 'IF-006';
@@ -2200,7 +2203,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Same reference environment as TR-GEN-002.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL3-007:Applies to:SMOKE-RQT-001' from 'TR-SL3-007' to 'SMOKE-RQT-001';
         dependency 'TR-SL3-007:Requirement:REQ-RQT-002' from 'TR-SL3-007' to 'REQ-RQT-002';
@@ -2215,7 +2218,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL4-001:Applies to:TC-LIB-017' from 'TR-SL4-001' to 'TC-LIB-017';
         dependency 'TR-SL4-001:Applies to:TC-RDR-011' from 'TR-SL4-001' to 'TC-RDR-011';
@@ -2234,10 +2237,62 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The check must not claim acceptance of a file it did not read; the pin makes the result repeatable.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "the check reads the pin file and skips with a message if the example folder is missing";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-SL4-002:Applies to:TC-REF-004' from 'TR-SL4-002' to 'TC-REF-004';
         dependency 'TR-SL4-002:Requirement:REQ-REF-004' from 'TR-SL4-002' to 'REQ-REF-004';
+        requirement def <'TR-SL5-001'> TrSl5001 {
+            doc /* The action look-alike `examples/lamp_actions.pyio` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct. */
+            attribute '@Title' = "Action look-alike is a faithful stand-in credibility";
+            attribute 'Applies to' = "TC-LIB-021, TC-RDR-012, TC-WRT-007, TC-TRN-005, SMOKE-TRN-003";
+            attribute 'Requirement' = "REQ-STR-016";
+            attribute 'Group' = "Stand-in fidelity";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work. Its golden text was accepted by the real pilot on 2026-11-27 (release 2026-09.1).";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-SL5-001:Applies to:TC-LIB-021' from 'TR-SL5-001' to 'TC-LIB-021';
+        dependency 'TR-SL5-001:Applies to:TC-RDR-012' from 'TR-SL5-001' to 'TC-RDR-012';
+        dependency 'TR-SL5-001:Applies to:TC-WRT-007' from 'TR-SL5-001' to 'TC-WRT-007';
+        dependency 'TR-SL5-001:Applies to:TC-TRN-005' from 'TR-SL5-001' to 'TC-TRN-005';
+        dependency 'TR-SL5-001:Applies to:SMOKE-TRN-003' from 'TR-SL5-001' to 'SMOKE-TRN-003';
+        dependency 'TR-SL5-001:Requirement:REQ-STR-016' from 'TR-SL5-001' to 'REQ-STR-016';
+        requirement def <'TR-SL5-002'> TrSl5002 {
+            doc /* The extended Flashlight check (structure and actions) shall use the example of the pinned release fetched by the fetch script and the pilot of the pinned release, and shall be skipped, not passed, if the example is absent; its only allowed differences to the example are the deviations recorded in docs/deviations.md. */
+            attribute '@Title' = "Flashlight full reference data credibility";
+            attribute 'Applies to' = "TC-REF-004";
+            attribute 'Requirement' = "REQ-REF-004";
+            attribute 'Group' = "Reference data";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same as TR-SL4-002; the slice 5 extension adds the action half and the class-plus-instance form (D-7).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "the check reads the pin file and skips with a message if the example folder is missing";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-SL5-002:Applies to:TC-REF-004' from 'TR-SL5-002' to 'TC-REF-004';
+        dependency 'TR-SL5-002:Requirement:REQ-REF-004' from 'TR-SL5-002' to 'REQ-REF-004';
+        requirement def <'TR-SL5-003'> TrSl5003 {
+            doc /* The type checks of the action forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project. */
+            attribute '@Title' = "Action type check credibility";
+            attribute 'Applies to' = "TC-LIB-019, TC-LIB-020, TC-LIB-021";
+            attribute 'Requirement' = "REQ-LIB-021";
+            attribute 'Group' = "Type check";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models must pass the checkers people use (FR-1, OC-2); the bare `In` annotation and a port name used in a perform binding are the two forms the checker may reject (spike in T-24: mypy accepts both, ruff reports F821 for the port name; decision of maldun 2026-11-27: the bindings carry `# noqa: F821`, deviation D-8).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Approved";
+            // blank-after: 0
+        }
+        dependency 'TR-SL5-003:Applies to:TC-LIB-019' from 'TR-SL5-003' to 'TC-LIB-019';
+        dependency 'TR-SL5-003:Applies to:TC-LIB-020' from 'TR-SL5-003' to 'TC-LIB-020';
+        dependency 'TR-SL5-003:Applies to:TC-LIB-021' from 'TR-SL5-003' to 'TC-LIB-021';
+        dependency 'TR-SL5-003:Requirement:REQ-LIB-021' from 'TR-SL5-003' to 'REQ-LIB-021';
     }
     // file: test-spec.md
     package test_spec {
@@ -3892,6 +3947,136 @@ package Spec_snakeoil {
             attribute 'c6' = "one error naming a";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-030'> TcSrd030 {
+            // style: row
+            attribute 'c1' = "TC-SRD-030";
+            attribute 'c2' = "REQ-SRD-029, REQ-SRD-030";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a module-level `class IlluminateRegion(Action)` with the nested classes `SendOnOffCmd(Action)` and `ProduceDirectedLight(Action)`";
+            attribute 'c6' = "one action definition with two nested action usages sendOnOffCmd and produceDirectedLight, in source order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-031'> TcSrd031 {
+            // style: row
+            attribute 'c1' = "TC-SRD-031";
+            attribute 'c2' = "REQ-SRD-031";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "nested actions with `on_off_cmd: Param[Out, OnOffCmd]`, `on_off_cmd: In` and `light: Param[Out, Light]`";
+            attribute 'c6' = "three parameters: out typed OnOffCmd, in untyped, out typed Light";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-032'> TcSrd032 {
+            // style: row
+            attribute 'c1' = "TC-SRD-032";
+            attribute 'c2' = "REQ-SRD-032";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)` in an action class at line 12";
+            attribute 'c6' = "one flow named on_off_cmd_flow with the two ends and line 12";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-033'> TcSrd033 {
+            // style: row
+            attribute 'c1' = "TC-SRD-033";
+            attribute 'c2' = "REQ-SRD-033";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`illuminate_region = IlluminateRegion()` at the top level at line 20";
+            attribute 'c6' = "one action usage illuminate_region of type IlluminateRegion at line 20";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-034'> TcSrd034 {
+            // style: row
+            attribute 'c1' = "TC-SRD-034";
+            attribute 'c2' = "REQ-SRD-034";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` in a part with the port on_off_cmd_port";
+            attribute 'c6' = "one perform with usage, nested action, one binding of direction out, and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-035'> TcSrd035 {
+            // style: row
+            attribute 'c1' = "TC-SRD-035";
+            attribute 'c2' = "REQ-SRD-035";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)`";
+            attribute 'c6' = "one interface with the perform of the flow on_off_cmd_flow of illuminate_region";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-036'> TcSrd036 {
+            // style: row
+            attribute 'c1' = "TC-SRD-036";
+            attribute 'c2' = "REQ-SRD-036";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`perform(illuminate_region.Nothing)`, a flow end with the unknown parameter `SendOnOffCmd.nothing`, a binding `nothing=port.f`";
+            attribute 'c6' = "one error each, naming Nothing, nothing and nothing, with the line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-037'> TcSrd037 {
+            // style: row
+            attribute 'c1' = "TC-SRD-037";
+            attribute 'c2' = "REQ-SRD-037";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "bindings `on_off_cmd=5` and `on_off_cmd=other_part.port.feature`";
+            attribute 'c6' = "one error each at the line of the perform";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-038'> TcSrd038 {
+            // style: row
+            attribute 'c1' = "TC-SRD-038";
+            attribute 'c2' = "REQ-SRD-038";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`flow(SendOnOffCmd.on_off_cmd)`, `perform()` and `x = IlluminateRegion(1)`";
+            attribute 'c6' = "one error each at its line; nothing is read from the statements";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-039'> TcSrd039 {
+            // style: row
+            attribute 'c1' = "TC-SRD-039";
+            attribute 'c2' = "REQ-SRD-039";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "nested classes `E(Part)`, `F(Action, Part)` and `G(Action, metaclass=type)` in an action class";
+            attribute 'c6' = "one error each, naming the class at its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-040'> TcSrd040 {
+            // style: row
+            attribute 'c1' = "TC-SRD-040";
+            attribute 'c2' = "REQ-SRD-040";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`flow(A.B.p, C.q)` in an action class at line 15";
+            attribute 'c6' = "one error at line 15";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-041'> TcSrd041 {
+            // style: row
+            attribute 'c1' = "TC-SRD-041";
+            attribute 'c2' = "REQ-SRD-041";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "module-level classes `X(Action, Part)` and `Y(Action, metaclass=type)`";
+            attribute 'c6' = "one error each, naming the class at its line; no action definition is read";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-042'> TcSrd042 {
+            // style: row
+            attribute 'c1' = "TC-SRD-042";
+            attribute 'c2' = "REQ-SRD-031";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`lamp: Param[In, Lamp]` with Lamp a part, and `level: Param[In, float]`";
+            attribute 'c6' = "one error naming Lamp at the line; the float parameter is read";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RDR-011'> TcRdr011 {
             // style: row
             attribute 'c1' = "TC-RDR-011";
@@ -3972,6 +4157,106 @@ package Spec_snakeoil {
             attribute 'c6' = "`port def HeaterCoilPowerOnPort` is written and used; the usage is `part coil {`";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SWR-024'> TcSwr024 {
+            // style: row
+            attribute 'c1' = "TC-SWR-024";
+            attribute 'c2' = "REQ-SWR-022";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an action definition IlluminateRegion with a nested action SendOnOffCmd that has one out parameter on_off_cmd of type OnOffCmd";
+            attribute 'c6' = "the text has `action def IlluminateRegion {` and, one step deeper, `action sendOnOffCmd {` with `out onOffCmd : OnOffCmd;` one step deeper again, each closed with `}`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-025'> TcSwr025 {
+            // style: row
+            attribute 'c1' = "TC-SWR-025";
+            attribute 'c2' = "REQ-SWR-023";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a nested action with the typed out parameter light of type Light and the untyped in parameter on_off_cmd";
+            attribute 'c6' = "the text has `out light : Light;` and `in onOffCmd;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-026'> TcSwr026 {
+            // style: row
+            attribute 'c1' = "TC-SWR-026";
+            attribute 'c2' = "REQ-SWR-024";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an action IlluminateRegion with the nested actions ProduceDirectedLight and ReflectLight and the flow light_flow from ProduceDirectedLight.light to ReflectLight.light";
+            attribute 'c6' = "inside `action def IlluminateRegion {` the text has `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-027'> TcSwr027 {
+            // style: row
+            attribute 'c1' = "TC-SWR-027";
+            attribute 'c2' = "REQ-SWR-025";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the action definition IlluminateRegion and the usage illuminate_region of it";
+            attribute 'c6' = "the text has `action illuminateRegion : IlluminateRegion;` directly after the closing `}` of the definition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-028'> TcSwr028 {
+            // style: row
+            attribute 'c1' = "TC-SWR-028";
+            attribute 'c2' = "REQ-SWR-026";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part with the port on_off_cmd_port, a perform of illuminate_region.SendOnOffCmd with the out binding on_off_cmd = on_off_cmd_port.on_off_cmd, and a perform of illuminate_region.ReflectLight without a binding";
+            attribute 'c6' = "the text has `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;` one step deeper and `}`, and `perform illuminateRegion.reflectLight;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-029'> TcSwr029 {
+            // style: row
+            attribute 'c1' = "TC-SWR-029";
+            attribute 'c2' = "REQ-SWR-027";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region";
+            attribute 'c6' = "the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-030'> TcSwr030 {
+            // style: row
+            attribute 'c1' = "TC-SWR-030";
+            attribute 'c2' = "REQ-SWR-028";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort";
+            attribute 'c6' = "the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-031'> TcSwr031 {
+            // style: row
+            attribute 'c1' = "TC-SWR-031";
+            attribute 'c2' = "REQ-SWR-029";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse`";
+            attribute 'c6' = "one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-032'> TcSwr032 {
+            // style: row
+            attribute 'c1' = "TC-SWR-032";
+            attribute 'c2' = "REQ-SWR-029";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the usages `glow` (of G) and `act9` (of the action definition `act9`) with the attribute definition `glow`";
+            attribute 'c6' = "one error naming `glow` twice at the usage line and one for `act9`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-033'> TcSwr033 {
+            // style: row
+            attribute 'c1' = "TC-SWR-033";
+            attribute 'c2' = "REQ-SWR-012";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an action with the parameter `start` and a nested action `self` with the parameter `start`";
+            attribute 'c6' = "three warnings at the lines of the three members and no error";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-WRT-006'> TcWrt006 {
             // style: row
             attribute 'c1' = "TC-WRT-006";
@@ -3992,6 +4277,76 @@ package Spec_snakeoil {
             attribute 'c6' = "exit 0 and the text of the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-LIB-018'> TcLib018 {
+            // style: row
+            attribute 'c1' = "TC-LIB-018";
+            attribute 'c2' = "REQ-LIB-018";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class derived from Action with a nested class derived from Action";
+            attribute 'c6' = "both are valid classes; `Action` is importable from `snakeoil`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-019'> TcLib019 {
+            // style: row
+            attribute 'c1' = "TC-LIB-019";
+            attribute 'c2' = "REQ-LIB-019";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the annotations `Param[Out, Light]`, `Param[In, Light]`, `In` and `Out` in action classes";
+            attribute 'c6' = "strict mypy reports no finding";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-020'> TcLib020 {
+            // style: row
+            attribute 'c1' = "TC-LIB-020";
+            attribute 'c2' = "REQ-LIB-020";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`flow(A.p, B.q)`, `perform(u.A)`, `perform(u.A, p=port.f)` and `connect(X.p, Y.q, perform=u.f)` in a model";
+            attribute 'c6' = "strict mypy reports no finding, and each can be assigned or used as a statement as the form requires";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-021'> TcLib021 {
+            // style: row
+            attribute 'c1' = "TC-LIB-021";
+            attribute 'c2' = "REQ-LIB-021";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the action look-alike `examples/lamp_actions.pyio`";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-012'> TcRdr012 {
+            // style: row
+            attribute 'c1' = "TC-RDR-012";
+            attribute 'c2' = "REQ-RDR-012";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the action look-alike read as a whole";
+            attribute 'c6' = "one action definition with three nested actions, four parameters, two flows, one action usage, three performs and two interfaces with a perform, and no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-007'> TcWrt007 {
+            // style: row
+            attribute 'c1' = "TC-WRT-007";
+            attribute 'c2' = "REQ-WRT-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure model of the action look-alike (stand-in)";
+            attribute 'c6' = "the text equals the golden text of TC-TRN-005";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-005'> TcTrn005 {
+            // style: row
+            attribute 'c1' = "TC-TRN-005";
+            attribute 'c2' = "REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate `examples/lamp_actions.pyio`";
+            attribute 'c6' = "exit 0 and the text of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'SMOKE-TRN-002'> SmokeTrn002 {
             // style: row
             attribute 'c1' = "SMOKE-TRN-002";
@@ -4002,13 +4357,23 @@ package Spec_snakeoil {
             attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "verdict (stage 3)";
         }
+        verification def <'SMOKE-TRN-003'> SmokeTrn003 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-003";
+            attribute 'c2' = "REQ-WRT-007";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated action look-alike checked by the real pilot";
+            attribute 'c6' = "ACCEPTED";
+            attribute 'c7' = "verdict (stage 3)";
+        }
         verification def <'TC-REF-004'> TcRef004 {
             // style: row
             attribute 'c1' = "TC-REF-004";
             attribute 'c2' = "REQ-REF-004";
             attribute 'c3' = "large";
             attribute 'c4' = "4";
-            attribute 'c5' = "the Flashlight port from third_party/ (skipped if it is not fetched), structure half";
+            attribute 'c5' = "the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example";
             attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "verdict (stage 4)";
         }
@@ -5528,6 +5893,42 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-LIB-017'; }
         }
+        verification def <'TC-LIB-018#scenario'> TcLib018Scenario {
+            attribute '@Title' = "A class derived from Action is a valid class";
+            attribute 'Verifies' = "REQ-LIB-018";
+            attribute 'Given' = "a file with `class A(Action)` holding the nested class `class B(Action)`, importing Action from snakeoil";
+            attribute 'When' = "the file is imported";
+            attribute 'Then' = "no error is raised and A and B are classes";
+            // derived
+            objective { verify 'REQ-LIB-018'; }
+        }
+        verification def <'TC-LIB-019#scenario'> TcLib019Scenario {
+            attribute '@Title' = "Parameter annotations pass strict mypy";
+            attribute 'Verifies' = "REQ-LIB-019";
+            attribute 'Given' = "a file with the action class holding `light: Param[Out, Light]`, `glow: Param[In, Light]`, `cmd: In` and `result: Out`";
+            attribute 'When' = "strict mypy is run on it";
+            attribute 'Then' = "mypy reports no findings";
+            // derived
+            objective { verify 'REQ-LIB-019'; }
+        }
+        verification def <'TC-LIB-020#scenario'> TcLib020Scenario {
+            attribute '@Title' = "Flow and perform pass strict mypy";
+            attribute 'Verifies' = "REQ-LIB-020";
+            attribute 'Given' = "a file with an action class using `x = flow(A.p, B.q)`, a part class using the statements `perform(u.A)` and `perform(u.A, p=port.f)`, and `y = connect(X.p, Y.q, perform=u.f)`";
+            attribute 'When' = "strict mypy is run on it";
+            attribute 'Then' = "mypy reports no findings";
+            // derived
+            objective { verify 'REQ-LIB-020'; }
+        }
+        verification def <'TC-LIB-021#scenario'> TcLib021Scenario {
+            attribute '@Title' = "The action look-alike passes strict mypy and the style check";
+            attribute 'Verifies' = "REQ-LIB-021";
+            attribute 'Given' = "the example `examples/lamp_actions.pyio` copied to a .py file";
+            attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
+            attribute 'Then' = "both report no findings";
+            // derived
+            objective { verify 'REQ-LIB-021'; }
+        }
         verification def <'TC-SRD-014#scenario'> TcSrd014Scenario {
             attribute '@Title' = "An attribute definition is read";
             attribute 'Verifies' = "REQ-SRD-014";
@@ -5672,6 +6073,123 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-SRD-028'; }
         }
+        verification def <'TC-SRD-030#scenario'> TcSrd030Scenario {
+            attribute '@Title' = "Action definition and nested actions";
+            attribute 'Verifies' = "REQ-SRD-029, REQ-SRD-030";
+            attribute 'Given' = "a file with `class IlluminateRegion(Action)` at module level, holding the nested classes `SendOnOffCmd(Action)` and `ProduceDirectedLight(Action)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one action definition IlluminateRegion with the action usages sendOnOffCmd and produceDirectedLight in source order, and no problem";
+            // derived
+            objective { verify 'REQ-SRD-029'; verify 'REQ-SRD-030'; }
+        }
+        verification def <'TC-SRD-031#scenario'> TcSrd031Scenario {
+            attribute '@Title' = "Action parameters";
+            attribute 'Verifies' = "REQ-SRD-031";
+            attribute 'Given' = "the nested actions `SendOnOffCmd` with `on_off_cmd: Param[Out, OnOffCmd]`, `ProduceDirectedLight` with `on_off_cmd: In` and `light: Param[Out, Light]`, where OnOffCmd and Light are attribute definitions of the model";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three parameters: on_off_cmd out with type OnOffCmd, on_off_cmd in without a type, light out with type Light";
+            // derived
+            objective { verify 'REQ-SRD-031'; }
+        }
+        verification def <'TC-SRD-032#scenario'> TcSrd032Scenario {
+            attribute '@Title' = "Succession flow";
+            attribute 'Verifies' = "REQ-SRD-032";
+            attribute 'Given' = "an action class with the nested actions SendOnOffCmd and ProduceDirectedLight, and `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)` at line 12";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one flow named on_off_cmd_flow from SendOnOffCmd/on_off_cmd to ProduceDirectedLight/on_off_cmd at line 12";
+            // derived
+            objective { verify 'REQ-SRD-032'; }
+        }
+        verification def <'TC-SRD-033#scenario'> TcSrd033Scenario {
+            attribute '@Title' = "Action usage statement";
+            attribute 'Verifies' = "REQ-SRD-033";
+            attribute 'Given' = "the action class IlluminateRegion and `illuminate_region = IlluminateRegion()` at the top level at line 20";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one action usage illuminate_region of type IlluminateRegion at line 20";
+            // derived
+            objective { verify 'REQ-SRD-033'; }
+        }
+        verification def <'TC-SRD-034#scenario'> TcSrd034Scenario {
+            attribute '@Title' = "Perform in a part";
+            attribute 'Verifies' = "REQ-SRD-034";
+            attribute 'Given' = "a part with the port on_off_cmd_port (feature on_off_cmd) and the statement `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` at line 9, where SendOnOffCmd has the out parameter on_off_cmd";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one perform of illuminate_region and SendOnOffCmd with the binding on_off_cmd = on_off_cmd_port.on_off_cmd, direction out, at line 9";
+            // derived
+            objective { verify 'REQ-SRD-034'; }
+        }
+        verification def <'TC-SRD-035#scenario'> TcSrd035Scenario {
+            attribute '@Title' = "Perform in an interface";
+            attribute 'Verifies' = "REQ-SRD-035";
+            attribute 'Given' = "a part with the nested parts User and Flashlight and `user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port, perform=illuminate_region.on_off_cmd_flow)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one interface user_to_flashlight holding the perform of on_off_cmd_flow of illuminate_region";
+            // derived
+            objective { verify 'REQ-SRD-035'; }
+        }
+        verification def <'TC-SRD-036#scenario'> TcSrd036Scenario {
+            attribute '@Title' = "Unknown action or parameter";
+            attribute 'Verifies' = "REQ-SRD-036";
+            attribute 'Given' = "`perform(illuminate_region.Nothing)` at line 9, a flow with the end `SendOnOffCmd.nothing` at line 12, and a perform binding `nothing=on_off_cmd_port.on_off_cmd` at line 10";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming Nothing, nothing and nothing, at the line of the statement";
+            // derived
+            objective { verify 'REQ-SRD-036'; }
+        }
+        verification def <'TC-SRD-037#scenario'> TcSrd037Scenario {
+            attribute '@Title' = "Binding value that is no port feature";
+            attribute 'Verifies' = "REQ-SRD-037";
+            attribute 'Given' = "a perform with the binding `on_off_cmd=5` at line 9 and one with `on_off_cmd=other_part.port.feature` at line 10";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each at the line of the perform; no binding is read from them";
+            // derived
+            objective { verify 'REQ-SRD-037'; }
+        }
+        verification def <'TC-SRD-038#scenario'> TcSrd038Scenario {
+            attribute '@Title' = "Malformed action statement";
+            attribute 'Verifies' = "REQ-SRD-038";
+            attribute 'Given' = "`flow(SendOnOffCmd.on_off_cmd)` at line 12 in an action class, `perform()` at line 9 in a part, and `x = IlluminateRegion(1)` at line 21 at the top level";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each at its line, and nothing is read from the three statements";
+            // derived
+            objective { verify 'REQ-SRD-038'; }
+        }
+        verification def <'TC-SRD-039#scenario'> TcSrd039Scenario {
+            attribute '@Title' = "Nested class that is no action";
+            attribute 'Verifies' = "REQ-SRD-039";
+            attribute 'Given' = "an action class with the nested classes `E(Part)` at line 5, `F(Action, Part)` at line 6 and `G(Action, metaclass=type)` at line 7";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming E, F and G at its line; no nested action is read from them";
+            // derived
+            objective { verify 'REQ-SRD-039'; }
+        }
+        verification def <'TC-SRD-040#scenario'> TcSrd040Scenario {
+            attribute '@Title' = "Flow end through nested levels";
+            attribute 'Verifies' = "REQ-SRD-040";
+            attribute 'Given' = "an action class with `flow(A.B.p, C.q)` at line 15";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at line 15 and no flow is read";
+            // derived
+            objective { verify 'REQ-SRD-040'; }
+        }
+        verification def <'TC-SRD-041#scenario'> TcSrd041Scenario {
+            attribute '@Title' = "Module-level class with Action and another base";
+            attribute 'Verifies' = "REQ-SRD-041";
+            attribute 'Given' = "the module-level classes `X(Action, Part)` at line 3 and `Y(Action, metaclass=type)` at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming X at line 3 and Y at line 6; no action definition is read";
+            // derived
+            objective { verify 'REQ-SRD-041'; }
+        }
+        verification def <'TC-SRD-042#scenario'> TcSrd042Scenario {
+            attribute '@Title' = "A part is no parameter type";
+            attribute 'Verifies' = "REQ-SRD-031";
+            attribute 'Given' = "a part class `Lamp`, an action class with `lamp: Param[In, Lamp]` at line 8 and `level: Param[In, float]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming Lamp at line 8, no parameter lamp, and the parameter level of type float";
+            // derived
+            objective { verify 'REQ-SRD-031'; }
+        }
         verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
             attribute '@Title' = "The lamp example is read as a whole";
             attribute 'Verifies' = "REQ-RDR-011";
@@ -5680,6 +6198,15 @@ package Spec_snakeoil {
             attribute 'Then' = "two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem";
             // derived
             objective { verify 'REQ-RDR-011'; }
+        }
+        verification def <'TC-RDR-012#scenario'> TcRdr012Scenario {
+            attribute '@Title' = "The action look-alike is read as a whole";
+            attribute 'Verifies' = "REQ-RDR-012";
+            attribute 'Given' = "the example `examples/lamp_actions.pyio`";
+            attribute 'When' = "read_model is run on it";
+            attribute 'Then' = "one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem";
+            // derived
+            objective { verify 'REQ-RDR-012'; }
         }
         verification def <'TC-SWR-017#scenario'> TcSwr017Scenario {
             attribute '@Title' = "Attribute definition";
@@ -5744,6 +6271,96 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-SWR-008'; verify 'REQ-SWR-019'; }
         }
+        verification def <'TC-SWR-024#scenario'> TcSwr024Scenario {
+            attribute '@Title' = "Action definitions";
+            attribute 'Verifies' = "REQ-SWR-022";
+            attribute 'Given' = "an action definition IlluminateRegion with a nested action SendOnOffCmd that has one out parameter on_off_cmd of type OnOffCmd";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `action def IlluminateRegion {` and, one step deeper, `action sendOnOffCmd {` with `out onOffCmd : OnOffCmd;` one step deeper again, each closed with `}`";
+            // derived
+            objective { verify 'REQ-SWR-022'; }
+        }
+        verification def <'TC-SWR-025#scenario'> TcSwr025Scenario {
+            attribute '@Title' = "Parameters";
+            attribute 'Verifies' = "REQ-SWR-023";
+            attribute 'Given' = "a nested action with the typed out parameter light of type Light and the untyped in parameter on_off_cmd";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `out light : Light;` and `in onOffCmd;`";
+            // derived
+            objective { verify 'REQ-SWR-023'; }
+        }
+        verification def <'TC-SWR-026#scenario'> TcSwr026Scenario {
+            attribute '@Title' = "Succession flows";
+            attribute 'Verifies' = "REQ-SWR-024";
+            attribute 'Given' = "an action IlluminateRegion with the nested actions ProduceDirectedLight and ReflectLight and the flow light_flow from ProduceDirectedLight.light to ReflectLight.light";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "inside `action def IlluminateRegion {` the text has `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`";
+            // derived
+            objective { verify 'REQ-SWR-024'; }
+        }
+        verification def <'TC-SWR-027#scenario'> TcSwr027Scenario {
+            attribute '@Title' = "Action usages";
+            attribute 'Verifies' = "REQ-SWR-025";
+            attribute 'Given' = "the action definition IlluminateRegion and the usage illuminate_region of it";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `action illuminateRegion : IlluminateRegion;` directly after the closing `}` of the definition";
+            // derived
+            objective { verify 'REQ-SWR-025'; }
+        }
+        verification def <'TC-SWR-028#scenario'> TcSwr028Scenario {
+            attribute '@Title' = "Performs";
+            attribute 'Verifies' = "REQ-SWR-026";
+            attribute 'Given' = "a part with the port on_off_cmd_port, a perform of illuminate_region.SendOnOffCmd with the out binding on_off_cmd = on_off_cmd_port.on_off_cmd, and a perform of illuminate_region.ReflectLight without a binding";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;` one step deeper and `}`, and `perform illuminateRegion.reflectLight;`";
+            // derived
+            objective { verify 'REQ-SWR-026'; }
+        }
+        verification def <'TC-SWR-029#scenario'> TcSwr029Scenario {
+            attribute '@Title' = "Performs in interfaces";
+            attribute 'Verifies' = "REQ-SWR-027";
+            attribute 'Given' = "an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}`";
+            // derived
+            objective { verify 'REQ-SWR-027'; }
+        }
+        verification def <'TC-SWR-030#scenario'> TcSwr030Scenario {
+            attribute '@Title' = "Order of action definitions";
+            attribute 'Verifies' = "REQ-SWR-028";
+            attribute 'Given' = "a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`";
+            // derived
+            objective { verify 'REQ-SWR-028'; }
+        }
+        verification def <'TC-SWR-031#scenario'> TcSwr031Scenario {
+            attribute '@Title' = "Name collisions in actions";
+            attribute 'Verifies' = "REQ-SWR-029";
+            attribute 'Given' = "an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse`";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid";
+            // derived
+            objective { verify 'REQ-SWR-029'; }
+        }
+        verification def <'TC-SWR-032#scenario'> TcSwr032Scenario {
+            attribute '@Title' = "Action usage against a package definition";
+            attribute 'Verifies' = "REQ-SWR-029";
+            attribute 'Given' = "the attribute definition `glow`, the action definition G with the usage `glow` at line 4, and the action definition `act9` with the usage `act9` at line 5";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming the usage and the definition `glow`, and one naming the usage and the definition `act9`, at the usage lines; no text is presented as valid";
+            // derived
+            objective { verify 'REQ-SWR-029'; }
+        }
+        verification def <'TC-SWR-033#scenario'> TcSwr033Scenario {
+            attribute '@Title' = "Reserved names of action members";
+            attribute 'Verifies' = "REQ-SWR-012";
+            attribute 'Given' = "an action with the parameter `start` at line 2 and the nested action `self` at line 3 with the parameter `start` at line 4";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "three warnings, at lines 2, 3 and 4, no error, and the text is still written";
+            // derived
+            objective { verify 'REQ-SWR-012'; }
+        }
         verification def <'TC-WRT-006#scenario'> TcWrt006Scenario {
             attribute '@Title' = "The lamp example is written as the golden text";
             attribute 'Verifies' = "REQ-WRT-006";
@@ -5752,6 +6369,15 @@ package Spec_snakeoil {
             attribute 'Then' = "the text equals the text of TC-TRN-004 byte for byte";
             // derived
             objective { verify 'REQ-WRT-006'; }
+        }
+        verification def <'TC-WRT-007#scenario'> TcWrt007Scenario {
+            attribute '@Title' = "The action look-alike is written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-007";
+            attribute 'Given' = "the structure model of the action look-alike (built by hand as a stand-in for the reader)";
+            attribute 'When' = "write_structure is run";
+            attribute 'Then' = "the text equals the text of TC-TRN-005 byte for byte";
+            // derived
+            objective { verify 'REQ-WRT-007'; }
         }
         verification def <'TC-TRN-004#scenario'> TcTrn004Scenario {
             attribute '@Title' = "The lamp example is translated";
@@ -5802,12 +6428,92 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-WRT-006'; }
         }
+        verification def <'TC-TRN-005#scenario'> TcTrn005Scenario {
+            attribute '@Title' = "The action look-alike is translated";
+            attribute 'Verifies' = "REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020";
+            attribute 'Given' = "`examples/lamp_actions.pyio`";
+            attribute 'When' = "`translate` is run on it";
+            attribute 'Then' = "the exit code is 0 and the output is exactly:";
+            //| ```
+            //| package LampActions {
+            //|     private import ScalarValues::*;
+            //|
+            //|     attribute def Request;
+            //|
+            //|     attribute def Glow;
+            //|
+            //|     port def RequestPort {
+            //|         out request : Request;
+            //|     }
+            //|
+            //|     port def GlowPort {
+            //|         out glow : Glow;
+            //|     }
+            //|
+            //|     action def Illuminate {
+            //|         action press {
+            //|             out request : Request;
+            //|         }
+            //|         action radiate {
+            //|             in request;
+            //|             out glow : Glow;
+            //|         }
+            //|         action receive {
+            //|             in glow : Glow;
+            //|         }
+            //|         succession flow requestFlow from press.request to radiate.request;
+            //|         succession flow glowFlow from radiate.glow to receive.glow;
+            //|     }
+            //|     action illuminate : Illuminate;
+            //|
+            //|     part def Room {
+            //|         part person {
+            //|             port requestPort : RequestPort;
+            //|             perform illuminate.press {
+            //|                 out request = requestPort.request;
+            //|             }
+            //|         }
+            //|         part lamp {
+            //|             port requestPort : ~RequestPort;
+            //|             port glowPort : GlowPort;
+            //|             perform illuminate.radiate {
+            //|                 in request = requestPort.request;
+            //|                 out glow = glowPort.glow;
+            //|             }
+            //|         }
+            //|         part wall {
+            //|             port glowPort : ~GlowPort;
+            //|             perform illuminate.receive {
+            //|                 in glow = glowPort.glow;
+            //|             }
+            //|         }
+            //|         interface personToLamp connect person.requestPort to lamp.requestPort {
+            //|             perform illuminate.requestFlow;
+            //|         }
+            //|         interface lampToWall connect lamp.glowPort to wall.glowPort {
+            //|             perform illuminate.glowFlow;
+            //|         }
+            //|     }
+            //| }
+            //| ```
+            // derived
+            objective { verify 'REQ-STR-016'; verify 'REQ-STR-017'; verify 'REQ-STR-018'; verify 'REQ-STR-019'; verify 'REQ-STR-020'; }
+        }
+        verification def <'SMOKE-TRN-003#scenario'> SmokeTrn003Scenario {
+            attribute '@Title' = "The pilot accepts the translated action look-alike";
+            attribute 'Verifies' = "REQ-WRT-007";
+            attribute 'Given' = "the output of TC-TRN-005 written to a file";
+            attribute 'When' = "the real pilot checks it (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED";
+            // derived
+            objective { verify 'REQ-WRT-007'; }
+        }
         verification def <'TC-REF-004#scenario'> TcRef004Scenario {
             attribute '@Title' = "The Flashlight structure half is accepted";
             attribute 'Verifies' = "REQ-REF-004";
-            attribute 'Given' = "the port of the OMG Flashlight example in `third_party/omg-examples/` (not committed; the check is skipped if it is absent), structure half";
-            attribute 'When' = "it is translated and the result is checked by the pilot";
-            attribute 'Then' = "the verdict is ACCEPTED, and the deviations D-1 to D-3 of `slice4-design.md` are the only differences in structure";
+            attribute 'Given' = "the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)";
+            attribute 'When' = "each is translated and the result is checked by the pilot";
+            attribute 'Then' = "the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example";
             // blank-after: 0
             // derived
             objective { verify 'REQ-REF-004'; }

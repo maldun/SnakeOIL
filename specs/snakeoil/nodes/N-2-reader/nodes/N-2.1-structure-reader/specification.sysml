@@ -568,17 +568,18 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Action reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition or unit type of the model.";
+            attribute 'Rationale' = "Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition, a unit type or a scalar type of the model; a part as T is an error naming it (A-13).";
             attribute 'Parent' = "REQ-RDR-012";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-031";
+            attribute 'Verified by' = "TC-SRD-031, TC-SRD-042";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SRD-031:Parent:REQ-RDR-012' from 'REQ-SRD-031' to 'REQ-RDR-012';
         dependency 'REQ-SRD-031:Verified by:TC-SRD-031' from 'REQ-SRD-031' to 'TC-SRD-031';
+        dependency 'REQ-SRD-031:Verified by:TC-SRD-042' from 'REQ-SRD-031' to 'TC-SRD-042';
         requirement def <'REQ-SRD-032'> ReqSrd032 {
             doc /* The StructureReader shall read the assignment of flow(A.p, B.q) in an action class as a succession flow with its name, its two ends and its line. */
             attribute '@Title' = "Succession flows";
@@ -796,7 +797,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
         //| | REQ-SRD-029 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
         //| | REQ-SRD-030 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
-        //| | REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031 | Draft |
+        //| | REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031, TC-SRD-042 | Draft |
         //| | REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032 | Draft |
         //| | REQ-SRD-033 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-033 | Draft |
         //| | REQ-SRD-034 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-034 | Draft |

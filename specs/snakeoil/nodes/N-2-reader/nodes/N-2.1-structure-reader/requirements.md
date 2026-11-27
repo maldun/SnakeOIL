@@ -408,14 +408,14 @@
 - Level: low   Subject: StructureReader
 - Group: Action reading
 - Text: The StructureReader shall read a member annotated Param[D, T] as a parameter with direction D and type T, and a member annotated In or Out alone as a parameter of that direction without a type.
-- Rationale: Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition or unit type of the model.
+- Rationale: Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition, a unit type or a scalar type of the model; a part as T is an error naming it (A-13).
 - Parent: REQ-RDR-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-031
+- Verified by: TC-SRD-031, TC-SRD-042
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior
 
 ### REQ-SRD-032 – Succession flows
 - Level: low   Subject: StructureReader
@@ -584,7 +584,7 @@ none
 | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
 | REQ-SRD-029 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
 | REQ-SRD-030 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
-| REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031 | Draft |
+| REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031, TC-SRD-042 | Draft |
 | REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032 | Draft |
 | REQ-SRD-033 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-033 | Draft |
 | REQ-SRD-034 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-034 | Draft |

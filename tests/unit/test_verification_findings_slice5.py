@@ -3,6 +3,8 @@
 Written before the fixes and seen red (F-1, F-2).
 """
 
+import pytest
+
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.model import (
     ActionDef,
@@ -180,10 +182,11 @@ def test_f2_a_second_perform_keyword_in_connect_is_an_error() -> None:
     assert [i.perform for i in interfaces if i.perform] == []
 
 
+@pytest.mark.req("REQ-SWR-029")
 def test_f3_an_action_usage_against_a_package_definition_is_an_error() -> None:
-    """F-3: the usage `glow` and the attribute definition `glow` share the package namespace.
+    """TC-SWR-032, F-3: the usage `glow` and the attribute definition `glow` share the package namespace.
 
-    Example: one error naming both; a usage named like its own class (`act9 = act9()`) too.
+    Example: one error naming both; a usage named like its own class (`act9 = act9()`) too. Scenario TC-SWR-032.
     """
     # Given a usage with the name of an attribute definition and one with the name of its class
     model = StructureModel(
@@ -203,8 +206,9 @@ def test_f3_an_action_usage_against_a_package_definition_is_an_error() -> None:
     assert sorted(p.line for p in errors) == [4, 5]
 
 
+@pytest.mark.req("REQ-SWR-012")
 def test_f4_reserved_names_of_action_members_give_warnings() -> None:
-    """F-4: `start` as a parameter and `self` as a nested action warn, like part members.
+    """TC-SWR-033, F-4: `start` as a parameter and `self` as a nested action warn, like part members.
 
     Example: two warnings, one per name, at their lines.
     """
@@ -233,8 +237,9 @@ def test_f4_reserved_names_of_action_members_give_warnings() -> None:
     assert sorted(p.line for p in problems) == [2, 3, 4]
 
 
+@pytest.mark.req("REQ-SRD-031")
 def test_f5_a_part_class_is_no_parameter_type() -> None:
-    """F-5: `Param[In, Lamp]` with Lamp a part is an error; attribute and unit types stay valid.
+    """TC-SRD-042, F-5: `Param[In, Lamp]` with Lamp a part is an error; attribute and unit types stay valid.
 
     Example: one error naming Lamp at the parameter line; the scalar `float` is accepted.
     """

@@ -221,23 +221,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-011:Parent:REQ-WRT-002' from 'REQ-SWR-011' to 'REQ-WRT-002';
         dependency 'REQ-SWR-011:Verified by:TC-SWR-011' from 'REQ-SWR-011' to 'TC-SWR-011';
         requirement def <'REQ-SWR-012'> ReqSwr012 {
-            doc /* When a member name equals a reserved name, the StructureWriter shall report a warning to the Diagnostics. */
+            doc /* When a member name or an action member name equals a reserved name, the StructureWriter shall report a warning to the Diagnostics. */
             attribute '@Title' = "Reserved name warning";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Layout and problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-DGN-004.";
+            attribute 'Rationale' = "REQ-DGN-004. An action member is a parameter, a nested action or a flow of an action definition, at any depth (A-13). Example: `start` as a parameter.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-012";
+            attribute 'Verified by' = "TC-SWR-012, TC-SWR-033";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SWR-012:Parent:REQ-WRT-001' from 'REQ-SWR-012' to 'REQ-WRT-001';
         dependency 'REQ-SWR-012:Verified by:TC-SWR-012' from 'REQ-SWR-012' to 'TC-SWR-012';
+        dependency 'REQ-SWR-012:Verified by:TC-SWR-033' from 'REQ-SWR-012' to 'TC-SWR-033';
         requirement def <'REQ-SWR-013'> ReqSwr013 {
             doc /* The StructureWriter shall write a name in single quotes if it is a SysML keyword, starts with a digit or contains a character other than an ASCII letter, digit or underscore. */
             attribute '@Title' = "Quoted names";
@@ -529,23 +530,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-028:Parent:REQ-WRT-002' from 'REQ-SWR-028' to 'REQ-WRT-002';
         dependency 'REQ-SWR-028:Verified by:TC-SWR-030' from 'REQ-SWR-028' to 'TC-SWR-030';
         requirement def <'REQ-SWR-029'> ReqSwr029 {
-            doc /* If two members of one action (parameters, nested actions or flows), or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
+            doc /* If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
             attribute '@Title' = "Name collisions in actions";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Action layout and problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace. Example: `my_x` and `myX`.";
+            attribute 'Rationale' = "Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.";
             attribute 'Parent' = "REQ-SWR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-031";
+            attribute 'Verified by' = "TC-SWR-031, TC-SWR-032";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior";
         }
         dependency 'REQ-SWR-029:Parent:REQ-SWR-015' from 'REQ-SWR-029' to 'REQ-SWR-015';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-031' from 'REQ-SWR-029' to 'TC-SWR-031';
+        dependency 'REQ-SWR-029:Verified by:TC-SWR-032' from 'REQ-SWR-029' to 'TC-SWR-032';
         //| ## Assumptions
         //|
         //| none
@@ -564,7 +566,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-009 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-009 | Draft |
         //| | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
         //| | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
-        //| | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012 | Draft |
+        //| | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012, TC-SWR-033 | Draft |
         //| | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
         //| | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
         //| | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
@@ -581,6 +583,6 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-026 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-028 | Draft |
         //| | REQ-SWR-027 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-029 | Draft |
         //| | REQ-SWR-028 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-030 | Draft |
-        //| | REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031 | Draft |
+        //| | REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031, TC-SWR-032 | Draft |
     }
 }

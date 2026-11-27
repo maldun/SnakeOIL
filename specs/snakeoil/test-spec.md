@@ -187,6 +187,7 @@
 | TC-SRD-039 | REQ-SRD-039 | unit | 1 | nested classes `E(Part)`, `F(Action, Part)` and `G(Action, metaclass=type)` in an action class | one error each, naming the class at its line | exact (stage 1) |
 | TC-SRD-040 | REQ-SRD-040 | unit | 1 | `flow(A.B.p, C.q)` in an action class at line 15 | one error at line 15 | exact (stage 1) |
 | TC-SRD-041 | REQ-SRD-041 | unit | 1 | module-level classes `X(Action, Part)` and `Y(Action, metaclass=type)` | one error each, naming the class at its line; no action definition is read | exact (stage 1) |
+| TC-SRD-042 | REQ-SRD-031 | unit | 1 | `lamp: Param[In, Lamp]` with Lamp a part, and `level: Param[In, float]` | one error naming Lamp at the line; the float parameter is read | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -203,6 +204,8 @@
 | TC-SWR-029 | REQ-SWR-027 | unit | 1 | an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region | the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}` | exact (stage 1) |
 | TC-SWR-030 | REQ-SWR-028 | unit | 1 | a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort | the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context` | exact (stage 1) |
 | TC-SWR-031 | REQ-SWR-029 | unit | 1 | an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse` | one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid | exact (stage 1) |
+| TC-SWR-032 | REQ-SWR-029 | unit | 1 | the usages `glow` (of G) and `act9` (of the action definition `act9`) with the attribute definition `glow` | one error naming `glow` twice at the usage line and one for `act9` | exact (stage 1) |
+| TC-SWR-033 | REQ-SWR-012 | unit | 1 | an action with the parameter `start` and a nested action `self` with the parameter `start` | three warnings at the lines of the three members and no error | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
@@ -1377,6 +1380,12 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is read
 - Then: one error each, naming X at line 3 and Y at line 6; no action definition is read
 
+### TC-SRD-042 – A part is no parameter type
+- Verifies: REQ-SRD-031
+- Given: a part class `Lamp`, an action class with `lamp: Param[In, Lamp]` at line 8 and `level: Param[In, float]`
+- When: it is read
+- Then: one error naming Lamp at line 8, no parameter lamp, and the parameter level of type float
+
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
 - Given: the example `examples/lamp_structure.pyio`
@@ -1478,6 +1487,18 @@ none in slice 1 (no performance bound; HR decision).
 - Given: an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse`
 - When: it is written
 - Then: one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid
+
+### TC-SWR-032 – Action usage against a package definition
+- Verifies: REQ-SWR-029
+- Given: the attribute definition `glow`, the action definition G with the usage `glow` at line 4, and the action definition `act9` with the usage `act9` at line 5
+- When: it is written
+- Then: one error naming the usage and the definition `glow`, and one naming the usage and the definition `act9`, at the usage lines; no text is presented as valid
+
+### TC-SWR-033 – Reserved names of action members
+- Verifies: REQ-SWR-012
+- Given: an action with the parameter `start` at line 2 and the nested action `self` at line 3 with the parameter `start` at line 4
+- When: it is written
+- Then: three warnings, at lines 2, 3 and 4, no error, and the text is still written
 
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006

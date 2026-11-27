@@ -167,7 +167,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Behavior now in the code (fixed with regression tests first, `tests/unit/test_verification_findings_slice5.py`): (F-3) an action usage shares the package namespace with the definitions: a usage named like an attribute, port, part or action definition (or like its own class) is an error naming both, like a collision of definitions (REQ-SWR-029); (F-4) member names of an action (parameters, nested actions, flows) that equal a reserved name give the warning of REQ-SWR-012, as for part members; (F-5) a parameter type must be an attribute definition, a unit type or a scalar (`int`, `float`, `bool`, `str`); a part class as type is an error naming the class (REQ-SRD-031).
 - Proposed wording (not yet applied; the requirement files are approved): REQ-SWR-029 add "or an action usage and a definition of the package"; REQ-SWR-012 add "or an action member"; REQ-SRD-031 add "T is an attribute definition, a unit type or a scalar type; a part is an error".
 - Kind: amendment (wording, behavior of the code defined first, as A-11)
-- Status: approved (2026-11-28), code applied; the wording is not yet in the requirement files
+- Status: approved and applied (2026-11-28): code, wording in REQ-SWR-012, REQ-SWR-029 and REQ-SRD-031, scenarios TC-SWR-032, TC-SWR-033 and TC-SRD-042 in `test-spec.md`, mirrors regenerated. The Status lines of the three requirements were not touched; the review log shows them as changed since review
 - Approved by: maldun, 2026-11-28
 
 ## Stop conditions hit

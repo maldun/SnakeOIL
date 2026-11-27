@@ -162,15 +162,15 @@
 ### REQ-SWR-012 – Reserved name warning
 - Level: low   Subject: StructureWriter
 - Group: Layout and problems
-- Text: When a member name equals a reserved name, the StructureWriter shall report a warning to the Diagnostics.
-- Rationale: REQ-DGN-004.
+- Text: When a member name or an action member name equals a reserved name, the StructureWriter shall report a warning to the Diagnostics.
+- Rationale: REQ-DGN-004. An action member is a parameter, a nested action or a flow of an action definition, at any depth (A-13). Example: `start` as a parameter.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-012
+- Verified by: TC-SWR-012, TC-SWR-033
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior
 
 ### REQ-SWR-013 – Quoted names
 - Level: low   Subject: StructureWriter
@@ -384,15 +384,15 @@
 ### REQ-SWR-029 – Name collisions in actions
 - Level: low   Subject: StructureWriter
 - Group: Action layout and problems
-- Text: If two members of one action (parameters, nested actions or flows), or two action usages, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
-- Rationale: Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace. Example: `my_x` and `myX`.
+- Text: If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
+- Rationale: Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.
 - Parent: REQ-SWR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-031
+- Verified by: TC-SWR-031, TC-SWR-032
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior
 
 ## Assumptions
 
@@ -412,7 +412,7 @@ none
 | REQ-SWR-009 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-009 | Draft |
 | REQ-SWR-010 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-010 | Draft |
 | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
-| REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012 | Draft |
+| REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012, TC-SWR-033 | Draft |
 | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
 | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
 | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
@@ -429,4 +429,4 @@ none
 | REQ-SWR-026 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-028 | Draft |
 | REQ-SWR-027 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-029 | Draft |
 | REQ-SWR-028 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-030 | Draft |
-| REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031 | Draft |
+| REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031, TC-SWR-032 | Draft |
