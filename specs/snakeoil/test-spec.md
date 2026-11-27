@@ -1404,6 +1404,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-SRD-045 – A flow end must come before the flow
 - Verifies: REQ-SRD-032 (wording proposed in A-14)
+- Note: SysML allows the forward reference; the error is the Python rule that a name is defined before it is used (decision of maldun, 2026-11-28)
 - Given: an action class with the nested action B, then `late = flow(C.p, B.p)` at line 8, then the nested action C
 - When: it is read
 - Then: one error naming C at line 8 and no flow is read

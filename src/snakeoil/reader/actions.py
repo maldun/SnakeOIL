@@ -210,7 +210,7 @@ class ActionReader:
             self.host.problem(
                 statement,
                 action,
-                f"'{action}' is no nested action before the flow '{flow}'",
+                f"'{action}' is no nested action before the flow '{flow}' (define it first, as Python needs)",
             )
             return None
         if any(
