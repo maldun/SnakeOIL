@@ -4077,6 +4077,46 @@ package Spec_snakeoil {
             attribute 'c6' = "one error naming Lamp at the line; the float parameter is read";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-043'> TcSrd043 {
+            // style: row
+            attribute 'c1' = "TC-SRD-043";
+            attribute 'c2' = "REQ-SRD-031 (A-14)";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`p: Param[In, Cmd] = 3` and `q: In` in an action class";
+            attribute 'c6' = "one error naming p at its line; only q is read";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-044'> TcSrd044 {
+            // style: row
+            attribute 'c1' = "TC-SRD-044";
+            attribute 'c2' = "REQ-SRD-038 (A-14)";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`bad = flow(A, B)` with two nested actions";
+            attribute 'c6' = "one error naming bad at its line, not one per end";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-045'> TcSrd045 {
+            // style: row
+            attribute 'c1' = "TC-SRD-045";
+            attribute 'c2' = "REQ-SRD-032 (A-14)";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`late = flow(C.p, B.p)` where C is defined after the flow";
+            attribute 'c6' = "one error naming C at the line of the flow; no flow is read";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-046'> TcSrd046 {
+            // style: row
+            attribute 'c1' = "TC-SRD-046";
+            attribute 'c2' = "REQ-SRD-004 (A-15)";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the part members `q: float`, `t: Celsius` (unit type), `g: Glow` (attribute definition), `lamp: Lamp` (part) and `r: attribute[float]`";
+            attribute 'c6' = "one error each for q, t and g naming the member, at its line; lamp and r are read";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RDR-011'> TcRdr011 {
             // style: row
             attribute 'c1' = "TC-RDR-011";
@@ -6189,6 +6229,43 @@ package Spec_snakeoil {
             attribute 'Then' = "one error naming Lamp at line 8, no parameter lamp, and the parameter level of type float";
             // derived
             objective { verify 'REQ-SRD-031'; }
+        }
+        verification def <'TC-SRD-043#scenario'> TcSrd043Scenario {
+            attribute '@Title' = "A default on an action parameter is an error";
+            attribute 'Verifies' = "REQ-SRD-031 (A-14)";
+            attribute 'Given' = "an action class with `p: Param[In, Cmd] = 3` at line 8 and `q: In`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming p at line 8; the parameter q is read and p is not";
+            // derived
+            objective { verify 'REQ-SRD-031'; verify 'A-14'; }
+        }
+        verification def <'TC-SRD-044#scenario'> TcSrd044Scenario {
+            attribute '@Title' = "A malformed flow end is reported once";
+            attribute 'Verifies' = "REQ-SRD-038 (A-14)";
+            attribute 'Given' = "an action class with the nested actions A and B and `bad = flow(A, B)` at line 11";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming bad at line 11 (not one error per end) and no flow is read";
+            // derived
+            objective { verify 'REQ-SRD-038'; verify 'A-14'; }
+        }
+        verification def <'TC-SRD-045#scenario'> TcSrd045Scenario {
+            attribute '@Title' = "A flow end must come before the flow";
+            attribute 'Verifies' = "REQ-SRD-032 (A-14)";
+            attribute 'Note' = "SysML allows the forward reference; the error is the Python rule that a name is defined before it is used (decision of maldun, 2026-11-28)";
+            attribute 'Given' = "an action class with the nested action B, then `late = flow(C.p, B.p)` at line 8, then the nested action C";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming C at line 8 and no flow is read";
+            // derived
+            objective { verify 'REQ-SRD-032'; verify 'A-14'; }
+        }
+        verification def <'TC-SRD-046#scenario'> TcSrd046Scenario {
+            attribute '@Title' = "A member typed by a scalar, unit type or attribute definition is an error";
+            attribute 'Verifies' = "REQ-SRD-004 (A-15)";
+            attribute 'Given' = "a part class with the members `q: float` at line 15, `t: Celsius` at line 16, `g: Glow` at line 17, `lamp: Lamp` and `r: attribute[float]`, where Celsius is a unit type, Glow an attribute definition and Lamp a part class";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each for q, t and g naming the member, at its line; lamp and r are read";
+            // derived
+            objective { verify 'REQ-SRD-004'; verify 'A-15'; }
         }
         verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
             attribute '@Title' = "The lamp example is read as a whole";

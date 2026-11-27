@@ -1391,7 +1391,7 @@ none in slice 1 (no performance bound; HR decision).
 - Then: one error naming Lamp at line 8, no parameter lamp, and the parameter level of type float
 
 ### TC-SRD-043 – A default on an action parameter is an error
-- Verifies: REQ-SRD-031 (wording proposed in A-14)
+- Verifies: REQ-SRD-031 (A-14)
 - Given: an action class with `p: Param[In, Cmd] = 3` at line 8 and `q: In`
 - When: it is read
 - Then: one error naming p at line 8; the parameter q is read and p is not
@@ -1403,14 +1403,14 @@ none in slice 1 (no performance bound; HR decision).
 - Then: one error naming bad at line 11 (not one error per end) and no flow is read
 
 ### TC-SRD-045 – A flow end must come before the flow
-- Verifies: REQ-SRD-032 (wording proposed in A-14)
+- Verifies: REQ-SRD-032 (A-14)
 - Note: SysML allows the forward reference; the error is the Python rule that a name is defined before it is used (decision of maldun, 2026-11-28)
 - Given: an action class with the nested action B, then `late = flow(C.p, B.p)` at line 8, then the nested action C
 - When: it is read
 - Then: one error naming C at line 8 and no flow is read
 
 ### TC-SRD-046 – A member typed by a scalar, unit type or attribute definition is an error
-- Verifies: REQ-SRD-004 (wording proposed in A-15)
+- Verifies: REQ-SRD-004 (A-15)
 - Given: a part class with the members `q: float` at line 15, `t: Celsius` at line 16, `g: Glow` at line 17, `lamp: Lamp` and `r: attribute[float]`, where Celsius is a unit type, Glow an attribute definition and Lamp a part class
 - When: it is read
 - Then: one error each for q, t and g naming the member, at its line; lamp and r are read

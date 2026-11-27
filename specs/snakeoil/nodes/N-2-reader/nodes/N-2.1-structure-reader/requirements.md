@@ -56,15 +56,15 @@
 ### REQ-SRD-004 – Part usages
 - Level: low   Subject: StructureReader
 - Group: Reading
-- Text: The StructureReader shall read each member annotated with a part class of the model as a part usage.
-- Rationale: Example: `sensor: Sensor` in Thermostat.
+- Text: The StructureReader shall read each member annotated with a part class of the model as a part usage, and shall report an error naming the member if a member is annotated with another type of the model (a scalar, a unit type or an attribute definition).
+- Rationale: Example: `sensor: Sensor` in Thermostat. `q: float` is an error: SysML types a part by a part definition, the attribute form is `attribute[float]` (A-15; the pilot rejected `part q : Real`).
 - Parent: REQ-RDR-002
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-004
+- Verified by: TC-SRD-004, TC-SRD-046
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; A-15 approved 2026-11-28 (maldun), wording follows the implemented behavior
 
 ### REQ-SRD-005 – Declarative ports
 - Level: low   Subject: StructureReader
@@ -407,28 +407,28 @@
 ### REQ-SRD-031 – Action parameters
 - Level: low   Subject: StructureReader
 - Group: Action reading
-- Text: The StructureReader shall read a member annotated Param[D, T] as a parameter with direction D and type T, and a member annotated In or Out alone as a parameter of that direction without a type.
-- Rationale: Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition, a unit type or a scalar type of the model; a part as T is an error naming it (A-13).
+- Text: The StructureReader shall read a member annotated Param[D, T] as a parameter with direction D and type T, and a member annotated In or Out alone as a parameter of that direction without a type, and shall report an error naming the parameter if a parameter has a default value.
+- Rationale: Example: `light: Param[Out, Light]` has type Light; `on_off_cmd: In` has no type. T is an attribute definition, a unit type or a scalar type of the model; a part as T is an error naming it (A-13). A default value on a parameter is an error, as on the feature of a port definition (REQ-SRD-028; A-14).
 - Parent: REQ-RDR-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-031, TC-SRD-042
+- Verified by: TC-SRD-031, TC-SRD-042, TC-SRD-043
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-14 approved 2026-11-28 (maldun)
 
 ### REQ-SRD-032 – Succession flows
 - Level: low   Subject: StructureReader
 - Group: Action reading
-- Text: The StructureReader shall read the assignment of flow(A.p, B.q) in an action class as a succession flow with its name, its two ends and its line.
-- Rationale: An end is a nested action and one of its parameters. Example: ends SendOnOffCmd/on_off_cmd and ProduceDirectedLight/on_off_cmd.
+- Text: The StructureReader shall read the assignment of flow(A.p, B.q) in an action class as a succession flow with its name, its two ends and its line, and shall report an error with the line of the flow if an end does not name a parameter of a nested action that is defined before the flow in the class body.
+- Rationale: An end is a nested action and one of its parameters. SysML allows a forward reference (the OMG Flashlight example writes the flows before the nested actions); the rule is the Python rule that a name is defined before it is used, so that the model passes mypy and ruff (OC-2), as for the ends of `connect` (REQ-SRD-020; A-14, decision of maldun 2026-11-28). Example: ends SendOnOffCmd/on_off_cmd and ProduceDirectedLight/on_off_cmd.
 - Parent: REQ-RDR-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-032
+- Verified by: TC-SRD-032, TC-SRD-045
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-14 approved 2026-11-28 (maldun), wording follows the implemented behavior
 
 ### REQ-SRD-033 – Action usage statements
 - Level: low   Subject: StructureReader
@@ -498,15 +498,15 @@
 ### REQ-SRD-038 – Malformed action statement
 - Level: low   Subject: StructureReader
 - Group: Action problems
-- Text: If a flow, perform or action usage statement has a wrong number or kind of arguments, then the StructureReader shall report an error with its line and read nothing from it.
+- Text: If a flow, perform or action usage statement has a wrong number or kind of arguments, then the StructureReader shall report one error with its line and read nothing from it.
 - Rationale: Example: `flow(SendOnOffCmd.on_off_cmd)` with one end, a perform without an action, `x = IlluminateRegion(1)`.
 - Parent: REQ-RDR-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-038
+- Verified by: TC-SRD-038, TC-SRD-044
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-14 approved 2026-11-28 (maldun): one error per statement
 
 ### REQ-SRD-039 – Nested class that is no action
 - Level: low   Subject: StructureReader
@@ -557,7 +557,7 @@ none
 | REQ-SRD-001 | low | REQ-RDR-001 | StructureReader | – | – | TC-SRD-001 | Draft |
 | REQ-SRD-002 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-002 | Draft |
 | REQ-SRD-003 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-003 | Draft |
-| REQ-SRD-004 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-004 | Draft |
+| REQ-SRD-004 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-004, TC-SRD-046 | Draft |
 | REQ-SRD-005 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-005 | Draft |
 | REQ-SRD-006 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-006 | Draft |
 | REQ-SRD-007 | low | REQ-RDR-002 | StructureReader | – | – | TC-SRD-007 | Draft |
@@ -584,14 +584,14 @@ none
 | REQ-SRD-028 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-029 | Draft |
 | REQ-SRD-029 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
 | REQ-SRD-030 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-030 | Draft |
-| REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031, TC-SRD-042 | Draft |
-| REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032 | Draft |
+| REQ-SRD-031 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-031, TC-SRD-042, TC-SRD-043 | Draft |
+| REQ-SRD-032 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-032, TC-SRD-045 | Draft |
 | REQ-SRD-033 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-033 | Draft |
 | REQ-SRD-034 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-034 | Draft |
 | REQ-SRD-035 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-035 | Draft |
 | REQ-SRD-036 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-036 | Draft |
 | REQ-SRD-037 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-037 | Draft |
-| REQ-SRD-038 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-038 | Draft |
+| REQ-SRD-038 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-038, TC-SRD-044 | Draft |
 | REQ-SRD-039 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-039 | Draft |
 | REQ-SRD-040 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-040 | Draft |
 | REQ-SRD-041 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-041 | Draft |
