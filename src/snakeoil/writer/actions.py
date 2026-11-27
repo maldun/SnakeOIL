@@ -73,7 +73,7 @@ def action_block(definition: ActionDef, usages: list[ActionUsage]) -> list[str]:
 
 
 def perform_lines(perform: Perform, pad: str) -> list[str]:
-    usage = quote(lower_camel(perform.usage))
+    usage = quote(action_usage_name(perform.usage))
     target = f"{usage}.{quote(action_usage_name(perform.action))}"
     if not perform.bindings:
         return [f"{pad}perform {target};"]
@@ -87,4 +87,5 @@ def perform_lines(perform: Perform, pad: str) -> list[str]:
 
 
 def interface_perform_line(perform: tuple[str, str], pad: str) -> str:
-    return f"{pad}perform {quote(lower_camel(perform[0]))}.{quote(lower_camel(perform[1]))};"
+    usage = quote(action_usage_name(perform[0]))
+    return f"{pad}perform {usage}.{quote(lower_camel(perform[1]))};"

@@ -60,6 +60,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 4 verification F-3: no reserved-name warning for members of nested parts | after T-23 | test_f3 |
 | Slice 4 verification F-7: `a, b = connect(...)` dropped silently, `snakeoil.connect(...)` gave a misleading message, class keywords of a nested part ignored, a nested requirement class got two errors, a default on a port definition feature ignored | after T-23 | test_f7a to test_f7e |
 | Slice 4 verification F-8: two interfaces of one name were not told apart in the collision message | after T-23 | test_f8 |
+| F-1, F-2 (slice 5 verification) | fix after T-28 | tests/unit/test_verification_findings_slice5.py (4 cases, written first and seen red): F-1 an action usage name was declared lower-cased but performed as written (`Region`, `Illuminate_Region`): the pilot rejected valid output; F-2 a repeated binding keyword in `perform` and a second `perform=` in `connect` are now errors |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)

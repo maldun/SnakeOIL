@@ -242,6 +242,12 @@ class ActionReader:
                 "perform needs one action, usage.Action, and keyword bindings",
             )
             return None
+        names = [k.arg for k in call.keywords]
+        repeated = [n for n in names if names.count(n) > 1]
+        if repeated:
+            message = f"the binding '{repeated[0]}' is given twice"
+            self.host.problem(statement, str(repeated[0]), message)
+            return None
         found = self.resolve(statement, call.args[0], "perform")
         if found is None:
             return None

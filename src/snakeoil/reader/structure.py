@@ -356,6 +356,11 @@ class _Reader:
         if len(call.args) != 2 or len(performs) != len(call.keywords):
             self.problem(statement, name, f"connect of '{name}' needs two ports")
             return None
+        if len(performs) > 1:
+            self.problem(
+                statement, name, f"connect of '{name}' has several perform keywords"
+            )
+            return None
         perform = None
         if performs:
             perform = self.actions.interface_perform(statement, performs[0])
