@@ -39,4 +39,14 @@ The declaration of PRT-09 is staged (`prototype-tests-prt09.yaml` in the scratch
 | PRT-10 the Python forms of the actions pass strict mypy and ruff | pass | copy of `examples/lamp_actions.pyio`: `mypy --strict`: no issues; `ruff check`: all checks passed (with `# noqa: F821` on the bindings, D-8) |
 | PRT-11 reader and writer give the golden text for the action look-alike | pass | `translate examples/lamp_actions.pyio \| cmp - tests/helpers/golden/lamp_actions.sysml`: identical |
 
-The declaration of PRT-01..08, 10 and 11 is a reconstruction proposed in `proposed-prototype-tests-prt01-08.yaml` (the original was never installed). PRT-01..06 were not re-run today; their fingerprints are stale because requirements changed since 2026-11-19.
+The declaration of PRT-01..08, 10 and 11 is a reconstruction proposed in `proposed-prototype-tests-prt01-08.yaml` (the original was never installed). 
+
+### Re-run of the stale tests PRT-01 to PRT-04 and PRT-06 (2026-11-27)
+
+| Test | Result | Evidence |
+|---|---|---|
+| PRT-01 | pass | pilot check of the pinned Flashlight example from `third_party/`: ACCEPTED; a broken file (`attribute x : ;` at line 2): REJECTED, `ERROR line 2 column 17: no viable alternative at input ';'`, exit 1. **`refcheck fetch` was not repeated**: it timed out (`urlopen error [Errno 110]`, existing files unchanged); the example and pilot were already present |
+| PRT-02 | pass | `translate examples/thermostat.pyio` exit 0 (two prose warnings), second run `cmp` identical, `refcheck check`: ACCEPTED |
+| PRT-03 | pass | `./dev test`: 423 passed, 12 deselected; `./dev lint`: all checks passed; `./dev types`: no issues in 27 source files |
+| PRT-04 | pass | `pytest -q tests/acceptance/reader tests/unit`: 143 passed |
+| PRT-06 | pass | a model with `while True:` in a part (line 5) and `attribute[Missing]` (line 7): both reported with file, line, column and name, exit 1, no output file. The command is manual (no fixture file is kept) |
