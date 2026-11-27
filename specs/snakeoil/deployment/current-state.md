@@ -1,9 +1,9 @@
-# Current-state deployment: SnakeOIL (slices 1 to 4)
+# Current-state deployment: SnakeOIL (slices 1 to 5)
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **State:** branch `goal/mvp`, slices 1 to 4 implemented (T-01 to T-23) and amendments A-01 to A-10; slices 1 and 2 verified independently, slices 3 and 4 not yet
-- **Date:** 2026-11-24
+- **State:** branch `goal/mvp`, slices 1 to 5 implemented (T-01 to T-28) and amendments A-01 to A-12; slices 1 to 4 verified independently, slice 5 verified with findings (`verification-report-slice5.md`, verified commit 6697b96; F-1 to F-5 fixed after it, F-6 and F-8 open for the owner)
+- **Date:** 2026-11-28
 
 ## Try it
 ```bash

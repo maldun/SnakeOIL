@@ -9,6 +9,7 @@ from snakeoil.model import (
     ActionFlow,
     ActionParam,
     ActionUsage,
+    AttributeType,
     Interface,
     NestedAction,
     NestedPart,
@@ -177,3 +178,82 @@ def test_f2_a_second_perform_keyword_in_connect_is_an_error() -> None:
     assert [p.kind for p in diagnostics.problems] == ["error"]
     interfaces = [m for m in model.parts[0].members if isinstance(m, Interface)]
     assert [i.perform for i in interfaces if i.perform] == []
+
+
+def test_f3_an_action_usage_against_a_package_definition_is_an_error() -> None:
+    """F-3: the usage `glow` and the attribute definition `glow` share the package namespace.
+
+    Example: one error naming both; a usage named like its own class (`act9 = act9()`) too.
+    """
+    # Given a usage with the name of an attribute definition and one with the name of its class
+    model = StructureModel(
+        "m",
+        attribute_types=[AttributeType("glow", 1)],
+        action_defs=[ActionDef("G", 2, []), ActionDef("act9", 3, [])],
+        action_usages=[ActionUsage("glow", "G", 4), ActionUsage("act9", "act9", 5)],
+    )
+
+    # When it is written
+    diagnostics = Diagnostics()
+    write_structure(model, diagnostics)
+
+    # Then each clash is one error naming both source names
+    errors = [p for p in diagnostics.problems if p.kind == "error"]
+    assert len(errors) == 2
+    assert sorted(p.line for p in errors) == [4, 5]
+
+
+def test_f4_reserved_names_of_action_members_give_warnings() -> None:
+    """F-4: `start` as a parameter and `self` as a nested action warn, like part members.
+
+    Example: two warnings, one per name, at their lines.
+    """
+    # Given an action with reserved member names
+    model = StructureModel(
+        "m",
+        action_defs=[
+            ActionDef(
+                "A",
+                1,
+                [
+                    ActionParam("start", "in", None, 2),
+                    NestedAction("self", 3, [ActionParam("start", "out", None, 4)]),
+                ],
+            )
+        ],
+    )
+
+    # When it is written
+    diagnostics = Diagnostics()
+    write_structure(model, diagnostics)
+
+    # Then there is a warning for each reserved name and no error
+    problems = diagnostics.problems
+    assert [p.kind for p in problems] == ["warning"] * 3
+    assert sorted(p.line for p in problems) == [2, 3, 4]
+
+
+def test_f5_a_part_class_is_no_parameter_type() -> None:
+    """F-5: `Param[In, Lamp]` with Lamp a part is an error; attribute and unit types stay valid.
+
+    Example: one error naming Lamp at the parameter line; the scalar `float` is accepted.
+    """
+    # Given an action with a part-typed and a float-typed parameter
+    source = (
+        "from snakeoil import Action, In, Param, Part\n\n\n"
+        "class Lamp(Part): ...\n\n\n"
+        "class A(Action):\n"
+        "    lamp: Param[In, Lamp]\n"
+        "    level: Param[In, float]\n"
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+
+    # Then the part type is an error and the float parameter is read
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "Lamp", 8)
+    ]
+    params = [m for m in model.action_defs[0].members if isinstance(m, ActionParam)]
+    assert [p.name for p in params] == ["level"]

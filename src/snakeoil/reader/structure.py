@@ -108,6 +108,7 @@ class _Reader:
         part_names = {
             c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
         }
+        self.actions.part_names = part_names
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
         self.known |= (

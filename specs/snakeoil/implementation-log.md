@@ -61,6 +61,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 4 verification F-7: `a, b = connect(...)` dropped silently, `snakeoil.connect(...)` gave a misleading message, class keywords of a nested part ignored, a nested requirement class got two errors, a default on a port definition feature ignored | after T-23 | test_f7a to test_f7e |
 | Slice 4 verification F-8: two interfaces of one name were not told apart in the collision message | after T-23 | test_f8 |
 | F-1, F-2 (slice 5 verification) | fix after T-28 | tests/unit/test_verification_findings_slice5.py (4 cases, written first and seen red): F-1 an action usage name was declared lower-cased but performed as written (`Region`, `Illuminate_Region`): the pilot rejected valid output; F-2 a repeated binding keyword in `perform` and a second `perform=` in `connect` are now errors |
+| F-3, F-4, F-5, F-7 (slice 5 verification) | fix after T-28 | tests/unit/test_verification_findings_slice5.py (3 more cases, written first and seen red): usage against package definitions is an error, reserved names of action members warn, a part class is no parameter type; F-7: current-state, prototype/status and handover updated. Wording: A-13 (proposed) |
 
 ## Plan amendments
 ### A-01: fake tools need a shebang that works with a PATH holding only the fakes (TC-ENV-005, TC-ENV-006, TC-ENV-007, TR-ENV-001)
@@ -160,6 +161,14 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Kind: amendment (test expectation, contract version)
 - Status: approved and applied (2026-11-27)
 - Approved by: maldun, 2026-11-27
+
+### A-13: wording for the slice 5 verification findings F-3, F-4, F-5 (REQ-SWR-029, REQ-SWR-012, REQ-SRD-031)
+- Found in: slice 5 verification (`verification-report-slice5.md`, F-3, F-4, F-5)
+- Behavior now in the code (fixed with regression tests first, `tests/unit/test_verification_findings_slice5.py`): (F-3) an action usage shares the package namespace with the definitions: a usage named like an attribute, port, part or action definition (or like its own class) is an error naming both, like a collision of definitions (REQ-SWR-029); (F-4) member names of an action (parameters, nested actions, flows) that equal a reserved name give the warning of REQ-SWR-012, as for part members; (F-5) a parameter type must be an attribute definition, a unit type or a scalar (`int`, `float`, `bool`, `str`); a part class as type is an error naming the class (REQ-SRD-031).
+- Proposed wording (not yet applied; the requirement files are approved): REQ-SWR-029 add "or an action usage and a definition of the package"; REQ-SWR-012 add "or an action member"; REQ-SRD-031 add "T is an attribute definition, a unit type or a scalar type; a part is an error".
+- Kind: amendment (wording, behavior of the code defined first, as A-11)
+- Status: proposed (2026-11-28), code applied
+- Approved by: (pending, maldun)
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |

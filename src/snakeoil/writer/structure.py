@@ -202,6 +202,10 @@ class _Collisions:
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
             + [(p.name, p.name, p.line) for p in self.model.parts]
             + [(d.name, d.name, d.line) for d in self.model.action_defs]
+            + [
+                (action_usage_name(u.name), u.name, u.line)
+                for u in self.model.action_usages
+            ]
             + ports,
             "the package",
         )
@@ -294,6 +298,16 @@ def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -
             check_reserved(member.members, diagnostics, file)
 
 
+def check_reserved_actions(
+    members: list[ActionMember], diagnostics: Diagnostics, file: str
+) -> None:
+    """Warn for member names of an action that the SysML libraries use (F-4)."""
+    for member in members:
+        diagnostics.check_name(member.name, file, member.line, 1)
+        if isinstance(member, NestedAction):
+            check_reserved_actions(member.members, diagnostics, file)
+
+
 def write_structure(
     model: StructureModel,
     diagnostics: Diagnostics,
@@ -311,6 +325,8 @@ def write_structure(
     blocks += [attribute_definition(a.name) for a in model.attribute_types]
     blocks += [declared_port_definition(d) for d in model.port_defs]
     blocks += action_blocks(model)
+    for definition in model.action_defs:
+        check_reserved_actions(definition.members, diagnostics, file)
     for part in model.parts:
         check_reserved(part.members, diagnostics, file)
         blocks += [

@@ -66,6 +66,7 @@ class ActionReader:
     def __init__(self, host: Host, action_names: set[str]) -> None:
         self.host = host
         self.action_names = action_names
+        self.part_names: set[str] = set()
         self.definitions: dict[str, ActionDef] = {}
         self.usages: dict[str, str] = {}  # usage name -> action definition name
         self.port_features: dict[str, set[str]] = {}  # port definition -> features
@@ -150,6 +151,10 @@ class ActionReader:
         ):
             direction, kind = annotation.slice.elts
             if isinstance(direction, ast.Name) and direction.id in ("In", "Out"):
+                if isinstance(kind, ast.Name) and kind.id in self.part_names:
+                    message = f"'{kind.id}' is a part, not an attribute definition or unit type"
+                    self.host.problem(kind, kind.id, message)
+                    return None
                 type_name = self.host.type_name(kind, name)
                 if type_name is not None:
                     return ActionParam(
