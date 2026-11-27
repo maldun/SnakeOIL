@@ -273,6 +273,59 @@ Numbering: the earlier text called state machines "slice 4". After the owner's d
 - Done when: all slice 4 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 4 (owner writes the Flashlight structure in the language, VAL-001)
 
+# Slice 5: Flashlight actions (G-MVP.CORE, OC-1 and OC-2 for Flashlight, second half)
+
+**Requirements:** nodes N-1 (LIB-018..021), N-2 (RDR-012), N-2.1 (SRD-029..041), N-3 (WRT-007), N-3.1 (SWR-022..029) and REQ-SYN-017..022, REQ-STR-016..020, REQ-REF-004 (full Flashlight)   **Status:** Draft
+
+Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus instance for a package-level action, untyped parameters stay untyped, forms `Action`, `Param`, `flow`, `perform`). Scope: only what Flashlight uses; no action bodies, `if`, `loop`, `fork`, no `first`/`then`.
+
+## Deployment and feedback (M51)
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_actions.pyio -o /tmp/lamp_actions.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp_actions.sysml`
+- Feedback slice: **Slice 5 = T-24 to T-28.** Covered: action definitions and usages, parameters, succession flows, performs in parts and interfaces (action half of Flashlight). Not done yet: states (slice 6), the six further OMG examples (G-MVP.CORPUS).
+- Prototype tests: PRT-09 (the pilot accepts def-plus-usage SysML of the whole Flashlight example; spike run 2026-11-25, the expected text of `examples/lamp_actions.pyio` was accepted 2026-11-27; staged for the owner); PRT-10 (the Python forms pass strict mypy and ruff) is the T-24 spike.
+- Order of work: the protected checks of this slice are staged for the owner (`stage/install-slice5.sh` in the session scratchpad: IF-002 v3, red tests, golden file `lamp_actions.sysml`; test requirements TR-SL5-001..003, extension of TC-REF-004); then `plan-baseline-slice5`. The red tests fail until T-24..T-28 are done, because the model types of IF-002 v3 do not exist yet.
+- Deviation D-7 (class plus instance for a package-level action) replaces D-3 when the slice is done (T-28).
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-24 | REQ-LIB-018..021, REQ-SYN-017..022 (forms) | TC-LIB-018..021 | – |
+| T-25 | IF-002 v3 types, REQ-SRD-029..033, 039..041 | TC-SRD-030..033, 039..041, IF-002 v3 checks | T-24 |
+| T-26 | REQ-SRD-034..038, REQ-RDR-012 | TC-SRD-034..038, TC-RDR-012 | T-25 |
+| T-27 | REQ-SWR-022..029, REQ-WRT-007 | TC-SWR-024..031, TC-WRT-007 | T-24 (IF-002 v3 types from T-25) |
+| T-28 | REQ-STR-016..020, REQ-REF-004 (full), deviations | TC-TRN-005, SMOKE-TRN-003 (stage 3), TC-REF-004 (stage 4, skipped without the port) | T-26, T-27 |
+
+## Tasks
+
+### T-24: Names of the vocabulary for actions
+- Implements: REQ-LIB-018 to REQ-LIB-021, the forms of REQ-SYN-017 to REQ-SYN-022
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_actions.pyio (exists)
+- Notes: first a spike with strict mypy and ruff: a bare `In` annotation next to `Param[In, T]`, and a port name used in a `perform` binding before it has a value. If either fails, stop and come back to the owner (alternative in the design sheet: `Param[In]` with a default type parameter).
+- Demonstrator after this task: the action look-alike passes the strict type check and ruff (OC-2).
+
+### T-25: Reading action definitions, parameters, flows and usages
+- Implements: IF-002 v3 types in src/snakeoil/model.py, REQ-SRD-029 to REQ-SRD-033, REQ-SRD-039 to REQ-SRD-041
+- Touches: src/snakeoil/model.py, src/snakeoil/reader/structure.py
+- Demonstrator after this task: `read_model` on the look-alike shows the action tree, the flows and the usage.
+
+### T-26: Reading performs and the action problems
+- Implements: REQ-SRD-034 to REQ-SRD-038, REQ-RDR-012
+- Touches: src/snakeoil/reader/structure.py
+- Demonstrator after this task: the look-alike is read completely, with no problem.
+
+### T-27: Writing the action elements
+- Implements: REQ-SWR-022 to REQ-SWR-029, REQ-WRT-007
+- Touches: src/snakeoil/writer/structure.py, src/snakeoil/writer/names.py (the collision check covers action members and usages)
+- Notes: built against hand-made models (stand-in of IF-002 v3), exact lines as in the scenarios.
+- Demonstrator after this task: the hand-made look-alike model is written equal to the golden file.
+
+### T-28: Translate, Flashlight port, pilot, deviations
+- Implements: REQ-STR-016 to REQ-STR-020, REQ-REF-004 (full Flashlight)
+- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight.pyio` (untracked, written by hand), `docs/deviations.md` (D-7 replaces D-3)
+- Demonstrator after this task: **slice 5 complete**: `translate` turns the whole Flashlight port (structure and actions) into SysML that the real pilot accepts (OC-1).
+- Done when: all slice 5 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
+- Feedback slice: Slice 5 (owner writes the Flashlight actions in the language, VAL-001)
+
 ---
 
 # Amendment: prototype tests replace plausibility ratings (2026-11-19)

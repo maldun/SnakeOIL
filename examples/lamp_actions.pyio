@@ -7,7 +7,20 @@ usage at the top level, performs with a binding in parts and a perform in an
 interface), so that the committed checks can stand in for it.
 """
 
-from snakeoil import Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef, connect, flow, perform
+from snakeoil import (
+    Action,
+    Attribute,
+    Conjugate,
+    In,
+    Out,
+    Param,
+    Part,
+    Port,
+    PortDef,
+    connect,
+    flow,
+    perform,
+)
 
 
 class Request(Attribute):
@@ -19,13 +32,13 @@ class Glow(Attribute):
 
 
 class RequestPort(PortDef):
-    """Presss a request."""
+    """Sends a request."""
 
     request: Port[Out, Request]
 
 
 class GlowPort(PortDef):
-    """Presss light."""
+    """Sends light."""
 
     glow: Port[Out, Glow]
 
@@ -66,5 +79,7 @@ class Room(Part):
         glow_port: Conjugate[GlowPort]
         perform(illuminate.Receive, glow=glow_port.glow)
 
-    person_to_lamp = connect(Person.request_port, Lamp.request_port, perform=illuminate.request_flow)
+    person_to_lamp = connect(
+        Person.request_port, Lamp.request_port, perform=illuminate.request_flow
+    )
     lamp_to_wall = connect(Lamp.glow_port, Wall.glow_port, perform=illuminate.glow_flow)
