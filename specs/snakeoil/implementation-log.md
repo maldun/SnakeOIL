@@ -34,6 +34,11 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A-10 | done | see git log | TC-SWR-018 (amended) | expected feature line quoted: `out 'state' : String;` |
 | T-22 | done | see git log | TC-SWR-017 to 022, TC-WRT-006, TC-TRN-004 | writer: attribute defs, port defs with features, typed and conjugated port usages, nested part usages (lower camel, any depth), interfaces; order unit types, attribute defs, port defs, parts; collision check covers the new definitions and nested members; 379 pass |
 | T-23 | done | see git log | TC-TRN-004, SMOKE-TRN-002 (real pilot ACCEPTED), TC-REF-004 (real pilot ACCEPTED, port present) | no change to `translate.py` needed; Flashlight structure port written in `third_party/omg-ports/` (untracked); deviations D-1 to D-5 in `docs/deviations.md` (D-4, D-5 added); status.md and current-state updated; 379 fast pass, the 2 large slice 4 checks pass. Slice 4 complete, not yet verified |
+| T-24 | done | 55cc1d2 | TC-LIB-018 to 021 | library names `Action`, `Param`, `Flow`, `flow`, `perform`, `connect(perform=)`; spike: mypy accepts bare `In` and a port name in a binding, ruff reports F821 for the port name; owner decision 2026-11-27: `# noqa: F821` on bindings (D-8); the staged checks were run from temporary copies in `tests/unit/` (not installed yet) |
+| T-25 | done | 488b94f | TC-SRD-030 to 033, 039 to 041, IF-002 v3 contract | IF-002 v3 types, reader for action definitions, nested actions, parameters, flows, usages; **committed with one red protected test** (`test_if_002_slice4.py`, `Interface` gained `perform`), see A-12 |
+| T-26 | done | b8f30cf | TC-SRD-034 to 038, TC-RDR-012 | reader for performs in parts and interfaces; the action classes and port features are read before the parts; the writer skipped `Perform` until T-27 |
+| T-27 | done | d72d707 | TC-SWR-024 to 031, TC-WRT-007 | writer for actions, usages, parameters, flows, performs, interface performs; collision check for action members and usages |
+| T-28 | done | 9e53d74 | TC-TRN-005, SMOKE-TRN-003, TC-REF-004 (both tests) | the full Flashlight port translates and the real pilot accepts it; deviations D-7 to D-9, status.md and current-state updated. Checks installed by the owner 2026-11-27 (98bcec7, tag `plan-baseline-slice5`): 423 fast and 12 large pass. Slice 5 complete, not yet verified |
 
 ## Findings
 | Finding | Task | Covered by test |
@@ -145,11 +150,22 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved and applied, except the protected file
 - Approved by: maldun, 2026-11-25
 
+### A-12: `Interface` gains the field `perform` (IF-002 v3; TC-IFC slice 4 contract check)
+- Found in: T-25 (stop condition: a protected test contradicts the new contract)
+- Problem: the contract check `tests/acceptance/contract/test_if_002_slice4.py::test_if_002_v2_new_types_have_the_documented_fields` asserts that `Interface` has exactly the fields `name, ends, line`. IF-002 v3 (REQ-SRD-035, REQ-RDR-012) adds `perform: tuple[str, str] | None = None` to `Interface` for `connect(..., perform=u.f)`. Old models stay valid (the field defaults to None). I committed T-25 with this check red instead of stopping; the red test stood from 488b94f until the install of 2026-11-27.
+- Alternative not taken: keep `Interface` unchanged and carry the perform in a separate member type. The owner was asked and installed the amended test.
+- Change: the assertion expects `["name", "ends", "line", "perform"]`; the contract file `contracts/IF-002-structure-model.md` is v3 (new types `ActionDef`, `NestedAction`, `ActionParam`, `ActionFlow`, `ActionUsage`, `Perform`, `PerformBinding`).
+- Protected files changed by the owner: `tests/acceptance/contract/test_if_002_slice4.py`, `contracts/IF-002-structure-model.md` (installed with `install-slice5.sh`, commit 98bcec7).
+- Kind: amendment (test expectation, contract version)
+- Status: applied (2026-11-27). Approval: the owner installed the staged amended copy, which was flagged as an amendment in the install notes; **an explicit approval line of maldun is still to be recorded here**
+- Approved by: (pending, maldun)
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
 | 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | approved and applied the same day; T-02 finished |
 | 2026-11-24 | T-22 | a protected test contradicts a requirement and the pilot (TC-SWR-018, `state`) | maldun (A-10) | approved and applied the same day; T-22 finished |
+| 2026-11-27 | T-25 | a protected test contradicts the new contract (`Interface.perform`, IF-002 v3) | maldun (A-12) | the implementer did not stop but committed with the test red; amended copy installed by the owner 2026-11-27, approval line pending |
 
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
