@@ -61,6 +61,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 4 verification F-7: `a, b = connect(...)` dropped silently, `snakeoil.connect(...)` gave a misleading message, class keywords of a nested part ignored, a nested requirement class got two errors, a default on a port definition feature ignored | after T-23 | test_f7a to test_f7e |
 | Slice 4 verification F-8: two interfaces of one name were not told apart in the collision message | after T-23 | test_f8 |
 | F-1, F-2 (slice 5 verification) | fix after T-28 | tests/unit/test_verification_findings_slice5.py (4 cases, written first and seen red): F-1 an action usage name was declared lower-cased but performed as written (`Region`, `Illuminate_Region`): the pilot rejected valid output; F-2 a repeated binding keyword in `perform` and a second `perform=` in `connect` are now errors |
+| O-1 (slice 5 verification): a bare scalar, unit type or attribute definition member is an error | fix after T-28 | tests/unit/test_verification_findings_slice5.py (written first and seen red); wording A-15 (proposed) |
 | F-8 (slice 5 verification): default on a parameter, flow error once | fix after T-28 | tests/unit/test_verification_findings_slice5.py (2 more cases, written first and seen red); wording A-14 (proposed) |
 | F-3, F-4, F-5, F-7 (slice 5 verification) | fix after T-28 | tests/unit/test_verification_findings_slice5.py (3 more cases, written first and seen red): usage against package definitions is an error, reserved names of action members warn, a part class is no parameter type; F-7: current-state, prototype/status and handover updated. Wording: A-13 (approved 2026-11-28) |
 
@@ -178,6 +179,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Order of problems: the reader reads action classes and port definitions before the parts, so their problems come before those of parts and not in source order (REQ-DGN-004 / REQ-DIA-004 say nothing about the order across kinds of definition).
 - Proposed wording (not yet applied): REQ-SRD-031 add "A default value on a parameter is an error naming the parameter."; REQ-SRD-032 add "An end names a parameter of a nested action that comes before the flow; otherwise the StructureReader shall report an error with the line of the flow."
 - Kind: amendment (wording, behavior of the code defined first, as A-11 and A-13)
+- Status: proposed (2026-11-28), code applied
+- Approved by: (pending, maldun)
+
+### A-15: a member typed by a scalar, unit type or attribute definition is an error (REQ-SRD-004, REQ-SRD-009; O-1 of the slice 5 verification)
+- Found in: slice 5 verification (`verification-report-slice5.md`, O-1); the defect dates from slice 2 (reproduced at `dee988b`)
+- Problem: a member such as `q: float`, `t: Celsius` (unit type) or `g: Glow` (attribute definition) was read as a part usage and written `part q : Real;`; the real pilot rejects it ("An occurrence, item or part must be typed by occurrence definitions") although `translate` exited 0.
+- Decided in the code (regression test first, `tests/unit/test_verification_findings_slice5.py::test_o1_a_bare_scalar_member_is_an_error`): only a part class of the model gives a part usage; any other known type is an error naming the member and the type and saying to write `attribute[T]`. The examples and both Flashlight ports still translate without a problem.
+- Proposed wording (not yet applied): REQ-SRD-004 add "A member annotated with another type of the model, a scalar, a unit type or an attribute definition, is an error naming the member."
+- Kind: amendment (wording, behavior of the code defined first, as A-11, A-13)
 - Status: proposed (2026-11-28), code applied
 - Approved by: (pending, maldun)
 

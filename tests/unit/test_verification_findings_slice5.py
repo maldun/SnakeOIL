@@ -314,3 +314,37 @@ def test_f8_a_default_on_a_parameter_is_an_error() -> None:
     ]
     params = [m for m in model.action_defs[0].members if isinstance(m, ActionParam)]
     assert [p.name for p in params] == ["q"]
+
+
+@pytest.mark.req("REQ-SRD-004")
+def test_o1_a_bare_scalar_member_is_an_error() -> None:
+    """O-1: `q: float`, `t: Celsius` (unit type) and `g: Glow` (attribute definition) in a part are errors.
+
+    Example: one error each naming the member; `lamp: Lamp` and `r: attribute[float]` stay valid.
+    """
+    # Given a part with bare scalar, unit type and attribute definition members and valid ones
+    source = (
+        "from snakeoil import Attribute, Part, attribute\n\n\n"
+        "class Celsius(float):\n    pass\n\n\n"
+        "class Glow(Attribute): ...\n\n\n"
+        "class Lamp(Part): ...\n\n\n"
+        "class Room(Part):\n"
+        "    q: float\n"
+        "    t: Celsius\n"
+        "    g: Glow\n"
+        "    lamp: Lamp\n"
+        "    r: attribute[float]\n"
+    )
+
+    # When it is read
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+
+    # Then each bare member is an error and the valid members are read
+    assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
+        ("error", "q", 15),
+        ("error", "t", 16),
+        ("error", "g", 17),
+    ]
+    room = next(p for p in model.parts if p.name == "Room")
+    assert [m.name for m in room.members if hasattr(m, "name")] == ["lamp", "r"]

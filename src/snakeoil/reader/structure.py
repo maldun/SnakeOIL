@@ -88,6 +88,7 @@ class _Reader:
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
+        self.part_names: set[str] = set()
         self.actions = ActionReader(self, set())
 
     def problem(
@@ -109,6 +110,7 @@ class _Reader:
             c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
         }
         self.actions.part_names = part_names
+        self.part_names = part_names
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
         self.known |= (
@@ -460,6 +462,10 @@ class _Reader:
             return PortUsage(name, annotation.id, False, statement.lineno)
         type_name = self.type_name(annotation, name)
         if type_name is None:
+            return None
+        if type_name not in self.part_names:
+            message = f"member '{name}' has the type '{type_name}', which is no part: write attribute[{type_name}]"
+            self.problem(statement, name, message)
             return None
         return PartUsage(name, type_name, statement.lineno)
 
