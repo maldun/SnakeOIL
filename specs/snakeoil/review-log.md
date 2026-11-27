@@ -387,3 +387,35 @@
 | group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems | group | 64d0de23750a | maldun | 2026-11-27 | approved | batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
 | REQ-SWR-028 | requirement | 76c4ae21c376 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
 | REQ-SWR-029 | requirement | 338b9b471f1c | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| TC-LIB-018 | check | 47a9870f2940 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-019 | check | ed7fc4df3119 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-020 | check | 775972735e79 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-021 | check | 3c1d2ba245d4 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-030 | check | d369f1994cbd | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-031 | check | b92a17dd1a08 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-032 | check | 7af7fad27f8c | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-033 | check | 4ccb34190bc1 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-034 | check | 2b39a9afbbf7 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-035 | check | 4bbe7e4de264 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-036 | check | 56c747d12815 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-037 | check | 72ec4aca7ee8 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-038 | check | 5f2a85b6d207 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-039 | check | f4afe3d46624 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-040 | check | f7c182842e8f | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-041 | check | 7513e5dce996 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-RDR-012 | check | 644b02645774 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-024 | check | 900a181e9db9 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-025 | check | c71d2fac57c9 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-026 | check | 6fbbcd434d94 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-027 | check | 4fad41eaa540 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-028 | check | 0e388854334c | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-029 | check | 26ff84e84162 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-030 | check | e2698adf482b | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-031 | check | 61be0b5b9f8e | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-WRT-007 | check | c1e6fede75f8 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-TRN-005 | check | 18fae14560e4 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| SMOKE-TRN-003 | check | 5bd7736186e2 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-REF-004 | check | c8a92fe8bc45 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-001 | test requirement | 4079d052311e | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-002 | test requirement | 72189db36604 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-003 | test requirement | b380c1e14846 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
