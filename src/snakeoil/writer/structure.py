@@ -16,6 +16,7 @@ from snakeoil.model import (
     NestedPart,
     PartDef,
     PartUsage,
+    Perform,
     PortDecl,
     PortDefinition,
     PortUsage,
@@ -82,6 +83,8 @@ def usage_name(name: str) -> str:
 
 
 def member_name(member: Member) -> str:
+    if isinstance(member, Perform):
+        return ""  # a perform has no name
     return (
         usage_name(member.name)
         if isinstance(member, NestedPart)
@@ -104,6 +107,8 @@ def declared_port_definition(definition: PortDefinition) -> list[str]:
 
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
+    if isinstance(member, Perform):
+        return []  # written in T-27
     pad = INDENT * depth
     name = quote(lower_camel(member.name))
     if isinstance(member, NestedPart):
@@ -219,13 +224,15 @@ class _Collisions:
 def source_label(owner: str, member: Member) -> str:
     """How a member is named in a collision message; interfaces say so."""
     suffix = " (interface)" if isinstance(member, Interface) else ""
-    return f"{owner}.{member.name}{suffix}"
+    name = "perform" if isinstance(member, Perform) else member.name
+    return f"{owner}.{name}{suffix}"
 
 
 def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -> None:
     """Warn for member names the SysML libraries use, also in nested parts (REQ-SWR-012)."""
     for member in members:
-        diagnostics.check_name(member.name, file, member.line, 1)
+        if not isinstance(member, Perform):
+            diagnostics.check_name(member.name, file, member.line, 1)
         if isinstance(member, NestedPart):
             check_reserved(member.members, diagnostics, file)
 

@@ -180,6 +180,7 @@ Member = (
     | PortUsage
     | NestedPart
     | Interface
+    | Perform
 )
 
 

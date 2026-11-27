@@ -113,8 +113,11 @@ class _Reader:
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         )
+        self.prepare_actions(classes, model)
         for node in classes:
             kind = self.classify(node, part_names)
+            if kind == "action":
+                continue
             if kind == "part":
                 model.parts.append(self.part(node))
             elif kind == "unit":
@@ -127,9 +130,24 @@ class _Reader:
                 self.check_attribute_body(node)
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
-            elif kind == "action":
-                model.action_defs.append(self.actions.definition(node))
         return model
+
+    def prepare_actions(
+        self, classes: list[ast.ClassDef], model: StructureModel
+    ) -> None:
+        """Read the action classes first: performs in parts refer to them."""
+        for node in classes:
+            if _only_base(node, "PortDef"):
+                self.actions.port_features[node.name] = {
+                    s.target.id
+                    for s in node.body
+                    if isinstance(s, ast.AnnAssign) and isinstance(s.target, ast.Name)
+                }
+        for usage in model.action_usages:
+            self.actions.usages[usage.name] = usage.type
+        for node in classes:
+            if only_action_base(node):
+                model.action_defs.append(self.actions.definition(node))
 
     def check_top_level(self, statement: ast.stmt) -> ActionUsage | None:
         """Only imports, the docstring, classes and action usages are model.
@@ -277,7 +295,28 @@ class _Reader:
             return self.nested_part(statement)
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
+        if isinstance(statement, ast.Expr) and _call_named(statement.value, "perform"):
+            return self.actions.perform(statement, self.part_ports(owner))
         return self.member(statement, owner.name)
+
+    def part_ports(self, owner: ast.ClassDef) -> dict[str, str]:
+        """The ports of a part class: name -> port definition, in the class body."""
+        ports: dict[str, str] = {}
+        for statement in owner.body:
+            if not (
+                isinstance(statement, ast.AnnAssign)
+                and isinstance(statement.target, ast.Name)
+            ):
+                continue
+            annotation = statement.annotation
+            if (
+                isinstance(annotation, ast.Subscript)
+                and _subscripted(annotation) == "Conjugate"
+            ):
+                annotation = annotation.slice
+            if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
+                ports[statement.target.id] = annotation.id
+        return ports
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
         if any(_is_requirement_decorator(d) for d in node.decorator_list):
@@ -313,16 +352,22 @@ class _Reader:
                 f"write connect(...) with the imported name, in '{name}'",
             )
             return None
-        if len(call.args) != 2 or call.keywords:
+        performs = [k for k in call.keywords if k.arg == "perform"]
+        if len(call.args) != 2 or len(performs) != len(call.keywords):
             self.problem(statement, name, f"connect of '{name}' needs two ports")
             return None
+        perform = None
+        if performs:
+            perform = self.actions.interface_perform(statement, performs[0])
+            if perform is None:
+                return None
         ends = [self.interface_end(arg, before) for arg in call.args]
         if ends[0] is None or ends[1] is None:
             return None
         if ends[0] == ends[1]:
             message = f"both ends of '{name}' are the same port"
             self.problem(statement, name, message, "warning")
-        return Interface(name, (ends[0], ends[1]), statement.lineno)
+        return Interface(name, (ends[0], ends[1]), statement.lineno, perform)
 
     def interface_end(
         self, arg: ast.expr, before: list[Member]
@@ -475,6 +520,14 @@ def _connect_call(node: ast.expr) -> bool:
     func = node.func
     return (isinstance(func, ast.Name) and func.id == "connect") or (
         isinstance(func, ast.Attribute) and func.attr == "connect"
+    )
+
+
+def _call_named(node: ast.expr, name: str) -> bool:
+    return (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == name
     )
 
 

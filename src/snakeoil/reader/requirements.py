@@ -23,6 +23,7 @@ from snakeoil.model import (
     PartDef,
     PartUsage,
     Path,
+    Perform,
     RequirementDef,
     RequirementModel,
     StructureModel,
@@ -411,7 +412,14 @@ class _Expressions:
         names.reverse()
         part = self.subject
         for index, name in enumerate(names):
-            member = next((m for m in part.members if m.name == name), None)
+            member = next(
+                (
+                    m
+                    for m in part.members
+                    if not isinstance(m, Perform) and m.name == name
+                ),
+                None,
+            )
             last = index == len(names) - 1
             if member is None:
                 raise _Stop(

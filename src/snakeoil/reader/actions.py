@@ -14,6 +14,8 @@ from snakeoil.model import (
     ActionParam,
     ActionUsage,
     NestedAction,
+    Perform,
+    PerformBinding,
 )
 from snakeoil.reader.source import source_name
 
@@ -64,9 +66,14 @@ class ActionReader:
     def __init__(self, host: Host, action_names: set[str]) -> None:
         self.host = host
         self.action_names = action_names
+        self.definitions: dict[str, ActionDef] = {}
+        self.usages: dict[str, str] = {}  # usage name -> action definition name
+        self.port_features: dict[str, set[str]] = {}  # port definition -> features
 
     def definition(self, node: ast.ClassDef) -> ActionDef:
-        return ActionDef(node.name, node.lineno, self.members(node))
+        definition = ActionDef(node.name, node.lineno, self.members(node))
+        self.definitions[node.name] = definition
+        return definition
 
     def is_usage_statement(self, statement: ast.Assign) -> bool:
         """True if the assignment calls an action class, whether or not it is well formed."""
@@ -203,4 +210,96 @@ class ActionReader:
         self.host.problem(
             statement, parameter, f"'{action}' has no parameter '{parameter}'"
         )
+        return None
+
+    # Performs (REQ-SRD-034 to REQ-SRD-037)
+
+    def resolve(
+        self, statement: ast.stmt, arg: ast.expr, what: str
+    ) -> tuple[str, str, ActionDef] | None:
+        """(usage, member name, definition) of `u.member`; None after an error."""
+        if not (isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name)):
+            self.host.problem(
+                statement, what, f"{what} needs an argument of the form usage.name"
+            )
+            return None
+        usage, member = arg.value.id, arg.attr
+        if usage not in self.usages:
+            self.host.problem(
+                statement, usage, f"'{usage}' is no action usage of the model"
+            )
+            return None
+        return usage, member, self.definitions[self.usages[usage]]
+
+    def perform(self, statement: ast.Expr, ports: dict[str, str]) -> Perform | None:
+        """`perform(u.A, p=port.f)` in a part; `ports` maps the part's ports to their definitions."""
+        call = statement.value
+        assert isinstance(call, ast.Call)
+        if len(call.args) != 1 or any(k.arg is None for k in call.keywords):
+            self.host.problem(
+                statement,
+                "perform",
+                "perform needs one action, usage.Action, and keyword bindings",
+            )
+            return None
+        found = self.resolve(statement, call.args[0], "perform")
+        if found is None:
+            return None
+        usage, name, definition = found
+        nested = [
+            m
+            for m in definition.members
+            if isinstance(m, NestedAction) and m.name == name
+        ]
+        if not nested:
+            self.host.problem(
+                statement, name, f"'{usage}' has no nested action '{name}'"
+            )
+            return None
+        bindings = [self.binding(statement, k, nested[0], ports) for k in call.keywords]
+        if any(b is None for b in bindings):
+            return None
+        return Perform(usage, name, [b for b in bindings if b], statement.lineno)
+
+    def binding(
+        self,
+        statement: ast.Expr,
+        keyword: ast.keyword,
+        action: NestedAction,
+        ports: dict[str, str],
+    ) -> PerformBinding | None:
+        name = keyword.arg or ""
+        params = [
+            m for m in action.members if isinstance(m, ActionParam) and m.name == name
+        ]
+        if not params:
+            self.host.problem(
+                statement, name, f"'{action.name}' has no parameter '{name}'"
+            )
+            return None
+        value = keyword.value
+        if (
+            isinstance(value, ast.Attribute)
+            and isinstance(value.value, ast.Name)
+            and value.value.id in ports
+            and value.attr in self.port_features.get(ports[value.value.id], set())
+        ):
+            return PerformBinding(name, params[0].direction, value.value.id, value.attr)
+        message = f"the value of '{name}' must be a port of this part with one of its features"
+        self.host.problem(statement, name, message)
+        return None
+
+    def interface_perform(
+        self, statement: ast.Assign, keyword: ast.keyword
+    ) -> tuple[str, str] | None:
+        """`perform=u.f` of a connect call: (usage, flow); None after an error."""
+        found = self.resolve(statement, keyword.value, "perform")
+        if found is None:
+            return None
+        usage, name, definition = found
+        if any(
+            isinstance(m, ActionFlow) and m.name == name for m in definition.members
+        ):
+            return usage, name
+        self.host.problem(statement, name, f"'{usage}' has no flow '{name}'")
         return None
