@@ -51,13 +51,48 @@ class Interface:
     """What `connect` returns: the interface between two ports (REQ-LIB-016)."""
 
 
-def connect(first: object, second: object) -> Interface:
+def connect(first: object, second: object, *, perform: object = None) -> Interface:
     """Connect two ports of nested parts: `link = connect(User.out_port, Lamp.in_port)`.
 
-    The reader looks at the syntax only; the arguments are never evaluated in a
-    translation (REQ-LIB-016).
+    The keyword `perform=usage.flow` names a flow of an action usage that the interface
+    performs (REQ-LIB-020). The reader looks at the syntax only; the arguments are never
+    evaluated in a translation (REQ-LIB-016).
     """
     return Interface()
+
+
+class Action:
+    """Base class of the action definitions: `class IlluminateRegion(Action)` (REQ-LIB-018).
+
+    A class nested in an action class is a nested action.
+    """
+
+
+class Param[D, T]:
+    """Annotation of a typed action parameter: `light: Param[Out, Light]` (REQ-LIB-019).
+
+    An untyped parameter is annotated with `In` or `Out` alone.
+    """
+
+
+class Flow:
+    """What `flow` returns: a succession flow between two parameters (REQ-LIB-020)."""
+
+
+def flow(first: object, second: object) -> Flow:
+    """Connect the parameter of one nested action to the parameter of another.
+
+    `light_flow = flow(Produce.light, Reflect.light)`; never evaluated in a translation.
+    """
+    return Flow()
+
+
+def perform(action: object, **bindings: object) -> None:
+    """Let a part perform a nested action of an action usage (REQ-LIB-020).
+
+    `perform(illuminate.Press, request=request_port.request)`; the keyword arguments bind
+    parameters to features of ports of the part. Never evaluated in a translation.
+    """
 
 
 def port[F: Callable[..., object]](function: F) -> F:
@@ -95,18 +130,23 @@ def always(p: bool) -> bool:
 
 
 __all__ = [
+    "Action",
     "Attribute",
     "Conjugate",
+    "Flow",
     "In",
     "Interface",
     "Out",
+    "Param",
     "Part",
     "Port",
     "PortDef",
     "always",
     "attribute",
     "connect",
+    "flow",
     "implies",
+    "perform",
     "port",
     "requirement",
 ]

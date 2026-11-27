@@ -92,3 +92,8 @@ Write the requirements and scenarios in small review batches (5 to 7 items), sta
 
 ## Spike of the decided form (2026-11-25, done)
 The def-plus-usage SysML text (`action def IlluminateRegion {...}` with `action illuminateRegion : IlluminateRegion;`, `perform` paths through the usage, `succession flow` inside the definition, untyped `in onOffCmd;`) is **ACCEPTED** by the pilot (release 2026-09.1). So decision 1 and the untyped parameters work in SysML; the open spike is only the Python side of the bare `In` annotation (T-24).
+
+## T-24 spike result (2026-11-27) and decision of maldun
+- Strict mypy accepts a bare `In`/`Out` annotation next to `Param[In, T]`, and accepts a port name (annotation only) in a `perform` binding.
+- Ruff rejects the port name in a binding: `F821 Undefined name` (the name has no value in the class body).
+- **Decision (maldun): option 1.** Each binding that uses a port of the same part carries `# noqa: F821`. Not chosen: performs outside the nested class (changes REQ-SRD-034) and ports with a value (changes the reader). To record as deviation D-8 in `docs/deviations.md` at T-28, and to mention in TR-SL5-003 (staged): the style check of the example runs with the project rules, the noqa comments are part of the example.

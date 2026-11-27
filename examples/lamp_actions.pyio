@@ -68,16 +68,20 @@ class Room(Part):
 
     class Person(Part):
         request_port: RequestPort
-        perform(illuminate.Press, request=request_port.request)
+        perform(illuminate.Press, request=request_port.request)  # noqa: F821
 
     class Lamp(Part):
         request_port: Conjugate[RequestPort]
         glow_port: GlowPort
-        perform(illuminate.Radiate, request=request_port.request, glow=glow_port.glow)
+        perform(
+            illuminate.Radiate,
+            request=request_port.request,  # noqa: F821
+            glow=glow_port.glow,  # noqa: F821
+        )
 
     class Wall(Part):
         glow_port: Conjugate[GlowPort]
-        perform(illuminate.Receive, glow=glow_port.glow)
+        perform(illuminate.Receive, glow=glow_port.glow)  # noqa: F821
 
     person_to_lamp = connect(
         Person.request_port, Lamp.request_port, perform=illuminate.request_flow
