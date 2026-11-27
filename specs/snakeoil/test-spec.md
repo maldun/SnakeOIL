@@ -205,7 +205,15 @@
 | TC-SWR-031 | REQ-SWR-029 | unit | 1 | an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse` | one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
+| TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
+| TC-LIB-019 | REQ-LIB-019 | component | 1 | the annotations `Param[Out, Light]`, `Param[In, Light]`, `In` and `Out` in action classes | strict mypy reports no finding | exact (stage 1) |
+| TC-LIB-020 | REQ-LIB-020 | component | 1 | `flow(A.p, B.q)`, `perform(u.A)`, `perform(u.A, p=port.f)` and `connect(X.p, Y.q, perform=u.f)` in a model | strict mypy reports no finding, and each can be assigned or used as a statement as the form requires | exact (stage 1) |
+| TC-LIB-021 | REQ-LIB-021 | component | 1 | the action look-alike `examples/lamp_actions.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-RDR-012 | REQ-RDR-012 | component | 1 | the action look-alike read as a whole | one action definition with three nested actions, four parameters, two flows, one action usage, three performs and two interfaces with a perform, and no problem | exact (stage 1) |
+| TC-WRT-007 | REQ-WRT-007 | component | 1 | the structure model of the action look-alike (stand-in) | the text equals the golden text of TC-TRN-005 | exact (stage 1) |
+| TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
+| SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight port from third_party/ (skipped if it is not fetched), structure half | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
@@ -1177,6 +1185,30 @@ none in slice 1 (no performance bound; HR decision).
 - When: strict mypy and ruff (the rules of the project) are run on the copy
 - Then: both report no findings
 
+### TC-LIB-018 – A class derived from Action is a valid class
+- Verifies: REQ-LIB-018
+- Given: a file with `class A(Action)` holding the nested class `class B(Action)`, importing Action from snakeoil
+- When: the file is imported
+- Then: no error is raised and A and B are classes
+
+### TC-LIB-019 – Parameter annotations pass strict mypy
+- Verifies: REQ-LIB-019
+- Given: a file with the action class holding `light: Param[Out, Light]`, `glow: Param[In, Light]`, `cmd: In` and `result: Out`
+- When: strict mypy is run on it
+- Then: mypy reports no findings
+
+### TC-LIB-020 – Flow and perform pass strict mypy
+- Verifies: REQ-LIB-020
+- Given: a file with an action class using `x = flow(A.p, B.q)`, a part class using the statements `perform(u.A)` and `perform(u.A, p=port.f)`, and `y = connect(X.p, Y.q, perform=u.f)`
+- When: strict mypy is run on it
+- Then: mypy reports no findings
+
+### TC-LIB-021 – The action look-alike passes strict mypy and the style check
+- Verifies: REQ-LIB-021
+- Given: the example `examples/lamp_actions.pyio` copied to a .py file
+- When: strict mypy and ruff (the rules of the project) are run on the copy
+- Then: both report no findings
+
 ### TC-SRD-014 – An attribute definition is read
 - Verifies: REQ-SRD-014
 - Given: a file with `class Beam(Attribute): ...` at line 4
@@ -1351,6 +1383,12 @@ none in slice 1 (no performance bound; HR decision).
 - When: read_model is run on it
 - Then: two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem
 
+### TC-RDR-012 – The action look-alike is read as a whole
+- Verifies: REQ-RDR-012
+- Given: the example `examples/lamp_actions.pyio`
+- When: read_model is run on it
+- Then: one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem
+
 ### TC-SWR-017 – Attribute definition
 - Verifies: REQ-SWR-016
 - Given: an attribute definition Glow
@@ -1447,6 +1485,12 @@ none in slice 1 (no performance bound; HR decision).
 - When: write_structure is run
 - Then: the text equals the text of TC-TRN-004 byte for byte
 
+### TC-WRT-007 – The action look-alike is written as the golden text
+- Verifies: REQ-WRT-007
+- Given: the structure model of the action look-alike (built by hand as a stand-in for the reader)
+- When: write_structure is run
+- Then: the text equals the text of TC-TRN-005 byte for byte
+
 ### TC-TRN-004 – The lamp example is translated
 - Verifies: REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015
 - Given: `examples/lamp_structure.pyio`
@@ -1487,6 +1531,80 @@ package LampStructure {
 ### SMOKE-TRN-002 – The pilot accepts the translated lamp example
 - Verifies: REQ-WRT-006
 - Given: the output of TC-TRN-004 written to a file
+- When: the real pilot checks it (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED
+
+### TC-TRN-005 – The action look-alike is translated
+- Verifies: REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020
+- Given: `examples/lamp_actions.pyio`
+- When: `translate` is run on it
+- Then: the exit code is 0 and the output is exactly:
+```
+package LampActions {
+    private import ScalarValues::*;
+
+    attribute def Request;
+
+    attribute def Glow;
+
+    port def RequestPort {
+        out request : Request;
+    }
+
+    port def GlowPort {
+        out glow : Glow;
+    }
+
+    action def Illuminate {
+        action press {
+            out request : Request;
+        }
+        action radiate {
+            in request;
+            out glow : Glow;
+        }
+        action receive {
+            in glow : Glow;
+        }
+        succession flow requestFlow from press.request to radiate.request;
+        succession flow glowFlow from radiate.glow to receive.glow;
+    }
+    action illuminate : Illuminate;
+
+    part def Room {
+        part person {
+            port requestPort : RequestPort;
+            perform illuminate.press {
+                out request = requestPort.request;
+            }
+        }
+        part lamp {
+            port requestPort : ~RequestPort;
+            port glowPort : GlowPort;
+            perform illuminate.radiate {
+                in request = requestPort.request;
+                out glow = glowPort.glow;
+            }
+        }
+        part wall {
+            port glowPort : ~GlowPort;
+            perform illuminate.receive {
+                in glow = glowPort.glow;
+            }
+        }
+        interface personToLamp connect person.requestPort to lamp.requestPort {
+            perform illuminate.requestFlow;
+        }
+        interface lampToWall connect lamp.glowPort to wall.glowPort {
+            perform illuminate.glowFlow;
+        }
+    }
+}
+```
+
+### SMOKE-TRN-003 – The pilot accepts the translated action look-alike
+- Verifies: REQ-WRT-007
+- Given: the output of TC-TRN-005 written to a file
 - When: the real pilot checks it (`snakeoil.refcheck check`)
 - Then: the verdict is ACCEPTED
 

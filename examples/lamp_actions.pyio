@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""A person switches a lamp that lights a wall, with the actions behind it: an original example.
+
+It uses the same action constructs as the Flashlight example of OMG (an action with
+three nested actions, typed and untyped parameters, two succession flows, an action
+usage at the top level, performs with a binding in parts and a perform in an
+interface), so that the committed checks can stand in for it.
+"""
+
+from snakeoil import Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef, connect, flow, perform
+
+
+class Request(Attribute):
+    """A request to switch the lamp on or off."""
+
+
+class Glow(Attribute):
+    """The light of the lamp."""
+
+
+class RequestPort(PortDef):
+    """Presss a request."""
+
+    request: Port[Out, Request]
+
+
+class GlowPort(PortDef):
+    """Presss light."""
+
+    glow: Port[Out, Glow]
+
+
+class Illuminate(Action):
+    """Switch on, shine, and light the wall."""
+
+    class Press(Action):
+        request: Param[Out, Request]
+
+    class Radiate(Action):
+        request: In
+        glow: Param[Out, Glow]
+
+    class Receive(Action):
+        glow: Param[In, Glow]
+
+    request_flow = flow(Press.request, Radiate.request)
+    glow_flow = flow(Radiate.glow, Receive.glow)
+
+
+illuminate = Illuminate()
+
+
+class Room(Part):
+    """The person, the lamp and the wall."""
+
+    class Person(Part):
+        request_port: RequestPort
+        perform(illuminate.Press, request=request_port.request)
+
+    class Lamp(Part):
+        request_port: Conjugate[RequestPort]
+        glow_port: GlowPort
+        perform(illuminate.Radiate, request=request_port.request, glow=glow_port.glow)
+
+    class Wall(Part):
+        glow_port: Conjugate[GlowPort]
+        perform(illuminate.Receive, glow=glow_port.glow)
+
+    person_to_lamp = connect(Person.request_port, Lamp.request_port, perform=illuminate.request_flow)
+    lamp_to_wall = connect(Lamp.glow_port, Wall.glow_port, perform=illuminate.glow_flow)
