@@ -1,0 +1,15 @@
+ prototype_tests:
+    hardware: {HW-owner: "Linux 6.18, Python 3.12, podman 5.7.1 rootless"}
+    tests:
+      PRT-09:
+        covers: [REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021,
+  REQ-SYN-022, REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020,
+  REQ-WRT-007, REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026,
+  REQ-SWR-027, REQ-SWR-028, REQ-REF-004]
+        what: "the real pilot accepts the SysML target form of the whole Flashlight 
+  example with the action as definition plus usage (action def with nested actions, 
+  untyped parameter, succession flows, action usage, performs with bindings, perform 
+  in an interface)"
+        command: ".venv/bin/python -m snakeoil.refcheck check 
+  specs/snakeoil/prototype/runs/prt-09-flashlight-def-usage.sysml"
+    waivers: {}

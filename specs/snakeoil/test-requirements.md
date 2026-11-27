@@ -10,9 +10,12 @@
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008 |
 | 6 | Known answers | – | TR-SL2-002, TR-SL2-003 |
 | 7 | Golden file | – | TR-SL2-004 |
-| 8 | Type check | – | TR-SL2-005 |
+| 8 | Type check | – | TR-SL2-005, TR-SL5-003 |
 | 9 | Contracts | – | TR-SL2-006 |
 | 10 | Smoke | – | TR-SL2-007 |
+| 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001 |
+| 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
+
 
 ### TR-ENV-001 – Fake tools credibility
 - Applies to: TC-ENV-005, TC-ENV-006, TC-ENV-007
@@ -23,7 +26,7 @@
 - Rationale: Real pytest, ruff and mypy would make the tests depend on the tools' own result; the exit code mapping is what is under test.
 - Credibility aspect: stand-in fidelity
 - Verified by: contract suite
-- Status: Draft
+- Status: Approved
 
 ### TR-ENV-003 – Recipe and lock inspection credibility
 - Applies to: TC-ENV-001, TC-ENV-002
@@ -34,7 +37,7 @@
 - Rationale: Stage 0 checks run in seconds; the real build is SMOKE-ENV-001.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-ENV-002 – Dry-run and engine checks credibility
 - Applies to: TC-ENV-003, TC-ENV-004, TC-ENV-008
@@ -45,7 +48,7 @@
 - Rationale: Stage 1 checks must stay below 2 minutes and need no engine (M27).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-CHK-001 – Recorded pilot transcripts credibility
 - Applies to: TC-CHK-001, TC-CHK-002, TC-CHK-003, TC-CHK-004, TC-CHK-009, TC-CHK-010, TC-CHK-011
@@ -56,7 +59,7 @@
 - Rationale: The verdict logic must be tested against the real output format, including a warning-only accepted case (round 03).
 - Credibility aspect: stand-in fidelity
 - Verified by: contract suite against the real pilot (SMOKE-CHK-001, SMOKE-CHK-002)
-- Status: Draft
+- Status: Approved
 
 ### TR-CHK-002 – Transcripts credibility
 - Applies to: TC-CHK-001, TC-CHK-002, TC-CHK-003
@@ -67,7 +70,7 @@
 - Rationale: A new pilot release may change message wording or format.
 - Credibility aspect: reference accuracy
 - Verified by: review
-- Status: Draft
+- Status: Approved
 
 ### TR-CHK-003 – Fake downloader credibility
 - Applies to: TC-CHK-006, TC-CHK-007, TC-CHK-008
@@ -78,7 +81,7 @@
 - Rationale: Stage 1 checks run offline (NFR-7 spirit) and must exercise the real error path.
 - Credibility aspect: stand-in fidelity
 - Verified by: contract suite
-- Status: Draft
+- Status: Approved
 
 ### TR-CHK-004 – Exit codes 0, 1 and 2 credibility
 - Applies to: TC-CHK-004, TC-CHK-005, TC-CHK-008
@@ -89,7 +92,7 @@
 - Rationale: Scripts and CI depend on the numbers.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-GEN-001 – Stage 0 and 1 checks credibility
 - Applies to: TC-ENV-001, TC-ENV-002, TC-ENV-003, TC-ENV-004, TC-ENV-005, TC-ENV-006, TC-ENV-007, TC-ENV-008, TC-CHK-001, TC-CHK-002, TC-CHK-003, TC-CHK-004, TC-CHK-005, TC-CHK-006, TC-CHK-007, TC-CHK-008, TC-CHK-009, TC-CHK-010, TC-CHK-011
@@ -100,7 +103,7 @@
 - Rationale: Reproducible and fast (stage 1: under 2 minutes).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-GEN-002 – Smoke checks credibility
 - Applies to: SMOKE-ENV-001, SMOKE-CHK-001, SMOKE-CHK-002, SMOKE-CHK-003
@@ -111,7 +114,7 @@
 - Rationale: Reference environment of ASM-001; slow stage 3 checks.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-GEN-003 – Each check credibility
 - Applies to: TC-ENV-001, TC-ENV-002, TC-ENV-003, TC-ENV-004, TC-ENV-005, TC-ENV-006, TC-ENV-007, TC-ENV-008, TC-CHK-001, TC-CHK-002, TC-CHK-003, TC-CHK-004, TC-CHK-005, TC-CHK-006, TC-CHK-007, TC-CHK-008, TC-CHK-009, TC-CHK-010, TC-CHK-011
@@ -122,7 +125,7 @@
 - Rationale: Checks must not depend on each other's files.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 ### TR-SL2-001 – Slice 2 isolation credibility
 - Applies to: TC-LIB-001, TC-LIB-002, TC-LIB-003, TC-LIB-004, TC-LIB-005, TC-LIB-006, TC-DIA-001, TC-DIA-002, TC-DIA-003, TC-DIA-004, TC-DIA-005, TC-DIA-006, TC-DIA-007, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-WRT-001, TC-WRT-002, TC-TRN-001, TC-TRN-002, TC-TRN-003, TC-LIB-013, TC-LIB-014, TC-SRD-014, TC-SRD-015, TC-SRD-016, TC-SRD-017, TC-SRD-018, TC-SRD-019, TC-SRD-020, TC-SRD-021, TC-SRD-022, TC-SRD-023, TC-SRD-024, TC-SRD-025, TC-SRD-026, TC-SRD-027, TC-SRD-028, TC-SRD-029, TC-RDR-011, TC-WRT-006, TC-TRN-004, TC-SWR-017, TC-SWR-018, TC-SWR-019, TC-SWR-020, TC-SWR-021, TC-SWR-022, TC-SWR-023
 - Requirement: REQ-SRD-001
@@ -132,7 +135,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-002 – Hand-counted model sources credibility
 - Applies to: TC-SRD-001, TC-SRD-002, TC-SRD-003, TC-SRD-004, TC-SRD-005, TC-SRD-006, TC-SRD-007, TC-SRD-008, TC-SRD-009, TC-SRD-010, TC-SRD-011, TC-SRD-012, TC-RDR-001, TC-RDR-002, TC-RDR-003, TC-RDR-004, TC-RDR-005, TC-RDR-006, TC-SRD-014, TC-SRD-015, TC-SRD-016, TC-SRD-017, TC-SRD-018, TC-SRD-019, TC-SRD-020, TC-SRD-021, TC-SRD-022, TC-SRD-023, TC-SRD-024, TC-SRD-025, TC-SRD-026, TC-SRD-027, TC-SRD-028, TC-SRD-029, TC-RDR-011
@@ -143,7 +146,7 @@
 - Rationale: The line numbers are the contract of IF-002; counting them by the same code would prove nothing.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-003 – Exact output text credibility
 - Applies to: TC-SWR-001, TC-SWR-002, TC-SWR-003, TC-SWR-004, TC-SWR-005, TC-SWR-006, TC-SWR-007, TC-SWR-008, TC-SWR-009, TC-SWR-010, TC-SWR-011, TC-SWR-012, TC-DIA-003, TC-SWR-017, TC-SWR-018, TC-SWR-019, TC-SWR-020, TC-SWR-021, TC-SWR-022, TC-SWR-023, TC-WRT-006, TC-TRN-004
@@ -154,7 +157,7 @@
 - Rationale: The text is the product; any difference matters.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-004 – Golden SysML accepted by the pilot credibility
 - Applies to: TC-SWR-011, TC-TRN-001, TC-WRT-003, SMOKE-TRN-001, TC-WRT-006, TC-TRN-004, SMOKE-TRN-002
@@ -165,7 +168,7 @@
 - Rationale: A golden file the pilot rejects would make the tests demand invalid output (round 03).
 - Credibility aspect: reference accuracy
 - Verified by: contract suite against the real pilot (TC-WRT-003)
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-005 – Strict type checker settings credibility
 - Applies to: TC-LIB-007, TC-LIB-008, TC-LIB-015, TC-LIB-016, TC-LIB-017
@@ -176,7 +179,7 @@
 - Rationale: Models must pass the checker people use (FR-1, ASM-7); a looser mode would hide findings.
 - Credibility aspect: numerical settings
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-006 – Stand-in and real provider run the same suite credibility
 - Applies to: TC-IFC-002, TC-IFC-004
@@ -187,7 +190,7 @@
 - Rationale: Writer checks are built against the stand-in; the suite keeps it honest (decomposition rules).
 - Credibility aspect: stand-in fidelity
 - Verified by: contract suite
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-007 – Slice 2 smoke conditions credibility
 - Applies to: TC-WRT-003, SMOKE-TRN-001, SMOKE-TRN-002
@@ -198,7 +201,7 @@
 - Rationale: Same reference environment as TR-GEN-002.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-008 – Marker file proves no execution credibility
 - Applies to: TC-RDR-001, TC-SRD-001
@@ -209,7 +212,7 @@
 - Rationale: Absence of a trace is the only evidence that the model was not executed.
 - Credibility aspect: power and false-alarm rate
 - Verified by: mutation
-- Status: Draft
+- Status: Approved
 ### TR-SL2-009 – Recorded keyword list credibility
 - Applies to: TC-SWR-013
 - Requirement: REQ-SWR-013
@@ -219,7 +222,7 @@
 - Rationale: A made-up list would test our own guess, not the pilot (round of 2026-11-16: 123 of 126 tried words rejected).
 - Credibility aspect: reference accuracy
 - Verified by: contract suite against the real pilot (keyword spike)
-- Status: Draft
+- Status: Approved
 
 ### TR-SL2-010 – Names and defaults as known answers credibility
 - Applies to: TC-SWR-014, TC-SWR-015, TC-SWR-016, TC-SRD-013
@@ -230,7 +233,7 @@
 - Rationale: The rules are small and exact; any difference matters (findings F-5, F-6).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 ### TR-SL3-001 – Slice 3 isolation credibility
 - Applies to: TC-IFC-006, TC-LIB-009, TC-LIB-010, TC-LIB-011, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RDR-010, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQR-020, TC-RQR-021, TC-RQR-022, TC-RQR-023, TC-RQR-024, TC-RQR-025, TC-RQR-026, TC-RQR-027, TC-RQR-028, TC-RQR-029, TC-RQR-030, TC-RQR-031, TC-RQT-001, TC-RQT-002, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-RQW-014, TC-RQW-015, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011, TC-WRT-004, TC-WRT-005
 - Requirement: REQ-RQR-001
@@ -240,7 +243,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-002 – Hand-counted requirement sources credibility
 - Applies to: TC-IFC-006, TC-RDR-007, TC-RDR-008, TC-RDR-009, TC-RDR-010, TC-RQR-001, TC-RQR-002, TC-RQR-003, TC-RQR-004, TC-RQR-005, TC-RQR-006, TC-RQR-007, TC-RQR-008, TC-RQR-009, TC-RQR-010, TC-RQR-011, TC-RQR-012, TC-RQR-013, TC-RQR-014, TC-RQR-015, TC-RQR-016, TC-RQR-017, TC-RQR-018, TC-RQR-019, TC-RQR-020, TC-RQR-021, TC-RQR-022, TC-RQR-023, TC-RQR-024, TC-RQR-025, TC-RQR-026, TC-RQR-027, TC-RQR-028, TC-RQR-029, TC-RQR-030, TC-RQR-031
@@ -251,7 +254,7 @@
 - Rationale: The line numbers and the trees are the contract of IF-006; computing them with the same code would prove nothing.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-003 – Exact requirement text credibility
 - Applies to: TC-RQT-001, TC-RQT-003, TC-RQT-004, TC-RQT-005, TC-RQW-001, TC-RQW-002, TC-RQW-003, TC-RQW-004, TC-RQW-005, TC-RQW-006, TC-RQW-007, TC-RQW-008, TC-RQW-009, TC-RQW-010, TC-RQW-011, TC-RQW-012, TC-RQW-013, TC-RQW-014, TC-RQW-015, TC-SYN-004, TC-SYN-005, TC-SYN-008, TC-SYN-011
@@ -262,7 +265,7 @@
 - Rationale: The text is the product; the parenthesization rule is the part most likely to be wrong by a character.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-004 – Golden requirements file accepted by the pilot credibility
 - Applies to: TC-WRT-004, TC-RQT-002, SMOKE-RQT-001
@@ -273,7 +276,7 @@
 - Rationale: A golden file the pilot rejects would make the tests demand invalid output (round 03).
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-005 – Strict type check of the example with requirements credibility
 - Applies to: TC-LIB-012
@@ -284,7 +287,7 @@
 - Rationale: Models must pass the checker people use (FR-1).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-006 – Requirement model stand-in and reader credibility
 - Applies to: TC-IFC-006
@@ -295,7 +298,7 @@
 - Rationale: The writer checks are built against the stand-in; the suite keeps it honest.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL3-007 – Slice 3 smoke conditions credibility
 - Applies to: SMOKE-RQT-001
@@ -306,7 +309,7 @@
 - Rationale: Same reference environment as TR-GEN-002.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL4-001 – Lamp example is a faithful stand-in credibility
 - Applies to: TC-LIB-017, TC-RDR-011, TC-WRT-006, TC-TRN-004, SMOKE-TRN-002
@@ -317,7 +320,7 @@
 - Rationale: The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work.
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL4-002 – Flashlight reference data credibility
 - Applies to: TC-REF-004
@@ -328,5 +331,37 @@
 - Rationale: The check must not claim acceptance of a file it did not read; the pin makes the result repeatable.
 - Credibility aspect: reference accuracy
 - Verified by: the check reads the pin file and skips with a message if the example folder is missing
-- Status: Draft
+- Status: Approved
 
+### TR-SL5-001 – Action look-alike is a faithful stand-in credibility
+- Applies to: TC-LIB-021, TC-RDR-012, TC-WRT-007, TC-TRN-005, SMOKE-TRN-003
+- Requirement: REQ-STR-016
+- Group: Stand-in fidelity
+- Kind: setup
+- Text: The action look-alike `examples/lamp_actions.pyio` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct.
+- Rationale: The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work. Its golden text was accepted by the real pilot on 2026-11-27 (release 2026-09.1).
+- Credibility aspect: stand-in fidelity
+- Verified by: review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate
+- Status: Approved
+
+### TR-SL5-002 – Flashlight full reference data credibility
+- Applies to: TC-REF-004
+- Requirement: REQ-REF-004
+- Group: Reference data
+- Kind: setup
+- Text: The extended Flashlight check (structure and actions) shall use the example of the pinned release fetched by the fetch script and the pilot of the pinned release, and shall be skipped, not passed, if the example is absent; its only allowed differences to the example are the deviations recorded in docs/deviations.md.
+- Rationale: Same as TR-SL4-002; the slice 5 extension adds the action half and the class-plus-instance form (D-7).
+- Credibility aspect: reference accuracy
+- Verified by: the check reads the pin file and skips with a message if the example folder is missing
+- Status: Approved
+
+### TR-SL5-003 – Action type check credibility
+- Applies to: TC-LIB-019, TC-LIB-020, TC-LIB-021
+- Requirement: REQ-LIB-021
+- Group: Type check
+- Kind: setup
+- Text: The type checks of the action forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project.
+- Rationale: Models must pass the checkers people use (FR-1, OC-2); the bare `In` annotation and a port name used in a perform binding are the two forms the checker may reject (spike in T-24: mypy accepts both, ruff reports F821 for the port name; decision of maldun 2026-11-27: the bindings carry `# noqa: F821`, deviation D-8).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Approved
