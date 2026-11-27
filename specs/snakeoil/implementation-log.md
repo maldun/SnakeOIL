@@ -157,15 +157,15 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Change: the assertion expects `["name", "ends", "line", "perform"]`; the contract file `contracts/IF-002-structure-model.md` is v3 (new types `ActionDef`, `NestedAction`, `ActionParam`, `ActionFlow`, `ActionUsage`, `Perform`, `PerformBinding`).
 - Protected files changed by the owner: `tests/acceptance/contract/test_if_002_slice4.py`, `contracts/IF-002-structure-model.md` (installed with `install-slice5.sh`, commit 98bcec7).
 - Kind: amendment (test expectation, contract version)
-- Status: applied (2026-11-27). Approval: the owner installed the staged amended copy, which was flagged as an amendment in the install notes; **an explicit approval line of maldun is still to be recorded here**
-- Approved by: (pending, maldun)
+- Status: approved and applied (2026-11-27)
+- Approved by: maldun, 2026-11-27
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|
 | 2026-11-16 | T-02 | a protected test helper seems wrong | Stefan Reiterer (A-01) | approved and applied the same day; T-02 finished |
 | 2026-11-24 | T-22 | a protected test contradicts a requirement and the pilot (TC-SWR-018, `state`) | maldun (A-10) | approved and applied the same day; T-22 finished |
-| 2026-11-27 | T-25 | a protected test contradicts the new contract (`Interface.perform`, IF-002 v3) | maldun (A-12) | the implementer did not stop but committed with the test red; amended copy installed by the owner 2026-11-27, approval line pending |
+| 2026-11-27 | T-25 | a protected test contradicts the new contract (`Interface.perform`, IF-002 v3) | maldun (A-12) | the implementer did not stop but committed with the test red; amended copy installed by the owner 2026-11-27; approved by maldun 2026-11-27 |
 
 ## Unspecified behavior (decisions no requirement covers)
 | Decision | Where in code | Proposed requirement or amendment |
@@ -208,3 +208,5 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Slice 2 implemented (T-07 to T-12): 91 fast tests and 6 smoke checks pass in my own runs; not verified yet.
 - Verification of slice 1 (independent agent): verified with findings; F-1, F-2 and F-3 fixed; F-5 to F-9 and F-11 open, owner decides.
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.
+
+Approved by: maldun, 2026-11-2
