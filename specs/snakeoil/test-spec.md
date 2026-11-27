@@ -214,7 +214,7 @@
 | TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
-| TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight port from third_party/ (skipped if it is not fetched), structure half | ACCEPTED | verdict (stage 4) |
+| TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -1610,6 +1610,6 @@ package LampActions {
 
 ### TC-REF-004 – The Flashlight structure half is accepted
 - Verifies: REQ-REF-004
-- Given: the port of the OMG Flashlight example in `third_party/omg-examples/` (not committed; the check is skipped if it is absent), structure half
-- When: it is translated and the result is checked by the pilot
-- Then: the verdict is ACCEPTED, and the deviations D-1 to D-3 of `slice4-design.md` are the only differences in structure
+- Given: the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)
+- When: each is translated and the result is checked by the pilot
+- Then: the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example
