@@ -10,6 +10,7 @@ from pathlib import Path
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
+    ActionUsage,
     AttributeDef,
     AttributeType,
     Interface,
@@ -23,6 +24,11 @@ from snakeoil.model import (
     SignaturePort,
     StructureModel,
     UnitType,
+)
+from snakeoil.reader.actions import (
+    ActionReader,
+    has_action_base,
+    only_action_base,
 )
 from snakeoil.reader.source import source_name
 
@@ -82,6 +88,7 @@ class _Reader:
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
+        self.actions = ActionReader(self, set())
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -93,8 +100,11 @@ class _Reader:
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
+        self.actions.action_names = {c.name for c in classes if only_action_base(c)}
         for statement in tree.body:
-            self.check_top_level(statement)
+            usage = self.check_top_level(statement)
+            if usage is not None:
+                model.action_usages.append(usage)
         part_names = {
             c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
         }
@@ -117,10 +127,23 @@ class _Reader:
                 self.check_attribute_body(node)
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
+            elif kind == "action":
+                model.action_defs.append(self.actions.definition(node))
         return model
 
-    def check_top_level(self, statement: ast.stmt) -> None:
-        """Only imports, the docstring and classes are model; the rest is ignored."""
+    def check_top_level(self, statement: ast.stmt) -> ActionUsage | None:
+        """Only imports, the docstring, classes and action usages are model.
+
+        Returns the action usage of an assignment `x = X()`; the rest is ignored.
+        """
+        if isinstance(statement, ast.Assign):
+            usage = self.actions.usage(statement)
+            if usage is not None or self.actions.is_usage_statement(statement):
+                return usage
+        self.check_other(statement)
+        return None
+
+    def check_other(self, statement: ast.stmt) -> None:
         if isinstance(
             statement,
             ast.ClassDef
@@ -143,6 +166,8 @@ class _Reader:
         """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
         if not node.bases:
             return "plain"
+        if has_action_base(node):
+            return self.classify_action(node)
         names = _base_names(node)
         if len(names) != len(node.bases):
             self.problem(
@@ -169,6 +194,13 @@ class _Reader:
             self.problem(
                 node, node.name, f"unsupported base class '{names[0]}' of '{node.name}'"
             )
+        return "bad"
+
+    def classify_action(self, node: ast.ClassDef) -> str:
+        if only_action_base(node):
+            return "action"
+        message = f"unsupported: '{node.name}' must derive from Action only"
+        self.problem(node, node.name, message)
         return "bad"
 
     def check_unit_body(self, node: ast.ClassDef) -> None:

@@ -83,10 +83,83 @@ class PortUsage:
 
 @dataclass
 class Interface:
-    """An interface: `connect(A.p, B.q)`; an end is (nested part name, port name)."""
+    """An interface: `connect(A.p, B.q)`; an end is (nested part name, port name).
+
+    `perform` is (action usage name, flow name) for `perform=u.f` (IF-002 v3).
+    """
 
     name: str
     ends: tuple[tuple[str, str], tuple[str, str]]
+    line: int
+    perform: tuple[str, str] | None = None
+
+
+@dataclass
+class ActionParam:
+    """A parameter of an action; `type` is None for a bare `In` or `Out` (IF-002 v3)."""
+
+    name: str
+    direction: str
+    type: str | None
+    line: int
+
+
+@dataclass
+class ActionFlow:
+    """A succession flow `x = flow(A.p, B.q)`; an end is (nested action, parameter)."""
+
+    name: str
+    ends: tuple[tuple[str, str], tuple[str, str]]
+    line: int
+
+
+@dataclass
+class NestedAction:
+    """An action usage with its own members: a class nested in an action class."""
+
+    name: str
+    line: int
+    members: list["ActionMember"] = field(default_factory=list)
+
+
+ActionMember = ActionParam | ActionFlow | NestedAction
+
+
+@dataclass
+class ActionDef:
+    """An action definition: a module-level class derived from Action (IF-002 v3)."""
+
+    name: str
+    line: int
+    members: list[ActionMember] = field(default_factory=list)
+
+
+@dataclass
+class ActionUsage:
+    """A module-level `x = X()` with X an action definition (IF-002 v3)."""
+
+    name: str
+    type: str
+    line: int
+
+
+@dataclass
+class PerformBinding:
+    """A binding of an action parameter to a feature of a port of the same part."""
+
+    name: str
+    direction: str
+    port: str
+    feature: str
+
+
+@dataclass
+class Perform:
+    """`perform(u.A, p=port.f)` in a part: usage, nested action, bindings (IF-002 v3)."""
+
+    usage: str
+    action: str
+    bindings: list[PerformBinding]
     line: int
 
 
@@ -128,6 +201,8 @@ class StructureModel:
     parts: list[PartDef] = field(default_factory=list)
     attribute_types: list[AttributeType] = field(default_factory=list)  # IF-002 v2
     port_defs: list[PortDefinition] = field(default_factory=list)  # IF-002 v2
+    action_defs: list[ActionDef] = field(default_factory=list)  # IF-002 v3
+    action_usages: list[ActionUsage] = field(default_factory=list)  # IF-002 v3
 
 
 @dataclass
