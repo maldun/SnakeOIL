@@ -419,3 +419,47 @@
 | TR-SL5-001 | test requirement | 4079d052311e | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
 | TR-SL5-002 | test requirement | 72189db36604 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
 | TR-SL5-003 | test requirement | b380c1e14846 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| REQ-LIB-022 | requirement | b0e73aeee59d | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-LIB-023 | requirement | bab7892d4fab | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-LIB-024 | requirement | 6d9fd3e36178 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-RDR-013 | requirement | 122c03360be2 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-WRT-008 | requirement | aa8182a77442 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-022 | check | ef57e2b3f589 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-023 | check | 56bab968e69c | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-024 | check | 8e1a15ca7b92 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-RDR-013 | check | 4fd7c18668ab | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-WRT-008 | check | f1077a0a9105 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-SRD-047 | requirement | d9e7842c4bc1 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-047 | check | a21f6566baa6 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-048 | requirement | 172de6bdc64c | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-048 | check | d7aa20b490cb | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-049 | requirement | 699a58ecbb00 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-049 | check | 87c3d61bae4a | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-050 | requirement | d0df9833f373 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-050 | check | 05b135b56827 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-051 | requirement | b210f7c3a3ea | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-051 | check | 3b14667aa5c5 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-052 | requirement | 80f79353373e | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-052 | check | c0e238be49b9 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-053 | requirement | 76186ca090a4 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-053 | check | 206d6882b224 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-054 | requirement | 9475d2ffc863 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-054 | check | 4d2ef5333379 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-055 | requirement | 978a9e84ec56 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-055 | check | fdcea18f287c | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-056 | requirement | a1cc3162cdf1 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-056 | check | d210090b938e | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-TRN-006 | check | 1d9f74ce2fcd | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| SMOKE-TRN-004 | check | 5f358977767f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-030 | requirement | 6756e2cd3f8f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-031 | requirement | 6933014b867c | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-032 | requirement | 214a8348531b | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-033 | requirement | 467d01b9cb6f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-034 | requirement | ed194f7e03ec | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-035 | requirement | 17cfb1df2272 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-034 | check | b5ab4a5d51b9 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-035 | check | e1e7661f76e2 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-036 | check | f54080f6bb38 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-037 | check | 991a5f474d84 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-038 | check | 5e739904c772 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-039 | check | 0b66a70d2a22 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
