@@ -7,6 +7,7 @@ tree, so nothing here has to do real work.
 """
 
 from collections.abc import Callable
+from typing import Any
 
 # The lower-case name is part of the language: `attribute[int]` (REQ-LIB-002).
 type attribute[V] = V  # noqa: PYI042
@@ -93,6 +94,54 @@ def perform(action: object, **bindings: object) -> None:
     `perform(illuminate.Press, request=request_port.request)`; the keyword arguments bind
     parameters to features of ports of the part. Never evaluated in a translation.
     """
+
+
+class State:
+    """Base class of the states of a machine: `class Idle(State)` nested in a StateMachine (REQ-LIB-022).
+
+    `initial = True` marks the state the machine starts in.
+    """
+
+    initial: bool = False
+
+
+class StateMachine:
+    """Base class of the state machines: `class GameFlow(StateMachine)` (REQ-LIB-022).
+
+    `subject = SnakeGame` names the part whose features the guards read. A class nested
+    in it that derives from State is a state.
+    """
+
+    subject: type[Part]
+
+
+def on_entry[F: Callable[..., None]](function: F) -> F:
+    """Mark a method of a state as its entry action (REQ-LIB-023). The method is returned unchanged."""
+    return function
+
+
+def on_exit[F: Callable[..., None]](function: F) -> F:
+    """Mark a method of a state as its exit action (REQ-LIB-023). The method is returned unchanged."""
+    return function
+
+
+def transition[F: Callable[..., bool]](
+    source: type[State],
+    target: type[State],
+    *,
+    trigger: Callable[[Any], bool] | None = None,
+) -> Callable[[F], F]:
+    """Mark a method of a machine as the transition from `source` to `target` (REQ-LIB-023).
+
+    The method is the guard: a single `return` of a condition on the subject, which is its
+    first parameter. `trigger` is an optional lambda; both are joined with `and`. The method
+    is returned unchanged and never evaluated in a translation.
+    """
+
+    def apply(function: F) -> F:
+        return function
+
+    return apply
 
 
 def port[F: Callable[..., object]](function: F) -> F:

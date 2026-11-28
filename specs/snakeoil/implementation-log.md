@@ -245,6 +245,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 5 (F-8): `flow(A.p, A.p)` and the same `perform(...)` twice in a part are accepted without a message | src/snakeoil/reader/actions.py | Decide: accept (as `connect(A.p, A.p)`, REQ-SRD-025, warning?) or error |
 | Slice 5 (F-8): action classes and port definitions are read before the parts, so their problems are reported first | src/snakeoil/reader/structure.py | Decide: sort all problems by line (REQ-DIA-004) or state the order |
 | Slice 5 (F-8): in the output the action definitions with their usages come after the port definitions and before the parts; flows come after the nested actions of their action | src/snakeoil/writer/structure.py, actions.py | REQ-SWR-028 states the first part; add the position of flows to D-9 or REQ-SWR-024 |
+| Slice 6 (T-29): the methods of states and machines carry `@staticmethod` below `@on_entry`, `@on_exit` and `@transition`; the reader has to ignore a `staticmethod` decorator (REQ-SRD-049, 050 do not mention it) | examples/snake.pyio, docs/deviations.md D-10 | Decide: add "a decorator `staticmethod` is ignored" to REQ-SRD-049 and REQ-SRD-050 by amendment |
 
 ## Decisions
 - Deploy command in plan.md changed during T-06 from `./dev exec python -m ...` to the host-side `PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check <file>`: the checker starts the container itself, so it cannot run inside it (verification finding F-4; recorded here, plan.md is not protected).

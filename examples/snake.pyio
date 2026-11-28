@@ -34,17 +34,21 @@ class GameFlow(StateMachine):
 
     class Running(State):
         @on_entry
+        @staticmethod
         def reset_score(g: SnakeGame) -> None: ...
 
         @on_exit
+        @staticmethod
         def save_highscore(g: SnakeGame) -> None: ...
 
     class Over(State): ...
 
     @transition(Idle, Running)
+    @staticmethod
     def begin(g: SnakeGame) -> bool:
         return g.key_in == "space"
 
     @transition(Running, Over)
+    @staticmethod
     def crash(g: SnakeGame) -> bool:
         return g.wall_hit or g.self_hit
