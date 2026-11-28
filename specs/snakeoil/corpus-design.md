@@ -73,6 +73,20 @@ The documentation form is the class docstring (it is prose today for requirement
 
 So the sketch changes in two places: `subsets("parts")` and `Many[T, Literal[4]]` (or a keyword argument `multiplicity=(4, 6)` on `subsets` / `redefines`, which needs no `Literal` import). To decide with the requirements of slice 7.
 
+## Spike of the library imports (2026-11-28, scratchpad, mypy strict, ruff, the real pilot)
+Candidates for `ISQ::TorqueValue` in a model; every one was written with a stub module `spike_lib/isq.py` holding `class TorqueValue(Attribute)`.
+
+| Candidate | Python | mypy strict | ruff | Runs | Note |
+|---|---|---|---|---|---|
+| A module | `from snakeoil.lib import isq` then `isq.TorqueValue`, `Torque = isq.TorqueValue` for an alias | accepted | accepted (import order only) | yes | the reader sees the path `isq.TorqueValue`; the SysML name `ISQ::TorqueValue` needs a table (`isq` is not the camel case of `ISQ`) |
+| B from-import | `from snakeoil.lib.isq import TorqueValue` | accepted | accepted | yes | the model writes the plain name, as for the library names today; the import statement gives `private import ISQ::TorqueValue;` and `X as Y` is an alias |
+| C marker call | `TorqueValue = sysml_import("ISQ::TorqueValue")` | **rejected**: `Variable ... is not valid as a type` | accepted | yes | no type for `attribute[...]` |
+| D open module | module with `__getattr__` returning `Any` | accepted for `attribute[isq_dyn.TorqueValue]` | n/a | yes | names are not checked at all: a typo passes the type check |
+
+The pilot accepts all five SysML shapes needed: `public import ISQ::TorqueValue;`, `private import ISQ::TorqueValue;`, `alias Torque for ISQ::TorqueValue;`, `attribute torque : ISQ::TorqueValue;` and the three OMG files of training 01 as they are (`Package Example`, `Comment Example`, `Documentation Example`: ACCEPTED).
+
+**Recommendation: B, with a small table of library modules** (`snakeoil.lib.isq` gives `ISQ`, `snakeoil.lib.scalar_values` gives `ScalarValues`): a real Python import, typed, checked by mypy and ruff, and the reader only has to read `from snakeoil.lib.<module> import <names>` (the same ast form as today). `import snakeoil.lib.isq as isq` with `isq.TorqueValue` (A) is the same mapping, the qualified form; read both. The stub modules contain only the library names a model needs, added when an example needs them (a generator from the pilot library is a later task); `visibility` (`public import` or `private import`) as a keyword form: `from snakeoil.lib.isq import TorqueValue` is private by default, public by `public_import(TorqueValue)`? (open).
+
 ## Risks and spikes (T-34 spike first, as in T-24 and T-29)
 - mypy: `Vehicle.eng` as an argument of `redefines` (works in slice 5 for flows), multiplicity `Many[T, 4]` as annotation with a value `= subsets(parts)`, overriding a member in a subclass with another type (`mypy: incompatible types in assignment` for a redefinition with a more special type is probably fine, with another multiplicity type it is not).
 - ruff: F821 for names not yet defined; the `(a, b)` multiple bases.
