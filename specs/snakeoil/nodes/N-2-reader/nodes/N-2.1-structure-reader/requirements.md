@@ -11,6 +11,8 @@
 | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
 | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
 | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
+| 5 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
+| 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056 |
 
 ## Requirements
 
@@ -547,6 +549,136 @@
 - Status: Approved
 - History: slice 5 draft, 2026-11-26; Approved in batch in Emacs on 2026-11-27
 
+### REQ-SRD-047 – State machine classes
+- Level: low   Subject: StructureReader
+- Group: State machine reading
+- Text: The StructureReader shall read a module-level class with the single base StateMachine as a state machine with its name, its line and its subject, the part class named by the class attribute `subject`.
+- Rationale: Example: `class GameFlow(StateMachine): subject = SnakeGame`. The subject becomes `ref snakeGame : SnakeGame;` (A-16).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-047
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-048 – States and the initial state
+- Level: low   Subject: StructureReader
+- Group: State machine reading
+- Text: The StructureReader shall read each nested class with the single base State as a state of the machine in source order, and the state with the class attribute `initial = True` as the initial state.
+- Rationale: Example: `class Idle(State): initial = True`.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-048
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-049 – Entry and exit actions
+- Level: low   Subject: StructureReader
+- Group: State machine reading
+- Text: The StructureReader shall read each method of a state decorated with on_entry or on_exit as an entry action or an exit action with its name, in source order, and keep the source text of its body.
+- Rationale: The SysML result holds the name and the body as a comment (REQ-BEH-003). The body is never executed (DR-5).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-049
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-050 – Transitions
+- Level: low   Subject: StructureReader
+- Group: State machine reading
+- Text: The StructureReader shall read each method of a machine decorated with transition(source, target) as a transition with the name of the method, its source state, its target state and its line.
+- Rationale: Example: `@transition(Idle, Running) def begin(g): ...` gives the transition `begin` from `Idle` to `Running`. The name comes from the method (design sheet point 4).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-050
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-051 – Guards and triggers
+- Level: low   Subject: StructureReader
+- Group: State machine reading
+- Text: The StructureReader shall read the single return expression of a transition method, and the lambda given as trigger, with the constraint expression subset, the first parameter standing for the subject, and hand both as guard and trigger of the transition.
+- Rationale: REQ-BEH-005: both are joined with `and` by the writer. The function is the guard, the lambda an optional trigger (decision of maldun 2026-11-28). Example: `g.key_in == "space"` is the feature path `keyIn` of the subject.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-051
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-052 – Missing or wrong subject
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If a state machine has no class attribute `subject` or its subject is not a part class of the model, then the StructureReader shall report an error with the name of the machine and its line.
+- Rationale: Without a subject there is nothing the guards can read (A-16).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-052
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-053 – Not exactly one initial state
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If a state machine has no initial state or more than one, then the StructureReader shall report an error naming the machine and, for more than one, the states.
+- Rationale: REQ-BEH-002 needs one target for `entry; then ...;`. Decision proposed 2026-11-28: no initial state is an error too (to be confirmed by maldun).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-053
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-054 – Unknown source or target
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If the source or the target of a transition is not a state of its own machine, then the StructureReader shall report an error naming the transition and the state, with the line of the transition.
+- Rationale: Example: `@transition(Idle, Elsewhere)` with `Elsewhere` defined in another machine.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-054
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-055 – Guard outside the subset or off the subject
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If the body of a transition method is not a single return of an expression of the constraint expression subset, or a feature path of a guard or trigger does not start at the first parameter with a feature of the subject, then the StructureReader shall report an error naming the transition and the construct, with its line.
+- Rationale: REQ-BEH-006 as amended by A-16: every feature path starts at the subject. Same subset as for requirement constraints (OQ-9), so no locals and no calls.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-055
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-SRD-056 – Malformed state machine class
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If a class has StateMachine and another base, a nested class of a machine is no State, a state class has another base or a name used twice in the machine, or a decorator has the wrong arguments, then the StructureReader shall report an error with the name and the line.
+- Rationale: Same rule as REQ-SRD-039 and REQ-SRD-041 for actions: nothing is dropped silently.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-056
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
 ## Assumptions
 
 none
@@ -595,3 +727,13 @@ none
 | REQ-SRD-039 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-039 | Draft |
 | REQ-SRD-040 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-040 | Draft |
 | REQ-SRD-041 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-041 | Draft |
+| REQ-SRD-047 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-047 | Draft |
+| REQ-SRD-048 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-048 | Draft |
+| REQ-SRD-049 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-049 | Draft |
+| REQ-SRD-050 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-050 | Draft |
+| REQ-SRD-051 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-051 | Draft |
+| REQ-SRD-052 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-052 | Draft |
+| REQ-SRD-053 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-053 | Draft |
+| REQ-SRD-054 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-054 | Draft |
+| REQ-SRD-055 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-055 | Draft |
+| REQ-SRD-056 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-056 | Draft |

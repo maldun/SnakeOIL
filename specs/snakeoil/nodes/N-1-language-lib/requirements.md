@@ -10,6 +10,7 @@
 | 1 | Vocabulary | Names a model imports | REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017 |
 | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
 | 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
+| 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
 
 ## Requirements
 
@@ -286,6 +287,45 @@
 - Status: Draft
 - History: slice 5 draft, 2026-11-25
 
+### REQ-LIB-022 – State machine base classes
+- Level: high   Subject: LanguageLib
+- Group: State machine vocabulary
+- Text: The LanguageLib shall provide the base classes StateMachine and State for the state machines of a model.
+- Rationale: IF-001. Example: `class GameFlow(StateMachine)` with the nested `class Idle(State)`.
+- Parent: REQ-SYN-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-022
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-LIB-023 – Transition and action decorators
+- Level: high   Subject: LanguageLib
+- Group: State machine vocabulary
+- Text: The LanguageLib shall provide the decorators on_entry, on_exit and transition(source, target, trigger=None).
+- Rationale: Owner decisions 2026-11-16 and 2026-11-28 (design sheet point 3): the function under `@transition` is the guard, `trigger` is an optional lambda. Example: `@transition(Idle, Running, trigger=lambda g: g.key_in == "space")`.
+- Parent: REQ-BEH-003, REQ-BEH-004, REQ-BEH-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-023
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
+### REQ-LIB-024 – State machine model type check
+- Level: high   Subject: LanguageLib
+- Group: State machine vocabulary
+- Text: The LanguageLib shall let a model with state machines, states, the class attributes subject and initial, entry and exit actions and transitions pass the strict type check and the style check without findings.
+- Rationale: OC-2: the usual checks of the host language work on these forms. Example: the Snake model `examples/snake.pyio`.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-024
+- Status: Draft
+- History: slice 6 draft, 2026-11-28
+
 ## Assumptions
 
 none
@@ -314,3 +354,6 @@ none
 | REQ-LIB-019 | high | REQ-SYN-019 | LanguageLib | – | – | TC-LIB-019 | Draft |
 | REQ-LIB-020 | high | REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | LanguageLib | – | – | TC-LIB-020 | Draft |
 | REQ-LIB-021 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-021 | Draft |
+| REQ-LIB-022 | high | REQ-SYN-006 | LanguageLib | – | – | TC-LIB-022 | Draft |
+| REQ-LIB-023 | high | REQ-BEH-003, REQ-BEH-004, REQ-BEH-005 | LanguageLib | – | – | TC-LIB-023 | Draft |
+| REQ-LIB-024 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-024 | Draft |

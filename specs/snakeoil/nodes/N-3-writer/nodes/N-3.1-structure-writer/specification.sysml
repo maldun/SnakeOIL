@@ -18,6 +18,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
         //| | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
         //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
+        //| | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
+        //| | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035 |
         //|
         //| ## Requirements
         //|
@@ -548,6 +550,114 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-029:Parent:REQ-SWR-015' from 'REQ-SWR-029' to 'REQ-SWR-015';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-031' from 'REQ-SWR-029' to 'TC-SWR-031';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-032' from 'REQ-SWR-029' to 'TC-SWR-032';
+        requirement def <'REQ-SWR-030'> ReqSwr030 {
+            doc /* The StructureWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref <subject> : <Part>;` named after the camel-cased class name of the subject. */
+            attribute '@Title' = "State definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-006 (A-16). Example: `state def GameFlow { ref snakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28.";
+            attribute 'Parent' = "REQ-WRT-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-034";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-030:Parent:REQ-WRT-008' from 'REQ-SWR-030' to 'REQ-WRT-008';
+        dependency 'REQ-SWR-030:Verified by:TC-SWR-034' from 'REQ-SWR-030' to 'TC-SWR-034';
+        requirement def <'REQ-SWR-031'> ReqSwr031 {
+            doc /* The StructureWriter shall write each state as `state <name>;` or as a state with a body when it has actions, and the initial state as the target `entry; then <name>;` before the states. */
+            attribute '@Title' = "States and the entry transition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-002. Round 03: `entry; then idle;` accepted.";
+            attribute 'Parent' = "REQ-WRT-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-035";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-031:Parent:REQ-WRT-008' from 'REQ-SWR-031' to 'REQ-WRT-008';
+        dependency 'REQ-SWR-031:Verified by:TC-SWR-035' from 'REQ-SWR-031' to 'TC-SWR-035';
+        requirement def <'REQ-SWR-032'> ReqSwr032 {
+            doc /* The StructureWriter shall write an entry action as `entry action <name>;` and an exit action as `exit action <name>;` in the body of its state, each with the source text of the Python body as a comment. */
+            attribute '@Title' = "Entry and exit actions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-BEH-003: the SysML result holds the name only; real action bodies come in a later goal.";
+            attribute 'Parent' = "REQ-WRT-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-036";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-032:Parent:REQ-WRT-008' from 'REQ-SWR-032' to 'REQ-WRT-008';
+        dependency 'REQ-SWR-032:Verified by:TC-SWR-036' from 'REQ-SWR-032' to 'TC-SWR-036';
+        requirement def <'REQ-SWR-033'> ReqSwr033 {
+            doc /* The StructureWriter shall write a transition as `transition <name> first <source> if <condition> then <target>;`, the condition being the trigger and the guard joined with `and` when both exist and the one that exists otherwise, with the feature paths written from the reference to the subject. */
+            attribute '@Title' = "Transitions with conditions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-BEH-004, REQ-BEH-005. Example: `transition begin first idle if snakeGame.keyIn == \"space\" then running;`. The condition uses the expression writer of the requirements (minimal parentheses, REQ-SWR precedence rules).";
+            attribute 'Parent' = "REQ-WRT-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-037";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-033:Parent:REQ-WRT-008' from 'REQ-SWR-033' to 'REQ-WRT-008';
+        dependency 'REQ-SWR-033:Verified by:TC-SWR-037' from 'REQ-SWR-033' to 'TC-SWR-037';
+        requirement def <'REQ-SWR-034'> ReqSwr034 {
+            doc /* The StructureWriter shall write the state definitions after the part definitions, in source order. */
+            attribute '@Title' = "Order of state definitions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A state definition refers to a part, so the part comes first; keeps the output the same for the same model (REQ-WRT-002). Extends REQ-SWR-021 and REQ-SWR-028.";
+            attribute 'Parent' = "REQ-WRT-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-038";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-034:Parent:REQ-WRT-002' from 'REQ-SWR-034' to 'REQ-WRT-002';
+        dependency 'REQ-SWR-034:Verified by:TC-SWR-038' from 'REQ-SWR-034' to 'TC-SWR-038';
+        requirement def <'REQ-SWR-035'> ReqSwr035 {
+            doc /* If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012. */
+            attribute '@Title' = "Names in state machines";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "State machine layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Applies REQ-SWR-012 to REQ-SWR-015 to state machines. Example: a transition named `start` clashes with an inherited name (round 03), `begin` does not.";
+            attribute 'Parent' = "REQ-SWR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-039";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 6 draft, 2026-11-28";
+        }
+        dependency 'REQ-SWR-035:Parent:REQ-SWR-015' from 'REQ-SWR-035' to 'REQ-SWR-015';
+        dependency 'REQ-SWR-035:Verified by:TC-SWR-039' from 'REQ-SWR-035' to 'TC-SWR-039';
         //| ## Assumptions
         //|
         //| none
@@ -584,5 +694,11 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-027 | low | REQ-WRT-007 | StructureWriter | – | – | TC-SWR-029 | Draft |
         //| | REQ-SWR-028 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-030 | Draft |
         //| | REQ-SWR-029 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-031, TC-SWR-032 | Draft |
+        //| | REQ-SWR-030 | low | REQ-WRT-008 | StructureWriter | – | – | TC-SWR-034 | Draft |
+        //| | REQ-SWR-031 | low | REQ-WRT-008 | StructureWriter | – | – | TC-SWR-035 | Draft |
+        //| | REQ-SWR-032 | low | REQ-WRT-008 | StructureWriter | – | – | TC-SWR-036 | Draft |
+        //| | REQ-SWR-033 | low | REQ-WRT-008 | StructureWriter | – | – | TC-SWR-037 | Draft |
+        //| | REQ-SWR-034 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-038 | Draft |
+        //| | REQ-SWR-035 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-039 | Draft |
     }
 }
