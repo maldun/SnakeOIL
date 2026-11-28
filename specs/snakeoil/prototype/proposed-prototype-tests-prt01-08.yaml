@@ -45,6 +45,10 @@ prototype_tests:
       covers: [REQ-RDR-012, REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035, REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041, REQ-SWR-029]
       what: "the reader and writer turn the action look-alike into the golden SysML text with no problem"
       command: "PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_actions.pyio | cmp - tests/helpers/golden/lamp_actions.sysml"
+    PRT-12:
+      covers: [REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-WRT-008, REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033, REQ-REF-006]
+      what: "the real pilot accepts the SysML target form of the Snake state machine with a ref to the subject and guards on its features (A-16); a state definition nested in the part is rejected (spike 2026-11-28, run accepted 2026-11-28)"
+      command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml"
   waivers:  # proposed by the agent in the amendment of 2026-11-19; decided_by must be filled in by a person
     ASM-001: {reason: "precedent: read on 2026-11-16 from the owner's machine; validation re-checks it", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
     REQ-CHK-009: {reason: "no prototype: the corpus run waits for the corpus goal (G-MVP.CORPUS)", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}

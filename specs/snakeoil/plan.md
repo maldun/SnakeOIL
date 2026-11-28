@@ -326,6 +326,61 @@ Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus ins
 - Done when: all slice 5 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 5 (owner writes the Flashlight actions in the language, VAL-001)
 
+# Slice 6: Snake, states, transitions, guards (G-MVP.SNAKE, OC-1 and OC-2 for Snake)
+
+**Requirements:** nodes N-1 (LIB-022..024), N-2 (RDR-013), N-2.1 (SRD-047..056), N-3 (WRT-008), N-3.1 (SWR-030..035) and REQ-SYN-006, REQ-BEH-001..006 (REQ-BEH-006 as amended by A-16), REQ-REF-006   **Status:** Draft
+
+Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the subject named from the camel-cased class of the subject, the function is the guard and `trigger=` an optional lambda joined with `and`, transition name from the function name; scope left out: action bodies, `do`, accept triggers, composite and parallel states, loops, FR-7, `@satisfy`). Open: the amendment A-16 (REQ-BEH-006, TC-BEH-006) is approved by maldun in the log but not yet applied to the requirement.
+
+## Deployment and feedback (M51)
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/snake.pyio -o /tmp/snake.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/snake.sysml`
+- Feedback slice: **Slice 6 = T-29 to T-33.** Covered: state machines with states, initial state, entry and exit actions, transitions with trigger and guard on the subject (the Snake model). Not done yet: the six further OMG examples (G-MVP.CORPUS), the goal acceptance of G-MVP.SNAKE.
+- Prototype tests: PRT-12 (the pilot accepts the target form with `ref` to the subject; run accepted 2026-11-28, `prototype/runs/prt-12-snake-state-ref.sysml`, declaration proposed in `prototype/proposed-prototype-tests-prt01-08.yaml`); PRT-05 (round 01 form) stays as history; the type check of the Python forms is the spike of T-29.
+- Order of work: the protected checks of this slice are staged for the owner (IF-002 v4 and its contract check, red tests, golden file `snake.sysml`; test requirements TR-SL6-001..005 in `test-requirements-slice6-proposal.md`); then `plan-baseline-slice6`. The red tests fail until T-29..T-33 are done.
+- Branch: current work is on `goal/mvp`; the goal file of G-MVP.SNAKE names `goal/mvp.snake`. Decide before the red tests are installed.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-29 | REQ-LIB-022..024, the forms of REQ-SYN-006 | TC-LIB-022..024 | – |
+| T-30 | IF-002 v4 types, REQ-SRD-047..050, 052, 053, 056 | TC-SRD-047..050, 052, 053, 056, IF-002 v4 checks | T-29 |
+| T-31 | REQ-SRD-051, 054, 055, REQ-RDR-013 | TC-SRD-051, 054, 055, TC-RDR-013 | T-30 |
+| T-32 | REQ-SWR-030..035, REQ-WRT-008 | TC-SWR-034..039, TC-WRT-008 | T-29 (IF-002 v4 types from T-30) |
+| T-33 | REQ-BEH-001..006, REQ-REF-006, `examples/snake.pyio` | TC-TRN-006, SMOKE-TRN-004 (stage 3) | T-31, T-32 |
+
+## Tasks
+
+### T-29: Names of the vocabulary for state machines
+- Implements: REQ-LIB-022 to REQ-LIB-024, the forms of REQ-SYN-006
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/snake.pyio (first version)
+- Notes: first a spike with strict mypy and ruff: a lambda trigger reading `g.key_in`, a guard function with an unannotated parameter, the class attributes `subject` and `initial`. If one fails, stop and come back to the owner.
+- Demonstrator after this task: the Snake model passes the strict type check and ruff (OC-2).
+
+### T-30: Reading machines, states, actions and transitions
+- Implements: IF-002 v4 types in src/snakeoil/model.py, REQ-SRD-047 to REQ-SRD-050, REQ-SRD-052, REQ-SRD-053, REQ-SRD-056
+- Touches: src/snakeoil/model.py, src/snakeoil/reader/ (a new module `states.py`, as `actions.py` was for slice 5)
+- Demonstrator after this task: `read_model` on the Snake model shows the machine, the states and the transitions without guards.
+
+### T-31: Reading guards and the state machine problems
+- Implements: REQ-SRD-051, REQ-SRD-054, REQ-SRD-055, REQ-RDR-013
+- Touches: src/snakeoil/reader/states.py, the constraint expression reader (reused for guards, OQ-9)
+- Demonstrator after this task: the Snake model is read completely, with no problem.
+
+### T-32: Writing the state definitions
+- Implements: REQ-SWR-030 to REQ-SWR-035, REQ-WRT-008
+- Touches: src/snakeoil/writer/states.py, src/snakeoil/writer/names.py (collision check for machine members)
+- Notes: built against hand-made models (stand-in of IF-002 v4), exact lines as in the scenarios; the guard text goes through the expression writer of the requirements writer.
+- Demonstrator after this task: the hand-made Snake model is written equal to the golden file.
+
+### T-33: Translate, Snake model, pilot
+- Implements: REQ-BEH-001 to REQ-BEH-006, REQ-REF-006
+- Touches: src/snakeoil/translate.py (only if needed), examples/snake.pyio (final), `docs/deviations.md` (if any)
+- Demonstrator after this task: **slice 6 complete**: `translate` turns the Snake model into SysML that the real pilot accepts (OC-1, OC-2).
+- Done when: all slice 6 tests green incl. stage 3, `status.md` rows `real`, current-state record updated; the goal check of G-MVP.SNAKE runs (`goal_check.py`)
+- Feedback slice: Slice 6 (owner writes the Snake model in the language, VAL-001)
+
+---
+
 ---
 
 # Amendment: prototype tests replace plausibility ratings (2026-11-19)
