@@ -87,6 +87,12 @@ The pilot accepts all five SysML shapes needed: `public import ISQ::TorqueValue;
 
 **Recommendation: B, with a small table of library modules** (`snakeoil.lib.isq` gives `ISQ`, `snakeoil.lib.scalar_values` gives `ScalarValues`): a real Python import, typed, checked by mypy and ruff, and the reader only has to read `from snakeoil.lib.<module> import <names>` (the same ast form as today). `import snakeoil.lib.isq as isq` with `isq.TorqueValue` (A) is the same mapping, the qualified form; read both. The stub modules contain only the library names a model needs, added when an example needs them (a generator from the pilot library is a later task); `visibility` (`public import` or `private import`) as a keyword form: `from snakeoil.lib.isq import TorqueValue` is private by default, public by `public_import(TorqueValue)`? (open).
 
+## Decisions of maldun, 2026-11-28 (second round)
+1. **Library imports:** both forms, A and B. The reader accepts `from snakeoil.lib.<module> import <names>` and `import snakeoil.lib.<module> as <alias>` with qualified names; one mapping table (`isq` to `ISQ`, `scalar_values` to `ScalarValues`). The public form of an import is settled with the slice 8 requirements.
+2. **Multiplicity:** `Many[T, Literal[4]]` and `Many[T, Literal[4], Literal[6]]` for `[4..6]`.
+3. **Deviations for OC-1:** minimal list: the anonymous `part redefines cyl[4]` written with a name, and the order of `satisfy` inside a part. Everything else must be translated; a failing form comes back to maldun.
+4. **Goal G-MVP.CORPUS:** agreed in principle (two slices, 7 and 8). maldun signs the goal file; until then `goal_check.py` may still report GL4.
+
 ## Risks and spikes (T-34 spike first, as in T-24 and T-29)
 - mypy: `Vehicle.eng` as an argument of `redefines` (works in slice 5 for flows), multiplicity `Many[T, 4]` as annotation with a value `= subsets(parts)`, overriding a member in a subclass with another type (`mypy: incompatible types in assignment` for a redefinition with a more special type is probably fine, with another multiplicity type it is not).
 - ruff: F821 for names not yet defined; the `(a, b)` multiple bases.
