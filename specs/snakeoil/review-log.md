@@ -463,3 +463,20 @@
 | TC-SWR-037 | check | 991a5f474d84 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
 | TC-SWR-038 | check | 5e739904c772 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
 | TC-SWR-039 | check | 0b66a70d2a22 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-BEH-006 | requirement | 54750300f707 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-TRN-006 | check | 5e9917c79397 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-001 | check | 3e1ace01f26c | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-002 | check | 5c7554c676b5 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-003 | check | e15f0319a63d | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-004 | check | cb4c02706e57 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-005 | check | f65d6e340c8a | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-006 | check | 2f34902378ff | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-REF-006 | check | bdfbc95f060d | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-004 | test requirement | fcf13db824ee | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-005 | test requirement | 510228d7d4e4 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-006 | test requirement | 6e5c4e1a1955 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-001 | test requirement | e4638a5625da | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-002 | test requirement | 73f208c4e13c | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-003 | test requirement | b69cb1b21cc4 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-004 | test requirement | 4bec3c6e3c00 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-005 | test requirement | e25450709482 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
