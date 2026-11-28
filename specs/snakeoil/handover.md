@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-Written 2026-11-27 on branch `goal/mvp` (slice 4 done and verified independently; slice 5 implemented, T-24 to T-28, verified with findings; F-1 to F-5 fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Updated 2026-11-28 (end of session: slice 6 started, see "Slice 6" below). Written 2026-11-27 on branch `goal/mvp` (slice 4 done and verified independently; slice 5 implemented, T-24 to T-28, verified with findings; F-1 to F-5 fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
@@ -33,7 +33,23 @@ Independent verification (fresh agent, 2026-11-27, verified commit 6697b96): `ve
 
 Prototype tests: PRT-09, PRT-10, PRT-11 are run and recorded; PRT-01..08 were re-run on 2026-11-27 (results and fingerprints in `prototype-results.yaml`), and their declaration is **proposed** in `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml`: the owner pastes it into `prototype-tests.yaml` (which now holds only PRT-09) and fills in the waivers (`decided_by`, `decided`). Review of the slice 5 scenarios and TR-SL5-001..003 is logged (`3491f7d`).
 
-**Open at the end of the session 2026-11-28 (do these first):**
+## Slice 6 (Snake): started, design sheet only
+
+Written 2026-11-28. Plan phase of G-MVP.SNAKE has begun; nothing beyond `slice6-design.md` (commit `67f611e`) exists. No requirements, scenarios, tests or tasks yet. The working tree was clean at `ea0d1e4` (Emacs lock files removed) before it.
+
+**Decided by maldun (2026-11-28):** (1) the state definition declares the subject as `ref snakeGame : SnakeGame;` and guards read its real typed features (`snakeGame.keyIn == "space"`); the round 01 form with invented Boolean attributes is dropped; (2) the reference is named from the camel-cased class name of the subject; (3) the function is the guard (one `return <expr>`), `trigger=` is an optional lambda, both joined with `and` (REQ-BEH-005), transition name is the function name.
+
+**Pilot spike (2026-11-28, scratchpad, not yet recorded as a prototype test):** a `state def` with `ref game : Game;` and guards `game.keyIn == "space"` is ACCEPTED. A nested `exhibit state` with bare feature names is REJECTED. To be turned into a PRT-nn (add to the proposed prototype declarations) with the SysML file kept under `prototype/`.
+
+**Not yet confirmed (design sheet points 4 to 6):** `begin` instead of `start` (reserved-name warning), scope left out (action bodies, `do`, accept triggers, composite and parallel states, loops, FR-7), `@satisfy` on the machine.
+
+**Next steps:**
+1. Amendment A-16: reword REQ-BEH-006 (frozen in G-MVP, so a joint amendment with CORE and SNAKE; maldun approves; the requirement and TC-BEH-006 change together).
+2. Requirements for slice 6: N-1 vocabulary (`StateMachine`, `State`, `transition`, `on_entry`, `on_exit`; REQ-LIB-022..), N-2.1 reader (IF-002 v4 types, machines, transitions, guards, problems), N-3.1 writer, N-5/translate; guards go through the existing constraint-expression subset (OQ-9). Then scenarios in `test-spec.md`, test requirements (staged for maldun; `test-requirements.md` is protected), review in small batches, plan.md section "Slice 6" (T-29 to T-33 sketched in the design sheet), `examples/snake.pyio`, `goal_check.py` and `trace_check.py`.
+3. G-MVP.SNAKE `goal.md` says line of work `goal/mvp.snake` and Plan "in progress"; current work is on `goal/mvp`, check which branch to use before the red tests.
+4. The open owner steps listed above (Emacs tools restart, test-requirements paste, prototype declarations, re-approvals, pushes) still stand and are unchanged.
+
+**Open at the end of the session 2026-11-28 (slice 5 owner steps; do these first):**
 1. **Emacs restart:** after it run `M-x requirement-enable-claude-tools` (the `requirement_*` tools in a Claude session are registered then; the updated skill allows `requirement_set_status` with `Approved` only after `M-x requirement-delegate-gates` on the file, 15 minutes, one gate). The attempt on `nodes/N-1-language-lib/requirements.md` still failed with "gate status: people decide" (old registration or expired delegation). Items waiting for `Approved`: REQ-LIB-018..021 (`nodes/N-1-language-lib/requirements.md`), REQ-RDR-012 (`nodes/N-2-reader/requirements.md`), REQ-WRT-007 (`nodes/N-3-writer/requirements.md`), REQ-SYN-017..022 and REQ-STR-016..020 (`requirements.md`); their review is logged as approved. Otherwise `C-c r S` or `requirement-approve-drafts`.
 2. **Protected `test-requirements.md`:** paste `specs/snakeoil/test-requirements-slice5-unit-proposal.md` (replace Groups rows 5 and 6, append TR-SL5-004..006; they cover TC-LIB-018, TC-SRD-030..046, TC-SWR-024..033). `.claude/settings.json` denies the agent edits (`Edit/Write(specs/snakeoil/**/test-requirements.md)`); either paste it yourself or lift that pair of rules for the edit. Afterwards run `trace_check.py` (the "no test requirement applies" errors for slice 5 must be gone) and delete the proposal file.
 3. **Prototype declarations:** paste `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml` (tests PRT-01..08, 10, 11 and the 8 waivers with `decided_by`/`decided` to fill in) into `specs/snakeoil/prototype-tests.yaml` (holds only PRT-09; fingerprints in `prototype-results.yaml` depend on the `covers` lists). With the file as proposed `req_prototype_tests.py` reports 0 errors, 0 warnings.
