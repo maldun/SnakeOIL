@@ -192,6 +192,16 @@
 | TC-SRD-044 | REQ-SRD-038 (A-14) | unit | 1 | `bad = flow(A, B)` with two nested actions | one error naming bad at its line, not one per end | exact (stage 1) |
 | TC-SRD-045 | REQ-SRD-032 (A-14) | unit | 1 | `late = flow(C.p, B.p)` where C is defined after the flow | one error naming C at the line of the flow; no flow is read | exact (stage 1) |
 | TC-SRD-046 | REQ-SRD-004 (A-15) | unit | 1 | the part members `q: float`, `t: Celsius` (unit type), `g: Glow` (attribute definition), `lamp: Lamp` (part) and `r: attribute[float]` | one error each for q, t and g naming the member, at its line; lamp and r are read | exact (stage 1) |
+| TC-SRD-047 | REQ-SRD-047 | unit | 1 | the scenario of state machine classes | the machine GameFlow with the subject SnakeGame | exact (stage 1) |
+| TC-SRD-048 | REQ-SRD-048 | unit | 1 | the scenario of states and the initial state | three states in source order, Idle initial | exact (stage 1) |
+| TC-SRD-049 | REQ-SRD-049 | unit | 1 | the scenario of entry and exit actions | one entry and one exit action with the body text | exact (stage 1) |
+| TC-SRD-050 | REQ-SRD-050 | unit | 1 | the scenario of transitions | two transitions with name, source and target | exact (stage 1) |
+| TC-SRD-051 | REQ-SRD-051 | unit | 1 | the scenario of guards and triggers | guard and trigger as expressions on the subject | exact (stage 1) |
+| TC-SRD-052 | REQ-SRD-052 | unit | 1 | the scenario of missing or wrong subject | one error naming the machine at its line, each | exact (stage 1) |
+| TC-SRD-053 | REQ-SRD-053 | unit | 1 | the scenario of not exactly one initial state | one error each; B names both states | exact (stage 1) |
+| TC-SRD-054 | REQ-SRD-054 | unit | 1 | the scenario of unknown source or target | one error each naming the transition and the state | exact (stage 1) |
+| TC-SRD-055 | REQ-SRD-055 | unit | 1 | the scenario of guard outside the subset or off the subject | one error each at the line of the transition | exact (stage 1) |
+| TC-SRD-056 | REQ-SRD-056 | unit | 1 | the scenario of malformed state machine class | one error each; nothing dropped silently | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -210,17 +220,30 @@
 | TC-SWR-031 | REQ-SWR-029 | unit | 1 | an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse` | one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid | exact (stage 1) |
 | TC-SWR-032 | REQ-SWR-029 | unit | 1 | the usages `glow` (of G) and `act9` (of the action definition `act9`) with the attribute definition `glow` | one error naming `glow` twice at the usage line and one for `act9` | exact (stage 1) |
 | TC-SWR-033 | REQ-SWR-012 | unit | 1 | an action with the parameter `start` and a nested action `self` with the parameter `start` | three warnings at the lines of the three members and no error | exact (stage 1) |
+| TC-SWR-034 | REQ-SWR-030 | unit | 1 | the scenario of state definition with the subject reference | `state def GameFlow` with `ref snakeGame : SnakeGame;` | exact (stage 1) |
+| TC-SWR-035 | REQ-SWR-031 | unit | 1 | the scenario of states and the entry transition | `entry; then idle;` before the states in source order | exact (stage 1) |
+| TC-SWR-036 | REQ-SWR-032 | unit | 1 | the scenario of entry and exit actions | `entry action resetScore;` and `exit action saveHighscore;` with the body as a comment | exact (stage 1) |
+| TC-SWR-037 | REQ-SWR-033 | unit | 1 | the scenario of transitions with conditions | transition lines with the condition from the trigger and the guard joined with `and` | exact (stage 1) |
+| TC-SWR-038 | REQ-SWR-034 | unit | 1 | the scenario of order of state definitions | state definitions after the part definitions | exact (stage 1) |
+| TC-SWR-039 | REQ-SWR-035 | unit | 1 | the scenario of names in state machines | one error per collision and one warning for a reserved name | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
 | TC-LIB-019 | REQ-LIB-019 | component | 1 | the annotations `Param[Out, Light]`, `Param[In, Light]`, `In` and `Out` in action classes | strict mypy reports no finding | exact (stage 1) |
 | TC-LIB-020 | REQ-LIB-020 | component | 1 | `flow(A.p, B.q)`, `perform(u.A)`, `perform(u.A, p=port.f)` and `connect(X.p, Y.q, perform=u.f)` in a model | strict mypy reports no finding, and each can be assigned or used as a statement as the form requires | exact (stage 1) |
 | TC-LIB-021 | REQ-LIB-021 | component | 1 | the action look-alike `examples/lamp_actions.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-022 | REQ-LIB-022 | unit | 1 | a class derived from StateMachine with a nested class derived from State | both are valid classes; `StateMachine` and `State` are importable from snakeoil | exact (stage 1) |
+| TC-LIB-023 | REQ-LIB-023 | component | 1 | `@on_entry`, `@on_exit` and `@transition(Idle, Running, trigger=lambda g: g.key_in == "space")` on methods | strict mypy reports no finding | exact (stage 1) |
+| TC-LIB-024 | REQ-LIB-024 | component | 1 | the Snake model `examples/snake.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-RDR-012 | REQ-RDR-012 | component | 1 | the action look-alike read as a whole | one action definition with three nested actions, four parameters, two flows, one action usage, three performs and two interfaces with a perform, and no problem | exact (stage 1) |
+| TC-RDR-013 | REQ-RDR-013 | component | 1 | the Snake model read as a whole | one state machine GameFlow with subject SnakeGame, three states, two actions, two transitions with guards, and no problem | exact (stage 1) |
 | TC-WRT-007 | REQ-WRT-007 | component | 1 | the structure model of the action look-alike (stand-in) | the text equals the golden text of TC-TRN-005 | exact (stage 1) |
+| TC-WRT-008 | REQ-WRT-008 | component | 1 | the structure model of the Snake model (stand-in) | the text equals the golden text of TC-TRN-006 | exact (stage 1) |
 | TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
+| TC-TRN-006 | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | component | 1 | translate `examples/snake.pyio` | exit 0 and the golden text | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
+| SMOKE-TRN-004 | REQ-REF-006, REQ-WRT-008 | smoke | 3 | the translated Snake model checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
@@ -1216,6 +1239,24 @@ none in slice 1 (no performance bound; HR decision).
 - When: strict mypy and ruff (the rules of the project) are run on the copy
 - Then: both report no findings
 
+### TC-LIB-022 – Base classes StateMachine and State
+- Verifies: REQ-LIB-022
+- Given: a file with `class GameFlow(StateMachine)` holding the nested class `class Idle(State)`, importing both from snakeoil
+- When: the file is imported
+- Then: no error is raised and GameFlow and Idle are classes
+
+### TC-LIB-023 – Decorators pass strict mypy
+- Verifies: REQ-LIB-023
+- Given: a file with a state machine whose state Running has a method under `@on_entry` and one under `@on_exit`, and a method under `@transition(Idle, Running, trigger=lambda g: g.key_in == "space")` and one under `@transition(Running, Over)`
+- When: strict mypy is run on it
+- Then: mypy reports no findings
+
+### TC-LIB-024 – The Snake model passes strict mypy and the style check
+- Verifies: REQ-LIB-024
+- Given: the example `examples/snake.pyio` (written in T-33) copied to a .py file
+- When: strict mypy and ruff (the rules of the project) are run on the copy
+- Then: both report no findings
+
 ### TC-SRD-014 – An attribute definition is read
 - Verifies: REQ-SRD-014
 - Given: a file with `class Beam(Attribute): ...` at line 4
@@ -1415,6 +1456,66 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is read
 - Then: one error each for q, t and g naming the member, at its line; lamp and r are read
 
+### TC-SRD-047 – State machine classes
+- Verifies: REQ-SRD-047
+- Given: `class GameFlow(StateMachine)` at line 12 with `subject = SnakeGame`, SnakeGame a part class
+- When: it is read
+- Then: the model has one state machine GameFlow at line 12 with the subject SnakeGame and no problem
+
+### TC-SRD-048 – States and the initial state
+- Verifies: REQ-SRD-048
+- Given: a state machine with the nested classes `Idle(State)` with `initial = True`, `Running(State)` and `Over(State)` in this order
+- When: it is read
+- Then: three states in the order Idle, Running, Over; Idle is the initial state
+
+### TC-SRD-049 – Entry and exit actions
+- Verifies: REQ-SRD-049
+- Given: the state Running with `@on_entry def reset_score(g): g.score = 0` and `@on_exit def save_highscore(g): ...`
+- When: it is read
+- Then: the entry action reset_score and the exit action save_highscore of Running, each with the source text of its body, and no problem
+
+### TC-SRD-050 – Transitions
+- Verifies: REQ-SRD-050
+- Given: `@transition(Idle, Running)` on `def begin(g)` and `@transition(Running, Over)` on `def crash(g)`
+- When: it is read
+- Then: the transition begin from Idle to Running and the transition crash from Running to Over, each at its line
+
+### TC-SRD-051 – Guards and triggers
+- Verifies: REQ-SRD-051
+- Given: `@transition(Idle, Running, trigger=lambda g: g.key_in == "space")` on `def begin(g): return g.ok`, and `@transition(Running, Over)` on `def crash(g): return g.wall_hit or g.self_hit`
+- When: it is read
+- Then: begin has the trigger `keyIn == "space"` and the guard `ok`; crash has the guard `wallHit or selfHit` and no trigger; the feature paths start at the subject
+
+### TC-SRD-052 – Missing or wrong subject
+- Verifies: REQ-SRD-052
+- Given: the machine A at line 3 without `subject`, and the machine B at line 9 with `subject = int`
+- When: it is read
+- Then: one error each, naming A at line 3 and B at line 9
+
+### TC-SRD-053 – Not exactly one initial state
+- Verifies: REQ-SRD-053
+- Given: the machine A at line 3 whose states have no `initial`, and the machine B at line 12 with `initial = True` on its states S and T
+- When: it is read
+- Then: one error naming A, and one error naming B and the states S and T
+
+### TC-SRD-054 – Unknown source or target
+- Verifies: REQ-SRD-054
+- Given: a transition `go` at line 15 with `@transition(Idle, Elsewhere)` where Elsewhere is a state of another machine, and a transition `back` at line 18 with `@transition(Nowhere, Idle)` where Nowhere is no class
+- When: it is read
+- Then: one error naming go and Elsewhere at line 15, and one naming back and Nowhere at line 18; no transition is read from them
+
+### TC-SRD-055 – Guard outside the subset or off the subject
+- Verifies: REQ-SRD-055
+- Given: the transitions `a` with a body of two statements at line 8, `b` returning `[x for x in g.items]` at line 12, `c` returning `h.key_in == "a"` (h is no parameter) at line 16 and `d` returning `g.nothing` (not a feature of the subject) at line 20
+- When: it is read
+- Then: one error each, naming the transition and the construct, at its line; no guard is read from them
+
+### TC-SRD-056 – Malformed state machine class
+- Verifies: REQ-SRD-056
+- Given: the classes `A(StateMachine, Part)` at line 3, a machine with the nested class `E(Part)` at line 8, the state `F(State, Part)` at line 9, two states named Idle at lines 10 and 11, and a `@transition(Idle)` with one argument at line 14
+- When: it is read
+- Then: one error each, naming the class or the decorator at its line; nothing is read silently
+
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
 - Given: the example `examples/lamp_structure.pyio`
@@ -1426,6 +1527,12 @@ none in slice 1 (no performance bound; HR decision).
 - Given: the example `examples/lamp_actions.pyio`
 - When: read_model is run on it
 - Then: one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem
+
+### TC-RDR-013 – The Snake model is read as a whole
+- Verifies: REQ-RDR-013
+- Given: the example `examples/snake.pyio`
+- When: read_model is run on it
+- Then: one state machine GameFlow at its line with the subject SnakeGame; the states idle (initial), running (entry action reset_score, exit action save_highscore) and over; the transitions begin (idle to running, guard on `keyIn == "space"`) and crash (running to over, guard `wallHit or selfHit`); and no problem
 
 ### TC-SWR-017 – Attribute definition
 - Verifies: REQ-SWR-016
@@ -1529,6 +1636,43 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is written
 - Then: three warnings, at lines 2, 3 and 4, no error, and the text is still written
 
+### TC-SWR-034 – State definition with the subject reference
+- Verifies: REQ-SWR-030
+- Given: the state machine GameFlow with the subject SnakeGame and no states
+- When: it is written
+- Then: the text has `state def GameFlow {` with `ref snakeGame : SnakeGame;` one step deeper and `}`
+
+### TC-SWR-035 – States and the entry transition
+- Verifies: REQ-SWR-031
+- Given: the state machine with the states idle (initial), running and over
+- When: it is written
+- Then: the text has `entry; then idle;` followed by `state idle;`, `state running;` and `state over;`, each one step deeper than the `state def` line, in this order
+
+### TC-SWR-036 – Entry and exit actions
+- Verifies: REQ-SWR-032
+- Note: the format of the comment with the body is proposed, to be confirmed by maldun
+- Given: the state running with the entry action reset_score (body `g.score = 0`) and the exit action save_highscore (body `...`)
+- When: it is written
+- Then: the text has `state running {` with `entry action resetScore; // g.score = 0` and `exit action saveHighscore; // ...` one step deeper and `}`
+
+### TC-SWR-037 – Transitions with conditions
+- Verifies: REQ-SWR-033
+- Given: the transitions begin (idle to running, trigger `keyIn == "space"`, no guard), crash (running to over, guard `wallHit or selfHit`) and both (idle to over, trigger `keyIn == "q"`, guard `wallHit`)
+- When: it is written
+- Then: the text has `transition begin first idle if snakeGame.keyIn == "space" then running;`, `transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;` and `transition both first idle if snakeGame.keyIn == "q" and snakeGame.wallHit then over;`
+
+### TC-SWR-038 – Order of state definitions
+- Verifies: REQ-SWR-034
+- Given: a model whose source has the state machine GameFlow first, then the part SnakeGame, then the port definition KeyPort
+- When: it is written
+- Then: the text has `port def KeyPort` before `part def SnakeGame` before `state def GameFlow`
+
+### TC-SWR-039 – Names in state machines
+- Verifies: REQ-SWR-035
+- Given: a machine with the states `my_state` and `myState` at lines 4 and 5, a transition `start` at line 9, and a machine named like the part SnakeGame at line 20
+- When: it is written
+- Then: one error naming `my_state` and `myState`, one naming the machine and the part SnakeGame, and one warning for `start` (reserved name) at line 9; no text is presented as valid
+
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006
 - Given: the structure model of the lamp example (built by hand as a stand-in for the reader)
@@ -1540,6 +1684,12 @@ none in slice 1 (no performance bound; HR decision).
 - Given: the structure model of the action look-alike (built by hand as a stand-in for the reader)
 - When: write_structure is run
 - Then: the text equals the text of TC-TRN-005 byte for byte
+
+### TC-WRT-008 – The Snake model is written as the golden text
+- Verifies: REQ-WRT-008
+- Given: the structure model of the Snake model (built by hand as a stand-in for the reader)
+- When: write_structure is run
+- Then: the text equals the text of TC-TRN-006 byte for byte
 
 ### TC-TRN-004 – The lamp example is translated
 - Verifies: REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015
@@ -1652,9 +1802,50 @@ package LampActions {
 }
 ```
 
+### TC-TRN-006 – The Snake model is translated
+- Verifies: REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006
+- Note: the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006
+- Given: `examples/snake.pyio` (written in T-33): the port definition KeyPort, the part SnakeGame with the port keyIn and the attributes wallHit and selfHit, and the state machine GameFlow of TC-RDR-013
+- When: `translate` is run on it
+- Then: the exit code is 0 and the output is exactly:
+```
+package SnakeModel {
+    private import ScalarValues::*;
+
+    port def KeyPort {
+        in key : String;
+    }
+
+    part def SnakeGame {
+        port keyIn : KeyPort;
+        attribute wallHit : Boolean;
+        attribute selfHit : Boolean;
+    }
+
+    state def GameFlow {
+        ref snakeGame : SnakeGame;
+        entry; then idle;
+        state idle;
+        state running {
+            entry action resetScore; // ...
+            exit action saveHighscore; // ...
+        }
+        state over;
+        transition begin first idle if snakeGame.keyIn == "space" then running;
+        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;
+    }
+}
+```
+
 ### SMOKE-TRN-003 – The pilot accepts the translated action look-alike
 - Verifies: REQ-WRT-007
 - Given: the output of TC-TRN-005 written to a file
+- When: the real pilot checks it (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED
+
+### SMOKE-TRN-004 – The pilot accepts the translated Snake model
+- Verifies: REQ-REF-006, REQ-WRT-008
+- Given: the output of TC-TRN-006 written to a file
 - When: the real pilot checks it (`snakeoil.refcheck check`)
 - Then: the verdict is ACCEPTED
 
