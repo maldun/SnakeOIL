@@ -242,6 +242,12 @@
 | TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-TRN-006 | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | component | 1 | translate `examples/snake.pyio` | exit 0 and the golden text | exact (stage 1) |
 | TC-BEH-006 | REQ-BEH-006 | component | 1 | translate a model with the machine GameFlow of the part SnakeGame and a guard `g.key_in == "space"` | exit 0; the state definition has `ref snakeGame : SnakeGame;` and the guard reads `snakeGame.keyIn`; no feature is declared for the guard | exact (stage 1) |
+| TC-BEH-001 | REQ-BEH-001 | component | 1 | translate the Snake model | a `state def GameFlow` holding `state idle;`, `state running {` and `state over;` | exact (stage 1) |
+| TC-BEH-002 | REQ-BEH-002 | component | 1 | translate the Snake model | `entry; then idle;` before the states | exact (stage 1) |
+| TC-BEH-003 | REQ-BEH-003 | component | 1 | translate the Snake model | entry and exit action lines in `state running` | exact (stage 1) |
+| TC-BEH-004 | REQ-BEH-004 | component | 1 | translate the Snake model | two transition lines with source and target | exact (stage 1) |
+| TC-BEH-005 | REQ-BEH-005 | component | 1 | translate a machine with a trigger and a guard, and one with a guard only | one condition: trigger and guard joined with `and`; a lone guard stands as it is | exact (stage 1) |
+| TC-REF-006 | REQ-REF-006 | smoke | 3 | the translated Snake model checked by the real pilot | ACCEPTED | exact (stage 3) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-004 | REQ-REF-006, REQ-WRT-008 | smoke | 3 | the translated Snake model checked by the real pilot | ACCEPTED | verdict (stage 3) |
@@ -1839,6 +1845,42 @@ package Snake {
 - Given: a model with the part SnakeGame (attribute keyIn of type String) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == "space"`
 - When: `translate` is run on it
 - Then: the exit code is 0; the text has `ref snakeGame : SnakeGame;` as the first line of `state def GameFlow` and `snakeGame.keyIn == "space"` in the transition; no attribute is declared in the state definition for the guard
+
+### TC-BEH-001 – A machine and its states are written as a state definition
+- Verifies: REQ-BEH-001
+- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)
+- When: `translate` is run on it
+- Then: the text has `state def GameFlow {` and, inside it, the states `state idle;`, `state running {` (with a body) and `state over;`, and no other state
+
+### TC-BEH-002 – The initial state is the target of the entry transition
+- Verifies: REQ-BEH-002
+- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)
+- When: `translate` is run on it
+- Then: the line `entry; then idle;` is the first line after the reference in `state def GameFlow`, before `state idle;`, and Running and Over are not the target
+
+### TC-BEH-003 – Entry and exit actions
+- Verifies: REQ-BEH-003
+- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) where Running has the methods `reset_score` under `@on_entry` and `save_highscore` under `@on_exit`
+- When: `translate` is run on it
+- Then: the state `running` has the lines `entry action resetScore; // ...` and `exit action saveHighscore; // ...`, and the states idle and over have no action
+
+### TC-BEH-004 – Transitions
+- Verifies: REQ-BEH-004
+- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) with the transitions begin (Idle to Running) and crash (Running to Over)
+- When: `translate` is run on it
+- Then: the text has `transition begin first idle if snakeGame.keyIn == "space" then running;` and `transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;`, in this order, after the states
+
+### TC-BEH-005 – Trigger and guard are one condition
+- Verifies: REQ-BEH-005
+- Given: a model with the part SnakeGame (attributes key_in of type str and over of type bool), the machine GameFlow with the states Idle (initial), Running and Over, the transition `begin` from Idle to Running with the trigger `lambda g: g.key_in == "space"` and the guard `return not g.over`, and the transition `crash` from Running to Over with the guard `return g.over`
+- When: `translate` is run on it
+- Then: the text has `transition begin first idle if snakeGame.keyIn == "space" and not snakeGame.over then running;` and `transition crash first running if snakeGame.over then over;`
+
+### TC-REF-006 – The pilot accepts the Snake output
+- Verifies: REQ-REF-006
+- Given: the output of TC-TRN-006 written to a file (SMOKE-TRN-004 is the automated check of this scenario)
+- When: the real pilot checks it (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED, with the state definition, the states, the actions and the two transitions in the model
 
 ### SMOKE-TRN-003 – The pilot accepts the translated action look-alike
 - Verifies: REQ-WRT-007
