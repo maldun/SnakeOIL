@@ -1460,13 +1460,13 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003 |
         //| | 7 | Golden file | – | TR-SL2-004 |
-        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003 |
+        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004 |
         //| | 9 | Contracts | – | TR-SL2-006 |
         //| | 10 | Smoke | – | TR-SL2-007 |
-        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001 |
+        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
         //|
         //|
@@ -2287,12 +2287,221 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-SL5-003:Applies to:TC-LIB-019' from 'TR-SL5-003' to 'TC-LIB-019';
         dependency 'TR-SL5-003:Applies to:TC-LIB-020' from 'TR-SL5-003' to 'TC-LIB-020';
         dependency 'TR-SL5-003:Applies to:TC-LIB-021' from 'TR-SL5-003' to 'TC-LIB-021';
         dependency 'TR-SL5-003:Requirement:REQ-LIB-021' from 'TR-SL5-003' to 'REQ-LIB-021';
+        requirement def <'TR-SL5-004'> TrSl5004 {
+            doc /* The model sources of the action reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
+            attribute '@Title' = "Located model sources credibility";
+            attribute 'Applies to' = "TC-SRD-030, TC-SRD-031, TC-SRD-032, TC-SRD-033, TC-SRD-034, TC-SRD-035, TC-SRD-036, TC-SRD-037, TC-SRD-038, TC-SRD-039, TC-SRD-040, TC-SRD-041, TC-SRD-042, TC-SRD-043, TC-SRD-044, TC-SRD-045, TC-SRD-046, TC-RDR-012";
+            attribute 'Requirement' = "REQ-SRD-029";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The line numbers are the contract of IF-002 v3; reading them from the reader's own output would prove nothing. Locating the snippet in the source is an independent count that does not break when the sources change.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL5-004:Applies to:TC-SRD-030' from 'TR-SL5-004' to 'TC-SRD-030';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-031' from 'TR-SL5-004' to 'TC-SRD-031';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-032' from 'TR-SL5-004' to 'TC-SRD-032';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-033' from 'TR-SL5-004' to 'TC-SRD-033';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-034' from 'TR-SL5-004' to 'TC-SRD-034';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-035' from 'TR-SL5-004' to 'TC-SRD-035';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-036' from 'TR-SL5-004' to 'TC-SRD-036';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-037' from 'TR-SL5-004' to 'TC-SRD-037';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-038' from 'TR-SL5-004' to 'TC-SRD-038';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-039' from 'TR-SL5-004' to 'TC-SRD-039';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-040' from 'TR-SL5-004' to 'TC-SRD-040';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-041' from 'TR-SL5-004' to 'TC-SRD-041';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-042' from 'TR-SL5-004' to 'TC-SRD-042';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-043' from 'TR-SL5-004' to 'TC-SRD-043';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-044' from 'TR-SL5-004' to 'TC-SRD-044';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-045' from 'TR-SL5-004' to 'TC-SRD-045';
+        dependency 'TR-SL5-004:Applies to:TC-SRD-046' from 'TR-SL5-004' to 'TC-SRD-046';
+        dependency 'TR-SL5-004:Applies to:TC-RDR-012' from 'TR-SL5-004' to 'TC-RDR-012';
+        dependency 'TR-SL5-004:Requirement:REQ-SRD-029' from 'TR-SL5-004' to 'REQ-SRD-029';
+        requirement def <'TR-SL5-005'> TrSl5005 {
+            doc /* The expected SysML lines of the action writer checks shall be asserted as exact strings, including indentation, and the problems of the collision and reserved-name checks by kind, name and line. */
+            attribute '@Title' = "Exact action text credibility";
+            attribute 'Applies to' = "TC-SWR-024, TC-SWR-025, TC-SWR-026, TC-SWR-027, TC-SWR-028, TC-SWR-029, TC-SWR-030, TC-SWR-031, TC-SWR-032, TC-SWR-033";
+            attribute 'Requirement' = "REQ-SWR-022";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text is the product; any difference matters (same as TR-SL2-003). The golden text of the whole look-alike is covered by TR-SL5-001.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL5-005:Applies to:TC-SWR-024' from 'TR-SL5-005' to 'TC-SWR-024';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-025' from 'TR-SL5-005' to 'TC-SWR-025';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-026' from 'TR-SL5-005' to 'TC-SWR-026';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-027' from 'TR-SL5-005' to 'TC-SWR-027';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-028' from 'TR-SL5-005' to 'TC-SWR-028';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-029' from 'TR-SL5-005' to 'TC-SWR-029';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-030' from 'TR-SL5-005' to 'TC-SWR-030';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-031' from 'TR-SL5-005' to 'TC-SWR-031';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-032' from 'TR-SL5-005' to 'TC-SWR-032';
+        dependency 'TR-SL5-005:Applies to:TC-SWR-033' from 'TR-SL5-005' to 'TC-SWR-033';
+        dependency 'TR-SL5-005:Requirement:REQ-SWR-022' from 'TR-SL5-005' to 'REQ-SWR-022';
+        requirement def <'TR-SL5-006'> TrSl5006 {
+            doc /* The unit checks of slice 5 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "Slice 5 isolation credibility";
+            attribute 'Applies to' = "TC-LIB-018, TC-SRD-030, TC-SRD-031, TC-SRD-032, TC-SRD-033, TC-SRD-034, TC-SRD-035, TC-SRD-036, TC-SRD-037, TC-SRD-038, TC-SRD-039, TC-SRD-040, TC-SRD-041, TC-SRD-042, TC-SRD-043, TC-SRD-044, TC-SRD-045, TC-SRD-046, TC-SWR-024, TC-SWR-025, TC-SWR-026, TC-SWR-027, TC-SWR-028, TC-SWR-029, TC-SWR-030, TC-SWR-031, TC-SWR-032, TC-SWR-033";
+            attribute 'Requirement' = "REQ-SRD-029";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL5-006:Applies to:TC-LIB-018' from 'TR-SL5-006' to 'TC-LIB-018';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-030' from 'TR-SL5-006' to 'TC-SRD-030';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-031' from 'TR-SL5-006' to 'TC-SRD-031';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-032' from 'TR-SL5-006' to 'TC-SRD-032';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-033' from 'TR-SL5-006' to 'TC-SRD-033';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-034' from 'TR-SL5-006' to 'TC-SRD-034';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-035' from 'TR-SL5-006' to 'TC-SRD-035';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-036' from 'TR-SL5-006' to 'TC-SRD-036';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-037' from 'TR-SL5-006' to 'TC-SRD-037';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-038' from 'TR-SL5-006' to 'TC-SRD-038';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-039' from 'TR-SL5-006' to 'TC-SRD-039';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-040' from 'TR-SL5-006' to 'TC-SRD-040';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-041' from 'TR-SL5-006' to 'TC-SRD-041';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-042' from 'TR-SL5-006' to 'TC-SRD-042';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-043' from 'TR-SL5-006' to 'TC-SRD-043';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-044' from 'TR-SL5-006' to 'TC-SRD-044';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-045' from 'TR-SL5-006' to 'TC-SRD-045';
+        dependency 'TR-SL5-006:Applies to:TC-SRD-046' from 'TR-SL5-006' to 'TC-SRD-046';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-024' from 'TR-SL5-006' to 'TC-SWR-024';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-025' from 'TR-SL5-006' to 'TC-SWR-025';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-026' from 'TR-SL5-006' to 'TC-SWR-026';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-027' from 'TR-SL5-006' to 'TC-SWR-027';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-028' from 'TR-SL5-006' to 'TC-SWR-028';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-029' from 'TR-SL5-006' to 'TC-SWR-029';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-030' from 'TR-SL5-006' to 'TC-SWR-030';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-031' from 'TR-SL5-006' to 'TC-SWR-031';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-032' from 'TR-SL5-006' to 'TC-SWR-032';
+        dependency 'TR-SL5-006:Applies to:TC-SWR-033' from 'TR-SL5-006' to 'TC-SWR-033';
+        dependency 'TR-SL5-006:Requirement:REQ-SRD-029' from 'TR-SL5-006' to 'REQ-SRD-029';
+        requirement def <'TR-SL6-001'> TrSl6001 {
+            doc /* The Snake model `examples/snake.pyio` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct. */
+            attribute '@Title' = "Snake model is a faithful stand-in credibility";
+            attribute 'Applies to' = "TC-LIB-024, TC-RDR-013, TC-WRT-008, TC-TRN-006, SMOKE-TRN-004";
+            attribute 'Requirement' = "REQ-REF-006";
+            attribute 'Group' = "Stand-in fidelity";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The Snake model is the acceptance example of G-MVP.SNAKE (OC-1, OC-2); it must stand for the whole state machine vocabulary, so that a pass means all forms work. Its golden text is accepted by the real pilot (PRT-12, release 2026-09.1).";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL6-001:Applies to:TC-LIB-024' from 'TR-SL6-001' to 'TC-LIB-024';
+        dependency 'TR-SL6-001:Applies to:TC-RDR-013' from 'TR-SL6-001' to 'TC-RDR-013';
+        dependency 'TR-SL6-001:Applies to:TC-WRT-008' from 'TR-SL6-001' to 'TC-WRT-008';
+        dependency 'TR-SL6-001:Applies to:TC-TRN-006' from 'TR-SL6-001' to 'TC-TRN-006';
+        dependency 'TR-SL6-001:Applies to:SMOKE-TRN-004' from 'TR-SL6-001' to 'SMOKE-TRN-004';
+        dependency 'TR-SL6-001:Requirement:REQ-REF-006' from 'TR-SL6-001' to 'REQ-REF-006';
+        requirement def <'TR-SL6-002'> TrSl6002 {
+            doc /* The model sources of the state machine reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
+            attribute '@Title' = "Located state machine sources credibility";
+            attribute 'Applies to' = "TC-SRD-047, TC-SRD-048, TC-SRD-049, TC-SRD-050, TC-SRD-051, TC-SRD-052, TC-SRD-053, TC-SRD-054, TC-SRD-055, TC-SRD-056, TC-RDR-013";
+            attribute 'Requirement' = "REQ-SRD-047";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The line numbers are the contract of IF-002 v4; reading them from the reader's own output would prove nothing (same as TR-SL5-004).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL6-002:Applies to:TC-SRD-047' from 'TR-SL6-002' to 'TC-SRD-047';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-048' from 'TR-SL6-002' to 'TC-SRD-048';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-049' from 'TR-SL6-002' to 'TC-SRD-049';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-050' from 'TR-SL6-002' to 'TC-SRD-050';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-051' from 'TR-SL6-002' to 'TC-SRD-051';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-052' from 'TR-SL6-002' to 'TC-SRD-052';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-053' from 'TR-SL6-002' to 'TC-SRD-053';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-054' from 'TR-SL6-002' to 'TC-SRD-054';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-055' from 'TR-SL6-002' to 'TC-SRD-055';
+        dependency 'TR-SL6-002:Applies to:TC-SRD-056' from 'TR-SL6-002' to 'TC-SRD-056';
+        dependency 'TR-SL6-002:Applies to:TC-RDR-013' from 'TR-SL6-002' to 'TC-RDR-013';
+        dependency 'TR-SL6-002:Requirement:REQ-SRD-047' from 'TR-SL6-002' to 'REQ-SRD-047';
+        requirement def <'TR-SL6-003'> TrSl6003 {
+            doc /* The expected SysML lines of the state machine writer checks shall be asserted as exact strings, including indentation and the comment of an action, and the problems of the name checks by kind, name and line. */
+            attribute '@Title' = "Exact state text credibility";
+            attribute 'Applies to' = "TC-SWR-034, TC-SWR-035, TC-SWR-036, TC-SWR-037, TC-SWR-038, TC-SWR-039";
+            attribute 'Requirement' = "REQ-SWR-030";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text is the product; any difference matters (same as TR-SL2-003 and TR-SL5-005). The golden text of the whole Snake model is covered by TR-SL6-001.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL6-003:Applies to:TC-SWR-034' from 'TR-SL6-003' to 'TC-SWR-034';
+        dependency 'TR-SL6-003:Applies to:TC-SWR-035' from 'TR-SL6-003' to 'TC-SWR-035';
+        dependency 'TR-SL6-003:Applies to:TC-SWR-036' from 'TR-SL6-003' to 'TC-SWR-036';
+        dependency 'TR-SL6-003:Applies to:TC-SWR-037' from 'TR-SL6-003' to 'TC-SWR-037';
+        dependency 'TR-SL6-003:Applies to:TC-SWR-038' from 'TR-SL6-003' to 'TC-SWR-038';
+        dependency 'TR-SL6-003:Applies to:TC-SWR-039' from 'TR-SL6-003' to 'TC-SWR-039';
+        dependency 'TR-SL6-003:Requirement:REQ-SWR-030' from 'TR-SL6-003' to 'REQ-SWR-030';
+        requirement def <'TR-SL6-004'> TrSl6004 {
+            doc /* The type checks of the state machine forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project. */
+            attribute '@Title' = "State machine type check credibility";
+            attribute 'Applies to' = "TC-LIB-023, TC-LIB-024";
+            attribute 'Requirement' = "REQ-LIB-024";
+            attribute 'Group' = "Type check";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models must pass the checkers people use (FR-1, OC-2). The forms to watch are a lambda trigger that reads a feature of the subject (`g.key_in`), a guard function whose parameter has no annotation, and the class attributes `subject` and `initial`; the spike of T-29 settles them.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL6-004:Applies to:TC-LIB-023' from 'TR-SL6-004' to 'TC-LIB-023';
+        dependency 'TR-SL6-004:Applies to:TC-LIB-024' from 'TR-SL6-004' to 'TC-LIB-024';
+        dependency 'TR-SL6-004:Requirement:REQ-LIB-024' from 'TR-SL6-004' to 'REQ-LIB-024';
+        requirement def <'TR-SL6-005'> TrSl6005 {
+            doc /* The unit checks of slice 6 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "Slice 6 isolation credibility";
+            attribute 'Applies to' = "TC-LIB-022, TC-SRD-047, TC-SRD-048, TC-SRD-049, TC-SRD-050, TC-SRD-051, TC-SRD-052, TC-SRD-053, TC-SRD-054, TC-SRD-055, TC-SRD-056, TC-SWR-034, TC-SWR-035, TC-SWR-036, TC-SWR-037, TC-SWR-038, TC-SWR-039";
+            attribute 'Requirement' = "REQ-SRD-047";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL6-005:Applies to:TC-LIB-022' from 'TR-SL6-005' to 'TC-LIB-022';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-047' from 'TR-SL6-005' to 'TC-SRD-047';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-048' from 'TR-SL6-005' to 'TC-SRD-048';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-049' from 'TR-SL6-005' to 'TC-SRD-049';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-050' from 'TR-SL6-005' to 'TC-SRD-050';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-051' from 'TR-SL6-005' to 'TC-SRD-051';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-052' from 'TR-SL6-005' to 'TC-SRD-052';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-053' from 'TR-SL6-005' to 'TC-SRD-053';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-054' from 'TR-SL6-005' to 'TC-SRD-054';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-055' from 'TR-SL6-005' to 'TC-SRD-055';
+        dependency 'TR-SL6-005:Applies to:TC-SRD-056' from 'TR-SL6-005' to 'TC-SRD-056';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-034' from 'TR-SL6-005' to 'TC-SWR-034';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-035' from 'TR-SL6-005' to 'TC-SWR-035';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-036' from 'TR-SL6-005' to 'TC-SWR-036';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-037' from 'TR-SL6-005' to 'TC-SWR-037';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-038' from 'TR-SL6-005' to 'TC-SWR-038';
+        dependency 'TR-SL6-005:Applies to:TC-SWR-039' from 'TR-SL6-005' to 'TC-SWR-039';
+        dependency 'TR-SL6-005:Requirement:REQ-SRD-047' from 'TR-SL6-005' to 'REQ-SRD-047';
     }
     // file: test-spec.md
     package test_spec {
@@ -7010,19 +7219,15 @@ package Spec_snakeoil {
             attribute '@Title' = "The Snake model is translated";
             attribute 'Verifies' = "REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006";
             attribute 'Note' = "the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006";
-            attribute 'Given' = "`examples/snake.pyio` (written in T-33): the port definition KeyPort, the part SnakeGame with the port keyIn and the attributes wallHit and selfHit, and the state machine GameFlow of TC-RDR-013";
+            attribute 'Given' = "`examples/snake.pyio` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0 and the output is exactly:";
             //| ```
-            //| package SnakeModel {
+            //| package Snake {
             //|     private import ScalarValues::*;
             //|
-            //|     port def KeyPort {
-            //|         in key : String;
-            //|     }
-            //|
             //|     part def SnakeGame {
-            //|         port keyIn : KeyPort;
+            //|         attribute keyIn : String;
             //|         attribute wallHit : Boolean;
             //|         attribute selfHit : Boolean;
             //|     }
@@ -7047,7 +7252,7 @@ package Spec_snakeoil {
         verification def <'TC-BEH-006#scenario'> TcBeh006Scenario {
             attribute '@Title' = "The subject is declared and guards read from it";
             attribute 'Verifies' = "REQ-BEH-006 (A-16)";
-            attribute 'Given' = "a model with the part SnakeGame (port keyIn of KeyPort) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == \"space\"`";
+            attribute 'Given' = "a model with the part SnakeGame (attribute keyIn of type String) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == \"space\"`";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0; the text has `ref snakeGame : SnakeGame;` as the first line of `state def GameFlow` and `snakeGame.keyIn == \"space\"` in the transition; no attribute is declared in the state definition for the guard";
             // derived
