@@ -57,6 +57,8 @@ Points 1 (ref to the subject, REQ-BEH-006 reworded by an amendment), 2 (camel-ca
 5. **Scope left out:** actions with bodies, `do`, accept triggers and effects, parallel and composite states, loops (FR-5 repetition), the check of state properties (FR-7). The Snake model uses none.
 6. **`satisfy`.** `@satisfy(WallCollisionEndsGame)` on the machine as in the sketch: out of scope here unless the writer for requirements already supports it (to check in the plan).
 
+**Points 4 to 6 confirmed by maldun, 2026-11-28, as proposed:** transition name from the function name; scope left out as listed; `@satisfy` on the machine stays out of slice 6 (unless the requirements writer already supports it, to be checked in the plan). Amendment A-16 (REQ-BEH-006) is drafted in `implementation-log.md`, waiting for maldun.
+
 ## Plan sketch (to be written after the decisions)
 - T-29 vocabulary: `StateMachine`, `State`, `transition`, `on_entry`, `on_exit` (N-1, REQ-LIB-022..).
 - T-30 model types IF-002 v4 and reader of machines (N-2.1, REQ-SRD-047..).
