@@ -480,3 +480,6 @@
 | TR-SL6-003 | test requirement | b69cb1b21cc4 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
 | TR-SL6-004 | test requirement | 4bec3c6e3c00 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
 | TR-SL6-005 | test requirement | e25450709482 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-SRD-057 | check | 3b83fe696391 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| TC-SRD-058 | check | f9af5e59907b | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| TC-SWR-040 | check | 28196d28acd6 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
