@@ -24,6 +24,10 @@ def machine_lines(text: str) -> list[str]:
 
 @pytest.mark.req("REQ-BEH-001")
 def test_tc_beh_001_a_machine_and_its_states_are_a_state_definition() -> None:
+    """TC-BEH-001: the machine and its three states are one state definition.
+
+    Example: `state def GameFlow` with `state idle;`, `state running {` and `state over;`.
+    """
     # Given the Snake model, when it is translated
     lines = machine_lines(translate(SNAKE))
 
@@ -35,6 +39,10 @@ def test_tc_beh_001_a_machine_and_its_states_are_a_state_definition() -> None:
 
 @pytest.mark.req("REQ-BEH-002")
 def test_tc_beh_002_the_initial_state_is_the_target_of_the_entry_transition() -> None:
+    """TC-BEH-002: the initial state is the target of the entry transition.
+
+    Example: `entry; then idle;` before `state idle;`.
+    """
     # Given the Snake model, when it is translated
     lines = [s.strip() for s in machine_lines(translate(SNAKE))]
 
@@ -46,6 +54,10 @@ def test_tc_beh_002_the_initial_state_is_the_target_of_the_entry_transition() ->
 
 @pytest.mark.req("REQ-BEH-003")
 def test_tc_beh_003_entry_and_exit_actions() -> None:
+    """TC-BEH-003: entry and exit actions are written only in the state that has them.
+
+    Example: `entry action resetScore; // ...` in `state running`.
+    """
     # Given the Snake model, when it is translated
     text = translate(SNAKE)
 
@@ -61,6 +73,10 @@ def test_tc_beh_003_entry_and_exit_actions() -> None:
 
 @pytest.mark.req("REQ-BEH-004")
 def test_tc_beh_004_transitions() -> None:
+    """TC-BEH-004: the two transitions follow the states in source order.
+
+    Example: `transition begin first idle if snakeGame.keyIn == "space" then running;`.
+    """
     # Given the Snake model, when it is translated
     lines = [s.strip() for s in machine_lines(translate(SNAKE))]
 
@@ -75,6 +91,10 @@ def test_tc_beh_004_transitions() -> None:
 
 @pytest.mark.req("REQ-BEH-005")
 def test_tc_beh_005_trigger_and_guard_are_one_condition(tmp_path: Path) -> None:
+    """TC-BEH-005: trigger and guard are one condition joined with `and`.
+
+    Example: `snakeGame.keyIn == "space" and not snakeGame.over`.
+    """
     # Given a machine with a trigger and a guard, and one transition with a guard only
     model = tmp_path / "game.pyio"
     model.write_text(

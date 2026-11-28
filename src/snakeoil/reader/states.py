@@ -55,7 +55,13 @@ def _is_docstring(statement: ast.stmt) -> bool:
 
 
 def _assigned(statement: ast.stmt, name: str) -> ast.expr | None:
-    """The value of `name = value`, or None if the statement is another."""
+    """The value of `name = value` or `name: T = value`, or None if the statement is another."""
+    if (
+        isinstance(statement, ast.AnnAssign)
+        and isinstance(statement.target, ast.Name)
+        and statement.target.id == name
+    ):
+        return statement.value
     if (
         isinstance(statement, ast.Assign)
         and len(statement.targets) == 1
@@ -87,11 +93,29 @@ class StateReader:
         self.check_initial(node, states)
         names = {s.name for s in states}
         for statement in node.body:
-            if isinstance(statement, ast.FunctionDef) and self.is_transition(statement):
-                found = self.transition(statement, subject, names)
+            if isinstance(statement, ast.AsyncFunctionDef):
+                self.check_async(statement)
+            elif isinstance(statement, ast.FunctionDef):
+                found = self.method(statement, subject, names)
                 if found is not None:
                     machine.transitions.append(found)
         return machine
+
+    def method(
+        self, function: ast.FunctionDef, subject: PartDef, states: set[str]
+    ) -> TransitionDef | None:
+        """A transition of the machine; entry and exit actions belong in a state."""
+        names = [_decorator_name(d) for d in function.decorator_list]
+        if "on_entry" in names or "on_exit" in names:
+            message = f"'{function.name}': entry and exit actions belong in a state"
+            self.host.problem(function, function.name, message)
+        if names.count("transition") > 1:
+            message = f"'{function.name}' has more than one @transition"
+            self.host.problem(function, function.name, message)
+            return None
+        if "transition" not in names:
+            return None
+        return self.transition(function, subject, states)
 
     def subject(self, node: ast.ClassDef) -> PartDef | None:
         values = [v for s in node.body if (v := _assigned(s, "subject")) is not None]
@@ -102,6 +126,10 @@ class StateReader:
                 f"state machine '{node.name}' has no subject: write subject = Part",
             )
             return None
+        if len(values) > 1:  # the first one is used, the rest is reported
+            self.host.problem(
+                node, node.name, f"state machine '{node.name}' has several subjects"
+            )
         value = values[0]
         part = self.parts.get(value.id) if isinstance(value, ast.Name) else None
         if part is None:
@@ -134,19 +162,35 @@ class StateReader:
             value = _assigned(statement, "initial")
             if isinstance(value, ast.Constant) and value.value is True:
                 initial = True
+            elif isinstance(statement, ast.AsyncFunctionDef):
+                self.check_async(statement)
             elif isinstance(statement, ast.FunctionDef):
-                kinds = {_decorator_name(d) for d in statement.decorator_list}
-                for kind in ("entry", "exit"):
-                    if f"on_{kind}" in kinds:
-                        body = "; ".join(
-                            ast.unparse(s)
-                            for s in statement.body
-                            if not _is_docstring(s)
-                        )
-                        actions.append(
-                            StateAction(statement.name, kind, body, statement.lineno)
-                        )
+                self.action(node, statement, actions)
         return StateDef(node.name, initial, actions, node.lineno)
+
+    def action(
+        self, state: ast.ClassDef, function: ast.FunctionDef, actions: list[StateAction]
+    ) -> None:
+        """Read the entry or exit action of a method; a second one of a kind is an error."""
+        kinds = {_decorator_name(d) for d in function.decorator_list}
+        for kind in ("entry", "exit"):
+            if f"on_{kind}" not in kinds:
+                continue
+            if any(a.kind == kind for a in actions):
+                message = f"state '{state.name}' has more than one {kind} action"
+                self.host.problem(function, function.name, message)
+                continue
+            body = "; ".join(
+                ast.unparse(s) for s in function.body if not _is_docstring(s)
+            )
+            actions.append(StateAction(function.name, kind, body, function.lineno))
+
+    def check_async(self, function: ast.AsyncFunctionDef) -> None:
+        """An async method under a decorator of the language would be lost: error."""
+        names = {_decorator_name(d) for d in function.decorator_list}
+        if names & {"on_entry", "on_exit", "transition"}:
+            message = f"'{function.name}' must not be async: it is not read"
+            self.host.problem(function, function.name, message)
 
     def check_initial(self, node: ast.ClassDef, states: list[StateDef]) -> None:
         initial = [s.name for s in states if s.initial]
@@ -157,10 +201,6 @@ class StateReader:
         else:
             message = f"state machine '{node.name}' has several initial states: {', '.join(initial)}"
         self.host.problem(node, node.name, message)
-
-    @staticmethod
-    def is_transition(function: ast.FunctionDef) -> bool:
-        return any(_decorator_name(d) == "transition" for d in function.decorator_list)
 
     def transition(
         self, function: ast.FunctionDef, subject: PartDef, states: set[str]

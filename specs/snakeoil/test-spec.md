@@ -202,6 +202,8 @@
 | TC-SRD-054 | REQ-SRD-054 | unit | 1 | the scenario of unknown source or target | one error each naming the transition and the state | exact (stage 1) |
 | TC-SRD-055 | REQ-SRD-055 | unit | 1 | the scenario of guard outside the subset or off the subject | one error each at the line of the transition | exact (stage 1) |
 | TC-SRD-056 | REQ-SRD-056 | unit | 1 | the scenario of malformed state machine class | one error each; nothing dropped silently | exact (stage 1) |
+| TC-SRD-057 | REQ-SRD-057 | unit | 1 | a state with two `@on_entry` and two `@on_exit` methods | one error for the second of each kind, naming it at its line; the first of each is read | exact (stage 1) |
+| TC-SRD-058 | REQ-SRD-058, REQ-SRD-048 | unit | 1 | a method with two transition decorators, an async transition, an entry decorator on a machine method, a second `subject =`, and `initial: bool = True` | one error each with name and line; the annotated initial is seen | exact (stage 1) |
 | TC-RDR-011 | REQ-RDR-011 | component | 1 | the lamp example read as a whole | two attribute definitions, two port definitions, one part with three nested usages and one interface | exact (stage 1) |
 | TC-SWR-017 | REQ-SWR-016 | unit | 1 | an attribute definition Beam | `attribute def Beam;` | exact (stage 1) |
 | TC-SWR-018 | REQ-SWR-017 | unit | 1 | a port definition with an out and an in feature | `port def` block with both features typed | exact (stage 1) |
@@ -226,6 +228,7 @@
 | TC-SWR-037 | REQ-SWR-033 | unit | 1 | the scenario of transitions with conditions | transition lines with the condition from the trigger and the guard joined with `and` | exact (stage 1) |
 | TC-SWR-038 | REQ-SWR-034 | unit | 1 | the scenario of order of state definitions | state definitions after the part definitions | exact (stage 1) |
 | TC-SWR-039 | REQ-SWR-035 | unit | 1 | the scenario of names in state machines | one error per collision and one warning for a reserved name | exact (stage 1) |
+| TC-SWR-040 | REQ-SWR-036 | unit | 1 | a machine on the part `gadget` (lower camel case), and one on the part `do` | one error naming the machine and the subject; no text is presented as valid | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
@@ -1523,6 +1526,18 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is read
 - Then: one error each, naming the class or the decorator at its line; nothing is read silently
 
+### TC-SRD-057 – A second entry or exit action is an error
+- Verifies: REQ-SRD-057
+- Given: a state with the entry actions `one` and `two` and the exit actions `three` and `four`, each at its own line
+- When: it is read
+- Then: one error naming `two` and one naming `four`, each at its line; the state has the actions `one` (entry) and `three` (exit)
+
+### TC-SRD-058 – Constructs that would be lost are errors
+- Verifies: REQ-SRD-058, REQ-SRD-048
+- Given: a machine with a method under two `@transition` decorators, an `async def` under `@transition`, a method of the machine under `@on_entry`, and a second `subject = G`; a second machine whose initial state is written `initial: bool = True`
+- When: it is read
+- Then: one error each, naming the method (or the machine) at its line; the annotated form gives the initial state and no problem
+
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
 - Given: the example `examples/lamp_structure.pyio`
@@ -1679,6 +1694,12 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a machine with the states `my_state` and `myState` at lines 4 and 5, a transition `start` at line 9, and a machine named like the part SnakeGame at line 20
 - When: it is written
 - Then: one error naming `my_state` and `myState`, one naming the machine and the part SnakeGame, and one warning for `start` (reserved name) at line 9; no text is presented as valid
+
+### TC-SWR-040 – A subject named like its reference is an error
+- Verifies: REQ-SWR-036
+- Given: the part `gadget` and the machine M at line 3 with subject gadget, and the same with the part `do`
+- When: it is written
+- Then: one error naming M at line 3 and the subject; no text is presented as valid
 
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006

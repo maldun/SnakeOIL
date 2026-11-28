@@ -27,6 +27,10 @@ SOURCE = (
 
 
 def test_a_docstring_is_no_body_statement_and_a_bad_trigger_is_an_error() -> None:
+    """A docstring is no body statement of an action, and a trigger that is no lambda is an error.
+
+    Example: two statements `g.ok = True; g.ok = False` and the error for `trigger=3`.
+    """
     # Given a machine whose action has a docstring and two statements and whose trigger is no lambda
     diagnostics = Diagnostics()
 

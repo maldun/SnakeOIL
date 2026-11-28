@@ -200,6 +200,14 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Status: approved and applied (2026-11-28): wording in REQ-BEH-006, scenario TC-BEH-006 in `test-spec.md`, mirrors regenerated. The Status line of REQ-BEH-006 was not touched
 - Approved by: maldun, 2026-11-28
 
+### A-17: wording for the slice 6 verification findings F-1 to F-3 (REQ-SRD-048, 049, 056, REQ-SWR-035; F-4 unparsed text)
+- Found in: slice 6 verification (`verification-report-slice6.md`, F-1 to F-4)
+- Behavior now in the code (fixed with regression tests first, `tests/unit/test_verification_findings_slice6.py`): (F-1) a machine whose subject part is written in lower camel case, so that `ref gadget : gadget;` would result, is an error at the writer; (F-2) a second entry action or second exit action in one state is an error at the reader (the first is kept); (F-3) a second `@transition` on a method, an `async def` under a decorator of the language, an `@on_entry` or `@on_exit` on a machine method and a repeated `subject =` are errors, and `initial: bool = True` is read like `initial = True`; (F-4) the body of an action is kept as unparsed text (IF-002 v4 says so after the patch script).
+- Wording applied: new requirements REQ-SRD-057 (F-2), REQ-SRD-058 (F-3), REQ-SWR-036 (F-1) and rationale notes in REQ-SRD-048 and REQ-SRD-049 (the linter showed the first plan, longer texts in REQ-SRD-049, 056 and REQ-SWR-035, as not atomic); scenarios TC-SRD-057, TC-SRD-058, TC-SWR-040; the contract text of IF-002 v4 and the Applies-to lines of TR-SL6-002, TR-SL6-003, TR-SL6-005 by `patch-a17.sh` (protected files, owner).
+- Kind: amendment (wording, behavior of the code defined first, as A-13)
+- Status: approved and applied (2026-11-28): code, wording, scenarios, mirrors regenerated. The Status lines were not touched
+- Approved by: maldun, 2026-11-28 ("go ahead with F-1 to F-3 as proposed")
+
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |
 |---|---|---|---|---|

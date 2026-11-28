@@ -228,6 +228,7 @@ class _Collisions:
     def machines(self) -> None:
         """Check the members of each state machine (REQ-SWR-035)."""
         for machine in self.model.state_machines:
+            self.same_name_as_subject(machine)
             self.within(
                 [
                     (
@@ -246,6 +247,19 @@ class _Collisions:
                 ],
                 f"state machine '{machine.name}'",
             )
+
+    def same_name_as_subject(self, machine: StateMachineDef) -> None:
+        """The reference to the subject must not be named like its type (F-1, A-17)."""
+        if subject_name(machine) == machine.subject:
+            message = (
+                f"state machine '{machine.name}': the reference to its subject "
+                f"'{machine.subject}' would have the same name as the part; "
+                "write the part class in upper camel case"
+            )
+            problem = Problem(
+                self.file, machine.line, 1, machine.name, "error", message
+            )
+            self.diagnostics.report(problem)
 
     def actions(self) -> None:
         """Check the members of each action and the action usages (REQ-SWR-029)."""
