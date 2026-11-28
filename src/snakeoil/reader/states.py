@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""The state machine part of the structure reader: machines, states, actions, transitions (N-2.1).
+
+REQ-SRD-047 to REQ-SRD-056. Syntax only, nothing is executed. A guard is read with the
+constraint expression subset of the requirement reader (OQ-9), its first parameter being the
+subject of the machine.
+"""
+
+import ast
+from typing import Protocol
+
+from snakeoil.model import (
+    Expr,
+    PartDef,
+    StateAction,
+    StateDef,
+    StateMachineDef,
+    TransitionDef,
+)
+from snakeoil.reader.requirements import _Expressions, _Stop
+
+
+class Host(Protocol):
+    """What the state reader needs from the structure reader."""
+
+    def problem(
+        self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None: ...
+
+
+def has_machine_base(node: ast.ClassDef) -> bool:
+    return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)
+
+
+def _only_base(node: ast.ClassDef, base: str) -> bool:
+    return (
+        len(node.bases) == 1
+        and isinstance(node.bases[0], ast.Name)
+        and node.bases[0].id == base
+        and not node.keywords
+    )
+
+
+def _decorator_name(decorator: ast.expr) -> str | None:
+    target = decorator.func if isinstance(decorator, ast.Call) else decorator
+    return target.id if isinstance(target, ast.Name) else None
+
+
+def _is_docstring(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and isinstance(statement.value.value, str)
+    )
+
+
+def _assigned(statement: ast.stmt, name: str) -> ast.expr | None:
+    """The value of `name = value`, or None if the statement is another."""
+    if (
+        isinstance(statement, ast.Assign)
+        and len(statement.targets) == 1
+        and isinstance(statement.targets[0], ast.Name)
+        and statement.targets[0].id == name
+    ):
+        return statement.value
+    return None
+
+
+class StateReader:
+    """Reads machine classes into state machines of the structure model."""
+
+    def __init__(self, host: Host, parts: dict[str, PartDef]) -> None:
+        self.host = host
+        self.parts = parts
+
+    def machine(self, node: ast.ClassDef) -> StateMachineDef | None:
+        """The machine of a class, or None if its header or subject is wrong (reported)."""
+        if not _only_base(node, "StateMachine"):
+            message = f"unsupported: '{node.name}' must derive from StateMachine only"
+            self.host.problem(node, node.name, message)
+            return None
+        subject = self.subject(node)
+        if subject is None:
+            return None
+        states = self.states(node)
+        machine = StateMachineDef(node.name, subject.name, states, [], node.lineno)
+        self.check_initial(node, states)
+        names = {s.name for s in states}
+        for statement in node.body:
+            if isinstance(statement, ast.FunctionDef) and self.is_transition(statement):
+                found = self.transition(statement, subject, names)
+                if found is not None:
+                    machine.transitions.append(found)
+        return machine
+
+    def subject(self, node: ast.ClassDef) -> PartDef | None:
+        values = [v for s in node.body if (v := _assigned(s, "subject")) is not None]
+        if not values:
+            self.host.problem(
+                node,
+                node.name,
+                f"state machine '{node.name}' has no subject: write subject = Part",
+            )
+            return None
+        value = values[0]
+        part = self.parts.get(value.id) if isinstance(value, ast.Name) else None
+        if part is None:
+            what = value.id if isinstance(value, ast.Name) else "an expression"
+            message = f"the subject of '{node.name}' is {what}, not a part of the model"
+            self.host.problem(node, node.name, message)
+        return part
+
+    def states(self, node: ast.ClassDef) -> list[StateDef]:
+        states: list[StateDef] = []
+        for statement in node.body:
+            if not isinstance(statement, ast.ClassDef):
+                continue
+            if not _only_base(statement, "State"):
+                message = f"unsupported: '{statement.name}' in the state machine '{node.name}' must derive from State only"
+                self.host.problem(statement, statement.name, message)
+            elif any(s.name == statement.name for s in states):
+                message = (
+                    f"the state '{statement.name}' is defined twice in '{node.name}'"
+                )
+                self.host.problem(statement, statement.name, message)
+            else:
+                states.append(self.state(statement))
+        return states
+
+    def state(self, node: ast.ClassDef) -> StateDef:
+        initial = False
+        actions: list[StateAction] = []
+        for statement in node.body:
+            value = _assigned(statement, "initial")
+            if isinstance(value, ast.Constant) and value.value is True:
+                initial = True
+            elif isinstance(statement, ast.FunctionDef):
+                kinds = {_decorator_name(d) for d in statement.decorator_list}
+                for kind in ("entry", "exit"):
+                    if f"on_{kind}" in kinds:
+                        body = "; ".join(
+                            ast.unparse(s)
+                            for s in statement.body
+                            if not _is_docstring(s)
+                        )
+                        actions.append(
+                            StateAction(statement.name, kind, body, statement.lineno)
+                        )
+        return StateDef(node.name, initial, actions, node.lineno)
+
+    def check_initial(self, node: ast.ClassDef, states: list[StateDef]) -> None:
+        initial = [s.name for s in states if s.initial]
+        if len(initial) == 1:
+            return
+        if not initial:
+            message = f"state machine '{node.name}' has no initial state: write initial = True in one state"
+        else:
+            message = f"state machine '{node.name}' has several initial states: {', '.join(initial)}"
+        self.host.problem(node, node.name, message)
+
+    @staticmethod
+    def is_transition(function: ast.FunctionDef) -> bool:
+        return any(_decorator_name(d) == "transition" for d in function.decorator_list)
+
+    def transition(
+        self, function: ast.FunctionDef, subject: PartDef, states: set[str]
+    ) -> TransitionDef | None:
+        decorator = next(
+            d for d in function.decorator_list if _decorator_name(d) == "transition"
+        )
+        ends = self.ends(function, decorator)
+        if ends is None:
+            return None
+        for end in ends:
+            if end not in states:
+                message = (
+                    f"transition '{function.name}': '{end}' is no state of the machine"
+                )
+                self.host.problem(function, function.name, message)
+                return None
+        try:
+            guard = self.guard(function, subject)
+            trigger = self.trigger(function, decorator, subject)
+        except _Stop as stop:
+            message = f"transition '{function.name}': {stop.message} ({stop.name})"
+            self.host.problem(function, function.name, message)
+            return None
+        return TransitionDef(
+            function.name, ends[0], ends[1], guard, trigger, function.lineno
+        )
+
+    def ends(
+        self, function: ast.FunctionDef, decorator: ast.expr
+    ) -> tuple[str, str] | None:
+        if (
+            isinstance(decorator, ast.Call)
+            and len(decorator.args) == 2
+            and all(isinstance(a, ast.Name) for a in decorator.args)
+            and all(k.arg == "trigger" for k in decorator.keywords)
+            and len(decorator.keywords) <= 1
+        ):
+            first, second = decorator.args
+            assert isinstance(first, ast.Name) and isinstance(second, ast.Name)
+            return first.id, second.id
+        message = (
+            f"transition '{function.name}' needs the form @transition(Source, Target)"
+        )
+        self.host.problem(function, function.name, message)
+        return None
+
+    def guard(self, function: ast.FunctionDef, subject: PartDef) -> Expr:
+        arguments = function.args
+        if (
+            len(arguments.args) != 1
+            or arguments.vararg
+            or arguments.kwarg
+            or arguments.kwonlyargs
+        ):
+            raise _Stop(
+                function, function.name, "exactly one parameter (the subject) is needed"
+            )
+        body = [s for s in function.body if not _is_docstring(s)]
+        if (
+            len(body) != 1
+            or not isinstance(body[0], ast.Return)
+            or body[0].value is None
+        ):
+            raise _Stop(
+                function,
+                function.name,
+                "unsupported statement in a guard: only one return is allowed",
+            )
+        parameter = arguments.args[0].arg
+        return _Expressions(parameter, subject, self.parts).tree(body[0].value)
+
+    def trigger(
+        self, function: ast.FunctionDef, decorator: ast.expr, subject: PartDef
+    ) -> Expr | None:
+        assert isinstance(decorator, ast.Call)
+        for keyword in decorator.keywords:
+            lam = keyword.value
+            if not (isinstance(lam, ast.Lambda) and len(lam.args.args) == 1):
+                raise _Stop(
+                    function,
+                    function.name,
+                    "the trigger must be a lambda with one parameter",
+                )
+            return _Expressions(lam.args.args[0].arg, subject, self.parts).tree(
+                lam.body
+            )
+        return None

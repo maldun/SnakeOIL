@@ -31,6 +31,7 @@ from snakeoil.reader.actions import (
     only_action_base,
 )
 from snakeoil.reader.source import source_name
+from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
 
@@ -117,10 +118,13 @@ class _Reader:
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         )
         self.prepare_actions(classes, model)
+        machines: list[ast.ClassDef] = []
         for node in classes:
             kind = self.classify(node, part_names)
             if kind == "action":
                 continue
+            if kind == "machine":
+                machines.append(node)
             if kind == "part":
                 model.parts.append(self.part(node))
             elif kind == "unit":
@@ -133,7 +137,16 @@ class _Reader:
                 self.check_attribute_body(node)
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
+        self.read_machines(machines, model)
         return model
+
+    def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
+        """Read the state machines after the parts: their guards read the subject's features."""
+        reader = StateReader(self, {p.name: p for p in model.parts})
+        for node in nodes:
+            machine = reader.machine(node)
+            if machine is not None:
+                model.state_machines.append(machine)
 
     def prepare_actions(
         self, classes: list[ast.ClassDef], model: StructureModel
@@ -187,7 +200,7 @@ class _Reader:
         """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
         if not node.bases:
             return "plain"
-        if has_action_base(node):
+        if has_action_base(node) or has_machine_base(node):
             return self.classify_action(node)
         names = _base_names(node)
         if len(names) != len(node.bases):
@@ -218,6 +231,8 @@ class _Reader:
         return "bad"
 
     def classify_action(self, node: ast.ClassDef) -> str:
+        if has_machine_base(node):
+            return "machine"  # the state reader checks the header
         if only_action_base(node):
             return "action"
         message = f"unsupported: '{node.name}' must derive from Action only"

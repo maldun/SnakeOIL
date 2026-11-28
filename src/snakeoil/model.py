@@ -194,6 +194,49 @@ class PartDef:
 
 
 @dataclass
+class StateAction:
+    """An entry or exit action of a state: `@on_entry def reset_score(g): ...` (IF-002 v4)."""
+
+    name: str
+    kind: str  # "entry" or "exit"
+    body: str  # the statements of the body, unparsed, joined with "; "
+    line: int
+
+
+@dataclass
+class StateDef:
+    """A state: a class derived from State, nested in a machine (IF-002 v4)."""
+
+    name: str
+    initial: bool
+    actions: list[StateAction]
+    line: int
+
+
+@dataclass
+class TransitionDef:
+    """A transition: a method under `@transition(Source, Target)` (IF-002 v4)."""
+
+    name: str
+    source: str
+    target: str
+    guard: "Expr | None"
+    trigger: "Expr | None"
+    line: int
+
+
+@dataclass
+class StateMachineDef:
+    """A state machine: a class derived from StateMachine (IF-002 v4)."""
+
+    name: str
+    subject: str
+    states: list[StateDef]
+    transitions: list[TransitionDef]
+    line: int
+
+
+@dataclass
 class StructureModel:
     """The structure of one model file."""
 
@@ -204,6 +247,7 @@ class StructureModel:
     port_defs: list[PortDefinition] = field(default_factory=list)  # IF-002 v2
     action_defs: list[ActionDef] = field(default_factory=list)  # IF-002 v3
     action_usages: list[ActionUsage] = field(default_factory=list)  # IF-002 v3
+    state_machines: list[StateMachineDef] = field(default_factory=list)  # IF-002 v4
 
 
 @dataclass
