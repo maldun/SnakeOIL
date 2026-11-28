@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-Updated 2026-11-28 (end of session: slice 6 started, see "Slice 6" below). Written 2026-11-27 on branch `goal/mvp` (slice 4 done and verified independently; slice 5 implemented, T-24 to T-28, verified with findings; F-1 to F-5 fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Updated 2026-11-28 (end of session: slice 6 implemented, see "Slice 6" below). Written 2026-11-27 on branch `goal/mvp` (slice 4 done and verified independently; slice 5 implemented, T-24 to T-28, verified with findings; F-1 to F-5 fixed). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
@@ -12,12 +12,12 @@ SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual no
 |---|---|
 | G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
 | G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `verification-report-slice4-fixes.md` (verdict proposed Verified, V-1 and V-2 closed), `-a07.md`, `-amendments-a04-a06.md`). **Slice 5 (Flashlight actions) is implemented and verified with findings** (see below) |
-| G-MVP.SNAKE: states, transitions, guards, the Snake model | Not started (now slice 6; N-2.3 and N-3.3 requirements not written) |
+| G-MVP.SNAKE: states, transitions, guards, the Snake model | Slice 6 implemented (T-29 to T-33), **not verified yet**; goal acceptance and `goal_check.py` open |
 | G-MVP.CORPUS: six further OMG examples (FR-10) | Goal written, scope narrowed to FR-10, not planned |
 
 Slice numbering (confirmed by the owner 2026-11-25): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
 
-What `translate` does today: reads a `.pyio` model (parts, attributes, ports in several forms, attribute and port definitions, typed and conjugated ports, nested part usages, interfaces via `connect`, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot accepts. Actions (definitions, usages, parameters, succession flows, performs) are translated too (slice 5); state machines are not translated yet.
+What `translate` does today: reads a `.pyio` model (parts, attributes, ports in several forms, attribute and port definitions, typed and conjugated ports, nested part usages, interfaces via `connect`, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot accepts. Actions (definitions, usages, parameters, succession flows, performs) are translated too (slice 5), and state machines (slice 6: `state def` with a `ref` to the subject, states, entry and exit actions, transitions with a condition).
 
 Slice 4 (structure half of Flashlight): library names `Attribute`, `PortDef`, `Conjugate[P]`, `Interface`, `connect` (T-19), reader (T-20, T-21), writer (T-22), translate and the Flashlight port (T-23). Forms and deviations: `slice4-design.md`, `docs/deviations.md` (D-1 to D-5; D-4 and D-5 were added by me, confirm them). `Conjugate[...]` stays (owner decision, mypy rejects `~P`). Amendment A-10: TC-SWR-018 expects `out 'state' : String;` because `state` is a SysML keyword.
 
@@ -33,23 +33,24 @@ Independent verification (fresh agent, 2026-11-27, verified commit 6697b96): `ve
 
 Prototype tests: PRT-09, PRT-10, PRT-11 are run and recorded; PRT-01..08 were re-run on 2026-11-27 (results and fingerprints in `prototype-results.yaml`), and their declaration is **proposed** in `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml`: the owner pastes it into `prototype-tests.yaml` (which now holds only PRT-09) and fills in the waivers (`decided_by`, `decided`). Review of the slice 5 scenarios and TR-SL5-001..003 is logged (`3491f7d`).
 
-## Slice 6 (Snake): started, design sheet only
+## Slice 6 (Snake): implemented, not verified
 
-Written 2026-11-28. Plan phase of G-MVP.SNAKE has begun; nothing beyond `slice6-design.md` (commit `67f611e`) exists. No requirements, scenarios, tests or tasks yet. The working tree was clean at `ea0d1e4` (Emacs lock files removed) before it.
+Written 2026-11-28. T-29 to T-33 are implemented on `goal/mvp` (`cb6a229`, `53e560c`, `853d4c5`; branch stayed `goal/mvp` by decision of maldun, the goal file of G-MVP.SNAKE still names `goal/mvp.snake`). Plan: `plan.md` section "Slice 6"; design: `slice6-design.md`; requirements REQ-LIB-022..024, REQ-RDR-013, REQ-WRT-008, REQ-SRD-047..056, REQ-SWR-030..035 (Draft; their review is logged as approved by maldun, Status lines are the owner's); amendment A-16 applied (REQ-BEH-006 "Subject of the state machine", TC-BEH-006); scenarios TC-LIB-022..024, TC-RDR-013, TC-WRT-008, TC-SRD-047..056, TC-SWR-034..039, TC-TRN-006, TC-BEH-001..006, TC-REF-006, SMOKE-TRN-004; PRT-12 declared and recorded; deviation D-10.
 
-**Decided by maldun (2026-11-28):** (1) the state definition declares the subject as `ref snakeGame : SnakeGame;` and guards read its real typed features (`snakeGame.keyIn == "space"`); the round 01 form with invented Boolean attributes is dropped; (2) the reference is named from the camel-cased class name of the subject; (3) the function is the guard (one `return <expr>`), `trigger=` is an optional lambda, both joined with `and` (REQ-BEH-005), transition name is the function name.
+Forms: `class GameFlow(StateMachine)` with `subject = SnakeGame`; nested `class Idle(State)` with `initial = True`; `@on_entry` / `@on_exit` methods in a state; `@transition(Idle, Running, trigger=lambda g: ...)` on a method whose single `return` is the guard; **each such method carries `@staticmethod` below the decorator** (strict mypy rejects a method without `self`; owner decision, D-10). Guards read typed attributes of the subject (a guard comparing a port with a string fails strict mypy, so `key_in` is `attribute[str]`). Code: `vocabulary.py`, `model.py` (IF-002 v4), `reader/states.py`, `writer/states.py`, collisions and reserved names in `writer/structure.py`. Example: `examples/snake.pyio`.
 
-**Pilot spike (2026-11-28, scratchpad, not yet recorded as a prototype test):** a `state def` with `ref game : Game;` and guards `game.keyIn == "space"` is ACCEPTED. A nested `exhibit state` with bare feature names is REJECTED. To be turned into a PRT-nn (add to the proposed prototype declarations) with the SysML file kept under `prototype/`.
+Evidence (my own runs at `853d4c5`): 465 fast tests and 13 large checks (real pilot) pass; ruff and strict mypy clean; the red tests were installed by the owner with `install-slice6.sh` (unit checks `tests/unit/test_states_reader.py`, `test_behavior_scenarios.py` are mine). trace_check: 30 errors, 40 warnings, all older gaps (scenarios of DGN, REF-001..003, 005, REP, STR, SYN missing, no `pytest.mark.req` markers); none from slices 5 and 6.
 
-**Not yet confirmed (design sheet points 4 to 6):** `begin` instead of `start` (reserved-name warning), scope left out (action bodies, `do`, accept triggers, composite and parallel states, loops, FR-7), `@satisfy` on the machine.
+**Open for the owner (slice 6):**
+1. Commit the installed baseline (red tests, `contracts/IF-002-structure-model.md`, `test-requirements.md` with TR-SL5-004..006 and TR-SL6-001..005, patched by script) and tag `plan-baseline-slice6`; delete `test-requirements-slice5-unit-proposal.md` and `test-requirements-slice6-proposal.md` first.
+2. Status lines (Approved) of the slice 6 requirements; re-approve in the review log REQ-BEH-006, TC-BEH-006, TC-TRN-006 (text changed after review) and review the new scenarios TC-BEH-001..005, TC-REF-006 and TR-SL5-004..006, TR-SL6-001..005, and the Slice 6 section of `plan.md`.
+3. Decisions logged under "Unspecified behavior": `@staticmethod` ignored by the reader (add a clause to REQ-SRD-049/050?), `StateAction.body` is `ast.unparse` text (IF-002 v4 says "source text"), a machine stays when one of its elements is bad, `flow`/perform duplicates as before.
+4. Paste the PRT-01..08, 10, 11 declarations and decide the 8 waivers (`prototype/proposed-prototype-tests-prt01-08.yaml`); only PRT-09 and PRT-12 are declared.
+5. Settle the branch name of G-MVP.SNAKE (`goal/mvp.snake` in `goal.md`), then `goal_check.py` and the goal acceptance.
 
-**Next steps:**
-1. Amendment A-16: reword REQ-BEH-006 (frozen in G-MVP, so a joint amendment with CORE and SNAKE; maldun approves; the requirement and TC-BEH-006 change together).
-2. Requirements for slice 6: N-1 vocabulary (`StateMachine`, `State`, `transition`, `on_entry`, `on_exit`; REQ-LIB-022..), N-2.1 reader (IF-002 v4 types, machines, transitions, guards, problems), N-3.1 writer, N-5/translate; guards go through the existing constraint-expression subset (OQ-9). Then scenarios in `test-spec.md`, test requirements (staged for maldun; `test-requirements.md` is protected), review in small batches, plan.md section "Slice 6" (T-29 to T-33 sketched in the design sheet), `examples/snake.pyio`, `goal_check.py` and `trace_check.py`.
-3. G-MVP.SNAKE `goal.md` says line of work `goal/mvp.snake` and Plan "in progress"; current work is on `goal/mvp`, check which branch to use before the red tests.
-4. The open owner steps listed above (Emacs tools restart, test-requirements paste, prototype declarations, re-approvals, pushes) still stand and are unchanged.
+**Next for the agent:** independent verification of slice 6 by a fresh agent (`verify-phase`, brief as `verification-brief-slice5.md`), then fix findings test first; later G-MVP.CORPUS planning, the patterns goal, the commit phase.
 
-**Open at the end of the session 2026-11-28 (slice 5 owner steps; do these first):**
+**Open from slice 5 (owner steps; some are done: the test requirements of slice 5 were pasted by script on 2026-11-28):**
 1. **Emacs restart:** after it run `M-x requirement-enable-claude-tools` (the `requirement_*` tools in a Claude session are registered then; the updated skill allows `requirement_set_status` with `Approved` only after `M-x requirement-delegate-gates` on the file, 15 minutes, one gate). The attempt on `nodes/N-1-language-lib/requirements.md` still failed with "gate status: people decide" (old registration or expired delegation). Items waiting for `Approved`: REQ-LIB-018..021 (`nodes/N-1-language-lib/requirements.md`), REQ-RDR-012 (`nodes/N-2-reader/requirements.md`), REQ-WRT-007 (`nodes/N-3-writer/requirements.md`), REQ-SYN-017..022 and REQ-STR-016..020 (`requirements.md`); their review is logged as approved. Otherwise `C-c r S` or `requirement-approve-drafts`.
 2. **Protected `test-requirements.md`:** paste `specs/snakeoil/test-requirements-slice5-unit-proposal.md` (replace Groups rows 5 and 6, append TR-SL5-004..006; they cover TC-LIB-018, TC-SRD-030..046, TC-SWR-024..033). `.claude/settings.json` denies the agent edits (`Edit/Write(specs/snakeoil/**/test-requirements.md)`); either paste it yourself or lift that pair of rules for the edit. Afterwards run `trace_check.py` (the "no test requirement applies" errors for slice 5 must be gone) and delete the proposal file.
 3. **Prototype declarations:** paste `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml` (tests PRT-01..08, 10, 11 and the 8 waivers with `decided_by`/`decided` to fill in) into `specs/snakeoil/prototype-tests.yaml` (holds only PRT-09; fingerprints in `prototype-results.yaml` depend on the `covers` lists). With the file as proposed `req_prototype_tests.py` reports 0 errors, 0 warnings.
@@ -92,7 +93,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 ## Decisions of the owner worth knowing
 
 - Python 3.12, parser is the standard `ast`; models are never executed (DR-5). A preparser (SageMath style) is an escape hatch, unused (DR-6). Symbols like `-->` are allowed only once a preparser is used.
-- Constraints, guards and triggers are functions; a lambda is the one-liner. Logic stays plain Python (`and`, `or`, `not`); `implies(a, b)` and `always(p)` are functions. State machines are classes built with inheritance and decorators (`@on_entry`, `@on_exit`, `@transition`), as designed in prototype rounds 01 to 03; not implemented yet.
+- Constraints, guards and triggers are functions; a lambda is the one-liner. Logic stays plain Python (`and`, `or`, `not`); `implies(a, b)` and `always(p)` are functions. State machines are classes built with inheritance and decorators (`@on_entry`, `@on_exit`, `@transition`), as designed in prototype rounds 01 to 03; implemented in slice 6 (methods under `@staticmethod`, D-10).
 - Ports: `Port[In, T]` (declarative) or a `@port` function (parameters are inputs, return type the output). Unit types are classes derived from int, float, bool or str.
 - Names the SysML text cannot hold are written in single quotes (keywords recorded from the pilot in `tests/helpers/sysml_keywords.txt`, provisional VAL-004); names that collide after camel-casing are errors.
 - Requirements: `@requirement(id=...)`, docstring is prose (warning: not verified), `subject = Part`, constraint subset is minimal (OQ-9): no locals, no port values, `always` only outermost, chained comparisons become `and`, minimal parentheses by KerML precedence, `// always` marker comment.
@@ -113,7 +114,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 2. Owner steps open: confirm deviations D-4 and D-5 (D-6 came with A-11); optionally promote the new slice 4 checks to protected acceptance tests; add the two missing groups of TR-SL4 to the protected `test-requirements.md`; confirm G-MVP.CORPUS agreement (GL4); install the staged `prototype-tests.yaml` with `install-prototype-tests.sh` (scratchpad `stage/`, may be gone) and decide the new waivers marked "TO BE CONFIRMED"; run fingerprints and results for PRT-07 and PRT-08; push `origin/goal/mvp` and `origin/goal/mvp.core` (behind); review the slice 4 plan batches; confirm the slice renumbering. Untracked `specs/snakeoil/#requirements.md#` is an Emacs autosave file (2026-11-25): check for unsaved edits, then delete it.
 3. Slice 3 was verified independently on 2026-11-19 (`verification-report-slice3.md`, follow-ups A-04 to A-07, A-09); a refresh at the current HEAD is optional. Plausibility ratings are replaced by prototype tests (amendment in `plan.md`).
 4. **New goal "patterns"** (metaprogramming and algorithmic modeling with re-used patterns): decided by the owner on 2026-11-25 to be a new goal, not a subgoal of G-MVP; not explored yet. Discussion, use cases, levels A to C, the candidate design (trusted pattern library, models only invoke patterns, DR-5 kept) and five open decisions are in `specs/snakeoil/ideas/patterns-goal-notes.md`. Next: the owner answers the open decisions, then explore-phase (interview, TLS entry, throwaway spike with a `SensorArray(n)` pattern).
-5. Slice 6 (Snake; REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006, OC-4 exist at system level), then plan G-MVP.CORPUS.
+5. Slice 6 is implemented (see above); then plan G-MVP.CORPUS.
 6. Commit phase (merge `goal/mvp.core` into `goal/mvp`, then `main`, tag a version); the owner merges. Before a subgoal merge run `goal_check.py --parent-ref`.
 7. Known older gaps: `trace_check` errors (TC-BEH, TC-DGN, TC-REF-001..003 missing) pre-exist; the IF-006 contract location check and the system-level REQ-SYN checks are open.
 
@@ -128,7 +129,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 
 1. The owner steps in open item 2 (D-4 and D-5, TR-SL4 groups, GL4 for CORPUS, pushes, review of the prototype tests).
 2. Slice 4 fixes were verified independently (2026-11-25, `verification-report-slice4-fixes.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 requirements.
-3. Slice 5: re-approve the items of A-13 to A-15 and the new scenarios, paste the test requirements of `test-requirements-slice5-unit-proposal.md` (F-6a), F-8, pastes the prototype declarations and signs the Status lines. Later: decide the open questions of the patterns goal (`ideas/patterns-goal-notes.md`) and run its explore phase; slice 6, CORPUS planning.
+3. Slice 5: re-approve the items of A-13 to A-15 and the new scenarios, F-8 (the test requirements of F-6a are pasted), paste the prototype declarations and signs the Status lines. Later: decide the open questions of the patterns goal (`ideas/patterns-goal-notes.md`) and run its explore phase; slice 6, CORPUS planning.
 4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.
