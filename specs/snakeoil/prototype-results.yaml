@@ -66,3 +66,9 @@ prototype_results:
     date: 2026-11-27
     source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
     fingerprint: cca1f2c09b5d
+  PRT-12:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-28
+    source: specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml
+    fingerprint: 6174857e297e

@@ -12,4 +12,8 @@
   in an interface)"
         command: ".venv/bin/python -m snakeoil.refcheck check 
   specs/snakeoil/prototype/runs/prt-09-flashlight-def-usage.sysml"
+      PRT-12:
+        covers: [REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-WRT-008, REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033, REQ-REF-006]
+        what: "the real pilot accepts the SysML target form of the Snake state machine with a ref to the subject and guards on its features (A-16); a state definition nested in the part is rejected (spike 2026-11-28, run accepted 2026-11-28)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml"
     waivers: {}
