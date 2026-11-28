@@ -1806,19 +1806,15 @@ package LampActions {
 ### TC-TRN-006 – The Snake model is translated
 - Verifies: REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006
 - Note: the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006
-- Given: `examples/snake.pyio` (written in T-33): the port definition KeyPort, the part SnakeGame with the port keyIn and the attributes wallHit and selfHit, and the state machine GameFlow of TC-RDR-013
+- Given: `examples/snake.pyio` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013
 - When: `translate` is run on it
 - Then: the exit code is 0 and the output is exactly:
 ```
-package SnakeModel {
+package Snake {
     private import ScalarValues::*;
 
-    port def KeyPort {
-        in key : String;
-    }
-
     part def SnakeGame {
-        port keyIn : KeyPort;
+        attribute keyIn : String;
         attribute wallHit : Boolean;
         attribute selfHit : Boolean;
     }
@@ -1840,7 +1836,7 @@ package SnakeModel {
 
 ### TC-BEH-006 – The subject is declared and guards read from it
 - Verifies: REQ-BEH-006 (A-16)
-- Given: a model with the part SnakeGame (port keyIn of KeyPort) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == "space"`
+- Given: a model with the part SnakeGame (attribute keyIn of type String) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == "space"`
 - When: `translate` is run on it
 - Then: the exit code is 0; the text has `ref snakeGame : SnakeGame;` as the first line of `state def GameFlow` and `snakeGame.keyIn == "space"` in the transition; no attribute is declared in the state definition for the guard
 

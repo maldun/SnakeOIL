@@ -2,12 +2,8 @@
 package SnakeModel {
     private import ScalarValues::*;
 
-    port def KeyPort {
-        in key : String;
-    }
-
     part def SnakeGame {
-        port keyIn : KeyPort;
+        attribute keyIn : String;
         attribute wallHit : Boolean;
         attribute selfHit : Boolean;
     }

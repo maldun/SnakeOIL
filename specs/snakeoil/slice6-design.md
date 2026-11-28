@@ -59,6 +59,8 @@ Points 1 (ref to the subject, REQ-BEH-006 reworded by an amendment), 2 (camel-ca
 
 **Points 4 to 6 confirmed by maldun, 2026-11-28, as proposed:** transition name from the function name; scope left out as listed; `@satisfy` on the machine stays out of slice 6 (unless the requirements writer already supports it, to be checked in the plan). Amendment A-16 (REQ-BEH-006) is drafted in `implementation-log.md`, waiting for maldun.
 
+**Finding while staging the tests (2026-11-28):** a guard `g.key_in == "space"` on a *port* member fails strict mypy (`comparison-overlap`, spike in the scratchpad). The Snake model therefore declares `key_in: attribute[str]` on `SnakeGame` (SysML `attribute keyIn : String;`); the guard text and all approved requirements stay the same. The golden package name is `Snake` (from the file name `snake.pyio`).
+
 ## Plan sketch (to be written after the decisions)
 - T-29 vocabulary: `StateMachine`, `State`, `transition`, `on_entry`, `on_exit` (N-1, REQ-LIB-022..).
 - T-30 model types IF-002 v4 and reader of machines (N-2.1, REQ-SRD-047..).

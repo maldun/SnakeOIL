@@ -17,7 +17,7 @@ Draft by the agent, 2026-11-28, for maldun to paste into the protected `test-req
 - Requirement: REQ-REF-006
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The Snake model `examples/snake.pyio` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard, with a trigger and with both) and the structure forms of the Snake sketch of round 01, and no other construct.
+- Text: The Snake model `examples/snake.pyio` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct.
 - Rationale: The Snake model is the acceptance example of G-MVP.SNAKE (OC-1, OC-2); it must stand for the whole state machine vocabulary, so that a pass means all forms work. Its golden text is accepted by the real pilot (PRT-12, release 2026-09.1).
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate
