@@ -241,6 +241,7 @@
 | TC-WRT-008 | REQ-WRT-008 | component | 1 | the structure model of the Snake model (stand-in) | the text equals the golden text of TC-TRN-006 | exact (stage 1) |
 | TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-TRN-006 | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | component | 1 | translate `examples/snake.pyio` | exit 0 and the golden text | exact (stage 1) |
+| TC-BEH-006 | REQ-BEH-006 | component | 1 | translate a model with the machine GameFlow of the part SnakeGame and a guard `g.key_in == "space"` | exit 0; the state definition has `ref snakeGame : SnakeGame;` and the guard reads `snakeGame.keyIn`; no feature is declared for the guard | exact (stage 1) |
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-004 | REQ-REF-006, REQ-WRT-008 | smoke | 3 | the translated Snake model checked by the real pilot | ACCEPTED | verdict (stage 3) |
@@ -1836,6 +1837,12 @@ package SnakeModel {
     }
 }
 ```
+
+### TC-BEH-006 – The subject is declared and guards read from it
+- Verifies: REQ-BEH-006 (A-16)
+- Given: a model with the part SnakeGame (port keyIn of KeyPort) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == "space"`
+- When: `translate` is run on it
+- Then: the exit code is 0; the text has `ref snakeGame : SnakeGame;` as the first line of `state def GameFlow` and `snakeGame.keyIn == "space"` in the transition; no attribute is declared in the state definition for the guard
 
 ### SMOKE-TRN-003 – The pilot accepts the translated action look-alike
 - Verifies: REQ-WRT-007

@@ -568,18 +568,18 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
-### REQ-BEH-006 – Guard variables
+### REQ-BEH-006 – Subject of the state machine
 - Level: top   Subject: SnakeOILSystem
 - Group: Behavior translation
-- Text: The SnakeOILSystem shall declare every variable used by a guard as a feature of the SysML state definition.
-- Rationale: Round 03: undeclared guard variables are rejected.
+- Text: The SnakeOILSystem shall declare the subject of a StateMachine class as a reference of the SysML state definition and write every feature path of a guard starting at that reference.
+- Rationale: Round 03: undeclared guard variables are rejected. Amendment A-16 (maldun, 2026-11-28): guards read the typed features of the subject (`snakeGame.keyIn == "space"`) instead of invented Boolean attributes; the pilot accepts a `ref` to a part and rejects a state definition nested in the part (spike 2026-11-28, PRT-12).
 - Parent: FR-5
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-BEH-006
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; wording changed by A-16, approved by maldun 2026-11-28 (Status not touched)
 
 ### REQ-DGN-001 – Message with place and name
 - Level: top   Subject: SnakeOILSystem

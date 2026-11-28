@@ -195,10 +195,10 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Found in: slice 6 design sheet (`slice6-design.md`, pilot spike 2026-11-28)
 - Problem: REQ-BEH-006 says every guard variable is declared as a feature of the state definition (round 01 form with invented Boolean attributes `keySpace`, `wallHit`). A guard such as `snakeGame.keyIn == "space"` has no single Boolean behind it. The real pilot (release 2026-09.1) accepts `state def GameFlow { ref snakeGame : SnakeGame; ... transition begin first idle if snakeGame.keyIn == "space" then running; }` and rejects a state definition nested in the part with bare feature names.
 - Decided by maldun 2026-11-28 (design sheet points 1 to 3): the state definition declares the subject as `ref <camelCasedClassName> : <Part>;`; guards read typed features of that reference; the function is the guard (one `return <expr>`), `trigger=` is an optional lambda, joined with `and` (REQ-BEH-005); the transition name is the function name.
-- Proposed wording (not yet applied; REQ-BEH-006 is Approved and frozen): title "Subject of the state machine"; Text: "The SnakeOILSystem shall declare the subject of a StateMachine class as a reference of the SysML state definition, and shall write every feature path of a guard starting at that reference." Rationale: round 03 (undeclared guard variables are rejected), pilot spike 2026-11-28 (`ref` to a part accepted, nested `exhibit state` rejected). TC-BEH-006 changes together with the requirement (worked example: `GameFlow` with subject `SnakeGame`).
+- Wording (REQ-BEH-006 is Approved and frozen): title "Subject of the state machine"; Text: "The SnakeOILSystem shall declare the subject of a StateMachine class as a reference of the SysML state definition, and shall write every feature path of a guard starting at that reference." Rationale: round 03 (undeclared guard variables are rejected), pilot spike 2026-11-28 (`ref` to a part accepted, nested `exhibit state` rejected). TC-BEH-006 changes together with the requirement (worked example: `GameFlow` with subject `SnakeGame`).
 - Kind: amendment (wording of a frozen requirement and its scenario)
-- Status: proposed, waiting for maldun
-- Approved by: –
+- Status: approved and applied (2026-11-28): wording in REQ-BEH-006, scenario TC-BEH-006 in `test-spec.md`, mirrors regenerated. The Status line of REQ-BEH-006 was not touched
+- Approved by: maldun, 2026-11-28
 
 ## Stop conditions hit
 | Date | Task | Condition | Escalated to | Outcome |

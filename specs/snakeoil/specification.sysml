@@ -796,20 +796,20 @@ package Spec_snakeoil {
         dependency 'REQ-BEH-005:Parent:FR-5' from 'REQ-BEH-005' to 'FR-5';
         dependency 'REQ-BEH-005:Verified by:TC-BEH-005' from 'REQ-BEH-005' to 'TC-BEH-005';
         requirement def <'REQ-BEH-006'> ReqBeh006 {
-            doc /* The SnakeOILSystem shall declare every variable used by a guard as a feature of the SysML state definition. */
-            attribute '@Title' = "Guard variables";
+            doc /* The SnakeOILSystem shall declare the subject of a StateMachine class as a reference of the SysML state definition and write every feature path of a guard starting at that reference. */
+            attribute '@Title' = "Subject of the state machine";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Behavior translation";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Round 03: undeclared guard variables are rejected.";
+            attribute 'Rationale' = "Round 03: undeclared guard variables are rejected. Amendment A-16 (maldun, 2026-11-28): guards read the typed features of the subject (`snakeGame.keyIn == \"space\"`) instead of invented Boolean attributes; the pilot accepts a `ref` to a part and rejects a state definition nested in the part (spike 2026-11-28, PRT-12).";
             attribute 'Parent' = "FR-5";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-BEH-006";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; wording changed by A-16, approved by maldun 2026-11-28 (Status not touched)";
         }
         dependency 'REQ-BEH-006:Parent:FR-5' from 'REQ-BEH-006' to 'FR-5';
         dependency 'REQ-BEH-006:Verified by:TC-BEH-006' from 'REQ-BEH-006' to 'TC-BEH-006';
@@ -4117,6 +4117,106 @@ package Spec_snakeoil {
             attribute 'c6' = "one error each for q, t and g naming the member, at its line; lamp and r are read";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-047'> TcSrd047 {
+            // style: row
+            attribute 'c1' = "TC-SRD-047";
+            attribute 'c2' = "REQ-SRD-047";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of state machine classes";
+            attribute 'c6' = "the machine GameFlow with the subject SnakeGame";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-048'> TcSrd048 {
+            // style: row
+            attribute 'c1' = "TC-SRD-048";
+            attribute 'c2' = "REQ-SRD-048";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of states and the initial state";
+            attribute 'c6' = "three states in source order, Idle initial";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-049'> TcSrd049 {
+            // style: row
+            attribute 'c1' = "TC-SRD-049";
+            attribute 'c2' = "REQ-SRD-049";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of entry and exit actions";
+            attribute 'c6' = "one entry and one exit action with the body text";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-050'> TcSrd050 {
+            // style: row
+            attribute 'c1' = "TC-SRD-050";
+            attribute 'c2' = "REQ-SRD-050";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of transitions";
+            attribute 'c6' = "two transitions with name, source and target";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-051'> TcSrd051 {
+            // style: row
+            attribute 'c1' = "TC-SRD-051";
+            attribute 'c2' = "REQ-SRD-051";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of guards and triggers";
+            attribute 'c6' = "guard and trigger as expressions on the subject";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-052'> TcSrd052 {
+            // style: row
+            attribute 'c1' = "TC-SRD-052";
+            attribute 'c2' = "REQ-SRD-052";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of missing or wrong subject";
+            attribute 'c6' = "one error naming the machine at its line, each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-053'> TcSrd053 {
+            // style: row
+            attribute 'c1' = "TC-SRD-053";
+            attribute 'c2' = "REQ-SRD-053";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of not exactly one initial state";
+            attribute 'c6' = "one error each; B names both states";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-054'> TcSrd054 {
+            // style: row
+            attribute 'c1' = "TC-SRD-054";
+            attribute 'c2' = "REQ-SRD-054";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of unknown source or target";
+            attribute 'c6' = "one error each naming the transition and the state";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-055'> TcSrd055 {
+            // style: row
+            attribute 'c1' = "TC-SRD-055";
+            attribute 'c2' = "REQ-SRD-055";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of guard outside the subset or off the subject";
+            attribute 'c6' = "one error each at the line of the transition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-056'> TcSrd056 {
+            // style: row
+            attribute 'c1' = "TC-SRD-056";
+            attribute 'c2' = "REQ-SRD-056";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of malformed state machine class";
+            attribute 'c6' = "one error each; nothing dropped silently";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RDR-011'> TcRdr011 {
             // style: row
             attribute 'c1' = "TC-RDR-011";
@@ -4297,6 +4397,66 @@ package Spec_snakeoil {
             attribute 'c6' = "three warnings at the lines of the three members and no error";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SWR-034'> TcSwr034 {
+            // style: row
+            attribute 'c1' = "TC-SWR-034";
+            attribute 'c2' = "REQ-SWR-030";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of state definition with the subject reference";
+            attribute 'c6' = "`state def GameFlow` with `ref snakeGame : SnakeGame;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-035'> TcSwr035 {
+            // style: row
+            attribute 'c1' = "TC-SWR-035";
+            attribute 'c2' = "REQ-SWR-031";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of states and the entry transition";
+            attribute 'c6' = "`entry; then idle;` before the states in source order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-036'> TcSwr036 {
+            // style: row
+            attribute 'c1' = "TC-SWR-036";
+            attribute 'c2' = "REQ-SWR-032";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of entry and exit actions";
+            attribute 'c6' = "`entry action resetScore;` and `exit action saveHighscore;` with the body as a comment";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-037'> TcSwr037 {
+            // style: row
+            attribute 'c1' = "TC-SWR-037";
+            attribute 'c2' = "REQ-SWR-033";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of transitions with conditions";
+            attribute 'c6' = "transition lines with the condition from the trigger and the guard joined with `and`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-038'> TcSwr038 {
+            // style: row
+            attribute 'c1' = "TC-SWR-038";
+            attribute 'c2' = "REQ-SWR-034";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of order of state definitions";
+            attribute 'c6' = "state definitions after the part definitions";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-039'> TcSwr039 {
+            // style: row
+            attribute 'c1' = "TC-SWR-039";
+            attribute 'c2' = "REQ-SWR-035";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of names in state machines";
+            attribute 'c6' = "one error per collision and one warning for a reserved name";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-WRT-006'> TcWrt006 {
             // style: row
             attribute 'c1' = "TC-WRT-006";
@@ -4357,6 +4517,36 @@ package Spec_snakeoil {
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-LIB-022'> TcLib022 {
+            // style: row
+            attribute 'c1' = "TC-LIB-022";
+            attribute 'c2' = "REQ-LIB-022";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class derived from StateMachine with a nested class derived from State";
+            attribute 'c6' = "both are valid classes; `StateMachine` and `State` are importable from snakeoil";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-023'> TcLib023 {
+            // style: row
+            attribute 'c1' = "TC-LIB-023";
+            attribute 'c2' = "REQ-LIB-023";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@on_entry`, `@on_exit` and `@transition(Idle, Running, trigger=lambda g: g.key_in == \"space\")` on methods";
+            attribute 'c6' = "strict mypy reports no finding";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-024'> TcLib024 {
+            // style: row
+            attribute 'c1' = "TC-LIB-024";
+            attribute 'c2' = "REQ-LIB-024";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the Snake model `examples/snake.pyio`";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RDR-012'> TcRdr012 {
             // style: row
             attribute 'c1' = "TC-RDR-012";
@@ -4365,6 +4555,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "the action look-alike read as a whole";
             attribute 'c6' = "one action definition with three nested actions, four parameters, two flows, one action usage, three performs and two interfaces with a perform, and no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-013'> TcRdr013 {
+            // style: row
+            attribute 'c1' = "TC-RDR-013";
+            attribute 'c2' = "REQ-RDR-013";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the Snake model read as a whole";
+            attribute 'c6' = "one state machine GameFlow with subject SnakeGame, three states, two actions, two transitions with guards, and no problem";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-WRT-007'> TcWrt007 {
@@ -4377,6 +4577,16 @@ package Spec_snakeoil {
             attribute 'c6' = "the text equals the golden text of TC-TRN-005";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-WRT-008'> TcWrt008 {
+            // style: row
+            attribute 'c1' = "TC-WRT-008";
+            attribute 'c2' = "REQ-WRT-008";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure model of the Snake model (stand-in)";
+            attribute 'c6' = "the text equals the golden text of TC-TRN-006";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-TRN-005'> TcTrn005 {
             // style: row
             attribute 'c1' = "TC-TRN-005";
@@ -4385,6 +4595,26 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "translate `examples/lamp_actions.pyio`";
             attribute 'c6' = "exit 0 and the text of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-006'> TcTrn006 {
+            // style: row
+            attribute 'c1' = "TC-TRN-006";
+            attribute 'c2' = "REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate `examples/snake.pyio`";
+            attribute 'c6' = "exit 0 and the golden text";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-BEH-006'> TcBeh006 {
+            // style: row
+            attribute 'c1' = "TC-BEH-006";
+            attribute 'c2' = "REQ-BEH-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate a model with the machine GameFlow of the part SnakeGame and a guard `g.key_in == \"space\"`";
+            attribute 'c6' = "exit 0; the state definition has `ref snakeGame : SnakeGame;` and the guard reads `snakeGame.keyIn`; no feature is declared for the guard";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'SMOKE-TRN-002'> SmokeTrn002 {
@@ -4404,6 +4634,16 @@ package Spec_snakeoil {
             attribute 'c3' = "smoke";
             attribute 'c4' = "3";
             attribute 'c5' = "the translated action look-alike checked by the real pilot";
+            attribute 'c6' = "ACCEPTED";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'SMOKE-TRN-004'> SmokeTrn004 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-004";
+            attribute 'c2' = "REQ-REF-006, REQ-WRT-008";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated Snake model checked by the real pilot";
             attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "verdict (stage 3)";
         }
@@ -5969,6 +6209,33 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-LIB-021'; }
         }
+        verification def <'TC-LIB-022#scenario'> TcLib022Scenario {
+            attribute '@Title' = "Base classes StateMachine and State";
+            attribute 'Verifies' = "REQ-LIB-022";
+            attribute 'Given' = "a file with `class GameFlow(StateMachine)` holding the nested class `class Idle(State)`, importing both from snakeoil";
+            attribute 'When' = "the file is imported";
+            attribute 'Then' = "no error is raised and GameFlow and Idle are classes";
+            // derived
+            objective { verify 'REQ-LIB-022'; }
+        }
+        verification def <'TC-LIB-023#scenario'> TcLib023Scenario {
+            attribute '@Title' = "Decorators pass strict mypy";
+            attribute 'Verifies' = "REQ-LIB-023";
+            attribute 'Given' = "a file with a state machine whose state Running has a method under `@on_entry` and one under `@on_exit`, and a method under `@transition(Idle, Running, trigger=lambda g: g.key_in == \"space\")` and one under `@transition(Running, Over)`";
+            attribute 'When' = "strict mypy is run on it";
+            attribute 'Then' = "mypy reports no findings";
+            // derived
+            objective { verify 'REQ-LIB-023'; }
+        }
+        verification def <'TC-LIB-024#scenario'> TcLib024Scenario {
+            attribute '@Title' = "The Snake model passes strict mypy and the style check";
+            attribute 'Verifies' = "REQ-LIB-024";
+            attribute 'Given' = "the example `examples/snake.pyio` (written in T-33) copied to a .py file";
+            attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
+            attribute 'Then' = "both report no findings";
+            // derived
+            objective { verify 'REQ-LIB-024'; }
+        }
         verification def <'TC-SRD-014#scenario'> TcSrd014Scenario {
             attribute '@Title' = "An attribute definition is read";
             attribute 'Verifies' = "REQ-SRD-014";
@@ -6267,6 +6534,96 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-SRD-004'; verify 'A-15'; }
         }
+        verification def <'TC-SRD-047#scenario'> TcSrd047Scenario {
+            attribute '@Title' = "State machine classes";
+            attribute 'Verifies' = "REQ-SRD-047";
+            attribute 'Given' = "`class GameFlow(StateMachine)` at line 12 with `subject = SnakeGame`, SnakeGame a part class";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the model has one state machine GameFlow at line 12 with the subject SnakeGame and no problem";
+            // derived
+            objective { verify 'REQ-SRD-047'; }
+        }
+        verification def <'TC-SRD-048#scenario'> TcSrd048Scenario {
+            attribute '@Title' = "States and the initial state";
+            attribute 'Verifies' = "REQ-SRD-048";
+            attribute 'Given' = "a state machine with the nested classes `Idle(State)` with `initial = True`, `Running(State)` and `Over(State)` in this order";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three states in the order Idle, Running, Over; Idle is the initial state";
+            // derived
+            objective { verify 'REQ-SRD-048'; }
+        }
+        verification def <'TC-SRD-049#scenario'> TcSrd049Scenario {
+            attribute '@Title' = "Entry and exit actions";
+            attribute 'Verifies' = "REQ-SRD-049";
+            attribute 'Given' = "the state Running with `@on_entry def reset_score(g): g.score = 0` and `@on_exit def save_highscore(g): ...`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the entry action reset_score and the exit action save_highscore of Running, each with the source text of its body, and no problem";
+            // derived
+            objective { verify 'REQ-SRD-049'; }
+        }
+        verification def <'TC-SRD-050#scenario'> TcSrd050Scenario {
+            attribute '@Title' = "Transitions";
+            attribute 'Verifies' = "REQ-SRD-050";
+            attribute 'Given' = "`@transition(Idle, Running)` on `def begin(g)` and `@transition(Running, Over)` on `def crash(g)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the transition begin from Idle to Running and the transition crash from Running to Over, each at its line";
+            // derived
+            objective { verify 'REQ-SRD-050'; }
+        }
+        verification def <'TC-SRD-051#scenario'> TcSrd051Scenario {
+            attribute '@Title' = "Guards and triggers";
+            attribute 'Verifies' = "REQ-SRD-051";
+            attribute 'Given' = "`@transition(Idle, Running, trigger=lambda g: g.key_in == \"space\")` on `def begin(g): return g.ok`, and `@transition(Running, Over)` on `def crash(g): return g.wall_hit or g.self_hit`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "begin has the trigger `keyIn == \"space\"` and the guard `ok`; crash has the guard `wallHit or selfHit` and no trigger; the feature paths start at the subject";
+            // derived
+            objective { verify 'REQ-SRD-051'; }
+        }
+        verification def <'TC-SRD-052#scenario'> TcSrd052Scenario {
+            attribute '@Title' = "Missing or wrong subject";
+            attribute 'Verifies' = "REQ-SRD-052";
+            attribute 'Given' = "the machine A at line 3 without `subject`, and the machine B at line 9 with `subject = int`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming A at line 3 and B at line 9";
+            // derived
+            objective { verify 'REQ-SRD-052'; }
+        }
+        verification def <'TC-SRD-053#scenario'> TcSrd053Scenario {
+            attribute '@Title' = "Not exactly one initial state";
+            attribute 'Verifies' = "REQ-SRD-053";
+            attribute 'Given' = "the machine A at line 3 whose states have no `initial`, and the machine B at line 12 with `initial = True` on its states S and T";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming A, and one error naming B and the states S and T";
+            // derived
+            objective { verify 'REQ-SRD-053'; }
+        }
+        verification def <'TC-SRD-054#scenario'> TcSrd054Scenario {
+            attribute '@Title' = "Unknown source or target";
+            attribute 'Verifies' = "REQ-SRD-054";
+            attribute 'Given' = "a transition `go` at line 15 with `@transition(Idle, Elsewhere)` where Elsewhere is a state of another machine, and a transition `back` at line 18 with `@transition(Nowhere, Idle)` where Nowhere is no class";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming go and Elsewhere at line 15, and one naming back and Nowhere at line 18; no transition is read from them";
+            // derived
+            objective { verify 'REQ-SRD-054'; }
+        }
+        verification def <'TC-SRD-055#scenario'> TcSrd055Scenario {
+            attribute '@Title' = "Guard outside the subset or off the subject";
+            attribute 'Verifies' = "REQ-SRD-055";
+            attribute 'Given' = "the transitions `a` with a body of two statements at line 8, `b` returning `[x for x in g.items]` at line 12, `c` returning `h.key_in == \"a\"` (h is no parameter) at line 16 and `d` returning `g.nothing` (not a feature of the subject) at line 20";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the transition and the construct, at its line; no guard is read from them";
+            // derived
+            objective { verify 'REQ-SRD-055'; }
+        }
+        verification def <'TC-SRD-056#scenario'> TcSrd056Scenario {
+            attribute '@Title' = "Malformed state machine class";
+            attribute 'Verifies' = "REQ-SRD-056";
+            attribute 'Given' = "the classes `A(StateMachine, Part)` at line 3, a machine with the nested class `E(Part)` at line 8, the state `F(State, Part)` at line 9, two states named Idle at lines 10 and 11, and a `@transition(Idle)` with one argument at line 14";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the class or the decorator at its line; nothing is read silently";
+            // derived
+            objective { verify 'REQ-SRD-056'; }
+        }
         verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
             attribute '@Title' = "The lamp example is read as a whole";
             attribute 'Verifies' = "REQ-RDR-011";
@@ -6284,6 +6641,15 @@ package Spec_snakeoil {
             attribute 'Then' = "one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem";
             // derived
             objective { verify 'REQ-RDR-012'; }
+        }
+        verification def <'TC-RDR-013#scenario'> TcRdr013Scenario {
+            attribute '@Title' = "The Snake model is read as a whole";
+            attribute 'Verifies' = "REQ-RDR-013";
+            attribute 'Given' = "the example `examples/snake.pyio`";
+            attribute 'When' = "read_model is run on it";
+            attribute 'Then' = "one state machine GameFlow at its line with the subject SnakeGame; the states idle (initial), running (entry action reset_score, exit action save_highscore) and over; the transitions begin (idle to running, guard on `keyIn == \"space\"`) and crash (running to over, guard `wallHit or selfHit`); and no problem";
+            // derived
+            objective { verify 'REQ-RDR-013'; }
         }
         verification def <'TC-SWR-017#scenario'> TcSwr017Scenario {
             attribute '@Title' = "Attribute definition";
@@ -6438,6 +6804,61 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-SWR-012'; }
         }
+        verification def <'TC-SWR-034#scenario'> TcSwr034Scenario {
+            attribute '@Title' = "State definition with the subject reference";
+            attribute 'Verifies' = "REQ-SWR-030";
+            attribute 'Given' = "the state machine GameFlow with the subject SnakeGame and no states";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `state def GameFlow {` with `ref snakeGame : SnakeGame;` one step deeper and `}`";
+            // derived
+            objective { verify 'REQ-SWR-030'; }
+        }
+        verification def <'TC-SWR-035#scenario'> TcSwr035Scenario {
+            attribute '@Title' = "States and the entry transition";
+            attribute 'Verifies' = "REQ-SWR-031";
+            attribute 'Given' = "the state machine with the states idle (initial), running and over";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `entry; then idle;` followed by `state idle;`, `state running;` and `state over;`, each one step deeper than the `state def` line, in this order";
+            // derived
+            objective { verify 'REQ-SWR-031'; }
+        }
+        verification def <'TC-SWR-036#scenario'> TcSwr036Scenario {
+            attribute '@Title' = "Entry and exit actions";
+            attribute 'Verifies' = "REQ-SWR-032";
+            attribute 'Note' = "the format of the comment with the body is proposed, to be confirmed by maldun";
+            attribute 'Given' = "the state running with the entry action reset_score (body `g.score = 0`) and the exit action save_highscore (body `...`)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `state running {` with `entry action resetScore; // g.score = 0` and `exit action saveHighscore; // ...` one step deeper and `}`";
+            // derived
+            objective { verify 'REQ-SWR-032'; }
+        }
+        verification def <'TC-SWR-037#scenario'> TcSwr037Scenario {
+            attribute '@Title' = "Transitions with conditions";
+            attribute 'Verifies' = "REQ-SWR-033";
+            attribute 'Given' = "the transitions begin (idle to running, trigger `keyIn == \"space\"`, no guard), crash (running to over, guard `wallHit or selfHit`) and both (idle to over, trigger `keyIn == \"q\"`, guard `wallHit`)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `transition begin first idle if snakeGame.keyIn == \"space\" then running;`, `transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;` and `transition both first idle if snakeGame.keyIn == \"q\" and snakeGame.wallHit then over;`";
+            // derived
+            objective { verify 'REQ-SWR-033'; }
+        }
+        verification def <'TC-SWR-038#scenario'> TcSwr038Scenario {
+            attribute '@Title' = "Order of state definitions";
+            attribute 'Verifies' = "REQ-SWR-034";
+            attribute 'Given' = "a model whose source has the state machine GameFlow first, then the part SnakeGame, then the port definition KeyPort";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `port def KeyPort` before `part def SnakeGame` before `state def GameFlow`";
+            // derived
+            objective { verify 'REQ-SWR-034'; }
+        }
+        verification def <'TC-SWR-039#scenario'> TcSwr039Scenario {
+            attribute '@Title' = "Names in state machines";
+            attribute 'Verifies' = "REQ-SWR-035";
+            attribute 'Given' = "a machine with the states `my_state` and `myState` at lines 4 and 5, a transition `start` at line 9, and a machine named like the part SnakeGame at line 20";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming `my_state` and `myState`, one naming the machine and the part SnakeGame, and one warning for `start` (reserved name) at line 9; no text is presented as valid";
+            // derived
+            objective { verify 'REQ-SWR-035'; }
+        }
         verification def <'TC-WRT-006#scenario'> TcWrt006Scenario {
             attribute '@Title' = "The lamp example is written as the golden text";
             attribute 'Verifies' = "REQ-WRT-006";
@@ -6455,6 +6876,15 @@ package Spec_snakeoil {
             attribute 'Then' = "the text equals the text of TC-TRN-005 byte for byte";
             // derived
             objective { verify 'REQ-WRT-007'; }
+        }
+        verification def <'TC-WRT-008#scenario'> TcWrt008Scenario {
+            attribute '@Title' = "The Snake model is written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-008";
+            attribute 'Given' = "the structure model of the Snake model (built by hand as a stand-in for the reader)";
+            attribute 'When' = "write_structure is run";
+            attribute 'Then' = "the text equals the text of TC-TRN-006 byte for byte";
+            // derived
+            objective { verify 'REQ-WRT-008'; }
         }
         verification def <'TC-TRN-004#scenario'> TcTrn004Scenario {
             attribute '@Title' = "The lamp example is translated";
@@ -6576,6 +7006,53 @@ package Spec_snakeoil {
             // derived
             objective { verify 'REQ-STR-016'; verify 'REQ-STR-017'; verify 'REQ-STR-018'; verify 'REQ-STR-019'; verify 'REQ-STR-020'; }
         }
+        verification def <'TC-TRN-006#scenario'> TcTrn006Scenario {
+            attribute '@Title' = "The Snake model is translated";
+            attribute 'Verifies' = "REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006";
+            attribute 'Note' = "the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006";
+            attribute 'Given' = "`examples/snake.pyio` (written in T-33): the port definition KeyPort, the part SnakeGame with the port keyIn and the attributes wallHit and selfHit, and the state machine GameFlow of TC-RDR-013";
+            attribute 'When' = "`translate` is run on it";
+            attribute 'Then' = "the exit code is 0 and the output is exactly:";
+            //| ```
+            //| package SnakeModel {
+            //|     private import ScalarValues::*;
+            //|
+            //|     port def KeyPort {
+            //|         in key : String;
+            //|     }
+            //|
+            //|     part def SnakeGame {
+            //|         port keyIn : KeyPort;
+            //|         attribute wallHit : Boolean;
+            //|         attribute selfHit : Boolean;
+            //|     }
+            //|
+            //|     state def GameFlow {
+            //|         ref snakeGame : SnakeGame;
+            //|         entry; then idle;
+            //|         state idle;
+            //|         state running {
+            //|             entry action resetScore; // ...
+            //|             exit action saveHighscore; // ...
+            //|         }
+            //|         state over;
+            //|         transition begin first idle if snakeGame.keyIn == "space" then running;
+            //|         transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;
+            //|     }
+            //| }
+            //| ```
+            // derived
+            objective { verify 'REQ-BEH-001'; verify 'REQ-BEH-002'; verify 'REQ-BEH-003'; verify 'REQ-BEH-004'; verify 'REQ-BEH-005'; verify 'REQ-BEH-006'; }
+        }
+        verification def <'TC-BEH-006#scenario'> TcBeh006Scenario {
+            attribute '@Title' = "The subject is declared and guards read from it";
+            attribute 'Verifies' = "REQ-BEH-006 (A-16)";
+            attribute 'Given' = "a model with the part SnakeGame (port keyIn of KeyPort) and the state machine GameFlow with `subject = SnakeGame` and the transition `begin` with the trigger `lambda g: g.key_in == \"space\"`";
+            attribute 'When' = "`translate` is run on it";
+            attribute 'Then' = "the exit code is 0; the text has `ref snakeGame : SnakeGame;` as the first line of `state def GameFlow` and `snakeGame.keyIn == \"space\"` in the transition; no attribute is declared in the state definition for the guard";
+            // derived
+            objective { verify 'REQ-BEH-006'; verify 'A-16'; }
+        }
         verification def <'SMOKE-TRN-003#scenario'> SmokeTrn003Scenario {
             attribute '@Title' = "The pilot accepts the translated action look-alike";
             attribute 'Verifies' = "REQ-WRT-007";
@@ -6584,6 +7061,15 @@ package Spec_snakeoil {
             attribute 'Then' = "the verdict is ACCEPTED";
             // derived
             objective { verify 'REQ-WRT-007'; }
+        }
+        verification def <'SMOKE-TRN-004#scenario'> SmokeTrn004Scenario {
+            attribute '@Title' = "The pilot accepts the translated Snake model";
+            attribute 'Verifies' = "REQ-REF-006, REQ-WRT-008";
+            attribute 'Given' = "the output of TC-TRN-006 written to a file";
+            attribute 'When' = "the real pilot checks it (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED";
+            // derived
+            objective { verify 'REQ-REF-006'; verify 'REQ-WRT-008'; }
         }
         verification def <'TC-REF-004#scenario'> TcRef004Scenario {
             attribute '@Title' = "The Flashlight structure half is accepted";
