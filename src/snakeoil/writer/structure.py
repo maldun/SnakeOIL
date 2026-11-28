@@ -24,6 +24,7 @@ from snakeoil.model import (
     PortUsage,
     RequirementModel,
     SignaturePort,
+    StateMachineDef,
     StructureModel,
     UnitType,
 )
@@ -35,6 +36,7 @@ from snakeoil.writer.actions import (
 )
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.requirements import requirement_blocks
+from snakeoil.writer.states import state_machine_block, subject_name
 
 SCALAR_TYPES = {"int": "Integer", "float": "Real", "bool": "Boolean", "str": "String"}
 INDENT = "    "
@@ -206,6 +208,7 @@ class _Collisions:
                 (action_usage_name(u.name), u.name, u.line)
                 for u in self.model.action_usages
             ]
+            + [(m.name, m.name, m.line) for m in self.model.state_machines]
             + ports,
             "the package",
         )
@@ -220,6 +223,29 @@ class _Collisions:
         for part in self.model.parts:
             self.members(part.name, part.members, f"part '{part.name}'")
         self.actions()
+        self.machines()
+
+    def machines(self) -> None:
+        """Check the members of each state machine (REQ-SWR-035)."""
+        for machine in self.model.state_machines:
+            self.within(
+                [
+                    (
+                        subject_name(machine),
+                        f"{machine.name}.{machine.subject}",
+                        machine.line,
+                    )
+                ]
+                + [
+                    (action_usage_name(s.name), f"{machine.name}.{s.name}", s.line)
+                    for s in machine.states
+                ]
+                + [
+                    (lower_camel(t.name), f"{machine.name}.{t.name}", t.line)
+                    for t in machine.transitions
+                ],
+                f"state machine '{machine.name}'",
+            )
 
     def actions(self) -> None:
         """Check the members of each action and the action usages (REQ-SWR-029)."""
@@ -308,6 +334,18 @@ def check_reserved_actions(
             check_reserved_actions(member.members, diagnostics, file)
 
 
+def check_reserved_machine(
+    machine: StateMachineDef, diagnostics: Diagnostics, file: str
+) -> None:
+    """Warn for state, action and transition names the SysML libraries use (REQ-SWR-035)."""
+    for state in machine.states:
+        diagnostics.check_name(state.name, file, state.line, 1)
+        for action in state.actions:
+            diagnostics.check_name(action.name, file, action.line, 1)
+    for transition in machine.transitions:
+        diagnostics.check_name(transition.name, file, transition.line, 1)
+
+
 def write_structure(
     model: StructureModel,
     diagnostics: Diagnostics,
@@ -333,6 +371,9 @@ def write_structure(
             port_definition(o, m) for o, m in generated_ports(part.name, part.members)
         ]
         blocks.append(part_definition(part))
+    for machine in model.state_machines:
+        check_reserved_machine(machine, diagnostics, file)
+        blocks.append(state_machine_block(machine))
     if requirements is not None:
         blocks += requirement_blocks(requirements, diagnostics, file)
     package = quote(upper_camel(model.module))
