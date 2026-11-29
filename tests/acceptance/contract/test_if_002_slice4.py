@@ -31,7 +31,7 @@ def test_if_002_v2_new_types_have_the_documented_fields() -> None:
     # Given the new types of the structure model
     # When their fields are listed
     # Then they are as the contract says
-    assert field_names(AttributeType) == ["name", "line"]
+    assert field_names(AttributeType) == ["name", "line", "members"]
     assert field_names(PortDefinition) == ["name", "features", "line"]
     assert field_names(PortUsage) == ["name", "type", "conjugated", "line"]
     assert field_names(NestedPart) == ["name", "line", "members"]

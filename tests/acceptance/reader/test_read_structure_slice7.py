@@ -240,6 +240,7 @@ def test_tc_srd_066_wrong_multiplicities_are_errors() -> None:
         "class Vehicle(Part):\n"
         "    a: Many[Wheel, Literal[6], Literal[4]]\n"
         "    b: Many[Wheel, 4]\n"
+        "    c: Many[Wheel, Literal[2]]\n"
     )
 
     # Then one error each names the member at its line
