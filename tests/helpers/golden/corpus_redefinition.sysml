@@ -1,7 +1,8 @@
 package CorpusRedefinition {
     private import ScalarValues::*;
 
-    part def Cylinder;
+    part def Cylinder {
+    }
 
     part def Engine {
         part cyl : Cylinder[4..6];

@@ -1,4 +1,4 @@
-# IF-002 – structure model, v4
+# IF-002 – structure model, v5
 
 **Owner (provider):** N-2 Reader   **Consumers:** N-3 Writer   **Decided by:** N-0   **Mock complexity:** 2   **Suite:** tests/acceptance/contract/test_if_002_structure_model.py   **Frozen:** – (not frozen yet, owner decision 2026-11-16)
 
@@ -8,12 +8,12 @@ The data the reader hands to the writer. Python names in `snakeoil.model`.
 |---|---|
 | StructureModel | module: str; unit_types: list[UnitType]; parts: list[PartDef]; attribute_types: list[AttributeType]; port_defs: list[PortDefinition] (both default to empty lists, v2); action_defs: list[ActionDef]; action_usages: list[ActionUsage] (both default to empty lists, v3); state_machines: list[StateMachineDef] (default empty list, v4) |
 | UnitType | name: str; base: str (int, float, bool or str); line: int |
-| PartDef | name: str; line: int; members: list[AttributeDef, PartUsage, PortDecl, SignaturePort, PortUsage, NestedPart, Interface or Perform (Perform: v3)] |
+| PartDef | name: str; line: int; members: list[AttributeDef, PartUsage, PortDecl, SignaturePort, PortUsage, NestedPart, Interface or Perform (Perform: v3)]; abstract: bool (default False, v5); general_types: list[str] (default empty, v5; part class names in source order) |
 | AttributeDef | name: str; type: str; default: int, float, str, bool or None; line: int |
-| PartUsage | name: str; type: str; line: int |
+| PartUsage | name: str; type: str; line: int; reference: bool (default False, v5); lower: int and upper: int or None (v5; the multiplicity, default 1 and 1 meaning none written; `Many[P]` is 0 and None, written `[*]`); subsets: str or None (v5; the member name as written in the source); redefines: str or None (v5; the member name as written in the source) |
 | PortDecl | name: str; direction: "in" or "out"; type: str; line: int |
 | SignaturePort | name: str; inputs: list[tuple[str, str]] (name, type); output: str or None; line: int |
-| AttributeType (v2) | name: str; line: int (an attribute definition, `class X(Attribute)`) |
+| AttributeType (v2) | name: str; line: int; members: list[AttributeDef] (default empty, v5; the attribute usages of the attribute definition; a `default` is kept as in a part) (an attribute definition, `class X(Attribute)`) |
 | PortDefinition (v2) | name: str; features: list[PortDecl]; line: int (a port definition, `class X(PortDef)`) |
 | PortUsage (v2) | name: str; type: str (a port definition of the model); conjugated: bool; line: int |
 | NestedPart (v2) | name: str; line: int; members: list (as PartDef; a class nested in a part class, name as written) |
@@ -30,6 +30,6 @@ The data the reader hands to the writer. Python names in `snakeoil.model`.
 | StateAction (v4) | name: str; kind: "entry" or "exit"; body: str; line: int (a method of a state under `@on_entry` or `@on_exit`; line of the `def`; body: the body statements as `ast.unparse` gives them (formatting normalized), joined with `; `, a docstring left out) |
 | TransitionDef (v4) | name: str; source: str; target: str (state names as written); guard: Expr or None; trigger: Expr or None; line: int (a method of the machine under `@transition(Source, Target)`; line of the `def`; guard from its single return, trigger from the lambda; both are expressions of IF-006 whose paths start after the first parameter, the subject) |
 
-Rules: lists keep the source order; every element has a line; type names are scalar names (int, float, bool, str), unit type names, attribute definition names or part names of the model; a port usage names a port definition. Version 3 adds the action types and the fields above, with the same rules (source order, a line on every element); a flow end and an interface perform name members as written in the source; the type of a parameter is an attribute definition or unit type of the model. Version 4 adds the state machine types: states and transitions keep source order; a transition names its source and target states as written, in the machine. Versions 2, 3 and 4 only add: version 1 to 3 models stay valid.
+Rules: lists keep the source order; every element has a line; type names are scalar names (int, float, bool, str), unit type names, attribute definition names or part names of the model; a port usage names a port definition. Version 3 adds the action types and the fields above, with the same rules (source order, a line on every element); a flow end and an interface perform name members as written in the source; the type of a parameter is an attribute definition or unit type of the model. Version 4 adds the state machine types: states and transitions keep source order; a transition names its source and target states as written, in the machine. Version 5 adds the structure forms: a general type names a part class of the model; `subsets` names a part member of the same class, `redefines` a part member of a general type (the reader checks both, REQ-SRD-068, REQ-SRD-070); `lower <= upper`; the type of an AttributeDef may be an attribute definition of the model (REQ-SRD-060); the writer camel-cases the member names. Versions 2 to 5 only add: version 1 to 4 models stay valid.
 Provider functions: `read_source(source, file, diagnostics) -> StructureModel` and `read_model(path, diagnostics) -> StructureModel` in `snakeoil.reader`.
 Errors: problems go to the Diagnostics (IF-004); a model with errors is still returned, as far as it could be read.

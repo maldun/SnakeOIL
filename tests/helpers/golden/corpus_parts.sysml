@@ -6,9 +6,11 @@ package CorpusParts {
         attribute acceleratorPosition : Real;
     }
 
-    part def Engine;
+    part def Engine {
+    }
 
-    part def Person;
+    part def Person {
+    }
 
     part def Vehicle {
         attribute mass : Real;
