@@ -1,7 +1,0 @@
-== in/broken.sysml -> REJECTED
-ERROR:mismatched input '<EOF>' expecting '}' (1.sysml line : 3 column : 20)
-ERROR:Couldn't resolve reference to Type 'Undefined'. (1.sysml line : 2 column : 30)
-ERROR:Couldn't resolve reference to Type 'Missing'. (1.sysml line : 3 column : 12)
-ERROR:An attribute must be typed by attribute definitions. (1.sysml line : 2 column : 16)
-ERROR:An occurrence, item or part must be typed by occurrence definitions. (1.sysml line : 3 column : 3)
-

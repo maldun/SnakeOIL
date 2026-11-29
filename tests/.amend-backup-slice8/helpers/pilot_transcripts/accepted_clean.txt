@@ -1,1 +1,0 @@
-== in/thermostat2.sysml -> ACCEPTED

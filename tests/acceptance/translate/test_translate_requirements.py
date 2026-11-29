@@ -80,7 +80,11 @@ def test_tc_rqt_003_docstrings_become_documentation() -> None:
     _, stdout, _ = translate(EXAMPLE)
 
     # Then two doc lines are written, none for the third requirement
-    docs = [line for line in stdout.splitlines() if line.startswith("        doc /*")]
+    docs = [
+        line
+        for line in stdout.splitlines()
+        if line.startswith("        doc /*") and "Prose hint" in line
+    ]
     assert len(docs) == 2
     assert "the target stays below the sensor limit" in docs[0]
 

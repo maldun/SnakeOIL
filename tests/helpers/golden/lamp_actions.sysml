@@ -9,9 +9,13 @@ package LampActions {
      */
     private import ScalarValues::*;
 
-    attribute def Request;
+    attribute def Request {
+        doc /* A request to switch the lamp on or off. */
+    }
 
-    attribute def Glow;
+    attribute def Glow {
+        doc /* The light of the lamp. */
+    }
 
     port def RequestPort {
         doc /* Sends a request. */
