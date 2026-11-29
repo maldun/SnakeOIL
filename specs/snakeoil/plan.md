@@ -426,6 +426,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Demonstrator after this task: `read_model` shows the attribute definition members, the reference part, the abstract mark and the bounds of a part usage.
 
 ### T-36: Reading general types, subsets and redefines
+- Done 2026-11-29 in the code: part classes are found transitively, the bases give `general_types`, `subsets` and `redefines` values are read and checked after all parts are read; the free test `test_f4_...` now uses `class B(A, int)` for the part-base error. All reader checks of slice 7 pass with the corrected staged file; **open for the owner:** the installed TC-SRD-067 uses `Many[Part]` (`Part` itself is no part class of the model, so the reader rightly reports it); reinstall with `reinstall-slice7.sh` (the staged file uses `Many[Engine]`).
 - Implements: REQ-SRD-063, REQ-SRD-064, REQ-SRD-067 to REQ-SRD-070, REQ-RDR-014
 - Touches: src/snakeoil/reader/structure.py (the error "derives from the part" goes), the free test named above
 - Demonstrator after this task: the four corpus examples are read completely, with no problem.

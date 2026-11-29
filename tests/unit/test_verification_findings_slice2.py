@@ -118,14 +118,14 @@ def unsupported(diagnostics: Diagnostics) -> list[tuple[int, str]]:
 @pytest.mark.parametrize(
     ("source", "line"),
     [
-        (HEADER + "class A(Part):\n    pass\n\n\nclass B(A):\n    pass\n", 8),
+        (HEADER + "class A(Part):\n    pass\n\n\nclass B(A, int):\n    pass\n", 8),
         (HEADER + "class C(bytes):\n    pass\n", 4),
         ("import snakeoil\n\n\nclass D(snakeoil.Part):\n    pass\n", 4),
         (HEADER + "class E(Part, object):\n    pass\n", 4),
         ("class Celsius(float):\n    x = 1\n", 2),
     ],
     ids=[
-        "subclass of a part",
+        "part base next to an int base",
         "unknown base class",
         "base written as attribute",
         "several bases",
@@ -135,7 +135,7 @@ def unsupported(diagnostics: Diagnostics) -> list[tuple[int, str]]:
 def test_f4_classes_the_reader_cannot_use_are_reported(source: str, line: int) -> None:
     """F-4: a class that is not read must not vanish silently.
 
-    Example: `class B(A)` with A a part used to be dropped without a word.
+    Example: `class B(A, int)` with A a part is reported (a plain `class B(A)` is a specialization since slice 7, REQ-SRD-063).
     """
     # Given source with a class the reader does not support
     # When read_source is run

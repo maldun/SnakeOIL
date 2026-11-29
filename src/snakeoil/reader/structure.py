@@ -6,6 +6,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 
 import ast
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
 from snakeoil.diagnostics import Diagnostics, Problem
@@ -91,6 +92,8 @@ class _Reader:
         self.port_defs: set[str] = set()
         self.part_names: set[str] = set()
         self.actions = ActionReader(self, set())
+        self.marks: list[_Mark] = []
+        self.pending: list[_Pending] = []
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -107,9 +110,7 @@ class _Reader:
             usage = self.check_top_level(statement)
             if usage is not None:
                 model.action_usages.append(usage)
-        part_names = {
-            c.name for c in classes if _base_names(c) == ["Part"] and len(c.bases) == 1
-        }
+        part_names = _part_names(classes)
         self.actions.part_names = part_names
         self.part_names = part_names
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
@@ -136,6 +137,7 @@ class _Reader:
                 model.attribute_types.append(self.attribute_definition(node))
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
+        self.resolve_marks(model)
         self.read_machines(machines, model)
         return model
 
@@ -208,25 +210,27 @@ class _Reader:
                 node.name,
                 f"unsupported base class of '{node.name}': use a plain name",
             )
-        elif len(names) > 1:
-            self.problem(
-                node, node.name, f"unsupported: '{node.name}' has several base classes"
-            )
-        elif names[0] == "Part":
+        elif node.name in part_names:
             return "part"
-        elif names[0] == "Attribute":
-            return "attribute"
-        elif names[0] == "PortDef":
-            return "portdef"
-        elif names[0] in part_names:
-            message = f"unsupported: '{node.name}' derives from the part '{names[0]}'"
+        elif "Part" in names or any(n in part_names for n in names):
+            message = f"unsupported: '{node.name}' has a base that is no part class"
             self.problem(node, node.name, message)
+        else:
+            return self.classify_other(node, names)
+        return "bad"
+
+    def classify_other(self, node: ast.ClassDef, names: list[str]) -> str:
+        """A class without a part base: attribute, port definition, unit type or unsupported."""
+        kinds = {"Attribute": "attribute", "PortDef": "portdef"}
+        if len(names) > 1:
+            message = f"unsupported: '{node.name}' has several base classes"
+        elif names[0] in kinds:
+            return kinds[names[0]]
         elif names[0] in SCALARS:
             return "unit"
         else:
-            self.problem(
-                node, node.name, f"unsupported base class '{names[0]}' of '{node.name}'"
-            )
+            message = f"unsupported base class '{names[0]}' of '{node.name}'"
+        self.problem(node, node.name, message)
         return "bad"
 
     def classify_action(self, node: ast.ClassDef) -> str:
@@ -312,15 +316,22 @@ class _Reader:
 
     def part(self, node: ast.ClassDef) -> PartDef:
         abstract = any(_decorator_name(d) == "abstract" for d in node.decorator_list)
-        return PartDef(node.name, node.lineno, self.members(node), abstract)
+        general = [n for n in _base_names(node) if n != "Part"]
+        return PartDef(
+            node.name, node.lineno, self.members(node, True), abstract, general
+        )
 
-    def members(self, node: ast.ClassDef) -> list[Member]:
+    def members(self, node: ast.ClassDef, top: bool = False) -> list[Member]:
         """The members of a part class in source order, nested parts included."""
         members: list[Member] = []
+        outer, self.marks = self.marks, []
         for statement in node.body:
             member = self.nested_or_member(statement, node, members)
             if member is not None:
                 members.append(member)
+        owner = node.name if top else None
+        self.pending += [_Pending(owner, members, mark) for mark in self.marks]
+        self.marks = outer
         return members
 
     def nested_or_member(
@@ -481,7 +492,88 @@ class _Reader:
             message = f"member '{name}' has the type '{type_name}', which is no part: write attribute[{type_name}]"
             self.problem(statement, name, message)
             return None
-        return PartUsage(name, type_name, statement.lineno)
+        return self.marked(statement, PartUsage(name, type_name, statement.lineno))
+
+    def marked(
+        self, statement: ast.AnnAssign, usage: PartUsage | None
+    ) -> PartUsage | None:
+        """Read the value `subsets("name")` or `redefines(Class.member)` of a part usage."""
+        if usage is None or statement.value is None:
+            return usage
+        value = statement.value
+        arg = (
+            value.args[0]
+            if isinstance(value, ast.Call) and len(value.args) == 1
+            else None
+        )
+        func = (
+            value.func.id
+            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
+            else ""
+        )
+        if (
+            func == "subsets"
+            and isinstance(arg, ast.Constant)
+            and isinstance(arg.value, str)
+        ):
+            usage.subsets = arg.value
+            self.marks.append(_Mark(usage, statement, "subsets", arg.value, ""))
+        elif (
+            func == "redefines"
+            and isinstance(arg, ast.Attribute)
+            and isinstance(arg.value, ast.Name)
+        ):
+            usage.redefines = arg.attr
+            self.marks.append(
+                _Mark(usage, statement, "redefines", arg.attr, arg.value.id)
+            )
+        else:
+            message = f"unsupported value of '{usage.name}': use subsets(\"name\") or redefines(Class.member)"
+            self.problem(statement, usage.name, message)
+        return usage
+
+    def resolve_marks(self, model: StructureModel) -> None:
+        """Check subsets and redefines against the members of the model (REQ-SRD-068, 070)."""
+        parts = {p.name: p for p in model.parts}
+        for pending in self.pending:
+            mark = pending.mark
+            if mark.kind == "subsets":
+                found = any(
+                    isinstance(m, PartUsage) and m.name == mark.target
+                    for m in pending.members
+                )
+                if not found:
+                    message = f"'{mark.usage.name}' subsets '{mark.target}', which is no part member of the same class"
+                    self.problem(mark.statement, mark.usage.name, message)
+                    mark.usage.subsets = None
+            elif not self.redefinable(parts, pending.owner, mark):
+                message = f"'{mark.usage.name}' redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
+                self.problem(mark.statement, mark.usage.name, message)
+                mark.usage.redefines = None
+
+    def redefinable(
+        self, parts: dict[str, PartDef], owner: str | None, mark: "_Mark"
+    ) -> bool:
+        """The class of the value is a general type of the owner and has the member."""
+        if owner is None or owner not in parts:
+            return False
+        seen: set[str] = set()
+        todo = list(parts[owner].general_types)
+        while todo:
+            name = todo.pop()
+            if name in seen or name not in parts:
+                continue
+            seen.add(name)
+            todo += parts[name].general_types
+        general = parts.get(mark.owner_class)
+        return (
+            mark.owner_class in seen
+            and general is not None
+            and any(
+                isinstance(m, PartUsage) and m.name == mark.target
+                for m in general.members
+            )
+        )
 
     def subscripted(
         self, statement: ast.AnnAssign, name: str, kind: str, annotation: ast.Subscript
@@ -493,9 +585,9 @@ class _Reader:
         if kind == "attribute":
             return self.attribute(statement, name, self.type_name(inner, name))
         if kind == "Ref":
-            return self.reference(statement, name, inner)
+            return self.marked(statement, self.reference(statement, name, inner))
         if kind == "Many":
-            return self.many(statement, name, inner)
+            return self.marked(statement, self.many(statement, name, inner))
         if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
             direction = _type_name(inner.elts[0])
             port_type = self.type_name(inner.elts[1], name)
@@ -621,6 +713,44 @@ def _call_named(node: ast.expr, name: str) -> bool:
         and isinstance(node.func, ast.Name)
         and node.func.id == name
     )
+
+
+@dataclass
+class _Mark:
+    """A `subsets` or `redefines` value waiting for the check against all parts."""
+
+    usage: PartUsage
+    statement: ast.AnnAssign
+    kind: str
+    target: str
+    owner_class: str
+
+
+@dataclass
+class _Pending:
+    owner: str | None  # the module-level part class; None for a nested part
+    members: list[Member]
+    mark: _Mark
+
+
+def _part_names(classes: list[ast.ClassDef]) -> set[str]:
+    """Classes derived from Part, or only from such classes, at any depth."""
+    bases = {
+        c.name: _base_names(c) for c in classes if len(_base_names(c)) == len(c.bases)
+    }
+    names: set[str] = set()
+    changed = True
+    while changed:
+        changed = False
+        for name, base in bases.items():
+            if (
+                name not in names
+                and base
+                and all(b == "Part" or b in names for b in base)
+            ):
+                names.add(name)
+                changed = True
+    return names
 
 
 def _decorator_name(node: ast.expr) -> str:
