@@ -2108,10 +2108,10 @@ package Snake {
 
 ### TC-TRN-007 – The corpus structure examples are translated
 - Verifies: REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027
-- Note: the golden texts are the target forms of PRT-13 to PRT-17 (`prototype/runs/prt-13..17-*.sysml`); they are fixed when the examples `examples/corpus_*.pyio` exist (T-34 to T-38), with the order of definitions as the writer gives it
-- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`
+- Note: the golden texts are `tests/helpers/golden/corpus_parts.sysml`, `corpus_generalization.sysml`, `corpus_subsetting.sysml`, `corpus_redefinition.sysml` and `same_name_redefinition.sysml`; they follow the target forms of PRT-13 to PRT-17 with the writer's order of definitions (attribute definitions first, parts in source order, an empty part ends with `;`) and were accepted by the real pilot on 2026-11-29
+- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`, and a model whose member `cyl` redefines the member `cyl` of its general type
 - When: `translate` is run on each
-- Then: the exit code is 0 and the outputs equal the texts of `prototype/runs/prt-13-part-defs.sysml`, `prt-14-generalization.sysml`, `prt-15-subsetting.sysml` and `prt-16-redefinition.sysml` (without their first comment line), and `translate` of a part with a same-name redefinition gives the text of `prt-17-redefinition-same-name.sysml`
+- Then: the exit code is 0 and each output equals its golden file
 
 ### TC-REF-007 – The pilot accepts the structure examples
 - Verifies: REQ-REF-007

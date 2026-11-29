@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Redefinition: an original example model of SnakeOIL (the forms of OMG training lesson 05).
+
+Members that redefine a member of a general type, with a narrower multiplicity. The OMG
+text writes the cylinders anonymously; here they have names (deviation D-11).
+"""
+
+from typing import Literal
+
+from snakeoil import Many, Part, redefines
+
+
+class Cylinder(Part):
+    """One cylinder of an engine."""
+
+
+class Engine(Part):
+    """An engine with four to six cylinders."""
+
+    cyl: Many[Cylinder, Literal[4], Literal[6]]
+
+
+class SmallEngine(Engine):
+    """An engine with four cylinders."""
+
+    small_cyl: Many[Cylinder, Literal[4]] = redefines(Engine.cyl)
+
+
+class BigEngine(Engine):
+    """An engine with six cylinders."""
+
+    big_cyl: Many[Cylinder, Literal[6]] = redefines(Engine.cyl)
+
+
+class Vehicle(Part):
+    """A vehicle with an engine."""
+
+    eng: Engine
+
+
+class SmallVehicle(Vehicle):
+    """A vehicle with a small engine."""
+
+    small_eng: SmallEngine = redefines(Vehicle.eng)
+
+
+class BigVehicle(Vehicle):
+    """A vehicle with a big engine."""
+
+    big_eng: BigEngine = redefines(Vehicle.eng)

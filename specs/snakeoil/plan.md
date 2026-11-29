@@ -396,6 +396,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/corpus_parts.pyio -o /tmp/parts.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/parts.sysml`
 - Feedback slice: **Slice 7 = T-34 to T-38.** Covered: attribute definitions with members, reference parts, abstract parts, specialization, multiplicity, subsetting, redefinition (training 02 to 05). Not done yet: training 01 and the requirement derivation example (slice 8), the goal acceptance of G-MVP.CORPUS.
 - Prototype tests: PRT-13..17 (the pilot accepts the target forms, run and recorded 2026-11-29 with fingerprints, `prototype/runs/prt-13..17-*.sysml`).
+- Staged red tests: `specs/snakeoil/staging/slice7/` (six test files, five goldens, `install-slice7.sh`); the four examples `examples/corpus_*.pyio` are written already (free files, to be confirmed by the type check in T-34); 37 of the 39 tests are red today, the two others (a bad base, a bad multiplicity) were hardened to be red.
 - Order of work: the owner pastes the test requirements and the contract v5, then installs the red acceptance tests of this slice (staged by the agent after the review batches), then `plan-baseline-slice7`; T-34 (spike) runs before any of it needs the tests.
 - Free test to change in T-36: `tests/unit/test_verification_findings_slice2.py::test_f4_classes_the_reader_cannot_use_are_reported` expects an error for a class that derives from a part and for several bases; REQ-SRD-063 and REQ-SRD-064 replace both errors (a class with a bad base still reports).
 - Branch: `goal/mvp`, as in slice 6.
@@ -430,7 +431,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 ### T-37: Writing the structure forms
 - Implements: REQ-SWR-037 to REQ-SWR-043, REQ-WRT-009
 - Touches: src/snakeoil/writer/structure.py, src/snakeoil/writer/names.py (collisions: a member named like the member it redefines is allowed, a duplicate is not)
-- Notes: built against hand-made models (stand-in of IF-002 v5), exact lines as in the scenarios; the order of definitions must keep a general type before its special type only if the pilot needs it (PRT-14 shows the pilot accepts the other order).
+- Notes: an empty part definition now ends with `;` (today `{ }`; no existing check pins it, TC-SWR-043 and the goldens do). Built against hand-made models (stand-in of IF-002 v5), exact lines as in the scenarios; the order of definitions must keep a general type before its special type only if the pilot needs it (PRT-14 shows the pilot accepts the other order).
 - Demonstrator after this task: the hand-made models of training 02 to 05 are written equal to the golden files.
 
 ### T-38: Translate, corpus examples, pilot
