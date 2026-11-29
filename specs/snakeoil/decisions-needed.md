@@ -22,7 +22,7 @@ Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-
 | B4 | A multiplicity 1 to 1 is "none written", so `Many[P, Literal[1]]` loses its `[1]`. | accept and say so in REQ-SRD-065 | |
 | B5 | F-5: `[2..*]`, a multiplicity on `Ref`, and `subsets` together with `redefines` cannot be written; `@abstract(...)` and `@abstract` on a non-part are not reported; self-subsetting is accepted | list the first three in `docs/deviations.md` (D-12); report the two silent forms as errors | apply (D-12, errors) 2026-11-29 |
 | B6 | F-6: a default value on an attribute definition member is read and written (the v5 contract says `default` is None) | allow it and change the contract wording | apply (allow, contract wording) 2026-11-29 |
-| B7 | F-4: add protected tests for the unpinned branches (three bounds, `Ref` of a non-part, `Literal[True]`, ...) | add a small batch to the slice 7 checks | |
+| B7 | F-4: add protected tests for the unpinned branches (three bounds, `Ref` of a non-part, `Literal[True]`, ...) | add a small batch to the slice 7 checks | apply, tests added 2026-11-29 |
 | B8 | F-11: forms the reader accepts and strict mypy rejects (`@abstract(1)`, `class Part(Part)`) | leave it (the type check reports them) | |
 | B9 | F-9: `goal_check` reports 78 GL5 errors (slice 7 requirements are in the scope of CORE and CORPUS but not frozen). | freeze nothing; record slice 7 as CORPUS only in the goal file | |
 

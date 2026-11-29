@@ -177,3 +177,115 @@ def test_f6_default_in_attribute_member_is_kept() -> None:
     assert errors == []
     assert model.attribute_types[0].members[0].default == 3
     assert "attribute x : Integer = 3;" in write_structure(model, Diagnostics())
+
+
+def written(body: str) -> tuple[str, list[Problem]]:
+    model, errors, _ = read(body)
+    assert errors == []
+    diagnostics = Diagnostics()
+    text = write_structure(model, diagnostics)
+    return text, [p for p in diagnostics.problems if p.kind == "error"]
+
+
+PART_B = "class B(Part): ...\n\n\n"
+
+
+@pytest.mark.req("REQ-SRD-066")
+@pytest.mark.parametrize(
+    "bound",
+    [
+        "Many[B, Literal[4], Literal[6], Literal[8]]",
+        "Many[B, Literal[True]]",
+        "Many[B, Lit[4]]",
+        "Many[B, Literal[-1]]",
+    ],
+    ids=["three bounds", "bool", "other subscript name", "negative"],
+)
+def test_f4_bad_bounds_are_errors(bound: str) -> None:
+    """F-4 (a, c): more than two bounds, `Literal[True]` and a foreign subscript are errors.
+
+    Example: `Many[B, Literal[4], Literal[6], Literal[8]]` is no `[4..8]`.
+    """
+    # Given a part usage with a bad bound
+    # When it is read
+    _, errors, source = read(PART_B + f"class A(Part):\n    x: {bound}\n")
+
+    # Then one error names the member and the bounds at its line
+    assert len(errors) == 1
+    assert "bounds of Many for 'x'" in errors[0].message
+    assert errors[0].line == line_of(source, "    x: ")
+
+
+@pytest.mark.req("REQ-SRD-061")
+@pytest.mark.parametrize("form", ["Ref", "Many"])
+def test_f4_part_form_of_a_non_part_is_an_error(form: str) -> None:
+    """F-4 (b): `Ref[X]` / `Many[X]` with X no part class is an error with the member name.
+
+    Example: `x: Many[Zed]`.
+    """
+    # Given a member of a type that is no part class
+    # When it is read
+    _, errors, source = read(f"class A(Part):\n    x: {form}[Zed]\n")
+
+    # Then the error says so at the line
+    assert len(errors) == 1
+    assert errors[0].message == f"{form} needs a part class of the model for 'x'"
+    assert errors[0].line == line_of(source, "    x: ")
+
+
+@pytest.mark.req("REQ-SRD-064")
+def test_f4_mixed_base_message() -> None:
+    """F-4 (h): a part class with a base that is no part class names the class."""
+    # Given class A(B, int) with B a part class
+    # When it is read
+    _, errors, source = read(PART_B + "class A(B, int): ...\n")
+
+    # Then the message is the one of the requirement
+    assert [e.message for e in errors] == [
+        "unsupported: 'A' has a base that is no part class"
+    ]
+    assert errors[0].line == line_of(source, "class A(B, int)")
+
+
+@pytest.mark.req("REQ-SWR-042")
+def test_f4_targets_are_written_in_lower_camel_case() -> None:
+    """F-4 (d): the names after `subsets` and `redefines` are camel-cased like member names.
+
+    Example: `subsets("my_parts")` is `subsets myParts`.
+    """
+    # Given a subsetting and a redefinition by snake-case names
+    text, errors = written(
+        "class B(Part):\n    my_eng: Many[B]\n\n\n"
+        "class A(B):\n"
+        "    my_eng: Many[B, Literal[2]] = redefines(B.my_eng)\n"
+        "    other: Many[B] = subsets('my_eng')\n"
+    )
+
+    # Then the written targets are lower camel case
+    assert errors == []
+    assert "part myEng : B[2] redefines myEng;" in text
+    assert "part other : B[*] subsets myEng;" in text
+
+
+@pytest.mark.req("REQ-SRD-059")
+def test_f4_attribute_member_collision_is_an_error() -> None:
+    """F-4 (e): `my_x` and `myX` in an attribute definition both become `myX`: an error."""
+    # Given two members with the same lower camel case name
+    _, errors = written(
+        "class L(Attribute):\n    my_x: attribute[int]\n    myX: attribute[int]\n"
+    )
+
+    # Then the writer reports it
+    assert len(errors) == 1
+    assert "both become 'myX'" in errors[0].message
+
+
+@pytest.mark.req("REQ-SWR-041")
+def test_f4_upper_bound_zero_is_written() -> None:
+    """F-4 (f): `Many[B, Literal[0]]` is `[0]`, not the default."""
+    # Given the bound 0
+    text, errors = written(PART_B + "class A(Part):\n    x: Many[B, Literal[0]]\n")
+
+    # Then it is written
+    assert errors == []
+    assert "part x : B[0];" in text
