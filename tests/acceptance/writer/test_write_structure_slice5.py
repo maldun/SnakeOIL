@@ -122,20 +122,42 @@ def lamp_actions_model() -> StructureModel:
                 ("illuminate", "glow_flow"),
             ),
         ],
+        doc=["The person, the lamp and the wall."],
     )
     return StructureModel(
         "lamp_actions",
         [],
         [room],
-        [AttributeType("Request", 26), AttributeType("Glow", 30)],
+        [
+            AttributeType(
+                "Request", 26, doc=["A request to switch the lamp on or off."]
+            ),
+            AttributeType("Glow", 30, doc=["The light of the lamp."]),
+        ],
         [
             PortDefinition(
-                "RequestPort", [PortDecl("request", "out", "Request", 37)], 34
+                "RequestPort",
+                [PortDecl("request", "out", "Request", 37)],
+                34,
+                doc=["Sends a request."],
             ),
-            PortDefinition("GlowPort", [PortDecl("glow", "out", "Glow", 43)], 40),
+            PortDefinition(
+                "GlowPort",
+                [PortDecl("glow", "out", "Glow", 43)],
+                40,
+                doc=["Sends light."],
+            ),
         ],
         [illuminate],
         [ActionUsage("illuminate", "Illuminate", 63)],
+        doc=[
+            "A person switches a lamp that lights a wall, with the actions behind it: an original example.",
+            "",
+            "It uses the same action constructs as the Flashlight example of OMG (an action with",
+            "three nested actions, typed and untyped parameters, two succession flows, an action",
+            "usage at the top level, performs with a binding in parts and a perform in an",
+            "interface), so that the committed checks can stand in for it.",
+        ],
     )
 
 

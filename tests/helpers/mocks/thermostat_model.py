@@ -27,6 +27,7 @@ def thermostat_structure() -> StructureModel:
                     AttributeDef("limit", "float", 30.0, 24),
                     PortDecl("reading", "out", "Celsius", 25),
                 ],
+                doc=["Measures the room temperature."],
             ),
             PartDef(
                 "Heater",
@@ -35,6 +36,7 @@ def thermostat_structure() -> StructureModel:
                     PortDecl("power_on", "in", "bool", 31),
                     SignaturePort("status", [("setpoint", "Celsius")], "Celsius", 34),
                 ],
+                doc=["Heats the room when switched on."],
             ),
             PartDef(
                 "Thermostat",
@@ -45,6 +47,10 @@ def thermostat_structure() -> StructureModel:
                     AttributeDef("target", "Celsius", None, 43),
                     AttributeDef("hysteresis", "float", 0.5, 44),
                 ],
+                doc=["Keeps the room at the target temperature."],
             ),
+        ],
+        doc=[
+            "Room thermostat with requirements: an original example model of SnakeOIL."
         ],
     )

@@ -22,7 +22,10 @@ def example_model() -> StructureModel:
         unit_types=[UnitType("Celsius", "float", 7)],
         parts=[
             PartDef(
-                "TemperatureSensor", 11, [PortDecl("reading", "out", "Celsius", 14)]
+                "TemperatureSensor",
+                11,
+                [PortDecl("reading", "out", "Celsius", 14)],
+                doc=["Measures the room temperature."],
             ),
             PartDef(
                 "Heater",
@@ -31,6 +34,7 @@ def example_model() -> StructureModel:
                     PortDecl("power_on", "in", "bool", 20),
                     SignaturePort("status", [("setpoint", "Celsius")], "Celsius", 23),
                 ],
+                doc=["Heats the room when switched on."],
             ),
             PartDef(
                 "Thermostat",
@@ -41,6 +45,8 @@ def example_model() -> StructureModel:
                     AttributeDef("target", "Celsius", None, 32),
                     AttributeDef("hysteresis", "float", 0.5, 33),
                 ],
+                doc=["Keeps the room at the target temperature."],
             ),
         ],
+        doc=["Room thermostat, structure only: an original example model of SnakeOIL."],
     )

@@ -86,7 +86,17 @@ def snake_model() -> StructureModel:
         ],
         20,
     )
-    return with_machine(machine, "snake")
+    model = with_machine(machine, "snake")
+    model.doc = [
+        "The Snake game, structure and states: an original example model of SnakeOIL.",
+        "",
+        "It uses every state machine construct of the language: a machine with a subject, an",
+        "initial state, entry and exit actions, and transitions with a guard on the subject.",
+    ]
+    model.parts[0].doc = [
+        "The game: knows the last key pressed and whether the snake has hit something."
+    ]
+    return model
 
 
 @pytest.mark.req("REQ-SWR-030")

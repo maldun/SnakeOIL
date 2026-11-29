@@ -1,4 +1,12 @@
 package LampActions {
+    doc /*
+     * A person switches a lamp that lights a wall, with the actions behind it: an original example.
+     *
+     * It uses the same action constructs as the Flashlight example of OMG (an action with
+     * three nested actions, typed and untyped parameters, two succession flows, an action
+     * usage at the top level, performs with a binding in parts and a perform in an
+     * interface), so that the committed checks can stand in for it.
+     */
     private import ScalarValues::*;
 
     attribute def Request;
@@ -6,10 +14,12 @@ package LampActions {
     attribute def Glow;
 
     port def RequestPort {
+        doc /* Sends a request. */
         out request : Request;
     }
 
     port def GlowPort {
+        doc /* Sends light. */
         out glow : Glow;
     }
 
@@ -30,6 +40,7 @@ package LampActions {
     action illuminate : Illuminate;
 
     part def Room {
+        doc /* The person, the lamp and the wall. */
         part person {
             port requestPort : RequestPort;
             perform illuminate.press {

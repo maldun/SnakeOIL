@@ -35,6 +35,8 @@ def test_if_002_v5_changed_types_have_the_documented_fields() -> None:
         "members",
         "abstract",
         "general_types",
+        "doc",
+        "visibility",
     ]
     assert field_names(PartUsage) == [
         "name",
@@ -46,7 +48,13 @@ def test_if_002_v5_changed_types_have_the_documented_fields() -> None:
         "subsets",
         "redefines",
     ]
-    assert field_names(AttributeType) == ["name", "line", "members"]
+    assert field_names(AttributeType) == [
+        "name",
+        "line",
+        "members",
+        "doc",
+        "visibility",
+    ]
 
 
 @pytest.mark.req("REQ-RDR-014")

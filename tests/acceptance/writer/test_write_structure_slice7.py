@@ -247,6 +247,7 @@ def corpus_parts() -> StructureModel:
             AttributeDef("gear_setting", "int", None, 12),
             AttributeDef("accelerator_position", "float", None, 13),
         ],
+        doc=["The state of the drive."],
     )
     vehicle = PartDef(
         "Vehicle",
@@ -257,11 +258,21 @@ def corpus_parts() -> StructureModel:
             PartUsage("eng", "Engine", 28),
             PartUsage("driver", "Person", 29, reference=True),
         ],
+        doc=["A vehicle with a status, an engine and a driver who is not part of it."],
     )
     return StructureModel(
         "corpus_parts",
-        parts=[PartDef("Engine", 16), PartDef("Person", 20), vehicle],
+        parts=[
+            PartDef("Engine", 16, doc=["Drives the vehicle."]),
+            PartDef("Person", 20, doc=["Sits in the vehicle."]),
+            vehicle,
+        ],
         attribute_types=[status],
+        doc=[
+            "Part definitions: an original example model of SnakeOIL (the forms of OMG training lesson 02).",
+            "",
+            "An attribute definition with members, a part typed by it, a part usage and a reference part.",
+        ],
     )
 
 
@@ -269,26 +280,34 @@ def corpus_generalization() -> StructureModel:
     return StructureModel(
         "corpus_generalization",
         parts=[
-            PartDef("Vehicle", 10, abstract=True),
-            PartDef("Engine", 15),
-            PartDef("Person", 19),
+            PartDef("Vehicle", 10, abstract=True, doc=["Any vehicle."]),
+            PartDef("Engine", 15, doc=["Drives a vehicle."]),
+            PartDef("Person", 19, doc=["Sits in a vehicle."]),
             PartDef(
                 "HumanDrivenVehicle",
                 23,
                 [PartUsage("driver", "Person", 26, reference=True)],
                 general_types=["Vehicle"],
+                doc=["A vehicle with a driver."],
             ),
             PartDef(
                 "PoweredVehicle",
                 29,
                 [PartUsage("eng", "Engine", 32)],
                 general_types=["Vehicle"],
+                doc=["A vehicle with an engine."],
             ),
             PartDef(
                 "HumanDrivenPoweredVehicle",
                 35,
                 general_types=["HumanDrivenVehicle", "PoweredVehicle"],
+                doc=["Both."],
             ),
+        ],
+        doc=[
+            "Generalization: an original example model of SnakeOIL (the forms of OMG training lesson 03).",
+            "",
+            "An abstract part, parts that specialize it, and a part with two general types.",
         ],
     )
 
@@ -297,10 +316,19 @@ def corpus_subsetting() -> StructureModel:
     return StructureModel(
         "corpus_subsetting",
         parts=[
-            PartDef("VehiclePart", 12, abstract=True),
-            PartDef("Engine", 17, general_types=["VehiclePart"]),
-            PartDef("Transmission", 21, general_types=["VehiclePart"]),
-            PartDef("Wheel", 25, general_types=["VehiclePart"]),
+            PartDef("VehiclePart", 12, abstract=True, doc=["Any part of a vehicle."]),
+            PartDef(
+                "Engine", 17, general_types=["VehiclePart"], doc=["Drives the vehicle."]
+            ),
+            PartDef(
+                "Transmission",
+                21,
+                general_types=["VehiclePart"],
+                doc=["Moves the power to the wheels."],
+            ),
+            PartDef(
+                "Wheel", 25, general_types=["VehiclePart"], doc=["Touches the road."]
+            ),
             PartDef(
                 "Vehicle",
                 29,
@@ -310,7 +338,13 @@ def corpus_subsetting() -> StructureModel:
                     PartUsage("trans", "Transmission", 34, subsets="parts"),
                     PartUsage("wheels", "Wheel", 35, lower=4, upper=4, subsets="parts"),
                 ],
+                doc=["A vehicle with its parts."],
             ),
+        ],
+        doc=[
+            "Subsetting: an original example model of SnakeOIL (the forms of OMG training lesson 04).",
+            "",
+            "A collection of parts and members that subset it, one of them with a multiplicity.",
         ],
     )
 
@@ -319,8 +353,13 @@ def corpus_redefinition() -> StructureModel:
     return StructureModel(
         "corpus_redefinition",
         parts=[
-            PartDef("Cylinder", 12),
-            PartDef("Engine", 16, [PartUsage("cyl", "Cylinder", 19, lower=4, upper=6)]),
+            PartDef("Cylinder", 12, doc=["One cylinder of an engine."]),
+            PartDef(
+                "Engine",
+                16,
+                [PartUsage("cyl", "Cylinder", 19, lower=4, upper=6)],
+                doc=["An engine with four to six cylinders."],
+            ),
             PartDef(
                 "SmallEngine",
                 22,
@@ -330,6 +369,7 @@ def corpus_redefinition() -> StructureModel:
                     )
                 ],
                 general_types=["Engine"],
+                doc=["An engine with four cylinders."],
             ),
             PartDef(
                 "BigEngine",
@@ -340,20 +380,34 @@ def corpus_redefinition() -> StructureModel:
                     )
                 ],
                 general_types=["Engine"],
+                doc=["An engine with six cylinders."],
             ),
-            PartDef("Vehicle", 34, [PartUsage("eng", "Engine", 37)]),
+            PartDef(
+                "Vehicle",
+                34,
+                [PartUsage("eng", "Engine", 37)],
+                doc=["A vehicle with an engine."],
+            ),
             PartDef(
                 "SmallVehicle",
                 40,
                 [PartUsage("small_eng", "SmallEngine", 43, redefines="eng")],
                 general_types=["Vehicle"],
+                doc=["A vehicle with a small engine."],
             ),
             PartDef(
                 "BigVehicle",
                 46,
                 [PartUsage("big_eng", "BigEngine", 49, redefines="eng")],
                 general_types=["Vehicle"],
+                doc=["A vehicle with a big engine."],
             ),
+        ],
+        doc=[
+            "Redefinition: an original example model of SnakeOIL (the forms of OMG training lesson 05).",
+            "",
+            "Members that redefine a member of a general type, with a narrower multiplicity. The OMG",
+            "text writes the cylinders anonymously; here they have names (deviation D-11).",
         ],
     )
 

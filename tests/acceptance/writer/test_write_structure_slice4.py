@@ -59,17 +59,38 @@ def lamp_model() -> StructureModel:
             NestedPart("Wall", 22, [PortUsage("glow_port", "GlowPort", True, 23)]),
             Interface("person_to_lamp", ends, 25),
         ],
+        doc=["The person, the lamp and the wall."],
     )
     return StructureModel(
         "lamp_structure",
         [],
         [room],
-        [AttributeType("Request", 8), AttributeType("Glow", 12)],
+        [
+            AttributeType(
+                "Request", 8, doc=["A request to switch the lamp on or off."]
+            ),
+            AttributeType("Glow", 12, doc=["The light of the lamp."]),
+        ],
         [
             PortDefinition(
-                "RequestPort", [PortDecl("request", "out", "Request", 17)], 16
+                "RequestPort",
+                [PortDecl("request", "out", "Request", 17)],
+                16,
+                doc=["Sends a request."],
             ),
-            PortDefinition("GlowPort", [PortDecl("glow", "out", "Glow", 21)], 20),
+            PortDefinition(
+                "GlowPort",
+                [PortDecl("glow", "out", "Glow", 21)],
+                20,
+                doc=["Sends light."],
+            ),
+        ],
+        doc=[
+            "A person switches a lamp that lights a wall: an original example model of SnakeOIL.",
+            "",
+            "It uses the same structure constructs as the structure half of the OMG Flashlight",
+            "example (attribute definitions, port definitions, typed and conjugated ports, nested",
+            "part usages and an interface), so that the committed checks can stand in for it.",
         ],
     )
 

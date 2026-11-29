@@ -1,0 +1,3 @@
+== in/snake_warn.sysml -> ACCEPTED
+WARNING:Duplicate of inherited member name 'start' from StateAction (1.sysml line : 48 column : 20)
+
