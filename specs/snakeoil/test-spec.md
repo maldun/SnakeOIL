@@ -290,7 +290,7 @@
 | TC-RDR-015 | REQ-RDR-015 | component | 1 | the three package originals read as a whole | the imports, visibilities, aliases, documentation and comments of training 01 in the model, and no problem | exact (stage 1) |
 | TC-SRD-071 | REQ-SRD-071 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` at line 3 | one private import of ISQ::TorqueValue at line 3 | exact (stage 1) |
 | TC-SRD-072 | REQ-SRD-072 | unit | 1 | `from snakeoil.lib.mass import Kilogram` at line 3 | one error naming the module mass at line 3 | exact (stage 1) |
-| TC-SRD-073 | REQ-SRD-073 | unit | 1 | `import snakeoil.lib.isq as isq` and `x: attribute[isq.TorqueValue]` | the type of x is ISQ::TorqueValue | exact (stage 1) |
+| TC-SRD-073 | REQ-SRD-073 | unit | 1 | `import snakeoil.lib.isq as isq` or `from snakeoil.lib import isq` and `x: attribute[isq.TorqueValue]` | the type of x is ISQ::TorqueValue | exact (stage 1) |
 | TC-SRD-074 | REQ-SRD-074 | unit | 1 | `x: attribute[unknown.Mass]` at line 8 without such an import | one error naming unknown at line 8 | exact (stage 1) |
 | TC-SRD-075 | REQ-SRD-075 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` then `public_import(TorqueValue)` | the import of ISQ::TorqueValue is public | exact (stage 1) |
 | TC-SRD-076 | REQ-SRD-076 | unit | 1 | `@private class A(Part)`, `@public class B(Part)`, `class C(Part)` | visibility private, public and none | exact (stage 1) |

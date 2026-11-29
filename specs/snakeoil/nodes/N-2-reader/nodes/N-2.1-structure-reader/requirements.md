@@ -894,7 +894,7 @@
 ### REQ-SRD-073 – Module alias and qualified name
 - Level: low   Subject: StructureReader
 - Group: Package form reading
-- Text: The StructureReader shall read `import snakeoil.lib.<module> as <alias>` and the name `<alias>.<name>` as the qualified SysML name of a library member.
+- Text: The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and `<alias>.<name>` as a qualified SysML library name.
 - Rationale: Example: `isq.TorqueValue` is `ISQ::TorqueValue`.
 - Parent: REQ-RDR-015
 - Priority: Must

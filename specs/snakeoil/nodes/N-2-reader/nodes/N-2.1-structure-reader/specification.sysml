@@ -1251,7 +1251,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-072:Parent:REQ-RDR-015' from 'REQ-SRD-072' to 'REQ-RDR-015';
         dependency 'REQ-SRD-072:Verified by:TC-SRD-072' from 'REQ-SRD-072' to 'TC-SRD-072';
         requirement def <'REQ-SRD-073'> ReqSrd073 {
-            doc /* The StructureReader shall read `import snakeoil.lib.<module> as <alias>` and the name `<alias>.<name>` as the qualified SysML name of a library member. */
+            doc /* The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and `<alias>.<name>` as a qualified SysML library name. */
             attribute '@Title' = "Module alias and qualified name";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined

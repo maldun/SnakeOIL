@@ -1680,13 +1680,13 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-030:Verified by:TC-SRD-071' from 'REQ-SYN-030' to 'TC-SRD-071';
         dependency 'REQ-SYN-030:Verified by:TC-SRD-072' from 'REQ-SYN-030' to 'TC-SRD-072';
         requirement def <'REQ-SYN-031'> ReqSyn031 {
-            doc /* The SnakeOILSystem shall accept `import snakeoil.lib.<module> as <alias>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
+            doc /* The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
             attribute '@Title' = "Library module alias and qualified name";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Package forms (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `import snakeoil.lib.isq as isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias.";
+            attribute 'Rationale' = "Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).";
             attribute 'Parent' = "FR-10, HR-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -3313,7 +3313,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-002'> TrSl8002 {
             doc /* The model sources of the package form reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
             attribute '@Title' = "Located package form sources credibility";
-            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015";
+            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -3339,6 +3339,7 @@ package Spec_snakeoil {
         dependency 'TR-SL8-002:Applies to:TC-SRD-084' from 'TR-SL8-002' to 'TC-SRD-084';
         dependency 'TR-SL8-002:Applies to:TC-SRD-085' from 'TR-SL8-002' to 'TC-SRD-085';
         dependency 'TR-SL8-002:Applies to:TC-RDR-015' from 'TR-SL8-002' to 'TC-RDR-015';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-086' from 'TR-SL8-002' to 'TC-SRD-086';
         dependency 'TR-SL8-002:Requirement:REQ-SRD-071' from 'TR-SL8-002' to 'REQ-SRD-071';
         requirement def <'TR-SL8-003'> TrSl8003 {
             doc /* The expected SysML lines of the package form writer checks shall be asserted as exact strings, including indentation, the order of the elements of a package (documentation, imports, definitions, aliases, comments), the keywords (`private`, `public`, `alias ... for`, `comment about`) and the blank lines. */
@@ -3387,7 +3388,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-005'> TrSl8005 {
             doc /* The unit checks of slice 8 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
             attribute '@Title' = "Slice 8 isolation credibility";
-            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057";
+            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -3426,6 +3427,7 @@ package Spec_snakeoil {
         dependency 'TR-SL8-005:Applies to:TC-SWR-055' from 'TR-SL8-005' to 'TC-SWR-055';
         dependency 'TR-SL8-005:Applies to:TC-SWR-056' from 'TR-SL8-005' to 'TC-SWR-056';
         dependency 'TR-SL8-005:Applies to:TC-SWR-057' from 'TR-SL8-005' to 'TC-SWR-057';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-086' from 'TR-SL8-005' to 'TC-SRD-086';
         dependency 'TR-SL8-005:Requirement:REQ-SRD-071' from 'TR-SL8-005' to 'REQ-SRD-071';
         requirement def <'TR-SL8-006'> TrSl8006 {
             doc /* Every golden text of an earlier slice that the amendment for REQ-SYN-035 changes shall differ from its previous version by added `doc` blocks only, and each added block shall repeat the docstring of the source class or module word for word. */
@@ -6267,7 +6269,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-073";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`import snakeoil.lib.isq as isq` and `x: attribute[isq.TorqueValue]`";
+            attribute 'c5' = "`import snakeoil.lib.isq as isq` or `from snakeoil.lib import isq` and `x: attribute[isq.TorqueValue]`";
             attribute 'c6' = "the type of x is ISQ::TorqueValue";
             attribute 'c7' = "exact (stage 1)";
         }

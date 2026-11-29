@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 """Comments: an original example model of SnakeOIL (the forms of OMG training lesson 01, Comment Example)."""
 
-import snakeoil.lib.isq as isq
 from snakeoil import Part, comment
+from snakeoil.lib import isq
 
 Comment1 = comment("This is a named comment.")
 

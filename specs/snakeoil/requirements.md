@@ -1177,8 +1177,8 @@
 ### REQ-SYN-031 – Library module alias and qualified name
 - Level: top   Subject: SnakeOILSystem
 - Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept `import snakeoil.lib.<module> as <alias>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member.
-- Rationale: Example: `import snakeoil.lib.isq as isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias.
+- Text: The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member.
+- Rationale: Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).
 - Parent: FR-10, HR-001
 - Priority: Must
 - Verification method: Test

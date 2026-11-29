@@ -481,3 +481,9 @@ Slice 9 (RequirementDerivationExample) follows on its own, as decided by maldun 
 
 Next steps: requirements and scenarios (small review batches), test requirements, IF-002 v6 proposal, staged red tests, the examples, `plan-baseline-slice8`.
 
+## Tasks (slice 8)
+
+### T-39: Vocabulary names and library stubs
+- Done 2026-11-29: `private`, `public`, `public_import`, `comment`, `doc` in `vocabulary.py`; `snakeoil.lib` with `isq` (TorqueValue) and `scalar_values` (Integer, Real, Boolean, String) and the table `LIBRARY_PACKAGES`. The three examples pass strict mypy and ruff. Finding: ruff (PLR0402) rejects `import snakeoil.lib.isq as isq`, so the examples use `from snakeoil.lib import isq`; REQ-SYN-031 and REQ-SRD-073 now accept both forms (text widened, Draft).
+- Implements: REQ-LIB-030 to REQ-LIB-033
+- Demonstrator after this task: a model with the package forms passes the strict type check and ruff (OC-2).

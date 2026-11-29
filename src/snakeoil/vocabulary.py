@@ -81,6 +81,35 @@ def redefines(member: object) -> Any:
     return None
 
 
+def private[C: type](cls: C) -> C:
+    """Mark a definition class as private: `@private class Automobile(Part)`. Returned unchanged (REQ-LIB-031)."""
+    return cls
+
+
+def public[C: type](cls: C) -> C:
+    """Mark a definition class as public: `@public class Automobile(Part)`. Returned unchanged (REQ-LIB-031)."""
+    return cls
+
+
+def public_import(*names: object) -> None:
+    """Make the import of a library name public: `public_import(TorqueValue)` (REQ-LIB-032).
+
+    Never evaluated in a translation; the reader looks at the syntax only.
+    """
+
+
+def comment(text: str, *, about: object = None) -> Any:
+    """A comment of the package: `comment("text")`, `Comment1 = comment("text")`, `comment("text", about=Car)`.
+
+    Typed `Any` so that the result can be assigned to a name (REQ-LIB-032).
+    """
+    return None
+
+
+def doc(text: str, *, about: object) -> None:
+    """The documentation of an alias: `doc("text", about=Car)` (REQ-LIB-032)."""
+
+
 class Interface:
     """What `connect` returns: the interface between two ports (REQ-LIB-016)."""
 
@@ -228,11 +257,16 @@ __all__ = [
     "abstract",
     "always",
     "attribute",
+    "comment",
     "connect",
+    "doc",
     "flow",
     "implies",
     "perform",
     "port",
+    "private",
+    "public",
+    "public_import",
     "redefines",
     "requirement",
     "subsets",
