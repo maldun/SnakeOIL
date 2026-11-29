@@ -42,5 +42,5 @@ Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-
 
 ## D. What I would do next once A1 to A4 are done
 1. Re-run the full suite and the large checks (expected: 509 passed fast, 17 large).
-2. Fix F-5 and F-6 as you decide in B5 and B6, tests first.
+2. (Done 2026-11-29: F-4 to F-6, F-9 and F-11 are closed per B5 to B9.)
 3. Plan slice 8 (training 01 packages, imports, alias, comments; the requirement derivation example), including the public import form left open.
