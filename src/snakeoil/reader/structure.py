@@ -133,8 +133,7 @@ class _Reader:
                 )
                 self.check_unit_body(node)
             elif kind == "attribute":
-                model.attribute_types.append(AttributeType(node.name, node.lineno))
-                self.check_attribute_body(node)
+                model.attribute_types.append(self.attribute_definition(node))
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
         self.read_machines(machines, model)
@@ -246,16 +245,33 @@ class _Reader:
                 message = f"unsupported construct in unit type '{node.name}': {kind}"
                 self.problem(statement, source_name(statement), message)
 
-    def check_attribute_body(self, node: ast.ClassDef) -> None:
+    def attribute_definition(self, node: ast.ClassDef) -> AttributeType:
+        """An attribute definition with its members `name: attribute[T]` (REQ-SRD-059)."""
+        definition = AttributeType(node.name, node.lineno)
         for statement in node.body:
-            if not (
+            if (
                 isinstance(statement, ast.Pass)
                 or _is_docstring(statement)
                 or _is_ellipsis(statement)
             ):
+                continue
+            if (
+                isinstance(statement, ast.AnnAssign)
+                and isinstance(statement.target, ast.Name)
+                and _subscripted(statement.annotation) == "attribute"
+                and isinstance(statement.annotation, ast.Subscript)
+            ):
+                name = statement.target.id
+                member = self.attribute(
+                    statement, name, self.type_name(statement.annotation.slice, name)
+                )
+                if member is not None:
+                    definition.members.append(member)
+            else:
                 self.unsupported_member(
                     statement, f"attribute definition '{node.name}'"
                 )
+        return definition
 
     def unsupported_member(self, statement: ast.stmt, owner: str) -> None:
         if isinstance(statement, ast.AnnAssign) and isinstance(
@@ -295,7 +311,8 @@ class _Reader:
         return definition
 
     def part(self, node: ast.ClassDef) -> PartDef:
-        return PartDef(node.name, node.lineno, self.members(node))
+        abstract = any(_decorator_name(d) == "abstract" for d in node.decorator_list)
+        return PartDef(node.name, node.lineno, self.members(node), abstract)
 
     def members(self, node: ast.ClassDef) -> list[Member]:
         """The members of a part class in source order, nested parts included."""
@@ -454,25 +471,7 @@ class _Reader:
         if isinstance(annotation, ast.Subscript) and isinstance(
             annotation.value, ast.Name
         ):
-            kind, inner = annotation.value.id, annotation.slice
-            if kind == "Conjugate":
-                return self.conjugated(statement, name, inner)
-            if kind == "attribute":
-                return self.attribute(statement, name, self.type_name(inner, name))
-            if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
-                direction = _type_name(inner.elts[0])
-                port_type = self.type_name(inner.elts[1], name)
-                if direction not in ("In", "Out"):
-                    self.problem(
-                        statement, name, f"unsupported port direction for '{name}'"
-                    )
-                elif port_type:
-                    return PortDecl(
-                        name, direction.lower(), port_type, statement.lineno
-                    )
-                return None
-            self.problem(statement, name, f"unsupported annotation for '{name}'")
-            return None
+            return self.subscripted(statement, name, annotation.value.id, annotation)
         if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
             return PortUsage(name, annotation.id, False, statement.lineno)
         type_name = self.type_name(annotation, name)
@@ -483,6 +482,72 @@ class _Reader:
             self.problem(statement, name, message)
             return None
         return PartUsage(name, type_name, statement.lineno)
+
+    def subscripted(
+        self, statement: ast.AnnAssign, name: str, kind: str, annotation: ast.Subscript
+    ) -> Member | None:
+        """A member annotated `Conjugate[..]`, `attribute[..]`, `Ref[..]`, `Many[..]` or `Port[..]`."""
+        inner = annotation.slice
+        if kind == "Conjugate":
+            return self.conjugated(statement, name, inner)
+        if kind == "attribute":
+            return self.attribute(statement, name, self.type_name(inner, name))
+        if kind == "Ref":
+            return self.reference(statement, name, inner)
+        if kind == "Many":
+            return self.many(statement, name, inner)
+        if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
+            direction = _type_name(inner.elts[0])
+            port_type = self.type_name(inner.elts[1], name)
+            if direction not in ("In", "Out"):
+                self.problem(
+                    statement, name, f"unsupported port direction for '{name}'"
+                )
+            elif port_type:
+                return PortDecl(name, direction.lower(), port_type, statement.lineno)
+            return None
+        self.problem(statement, name, f"unsupported annotation for '{name}'")
+        return None
+
+    def part_type(self, inner: ast.expr, name: str, form: str) -> str | None:
+        """The part class named in `Ref[...]` or `Many[...]`, or None after an error."""
+        if isinstance(inner, ast.Name) and inner.id in self.part_names:
+            return inner.id
+        message = f"{form} needs a part class of the model for '{name}'"
+        self.problem(inner, name, message)
+        return None
+
+    def reference(
+        self, statement: ast.AnnAssign, name: str, inner: ast.expr
+    ) -> PartUsage | None:
+        """`driver: Ref[Person]` is a reference part (REQ-SRD-061)."""
+        type_name = self.part_type(inner, name, "Ref")
+        if type_name is None:
+            return None
+        return PartUsage(name, type_name, statement.lineno, reference=True)
+
+    def many(
+        self, statement: ast.AnnAssign, name: str, inner: ast.expr
+    ) -> PartUsage | None:
+        """`Many[P]`, `Many[P, Literal[n]]`, `Many[P, Literal[lo], Literal[hi]]` (REQ-SRD-065, 066)."""
+        elements = inner.elts if isinstance(inner, ast.Tuple) else [inner]
+        type_name = self.part_type(elements[0], name, "Many")
+        bounds = [_literal_bound(e) for e in elements[1:]]
+        if type_name is None:
+            return None
+        if len(bounds) > 2 or any(b is None for b in bounds):
+            message = f"the bounds of Many for '{name}' must be Literal[n] with n a non-negative integer, at most two"
+            self.problem(statement, name, message)
+            return None
+        numbers = [b for b in bounds if b is not None]
+        lower, upper = (0, None) if not numbers else (numbers[0], numbers[-1])
+        if upper is not None and lower > upper:
+            message = (
+                f"the lower bound {lower} of '{name}' is above the upper bound {upper}"
+            )
+            self.problem(statement, name, message)
+            return None
+        return PartUsage(name, type_name, statement.lineno, lower=lower, upper=upper)
 
     def conjugated(
         self, statement: ast.AnnAssign, name: str, inner: ast.expr
@@ -556,6 +621,26 @@ def _call_named(node: ast.expr, name: str) -> bool:
         and isinstance(node.func, ast.Name)
         and node.func.id == name
     )
+
+
+def _decorator_name(node: ast.expr) -> str:
+    target = node.func if isinstance(node, ast.Call) else node
+    return target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
+
+
+def _literal_bound(node: ast.expr) -> int | None:
+    """n of `Literal[n]` for a non-negative integer n, else None."""
+    if (
+        isinstance(node, ast.Subscript)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "Literal"
+        and isinstance(node.slice, ast.Constant)
+        and isinstance(node.slice.value, int)
+        and not isinstance(node.slice.value, bool)
+        and node.slice.value >= 0
+    ):
+        return node.slice.value
+    return None
 
 
 def _is_requirement_decorator(node: ast.expr) -> bool:

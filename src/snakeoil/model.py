@@ -27,11 +27,20 @@ class AttributeDef:
 
 @dataclass
 class PartUsage:
-    """A member typed by a part of the model."""
+    """A member typed by a part of the model.
+
+    IF-002 v5: `reference` for `Ref[P]`; `lower` and `upper` are the multiplicity (1 and 1:
+    none written, `upper` None: unbounded); `subsets` and `redefines` name a member as written.
+    """
 
     name: str
     type: str
     line: int
+    reference: bool = False
+    lower: int = 1
+    upper: int | None = 1
+    subsets: str | None = None
+    redefines: str | None = None
 
 
 @dataclass
@@ -56,10 +65,11 @@ class SignaturePort:
 
 @dataclass
 class AttributeType:
-    """An attribute definition: `class Light(Attribute)` (IF-002 v2)."""
+    """An attribute definition: `class Light(Attribute)` (IF-002 v2); its members are v5."""
 
     name: str
     line: int
+    members: list[AttributeDef] = field(default_factory=list)
 
 
 @dataclass
@@ -191,6 +201,8 @@ class PartDef:
     name: str
     line: int
     members: list[Member] = field(default_factory=list)
+    abstract: bool = False
+    general_types: list[str] = field(default_factory=list)
 
 
 @dataclass

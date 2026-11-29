@@ -420,6 +420,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Demonstrator after this task: a model with all the forms passes the strict type check and ruff (OC-2).
 
 ### T-35: Reading attribute members, reference parts, abstract and multiplicity
+- Done 2026-11-29 in the code (model v5 types, reader); TC-SRD-059..062, 065 and the IF-002 v5 checks are green. Open for the owner: (1) the installed TC-SRD-066 is the half hardened version (it reads a member `c` that its source lacks); install the corrected file from `specs/snakeoil/staging/slice7/tests/acceptance/reader/test_read_structure_slice7.py`; (2) the old check `test_if_002_slice4.py::test_if_002_v2_new_types_have_the_documented_fields` pins `AttributeType` to `[name, line]`, which contradicts IF-002 v5 (`members`); change that line to `["name", "line", "members"]` (the slice 7 contract check requires it).
 - Implements: IF-002 v5 types in src/snakeoil/model.py, REQ-SRD-059 to REQ-SRD-062, REQ-SRD-065, REQ-SRD-066
 - Touches: src/snakeoil/model.py, src/snakeoil/reader/structure.py
 - Demonstrator after this task: `read_model` shows the attribute definition members, the reference part, the abstract mark and the bounds of a part usage.
