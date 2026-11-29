@@ -268,7 +268,7 @@ def test_tc_srd_067_subsets_names_a_member_and_is_not_evaluated() -> None:
     model, diagnostics, _ = read(
         "class Engine(Part): ...\n\n\n"
         "class Vehicle(Part):\n"
-        "    parts: Many[Part]\n"
+        "    parts: Many[Engine]\n"
         '    eng: Engine = subsets("parts")\n'
     )
 
