@@ -31,7 +31,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
         //| | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
         //| | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
-        //| | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084 |
+        //| | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
         //| | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085 |
         //|
         //| ## Requirements
@@ -1484,6 +1484,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-085:Parent:REQ-RDR-015' from 'REQ-SRD-085' to 'REQ-RDR-015';
         dependency 'REQ-SRD-085:Verified by:TC-SRD-085' from 'REQ-SRD-085' to 'TC-SRD-085';
+        requirement def <'REQ-SRD-086'> ReqSrd086 {
+            doc /* The StructureReader shall accept the name of a library import as the type of an attribute member. */
+            attribute '@Title' = "Imported name as attribute type";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: after `from snakeoil.lib.isq import TorqueValue`, the member `torque: attribute[TorqueValue]` has the type TorqueValue; the import makes the name known to SysML.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-086";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SRD-086:Parent:REQ-RDR-015' from 'REQ-SRD-086' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-086:Verified by:TC-SRD-086' from 'REQ-SRD-086' to 'TC-SRD-086';
         //| ## Assumptions
         //|
         //| none
@@ -1571,5 +1589,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-083 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-083 | Draft |
         //| | REQ-SRD-084 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-084 | Draft |
         //| | REQ-SRD-085 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-085 | Draft |
+        //| | REQ-SRD-086 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-086 | Draft |
     }
 }

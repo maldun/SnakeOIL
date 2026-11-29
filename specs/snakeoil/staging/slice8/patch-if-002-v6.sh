@@ -36,9 +36,9 @@ edit_row("| PartDef |", common)
 edit_row("| AttributeType (v2) |", common)
 edit_row("| PortDefinition (v2) |", common)
 insert_after("| PortDefinition (v2) |", [
-    "| ImportDecl (v6) | package: str (the SysML library package, `ISQ`); name: str (`TorqueValue`); public: bool (default False); line: int (from `from snakeoil.lib.isq import TorqueValue`, public by `public_import`) |",
+    "| ImportDecl (v6) | package: str (the SysML library package, `ISQ`); name: str (`TorqueValue`); line: int; public: bool (default False) (from `from snakeoil.lib.isq import TorqueValue`, public by `public_import`) |",
     "| AliasDecl (v6) | name: str; target: str (a definition name as written, or the qualified library name `ISQ::TorqueValue`); line: int; doc: list[str] (default empty); comments: list[list[str]] (default empty; the lines of each comment about the alias) |",
-    "| CommentDecl (v6) | text: list[str] (the lines); name: str or None (the variable of `Comment1 = comment(...)`); about: str or None (a definition name); line: int (a comment about an alias is in the alias, not here) |",
+    "| CommentDecl (v6) | text: list[str] (the lines); line: int; name: str or None (default None; the variable of `Comment1 = comment(...)`); about: str or None (default None; a definition name) (a comment about an alias is in the alias, not here) |",
 ])
 text = "\n".join(lines)
 old = "Versions 2 to 5 only add: version 1 to 4 models stay valid."

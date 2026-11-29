@@ -15,7 +15,7 @@
 | 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
 | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
 | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
-| 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084 |
+| 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
 | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085 |
 
 ## Requirements
@@ -1060,6 +1060,19 @@
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
+### REQ-SRD-086 – Imported name as attribute type
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall accept the name of a library import as the type of an attribute member.
+- Rationale: Example: after `from snakeoil.lib.isq import TorqueValue`, the member `torque: attribute[TorqueValue]` has the type TorqueValue; the import makes the name known to SysML.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-086
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -1147,3 +1160,4 @@ none
 | REQ-SRD-083 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-083 | Draft |
 | REQ-SRD-084 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-084 | Draft |
 | REQ-SRD-085 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-085 | Draft |
+| REQ-SRD-086 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-086 | Draft |

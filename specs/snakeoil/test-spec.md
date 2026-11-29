@@ -302,6 +302,7 @@
 | TC-SRD-082 | REQ-SRD-082 | unit | 1 | `comment("Unnamed.")` at line 5 and `Comment1 = comment("Named.")` at line 6 | two comments | exact (stage 1) |
 | TC-SRD-083 | REQ-SRD-083 | unit | 1 | `comment("About.", about=Automobile)` and `comment("Alias.", about=Car)` | comments about the part and about the alias | exact (stage 1) |
 | TC-SRD-084 | REQ-SRD-084 | unit | 1 | `doc("Alias doc.", about=Car)` after `Car = Automobile` | the alias Car has the documentation Alias doc. | exact (stage 1) |
+| TC-SRD-086 | REQ-SRD-086 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` and `torque: attribute[TorqueValue]` | the member has the type TorqueValue and no problem | exact (stage 1) |
 | TC-SRD-085 | REQ-SRD-085 | unit | 1 | `comment(5)` at line 6, `comment("t", about=Missing)` at line 7, `doc("t", about=Automobile)` at line 9 | one error each, with the line | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
 | TC-SWR-048 | REQ-SWR-044 | unit | 1 | the private import of ISQ::TorqueValue and of ScalarValues::Integer | two import lines after the standard import, in this order | exact (stage 1) |
@@ -2363,3 +2364,9 @@ package Snake {
 - Given: the outputs of TC-TRN-008 written to files
 - When: the real pilot checks each (`snakeoil.refcheck check`)
 - Then: the verdict is ACCEPTED for each
+
+### TC-SRD-086 – Imported name as attribute type
+- Verifies: REQ-SRD-086
+- Given: `from snakeoil.lib.isq import TorqueValue` and a part with `torque: attribute[TorqueValue]` and `mass: attribute[Unknown]` at line 9
+- When: it is read
+- Then: the member torque has the type TorqueValue; one error naming Unknown at line 9
