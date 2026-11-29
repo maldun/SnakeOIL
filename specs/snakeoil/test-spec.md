@@ -254,6 +254,35 @@
 | SMOKE-TRN-002 | REQ-WRT-006 | smoke | 3 | the translated lamp example checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-003 | REQ-WRT-007 | smoke | 3 | the translated action look-alike checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-004 | REQ-REF-006, REQ-WRT-008 | smoke | 3 | the translated Snake model checked by the real pilot | ACCEPTED | verdict (stage 3) |
+| TC-LIB-025 | REQ-LIB-025 | unit | 1 | `Ref[Person]`, `Many[Wheel]`, `Many[Wheel, Literal[4]]`, `Many[Cylinder, Literal[4], Literal[6]]` as annotations; `Ref` and `Many` imported from snakeoil | the classes with these annotations are valid; the names are importable | exact (stage 1) |
+| TC-LIB-026 | REQ-LIB-026 | unit | 1 | `@abstract` on a part class | the decorator returns the same class object | exact (stage 1) |
+| TC-LIB-027 | REQ-LIB-027 | unit | 1 | `subsets("parts")` and `redefines(Engine.cyl)` as member values | both are importable and callable; the class body runs without error | exact (stage 1) |
+| TC-LIB-028 | REQ-LIB-028 | component | 1 | a model with Ref, Many, abstract, subsets and a redefinition with a more special type | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-029 | REQ-LIB-029 | component | 1 | the four shipped originals `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio`, `corpus_redefinition.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-SRD-059 | REQ-SRD-059 | unit | 1 | an attribute class with `gear_setting: attribute[int]` and `accelerator_position: attribute[float]` | two members with name, type and line, in source order | exact (stage 1) |
+| TC-SRD-060 | REQ-SRD-060 | unit | 1 | a part member `status: attribute[VehicleStatus]` and one with an unknown class | a usage typed by the attribute definition; one error for the unknown class | exact (stage 1) |
+| TC-SRD-061 | REQ-SRD-061 | unit | 1 | a part member `driver: Ref[Person]` | a part usage marked reference with name, type and line | exact (stage 1) |
+| TC-SRD-062 | REQ-SRD-062 | unit | 1 | `@abstract` on a part class and a part class without it | the first is abstract, the second is not | exact (stage 1) |
+| TC-SRD-063 | REQ-SRD-063 | unit | 1 | `class HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle)` and `class Engine(Part)` | the general types in source order; none for the second | exact (stage 1) |
+| TC-SRD-064 | REQ-SRD-064 | unit | 1 | `class X(Vehicle, int)` at line 9 | one error naming X at line 9 | exact (stage 1) |
+| TC-SRD-065 | REQ-SRD-065 | unit | 1 | `Many[VehiclePart]`, `Many[Wheel, Literal[4]]`, `Many[Cylinder, Literal[4], Literal[6]]` | bounds (0, unbounded), (4, 4), (4, 6) | exact (stage 1) |
+| TC-SRD-066 | REQ-SRD-066 | unit | 1 | `Many[Wheel, Literal[6], Literal[4]]` and `Many[Wheel, 4]` | one error each naming the member | exact (stage 1) |
+| TC-SRD-067 | REQ-SRD-067 | unit | 1 | `eng: Engine = subsets("parts")` next to the member `parts` | the member eng subsets `parts`; the value is not evaluated | exact (stage 1) |
+| TC-SRD-068 | REQ-SRD-068 | unit | 1 | `subsets("parts")` in a class without a member `parts` | one error naming the member and its line | exact (stage 1) |
+| TC-SRD-069 | REQ-SRD-069 | unit | 1 | `small_eng: SmallEngine = redefines(Vehicle.eng)` in a class derived from Vehicle | the member redefines `eng` of Vehicle | exact (stage 1) |
+| TC-SRD-070 | REQ-SRD-070 | unit | 1 | `redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)` | one error each naming the member and its line | exact (stage 1) |
+| TC-RDR-014 | REQ-RDR-014 | component | 1 | the four corpus originals read as a whole | the attribute members, reference parts, abstract parts, general types, multiplicities, subsettings and redefinitions of training 02 to 05 in the model, and no problem | exact (stage 1) |
+| TC-SWR-041 | REQ-SWR-037 | unit | 1 | the scenario of attribute definition members | `attribute def VehicleStatus` with two attribute usages inside | exact (stage 1) |
+| TC-SWR-042 | REQ-SWR-038 | unit | 1 | the scenario of reference part usages | `ref part driver : Person;` | exact (stage 1) |
+| TC-SWR-043 | REQ-SWR-039 | unit | 1 | the scenario of abstract part definitions | `abstract part def Vehicle;` | exact (stage 1) |
+| TC-SWR-044 | REQ-SWR-040 | unit | 1 | the scenario of general types | `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;` | exact (stage 1) |
+| TC-SWR-045 | REQ-SWR-041 | unit | 1 | the scenario of multiplicity | `[*]`, `[4]` and `[4..6]` after the type | exact (stage 1) |
+| TC-SWR-046 | REQ-SWR-042 | unit | 1 | the scenario of subsets | `part eng : Engine subsets parts;` | exact (stage 1) |
+| TC-SWR-047 | REQ-SWR-043 | unit | 1 | the scenario of redefines | `part smallEng : SmallEngine redefines eng;` and the same-name form | exact (stage 1) |
+| TC-WRT-009 | REQ-WRT-009 | component | 1 | the structure models of training 02 to 05 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-007 byte for byte | exact (stage 1) |
+| TC-TRN-007 | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 | component | 1 | translate the four corpus originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
+| TC-REF-007 | REQ-REF-007 | smoke | 3 | the four translated corpus originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
+| SMOKE-TRN-005 | REQ-REF-007, REQ-WRT-009 | smoke | 3 | the four translated corpus originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
@@ -1920,3 +1949,178 @@ package Snake {
 - Given: the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)
 - When: each is translated and the result is checked by the pilot
 - Then: the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example
+
+### TC-LIB-025 – Ref and Many types
+- Verifies: REQ-LIB-025
+- Given: a module importing Ref and Many from snakeoil with the annotations `Ref[Person]`, `Many[Wheel]`, `Many[Wheel, Literal[4]]` and `Many[Cylinder, Literal[4], Literal[6]]` on part members
+- When: the module is imported
+- Then: it imports without error and the four annotations are valid
+
+### TC-LIB-026 – Abstract decorator
+- Verifies: REQ-LIB-026
+- Given: a part class Vehicle decorated with `@abstract`
+- When: the module is imported
+- Then: the name Vehicle is bound to the same class that was decorated, and it is still derived from Part
+
+### TC-LIB-027 – Subsets and redefines markers
+- Verifies: REQ-LIB-027
+- Given: a class with the member `parts` and `eng: Engine = subsets("parts")`, and a subclass of Engine with `cyl = redefines(Engine.cyl)`
+- When: the module is imported
+- Then: it imports without error; subsets and redefines are importable from snakeoil
+
+### TC-LIB-028 – Structure forms pass the strict type check
+- Verifies: REQ-LIB-028
+- Given: a model with `driver: Ref[Person]`, `@abstract`, `wheels: Many[Wheel, Literal[4]] = subsets("parts")` and `small_eng: SmallEngine = redefines(Vehicle.eng)` where SmallEngine derives from Engine, copied to a .py file
+- When: strict mypy and ruff (the rules of the project) are run on the copy
+- Then: both report no findings
+
+### TC-LIB-029 – Corpus structure examples pass the checks
+- Verifies: REQ-LIB-029
+- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` (written in slice 7) copied to .py files
+- When: strict mypy and ruff are run on each copy
+- Then: both report no findings for each
+
+### TC-SRD-059 – Attribute definition members
+- Verifies: REQ-SRD-059
+- Given: `class VehicleStatus(Attribute)` with `gear_setting: attribute[int]` at line 5 and `accelerator_position: attribute[float]` at line 6
+- When: it is read
+- Then: the attribute definition has two members: gear_setting (Integer) at line 5 and accelerator_position (Real) at line 6, in this order, and no problem
+
+### TC-SRD-060 – Attribute typed by an attribute class
+- Verifies: REQ-SRD-060
+- Given: a part Vehicle with `status: attribute[VehicleStatus]` (VehicleStatus is an attribute class of the model) and a part Other at line 12 with `x: attribute[Missing]` (no such class)
+- When: it is read
+- Then: Vehicle has the attribute status typed by VehicleStatus; one error naming Missing at line 12
+
+### TC-SRD-061 – Reference parts
+- Verifies: REQ-SRD-061
+- Given: the part classes Person and Vehicle, Vehicle with `driver: Ref[Person]` at line 7
+- When: it is read
+- Then: Vehicle has the part usage driver typed Person, marked as reference, at line 7; a member `eng: Engine` has no mark
+
+### TC-SRD-062 – Abstract part classes
+- Verifies: REQ-SRD-062
+- Given: `@abstract class Vehicle(Part)` and `class Engine(Part)`
+- When: it is read
+- Then: Vehicle is an abstract part definition and Engine is not
+
+### TC-SRD-063 – General types
+- Verifies: REQ-SRD-063
+- Given: the part classes Vehicle, HumanDrivenVehicle(Vehicle), PoweredVehicle(Vehicle), `HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle)` and `Engine(Part)`
+- When: it is read
+- Then: the general types are none for Vehicle and Engine, Vehicle for the next two, and HumanDrivenVehicle then PoweredVehicle for the last one; no problem
+
+### TC-SRD-064 – Wrong base of a part class
+- Verifies: REQ-SRD-064
+- Given: `class X(Vehicle, int)` at line 9
+- When: it is read
+- Then: one error naming X at line 9
+
+### TC-SRD-065 – Multiplicity
+- Verifies: REQ-SRD-065
+- Given: the members `parts: Many[VehiclePart]`, `wheels: Many[Wheel, Literal[4]]` and `cyl: Many[Cylinder, Literal[4], Literal[6]]`
+- When: it is read
+- Then: the bounds are lower 0 and unbounded upper, 4 and 4, and 4 and 6; no problem
+
+### TC-SRD-066 – Wrong multiplicity
+- Verifies: REQ-SRD-066
+- Given: `a: Many[Wheel, Literal[6], Literal[4]]` at line 5 and `b: Many[Wheel, 4]` at line 6
+- When: it is read
+- Then: one error naming a at line 5 and one naming b at line 6
+
+### TC-SRD-067 – Subsets
+- Verifies: REQ-SRD-067
+- Given: a part with `parts: Many[VehiclePart]` and `eng: Engine = subsets("parts")`
+- When: it is read
+- Then: the usage eng has the subsetted member name parts; the value is not evaluated (a call with a side effect in the source never runs)
+
+### TC-SRD-068 – Subsets of an unknown member
+- Verifies: REQ-SRD-068
+- Given: a part with `eng: Engine = subsets("parts")` at line 8 and no member `parts`
+- When: it is read
+- Then: one error naming eng and parts at line 8
+
+### TC-SRD-069 – Redefines
+- Verifies: REQ-SRD-069
+- Given: `Vehicle` with `eng: Engine` and `SmallVehicle(Vehicle)` with `small_eng: SmallEngine = redefines(Vehicle.eng)`
+- When: it is read
+- Then: the usage small_eng of SmallVehicle redefines the member eng of Vehicle
+
+### TC-SRD-070 – Redefines of an unknown member
+- Verifies: REQ-SRD-070
+- Given: `x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle
+- When: it is read
+- Then: one error naming x at line 15 and one naming y at line 20
+
+### TC-RDR-014 – The corpus structure examples are read as a whole
+- Verifies: REQ-RDR-014
+- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`
+- When: read_model is run on each
+- Then: parts: the attribute definition VehicleStatus with two members, the part Vehicle with mass, status, eng and the reference driver, and no problem; generalization: the abstract Vehicle and the general types of the three derived parts; subsetting: parts as `[*]`, eng and trans subsetting it, wheels as `[4]` subsetting it; redefinition: smallEng and bigEng redefining eng, cyl as `[4..6]` and its two redefinitions with `[4]` and `[6]`
+
+### TC-SWR-041 – Attribute definition members
+- Verifies: REQ-SWR-037
+- Given: the attribute definition VehicleStatus with the members gear_setting (Integer) and accelerator_position (Real)
+- When: it is written
+- Then: the text has `attribute def VehicleStatus {` with `attribute gearSetting : Integer;` and `attribute acceleratorPosition : Real;` one step deeper, in this order, and `}`
+
+### TC-SWR-042 – Reference part usages
+- Verifies: REQ-SWR-038
+- Given: the part Vehicle with the part usage eng (Engine) and the reference part usage driver (Person)
+- When: it is written
+- Then: the text has `part eng : Engine;` and `ref part driver : Person;` inside `part def Vehicle {`
+
+### TC-SWR-043 – Abstract part definitions
+- Verifies: REQ-SWR-039
+- Given: the abstract part definition Vehicle without members and the part definition Engine without members
+- When: it is written
+- Then: the text has `abstract part def Vehicle;` and `part def Engine;`
+
+### TC-SWR-044 – General types
+- Verifies: REQ-SWR-040
+- Given: the part definitions PoweredVehicle (general type Vehicle, with a member) and HumanDrivenPoweredVehicle (general types HumanDrivenVehicle and PoweredVehicle, no member)
+- When: it is written
+- Then: the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`
+
+### TC-SWR-045 – Multiplicity
+- Verifies: REQ-SWR-041
+- Given: the part usages parts (Vehicle part, unbounded), wheels (Wheel, 4 to 4) and cyl (Cylinder, 4 to 6)
+- When: it is written
+- Then: the text has `part parts : VehiclePart[*];`, `part wheels : Wheel[4]` and `part cyl : Cylinder[4..6];`
+
+### TC-SWR-046 – Subsets
+- Verifies: REQ-SWR-042
+- Given: the part usage eng (Engine) that subsets the member `parts`, and wheels (Wheel, 4) that subsets `parts`
+- When: it is written
+- Then: the text has `part eng : Engine subsets parts;` and `part wheels : Wheel[4] subsets parts;`
+
+### TC-SWR-047 – Redefines
+- Verifies: REQ-SWR-043
+- Given: the usage small_eng (SmallEngine) that redefines eng, and the usage cyl (Cylinder, 4 to 4) that redefines cyl
+- When: it is written
+- Then: the text has `part smallEng : SmallEngine redefines eng;` and `part cyl : Cylinder[4] redefines cyl;`
+
+### TC-WRT-009 – The corpus structure examples are written as the golden text
+- Verifies: REQ-WRT-009
+- Given: the structure models of training 02 to 05 (built by hand as stand-ins for the reader)
+- When: write_structure is run on each
+- Then: each text equals its golden text of TC-TRN-007 byte for byte
+
+### TC-TRN-007 – The corpus structure examples are translated
+- Verifies: REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027
+- Note: the golden texts are the target forms of PRT-13 to PRT-17 (`prototype/runs/prt-13..17-*.sysml`); they are fixed when the examples `examples/corpus_*.pyio` exist (T-34 to T-38), with the order of definitions as the writer gives it
+- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`
+- When: `translate` is run on each
+- Then: the exit code is 0 and the outputs equal the texts of `prototype/runs/prt-13-part-defs.sysml`, `prt-14-generalization.sysml`, `prt-15-subsetting.sysml` and `prt-16-redefinition.sysml` (without their first comment line), and `translate` of a part with a same-name redefinition gives the text of `prt-17-redefinition-same-name.sysml`
+
+### TC-REF-007 – The pilot accepts the structure examples
+- Verifies: REQ-REF-007
+- Given: the outputs of TC-TRN-007 written to files (SMOKE-TRN-005 is the automated check of this scenario)
+- When: the real pilot checks each (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED for each, with the definitions, usages, reference parts, general types, multiplicities, subsettings and redefinitions in the model
+
+### SMOKE-TRN-005 – The pilot accepts the translated corpus structure examples
+- Verifies: REQ-REF-007, REQ-WRT-009
+- Given: the outputs of TC-TRN-007 written to files
+- When: the real pilot checks each (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED for each

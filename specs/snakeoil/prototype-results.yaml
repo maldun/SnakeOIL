@@ -72,3 +72,33 @@ prototype_results:
     date: 2026-11-28
     source: specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml
     fingerprint: 6174857e297e
+  PRT-13:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-13-part-defs.sysml
+    fingerprint: b5c567046423
+  PRT-14:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-14-generalization.sysml
+    fingerprint: cf3d868c3775
+  PRT-15:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-15-subsetting.sysml
+    fingerprint: c9b85d1486b4
+  PRT-16:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-16-redefinition.sysml
+    fingerprint: 9a13c52c5cd8
+  PRT-17:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-17-redefinition-same-name.sysml
+    fingerprint: 6d3f7a1a0e71

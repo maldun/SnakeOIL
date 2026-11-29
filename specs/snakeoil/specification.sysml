@@ -1525,12 +1525,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-037";
+            attribute 'Verified by' = "TC-SWR-041";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-021:Parent:FR-10' from 'REQ-STR-021' to 'FR-10';
-        dependency 'REQ-STR-021:Verified by:TC-SWR-037' from 'REQ-STR-021' to 'TC-SWR-037';
+        dependency 'REQ-STR-021:Verified by:TC-SWR-041' from 'REQ-STR-021' to 'TC-SWR-041';
         requirement def <'REQ-STR-022'> ReqStr022 {
             doc /* The SnakeOILSystem shall write a Ref member as a SysML reference part usage. */
             attribute '@Title' = "Reference part translation";
@@ -1543,12 +1543,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-038";
+            attribute 'Verified by' = "TC-SWR-042";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-022:Parent:FR-10' from 'REQ-STR-022' to 'FR-10';
-        dependency 'REQ-STR-022:Verified by:TC-SWR-038' from 'REQ-STR-022' to 'TC-SWR-038';
+        dependency 'REQ-STR-022:Verified by:TC-SWR-042' from 'REQ-STR-022' to 'TC-SWR-042';
         requirement def <'REQ-STR-023'> ReqStr023 {
             doc /* The SnakeOILSystem shall write an abstract part class as an abstract part definition. */
             attribute '@Title' = "Abstract part translation";
@@ -1561,12 +1561,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-039";
+            attribute 'Verified by' = "TC-SWR-043";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-023:Parent:FR-10' from 'REQ-STR-023' to 'FR-10';
-        dependency 'REQ-STR-023:Verified by:TC-SWR-039' from 'REQ-STR-023' to 'TC-SWR-039';
+        dependency 'REQ-STR-023:Verified by:TC-SWR-043' from 'REQ-STR-023' to 'TC-SWR-043';
         requirement def <'REQ-STR-024'> ReqStr024 {
             doc /* The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition. */
             attribute '@Title' = "Specialization translation";
@@ -1579,12 +1579,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-040";
+            attribute 'Verified by' = "TC-SWR-044";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-024:Parent:FR-10' from 'REQ-STR-024' to 'FR-10';
-        dependency 'REQ-STR-024:Verified by:TC-SWR-040' from 'REQ-STR-024' to 'TC-SWR-040';
+        dependency 'REQ-STR-024:Verified by:TC-SWR-044' from 'REQ-STR-024' to 'TC-SWR-044';
         requirement def <'REQ-STR-025'> ReqStr025 {
             doc /* The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type. */
             attribute '@Title' = "Multiplicity translation";
@@ -1597,12 +1597,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-041";
+            attribute 'Verified by' = "TC-SWR-045";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-025:Parent:FR-10' from 'REQ-STR-025' to 'FR-10';
-        dependency 'REQ-STR-025:Verified by:TC-SWR-041' from 'REQ-STR-025' to 'TC-SWR-041';
+        dependency 'REQ-STR-025:Verified by:TC-SWR-045' from 'REQ-STR-025' to 'TC-SWR-045';
         requirement def <'REQ-STR-026'> ReqStr026 {
             doc /* The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member. */
             attribute '@Title' = "Subsetting translation";
@@ -1615,12 +1615,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-042";
+            attribute 'Verified by' = "TC-SWR-046";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-026:Parent:FR-10' from 'REQ-STR-026' to 'FR-10';
-        dependency 'REQ-STR-026:Verified by:TC-SWR-042' from 'REQ-STR-026' to 'TC-SWR-042';
+        dependency 'REQ-STR-026:Verified by:TC-SWR-046' from 'REQ-STR-026' to 'TC-SWR-046';
         requirement def <'REQ-STR-027'> ReqStr027 {
             doc /* The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member. */
             attribute '@Title' = "Redefinition translation";
@@ -1633,12 +1633,12 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-043";
+            attribute 'Verified by' = "TC-SWR-047";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-STR-027:Parent:FR-10' from 'REQ-STR-027' to 'FR-10';
-        dependency 'REQ-STR-027:Verified by:TC-SWR-043' from 'REQ-STR-027' to 'TC-SWR-043';
+        dependency 'REQ-STR-027:Verified by:TC-SWR-047' from 'REQ-STR-027' to 'TC-SWR-047';
         requirement def <'REQ-REF-007'> ReqRef007 {
             doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation. */
             attribute '@Title' = "Structure examples acceptance";
@@ -1747,13 +1747,13 @@ package Spec_snakeoil {
         //| | REQ-SYN-027 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-065, TC-SRD-066 | Draft |
         //| | REQ-SYN-028 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-067, TC-SRD-068 | Draft |
         //| | REQ-SYN-029 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-069, TC-SRD-070 | Draft |
-        //| | REQ-STR-021 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-037 | Draft |
-        //| | REQ-STR-022 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-038 | Draft |
-        //| | REQ-STR-023 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-039 | Draft |
-        //| | REQ-STR-024 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-040 | Draft |
-        //| | REQ-STR-025 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-041 | Draft |
-        //| | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-042 | Draft |
-        //| | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-043 | Draft |
+        //| | REQ-STR-021 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-041 | Draft |
+        //| | REQ-STR-022 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-042 | Draft |
+        //| | REQ-STR-023 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-043 | Draft |
+        //| | REQ-STR-024 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-044 | Draft |
+        //| | REQ-STR-025 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-045 | Draft |
+        //| | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-046 | Draft |
+        //| | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-047 | Draft |
         //| | REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
         //|
         //| ## Won't (this time)
@@ -5291,6 +5291,296 @@ package Spec_snakeoil {
             attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "verdict (stage 3)";
         }
+        verification def <'TC-LIB-025'> TcLib025 {
+            // style: row
+            attribute 'c1' = "TC-LIB-025";
+            attribute 'c2' = "REQ-LIB-025";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Ref[Person]`, `Many[Wheel]`, `Many[Wheel, Literal[4]]`, `Many[Cylinder, Literal[4], Literal[6]]` as annotations; `Ref` and `Many` imported from snakeoil";
+            attribute 'c6' = "the classes with these annotations are valid; the names are importable";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-026'> TcLib026 {
+            // style: row
+            attribute 'c1' = "TC-LIB-026";
+            attribute 'c2' = "REQ-LIB-026";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@abstract` on a part class";
+            attribute 'c6' = "the decorator returns the same class object";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-027'> TcLib027 {
+            // style: row
+            attribute 'c1' = "TC-LIB-027";
+            attribute 'c2' = "REQ-LIB-027";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`subsets(\"parts\")` and `redefines(Engine.cyl)` as member values";
+            attribute 'c6' = "both are importable and callable; the class body runs without error";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-028'> TcLib028 {
+            // style: row
+            attribute 'c1' = "TC-LIB-028";
+            attribute 'c2' = "REQ-LIB-028";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with Ref, Many, abstract, subsets and a redefinition with a more special type";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-029'> TcLib029 {
+            // style: row
+            attribute 'c1' = "TC-LIB-029";
+            attribute 'c2' = "REQ-LIB-029";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the four shipped originals `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio`, `corpus_redefinition.pyio`";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-059'> TcSrd059 {
+            // style: row
+            attribute 'c1' = "TC-SRD-059";
+            attribute 'c2' = "REQ-SRD-059";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an attribute class with `gear_setting: attribute[int]` and `accelerator_position: attribute[float]`";
+            attribute 'c6' = "two members with name, type and line, in source order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-060'> TcSrd060 {
+            // style: row
+            attribute 'c1' = "TC-SRD-060";
+            attribute 'c2' = "REQ-SRD-060";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part member `status: attribute[VehicleStatus]` and one with an unknown class";
+            attribute 'c6' = "a usage typed by the attribute definition; one error for the unknown class";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-061'> TcSrd061 {
+            // style: row
+            attribute 'c1' = "TC-SRD-061";
+            attribute 'c2' = "REQ-SRD-061";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part member `driver: Ref[Person]`";
+            attribute 'c6' = "a part usage marked reference with name, type and line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-062'> TcSrd062 {
+            // style: row
+            attribute 'c1' = "TC-SRD-062";
+            attribute 'c2' = "REQ-SRD-062";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@abstract` on a part class and a part class without it";
+            attribute 'c6' = "the first is abstract, the second is not";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-063'> TcSrd063 {
+            // style: row
+            attribute 'c1' = "TC-SRD-063";
+            attribute 'c2' = "REQ-SRD-063";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`class HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle)` and `class Engine(Part)`";
+            attribute 'c6' = "the general types in source order; none for the second";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-064'> TcSrd064 {
+            // style: row
+            attribute 'c1' = "TC-SRD-064";
+            attribute 'c2' = "REQ-SRD-064";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`class X(Vehicle, int)` at line 9";
+            attribute 'c6' = "one error naming X at line 9";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-065'> TcSrd065 {
+            // style: row
+            attribute 'c1' = "TC-SRD-065";
+            attribute 'c2' = "REQ-SRD-065";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Many[VehiclePart]`, `Many[Wheel, Literal[4]]`, `Many[Cylinder, Literal[4], Literal[6]]`";
+            attribute 'c6' = "bounds (0, unbounded), (4, 4), (4, 6)";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-066'> TcSrd066 {
+            // style: row
+            attribute 'c1' = "TC-SRD-066";
+            attribute 'c2' = "REQ-SRD-066";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Many[Wheel, Literal[6], Literal[4]]` and `Many[Wheel, 4]`";
+            attribute 'c6' = "one error each naming the member";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-067'> TcSrd067 {
+            // style: row
+            attribute 'c1' = "TC-SRD-067";
+            attribute 'c2' = "REQ-SRD-067";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`eng: Engine = subsets(\"parts\")` next to the member `parts`";
+            attribute 'c6' = "the member eng subsets `parts`; the value is not evaluated";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-068'> TcSrd068 {
+            // style: row
+            attribute 'c1' = "TC-SRD-068";
+            attribute 'c2' = "REQ-SRD-068";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`subsets(\"parts\")` in a class without a member `parts`";
+            attribute 'c6' = "one error naming the member and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-069'> TcSrd069 {
+            // style: row
+            attribute 'c1' = "TC-SRD-069";
+            attribute 'c2' = "REQ-SRD-069";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`small_eng: SmallEngine = redefines(Vehicle.eng)` in a class derived from Vehicle";
+            attribute 'c6' = "the member redefines `eng` of Vehicle";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-070'> TcSrd070 {
+            // style: row
+            attribute 'c1' = "TC-SRD-070";
+            attribute 'c2' = "REQ-SRD-070";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)`";
+            attribute 'c6' = "one error each naming the member and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-014'> TcRdr014 {
+            // style: row
+            attribute 'c1' = "TC-RDR-014";
+            attribute 'c2' = "REQ-RDR-014";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the four corpus originals read as a whole";
+            attribute 'c6' = "the attribute members, reference parts, abstract parts, general types, multiplicities, subsettings and redefinitions of training 02 to 05 in the model, and no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-041'> TcSwr041 {
+            // style: row
+            attribute 'c1' = "TC-SWR-041";
+            attribute 'c2' = "REQ-SWR-037";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of attribute definition members";
+            attribute 'c6' = "`attribute def VehicleStatus` with two attribute usages inside";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-042'> TcSwr042 {
+            // style: row
+            attribute 'c1' = "TC-SWR-042";
+            attribute 'c2' = "REQ-SWR-038";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of reference part usages";
+            attribute 'c6' = "`ref part driver : Person;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-043'> TcSwr043 {
+            // style: row
+            attribute 'c1' = "TC-SWR-043";
+            attribute 'c2' = "REQ-SWR-039";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of abstract part definitions";
+            attribute 'c6' = "`abstract part def Vehicle;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-044'> TcSwr044 {
+            // style: row
+            attribute 'c1' = "TC-SWR-044";
+            attribute 'c2' = "REQ-SWR-040";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of general types";
+            attribute 'c6' = "`part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-045'> TcSwr045 {
+            // style: row
+            attribute 'c1' = "TC-SWR-045";
+            attribute 'c2' = "REQ-SWR-041";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of multiplicity";
+            attribute 'c6' = "`[*]`, `[4]` and `[4..6]` after the type";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-046'> TcSwr046 {
+            // style: row
+            attribute 'c1' = "TC-SWR-046";
+            attribute 'c2' = "REQ-SWR-042";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of subsets";
+            attribute 'c6' = "`part eng : Engine subsets parts;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-047'> TcSwr047 {
+            // style: row
+            attribute 'c1' = "TC-SWR-047";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the scenario of redefines";
+            attribute 'c6' = "`part smallEng : SmallEngine redefines eng;` and the same-name form";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-009'> TcWrt009 {
+            // style: row
+            attribute 'c1' = "TC-WRT-009";
+            attribute 'c2' = "REQ-WRT-009";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure models of training 02 to 05 (built by hand as stand-ins for the reader)";
+            attribute 'c6' = "each text equals the golden text of TC-TRN-007 byte for byte";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-007'> TcTrn007 {
+            // style: row
+            attribute 'c1' = "TC-TRN-007";
+            attribute 'c2' = "REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate the four corpus originals";
+            attribute 'c6' = "exit 0 and the golden texts of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-007'> TcRef007 {
+            // style: row
+            attribute 'c1' = "TC-REF-007";
+            attribute 'c2' = "REQ-REF-007";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the four translated corpus originals checked by the real pilot";
+            attribute 'c6' = "ACCEPTED each";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'SMOKE-TRN-005'> SmokeTrn005 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-005";
+            attribute 'c2' = "REQ-REF-007, REQ-WRT-009";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the four translated corpus originals checked by the real pilot";
+            attribute 'c6' = "ACCEPTED each";
+            attribute 'c7' = "verdict (stage 3)";
+        }
         verification def <'TC-REF-004'> TcRef004 {
             // style: row
             attribute 'c1' = "TC-REF-004";
@@ -7798,9 +8088,271 @@ package Spec_snakeoil {
             attribute 'Given' = "the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)";
             attribute 'When' = "each is translated and the result is checked by the pilot";
             attribute 'Then' = "the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-004'; }
+        }
+        verification def <'TC-LIB-025#scenario'> TcLib025Scenario {
+            attribute '@Title' = "Ref and Many types";
+            attribute 'Verifies' = "REQ-LIB-025";
+            attribute 'Given' = "a module importing Ref and Many from snakeoil with the annotations `Ref[Person]`, `Many[Wheel]`, `Many[Wheel, Literal[4]]` and `Many[Cylinder, Literal[4], Literal[6]]` on part members";
+            attribute 'When' = "the module is imported";
+            attribute 'Then' = "it imports without error and the four annotations are valid";
+            // derived
+            objective { verify requirement : 'REQ-LIB-025'; }
+        }
+        verification def <'TC-LIB-026#scenario'> TcLib026Scenario {
+            attribute '@Title' = "Abstract decorator";
+            attribute 'Verifies' = "REQ-LIB-026";
+            attribute 'Given' = "a part class Vehicle decorated with `@abstract`";
+            attribute 'When' = "the module is imported";
+            attribute 'Then' = "the name Vehicle is bound to the same class that was decorated, and it is still derived from Part";
+            // derived
+            objective { verify requirement : 'REQ-LIB-026'; }
+        }
+        verification def <'TC-LIB-027#scenario'> TcLib027Scenario {
+            attribute '@Title' = "Subsets and redefines markers";
+            attribute 'Verifies' = "REQ-LIB-027";
+            attribute 'Given' = "a class with the member `parts` and `eng: Engine = subsets(\"parts\")`, and a subclass of Engine with `cyl = redefines(Engine.cyl)`";
+            attribute 'When' = "the module is imported";
+            attribute 'Then' = "it imports without error; subsets and redefines are importable from snakeoil";
+            // derived
+            objective { verify requirement : 'REQ-LIB-027'; }
+        }
+        verification def <'TC-LIB-028#scenario'> TcLib028Scenario {
+            attribute '@Title' = "Structure forms pass the strict type check";
+            attribute 'Verifies' = "REQ-LIB-028";
+            attribute 'Given' = "a model with `driver: Ref[Person]`, `@abstract`, `wheels: Many[Wheel, Literal[4]] = subsets(\"parts\")` and `small_eng: SmallEngine = redefines(Vehicle.eng)` where SmallEngine derives from Engine, copied to a .py file";
+            attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
+            attribute 'Then' = "both report no findings";
+            // derived
+            objective { verify requirement : 'REQ-LIB-028'; }
+        }
+        verification def <'TC-LIB-029#scenario'> TcLib029Scenario {
+            attribute '@Title' = "Corpus structure examples pass the checks";
+            attribute 'Verifies' = "REQ-LIB-029";
+            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` (written in slice 7) copied to .py files";
+            attribute 'When' = "strict mypy and ruff are run on each copy";
+            attribute 'Then' = "both report no findings for each";
+            // derived
+            objective { verify requirement : 'REQ-LIB-029'; }
+        }
+        verification def <'TC-SRD-059#scenario'> TcSrd059Scenario {
+            attribute '@Title' = "Attribute definition members";
+            attribute 'Verifies' = "REQ-SRD-059";
+            attribute 'Given' = "`class VehicleStatus(Attribute)` with `gear_setting: attribute[int]` at line 5 and `accelerator_position: attribute[float]` at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the attribute definition has two members: gear_setting (Integer) at line 5 and accelerator_position (Real) at line 6, in this order, and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-059'; }
+        }
+        verification def <'TC-SRD-060#scenario'> TcSrd060Scenario {
+            attribute '@Title' = "Attribute typed by an attribute class";
+            attribute 'Verifies' = "REQ-SRD-060";
+            attribute 'Given' = "a part Vehicle with `status: attribute[VehicleStatus]` (VehicleStatus is an attribute class of the model) and a part Other at line 12 with `x: attribute[Missing]` (no such class)";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Vehicle has the attribute status typed by VehicleStatus; one error naming Missing at line 12";
+            // derived
+            objective { verify requirement : 'REQ-SRD-060'; }
+        }
+        verification def <'TC-SRD-061#scenario'> TcSrd061Scenario {
+            attribute '@Title' = "Reference parts";
+            attribute 'Verifies' = "REQ-SRD-061";
+            attribute 'Given' = "the part classes Person and Vehicle, Vehicle with `driver: Ref[Person]` at line 7";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Vehicle has the part usage driver typed Person, marked as reference, at line 7; a member `eng: Engine` has no mark";
+            // derived
+            objective { verify requirement : 'REQ-SRD-061'; }
+        }
+        verification def <'TC-SRD-062#scenario'> TcSrd062Scenario {
+            attribute '@Title' = "Abstract part classes";
+            attribute 'Verifies' = "REQ-SRD-062";
+            attribute 'Given' = "`@abstract class Vehicle(Part)` and `class Engine(Part)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "Vehicle is an abstract part definition and Engine is not";
+            // derived
+            objective { verify requirement : 'REQ-SRD-062'; }
+        }
+        verification def <'TC-SRD-063#scenario'> TcSrd063Scenario {
+            attribute '@Title' = "General types";
+            attribute 'Verifies' = "REQ-SRD-063";
+            attribute 'Given' = "the part classes Vehicle, HumanDrivenVehicle(Vehicle), PoweredVehicle(Vehicle), `HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle)` and `Engine(Part)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the general types are none for Vehicle and Engine, Vehicle for the next two, and HumanDrivenVehicle then PoweredVehicle for the last one; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-063'; }
+        }
+        verification def <'TC-SRD-064#scenario'> TcSrd064Scenario {
+            attribute '@Title' = "Wrong base of a part class";
+            attribute 'Verifies' = "REQ-SRD-064";
+            attribute 'Given' = "`class X(Vehicle, int)` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming X at line 9";
+            // derived
+            objective { verify requirement : 'REQ-SRD-064'; }
+        }
+        verification def <'TC-SRD-065#scenario'> TcSrd065Scenario {
+            attribute '@Title' = "Multiplicity";
+            attribute 'Verifies' = "REQ-SRD-065";
+            attribute 'Given' = "the members `parts: Many[VehiclePart]`, `wheels: Many[Wheel, Literal[4]]` and `cyl: Many[Cylinder, Literal[4], Literal[6]]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the bounds are lower 0 and unbounded upper, 4 and 4, and 4 and 6; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-065'; }
+        }
+        verification def <'TC-SRD-066#scenario'> TcSrd066Scenario {
+            attribute '@Title' = "Wrong multiplicity";
+            attribute 'Verifies' = "REQ-SRD-066";
+            attribute 'Given' = "`a: Many[Wheel, Literal[6], Literal[4]]` at line 5 and `b: Many[Wheel, 4]` at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming a at line 5 and one naming b at line 6";
+            // derived
+            objective { verify requirement : 'REQ-SRD-066'; }
+        }
+        verification def <'TC-SRD-067#scenario'> TcSrd067Scenario {
+            attribute '@Title' = "Subsets";
+            attribute 'Verifies' = "REQ-SRD-067";
+            attribute 'Given' = "a part with `parts: Many[VehiclePart]` and `eng: Engine = subsets(\"parts\")`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the usage eng has the subsetted member name parts; the value is not evaluated (a call with a side effect in the source never runs)";
+            // derived
+            objective { verify requirement : 'REQ-SRD-067'; }
+        }
+        verification def <'TC-SRD-068#scenario'> TcSrd068Scenario {
+            attribute '@Title' = "Subsets of an unknown member";
+            attribute 'Verifies' = "REQ-SRD-068";
+            attribute 'Given' = "a part with `eng: Engine = subsets(\"parts\")` at line 8 and no member `parts`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming eng and parts at line 8";
+            // derived
+            objective { verify requirement : 'REQ-SRD-068'; }
+        }
+        verification def <'TC-SRD-069#scenario'> TcSrd069Scenario {
+            attribute '@Title' = "Redefines";
+            attribute 'Verifies' = "REQ-SRD-069";
+            attribute 'Given' = "`Vehicle` with `eng: Engine` and `SmallVehicle(Vehicle)` with `small_eng: SmallEngine = redefines(Vehicle.eng)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the usage small_eng of SmallVehicle redefines the member eng of Vehicle";
+            // derived
+            objective { verify requirement : 'REQ-SRD-069'; }
+        }
+        verification def <'TC-SRD-070#scenario'> TcSrd070Scenario {
+            attribute '@Title' = "Redefines of an unknown member";
+            attribute 'Verifies' = "REQ-SRD-070";
+            attribute 'Given' = "`x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming x at line 15 and one naming y at line 20";
+            // derived
+            objective { verify requirement : 'REQ-SRD-070'; }
+        }
+        verification def <'TC-RDR-014#scenario'> TcRdr014Scenario {
+            attribute '@Title' = "The corpus structure examples are read as a whole";
+            attribute 'Verifies' = "REQ-RDR-014";
+            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`";
+            attribute 'When' = "read_model is run on each";
+            attribute 'Then' = "parts: the attribute definition VehicleStatus with two members, the part Vehicle with mass, status, eng and the reference driver, and no problem; generalization: the abstract Vehicle and the general types of the three derived parts; subsetting: parts as `[*]`, eng and trans subsetting it, wheels as `[4]` subsetting it; redefinition: smallEng and bigEng redefining eng, cyl as `[4..6]` and its two redefinitions with `[4]` and `[6]`";
+            // derived
+            objective { verify requirement : 'REQ-RDR-014'; }
+        }
+        verification def <'TC-SWR-041#scenario'> TcSwr041Scenario {
+            attribute '@Title' = "Attribute definition members";
+            attribute 'Verifies' = "REQ-SWR-037";
+            attribute 'Given' = "the attribute definition VehicleStatus with the members gear_setting (Integer) and accelerator_position (Real)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `attribute def VehicleStatus {` with `attribute gearSetting : Integer;` and `attribute acceleratorPosition : Real;` one step deeper, in this order, and `}`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-037'; }
+        }
+        verification def <'TC-SWR-042#scenario'> TcSwr042Scenario {
+            attribute '@Title' = "Reference part usages";
+            attribute 'Verifies' = "REQ-SWR-038";
+            attribute 'Given' = "the part Vehicle with the part usage eng (Engine) and the reference part usage driver (Person)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part eng : Engine;` and `ref part driver : Person;` inside `part def Vehicle {`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-038'; }
+        }
+        verification def <'TC-SWR-043#scenario'> TcSwr043Scenario {
+            attribute '@Title' = "Abstract part definitions";
+            attribute 'Verifies' = "REQ-SWR-039";
+            attribute 'Given' = "the abstract part definition Vehicle without members and the part definition Engine without members";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `abstract part def Vehicle;` and `part def Engine;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-039'; }
+        }
+        verification def <'TC-SWR-044#scenario'> TcSwr044Scenario {
+            attribute '@Title' = "General types";
+            attribute 'Verifies' = "REQ-SWR-040";
+            attribute 'Given' = "the part definitions PoweredVehicle (general type Vehicle, with a member) and HumanDrivenPoweredVehicle (general types HumanDrivenVehicle and PoweredVehicle, no member)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-040'; }
+        }
+        verification def <'TC-SWR-045#scenario'> TcSwr045Scenario {
+            attribute '@Title' = "Multiplicity";
+            attribute 'Verifies' = "REQ-SWR-041";
+            attribute 'Given' = "the part usages parts (Vehicle part, unbounded), wheels (Wheel, 4 to 4) and cyl (Cylinder, 4 to 6)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part parts : VehiclePart[*];`, `part wheels : Wheel[4]` and `part cyl : Cylinder[4..6];`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-041'; }
+        }
+        verification def <'TC-SWR-046#scenario'> TcSwr046Scenario {
+            attribute '@Title' = "Subsets";
+            attribute 'Verifies' = "REQ-SWR-042";
+            attribute 'Given' = "the part usage eng (Engine) that subsets the member `parts`, and wheels (Wheel, 4) that subsets `parts`";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part eng : Engine subsets parts;` and `part wheels : Wheel[4] subsets parts;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-042'; }
+        }
+        verification def <'TC-SWR-047#scenario'> TcSwr047Scenario {
+            attribute '@Title' = "Redefines";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "the usage small_eng (SmallEngine) that redefines eng, and the usage cyl (Cylinder, 4 to 4) that redefines cyl";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `part smallEng : SmallEngine redefines eng;` and `part cyl : Cylinder[4] redefines cyl;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-WRT-009#scenario'> TcWrt009Scenario {
+            attribute '@Title' = "The corpus structure examples are written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-009";
+            attribute 'Given' = "the structure models of training 02 to 05 (built by hand as stand-ins for the reader)";
+            attribute 'When' = "write_structure is run on each";
+            attribute 'Then' = "each text equals its golden text of TC-TRN-007 byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-WRT-009'; }
+        }
+        verification def <'TC-TRN-007#scenario'> TcTrn007Scenario {
+            attribute '@Title' = "The corpus structure examples are translated";
+            attribute 'Verifies' = "REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027";
+            attribute 'Note' = "the golden texts are the target forms of PRT-13 to PRT-17 (`prototype/runs/prt-13..17-*.sysml`); they are fixed when the examples `examples/corpus_*.pyio` exist (T-34 to T-38), with the order of definitions as the writer gives it";
+            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`";
+            attribute 'When' = "`translate` is run on each";
+            attribute 'Then' = "the exit code is 0 and the outputs equal the texts of `prototype/runs/prt-13-part-defs.sysml`, `prt-14-generalization.sysml`, `prt-15-subsetting.sysml` and `prt-16-redefinition.sysml` (without their first comment line), and `translate` of a part with a same-name redefinition gives the text of `prt-17-redefinition-same-name.sysml`";
+            // derived
+            objective { verify requirement : 'REQ-STR-021'; verify requirement : 'REQ-STR-022'; verify requirement : 'REQ-STR-023'; verify requirement : 'REQ-STR-024'; verify requirement : 'REQ-STR-025'; verify requirement : 'REQ-STR-026'; verify requirement : 'REQ-STR-027'; }
+        }
+        verification def <'TC-REF-007#scenario'> TcRef007Scenario {
+            attribute '@Title' = "The pilot accepts the structure examples";
+            attribute 'Verifies' = "REQ-REF-007";
+            attribute 'Given' = "the outputs of TC-TRN-007 written to files (SMOKE-TRN-005 is the automated check of this scenario)";
+            attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED for each, with the definitions, usages, reference parts, general types, multiplicities, subsettings and redefinitions in the model";
+            // derived
+            objective { verify requirement : 'REQ-REF-007'; }
+        }
+        verification def <'SMOKE-TRN-005#scenario'> SmokeTrn005Scenario {
+            attribute '@Title' = "The pilot accepts the translated corpus structure examples";
+            attribute 'Verifies' = "REQ-REF-007, REQ-WRT-009";
+            attribute 'Given' = "the outputs of TC-TRN-007 written to files";
+            attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED for each";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-007'; verify requirement : 'REQ-WRT-009'; }
         }
     }
     // file: top-level-spec.md

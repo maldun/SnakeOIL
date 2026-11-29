@@ -386,6 +386,62 @@ Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the s
 
 ---
 
+# Slice 7: corpus structure forms (G-MVP.CORPUS, OC-1 and OC-2 for OMG training lessons 02 to 05)
+
+**Requirements:** nodes N-1 (LIB-025..029), N-2 (RDR-014), N-2.1 (SRD-059..070), N-3 (WRT-009), N-3.1 (SWR-037..043) and REQ-SYN-023..029, REQ-STR-021..027, REQ-REF-007   **Status:** Draft (planned 2026-11-29, nothing implemented)
+
+Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29: two slices; forms `subsets("name")`, `redefines(Class.member)`, `Many[T, Literal[4]]`, `Ref[P]`, `@abstract`, bases for specialization; library imports A and B, settled in slice 8; deviation D-11 only for the anonymous redefinition and the order of `satisfy`). Scenarios: TC-LIB-025..029, TC-SRD-059..070, TC-RDR-014, TC-SWR-041..047 (renumbered from 037..043: slice 6 holds 037..040), TC-WRT-009, TC-TRN-007, TC-REF-007, SMOKE-TRN-005. Test requirements: TR-SL7-001..005 (proposal `test-requirements-slice7-proposal.md`); contract IF-002 v5 (proposal `if-002-v5-proposal.md`).
+
+## Deployment and feedback (M51)
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/corpus_parts.pyio -o /tmp/parts.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/parts.sysml`
+- Feedback slice: **Slice 7 = T-34 to T-38.** Covered: attribute definitions with members, reference parts, abstract parts, specialization, multiplicity, subsetting, redefinition (training 02 to 05). Not done yet: training 01 and the requirement derivation example (slice 8), the goal acceptance of G-MVP.CORPUS.
+- Prototype tests: PRT-13..17 (the pilot accepts the target forms, run and recorded 2026-11-29 with fingerprints, `prototype/runs/prt-13..17-*.sysml`).
+- Order of work: the owner pastes the test requirements and the contract v5, then installs the red acceptance tests of this slice (staged by the agent after the review batches), then `plan-baseline-slice7`; T-34 (spike) runs before any of it needs the tests.
+- Free test to change in T-36: `tests/unit/test_verification_findings_slice2.py::test_f4_classes_the_reader_cannot_use_are_reported` expects an error for a class that derives from a part and for several bases; REQ-SRD-063 and REQ-SRD-064 replace both errors (a class with a bad base still reports).
+- Branch: `goal/mvp`, as in slice 6.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-34 | REQ-LIB-025..028, the forms of REQ-SYN-023..029 | TC-LIB-025..028 | – |
+| T-35 | IF-002 v5 types, REQ-SRD-059..062, 065, 066 | TC-SRD-059..062, 065, 066, IF-002 v5 checks | T-34 |
+| T-36 | REQ-SRD-063, 064, 067..070, REQ-RDR-014 | TC-SRD-063, 064, 067..070, TC-RDR-014 | T-35 |
+| T-37 | REQ-SWR-037..043, REQ-WRT-009 | TC-SWR-041..047, TC-WRT-009 | T-34 (IF-002 v5 types from T-35) |
+| T-38 | REQ-STR-021..027, REQ-REF-007, REQ-LIB-029, the four examples | TC-TRN-007, TC-LIB-029, SMOKE-TRN-005 (stage 3) | T-36, T-37 |
+
+## Tasks
+
+### T-34: Names of the vocabulary for the structure forms
+- Implements: REQ-LIB-025 to REQ-LIB-028, the forms of REQ-SYN-023 to REQ-SYN-029
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py
+- Notes: first a spike with strict mypy and ruff (the rest of TR-SL7-004): `Vehicle.eng` as the argument of `redefines`, a subclass that redefines a member with a more special type, `Many[T, Literal[4]]` with a value `= subsets("parts")`, several part bases. If one fails, stop and come back to maldun.
+- Demonstrator after this task: a model with all the forms passes the strict type check and ruff (OC-2).
+
+### T-35: Reading attribute members, reference parts, abstract and multiplicity
+- Implements: IF-002 v5 types in src/snakeoil/model.py, REQ-SRD-059 to REQ-SRD-062, REQ-SRD-065, REQ-SRD-066
+- Touches: src/snakeoil/model.py, src/snakeoil/reader/structure.py
+- Demonstrator after this task: `read_model` shows the attribute definition members, the reference part, the abstract mark and the bounds of a part usage.
+
+### T-36: Reading general types, subsets and redefines
+- Implements: REQ-SRD-063, REQ-SRD-064, REQ-SRD-067 to REQ-SRD-070, REQ-RDR-014
+- Touches: src/snakeoil/reader/structure.py (the error "derives from the part" goes), the free test named above
+- Demonstrator after this task: the four corpus examples are read completely, with no problem.
+
+### T-37: Writing the structure forms
+- Implements: REQ-SWR-037 to REQ-SWR-043, REQ-WRT-009
+- Touches: src/snakeoil/writer/structure.py, src/snakeoil/writer/names.py (collisions: a member named like the member it redefines is allowed, a duplicate is not)
+- Notes: built against hand-made models (stand-in of IF-002 v5), exact lines as in the scenarios; the order of definitions must keep a general type before its special type only if the pilot needs it (PRT-14 shows the pilot accepts the other order).
+- Demonstrator after this task: the hand-made models of training 02 to 05 are written equal to the golden files.
+
+### T-38: Translate, corpus examples, pilot
+- Implements: REQ-STR-021 to REQ-STR-027, REQ-REF-007, REQ-LIB-029
+- Touches: examples/corpus_parts.pyio, corpus_generalization.pyio, corpus_subsetting.pyio, corpus_redefinition.pyio (original, shipped), src/snakeoil/translate.py (only if needed), `docs/deviations.md` (D-11)
+- Demonstrator after this task: **slice 7 complete**: `translate` turns the four examples into SysML that the real pilot accepts (OC-1, OC-2).
+- Done when: all slice 7 tests green incl. stage 3, `status.md` rows `real`, current-state record updated
+- Feedback slice: Slice 7 (maldun writes a corpus example in the language, VAL-001)
+
+---
+
 ---
 
 # Amendment: prototype tests replace plausibility ratings (2026-11-19)

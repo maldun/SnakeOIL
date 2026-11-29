@@ -700,12 +700,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-037";
+            attribute 'Verified by' = "TC-SWR-041";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-037:Parent:REQ-WRT-009' from 'REQ-SWR-037' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-037:Verified by:TC-SWR-037' from 'REQ-SWR-037' to 'TC-SWR-037';
+        dependency 'REQ-SWR-037:Verified by:TC-SWR-041' from 'REQ-SWR-037' to 'TC-SWR-041';
         requirement def <'REQ-SWR-038'> ReqSwr038 {
             doc /* The StructureWriter shall write a part usage marked as reference with the keywords ref part. */
             attribute '@Title' = "Reference part usages";
@@ -718,12 +718,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-038";
+            attribute 'Verified by' = "TC-SWR-042";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-038:Parent:REQ-WRT-009' from 'REQ-SWR-038' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-038:Verified by:TC-SWR-038' from 'REQ-SWR-038' to 'TC-SWR-038';
+        dependency 'REQ-SWR-038:Verified by:TC-SWR-042' from 'REQ-SWR-038' to 'TC-SWR-042';
         requirement def <'REQ-SWR-039'> ReqSwr039 {
             doc /* The StructureWriter shall write the keyword abstract before part def for an abstract part definition. */
             attribute '@Title' = "Abstract part definitions";
@@ -736,12 +736,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-039";
+            attribute 'Verified by' = "TC-SWR-043";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-039:Parent:REQ-WRT-009' from 'REQ-SWR-039' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-039:Verified by:TC-SWR-039' from 'REQ-SWR-039' to 'TC-SWR-039';
+        dependency 'REQ-SWR-039:Verified by:TC-SWR-043' from 'REQ-SWR-039' to 'TC-SWR-043';
         requirement def <'REQ-SWR-040'> ReqSwr040 {
             doc /* The StructureWriter shall write the general types of a part definition after its name as :> and the type names separated by commas. */
             attribute '@Title' = "General types";
@@ -754,12 +754,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-040";
+            attribute 'Verified by' = "TC-SWR-044";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-040:Parent:REQ-WRT-009' from 'REQ-SWR-040' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-040:Verified by:TC-SWR-040' from 'REQ-SWR-040' to 'TC-SWR-040';
+        dependency 'REQ-SWR-040:Verified by:TC-SWR-044' from 'REQ-SWR-040' to 'TC-SWR-044';
         requirement def <'REQ-SWR-041'> ReqSwr041 {
             doc /* The StructureWriter shall write the multiplicity of a part usage as [*], [n] or [lo..hi] directly after the type name. */
             attribute '@Title' = "Multiplicity";
@@ -772,12 +772,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-041";
+            attribute 'Verified by' = "TC-SWR-045";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-041:Parent:REQ-WRT-009' from 'REQ-SWR-041' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-041:Verified by:TC-SWR-041' from 'REQ-SWR-041' to 'TC-SWR-041';
+        dependency 'REQ-SWR-041:Verified by:TC-SWR-045' from 'REQ-SWR-041' to 'TC-SWR-045';
         requirement def <'REQ-SWR-042'> ReqSwr042 {
             doc /* The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its camel case name after the type. */
             attribute '@Title' = "Subsets";
@@ -790,12 +790,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-042";
+            attribute 'Verified by' = "TC-SWR-046";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-042:Parent:REQ-WRT-009' from 'REQ-SWR-042' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-042:Verified by:TC-SWR-042' from 'REQ-SWR-042' to 'TC-SWR-042';
+        dependency 'REQ-SWR-042:Verified by:TC-SWR-046' from 'REQ-SWR-042' to 'TC-SWR-046';
         requirement def <'REQ-SWR-043'> ReqSwr043 {
             doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its camel case name after the type. */
             attribute '@Title' = "Redefines";
@@ -808,12 +808,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-043";
+            attribute 'Verified by' = "TC-SWR-047";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 7 draft, 2026-11-29";
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
-        dependency 'REQ-SWR-043:Verified by:TC-SWR-043' from 'REQ-SWR-043' to 'TC-SWR-043';
+        dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';
         //| ## Assumptions
         //|
         //| none
@@ -857,12 +857,12 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-034 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-038 | Draft |
         //| | REQ-SWR-035 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-039 | Draft |
         //| | REQ-SWR-036 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-040 | Draft |
-        //| | REQ-SWR-037 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-037 | Draft |
-        //| | REQ-SWR-038 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-038 | Draft |
-        //| | REQ-SWR-039 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-039 | Draft |
-        //| | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-040 | Draft |
-        //| | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-041 | Draft |
-        //| | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-042 | Draft |
-        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-043 | Draft |
+        //| | REQ-SWR-037 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-041 | Draft |
+        //| | REQ-SWR-038 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-042 | Draft |
+        //| | REQ-SWR-039 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-043 | Draft |
+        //| | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
+        //| | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
+        //| | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
+        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |
     }
 }

@@ -497,7 +497,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-037
+- Verified by: TC-SWR-041
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -510,7 +510,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-038
+- Verified by: TC-SWR-042
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -523,7 +523,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-039
+- Verified by: TC-SWR-043
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -536,7 +536,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-040
+- Verified by: TC-SWR-044
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -549,7 +549,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-041
+- Verified by: TC-SWR-045
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -562,7 +562,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-042
+- Verified by: TC-SWR-046
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -575,7 +575,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-043
+- Verified by: TC-SWR-047
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
@@ -622,10 +622,10 @@ none
 | REQ-SWR-034 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-038 | Draft |
 | REQ-SWR-035 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-039 | Draft |
 | REQ-SWR-036 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-040 | Draft |
-| REQ-SWR-037 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-037 | Draft |
-| REQ-SWR-038 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-038 | Draft |
-| REQ-SWR-039 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-039 | Draft |
-| REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-040 | Draft |
-| REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-041 | Draft |
-| REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-042 | Draft |
-| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-043 | Draft |
+| REQ-SWR-037 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-041 | Draft |
+| REQ-SWR-038 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-042 | Draft |
+| REQ-SWR-039 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-043 | Draft |
+| REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
+| REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
+| REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
+| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |

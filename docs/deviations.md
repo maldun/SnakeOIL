@@ -1,6 +1,6 @@
 # Deviations of the Python dialect from the OMG SysML v2 examples
 
-Needed for OC-2 (every example construct is either expressible or on this list). Status: slice 6 (Snake, states). Owner: maldun.
+Needed for OC-2 (every example construct is either expressible or on this list). Status: slice 7 (corpus structure forms). Owner: maldun.
 
 | ID | Example text | What the language does instead | Why |
 |---|---|---|---|
@@ -14,3 +14,4 @@ Needed for OC-2 (every example construct is either expressible or on this list).
 | D-8 | `out onOffCmd = onOffCmdPort.onOffCmd;` inside `perform` | the keyword binding `perform(u.A, on_off_cmd=on_off_cmd_port.on_off_cmd)  # noqa: F821` | the port name is only annotated in the class body, so ruff reports F821; the comment is part of the form (owner decision 2026-11-27) |
 | D-9 | a part writes `perform` before a port it uses (`lightPort` after the perform) | the ports of a part are written before the perform statements that use them; the nested actions of an action are written before the flows that name them (the example writes the flows first; SysML allows that, Python does not: a name is defined before it is used, REQ-SRD-032); action classes come before the parts | a binding needs the port name defined first; the writer fixes the order of definitions anyway (REQ-SWR-028) |
 | D-10 | the methods of a state or a machine (`entry action`, `transition ... if cond`) take the subject as their first parameter | each such method carries `@staticmethod` below its decorator: `@transition(Idle, Running)` then `@staticmethod` then `def begin(g: SnakeGame) -> bool` | strict mypy rejects a method whose first parameter is not `self` ("self parameter missing for a non-static method"); `@staticmethod` is valid Python and passes mypy and ruff (spike in T-29, owner decision 2026-11-28) |
+| D-11 | the anonymous redefinition `part redefines cyl[4];` (training 05) and the order of `satisfy` inside a part | a redefinition is a member with a name: `small_cyl: Many[Cylinder, Literal[4]] = redefines(Engine.cyl)` is written `part smallCyl : Cylinder[4] redefines cyl;` (the same name as the redefined member also works, PRT-17) | a Python class member needs a name; decision of maldun 2026-11-28 (the minimal deviation list of OC-1) |
