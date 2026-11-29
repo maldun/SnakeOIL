@@ -284,3 +284,8 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - The container image installs the tools into /opt/venv and sets `DEV_MODE=local` so `./dev` inside the container runs the tools directly.
 
 Approved by: maldun, 2026-11-2
+## Amendment A-18 (proposed 2026-11-29): documentation by docstring (REQ-SYN-035, decision of maldun 2026-11-29)
+- Decision: the docstring of a module and of a part, attribute or port definition class is its documentation (`doc /* */`). All nine shipped examples have such docstrings, so the expected output of slices 1 to 7 changes.
+- Changed protected material: nine golden texts (`tests/helpers/golden/`: only `doc` blocks are added, checked: no line is removed), the hand-made models of `tests/helpers/mocks/if_002_structure_model.py`, `tests/helpers/mocks/thermostat_model.py` and the writer tests of slices 4 to 7, and the field lists of `test_if_002_slice4.py` and `test_if_002_slice7.py` (IF-002 v6 adds `doc` and `visibility`).
+- Staged by the agent in `specs/snakeoil/staging/slice8/amend/` (`make_goldens.py`, `golden/`, `patch_tests.py`, `install-docs-amendment.sh`). Waits for: approval of maldun and the installation by maldun (test requirement TR-SL8-006).
+- Not changed: unit type, action, state machine and requirement docstrings (REQ-SYN-035 covers module, part, attribute and port definition classes).
