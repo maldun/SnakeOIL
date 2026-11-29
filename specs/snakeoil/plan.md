@@ -413,6 +413,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 ## Tasks
 
 ### T-34: Names of the vocabulary for the structure forms
+- Done 2026-11-29. Spike result: all forms pass strict mypy and ruff: `Ref` and `Many` are type aliases (`type Ref[P] = P`, `type Many[P, *Bounds] = P`, so an annotation is the part type itself, as for `Conjugate`), `abstract` is an identity decorator, `subsets(str)` and `redefines(object)` return `Any`; a redefinition with a more special type and several part bases are accepted. The four corpus examples and the TC-LIB-025..029 checks (run from the staging copy) are green; the fast suite stays at 470 passed.
 - Implements: REQ-LIB-025 to REQ-LIB-028, the forms of REQ-SYN-023 to REQ-SYN-029
 - Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py
 - Notes: first a spike with strict mypy and ruff (the rest of TR-SL7-004): `Vehicle.eng` as the argument of `redefines`, a subclass that redefines a member with a more special type, `Many[T, Literal[4]]` with a value `= subsets("parts")`, several part bases. If one fails, stop and come back to maldun.

@@ -48,6 +48,39 @@ SysML writes `~LightPort`; a type checker rejects that in an annotation (REQ-LIB
 """
 
 
+type Ref[P] = P
+"""Annotation of a reference part: `driver: Ref[Person]` is `ref part driver : Person;` (REQ-LIB-025)."""
+
+type Many[P, *Bounds] = P
+"""Annotation of a part usage with a multiplicity (REQ-LIB-025).
+
+`Many[P]` is `[*]`, `Many[P, Literal[4]]` is `[4]`, `Many[P, Literal[4], Literal[6]]` is
+`[4..6]`; the bounds are `Literal` types because `Many[P, 4]` fails strict mypy.
+"""
+
+
+def abstract[C: type](cls: C) -> C:
+    """Mark a part class as abstract: `@abstract class Vehicle(Part)`. Returned unchanged (REQ-LIB-026)."""
+    return cls
+
+
+def subsets(member: str) -> Any:
+    """Value of a member that subsets another member of the same class: `eng: Engine = subsets("parts")`.
+
+    The name is a string because the member is no name in the class body. Never evaluated in
+    a translation; typed `Any` so that it fits every annotation (REQ-LIB-027).
+    """
+    return None
+
+
+def redefines(member: object) -> Any:
+    """Value of a member that redefines a member of a general type: `= redefines(Vehicle.eng)`.
+
+    Never evaluated in a translation; typed `Any` so that it fits every annotation (REQ-LIB-027).
+    """
+    return None
+
+
 class Interface:
     """What `connect` returns: the interface between two ports (REQ-LIB-016)."""
 
@@ -185,11 +218,14 @@ __all__ = [
     "Flow",
     "In",
     "Interface",
+    "Many",
     "Out",
     "Param",
     "Part",
     "Port",
     "PortDef",
+    "Ref",
+    "abstract",
     "always",
     "attribute",
     "connect",
@@ -197,5 +233,7 @@ __all__ = [
     "implies",
     "perform",
     "port",
+    "redefines",
     "requirement",
+    "subsets",
 ]
