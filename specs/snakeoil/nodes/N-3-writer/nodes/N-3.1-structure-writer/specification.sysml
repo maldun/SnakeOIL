@@ -32,6 +32,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
         //| | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
         //| | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
+        //| | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053 |
         //|
         //| ## Requirements
         //|
@@ -814,6 +815,186 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';
+        requirement def <'REQ-SWR-044'> ReqSwr044 {
+            doc /* The StructureWriter shall write the imports of the model after the standard import, in source order, as `private import <Package>::<Name>;`. */
+            attribute '@Title' = "Imports";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private import ISQ::TorqueValue;`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-048";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-044:Parent:REQ-WRT-010' from 'REQ-SWR-044' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-044:Verified by:TC-SWR-048' from 'REQ-SWR-044' to 'TC-SWR-048';
+        requirement def <'REQ-SWR-045'> ReqSwr045 {
+            doc /* The StructureWriter shall write the keyword public before an import that was made public. */
+            attribute '@Title' = "Public import";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `public import ISQ::TorqueValue;`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-049";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-045:Parent:REQ-WRT-010' from 'REQ-SWR-045' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-045:Verified by:TC-SWR-049' from 'REQ-SWR-045' to 'TC-SWR-049';
+        requirement def <'REQ-SWR-046'> ReqSwr046 {
+            doc /* The StructureWriter shall write the keyword private or public before part def, attribute def or port def of a marked definition, and none for an unmarked one. */
+            attribute '@Title' = "Visibility keyword";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private part def Automobile { }`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-050";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-046:Parent:REQ-WRT-010' from 'REQ-SWR-046' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-046:Verified by:TC-SWR-050' from 'REQ-SWR-046' to 'TC-SWR-050';
+        requirement def <'REQ-SWR-047'> ReqSwr047 {
+            doc /* The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target. */
+            attribute '@Title' = "Alias";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Torque for ISQ::TorqueValue;`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-051";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-047:Parent:REQ-WRT-010' from 'REQ-SWR-047' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-047:Verified by:TC-SWR-051' from 'REQ-SWR-047' to 'TC-SWR-051';
+        requirement def <'REQ-SWR-048'> ReqSwr048 {
+            doc /* The StructureWriter shall write an alias with documentation or comments with a body that holds them, and an alias without them with a semicolon. */
+            attribute '@Title' = "Alias body";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Car for Automobile { doc /* ... */ }`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-052";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-048:Parent:REQ-WRT-010' from 'REQ-SWR-048' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-048:Verified by:TC-SWR-052' from 'REQ-SWR-048' to 'TC-SWR-052';
+        requirement def <'REQ-SWR-049'> ReqSwr049 {
+            doc /* The StructureWriter shall write the documentation of a package or definition as a doc block in the form of REQ-RQW-012, REQ-RQW-014 and REQ-RQW-015, as its first element. */
+            attribute '@Title' = "Documentation block";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One line is `doc /* text */`; several lines get one asterisk each.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-053";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-049:Parent:REQ-WRT-010' from 'REQ-SWR-049' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-049:Verified by:TC-SWR-053' from 'REQ-SWR-049' to 'TC-SWR-053';
+        requirement def <'REQ-SWR-050'> ReqSwr050 {
+            doc /* The StructureWriter shall write a named comment as `comment <Name> /* text *\/` and a comment about an element as `comment about <Name> /* text *\/`. */
+            attribute '@Title' = "Comments";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `comment about Automobile /* ... */`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-054";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-050:Parent:REQ-WRT-010' from 'REQ-SWR-050' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-050:Verified by:TC-SWR-054' from 'REQ-SWR-050' to 'TC-SWR-054';
+        requirement def <'REQ-SWR-051'> ReqSwr051 {
+            doc /* The StructureWriter shall write the type of an attribute that is a library member with its qualified name. */
+            attribute '@Title' = "Qualified library type";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute torque : ISQ::TorqueValue;`.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-055";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-051:Parent:REQ-WRT-010' from 'REQ-SWR-051' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-051:Verified by:TC-SWR-055' from 'REQ-SWR-051' to 'TC-SWR-055';
+        requirement def <'REQ-SWR-052'> ReqSwr052 {
+            doc /* If two aliases, or an alias and a definition, get the same name in SysML, then the StructureWriter shall report an error with both names. */
+            attribute '@Title' = "Alias name collision";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same rule as REQ-SWR-036 for state machines.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-056";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-052:Parent:REQ-WRT-010' from 'REQ-SWR-052' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-052:Verified by:TC-SWR-056' from 'REQ-SWR-052' to 'TC-SWR-056';
+        requirement def <'REQ-SWR-053'> ReqSwr053 {
+            doc /* The StructureWriter shall write the package in the order: documentation, imports, the definitions as before, aliases, comments. */
+            attribute '@Title' = "Order of a package";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A fixed order keeps the output stable.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-057";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SWR-053:Parent:REQ-WRT-010' from 'REQ-SWR-053' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-053:Verified by:TC-SWR-057' from 'REQ-SWR-053' to 'TC-SWR-057';
         //| ## Assumptions
         //|
         //| none
@@ -864,5 +1045,15 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
         //| | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
         //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |
+        //| | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
+        //| | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
+        //| | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
+        //| | REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051 | Draft |
+        //| | REQ-SWR-048 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-052 | Draft |
+        //| | REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053 | Draft |
+        //| | REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054 | Draft |
+        //| | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
+        //| | REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
+        //| | REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |
     }
 }

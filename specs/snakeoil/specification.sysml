@@ -31,13 +31,15 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
         //| | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
         //| | 14 | Structure forms (corpus) | Attribute members, reference parts, abstract, specialization, multiplicity, subsetting and redefinition forms (corpus, slice 7) | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 |
         //| | 15 | Structure translation (corpus) | Those forms become SysML (corpus, slice 7) | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 |
+        //| | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
+        //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //|
         //| ## Requirements
         //|
@@ -1657,6 +1659,308 @@ package Spec_snakeoil {
         }
         dependency 'REQ-REF-007:Parent:FR-10' from 'REQ-REF-007' to 'FR-10';
         dependency 'REQ-REF-007:Verified by:TC-REF-007' from 'REQ-REF-007' to 'TC-REF-007';
+        requirement def <'REQ-SYN-030'> ReqSyn030 {
+            doc /* The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member. */
+            attribute '@Title' = "Library import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-071";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-030:Parent:FR-10' from 'REQ-SYN-030' to 'FR-10';
+        dependency 'REQ-SYN-030:Parent:HR-001' from 'REQ-SYN-030' to 'HR-001';
+        dependency 'REQ-SYN-030:Verified by:TC-SRD-071' from 'REQ-SYN-030' to 'TC-SRD-071';
+        requirement def <'REQ-SYN-031'> ReqSyn031 {
+            doc /* The SnakeOILSystem shall accept `import snakeoil.lib.<module> as <alias>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
+            attribute '@Title' = "Library module alias and qualified name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `import snakeoil.lib.isq as isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-072, TC-SRD-073";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-031:Parent:FR-10' from 'REQ-SYN-031' to 'FR-10';
+        dependency 'REQ-SYN-031:Parent:HR-001' from 'REQ-SYN-031' to 'HR-001';
+        dependency 'REQ-SYN-031:Verified by:TC-SRD-072' from 'REQ-SYN-031' to 'TC-SRD-072';
+        dependency 'REQ-SYN-031:Verified by:TC-SRD-073' from 'REQ-SYN-031' to 'TC-SRD-073';
+        requirement def <'REQ-SYN-032'> ReqSyn032 {
+            doc /* The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import. */
+            attribute '@Title' = "Public import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-075";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-032:Parent:FR-10' from 'REQ-SYN-032' to 'FR-10';
+        dependency 'REQ-SYN-032:Parent:HR-001' from 'REQ-SYN-032' to 'HR-001';
+        dependency 'REQ-SYN-032:Verified by:TC-SRD-075' from 'REQ-SYN-032' to 'TC-SRD-075';
+        requirement def <'REQ-SYN-033'> ReqSyn033 {
+            doc /* The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility. */
+            attribute '@Title' = "Visibility of a definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-076, TC-SRD-077";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-033:Parent:FR-10' from 'REQ-SYN-033' to 'FR-10';
+        dependency 'REQ-SYN-033:Parent:HR-001' from 'REQ-SYN-033' to 'HR-001';
+        dependency 'REQ-SYN-033:Verified by:TC-SRD-076' from 'REQ-SYN-033' to 'TC-SRD-076';
+        dependency 'REQ-SYN-033:Verified by:TC-SRD-077' from 'REQ-SYN-033' to 'TC-SRD-077';
+        requirement def <'REQ-SYN-034'> ReqSyn034 {
+            doc /* The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias. */
+            attribute '@Title' = "Alias form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-078, TC-SRD-079";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-034:Parent:FR-10' from 'REQ-SYN-034' to 'FR-10';
+        dependency 'REQ-SYN-034:Parent:HR-001' from 'REQ-SYN-034' to 'HR-001';
+        dependency 'REQ-SYN-034:Verified by:TC-SRD-078' from 'REQ-SYN-034' to 'TC-SRD-078';
+        dependency 'REQ-SYN-034:Verified by:TC-SRD-079' from 'REQ-SYN-034' to 'TC-SRD-079';
+        requirement def <'REQ-SYN-035'> ReqSyn035 {
+            doc /* The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition. */
+            attribute '@Title' = "Documentation by docstring";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-081";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-035:Parent:FR-10' from 'REQ-SYN-035' to 'FR-10';
+        dependency 'REQ-SYN-035:Parent:HR-001' from 'REQ-SYN-035' to 'HR-001';
+        dependency 'REQ-SYN-035:Verified by:TC-SRD-081' from 'REQ-SYN-035' to 'TC-SRD-081';
+        requirement def <'REQ-SYN-036'> ReqSyn036 {
+            doc /* The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package. */
+            attribute '@Title' = "Comment forms";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-082, TC-SRD-083";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-036:Parent:FR-10' from 'REQ-SYN-036' to 'FR-10';
+        dependency 'REQ-SYN-036:Parent:HR-001' from 'REQ-SYN-036' to 'HR-001';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-082' from 'REQ-SYN-036' to 'TC-SRD-082';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-083' from 'REQ-SYN-036' to 'TC-SRD-083';
+        requirement def <'REQ-SYN-037'> ReqSyn037 {
+            doc /* The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias. */
+            attribute '@Title' = "Documentation and comment of an alias";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc(\"Documentation of the alias.\", about=Car)`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-084, TC-SRD-085";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-SYN-037:Parent:FR-10' from 'REQ-SYN-037' to 'FR-10';
+        dependency 'REQ-SYN-037:Parent:HR-001' from 'REQ-SYN-037' to 'HR-001';
+        dependency 'REQ-SYN-037:Verified by:TC-SRD-084' from 'REQ-SYN-037' to 'TC-SRD-084';
+        dependency 'REQ-SYN-037:Verified by:TC-SRD-085' from 'REQ-SYN-037' to 'TC-SRD-085';
+        requirement def <'REQ-STR-028'> ReqStr028 {
+            doc /* The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility. */
+            attribute '@Title' = "Imports translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-048, TC-SWR-049";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-028:Parent:FR-10' from 'REQ-STR-028' to 'FR-10';
+        dependency 'REQ-STR-028:Verified by:TC-SWR-048' from 'REQ-STR-028' to 'TC-SWR-048';
+        dependency 'REQ-STR-028:Verified by:TC-SWR-049' from 'REQ-STR-028' to 'TC-SWR-049';
+        requirement def <'REQ-STR-029'> ReqStr029 {
+            doc /* The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition. */
+            attribute '@Title' = "Visibility translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private part def Automobile { }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-050";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-029:Parent:FR-10' from 'REQ-STR-029' to 'FR-10';
+        dependency 'REQ-STR-029:Verified by:TC-SWR-050' from 'REQ-STR-029' to 'TC-SWR-050';
+        requirement def <'REQ-STR-030'> ReqStr030 {
+            doc /* The SnakeOILSystem shall write an alias of the model as a SysML alias. */
+            attribute '@Title' = "Alias translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-051";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-030:Parent:FR-10' from 'REQ-STR-030' to 'FR-10';
+        dependency 'REQ-STR-030:Verified by:TC-SWR-051' from 'REQ-STR-030' to 'TC-SWR-051';
+        requirement def <'REQ-STR-031'> ReqStr031 {
+            doc /* The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it. */
+            attribute '@Title' = "Documentation translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-053";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-031:Parent:FR-10' from 'REQ-STR-031' to 'FR-10';
+        dependency 'REQ-STR-031:Verified by:TC-SWR-053' from 'REQ-STR-031' to 'TC-SWR-053';
+        requirement def <'REQ-STR-032'> ReqStr032 {
+            doc /* The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element. */
+            attribute '@Title' = "Comment translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-054";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-032:Parent:FR-10' from 'REQ-STR-032' to 'FR-10';
+        dependency 'REQ-STR-032:Verified by:TC-SWR-054' from 'REQ-STR-032' to 'TC-SWR-054';
+        requirement def <'REQ-STR-033'> ReqStr033 {
+            doc /* The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias. */
+            attribute '@Title' = "Alias body translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Car for Automobile { doc /* ... */ }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-052";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-033:Parent:FR-10' from 'REQ-STR-033' to 'FR-10';
+        dependency 'REQ-STR-033:Verified by:TC-SWR-052' from 'REQ-STR-033' to 'TC-SWR-052';
+        requirement def <'REQ-STR-034'> ReqStr034 {
+            doc /* The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name. */
+            attribute '@Title' = "Qualified library type translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute torque : ISQ::TorqueValue;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-055";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-STR-034:Parent:FR-10' from 'REQ-STR-034' to 'FR-10';
+        dependency 'REQ-STR-034:Verified by:TC-SWR-055' from 'REQ-STR-034' to 'TC-SWR-055';
+        requirement def <'REQ-REF-008'> ReqRef008 {
+            doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation. */
+            attribute '@Title' = "Package examples acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-008";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-REF-008:Parent:FR-10' from 'REQ-REF-008' to 'FR-10';
+        dependency 'REQ-REF-008:Verified by:TC-REF-008' from 'REQ-REF-008' to 'TC-REF-008';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -1755,6 +2059,22 @@ package Spec_snakeoil {
         //| | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-046 | Draft |
         //| | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-047 | Draft |
         //| | REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
+        //| | REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071 | Draft |
+        //| | REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-072, TC-SRD-073 | Draft |
+        //| | REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075 | Draft |
+        //| | REQ-SYN-033 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-076, TC-SRD-077 | Draft |
+        //| | REQ-SYN-034 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-078, TC-SRD-079 | Draft |
+        //| | REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-081 | Draft |
+        //| | REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083 | Draft |
+        //| | REQ-SYN-037 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-084, TC-SRD-085 | Draft |
+        //| | REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049 | Draft |
+        //| | REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050 | Draft |
+        //| | REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051 | Draft |
+        //| | REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053 | Draft |
+        //| | REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054 | Draft |
+        //| | REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052 | Draft |
+        //| | REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055 | Draft |
+        //| | REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -1781,13 +2101,13 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003 |
         //| | 7 | Golden file | – | TR-SL2-004 |
-        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004 |
+        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004 |
         //| | 9 | Contracts | – | TR-SL2-006 |
         //| | 10 | Smoke | – | TR-SL2-007 |
-        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001 |
+        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
         //|
         //|
@@ -2813,7 +3133,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-SL6-005:Applies to:TC-LIB-022' from 'TR-SL6-005' to 'TC-LIB-022';
         dependency 'TR-SL6-005:Applies to:TC-SRD-047' from 'TR-SL6-005' to 'TC-SRD-047';
@@ -2836,6 +3155,131 @@ package Spec_snakeoil {
         dependency 'TR-SL6-005:Applies to:TC-SWR-038' from 'TR-SL6-005' to 'TC-SWR-038';
         dependency 'TR-SL6-005:Applies to:TC-SWR-039' from 'TR-SL6-005' to 'TC-SWR-039';
         dependency 'TR-SL6-005:Requirement:REQ-SRD-047' from 'TR-SL6-005' to 'REQ-SRD-047';
+        requirement def <'TR-SL7-001'> TrSl7001 {
+            doc /* The four examples `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` shall hold every structure form of REQ-SYN-023 to REQ-SYN-029 and the same elements as OMG training lessons 02 to 05, with the deviations of `docs/deviations.md` (the named redefinition instead of the anonymous one, D-11) as the only differences, and no other construct. */
+            attribute '@Title' = "Corpus examples are faithful stand-ins credibility";
+            attribute 'Applies to' = "TC-LIB-029, TC-RDR-014, TC-WRT-009, TC-TRN-007, SMOKE-TRN-005, TC-REF-007";
+            attribute 'Requirement' = "REQ-REF-007";
+            attribute 'Group' = "Stand-in fidelity";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The examples are the acceptance examples of slice 7 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden texts are the target forms accepted by the real pilot (PRT-13 to PRT-17, release 2026-09.1).";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "review of the examples against the OMG files in `third_party/omg-examples/` at the plan gate";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL7-001:Applies to:TC-LIB-029' from 'TR-SL7-001' to 'TC-LIB-029';
+        dependency 'TR-SL7-001:Applies to:TC-RDR-014' from 'TR-SL7-001' to 'TC-RDR-014';
+        dependency 'TR-SL7-001:Applies to:TC-WRT-009' from 'TR-SL7-001' to 'TC-WRT-009';
+        dependency 'TR-SL7-001:Applies to:TC-TRN-007' from 'TR-SL7-001' to 'TC-TRN-007';
+        dependency 'TR-SL7-001:Applies to:SMOKE-TRN-005' from 'TR-SL7-001' to 'SMOKE-TRN-005';
+        dependency 'TR-SL7-001:Applies to:TC-REF-007' from 'TR-SL7-001' to 'TC-REF-007';
+        dependency 'TR-SL7-001:Requirement:REQ-REF-007' from 'TR-SL7-001' to 'REQ-REF-007';
+        requirement def <'TR-SL7-002'> TrSl7002 {
+            doc /* The model sources of the structure form reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
+            attribute '@Title' = "Located structure form sources credibility";
+            attribute 'Applies to' = "TC-SRD-059, TC-SRD-060, TC-SRD-061, TC-SRD-062, TC-SRD-063, TC-SRD-064, TC-SRD-065, TC-SRD-066, TC-SRD-067, TC-SRD-068, TC-SRD-069, TC-SRD-070, TC-RDR-014";
+            attribute 'Requirement' = "REQ-SRD-059";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The line numbers are the contract of IF-002 v5; reading them from the reader's own output would prove nothing (same as TR-SL5-004 and TR-SL6-002).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL7-002:Applies to:TC-SRD-059' from 'TR-SL7-002' to 'TC-SRD-059';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-060' from 'TR-SL7-002' to 'TC-SRD-060';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-061' from 'TR-SL7-002' to 'TC-SRD-061';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-062' from 'TR-SL7-002' to 'TC-SRD-062';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-063' from 'TR-SL7-002' to 'TC-SRD-063';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-064' from 'TR-SL7-002' to 'TC-SRD-064';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-065' from 'TR-SL7-002' to 'TC-SRD-065';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-066' from 'TR-SL7-002' to 'TC-SRD-066';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-067' from 'TR-SL7-002' to 'TC-SRD-067';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-068' from 'TR-SL7-002' to 'TC-SRD-068';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-069' from 'TR-SL7-002' to 'TC-SRD-069';
+        dependency 'TR-SL7-002:Applies to:TC-SRD-070' from 'TR-SL7-002' to 'TC-SRD-070';
+        dependency 'TR-SL7-002:Applies to:TC-RDR-014' from 'TR-SL7-002' to 'TC-RDR-014';
+        dependency 'TR-SL7-002:Requirement:REQ-SRD-059' from 'TR-SL7-002' to 'REQ-SRD-059';
+        requirement def <'TR-SL7-003'> TrSl7003 {
+            doc /* The expected SysML lines of the structure form writer checks shall be asserted as exact strings, including indentation, the order of keywords (`ref part`, `abstract part def`, `:>`, the multiplicity directly after the type, then `subsets` or `redefines`) and the separators. */
+            attribute '@Title' = "Exact structure form text credibility";
+            attribute 'Applies to' = "TC-SWR-041, TC-SWR-042, TC-SWR-043, TC-SWR-044, TC-SWR-045, TC-SWR-046, TC-SWR-047, TC-TRN-007";
+            attribute 'Requirement' = "REQ-SWR-037";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text is the product; any difference matters (same as TR-SL2-003, TR-SL5-005 and TR-SL6-003). The golden texts of the whole examples are covered by TR-SL7-001.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL7-003:Applies to:TC-SWR-041' from 'TR-SL7-003' to 'TC-SWR-041';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-042' from 'TR-SL7-003' to 'TC-SWR-042';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-043' from 'TR-SL7-003' to 'TC-SWR-043';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-044' from 'TR-SL7-003' to 'TC-SWR-044';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-045' from 'TR-SL7-003' to 'TC-SWR-045';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-046' from 'TR-SL7-003' to 'TC-SWR-046';
+        dependency 'TR-SL7-003:Applies to:TC-SWR-047' from 'TR-SL7-003' to 'TC-SWR-047';
+        dependency 'TR-SL7-003:Applies to:TC-TRN-007' from 'TR-SL7-003' to 'TC-TRN-007';
+        dependency 'TR-SL7-003:Requirement:REQ-SWR-037' from 'TR-SL7-003' to 'REQ-SWR-037';
+        requirement def <'TR-SL7-004'> TrSl7004 {
+            doc /* The type checks of the structure forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project. */
+            attribute '@Title' = "Structure form type check credibility";
+            attribute 'Applies to' = "TC-LIB-025, TC-LIB-026, TC-LIB-027, TC-LIB-028, TC-LIB-029";
+            attribute 'Requirement' = "REQ-LIB-028";
+            attribute 'Group' = "Type check";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models must pass the checkers people use (FR-1, OC-2). The forms to watch are the literal bounds of Many, the string argument of subsets, the argument `Vehicle.eng` of redefines, a redefinition with a more special type and several part bases; the spike of 2026-11-28 settled the first two, T-34 settles the rest.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL7-004:Applies to:TC-LIB-025' from 'TR-SL7-004' to 'TC-LIB-025';
+        dependency 'TR-SL7-004:Applies to:TC-LIB-026' from 'TR-SL7-004' to 'TC-LIB-026';
+        dependency 'TR-SL7-004:Applies to:TC-LIB-027' from 'TR-SL7-004' to 'TC-LIB-027';
+        dependency 'TR-SL7-004:Applies to:TC-LIB-028' from 'TR-SL7-004' to 'TC-LIB-028';
+        dependency 'TR-SL7-004:Applies to:TC-LIB-029' from 'TR-SL7-004' to 'TC-LIB-029';
+        dependency 'TR-SL7-004:Requirement:REQ-LIB-028' from 'TR-SL7-004' to 'REQ-LIB-028';
+        requirement def <'TR-SL7-005'> TrSl7005 {
+            doc /* The unit checks of slice 7 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "Slice 7 isolation credibility";
+            attribute 'Applies to' = "TC-LIB-025, TC-LIB-026, TC-LIB-027, TC-SRD-059, TC-SRD-060, TC-SRD-061, TC-SRD-062, TC-SRD-063, TC-SRD-064, TC-SRD-065, TC-SRD-066, TC-SRD-067, TC-SRD-068, TC-SRD-069, TC-SRD-070, TC-SWR-041, TC-SWR-042, TC-SWR-043, TC-SWR-044, TC-SWR-045, TC-SWR-046, TC-SWR-047";
+            attribute 'Requirement' = "REQ-SRD-059";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL7-005:Applies to:TC-LIB-025' from 'TR-SL7-005' to 'TC-LIB-025';
+        dependency 'TR-SL7-005:Applies to:TC-LIB-026' from 'TR-SL7-005' to 'TC-LIB-026';
+        dependency 'TR-SL7-005:Applies to:TC-LIB-027' from 'TR-SL7-005' to 'TC-LIB-027';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-059' from 'TR-SL7-005' to 'TC-SRD-059';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-060' from 'TR-SL7-005' to 'TC-SRD-060';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-061' from 'TR-SL7-005' to 'TC-SRD-061';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-062' from 'TR-SL7-005' to 'TC-SRD-062';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-063' from 'TR-SL7-005' to 'TC-SRD-063';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-064' from 'TR-SL7-005' to 'TC-SRD-064';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-065' from 'TR-SL7-005' to 'TC-SRD-065';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-066' from 'TR-SL7-005' to 'TC-SRD-066';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-067' from 'TR-SL7-005' to 'TC-SRD-067';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-068' from 'TR-SL7-005' to 'TC-SRD-068';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-069' from 'TR-SL7-005' to 'TC-SRD-069';
+        dependency 'TR-SL7-005:Applies to:TC-SRD-070' from 'TR-SL7-005' to 'TC-SRD-070';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-041' from 'TR-SL7-005' to 'TC-SWR-041';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-042' from 'TR-SL7-005' to 'TC-SWR-042';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-043' from 'TR-SL7-005' to 'TC-SWR-043';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-044' from 'TR-SL7-005' to 'TC-SWR-044';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-045' from 'TR-SL7-005' to 'TC-SWR-045';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-046' from 'TR-SL7-005' to 'TC-SWR-046';
+        dependency 'TR-SL7-005:Applies to:TC-SWR-047' from 'TR-SL7-005' to 'TC-SWR-047';
+        dependency 'TR-SL7-005:Requirement:REQ-SRD-059' from 'TR-SL7-005' to 'REQ-SRD-059';
     }
     // file: test-spec.md
     package test_spec {

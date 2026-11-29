@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
 
 ## Requirements
@@ -220,6 +220,19 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-RDR-015 – Package forms in the model
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall hand imports, visibilities, aliases, documentation and comments to the Writer in the structure model.
+- Rationale: IF-002 is extended to v6 by the slice 8 plan (planned before implementation); the additions keep the old fields. The contract file is protected and staged for the owner.
+- Parent: REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-015
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -243,3 +256,4 @@ none
 | REQ-RDR-012 | high | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 | Reader | – | – | TC-RDR-012 | Draft |
 | REQ-RDR-013 | high | REQ-SYN-006, REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | Reader | – | – | TC-RDR-013 | Draft |
 | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
+| REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |

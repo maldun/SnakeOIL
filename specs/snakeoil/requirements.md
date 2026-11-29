@@ -15,13 +15,15 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
 | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
 | 14 | Structure forms (corpus) | Attribute members, reference parts, abstract, specialization, multiplicity, subsetting and redefinition forms (corpus, slice 7) | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 |
 | 15 | Structure translation (corpus) | Those forms become SysML (corpus, slice 7) | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 |
+| 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
+| 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 
 ## Requirements
 
@@ -1159,6 +1161,214 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-SYN-030 – Library import
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member.
+- Rationale: Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-071
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-031 – Library module alias and qualified name
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept `import snakeoil.lib.<module> as <alias>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member.
+- Rationale: Example: `import snakeoil.lib.isq as isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-072, TC-SRD-073
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-032 – Public import
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import.
+- Rationale: Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-075
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-033 – Visibility of a definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility.
+- Rationale: Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-076, TC-SRD-077
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-034 – Alias form
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias.
+- Rationale: Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-078, TC-SRD-079
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-035 – Documentation by docstring
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition.
+- Rationale: Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-081
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-036 – Comment forms
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package.
+- Rationale: Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-082, TC-SRD-083
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SYN-037 – Documentation and comment of an alias
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias.
+- Rationale: Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc("Documentation of the alias.", about=Car)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-084, TC-SRD-085
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-028 – Imports translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility.
+- Rationale: Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-048, TC-SWR-049
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-029 – Visibility translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition.
+- Rationale: Example: `private part def Automobile { }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-050
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-030 – Alias translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write an alias of the model as a SysML alias.
+- Rationale: Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-051
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-031 – Documentation translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it.
+- Rationale: The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-053
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-032 – Comment translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element.
+- Rationale: Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-054
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-033 – Alias body translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias.
+- Rationale: Example: `alias Car for Automobile { doc /* ... */ }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-052
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-STR-034 – Qualified library type translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name.
+- Rationale: Example: `attribute torque : ISQ::TorqueValue;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-055
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-REF-008 – Package examples acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-008
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1255,6 +1465,22 @@
 | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-046 | Draft |
 | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-047 | Draft |
 | REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
+| REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071 | Draft |
+| REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-072, TC-SRD-073 | Draft |
+| REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075 | Draft |
+| REQ-SYN-033 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-076, TC-SRD-077 | Draft |
+| REQ-SYN-034 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-078, TC-SRD-079 | Draft |
+| REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-081 | Draft |
+| REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083 | Draft |
+| REQ-SYN-037 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-084, TC-SRD-085 | Draft |
+| REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049 | Draft |
+| REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050 | Draft |
+| REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051 | Draft |
+| REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053 | Draft |
+| REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054 | Draft |
+| REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052 | Draft |
+| REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055 | Draft |
+| REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

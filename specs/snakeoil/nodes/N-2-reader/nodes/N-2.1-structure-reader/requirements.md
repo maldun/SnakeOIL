@@ -15,6 +15,8 @@
 | 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
 | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
 | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
+| 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084 |
+| 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085 |
 
 ## Requirements
 
@@ -863,6 +865,201 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-SRD-071 – Library import reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `from snakeoil.lib.<module> import <name>` as an import of the library member with the SysML name of the module.
+- Rationale: Table: isq is ISQ, scalar_values is ScalarValues. The import is private.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-071
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-072 – Unknown library module
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If a model imports a module of snakeoil.lib that has no entry in the table, then the StructureReader shall report an error with the module and the line.
+- Rationale: Example: `from snakeoil.lib.mass import Kilogram`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-072
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-073 – Module alias and qualified name
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `import snakeoil.lib.<module> as <alias>` and the name `<alias>.<name>` as the qualified SysML name of a library member.
+- Rationale: Example: `isq.TorqueValue` is `ISQ::TorqueValue`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-073
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-074 – Unknown module alias
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If `<alias>.<name>` names a module alias that was not imported from snakeoil.lib, then the StructureReader shall report an error with the name and the line.
+- Rationale: Example: `x: attribute[unknown.Mass]`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-074
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-075 – Public import reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `public_import(<name>)` as the public form of the import of that name.
+- Rationale: Example: `from snakeoil.lib.isq import TorqueValue` followed by `public_import(TorqueValue)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-075
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-076 – Visibility reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read the decorators private and public on a part, attribute or port definition class as its visibility.
+- Rationale: A class without the decorator has none.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-076
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-077 – Misused visibility mark
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If private or public is given arguments, or marks a class that is no part, attribute or port definition, or if `public_import` names no import, then the StructureReader shall report an error with the line.
+- Rationale: Same rule as REQ-SRD-061 for abstract.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-077
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-078 – Alias reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read a module-level assignment `<new> = <name>` of a definition name or a library name as an alias of that name.
+- Rationale: Example: `Car = Automobile`, `Torque = isq.TorqueValue`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-078
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-079 – Bad alias
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If the target of an alias is no definition of the model and no library member, or its name is taken, then the StructureReader shall report an error with the line.
+- Rationale: Example: `Car = Unknown`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-079
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-080 – Docstring reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read the docstring of the module and of a part, attribute or port definition class as its documentation, with the indentation of the source removed.
+- Rationale: A docstring of only blank lines is no documentation, as for requirements (A-07).
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-080
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-081 – Order of documentation lines
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall keep the lines of a documentation text in their order.
+- Rationale: Example: a docstring of two lines gives two lines.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-081
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-082 – Comment reading
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `comment("text")` and `<name> = comment("text")` at module level as a comment, named by the variable if there is one.
+- Rationale: Example: `Comment1 = comment("A named comment.")`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-082
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-083 – Comment about an element
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `comment("text", about=<name>)` as a comment about the definition or alias of that name.
+- Rationale: Example: `comment("About.", about=Automobile)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-083
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-084 – Documentation of an alias
+- Level: low   Subject: StructureReader
+- Group: Package form reading
+- Text: The StructureReader shall read `doc("text", about=<alias>)` as the documentation of that alias.
+- Rationale: Example: `doc("Documentation of the alias.", about=Car)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-084
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SRD-085 – Bad comment or doc
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If the text of comment or doc is no string literal, or `about` names nothing in the model, or doc is not about an alias, then the StructureReader shall report an error with the line.
+- Rationale: Example: `comment(5)`, `doc("t", about=Automobile)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-085
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -935,3 +1132,18 @@ none
 | REQ-SRD-068 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-068 | Draft |
 | REQ-SRD-069 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-069 | Draft |
 | REQ-SRD-070 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-070 | Draft |
+| REQ-SRD-071 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-071 | Draft |
+| REQ-SRD-072 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-072 | Draft |
+| REQ-SRD-073 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-073 | Draft |
+| REQ-SRD-074 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-074 | Draft |
+| REQ-SRD-075 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-075 | Draft |
+| REQ-SRD-076 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-076 | Draft |
+| REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077 | Draft |
+| REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078 | Draft |
+| REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079 | Draft |
+| REQ-SRD-080 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-080 | Draft |
+| REQ-SRD-081 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-081 | Draft |
+| REQ-SRD-082 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-082 | Draft |
+| REQ-SRD-083 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-083 | Draft |
+| REQ-SRD-084 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-084 | Draft |
+| REQ-SRD-085 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-085 | Draft |

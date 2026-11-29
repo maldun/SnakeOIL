@@ -28,6 +28,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
         //| | 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
         //| | 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
+        //| | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
         //|
         //| ## Requirements
         //|
@@ -559,6 +560,81 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-029:Parent:REQ-SYN-003' from 'REQ-LIB-029' to 'REQ-SYN-003';
         dependency 'REQ-LIB-029:Verified by:TC-LIB-029' from 'REQ-LIB-029' to 'TC-LIB-029';
+        requirement def <'REQ-LIB-030'> ReqLib030 {
+            doc /* The LanguageLib shall provide the modules snakeoil.lib.isq and snakeoil.lib.scalar_values with the library members the corpus examples use. */
+            attribute '@Title' = "Library modules";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Package vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Only names an example needs (TorqueValue in isq); more are added when an example needs them. Typed, so that mypy checks every name.";
+            attribute 'Parent' = "REQ-SYN-030, REQ-SYN-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-030";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-LIB-030:Parent:REQ-SYN-030' from 'REQ-LIB-030' to 'REQ-SYN-030';
+        dependency 'REQ-LIB-030:Parent:REQ-SYN-031' from 'REQ-LIB-030' to 'REQ-SYN-031';
+        dependency 'REQ-LIB-030:Verified by:TC-LIB-030' from 'REQ-LIB-030' to 'TC-LIB-030';
+        requirement def <'REQ-LIB-031'> ReqLib031 {
+            doc /* The LanguageLib shall provide the class decorators private and public, which return the class unchanged. */
+            attribute '@Title' = "Visibility decorators";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Package vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `@private class Automobile(Part)`.";
+            attribute 'Parent' = "REQ-SYN-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-031";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-LIB-031:Parent:REQ-SYN-033' from 'REQ-LIB-031' to 'REQ-SYN-033';
+        dependency 'REQ-LIB-031:Verified by:TC-LIB-031' from 'REQ-LIB-031' to 'TC-LIB-031';
+        requirement def <'REQ-LIB-032'> ReqLib032 {
+            doc /* The LanguageLib shall provide the functions comment, doc and public_import, which do nothing when called. */
+            attribute '@Title' = "Comment, doc and public_import";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Package vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `comment(\"text\", about=Car)`. The reader looks at the syntax only; the arguments are never evaluated in a translation.";
+            attribute 'Parent' = "REQ-SYN-032, REQ-SYN-036, REQ-SYN-037";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-032";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-LIB-032:Parent:REQ-SYN-032' from 'REQ-LIB-032' to 'REQ-SYN-032';
+        dependency 'REQ-LIB-032:Parent:REQ-SYN-036' from 'REQ-LIB-032' to 'REQ-SYN-036';
+        dependency 'REQ-LIB-032:Parent:REQ-SYN-037' from 'REQ-LIB-032' to 'REQ-SYN-037';
+        dependency 'REQ-LIB-032:Verified by:TC-LIB-032' from 'REQ-LIB-032' to 'TC-LIB-032';
+        requirement def <'REQ-LIB-033'> ReqLib033 {
+            doc /* The LanguageLib shall let the language version of OMG training lesson 01 pass strict mypy and ruff. */
+            attribute '@Title' = "Corpus package example passes the checks";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Package vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`.";
+            attribute 'Parent' = "REQ-SYN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-033";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 8 draft, 2026-11-29";
+        }
+        dependency 'REQ-LIB-033:Parent:REQ-SYN-003' from 'REQ-LIB-033' to 'REQ-SYN-003';
+        dependency 'REQ-LIB-033:Verified by:TC-LIB-033' from 'REQ-LIB-033' to 'TC-LIB-033';
         //| ## Assumptions
         //|
         //| none
@@ -595,5 +671,9 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-027 | high | REQ-SYN-028, REQ-SYN-029 | LanguageLib | – | – | TC-LIB-027 | Draft |
         //| | REQ-LIB-028 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-028 | Draft |
         //| | REQ-LIB-029 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-029 | Draft |
+        //| | REQ-LIB-030 | high | REQ-SYN-030, REQ-SYN-031 | LanguageLib | – | – | TC-LIB-030 | Draft |
+        //| | REQ-LIB-031 | high | REQ-SYN-033 | LanguageLib | – | – | TC-LIB-031 | Draft |
+        //| | REQ-LIB-032 | high | REQ-SYN-032, REQ-SYN-036, REQ-SYN-037 | LanguageLib | – | – | TC-LIB-032 | Draft |
+        //| | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
     }
 }

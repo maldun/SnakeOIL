@@ -12,6 +12,7 @@
 | 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
 | 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
 | 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
+| 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 
 ## Requirements
 
@@ -392,6 +393,58 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-LIB-030 – Library modules
+- Level: high   Subject: LanguageLib
+- Group: Package vocabulary (corpus)
+- Text: The LanguageLib shall provide the modules snakeoil.lib.isq and snakeoil.lib.scalar_values with the library members the corpus examples use.
+- Rationale: Only names an example needs (TorqueValue in isq); more are added when an example needs them. Typed, so that mypy checks every name.
+- Parent: REQ-SYN-030, REQ-SYN-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-030
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-LIB-031 – Visibility decorators
+- Level: high   Subject: LanguageLib
+- Group: Package vocabulary (corpus)
+- Text: The LanguageLib shall provide the class decorators private and public, which return the class unchanged.
+- Rationale: Example: `@private class Automobile(Part)`.
+- Parent: REQ-SYN-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-031
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-LIB-032 – Comment, doc and public_import
+- Level: high   Subject: LanguageLib
+- Group: Package vocabulary (corpus)
+- Text: The LanguageLib shall provide the functions comment, doc and public_import, which do nothing when called.
+- Rationale: Example: `comment("text", about=Car)`. The reader looks at the syntax only; the arguments are never evaluated in a translation.
+- Parent: REQ-SYN-032, REQ-SYN-036, REQ-SYN-037
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-032
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-LIB-033 – Corpus package example passes the checks
+- Level: high   Subject: LanguageLib
+- Group: Package vocabulary (corpus)
+- Text: The LanguageLib shall let the language version of OMG training lesson 01 pass strict mypy and ruff.
+- Rationale: OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-033
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -428,3 +481,7 @@ none
 | REQ-LIB-027 | high | REQ-SYN-028, REQ-SYN-029 | LanguageLib | – | – | TC-LIB-027 | Draft |
 | REQ-LIB-028 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-028 | Draft |
 | REQ-LIB-029 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-029 | Draft |
+| REQ-LIB-030 | high | REQ-SYN-030, REQ-SYN-031 | LanguageLib | – | – | TC-LIB-030 | Draft |
+| REQ-LIB-031 | high | REQ-SYN-033 | LanguageLib | – | – | TC-LIB-031 | Draft |
+| REQ-LIB-032 | high | REQ-SYN-032, REQ-SYN-036, REQ-SYN-037 | LanguageLib | – | – | TC-LIB-032 | Draft |
+| REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |

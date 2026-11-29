@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009 |
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010 |
 
 ## Requirements
 
@@ -128,6 +128,19 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-WRT-010 – Package forms in SysML
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the package form additions of the structure model as SysML text accepted by the pilot.
+- Rationale: The pilot accepts the target forms of training 01 (spike 2026-11-29).
+- Parent: REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-010
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -144,3 +157,4 @@ none
 | REQ-WRT-007 | high | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | Writer | – | – | TC-WRT-007 | Draft |
 | REQ-WRT-008 | high | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-REF-006 | Writer | – | – | TC-WRT-008 | Draft |
 | REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |
+| REQ-WRT-010 | high | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008 | Writer | – | – | TC-WRT-010 | Draft |

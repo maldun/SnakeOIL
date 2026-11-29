@@ -468,7 +468,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 
 # Slice 8: corpus packages (G-MVP.CORPUS, OC-1 and OC-2 for OMG training lesson 01)
 
-**Requirements:** to be written (nodes N-1, N-2.1, N-3.1 and REQ-SYN / REQ-STR items with parent FR-10)   **Status:** design only (2026-11-29): decisions and spike recorded in `corpus-design.md`, "Slice 8 design"; no requirement, scenario or test exists yet.
+**Requirements:** REQ-SYN-030..037, REQ-STR-028..034, REQ-REF-008 (system), N-1 (LIB-030..033), N-2 (RDR-015), N-2.1 (SRD-071..085), N-3 (WRT-010), N-3.1 (SWR-044..053)   **Status:** requirements drafted 2026-11-29 (Draft); scenarios, test requirements, IF-002 v6 proposal, red tests and the amendment for the docstring goldens still to do. Decisions and spike: `corpus-design.md`, "Slice 8 design".
 
 Slice 9 (RequirementDerivationExample) follows on its own, as decided by maldun on 2026-11-29.
 

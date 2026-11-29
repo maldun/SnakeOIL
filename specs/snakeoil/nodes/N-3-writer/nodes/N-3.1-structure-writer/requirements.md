@@ -16,6 +16,7 @@
 | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
 | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
 | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
+| 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053 |
 
 ## Requirements
 
@@ -579,6 +580,136 @@
 - Status: Draft
 - History: slice 7 draft, 2026-11-29
 
+### REQ-SWR-044 – Imports
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the imports of the model after the standard import, in source order, as `private import <Package>::<Name>;`.
+- Rationale: Example: `private import ISQ::TorqueValue;`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-048
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-045 – Public import
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the keyword public before an import that was made public.
+- Rationale: Example: `public import ISQ::TorqueValue;`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-049
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-046 – Visibility keyword
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the keyword private or public before part def, attribute def or port def of a marked definition, and none for an unmarked one.
+- Rationale: Example: `private part def Automobile { }`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-050
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-047 – Alias
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target.
+- Rationale: Example: `alias Torque for ISQ::TorqueValue;`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-051
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-048 – Alias body
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write an alias with documentation or comments with a body that holds them, and an alias without them with a semicolon.
+- Rationale: Example: `alias Car for Automobile { doc /* ... */ }`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-052
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-049 – Documentation block
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the documentation of a package or definition as a doc block in the form of REQ-RQW-012, REQ-RQW-014 and REQ-RQW-015, as its first element.
+- Rationale: One line is `doc /* text */`; several lines get one asterisk each.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-053
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-050 – Comments
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write a named comment as `comment <Name> /* text */` and a comment about an element as `comment about <Name> /* text */`.
+- Rationale: Example: `comment about Automobile /* ... */`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-054
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-051 – Qualified library type
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the type of an attribute that is a library member with its qualified name.
+- Rationale: Example: `attribute torque : ISQ::TorqueValue;`.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-055
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-052 – Alias name collision
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: If two aliases, or an alias and a definition, get the same name in SysML, then the StructureWriter shall report an error with both names.
+- Rationale: Same rule as REQ-SWR-036 for state machines.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-056
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-053 – Order of a package
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the package in the order: documentation, imports, the definitions as before, aliases, comments.
+- Rationale: A fixed order keeps the output stable.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-057
+- Status: Draft
+- History: slice 8 draft, 2026-11-29
+
 ## Assumptions
 
 none
@@ -629,3 +760,13 @@ none
 | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
 | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
 | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |
+| REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
+| REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
+| REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
+| REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051 | Draft |
+| REQ-SWR-048 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-052 | Draft |
+| REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053 | Draft |
+| REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054 | Draft |
+| REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
+| REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
+| REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |
