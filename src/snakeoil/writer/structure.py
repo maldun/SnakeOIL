@@ -36,6 +36,14 @@ from snakeoil.writer.actions import (
     perform_lines,
 )
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
+from snakeoil.writer.packages import (
+    alias_block,
+    comment_decl_block,
+    doc_block,
+    import_line,
+    name_of,
+    visibility_prefix,
+)
 from snakeoil.writer.requirements import requirement_blocks
 from snakeoil.writer.states import state_machine_block, subject_name
 
@@ -45,7 +53,7 @@ INDENT = "    "
 
 def sysml_type(name: str) -> str:
     """int, float, bool and str become Integer, Real, Boolean and String."""
-    return SCALAR_TYPES.get(name) or quote(name)
+    return SCALAR_TYPES.get(name) or name_of(name)
 
 
 def port_definition_name(owner: str, port: PortDecl | SignaturePort) -> str:
@@ -105,17 +113,18 @@ def member_name(member: Member) -> str:
 
 def attribute_definition(definition: AttributeType) -> list[str]:
     """`attribute def X;`, or with a body holding the members (REQ-SWR-037)."""
-    head = f"{INDENT}attribute def {quote(definition.name)}"
-    if not definition.members:
+    head = f"{INDENT}{visibility_prefix(definition.visibility)}attribute def {quote(definition.name)}"
+    if not definition.members and not definition.doc:
         return [f"{head};"]
-    lines = [f"{head} {{"]
+    lines = [f"{head} {{", *doc_block(definition.doc, INDENT * 2)]
     for member in definition.members:
         lines += member_lines(definition.name, member)
     return [*lines, f"{INDENT}}}"]
 
 
 def declared_port_definition(definition: PortDefinition) -> list[str]:
-    lines = [f"{INDENT}port def {quote(definition.name)} {{"]
+    head = f"{INDENT}{visibility_prefix(definition.visibility)}port def {quote(definition.name)}"
+    lines = [f"{head} {{", *doc_block(definition.doc, INDENT * 2)]
     for feature in definition.features:
         text = f"{feature.direction} {quote(lower_camel(feature.name))} : {sysml_type(feature.type)};"
         lines.append(f"{INDENT * 2}{text}")
@@ -191,10 +200,11 @@ def action_blocks(model: StructureModel) -> list[list[str]]:
 
 
 def part_definition(part: PartDef) -> list[str]:
-    head = f"{INDENT}{'abstract ' if part.abstract else ''}part def {quote(part.name)}"
+    prefix = visibility_prefix(part.visibility) + ("abstract " if part.abstract else "")
+    head = f"{INDENT}{prefix}part def {quote(part.name)}"
     if part.general_types:
         head += " :> " + ", ".join(quote(g) for g in part.general_types)
-    lines = [f"{head} {{"]
+    lines = [f"{head} {{", *doc_block(part.doc, INDENT * 2)]
     for member in part.members:
         lines += member_lines(part.name, member)
     lines.append(f"{INDENT}}}")
@@ -241,6 +251,7 @@ class _Collisions:
                 for u in self.model.action_usages
             ]
             + [(m.name, m.name, m.line) for m in self.model.state_machines]
+            + [(a.name, a.name, a.line) for a in self.model.aliases]
             + ports,
             "the package",
         )
@@ -446,8 +457,12 @@ def write_structure(
         blocks.append(state_machine_block(machine))
     if requirements is not None:
         blocks += requirement_blocks(requirements, diagnostics, file)
+    blocks += [alias_block(a) for a in model.aliases]
+    blocks += [comment_decl_block(c) for c in model.comments]
     package = quote(upper_camel(model.module))
-    lines = [f"package {package} {{", f"{INDENT}private import ScalarValues::*;"]
+    lines = [f"package {package} {{", *doc_block(model.doc, INDENT)]
+    lines.append(f"{INDENT}private import ScalarValues::*;")
+    lines += [import_line(i) for i in model.imports]
     for block in blocks:
         lines += ["", *block]
     lines.append("}")

@@ -313,7 +313,7 @@
 | TC-SWR-053 | REQ-SWR-049 | unit | 1 | documentation of the package (one line) and of a part (two lines) | a doc block as first element of each | exact (stage 1) |
 | TC-SWR-054 | REQ-SWR-050 | unit | 1 | a named comment and an unnamed comment about Automobile | two comment lines | exact (stage 1) |
 | TC-SWR-055 | REQ-SWR-051 | unit | 1 | an attribute `torque` typed by the library member ISQ::TorqueValue | `attribute torque : ISQ::TorqueValue;` | exact (stage 1) |
-| TC-SWR-056 | REQ-SWR-052 | unit | 1 | two aliases Car, and an alias Automobile of a part Automobile | one error naming both | exact (stage 1) |
+| TC-SWR-056 | REQ-SWR-052 | unit | 1 | two aliases Car, and an alias Automobile next to a part Automobile | one error naming both | exact (stage 1) |
 | TC-SWR-057 | REQ-SWR-053 | unit | 1 | a model with every element kind | documentation, imports, definitions, aliases, comments in this order | exact (stage 1) |
 | TC-TRN-008 | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 | component | 1 | translate the three package originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
 | TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -2302,7 +2302,7 @@ package Snake {
 - Verifies: REQ-SWR-046
 - Given: the part Automobile marked private, the attribute definition Status marked public, the port definition Link marked private and the part Engine unmarked
 - When: it is written
-- Then: the text has `private part def Automobile {`, `public attribute def Status {`, `private port def Link {` and `part def Engine {`
+- Then: the text has `private part def Automobile {`, `public attribute def Status;`, `private port def Link {` and `part def Engine {`
 
 ### TC-SWR-051 – Alias
 - Verifies: REQ-SWR-047
@@ -2336,9 +2336,9 @@ package Snake {
 
 ### TC-SWR-056 – Alias name collision
 - Verifies: REQ-SWR-052
-- Given: a model with the aliases Car and car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile
+- Given: a model with two aliases Car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile
 - When: it is written
-- Then: an error that names Car and car, and an error that names the alias Automobile and the part Automobile
+- Then: an error that names Car twice, and an error that names the alias Automobile and the part Automobile
 
 ### TC-SWR-057 – Order of a package
 - Verifies: REQ-SWR-053

@@ -493,3 +493,8 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Implements: REQ-RDR-015, REQ-SRD-071 to REQ-SRD-086
 - Demonstrator after this task: `read_model` shows the imports, aliases, comments and documentation of the three examples.
 
+### T-41: Writing package forms
+- Done 2026-11-29 in the code: `writer/packages.py` and `writer/structure.py` write documentation, imports (public or private), visibility keywords, aliases with bodies, comments and qualified library types, in the order of REQ-SWR-053; aliases take part in the name collision check. All checks of slice 8 are green except TC-SWR-050 and TC-SWR-056 (wrong checks, corrected in A-19), and the goldens `lamp_structure` and `lamp_actions` and TC-RQT-003 wait for A-19. **Open for the owner:** run `staging/slice8/amend/install-corrections-a19.sh`.
+- Implements: REQ-WRT-010, REQ-SWR-044 to REQ-SWR-053, REQ-STR-028 to REQ-STR-034
+- Demonstrator after this task: `translate` turns the three package examples into SysML that matches the golden texts.
+

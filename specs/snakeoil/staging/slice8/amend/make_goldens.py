@@ -53,7 +53,14 @@ def docs_of(source: str) -> tuple[str | None, dict[str, str]]:
 def amend(golden: str, module: str | None, classes: dict[str, str]) -> str:
     out: list[str] = []
     opener = re.compile(r"^    (?:private |public )?(?:abstract )?(?:part|attribute|port) def (\w+)\b.*\{$")
+    short = re.compile(r"^    (?:private |public )?attribute def (\w+);$")
     for line in golden.split("\n"):
+        m = short.match(line)
+        if m and m.group(1) in classes:  # `attribute def X;` becomes a block with the doc
+            out.append(line[:-1] + " {")
+            out += block(classes[m.group(1)], "        ")
+            out.append("    }")
+            continue
         out.append(line)
         if line.startswith("package ") and line.endswith("{") and module:
             out += block(module, "    ")
