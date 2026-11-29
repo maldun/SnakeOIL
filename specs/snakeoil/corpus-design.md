@@ -103,3 +103,17 @@ The pilot accepts all five SysML shapes needed: `public import ISQ::TorqueValue;
 1. maldun decides points 1 to 4 (a questionnaire) and agrees to the goal (GL4).
 2. Prototype tests PRT-13 to PRT-18: the six SysML targets run through the pilot (they are the OMG files themselves; the point is the shape our writer produces), forms spiked in a scratch directory.
 3. Requirements (N-1 vocabulary, N-2.1 reader, N-3.1 writer, REQ-STR / REQ-SYN items with parent FR-10), scenarios, test requirements, review in small batches, `plan.md` sections "Slice 7" to "Slice 9", the Python examples `examples/corpus_*.pyio` (original, the OMG ports stay in `third_party/omg-ports/`), `goal_check.py`.
+
+## Slice 8 design (2026-11-29, decisions of maldun and a spike)
+Decisions of maldun, 2026-11-29: (1) **two slices**: slice 8 = training 01 (packages), slice 9 = RequirementDerivationExample; (2) **comments**: a docstring is the `doc` of its package or definition; `comment("text")` and `comment("text", about=X)` are module-level calls, never evaluated, `#` notes stay out of the model; (3) **visibility**: marker `@private` / `@public` on a class, imports private by default, `public_import(Name)` after a from-import makes one public, the default is not written; (4) **alias**: an assignment `Car = Automobile`, `Torque = isq.TorqueValue`; a body comes from `comment`/`doc` calls naming the alias.
+
+Spike (scratchpad `spike8/`, strict mypy and ruff, the real pilot): module docstring, class docstring, `@private` class, `Car = Automobile`, `Torque = isq.TorqueValue`, `Comment1 = comment("...")`, `comment("...", about=Automobile)`, `comment("...", about=Car)`, `public_import(TorqueValue)` and `from snakeoil.lib.isq import TorqueValue`: **all pass strict mypy** (with `MYPYPATH=src`); ruff reports only import order of the stub. The target text (package `doc`, `public import`, `private part def` with `doc`, both aliases, named and `about` comment, alias with a comment body) is **ACCEPTED by the pilot**.
+
+Open points the requirements must settle: the module table (`isq` gives `ISQ`, `scalar_values` gives `ScalarValues`), the stub modules under `snakeoil.lib` (only names an example needs), where the writer puts imports (before definitions, after the fixed `private import ScalarValues::*;`), the order of comments and aliases (source order among definitions), the name of a comment (`Comment1 = comment(...)` takes the variable name), an alias of an unknown name (an error), a `@private` on a non-definition (an error, as `@abstract` since F-5), docstring of a part class (new: today ignored, now written; existing examples and goldens change, so check which goldens contain parts with docstrings first).
+
+## Slice 8 task outline (to be turned into requirements, scenarios and tests)
+| Task | Content |
+|---|---|
+| T-39 | vocabulary: `private`, `public`, `comment`, `public_import`, the `snakeoil.lib` stubs (`isq`, `scalar_values`); spike result above is the proof for the type check |
+| T-40 | reader: imports and the mapping table, docstrings, aliases, comments, visibility marks; model v6 fields |
+| T-41 | writer: imports, doc, alias with body, comments, visibility; three examples `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` pass the pilot |

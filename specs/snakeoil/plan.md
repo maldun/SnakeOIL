@@ -463,3 +463,21 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Open: PRT-05 proves only that the SysML target form of the Snake state machine is accepted; reading the class and decorator form is a spike of slice 4. REQ-CHK-009, 010, REQ-REF-003 wait for the corpus slice.
 
 **Status:** Proposed. Approval by the owner: pending.
+
+---
+
+# Slice 8: corpus packages (G-MVP.CORPUS, OC-1 and OC-2 for OMG training lesson 01)
+
+**Requirements:** to be written (nodes N-1, N-2.1, N-3.1 and REQ-SYN / REQ-STR items with parent FR-10)   **Status:** design only (2026-11-29): decisions and spike recorded in `corpus-design.md`, "Slice 8 design"; no requirement, scenario or test exists yet.
+
+Slice 9 (RequirementDerivationExample) follows on its own, as decided by maldun on 2026-11-29.
+
+## Task list (planned)
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-39 | vocabulary names, library stubs | type check and ruff of a model with all forms | – |
+| T-40 | reader: imports, docstrings, aliases, comments, visibility | reader checks of slice 8 | T-39 |
+| T-41 | writer and the three examples | writer checks, TC-TRN, pilot acceptance of the three examples | T-40 |
+
+Next steps: requirements and scenarios (small review batches), test requirements, IF-002 v6 proposal, staged red tests, the examples, `plan-baseline-slice8`.
+
