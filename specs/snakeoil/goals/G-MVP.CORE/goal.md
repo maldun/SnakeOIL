@@ -38,7 +38,8 @@
 | FR-3 | in |  |
 | FR-4 | in |  |
 | FR-5 | out | behavior is G-MVP.SNAKE (re-check in step 1b if Flashlight needs it) |
-| FR-10 | in | Flashlight only; the six further OMG examples are G-MVP.CORPUS (owner decision 2026-11-19) |
+| REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029, REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-RDR-014, REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-064, REQ-SRD-065, REQ-SRD-066, REQ-SRD-067, REQ-SRD-068, REQ-SRD-069, REQ-SRD-070 | out | slice 7 (training examples 02 to 05, forms of the corpus): belong to G-MVP.CORPUS alone; they also descend from HR-001, which is why they would otherwise fall in this scope too (B9, owner decision 2026-11-29) |
+| FR-10 | out | G-MVP.CORPUS holds FR-10; the Flashlight part (OC-1) was delivered by this goal in slices 4 to 6, the six further examples and their forms (slice 7) belong to G-MVP.CORPUS alone (owner decision 2026-11-19, B9 2026-11-29) |
 | FR-13 | in |  |
 | NFR-2 | in |  |
 | NFR-3 | in |  |

@@ -24,7 +24,7 @@ Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-
 | B6 | F-6: a default value on an attribute definition member is read and written (the v5 contract says `default` is None) | allow it and change the contract wording | apply (allow, contract wording) 2026-11-29 |
 | B7 | F-4: add protected tests for the unpinned branches (three bounds, `Ref` of a non-part, `Literal[True]`, ...) | add a small batch to the slice 7 checks | apply, tests added 2026-11-29 |
 | B8 | F-11: forms the reader accepts and strict mypy rejects (`@abstract(1)`, `class Part(Part)`) | leave it (the type check reports them) | leave it, no change 2026-11-29 (`@abstract(...)` is now also a reader error, F-5) |
-| B9 | F-9: `goal_check` reports 78 GL5 errors (slice 7 requirements are in the scope of CORE and CORPUS but not frozen). | freeze nothing; record slice 7 as CORPUS only in the goal file | |
+| B9 | F-9: `goal_check` reports 78 GL5 errors (slice 7 requirements are in the scope of CORE and CORPUS but not frozen). | freeze nothing; record slice 7 as CORPUS only in the goal file | apply 2026-11-29: CORE scope now has FR-10 and the 23 slice 7 requirements as out; goal_check: only GL4 left |
 
 ## C. Older decisions still open
 | # | Question | Source | Your decision |
