@@ -31,6 +31,7 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
+from snakeoil.reader.packages import PackageReader, doc_lines
 from snakeoil.reader.source import source_name
 from snakeoil.reader.states import StateReader, has_machine_base
 
@@ -95,6 +96,7 @@ class _Reader:
         self.actions = ActionReader(self, set())
         self.marks: list[_Mark] = []
         self.pending: list[_Pending] = []
+        self.packages = PackageReader(self.problem)
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -106,6 +108,8 @@ class _Reader:
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
+        model.doc = doc_lines(ast.get_docstring(tree, clean=False))
+        self.packages.read_imports(tree, model)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
         for statement in tree.body:
             usage = self.check_top_level(statement)
@@ -118,7 +122,7 @@ class _Reader:
         self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
-        )
+        ) | set(self.packages.imported)
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
         for node in classes:
@@ -139,6 +143,13 @@ class _Reader:
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
         self.resolve_marks(model)
+        self.packages.names = (
+            part_names
+            | attribute_names
+            | self.port_defs
+            | {u.name for u in model.unit_types}
+        )
+        self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
 
@@ -172,6 +183,8 @@ class _Reader:
 
         Returns the action usage of an assignment `x = X()`; the rest is ignored.
         """
+        if self.packages.claims(statement):
+            return None
         if isinstance(statement, ast.Assign):
             usage = self.actions.usage(statement)
             if usage is not None or self.actions.is_usage_statement(statement):
@@ -252,7 +265,9 @@ class _Reader:
 
     def attribute_definition(self, node: ast.ClassDef) -> AttributeType:
         """An attribute definition with its members `name: attribute[T]` (REQ-SRD-059)."""
-        definition = AttributeType(node.name, node.lineno)
+        definition = AttributeType(
+            node.name, node.lineno, [], self.documentation(node), self.visibility(node)
+        )
         for statement in node.body:
             if (
                 isinstance(statement, ast.Pass)
@@ -290,7 +305,13 @@ class _Reader:
         self.problem(statement, name, f"unsupported member in {owner}: '{name}'")
 
     def port_definition(self, node: ast.ClassDef) -> PortDefinition:
-        definition = PortDefinition(node.name, [], node.lineno)
+        definition = PortDefinition(
+            node.name,
+            [],
+            node.lineno,
+            self.documentation(node),
+            self.visibility(node),
+        )
         for statement in node.body:
             if (
                 isinstance(statement, ast.Pass)
@@ -320,13 +341,16 @@ class _Reader:
     def kind_of(self, node: ast.ClassDef, part_names: set[str]) -> str:
         """`classify`, and `@abstract` on a class that is no part is an error (REQ-SRD-061)."""
         kind = self.classify(node, part_names)
-        if kind != "part":
-            for d in node.decorator_list:
-                if _decorator_name(d) == "abstract":
-                    message = (
-                        f"'@abstract' is only for part classes, '{node.name}' is none"
-                    )
-                    self.problem(d, node.name, message)
+        for d in node.decorator_list:
+            mark = _decorator_name(d)
+            if mark == "abstract" and kind != "part":
+                message = f"'@abstract' is only for part classes, '{node.name}' is none"
+                self.problem(d, node.name, message)
+            elif mark in ("private", "public") and (
+                isinstance(d, ast.Call) or kind not in ("part", "attribute", "portdef")
+            ):
+                message = f"'@{mark}' is only for part, attribute and port definition classes and takes no arguments ('{node.name}')"
+                self.problem(d, node.name, message)
         return kind
 
     def part(self, node: ast.ClassDef) -> PartDef:
@@ -337,8 +361,28 @@ class _Reader:
         abstract = any(_decorator_name(d) == "abstract" for d in node.decorator_list)
         general = [n for n in _base_names(node) if n != "Part"]
         return PartDef(
-            node.name, node.lineno, self.members(node, True), abstract, general
+            node.name,
+            node.lineno,
+            self.members(node, True),
+            abstract,
+            general,
+            self.documentation(node),
+            self.visibility(node),
         )
+
+    @staticmethod
+    def documentation(node: ast.ClassDef) -> list[str]:
+        """The docstring of a definition class as lines (REQ-SRD-080, 081)."""
+        return doc_lines(ast.get_docstring(node, clean=False))
+
+    @staticmethod
+    def visibility(node: ast.ClassDef) -> str | None:
+        """`@private` or `@public` on a definition class (REQ-SRD-076)."""
+        marks = [_decorator_name(d) for d in node.decorator_list]
+        for mark in ("private", "public"):
+            if mark in marks:
+                return mark
+        return None
 
     def members(self, node: ast.ClassDef, top: bool = False) -> list[Member]:
         """The members of a part class in source order, nested parts included."""
@@ -626,6 +670,8 @@ class _Reader:
             message = f"attribute '{name}' is typed by the part '{inner.id}': an attribute needs a scalar, unit type or attribute definition (write {inner.id} for a part usage)"
             self.problem(inner, name, message)
             return None
+        if isinstance(inner, ast.Attribute):
+            return self.packages.qualified(inner, name)
         return self.type_name(inner, name)
 
     def part_type(self, inner: ast.expr, name: str, form: str) -> str | None:

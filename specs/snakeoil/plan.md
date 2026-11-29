@@ -487,3 +487,9 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Done 2026-11-29: `private`, `public`, `public_import`, `comment`, `doc` in `vocabulary.py`; `snakeoil.lib` with `isq` (TorqueValue) and `scalar_values` (Integer, Real, Boolean, String) and the table `LIBRARY_PACKAGES`. The three examples pass strict mypy and ruff. Finding: ruff (PLR0402) rejects `import snakeoil.lib.isq as isq`, so the examples use `from snakeoil.lib import isq`; REQ-SYN-031 and REQ-SRD-073 now accept both forms (text widened, Draft).
 - Implements: REQ-LIB-030 to REQ-LIB-033
 - Demonstrator after this task: a model with the package forms passes the strict type check and ruff (OC-2).
+
+### T-40: Reading package forms
+- Done 2026-11-29: IF-002 v6 types in `model.py`; `reader/packages.py` reads imports (both module forms and the from form), public_import, aliases, comments and doc calls; `structure.py` reads docstrings and `@private` / `@public`. All reader and contract checks of slice 8 are green; the old checks stay green. Free unit checks: `tests/unit/test_package_forms_reader.py`.
+- Implements: REQ-RDR-015, REQ-SRD-071 to REQ-SRD-086
+- Demonstrator after this task: `read_model` shows the imports, aliases, comments and documentation of the three examples.
+

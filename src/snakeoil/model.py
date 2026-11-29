@@ -70,6 +70,8 @@ class AttributeType:
     name: str
     line: int
     members: list[AttributeDef] = field(default_factory=list)
+    doc: list[str] = field(default_factory=list)  # IF-002 v6
+    visibility: str | None = None  # IF-002 v6: "private", "public" or None
 
 
 @dataclass
@@ -79,6 +81,8 @@ class PortDefinition:
     name: str
     features: list[PortDecl]
     line: int
+    doc: list[str] = field(default_factory=list)  # IF-002 v6
+    visibility: str | None = None  # IF-002 v6
 
 
 @dataclass
@@ -203,6 +207,8 @@ class PartDef:
     members: list[Member] = field(default_factory=list)
     abstract: bool = False
     general_types: list[str] = field(default_factory=list)
+    doc: list[str] = field(default_factory=list)  # IF-002 v6
+    visibility: str | None = None  # IF-002 v6
 
 
 @dataclass
@@ -249,6 +255,37 @@ class StateMachineDef:
 
 
 @dataclass
+class ImportDecl:
+    """An import of a library member: `from snakeoil.lib.isq import TorqueValue` (IF-002 v6)."""
+
+    package: str
+    name: str
+    line: int
+    public: bool = False
+
+
+@dataclass
+class AliasDecl:
+    """An alias: `Car = Automobile`; its documentation and comments make its body (IF-002 v6)."""
+
+    name: str
+    target: str
+    line: int
+    doc: list[str] = field(default_factory=list)
+    comments: list[list[str]] = field(default_factory=list)
+
+
+@dataclass
+class CommentDecl:
+    """A comment of the package, named or about an element of the model (IF-002 v6)."""
+
+    text: list[str]
+    line: int
+    name: str | None = None
+    about: str | None = None
+
+
+@dataclass
 class StructureModel:
     """The structure of one model file."""
 
@@ -260,6 +297,10 @@ class StructureModel:
     action_defs: list[ActionDef] = field(default_factory=list)  # IF-002 v3
     action_usages: list[ActionUsage] = field(default_factory=list)  # IF-002 v3
     state_machines: list[StateMachineDef] = field(default_factory=list)  # IF-002 v4
+    doc: list[str] = field(default_factory=list)  # IF-002 v6
+    imports: list[ImportDecl] = field(default_factory=list)  # IF-002 v6
+    aliases: list[AliasDecl] = field(default_factory=list)  # IF-002 v6
+    comments: list[CommentDecl] = field(default_factory=list)  # IF-002 v6
 
 
 @dataclass
