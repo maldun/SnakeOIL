@@ -1170,7 +1170,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-071
+- Verified by: TC-SRD-071, TC-SRD-072
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1183,7 +1183,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-072, TC-SRD-073
+- Verified by: TC-SRD-073, TC-SRD-074
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1196,7 +1196,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-075
+- Verified by: TC-SRD-075, TC-SRD-077
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1235,7 +1235,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-081
+- Verified by: TC-SRD-080, TC-SRD-081
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1248,7 +1248,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-082, TC-SRD-083
+- Verified by: TC-SRD-082, TC-SRD-083, TC-SRD-085
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1274,7 +1274,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-048, TC-SWR-049
+- Verified by: TC-SWR-048, TC-SWR-049, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1287,7 +1287,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-050
+- Verified by: TC-SWR-050, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1300,7 +1300,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-051
+- Verified by: TC-SWR-051, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1313,7 +1313,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-053
+- Verified by: TC-SWR-053, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1326,7 +1326,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-054
+- Verified by: TC-SWR-054, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1339,7 +1339,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-052
+- Verified by: TC-SWR-052, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1352,7 +1352,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-055
+- Verified by: TC-SWR-055, TC-TRN-008
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
@@ -1465,21 +1465,21 @@
 | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-046 | Draft |
 | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-047 | Draft |
 | REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
-| REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071 | Draft |
-| REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-072, TC-SRD-073 | Draft |
-| REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075 | Draft |
+| REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071, TC-SRD-072 | Draft |
+| REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-073, TC-SRD-074 | Draft |
+| REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075, TC-SRD-077 | Draft |
 | REQ-SYN-033 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-076, TC-SRD-077 | Draft |
 | REQ-SYN-034 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-078, TC-SRD-079 | Draft |
-| REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-081 | Draft |
-| REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083 | Draft |
+| REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-080, TC-SRD-081 | Draft |
+| REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083, TC-SRD-085 | Draft |
 | REQ-SYN-037 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-084, TC-SRD-085 | Draft |
-| REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049 | Draft |
-| REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050 | Draft |
-| REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051 | Draft |
-| REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053 | Draft |
-| REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054 | Draft |
-| REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052 | Draft |
-| REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055 | Draft |
+| REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049, TC-TRN-008 | Draft |
+| REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050, TC-TRN-008 | Draft |
+| REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051, TC-TRN-008 | Draft |
+| REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053, TC-TRN-008 | Draft |
+| REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054, TC-TRN-008 | Draft |
+| REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052, TC-TRN-008 | Draft |
+| REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055, TC-TRN-008 | Draft |
 | REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
 
 ## Won't (this time)

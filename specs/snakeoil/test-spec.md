@@ -283,6 +283,40 @@
 | TC-TRN-007 | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 | component | 1 | translate the four corpus originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
 | TC-REF-007 | REQ-REF-007 | smoke | 3 | the four translated corpus originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | SMOKE-TRN-005 | REQ-REF-007, REQ-WRT-009 | smoke | 3 | the four translated corpus originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
+| TC-LIB-030 | REQ-LIB-030 | component | 1 | `from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib.scalar_values import Integer` in a typed file | both imports pass strict mypy | exact (stage 1) |
+| TC-LIB-031 | REQ-LIB-031 | unit | 1 | `@private` and `@public` on a class | the class is returned unchanged | exact (stage 1) |
+| TC-LIB-032 | REQ-LIB-032 | unit | 1 | `comment("t")`, `comment("t", about=A)`, `doc("t", about=A)`, `public_import(X)` | each returns None and does nothing else | exact (stage 1) |
+| TC-LIB-033 | REQ-LIB-033 | component | 1 | the three shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-RDR-015 | REQ-RDR-015 | component | 1 | the three package originals read as a whole | the imports, visibilities, aliases, documentation and comments of training 01 in the model, and no problem | exact (stage 1) |
+| TC-SRD-071 | REQ-SRD-071 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` at line 3 | one private import of ISQ::TorqueValue at line 3 | exact (stage 1) |
+| TC-SRD-072 | REQ-SRD-072 | unit | 1 | `from snakeoil.lib.mass import Kilogram` at line 3 | one error naming the module mass at line 3 | exact (stage 1) |
+| TC-SRD-073 | REQ-SRD-073 | unit | 1 | `import snakeoil.lib.isq as isq` and `x: attribute[isq.TorqueValue]` | the type of x is ISQ::TorqueValue | exact (stage 1) |
+| TC-SRD-074 | REQ-SRD-074 | unit | 1 | `x: attribute[unknown.Mass]` at line 8 without such an import | one error naming unknown at line 8 | exact (stage 1) |
+| TC-SRD-075 | REQ-SRD-075 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` then `public_import(TorqueValue)` | the import of ISQ::TorqueValue is public | exact (stage 1) |
+| TC-SRD-076 | REQ-SRD-076 | unit | 1 | `@private class A(Part)`, `@public class B(Part)`, `class C(Part)` | visibility private, public and none | exact (stage 1) |
+| TC-SRD-077 | REQ-SRD-077 | unit | 1 | `@private()` at line 6, `@private class S(Action)` at line 9, `public_import(Missing)` at line 12 | one error each, with the line | exact (stage 1) |
+| TC-SRD-078 | REQ-SRD-078 | unit | 1 | `Car = Automobile` and `Torque = isq.TorqueValue` | two aliases with their targets | exact (stage 1) |
+| TC-SRD-079 | REQ-SRD-079 | unit | 1 | `Car = Unknown` at line 8, and `Car = Automobile` twice | one error each, with the line | exact (stage 1) |
+| TC-SRD-080 | REQ-SRD-080 | unit | 1 | a module docstring and the docstring of a part, an attribute and a port class | each is the documentation of its element | exact (stage 1) |
+| TC-SRD-081 | REQ-SRD-081 | unit | 1 | a docstring of three lines, the second blank, indented by four spaces | the lines `First line.`, an empty line and `Second.` without the indentation | exact (stage 1) |
+| TC-SRD-082 | REQ-SRD-082 | unit | 1 | `comment("Unnamed.")` at line 5 and `Comment1 = comment("Named.")` at line 6 | two comments | exact (stage 1) |
+| TC-SRD-083 | REQ-SRD-083 | unit | 1 | `comment("About.", about=Automobile)` and `comment("Alias.", about=Car)` | comments about the part and about the alias | exact (stage 1) |
+| TC-SRD-084 | REQ-SRD-084 | unit | 1 | `doc("Alias doc.", about=Car)` after `Car = Automobile` | the alias Car has the documentation Alias doc. | exact (stage 1) |
+| TC-SRD-085 | REQ-SRD-085 | unit | 1 | `comment(5)` at line 6, `comment("t", about=Missing)` at line 7, `doc("t", about=Automobile)` at line 9 | one error each, with the line | exact (stage 1) |
+| TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
+| TC-SWR-048 | REQ-SWR-044 | unit | 1 | the private import of ISQ::TorqueValue and of ScalarValues::Integer | two import lines after the standard import, in this order | exact (stage 1) |
+| TC-SWR-049 | REQ-SWR-045 | unit | 1 | a public import of ISQ::TorqueValue | `public import ISQ::TorqueValue;` | exact (stage 1) |
+| TC-SWR-050 | REQ-SWR-046 | unit | 1 | a private part, a public attribute definition, a private port definition and an unmarked part | the keyword before each marked definition | exact (stage 1) |
+| TC-SWR-051 | REQ-SWR-047 | unit | 1 | the alias Car of Automobile and the alias Torque of the library member ISQ::TorqueValue | two alias lines | exact (stage 1) |
+| TC-SWR-052 | REQ-SWR-048 | unit | 1 | an alias with a doc, an alias with a comment and an alias with none | a body for the first two, a semicolon for the third | exact (stage 1) |
+| TC-SWR-053 | REQ-SWR-049 | unit | 1 | documentation of the package (one line) and of a part (two lines) | a doc block as first element of each | exact (stage 1) |
+| TC-SWR-054 | REQ-SWR-050 | unit | 1 | a named comment and an unnamed comment about Automobile | two comment lines | exact (stage 1) |
+| TC-SWR-055 | REQ-SWR-051 | unit | 1 | an attribute `torque` typed by the library member ISQ::TorqueValue | `attribute torque : ISQ::TorqueValue;` | exact (stage 1) |
+| TC-SWR-056 | REQ-SWR-052 | unit | 1 | two aliases Car, and an alias Automobile of a part Automobile | one error naming both | exact (stage 1) |
+| TC-SWR-057 | REQ-SWR-053 | unit | 1 | a model with every element kind | documentation, imports, definitions, aliases, comments in this order | exact (stage 1) |
+| TC-TRN-008 | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 | component | 1 | translate the three package originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
+| TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
+| SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
 
 ## Edge inputs
@@ -2122,5 +2156,210 @@ package Snake {
 ### SMOKE-TRN-005 – The pilot accepts the translated corpus structure examples
 - Verifies: REQ-REF-007, REQ-WRT-009
 - Given: the outputs of TC-TRN-007 written to files
+- When: the real pilot checks each (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED for each
+
+### TC-LIB-030 – Library modules
+- Verifies: REQ-LIB-030
+- Given: a file with `from snakeoil.lib.isq import TorqueValue`, `from snakeoil.lib.scalar_values import Integer` and `x: attribute[TorqueValue]` in a part
+- When: strict mypy is run on it
+- Then: it reports no findings; TorqueValue is an attribute class
+
+### TC-LIB-031 – Visibility decorators
+- Verifies: REQ-LIB-031
+- Given: `@private class A(Part)` and `@public class B(Part)`
+- When: the module is imported and strict mypy is run
+- Then: A and B are the classes themselves (`A.__name__` is `A`) and mypy reports no findings
+
+### TC-LIB-032 – Comment, doc and public_import
+- Verifies: REQ-LIB-032
+- Given: the four calls with a class A
+- When: they are run
+- Then: each returns None; mypy accepts `Comment1 = comment("t")` as an assignment
+
+### TC-LIB-033 – Corpus package examples pass the checks
+- Verifies: REQ-LIB-033
+- Given: the three originals (written in slice 8) copied to .py files
+- When: strict mypy and ruff are run on each copy
+- Then: both report no findings for each
+
+### TC-RDR-015 – The corpus package examples are read as a whole
+- Verifies: REQ-RDR-015
+- Given: `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`
+- When: read_model is run on each
+- Then: packages: the public import of ISQ::TorqueValue, the private part Automobile, the aliases Car (of Automobile) and Torque (of ISQ::TorqueValue) and the package documentation; comments: the named comment Comment1, the comment about Automobile and a comment about the alias Car; documentation: the documentation of Automobile and of the alias Car; no problem for any
+
+### TC-SRD-071 – Library import
+- Verifies: REQ-SRD-071
+- Given: `from snakeoil.lib.isq import TorqueValue` at line 3 and `from snakeoil.lib.scalar_values import Integer` at line 4
+- When: it is read
+- Then: two private imports: ISQ::TorqueValue and ScalarValues::Integer, in this order, and no problem
+
+### TC-SRD-072 – Unknown library module
+- Verifies: REQ-SRD-072
+- Given: `from snakeoil.lib.mass import Kilogram` at line 3
+- When: it is read
+- Then: one error naming the module mass at line 3; the import is not in the model
+
+### TC-SRD-073 – Module alias and qualified name
+- Verifies: REQ-SRD-073
+- Given: `import snakeoil.lib.isq as isq` and a part with `torque: attribute[isq.TorqueValue]`
+- When: it is read
+- Then: the part has the attribute torque typed ISQ::TorqueValue and no import is added to the model
+
+### TC-SRD-074 – Unknown module alias
+- Verifies: REQ-SRD-074
+- Given: a part with `x: attribute[unknown.Mass]` at line 8 and no import of unknown
+- When: it is read
+- Then: one error naming unknown at line 8
+
+### TC-SRD-075 – Public import
+- Verifies: REQ-SRD-075
+- Given: `from snakeoil.lib.isq import TorqueValue`, `from snakeoil.lib.scalar_values import Integer` and `public_import(TorqueValue)`
+- When: it is read
+- Then: the import of TorqueValue is public and the import of Integer is private
+
+### TC-SRD-076 – Visibility reading
+- Verifies: REQ-SRD-076
+- Given: the three classes, and `@private class L(Attribute)` and `@private class Q(PortDef)`
+- When: it is read
+- Then: A is private, B is public, C has none; L and Q are private; no problem
+
+### TC-SRD-077 – Misused visibility mark
+- Verifies: REQ-SRD-077
+- Given: a part class with `@private()` at line 6, `@private class S(Action)` at line 9 and the statement `public_import(Missing)` at line 12
+- When: it is read
+- Then: three errors at lines 6, 9 and 12, each naming the class or the name
+
+### TC-SRD-078 – Alias reading
+- Verifies: REQ-SRD-078
+- Given: the part class Automobile, `import snakeoil.lib.isq as isq`, `Car = Automobile` at line 8 and `Torque = isq.TorqueValue` at line 9
+- When: it is read
+- Then: the aliases Car (of Automobile) at line 8 and Torque (of ISQ::TorqueValue) at line 9, in this order, and no problem
+
+### TC-SRD-079 – Bad alias
+- Verifies: REQ-SRD-079
+- Given: the part class Automobile, `Car = Unknown` at line 8, `Car = Automobile` at line 9 and `Car = Automobile` at line 10
+- When: it is read
+- Then: an error naming Unknown at line 8 and an error naming Car at line 10; the alias at line 9 is read
+
+### TC-SRD-080 – Docstring reading
+- Verifies: REQ-SRD-080
+- Given: a module with a docstring and the classes `Automobile(Part)`, `Status(Attribute)` and `Link(PortDef)` with docstrings, a class `Plain(Part)` without one and a class `Blank(Part)` with a docstring of only blank lines
+- When: it is read
+- Then: the package and the three definitions have their documentation; Plain and Blank have none; no problem
+
+### TC-SRD-081 – Order of documentation lines
+- Verifies: REQ-SRD-081
+- Given: a part class whose docstring is `First line.`, an empty line and `Second.`, indented by four spaces
+- When: it is read
+- Then: the documentation of the part has the three lines in this order, without the indentation
+
+### TC-SRD-082 – Comment reading
+- Verifies: REQ-SRD-082
+- Given: `comment("Unnamed.")` at line 5 and `Comment1 = comment("Named.")` at line 6
+- When: it is read
+- Then: an unnamed comment with the text Unnamed. at line 5 and a comment named Comment1 with the text Named. at line 6, in this order
+
+### TC-SRD-083 – Comment about an element
+- Verifies: REQ-SRD-083
+- Given: the part class Automobile, `Car = Automobile` and the two comment statements
+- When: it is read
+- Then: one comment about Automobile and one about the alias Car, with their texts
+
+### TC-SRD-084 – Documentation of an alias
+- Verifies: REQ-SRD-084
+- Given: the part class Automobile, `Car = Automobile` and `doc("Alias doc.", about=Car)`
+- When: it is read
+- Then: the alias Car has the documentation `Alias doc.` and no problem
+
+### TC-SRD-085 – Bad comment or doc
+- Verifies: REQ-SRD-085
+- Given: the part class Automobile, `comment(5)` at line 6, `comment("t", about=Missing)` at line 7 and `doc("t", about=Automobile)` at line 9
+- When: it is read
+- Then: three errors at lines 6, 7 and 9
+
+### TC-WRT-010 – The corpus package examples are written as the golden text
+- Verifies: REQ-WRT-010
+- Given: the structure models of the three package originals (built by hand as stand-ins for the reader)
+- When: write_structure is run on each
+- Then: each text equals its golden text of TC-TRN-008 byte for byte
+
+### TC-SWR-048 – Imports
+- Verifies: REQ-SWR-044
+- Given: a model with the imports of ISQ::TorqueValue and ScalarValues::Integer, both private
+- When: it is written
+- Then: the lines `private import ScalarValues::*;`, `private import ISQ::TorqueValue;` and `private import ScalarValues::Integer;` follow each other under the package line
+
+### TC-SWR-049 – Public import
+- Verifies: REQ-SWR-045
+- Given: a model with the public import of ISQ::TorqueValue
+- When: it is written
+- Then: the text has `public import ISQ::TorqueValue;` and no `private import ISQ::TorqueValue;`
+
+### TC-SWR-050 – Visibility keyword
+- Verifies: REQ-SWR-046
+- Given: the part Automobile marked private, the attribute definition Status marked public, the port definition Link marked private and the part Engine unmarked
+- When: it is written
+- Then: the text has `private part def Automobile {`, `public attribute def Status {`, `private port def Link {` and `part def Engine {`
+
+### TC-SWR-051 – Alias
+- Verifies: REQ-SWR-047
+- Given: a model with the part Automobile, the alias Car of it and the alias Torque of ISQ::TorqueValue
+- When: it is written
+- Then: the text has `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`, each after a blank line
+
+### TC-SWR-052 – Alias body
+- Verifies: REQ-SWR-048
+- Given: the aliases Car (with the documentation `Alias doc.`), Auto (with the comment `Alias note.`) and Torque (with neither)
+- When: they are written
+- Then: `alias Car for Automobile {` with `doc /* Alias doc. */` inside, `alias Auto for Automobile {` with `comment /* Alias note. */` inside and `alias Torque for ISQ::TorqueValue;`
+
+### TC-SWR-053 – Documentation block
+- Verifies: REQ-SWR-049
+- Given: a model with the package documentation `Package doc.` and a part Automobile with the documentation lines `One.` and `Two.`
+- When: it is written
+- Then: the line `doc /* Package doc. */` follows the package line, and the part has `doc /*`, ` * One.`, ` * Two.` and ` */` as its first lines, indented under it
+
+### TC-SWR-054 – Comments
+- Verifies: REQ-SWR-050
+- Given: a model with the comment Comment1 (`Named.`) and the comment about Automobile (`About.`)
+- When: it is written
+- Then: the text has `comment Comment1 /* Named. */` and `comment about Automobile /* About. */`, each after a blank line
+
+### TC-SWR-055 – Qualified library type
+- Verifies: REQ-SWR-051
+- Given: a part with the attribute torque typed by the library member ISQ::TorqueValue
+- When: it is written
+- Then: the part has the line `attribute torque : ISQ::TorqueValue;`
+
+### TC-SWR-056 – Alias name collision
+- Verifies: REQ-SWR-052
+- Given: a model with the aliases Car and car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile
+- When: it is written
+- Then: an error that names Car and car, and an error that names the alias Automobile and the part Automobile
+
+### TC-SWR-057 – Order of a package
+- Verifies: REQ-SWR-053
+- Given: a model with a comment, an alias, a part, a public import and the package documentation, given in this order
+- When: it is written
+- Then: the order in the text is: documentation, standard import, the public import, the part, the alias, the comment
+
+### TC-TRN-008 – The corpus package examples are translated
+- Verifies: REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034
+- Note: the golden texts are `specs/snakeoil/staging/slice8/golden/corpus_packages.sysml`, `corpus_comments.sysml` and `corpus_documentation.sysml` (installed as `tests/helpers/golden/...`); the package carries the docstring of the module as `doc`; each element block follows a blank line; they were accepted by the real pilot on 2026-11-29
+- Given: `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`
+- When: `translate` is run on each
+- Then: the exit code is 0 and each output equals its golden file
+
+### TC-REF-008 – The pilot accepts the package examples
+- Verifies: REQ-REF-008
+- Given: the outputs of TC-TRN-008 written to files (SMOKE-TRN-006 is the automated check of this scenario)
+- When: the real pilot checks each (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED for each, with the package documentation, imports, visibility, aliases and comments in the model
+
+### SMOKE-TRN-006 – The pilot accepts the translated corpus package examples
+- Verifies: REQ-REF-008, REQ-WRT-010
+- Given: the outputs of TC-TRN-008 written to files
 - When: the real pilot checks each (`snakeoil.refcheck check`)
 - Then: the verdict is ACCEPTED for each

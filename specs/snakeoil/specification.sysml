@@ -1671,13 +1671,14 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-071";
+            attribute 'Verified by' = "TC-SRD-071, TC-SRD-072";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-SYN-030:Parent:FR-10' from 'REQ-SYN-030' to 'FR-10';
         dependency 'REQ-SYN-030:Parent:HR-001' from 'REQ-SYN-030' to 'HR-001';
         dependency 'REQ-SYN-030:Verified by:TC-SRD-071' from 'REQ-SYN-030' to 'TC-SRD-071';
+        dependency 'REQ-SYN-030:Verified by:TC-SRD-072' from 'REQ-SYN-030' to 'TC-SRD-072';
         requirement def <'REQ-SYN-031'> ReqSyn031 {
             doc /* The SnakeOILSystem shall accept `import snakeoil.lib.<module> as <alias>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
             attribute '@Title' = "Library module alias and qualified name";
@@ -1690,14 +1691,14 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-072, TC-SRD-073";
+            attribute 'Verified by' = "TC-SRD-073, TC-SRD-074";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-SYN-031:Parent:FR-10' from 'REQ-SYN-031' to 'FR-10';
         dependency 'REQ-SYN-031:Parent:HR-001' from 'REQ-SYN-031' to 'HR-001';
-        dependency 'REQ-SYN-031:Verified by:TC-SRD-072' from 'REQ-SYN-031' to 'TC-SRD-072';
         dependency 'REQ-SYN-031:Verified by:TC-SRD-073' from 'REQ-SYN-031' to 'TC-SRD-073';
+        dependency 'REQ-SYN-031:Verified by:TC-SRD-074' from 'REQ-SYN-031' to 'TC-SRD-074';
         requirement def <'REQ-SYN-032'> ReqSyn032 {
             doc /* The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import. */
             attribute '@Title' = "Public import";
@@ -1710,13 +1711,14 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-075";
+            attribute 'Verified by' = "TC-SRD-075, TC-SRD-077";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-SYN-032:Parent:FR-10' from 'REQ-SYN-032' to 'FR-10';
         dependency 'REQ-SYN-032:Parent:HR-001' from 'REQ-SYN-032' to 'HR-001';
         dependency 'REQ-SYN-032:Verified by:TC-SRD-075' from 'REQ-SYN-032' to 'TC-SRD-075';
+        dependency 'REQ-SYN-032:Verified by:TC-SRD-077' from 'REQ-SYN-032' to 'TC-SRD-077';
         requirement def <'REQ-SYN-033'> ReqSyn033 {
             doc /* The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility. */
             attribute '@Title' = "Visibility of a definition";
@@ -1769,12 +1771,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-081";
+            attribute 'Verified by' = "TC-SRD-080, TC-SRD-081";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-SYN-035:Parent:FR-10' from 'REQ-SYN-035' to 'FR-10';
         dependency 'REQ-SYN-035:Parent:HR-001' from 'REQ-SYN-035' to 'HR-001';
+        dependency 'REQ-SYN-035:Verified by:TC-SRD-080' from 'REQ-SYN-035' to 'TC-SRD-080';
         dependency 'REQ-SYN-035:Verified by:TC-SRD-081' from 'REQ-SYN-035' to 'TC-SRD-081';
         requirement def <'REQ-SYN-036'> ReqSyn036 {
             doc /* The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package. */
@@ -1788,7 +1791,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-082, TC-SRD-083";
+            attribute 'Verified by' = "TC-SRD-082, TC-SRD-083, TC-SRD-085";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
@@ -1796,6 +1799,7 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-036:Parent:HR-001' from 'REQ-SYN-036' to 'HR-001';
         dependency 'REQ-SYN-036:Verified by:TC-SRD-082' from 'REQ-SYN-036' to 'TC-SRD-082';
         dependency 'REQ-SYN-036:Verified by:TC-SRD-083' from 'REQ-SYN-036' to 'TC-SRD-083';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-085' from 'REQ-SYN-036' to 'TC-SRD-085';
         requirement def <'REQ-SYN-037'> ReqSyn037 {
             doc /* The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias. */
             attribute '@Title' = "Documentation and comment of an alias";
@@ -1828,13 +1832,14 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-048, TC-SWR-049";
+            attribute 'Verified by' = "TC-SWR-048, TC-SWR-049, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-028:Parent:FR-10' from 'REQ-STR-028' to 'FR-10';
         dependency 'REQ-STR-028:Verified by:TC-SWR-048' from 'REQ-STR-028' to 'TC-SWR-048';
         dependency 'REQ-STR-028:Verified by:TC-SWR-049' from 'REQ-STR-028' to 'TC-SWR-049';
+        dependency 'REQ-STR-028:Verified by:TC-TRN-008' from 'REQ-STR-028' to 'TC-TRN-008';
         requirement def <'REQ-STR-029'> ReqStr029 {
             doc /* The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition. */
             attribute '@Title' = "Visibility translation";
@@ -1847,12 +1852,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-050";
+            attribute 'Verified by' = "TC-SWR-050, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-029:Parent:FR-10' from 'REQ-STR-029' to 'FR-10';
         dependency 'REQ-STR-029:Verified by:TC-SWR-050' from 'REQ-STR-029' to 'TC-SWR-050';
+        dependency 'REQ-STR-029:Verified by:TC-TRN-008' from 'REQ-STR-029' to 'TC-TRN-008';
         requirement def <'REQ-STR-030'> ReqStr030 {
             doc /* The SnakeOILSystem shall write an alias of the model as a SysML alias. */
             attribute '@Title' = "Alias translation";
@@ -1865,12 +1871,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-051";
+            attribute 'Verified by' = "TC-SWR-051, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-030:Parent:FR-10' from 'REQ-STR-030' to 'FR-10';
         dependency 'REQ-STR-030:Verified by:TC-SWR-051' from 'REQ-STR-030' to 'TC-SWR-051';
+        dependency 'REQ-STR-030:Verified by:TC-TRN-008' from 'REQ-STR-030' to 'TC-TRN-008';
         requirement def <'REQ-STR-031'> ReqStr031 {
             doc /* The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it. */
             attribute '@Title' = "Documentation translation";
@@ -1883,12 +1890,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-053";
+            attribute 'Verified by' = "TC-SWR-053, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-031:Parent:FR-10' from 'REQ-STR-031' to 'FR-10';
         dependency 'REQ-STR-031:Verified by:TC-SWR-053' from 'REQ-STR-031' to 'TC-SWR-053';
+        dependency 'REQ-STR-031:Verified by:TC-TRN-008' from 'REQ-STR-031' to 'TC-TRN-008';
         requirement def <'REQ-STR-032'> ReqStr032 {
             doc /* The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element. */
             attribute '@Title' = "Comment translation";
@@ -1901,12 +1909,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-054";
+            attribute 'Verified by' = "TC-SWR-054, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-032:Parent:FR-10' from 'REQ-STR-032' to 'FR-10';
         dependency 'REQ-STR-032:Verified by:TC-SWR-054' from 'REQ-STR-032' to 'TC-SWR-054';
+        dependency 'REQ-STR-032:Verified by:TC-TRN-008' from 'REQ-STR-032' to 'TC-TRN-008';
         requirement def <'REQ-STR-033'> ReqStr033 {
             doc /* The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias. */
             attribute '@Title' = "Alias body translation";
@@ -1919,12 +1928,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-052";
+            attribute 'Verified by' = "TC-SWR-052, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-033:Parent:FR-10' from 'REQ-STR-033' to 'FR-10';
         dependency 'REQ-STR-033:Verified by:TC-SWR-052' from 'REQ-STR-033' to 'TC-SWR-052';
+        dependency 'REQ-STR-033:Verified by:TC-TRN-008' from 'REQ-STR-033' to 'TC-TRN-008';
         requirement def <'REQ-STR-034'> ReqStr034 {
             doc /* The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name. */
             attribute '@Title' = "Qualified library type translation";
@@ -1937,12 +1947,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-055";
+            attribute 'Verified by' = "TC-SWR-055, TC-TRN-008";
             attribute 'Status' = "Draft";
             attribute 'History' = "slice 8 draft, 2026-11-29";
         }
         dependency 'REQ-STR-034:Parent:FR-10' from 'REQ-STR-034' to 'FR-10';
         dependency 'REQ-STR-034:Verified by:TC-SWR-055' from 'REQ-STR-034' to 'TC-SWR-055';
+        dependency 'REQ-STR-034:Verified by:TC-TRN-008' from 'REQ-STR-034' to 'TC-TRN-008';
         requirement def <'REQ-REF-008'> ReqRef008 {
             doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation. */
             attribute '@Title' = "Package examples acceptance";
@@ -2059,21 +2070,21 @@ package Spec_snakeoil {
         //| | REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-046 | Draft |
         //| | REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-047 | Draft |
         //| | REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
-        //| | REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071 | Draft |
-        //| | REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-072, TC-SRD-073 | Draft |
-        //| | REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075 | Draft |
+        //| | REQ-SYN-030 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-071, TC-SRD-072 | Draft |
+        //| | REQ-SYN-031 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-073, TC-SRD-074 | Draft |
+        //| | REQ-SYN-032 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-075, TC-SRD-077 | Draft |
         //| | REQ-SYN-033 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-076, TC-SRD-077 | Draft |
         //| | REQ-SYN-034 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-078, TC-SRD-079 | Draft |
-        //| | REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-081 | Draft |
-        //| | REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083 | Draft |
+        //| | REQ-SYN-035 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-080, TC-SRD-081 | Draft |
+        //| | REQ-SYN-036 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-082, TC-SRD-083, TC-SRD-085 | Draft |
         //| | REQ-SYN-037 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-084, TC-SRD-085 | Draft |
-        //| | REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049 | Draft |
-        //| | REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050 | Draft |
-        //| | REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051 | Draft |
-        //| | REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053 | Draft |
-        //| | REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054 | Draft |
-        //| | REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052 | Draft |
-        //| | REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055 | Draft |
+        //| | REQ-STR-028 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-048, TC-SWR-049, TC-TRN-008 | Draft |
+        //| | REQ-STR-029 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-050, TC-TRN-008 | Draft |
+        //| | REQ-STR-030 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-051, TC-TRN-008 | Draft |
+        //| | REQ-STR-031 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-053, TC-TRN-008 | Draft |
+        //| | REQ-STR-032 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-054, TC-TRN-008 | Draft |
+        //| | REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052, TC-TRN-008 | Draft |
+        //| | REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055, TC-TRN-008 | Draft |
         //| | REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
         //|
         //| ## Won't (this time)
@@ -6025,6 +6036,346 @@ package Spec_snakeoil {
             attribute 'c6' = "ACCEPTED each";
             attribute 'c7' = "verdict (stage 3)";
         }
+        verification def <'TC-LIB-030'> TcLib030 {
+            // style: row
+            attribute 'c1' = "TC-LIB-030";
+            attribute 'c2' = "REQ-LIB-030";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib.scalar_values import Integer` in a typed file";
+            attribute 'c6' = "both imports pass strict mypy";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-031'> TcLib031 {
+            // style: row
+            attribute 'c1' = "TC-LIB-031";
+            attribute 'c2' = "REQ-LIB-031";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@private` and `@public` on a class";
+            attribute 'c6' = "the class is returned unchanged";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-032'> TcLib032 {
+            // style: row
+            attribute 'c1' = "TC-LIB-032";
+            attribute 'c2' = "REQ-LIB-032";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`comment(\"t\")`, `comment(\"t\", about=A)`, `doc(\"t\", about=A)`, `public_import(X)`";
+            attribute 'c6' = "each returns None and does nothing else";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-033'> TcLib033 {
+            // style: row
+            attribute 'c1' = "TC-LIB-033";
+            attribute 'c2' = "REQ-LIB-033";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the three shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-015'> TcRdr015 {
+            // style: row
+            attribute 'c1' = "TC-RDR-015";
+            attribute 'c2' = "REQ-RDR-015";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the three package originals read as a whole";
+            attribute 'c6' = "the imports, visibilities, aliases, documentation and comments of training 01 in the model, and no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-071'> TcSrd071 {
+            // style: row
+            attribute 'c1' = "TC-SRD-071";
+            attribute 'c2' = "REQ-SRD-071";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`from snakeoil.lib.isq import TorqueValue` at line 3";
+            attribute 'c6' = "one private import of ISQ::TorqueValue at line 3";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-072'> TcSrd072 {
+            // style: row
+            attribute 'c1' = "TC-SRD-072";
+            attribute 'c2' = "REQ-SRD-072";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`from snakeoil.lib.mass import Kilogram` at line 3";
+            attribute 'c6' = "one error naming the module mass at line 3";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-073'> TcSrd073 {
+            // style: row
+            attribute 'c1' = "TC-SRD-073";
+            attribute 'c2' = "REQ-SRD-073";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`import snakeoil.lib.isq as isq` and `x: attribute[isq.TorqueValue]`";
+            attribute 'c6' = "the type of x is ISQ::TorqueValue";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-074'> TcSrd074 {
+            // style: row
+            attribute 'c1' = "TC-SRD-074";
+            attribute 'c2' = "REQ-SRD-074";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`x: attribute[unknown.Mass]` at line 8 without such an import";
+            attribute 'c6' = "one error naming unknown at line 8";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-075'> TcSrd075 {
+            // style: row
+            attribute 'c1' = "TC-SRD-075";
+            attribute 'c2' = "REQ-SRD-075";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`from snakeoil.lib.isq import TorqueValue` then `public_import(TorqueValue)`";
+            attribute 'c6' = "the import of ISQ::TorqueValue is public";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-076'> TcSrd076 {
+            // style: row
+            attribute 'c1' = "TC-SRD-076";
+            attribute 'c2' = "REQ-SRD-076";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@private class A(Part)`, `@public class B(Part)`, `class C(Part)`";
+            attribute 'c6' = "visibility private, public and none";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-077'> TcSrd077 {
+            // style: row
+            attribute 'c1' = "TC-SRD-077";
+            attribute 'c2' = "REQ-SRD-077";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@private()` at line 6, `@private class S(Action)` at line 9, `public_import(Missing)` at line 12";
+            attribute 'c6' = "one error each, with the line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-078'> TcSrd078 {
+            // style: row
+            attribute 'c1' = "TC-SRD-078";
+            attribute 'c2' = "REQ-SRD-078";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Car = Automobile` and `Torque = isq.TorqueValue`";
+            attribute 'c6' = "two aliases with their targets";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-079'> TcSrd079 {
+            // style: row
+            attribute 'c1' = "TC-SRD-079";
+            attribute 'c2' = "REQ-SRD-079";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Car = Unknown` at line 8, and `Car = Automobile` twice";
+            attribute 'c6' = "one error each, with the line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-080'> TcSrd080 {
+            // style: row
+            attribute 'c1' = "TC-SRD-080";
+            attribute 'c2' = "REQ-SRD-080";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a module docstring and the docstring of a part, an attribute and a port class";
+            attribute 'c6' = "each is the documentation of its element";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-081'> TcSrd081 {
+            // style: row
+            attribute 'c1' = "TC-SRD-081";
+            attribute 'c2' = "REQ-SRD-081";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a docstring of three lines, the second blank, indented by four spaces";
+            attribute 'c6' = "the lines `First line.`, an empty line and `Second.` without the indentation";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-082'> TcSrd082 {
+            // style: row
+            attribute 'c1' = "TC-SRD-082";
+            attribute 'c2' = "REQ-SRD-082";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`comment(\"Unnamed.\")` at line 5 and `Comment1 = comment(\"Named.\")` at line 6";
+            attribute 'c6' = "two comments";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-083'> TcSrd083 {
+            // style: row
+            attribute 'c1' = "TC-SRD-083";
+            attribute 'c2' = "REQ-SRD-083";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`comment(\"About.\", about=Automobile)` and `comment(\"Alias.\", about=Car)`";
+            attribute 'c6' = "comments about the part and about the alias";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-084'> TcSrd084 {
+            // style: row
+            attribute 'c1' = "TC-SRD-084";
+            attribute 'c2' = "REQ-SRD-084";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`doc(\"Alias doc.\", about=Car)` after `Car = Automobile`";
+            attribute 'c6' = "the alias Car has the documentation Alias doc.";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-085'> TcSrd085 {
+            // style: row
+            attribute 'c1' = "TC-SRD-085";
+            attribute 'c2' = "REQ-SRD-085";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`comment(5)` at line 6, `comment(\"t\", about=Missing)` at line 7, `doc(\"t\", about=Automobile)` at line 9";
+            attribute 'c6' = "one error each, with the line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-010'> TcWrt010 {
+            // style: row
+            attribute 'c1' = "TC-WRT-010";
+            attribute 'c2' = "REQ-WRT-010";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure models of training 01 (built by hand as stand-ins for the reader)";
+            attribute 'c6' = "each text equals the golden text of TC-TRN-008 byte for byte";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-048'> TcSwr048 {
+            // style: row
+            attribute 'c1' = "TC-SWR-048";
+            attribute 'c2' = "REQ-SWR-044";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the private import of ISQ::TorqueValue and of ScalarValues::Integer";
+            attribute 'c6' = "two import lines after the standard import, in this order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-049'> TcSwr049 {
+            // style: row
+            attribute 'c1' = "TC-SWR-049";
+            attribute 'c2' = "REQ-SWR-045";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a public import of ISQ::TorqueValue";
+            attribute 'c6' = "`public import ISQ::TorqueValue;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-050'> TcSwr050 {
+            // style: row
+            attribute 'c1' = "TC-SWR-050";
+            attribute 'c2' = "REQ-SWR-046";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a private part, a public attribute definition, a private port definition and an unmarked part";
+            attribute 'c6' = "the keyword before each marked definition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-051'> TcSwr051 {
+            // style: row
+            attribute 'c1' = "TC-SWR-051";
+            attribute 'c2' = "REQ-SWR-047";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the alias Car of Automobile and the alias Torque of the library member ISQ::TorqueValue";
+            attribute 'c6' = "two alias lines";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-052'> TcSwr052 {
+            // style: row
+            attribute 'c1' = "TC-SWR-052";
+            attribute 'c2' = "REQ-SWR-048";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an alias with a doc, an alias with a comment and an alias with none";
+            attribute 'c6' = "a body for the first two, a semicolon for the third";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-053'> TcSwr053 {
+            // style: row
+            attribute 'c1' = "TC-SWR-053";
+            attribute 'c2' = "REQ-SWR-049";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "documentation of the package (one line) and of a part (two lines)";
+            attribute 'c6' = "a doc block as first element of each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-054'> TcSwr054 {
+            // style: row
+            attribute 'c1' = "TC-SWR-054";
+            attribute 'c2' = "REQ-SWR-050";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a named comment and an unnamed comment about Automobile";
+            attribute 'c6' = "two comment lines";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-055'> TcSwr055 {
+            // style: row
+            attribute 'c1' = "TC-SWR-055";
+            attribute 'c2' = "REQ-SWR-051";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an attribute `torque` typed by the library member ISQ::TorqueValue";
+            attribute 'c6' = "`attribute torque : ISQ::TorqueValue;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-056'> TcSwr056 {
+            // style: row
+            attribute 'c1' = "TC-SWR-056";
+            attribute 'c2' = "REQ-SWR-052";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "two aliases Car, and an alias Automobile of a part Automobile";
+            attribute 'c6' = "one error naming both";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-057'> TcSwr057 {
+            // style: row
+            attribute 'c1' = "TC-SWR-057";
+            attribute 'c2' = "REQ-SWR-053";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with every element kind";
+            attribute 'c6' = "documentation, imports, definitions, aliases, comments in this order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-008'> TcTrn008 {
+            // style: row
+            attribute 'c1' = "TC-TRN-008";
+            attribute 'c2' = "REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate the three package originals";
+            attribute 'c6' = "exit 0 and the golden texts of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-008'> TcRef008 {
+            // style: row
+            attribute 'c1' = "TC-REF-008";
+            attribute 'c2' = "REQ-REF-008";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the three translated package originals checked by the real pilot";
+            attribute 'c6' = "ACCEPTED each";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'SMOKE-TRN-006'> SmokeTrn006 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-006";
+            attribute 'c2' = "REQ-REF-008, REQ-WRT-010";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the three translated package originals checked by the real pilot";
+            attribute 'c6' = "ACCEPTED each";
+            attribute 'c7' = "verdict (stage 3)";
+        }
         verification def <'TC-REF-004'> TcRef004 {
             // style: row
             attribute 'c1' = "TC-REF-004";
@@ -8794,9 +9145,316 @@ package Spec_snakeoil {
             attribute 'Given' = "the outputs of TC-TRN-007 written to files";
             attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
             attribute 'Then' = "the verdict is ACCEPTED for each";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-007'; verify requirement : 'REQ-WRT-009'; }
+        }
+        verification def <'TC-LIB-030#scenario'> TcLib030Scenario {
+            attribute '@Title' = "Library modules";
+            attribute 'Verifies' = "REQ-LIB-030";
+            attribute 'Given' = "a file with `from snakeoil.lib.isq import TorqueValue`, `from snakeoil.lib.scalar_values import Integer` and `x: attribute[TorqueValue]` in a part";
+            attribute 'When' = "strict mypy is run on it";
+            attribute 'Then' = "it reports no findings; TorqueValue is an attribute class";
+            // derived
+            objective { verify requirement : 'REQ-LIB-030'; }
+        }
+        verification def <'TC-LIB-031#scenario'> TcLib031Scenario {
+            attribute '@Title' = "Visibility decorators";
+            attribute 'Verifies' = "REQ-LIB-031";
+            attribute 'Given' = "`@private class A(Part)` and `@public class B(Part)`";
+            attribute 'When' = "the module is imported and strict mypy is run";
+            attribute 'Then' = "A and B are the classes themselves (`A.__name__` is `A`) and mypy reports no findings";
+            // derived
+            objective { verify requirement : 'REQ-LIB-031'; }
+        }
+        verification def <'TC-LIB-032#scenario'> TcLib032Scenario {
+            attribute '@Title' = "Comment, doc and public_import";
+            attribute 'Verifies' = "REQ-LIB-032";
+            attribute 'Given' = "the four calls with a class A";
+            attribute 'When' = "they are run";
+            attribute 'Then' = "each returns None; mypy accepts `Comment1 = comment(\"t\")` as an assignment";
+            // derived
+            objective { verify requirement : 'REQ-LIB-032'; }
+        }
+        verification def <'TC-LIB-033#scenario'> TcLib033Scenario {
+            attribute '@Title' = "Corpus package examples pass the checks";
+            attribute 'Verifies' = "REQ-LIB-033";
+            attribute 'Given' = "the three originals (written in slice 8) copied to .py files";
+            attribute 'When' = "strict mypy and ruff are run on each copy";
+            attribute 'Then' = "both report no findings for each";
+            // derived
+            objective { verify requirement : 'REQ-LIB-033'; }
+        }
+        verification def <'TC-RDR-015#scenario'> TcRdr015Scenario {
+            attribute '@Title' = "The corpus package examples are read as a whole";
+            attribute 'Verifies' = "REQ-RDR-015";
+            attribute 'Given' = "`examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`";
+            attribute 'When' = "read_model is run on each";
+            attribute 'Then' = "packages: the public import of ISQ::TorqueValue, the private part Automobile, the aliases Car (of Automobile) and Torque (of ISQ::TorqueValue) and the package documentation; comments: the named comment Comment1, the comment about Automobile and a comment about the alias Car; documentation: the documentation of Automobile and of the alias Car; no problem for any";
+            // derived
+            objective { verify requirement : 'REQ-RDR-015'; }
+        }
+        verification def <'TC-SRD-071#scenario'> TcSrd071Scenario {
+            attribute '@Title' = "Library import";
+            attribute 'Verifies' = "REQ-SRD-071";
+            attribute 'Given' = "`from snakeoil.lib.isq import TorqueValue` at line 3 and `from snakeoil.lib.scalar_values import Integer` at line 4";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two private imports: ISQ::TorqueValue and ScalarValues::Integer, in this order, and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-071'; }
+        }
+        verification def <'TC-SRD-072#scenario'> TcSrd072Scenario {
+            attribute '@Title' = "Unknown library module";
+            attribute 'Verifies' = "REQ-SRD-072";
+            attribute 'Given' = "`from snakeoil.lib.mass import Kilogram` at line 3";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming the module mass at line 3; the import is not in the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-072'; }
+        }
+        verification def <'TC-SRD-073#scenario'> TcSrd073Scenario {
+            attribute '@Title' = "Module alias and qualified name";
+            attribute 'Verifies' = "REQ-SRD-073";
+            attribute 'Given' = "`import snakeoil.lib.isq as isq` and a part with `torque: attribute[isq.TorqueValue]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the part has the attribute torque typed ISQ::TorqueValue and no import is added to the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-073'; }
+        }
+        verification def <'TC-SRD-074#scenario'> TcSrd074Scenario {
+            attribute '@Title' = "Unknown module alias";
+            attribute 'Verifies' = "REQ-SRD-074";
+            attribute 'Given' = "a part with `x: attribute[unknown.Mass]` at line 8 and no import of unknown";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming unknown at line 8";
+            // derived
+            objective { verify requirement : 'REQ-SRD-074'; }
+        }
+        verification def <'TC-SRD-075#scenario'> TcSrd075Scenario {
+            attribute '@Title' = "Public import";
+            attribute 'Verifies' = "REQ-SRD-075";
+            attribute 'Given' = "`from snakeoil.lib.isq import TorqueValue`, `from snakeoil.lib.scalar_values import Integer` and `public_import(TorqueValue)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the import of TorqueValue is public and the import of Integer is private";
+            // derived
+            objective { verify requirement : 'REQ-SRD-075'; }
+        }
+        verification def <'TC-SRD-076#scenario'> TcSrd076Scenario {
+            attribute '@Title' = "Visibility reading";
+            attribute 'Verifies' = "REQ-SRD-076";
+            attribute 'Given' = "the three classes, and `@private class L(Attribute)` and `@private class Q(PortDef)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "A is private, B is public, C has none; L and Q are private; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-076'; }
+        }
+        verification def <'TC-SRD-077#scenario'> TcSrd077Scenario {
+            attribute '@Title' = "Misused visibility mark";
+            attribute 'Verifies' = "REQ-SRD-077";
+            attribute 'Given' = "a part class with `@private()` at line 6, `@private class S(Action)` at line 9 and the statement `public_import(Missing)` at line 12";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three errors at lines 6, 9 and 12, each naming the class or the name";
+            // derived
+            objective { verify requirement : 'REQ-SRD-077'; }
+        }
+        verification def <'TC-SRD-078#scenario'> TcSrd078Scenario {
+            attribute '@Title' = "Alias reading";
+            attribute 'Verifies' = "REQ-SRD-078";
+            attribute 'Given' = "the part class Automobile, `import snakeoil.lib.isq as isq`, `Car = Automobile` at line 8 and `Torque = isq.TorqueValue` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the aliases Car (of Automobile) at line 8 and Torque (of ISQ::TorqueValue) at line 9, in this order, and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-078'; }
+        }
+        verification def <'TC-SRD-079#scenario'> TcSrd079Scenario {
+            attribute '@Title' = "Bad alias";
+            attribute 'Verifies' = "REQ-SRD-079";
+            attribute 'Given' = "the part class Automobile, `Car = Unknown` at line 8, `Car = Automobile` at line 9 and `Car = Automobile` at line 10";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error naming Unknown at line 8 and an error naming Car at line 10; the alias at line 9 is read";
+            // derived
+            objective { verify requirement : 'REQ-SRD-079'; }
+        }
+        verification def <'TC-SRD-080#scenario'> TcSrd080Scenario {
+            attribute '@Title' = "Docstring reading";
+            attribute 'Verifies' = "REQ-SRD-080";
+            attribute 'Given' = "a module with a docstring and the classes `Automobile(Part)`, `Status(Attribute)` and `Link(PortDef)` with docstrings, a class `Plain(Part)` without one and a class `Blank(Part)` with a docstring of only blank lines";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the package and the three definitions have their documentation; Plain and Blank have none; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-080'; }
+        }
+        verification def <'TC-SRD-081#scenario'> TcSrd081Scenario {
+            attribute '@Title' = "Order of documentation lines";
+            attribute 'Verifies' = "REQ-SRD-081";
+            attribute 'Given' = "a part class whose docstring is `First line.`, an empty line and `Second.`, indented by four spaces";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the documentation of the part has the three lines in this order, without the indentation";
+            // derived
+            objective { verify requirement : 'REQ-SRD-081'; }
+        }
+        verification def <'TC-SRD-082#scenario'> TcSrd082Scenario {
+            attribute '@Title' = "Comment reading";
+            attribute 'Verifies' = "REQ-SRD-082";
+            attribute 'Given' = "`comment(\"Unnamed.\")` at line 5 and `Comment1 = comment(\"Named.\")` at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an unnamed comment with the text Unnamed. at line 5 and a comment named Comment1 with the text Named. at line 6, in this order";
+            // derived
+            objective { verify requirement : 'REQ-SRD-082'; }
+        }
+        verification def <'TC-SRD-083#scenario'> TcSrd083Scenario {
+            attribute '@Title' = "Comment about an element";
+            attribute 'Verifies' = "REQ-SRD-083";
+            attribute 'Given' = "the part class Automobile, `Car = Automobile` and the two comment statements";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one comment about Automobile and one about the alias Car, with their texts";
+            // derived
+            objective { verify requirement : 'REQ-SRD-083'; }
+        }
+        verification def <'TC-SRD-084#scenario'> TcSrd084Scenario {
+            attribute '@Title' = "Documentation of an alias";
+            attribute 'Verifies' = "REQ-SRD-084";
+            attribute 'Given' = "the part class Automobile, `Car = Automobile` and `doc(\"Alias doc.\", about=Car)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the alias Car has the documentation `Alias doc.` and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-084'; }
+        }
+        verification def <'TC-SRD-085#scenario'> TcSrd085Scenario {
+            attribute '@Title' = "Bad comment or doc";
+            attribute 'Verifies' = "REQ-SRD-085";
+            attribute 'Given' = "the part class Automobile, `comment(5)` at line 6, `comment(\"t\", about=Missing)` at line 7 and `doc(\"t\", about=Automobile)` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three errors at lines 6, 7 and 9";
+            // derived
+            objective { verify requirement : 'REQ-SRD-085'; }
+        }
+        verification def <'TC-WRT-010#scenario'> TcWrt010Scenario {
+            attribute '@Title' = "The corpus package examples are written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-010";
+            attribute 'Given' = "the structure models of the three package originals (built by hand as stand-ins for the reader)";
+            attribute 'When' = "write_structure is run on each";
+            attribute 'Then' = "each text equals its golden text of TC-TRN-008 byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-WRT-010'; }
+        }
+        verification def <'TC-SWR-048#scenario'> TcSwr048Scenario {
+            attribute '@Title' = "Imports";
+            attribute 'Verifies' = "REQ-SWR-044";
+            attribute 'Given' = "a model with the imports of ISQ::TorqueValue and ScalarValues::Integer, both private";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the lines `private import ScalarValues::*;`, `private import ISQ::TorqueValue;` and `private import ScalarValues::Integer;` follow each other under the package line";
+            // derived
+            objective { verify requirement : 'REQ-SWR-044'; }
+        }
+        verification def <'TC-SWR-049#scenario'> TcSwr049Scenario {
+            attribute '@Title' = "Public import";
+            attribute 'Verifies' = "REQ-SWR-045";
+            attribute 'Given' = "a model with the public import of ISQ::TorqueValue";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `public import ISQ::TorqueValue;` and no `private import ISQ::TorqueValue;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-045'; }
+        }
+        verification def <'TC-SWR-050#scenario'> TcSwr050Scenario {
+            attribute '@Title' = "Visibility keyword";
+            attribute 'Verifies' = "REQ-SWR-046";
+            attribute 'Given' = "the part Automobile marked private, the attribute definition Status marked public, the port definition Link marked private and the part Engine unmarked";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `private part def Automobile {`, `public attribute def Status {`, `private port def Link {` and `part def Engine {`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-046'; }
+        }
+        verification def <'TC-SWR-051#scenario'> TcSwr051Scenario {
+            attribute '@Title' = "Alias";
+            attribute 'Verifies' = "REQ-SWR-047";
+            attribute 'Given' = "a model with the part Automobile, the alias Car of it and the alias Torque of ISQ::TorqueValue";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`, each after a blank line";
+            // derived
+            objective { verify requirement : 'REQ-SWR-047'; }
+        }
+        verification def <'TC-SWR-052#scenario'> TcSwr052Scenario {
+            attribute '@Title' = "Alias body";
+            attribute 'Verifies' = "REQ-SWR-048";
+            attribute 'Given' = "the aliases Car (with the documentation `Alias doc.`), Auto (with the comment `Alias note.`) and Torque (with neither)";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "`alias Car for Automobile {` with `doc /* Alias doc. */` inside, `alias Auto for Automobile {` with `comment /* Alias note. */` inside and `alias Torque for ISQ::TorqueValue;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-048'; }
+        }
+        verification def <'TC-SWR-053#scenario'> TcSwr053Scenario {
+            attribute '@Title' = "Documentation block";
+            attribute 'Verifies' = "REQ-SWR-049";
+            attribute 'Given' = "a model with the package documentation `Package doc.` and a part Automobile with the documentation lines `One.` and `Two.`";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the line `doc /* Package doc. */` follows the package line, and the part has `doc /*`, ` * One.`, ` * Two.` and ` */` as its first lines, indented under it";
+            // derived
+            objective { verify requirement : 'REQ-SWR-049'; }
+        }
+        verification def <'TC-SWR-054#scenario'> TcSwr054Scenario {
+            attribute '@Title' = "Comments";
+            attribute 'Verifies' = "REQ-SWR-050";
+            attribute 'Given' = "a model with the comment Comment1 (`Named.`) and the comment about Automobile (`About.`)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text has `comment Comment1 /* Named. */` and `comment about Automobile /* About. */`, each after a blank line";
+            // derived
+            objective { verify requirement : 'REQ-SWR-050'; }
+        }
+        verification def <'TC-SWR-055#scenario'> TcSwr055Scenario {
+            attribute '@Title' = "Qualified library type";
+            attribute 'Verifies' = "REQ-SWR-051";
+            attribute 'Given' = "a part with the attribute torque typed by the library member ISQ::TorqueValue";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the part has the line `attribute torque : ISQ::TorqueValue;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-051'; }
+        }
+        verification def <'TC-SWR-056#scenario'> TcSwr056Scenario {
+            attribute '@Title' = "Alias name collision";
+            attribute 'Verifies' = "REQ-SWR-052";
+            attribute 'Given' = "a model with the aliases Car and car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "an error that names Car and car, and an error that names the alias Automobile and the part Automobile";
+            // derived
+            objective { verify requirement : 'REQ-SWR-052'; }
+        }
+        verification def <'TC-SWR-057#scenario'> TcSwr057Scenario {
+            attribute '@Title' = "Order of a package";
+            attribute 'Verifies' = "REQ-SWR-053";
+            attribute 'Given' = "a model with a comment, an alias, a part, a public import and the package documentation, given in this order";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the order in the text is: documentation, standard import, the public import, the part, the alias, the comment";
+            // derived
+            objective { verify requirement : 'REQ-SWR-053'; }
+        }
+        verification def <'TC-TRN-008#scenario'> TcTrn008Scenario {
+            attribute '@Title' = "The corpus package examples are translated";
+            attribute 'Verifies' = "REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034";
+            attribute 'Note' = "the golden texts are `specs/snakeoil/staging/slice8/golden/corpus_packages.sysml`, `corpus_comments.sysml` and `corpus_documentation.sysml` (installed as `tests/helpers/golden/...`); the package carries the docstring of the module as `doc`; each element block follows a blank line; they were accepted by the real pilot on 2026-11-29";
+            attribute 'Given' = "`examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`";
+            attribute 'When' = "`translate` is run on each";
+            attribute 'Then' = "the exit code is 0 and each output equals its golden file";
+            // derived
+            objective { verify requirement : 'REQ-STR-028'; verify requirement : 'REQ-STR-029'; verify requirement : 'REQ-STR-030'; verify requirement : 'REQ-STR-031'; verify requirement : 'REQ-STR-032'; verify requirement : 'REQ-STR-033'; verify requirement : 'REQ-STR-034'; }
+        }
+        verification def <'TC-REF-008#scenario'> TcRef008Scenario {
+            attribute '@Title' = "The pilot accepts the package examples";
+            attribute 'Verifies' = "REQ-REF-008";
+            attribute 'Given' = "the outputs of TC-TRN-008 written to files (SMOKE-TRN-006 is the automated check of this scenario)";
+            attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED for each, with the package documentation, imports, visibility, aliases and comments in the model";
+            // derived
+            objective { verify requirement : 'REQ-REF-008'; }
+        }
+        verification def <'SMOKE-TRN-006#scenario'> SmokeTrn006Scenario {
+            attribute '@Title' = "The pilot accepts the translated corpus package examples";
+            attribute 'Verifies' = "REQ-REF-008, REQ-WRT-010";
+            attribute 'Given' = "the outputs of TC-TRN-008 written to files";
+            attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED for each";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-008'; verify requirement : 'REQ-WRT-010'; }
         }
     }
     // file: top-level-spec.md
