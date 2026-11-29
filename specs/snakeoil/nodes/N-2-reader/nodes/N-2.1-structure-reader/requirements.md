@@ -12,7 +12,9 @@
 | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
 | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
 | 5 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
-| 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056 |
+| 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
+| 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
+| 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
 
 ## Requirements
 
@@ -559,34 +561,34 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-047
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28
 
 ### REQ-SRD-048 – States and the initial state
 - Level: low   Subject: StructureReader
 - Group: State machine reading
 - Text: The StructureReader shall read each nested class with the single base State as a state of the machine in source order, and the state with the class attribute `initial = True` as the initial state.
-- Rationale: Example: `class Idle(State): initial = True`.
+- Rationale: Example: `class Idle(State): initial = True`. The annotated form `initial: bool = True` is read the same way (A-17, F-3).
 - Parent: REQ-RDR-013
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-048
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Verified by: TC-SRD-048, TC-SRD-058
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-049 – Entry and exit actions
 - Level: low   Subject: StructureReader
 - Group: State machine reading
 - Text: The StructureReader shall read each method of a state decorated with on_entry or on_exit as an entry action or an exit action with its name, in source order, and keep the source text of its body.
-- Rationale: The SysML result holds the name and the body as a comment (REQ-BEH-003). The body is never executed (DR-5).
+- Rationale: The SysML result holds the name and the body as a comment (REQ-BEH-003). The body is never executed (DR-5). The body is kept as unparsed text, formatting normalized (A-17, F-4); a second action of a kind is an error (REQ-SRD-057).
 - Parent: REQ-RDR-013
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-049
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-050 – Transitions
 - Level: low   Subject: StructureReader
@@ -598,8 +600,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-050
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-051 – Guards and triggers
 - Level: low   Subject: StructureReader
@@ -611,8 +613,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-051
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-052 – Missing or wrong subject
 - Level: low   Subject: StructureReader
@@ -624,8 +626,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-052
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-053 – Not exactly one initial state
 - Level: low   Subject: StructureReader
@@ -637,8 +639,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-053
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-054 – Unknown source or target
 - Level: low   Subject: StructureReader
@@ -650,8 +652,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-054
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-055 – Guard outside the subset or off the subject
 - Level: low   Subject: StructureReader
@@ -663,8 +665,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-055
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SRD-056 – Malformed state machine class
 - Level: low   Subject: StructureReader
@@ -676,8 +678,190 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-056
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
+
+### REQ-SRD-057 – Second entry or exit action
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If a state has more than one entry action or more than one exit action, then the StructureReader shall report an error naming the second one and its line.
+- Rationale: The pilot rejects a state with more than one entry action ("at most one entry action"); verification finding F-2 of slice 6 (A-17). The first action of each kind is kept.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-057
+- Status: Approved
+- History: slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28
+
+### REQ-SRD-058 – Constructs that would be lost
+- Level: low   Subject: StructureReader
+- Group: State machine problems
+- Text: If a method has more than one transition decorator, an async method has a decorator of the language, a method of the machine has an entry or exit decorator, or a machine gives its subject more than once, then the StructureReader shall report an error with the name and the line.
+- Rationale: Same rule as REQ-SRD-056: nothing is dropped silently (verification finding F-3 of slice 6, A-17). For a repeated subject the first one is used.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-058
+- Status: Approved
+- History: slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28
+
+### REQ-SRD-059 – Attribute definition members
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read each annotated member attribute[T] of a class derived from Attribute as a member of the attribute definition with its name, its type and its line.
+- Rationale: Example: `gear_setting: attribute[int]` gives the member `gearSetting : Integer`.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-059
 - Status: Draft
-- History: slice 6 draft, 2026-11-28
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-060 – Attribute typed by an attribute class
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall accept an attribute class of the model as the type T of an annotation attribute[T].
+- Rationale: Example: `status: attribute[VehicleStatus]`. Today only scalars and unit types are types.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-060
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-061 – Reference parts
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read an annotated member Ref[P] of a part class as a part usage marked as reference with its name, its type and its line.
+- Rationale: Example: `driver: Ref[Person]`.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-061
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-062 – Abstract part classes
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read a part class decorated with abstract as an abstract part definition.
+- Rationale: Example: `@abstract class Vehicle(Part)`. The decorator is read by name, as on_entry is.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-062
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-063 – General types
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read the bases of a module-level class that are part classes of the model as the general types of the part definition, in source order.
+- Rationale: Example: `class HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle)`. A class with the single base Part has none.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-063
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-064 – Wrong base of a part class
+- Level: low   Subject: StructureReader
+- Group: Structure form problems
+- Text: If a module-level class has a base that is no part class of the model next to a part base, then the StructureReader shall report an error with the class name and line.
+- Rationale: Example: `class X(Vehicle, int)`. Replaces the error of slice 4 for a single part base (REQ-SRD-002 is unchanged).
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-064
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-065 – Multiplicity
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the lower and upper bound, the unbounded upper bound for Many[P].
+- Rationale: Example: `Many[Cylinder, Literal[4], Literal[6]]` is [4..6]; `Many[Wheel, Literal[4]]` is [4]; `Many[VehiclePart]` is [*].
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-065
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-066 – Wrong multiplicity
+- Level: low   Subject: StructureReader
+- Group: Structure form problems
+- Text: If a Many annotation has a bound that is no Literal of a non-negative integer, or a lower bound above the upper bound, then the StructureReader shall report an error with the member name.
+- Rationale: Example: `Many[Wheel, Literal[6], Literal[4]]` and `Many[Wheel, 4]`.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-066
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-067 – Subsets
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read the value subsets("name") of a part member as the subsetted member name.
+- Rationale: Example: `eng: Engine = subsets("parts")`. The value is never evaluated (REQ-SRD-001).
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-067
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-068 – Subsets of an unknown member
+- Level: low   Subject: StructureReader
+- Group: Structure form problems
+- Text: If the name of a subsets value is no part member of the same class, then the StructureReader shall report an error with the member name and its line.
+- Rationale: Example: `subsets("parts")` in a class without the member `parts`.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-068
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-069 – Redefines
+- Level: low   Subject: StructureReader
+- Group: Structure form reading
+- Text: The StructureReader shall read the value redefines(Class.member) of a part member as the redefined member of that general type.
+- Rationale: Example: `small_eng: SmallEngine = redefines(Vehicle.eng)` redefines `eng`. The OMG anonymous form `part redefines cyl[4]` needs a name (deviation of OC-1).
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-069
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SRD-070 – Redefines of an unknown member
+- Level: low   Subject: StructureReader
+- Group: Structure form problems
+- Text: If the class of a redefines value is no general type of the owner class, or has no such part member, then the StructureReader shall report an error with the member name and its line.
+- Rationale: Example: `redefines(Engine.cyl)` in a class that does not derive from Engine.
+- Parent: REQ-RDR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-070
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
 
 ## Assumptions
 
@@ -728,7 +912,7 @@ none
 | REQ-SRD-040 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-040 | Draft |
 | REQ-SRD-041 | low | REQ-RDR-012 | StructureReader | – | – | TC-SRD-041 | Draft |
 | REQ-SRD-047 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-047 | Draft |
-| REQ-SRD-048 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-048 | Draft |
+| REQ-SRD-048 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-048, TC-SRD-058 | Draft |
 | REQ-SRD-049 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-049 | Draft |
 | REQ-SRD-050 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-050 | Draft |
 | REQ-SRD-051 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-051 | Draft |
@@ -737,3 +921,17 @@ none
 | REQ-SRD-054 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-054 | Draft |
 | REQ-SRD-055 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-055 | Draft |
 | REQ-SRD-056 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-056 | Draft |
+| REQ-SRD-057 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-057 | Draft |
+| REQ-SRD-058 | low | REQ-RDR-013 | StructureReader | – | – | TC-SRD-058 | Draft |
+| REQ-SRD-059 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-059 | Draft |
+| REQ-SRD-060 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-060 | Draft |
+| REQ-SRD-061 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-061 | Draft |
+| REQ-SRD-062 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-062 | Draft |
+| REQ-SRD-063 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-063 | Draft |
+| REQ-SRD-064 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-064 | Draft |
+| REQ-SRD-065 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-065 | Draft |
+| REQ-SRD-066 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-066 | Draft |
+| REQ-SRD-067 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-067 | Draft |
+| REQ-SRD-068 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-068 | Draft |
+| REQ-SRD-069 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-069 | Draft |
+| REQ-SRD-070 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-070 | Draft |

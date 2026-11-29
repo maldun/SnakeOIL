@@ -15,11 +15,13 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
 | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
+| 14 | Structure forms (corpus) | Attribute members, reference parts, abstract, specialization, multiplicity, subsetting and redefinition forms (corpus, slice 7) | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 |
+| 15 | Structure translation (corpus) | Those forms become SysML (corpus, slice 7) | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 |
 
 ## Requirements
 
@@ -962,6 +964,201 @@
 - Status: Draft
 - History: slice 5 draft, 2026-11-25
 
+### REQ-SYN-023 – Attribute definition members
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept annotated members of the form name: attribute[T] in a class derived from Attribute as the attributes of an attribute definition.
+- Rationale: OMG training 02 has `attribute def VehicleStatus { attribute gearSetting : Integer; }`. Example: `class VehicleStatus(Attribute): gear_setting: attribute[int]`; a part member `status: attribute[VehicleStatus]` is typed by it.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-059, TC-SRD-060
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-024 – Reference part form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept an annotated member of the form name: Ref[P], with P a part class of the model, as a reference part.
+- Rationale: Training 02: `ref part driver : Person;`. Example: `driver: Ref[Person]`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-061
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-025 – Abstract part form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition.
+- Rationale: Training 03: `abstract part def Vehicle;`. Example: `@abstract class Vehicle(Part): ...`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-062
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-026 – Specialization form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them.
+- Rationale: Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-063, TC-SRD-064
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-027 – Multiplicity form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the multiplicity [*], [n] or [lo..hi].
+- Rationale: Training 04 and 05: `[*]`, `[4]`, `[4..6]`. `Many[P, 4]` fails strict mypy, so the bounds are `Literal` types (spike 2026-11-28, decision of maldun).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-065, TC-SRD-066
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-028 – Subsetting form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the value subsets("name") of a part member as a subsetting of the member of the same part class with that name.
+- Rationale: Training 04: `part eng : Engine subsets parts;`. The name is a string, because the member is no name in the class body (ruff F821, spike 2026-11-28). Example: `eng: Engine = subsets("parts")`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-067, TC-SRD-068
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SYN-029 – Redefinition form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the value redefines(Class.member) of a part member as a redefinition of that member of a general type.
+- Rationale: Training 05: `part smallEng : SmallEngine redefines eng;`. Example: `small_eng: SmallEngine = redefines(Vehicle.eng)`. The anonymous `part redefines cyl[4]` of the OMG file is written with a name (deviation of OC-1, decision of maldun 2026-11-28).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-069, TC-SRD-070
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-021 – Attribute definition members translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the attribute members of an attribute class as attribute usages inside the SysML attribute definition.
+- Rationale: Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-037
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-022 – Reference part translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a Ref member as a SysML reference part usage.
+- Rationale: Example: `ref part driver : Person;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-038
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-023 – Abstract part translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write an abstract part class as an abstract part definition.
+- Rationale: Example: `abstract part def Vehicle;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-039
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-024 – Specialization translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition.
+- Rationale: Example: `part def PoweredVehicle :> Vehicle { ... }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-040
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-025 – Multiplicity translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type.
+- Rationale: Example: `part wheels : Wheel[4] subsets parts;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-041
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-026 – Subsetting translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member.
+- Rationale: Example: `part eng : Engine subsets parts;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-042
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-STR-027 – Redefinition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member.
+- Rationale: Example: `part smallEng : SmallEngine redefines eng;`; a member with the same name as the redefined one is written `part cyl : Cylinder[4] redefines cyl;` (PRT-17).
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-043
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-REF-007 – Structure examples acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 7. The prototype tests PRT-13 to PRT-17 show the target forms.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-007
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1043,6 +1240,21 @@
 | REQ-STR-018 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-026, TC-TRN-005 | Draft |
 | REQ-STR-019 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-028, TC-TRN-005 | Draft |
 | REQ-STR-020 | top | FR-3 | SnakeOILSystem | – | – | TC-SWR-029, TC-TRN-005 | Draft |
+| REQ-SYN-023 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-059, TC-SRD-060 | Draft |
+| REQ-SYN-024 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-061 | Draft |
+| REQ-SYN-025 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-062 | Draft |
+| REQ-SYN-026 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-063, TC-SRD-064 | Draft |
+| REQ-SYN-027 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-065, TC-SRD-066 | Draft |
+| REQ-SYN-028 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-067, TC-SRD-068 | Draft |
+| REQ-SYN-029 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-069, TC-SRD-070 | Draft |
+| REQ-STR-021 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-037 | Draft |
+| REQ-STR-022 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-038 | Draft |
+| REQ-STR-023 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-039 | Draft |
+| REQ-STR-024 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-040 | Draft |
+| REQ-STR-025 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-041 | Draft |
+| REQ-STR-026 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-042 | Draft |
+| REQ-STR-027 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-043 | Draft |
+| REQ-REF-007 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-007 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

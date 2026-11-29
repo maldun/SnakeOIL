@@ -11,6 +11,7 @@
 | 2 | Quality | Dependencies and type checking | REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-012 |
 | 3 | Action vocabulary | Names for actions (Flashlight actions, slice 5) | REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021 |
 | 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
+| 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
 
 ## Requirements
 
@@ -297,8 +298,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-022
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28
 
 ### REQ-LIB-023 – Transition and action decorators
 - Level: high   Subject: LanguageLib
@@ -310,8 +311,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-023
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28
 
 ### REQ-LIB-024 – State machine model type check
 - Level: high   Subject: LanguageLib
@@ -323,8 +324,73 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-024
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28
+
+### REQ-LIB-025 – Ref and Many types
+- Level: high   Subject: LanguageLib
+- Group: Structure form vocabulary
+- Text: The LanguageLib shall provide the generic types Ref and Many for the reference parts and the multiplicities of a model.
+- Rationale: Example: `Ref[Person]`, `Many[Wheel, Literal[4]]`. Many takes a part class and zero, one or two Literal bounds.
+- Parent: REQ-SYN-024, REQ-SYN-027
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-025
 - Status: Draft
-- History: slice 6 draft, 2026-11-28
+- History: slice 7 draft, 2026-11-29
+
+### REQ-LIB-026 – Abstract decorator
+- Level: high   Subject: LanguageLib
+- Group: Structure form vocabulary
+- Text: The LanguageLib shall provide the class decorator abstract that returns its class unchanged.
+- Rationale: Example: `@abstract class Vehicle(Part): ...`.
+- Parent: REQ-SYN-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-026
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-LIB-027 – Subsets and redefines markers
+- Level: high   Subject: LanguageLib
+- Group: Structure form vocabulary
+- Text: The LanguageLib shall provide the functions subsets and redefines, which mark a member and are never evaluated by the reader.
+- Rationale: Example: `eng: Engine = subsets("parts")`. Typed so that the value fits any annotation.
+- Parent: REQ-SYN-028, REQ-SYN-029
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-027
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-LIB-028 – Structure forms pass the strict type check
+- Level: high   Subject: LanguageLib
+- Group: Structure form vocabulary
+- Text: The LanguageLib shall type the forms of Ref, Many, abstract, subsets and redefines so that a model with them passes strict mypy and ruff.
+- Rationale: OC-2. Example: a subclass that redefines a member with a more special type.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-028
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-LIB-029 – Corpus structure examples pass the checks
+- Level: high   Subject: LanguageLib
+- Group: Structure form vocabulary
+- Text: The LanguageLib shall let the language versions of OMG training lessons 02 to 05 pass strict mypy and ruff.
+- Rationale: OC-2 for slice 7. Example: the shipped originals `examples/corpus_*.pyio`.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-029
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
 
 ## Assumptions
 
@@ -357,3 +423,8 @@ none
 | REQ-LIB-022 | high | REQ-SYN-006 | LanguageLib | – | – | TC-LIB-022 | Draft |
 | REQ-LIB-023 | high | REQ-BEH-003, REQ-BEH-004, REQ-BEH-005 | LanguageLib | – | – | TC-LIB-023 | Draft |
 | REQ-LIB-024 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-024 | Draft |
+| REQ-LIB-025 | high | REQ-SYN-024, REQ-SYN-027 | LanguageLib | – | – | TC-LIB-025 | Draft |
+| REQ-LIB-026 | high | REQ-SYN-025 | LanguageLib | – | – | TC-LIB-026 | Draft |
+| REQ-LIB-027 | high | REQ-SYN-028, REQ-SYN-029 | LanguageLib | – | – | TC-LIB-027 | Draft |
+| REQ-LIB-028 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-028 | Draft |
+| REQ-LIB-029 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-029 | Draft |

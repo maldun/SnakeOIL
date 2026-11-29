@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008 |
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009 |
 
 ## Requirements
 
@@ -112,8 +112,21 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-008
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28
+
+### REQ-WRT-009 – Structure forms in SysML
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the structure form additions of the structure model as SysML text accepted by the pilot.
+- Rationale: PRT-13 to PRT-17: the pilot accepts the target forms of training 02 to 05.
+- Parent: REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-WRT-009
 - Status: Draft
-- History: slice 6 draft, 2026-11-28
+- History: slice 7 draft, 2026-11-29
 
 ## Assumptions
 
@@ -130,3 +143,4 @@ none
 | REQ-WRT-006 | high | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | Writer | – | – | TC-WRT-006 | Draft |
 | REQ-WRT-007 | high | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | Writer | – | – | TC-WRT-007 | Draft |
 | REQ-WRT-008 | high | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-REF-006 | Writer | – | – | TC-WRT-008 | Draft |
+| REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |

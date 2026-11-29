@@ -14,7 +14,8 @@
 | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
 | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
 | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
-| 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035 |
+| 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
+| 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
 
 ## Requirements
 
@@ -406,8 +407,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-034
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SWR-031 – States and the entry transition
 - Level: low   Subject: StructureWriter
@@ -419,8 +420,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-035
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SWR-032 – Entry and exit actions
 - Level: low   Subject: StructureWriter
@@ -432,8 +433,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-036
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SWR-033 – Transitions with conditions
 - Level: low   Subject: StructureWriter
@@ -445,8 +446,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-037
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SWR-034 – Order of state definitions
 - Level: low   Subject: StructureWriter
@@ -458,8 +459,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-038
-- Status: Draft
-- History: slice 6 draft, 2026-11-28
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
 
 ### REQ-SWR-035 – Names in state machines
 - Level: low   Subject: StructureWriter
@@ -471,8 +472,112 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-039
+- Status: Approved
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
+
+### REQ-SWR-036 – Subject reference named like its part
+- Level: low   Subject: StructureWriter
+- Group: State machine layout and problems
+- Text: If the reference to the subject of a machine would get the same name as the subject part, then the StructureWriter shall report an error naming the machine.
+- Rationale: The reference is the camel-cased class name of the subject; for a part written in lower camel case (`class gadget(Part)`) it equals the type name and the pilot rejects `ref gadget : gadget;` (verification finding F-1 of slice 6, A-17).
+- Parent: REQ-SWR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-040
+- Status: Approved
+- History: slice 6 verification finding, 2026-11-28 (A-17)
+
+### REQ-SWR-037 – Attribute definition members
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write each member of an attribute definition as an attribute usage with its camel case name and its type inside the attribute definition.
+- Rationale: Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-037
 - Status: Draft
-- History: slice 6 draft, 2026-11-28
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-038 – Reference part usages
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write a part usage marked as reference with the keywords ref part.
+- Rationale: Example: `ref part driver : Person;`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-038
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-039 – Abstract part definitions
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write the keyword abstract before part def for an abstract part definition.
+- Rationale: Example: `abstract part def Vehicle;`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-039
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-040 – General types
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write the general types of a part definition after its name as :> and the type names separated by commas.
+- Rationale: Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-040
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-041 – Multiplicity
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write the multiplicity of a part usage as [*], [n] or [lo..hi] directly after the type name.
+- Rationale: Example: `part cyl : Cylinder[4..6];`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-041
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-042 – Subsets
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its camel case name after the type.
+- Rationale: Example: `part eng : Engine subsets parts;`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-042
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
+
+### REQ-SWR-043 – Redefines
+- Level: low   Subject: StructureWriter
+- Group: Structure form elements
+- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its camel case name after the type.
+- Rationale: Example: `part smallEng : SmallEngine redefines eng;`.
+- Parent: REQ-WRT-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-043
+- Status: Draft
+- History: slice 7 draft, 2026-11-29
 
 ## Assumptions
 
@@ -516,3 +621,11 @@ none
 | REQ-SWR-033 | low | REQ-WRT-008 | StructureWriter | – | – | TC-SWR-037 | Draft |
 | REQ-SWR-034 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-038 | Draft |
 | REQ-SWR-035 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-039 | Draft |
+| REQ-SWR-036 | low | REQ-SWR-015 | StructureWriter | – | – | TC-SWR-040 | Draft |
+| REQ-SWR-037 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-037 | Draft |
+| REQ-SWR-038 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-038 | Draft |
+| REQ-SWR-039 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-039 | Draft |
+| REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-040 | Draft |
+| REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-041 | Draft |
+| REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-042 | Draft |
+| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-043 | Draft |
