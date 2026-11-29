@@ -731,7 +731,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `abstract part def Vehicle;`.";
+            attribute 'Rationale' = "Example: `abstract part def Vehicle {`.";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -749,7 +749,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`.";
+            attribute 'Rationale' = "Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`.";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

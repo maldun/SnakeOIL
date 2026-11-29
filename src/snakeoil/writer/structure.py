@@ -12,6 +12,7 @@ from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionMember,
     AttributeDef,
+    AttributeType,
     Interface,
     Member,
     NestedAction,
@@ -102,8 +103,15 @@ def member_name(member: Member) -> str:
     )
 
 
-def attribute_definition(name: str) -> list[str]:
-    return [f"{INDENT}attribute def {quote(name)};"]
+def attribute_definition(definition: AttributeType) -> list[str]:
+    """`attribute def X;`, or with a body holding the members (REQ-SWR-037)."""
+    head = f"{INDENT}attribute def {quote(definition.name)}"
+    if not definition.members:
+        return [f"{head};"]
+    lines = [f"{head} {{"]
+    for member in definition.members:
+        lines += member_lines(definition.name, member)
+    return [*lines, f"{INDENT}}}"]
 
 
 def declared_port_definition(definition: PortDefinition) -> list[str]:
@@ -149,8 +157,29 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
             text += f" = {literal(member.default)}"
         return [f"{pad}{text};"]
     if isinstance(member, PartUsage):
-        return [f"{pad}part {name} : {sysml_type(member.type)};"]
+        return [f"{pad}{part_usage(name, member)};"]
     return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+
+
+def multiplicity(usage: PartUsage) -> str:
+    """`[*]`, `[n]` or `[lo..hi]`; nothing for the default 1 to 1 (REQ-SWR-041)."""
+    lower, upper = usage.lower, usage.upper
+    if (lower, upper) == (1, 1):
+        return ""
+    if upper is None:
+        return "[*]" if lower == 0 else f"[{lower}..*]"
+    return f"[{lower}]" if lower == upper else f"[{lower}..{upper}]"
+
+
+def part_usage(name: str, usage: PartUsage) -> str:
+    """`ref part x : T[4] subsets y redefines z` without the semicolon (REQ-SWR-038..043)."""
+    keyword = "ref part" if usage.reference else "part"
+    text = f"{keyword} {name} : {sysml_type(usage.type)}{multiplicity(usage)}"
+    if usage.subsets is not None:
+        text += f" subsets {quote(lower_camel(usage.subsets))}"
+    if usage.redefines is not None:
+        text += f" redefines {quote(lower_camel(usage.redefines))}"
+    return text
 
 
 def action_blocks(model: StructureModel) -> list[list[str]]:
@@ -162,7 +191,10 @@ def action_blocks(model: StructureModel) -> list[list[str]]:
 
 
 def part_definition(part: PartDef) -> list[str]:
-    lines = [f"{INDENT}part def {quote(part.name)} {{"]
+    head = f"{INDENT}{'abstract ' if part.abstract else ''}part def {quote(part.name)}"
+    if part.general_types:
+        head += " :> " + ", ".join(quote(g) for g in part.general_types)
+    lines = [f"{head} {{"]
     for member in part.members:
         lines += member_lines(part.name, member)
     lines.append(f"{INDENT}}}")
@@ -219,6 +251,14 @@ class _Collisions:
                     for f in definition.features
                 ],
                 f"port definition '{definition.name}'",
+            )
+        for attribute_type in self.model.attribute_types:
+            self.within(
+                [
+                    (lower_camel(m.name), f"{attribute_type.name}.{m.name}", m.line)
+                    for m in attribute_type.members
+                ],
+                f"attribute definition '{attribute_type.name}'",
             )
         for part in self.model.parts:
             self.members(part.name, part.members, f"part '{part.name}'")
@@ -374,7 +414,7 @@ def write_structure(
     file = file or f"{model.module}.pyio"
     _Collisions(model, diagnostics, file).find()
     blocks: list[list[str]] = [unit_type(unit) for unit in model.unit_types]
-    blocks += [attribute_definition(a.name) for a in model.attribute_types]
+    blocks += [attribute_definition(a) for a in model.attribute_types]
     blocks += [declared_port_definition(d) for d in model.port_defs]
     blocks += action_blocks(model)
     for definition in model.action_defs:

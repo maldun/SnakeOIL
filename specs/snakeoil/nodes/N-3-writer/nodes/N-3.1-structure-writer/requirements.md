@@ -518,7 +518,7 @@
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
 - Text: The StructureWriter shall write the keyword abstract before part def for an abstract part definition.
-- Rationale: Example: `abstract part def Vehicle;`.
+- Rationale: Example: `abstract part def Vehicle {`.
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
@@ -531,7 +531,7 @@
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
 - Text: The StructureWriter shall write the general types of a part definition after its name as :> and the type names separated by commas.
-- Rationale: Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`.
+- Rationale: Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`.
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test

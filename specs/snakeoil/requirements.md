@@ -994,7 +994,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure forms (corpus)
 - Text: The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition.
-- Rationale: Training 03: `abstract part def Vehicle;`. Example: `@abstract class Vehicle(Part): ...`.
+- Rationale: Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.
 - Parent: FR-10, HR-001
 - Priority: Must
 - Verification method: Test
@@ -1007,7 +1007,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure forms (corpus)
 - Text: The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them.
-- Rationale: Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.
+- Rationale: Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.
 - Parent: FR-10, HR-001
 - Priority: Must
 - Verification method: Test
@@ -1085,7 +1085,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure translation (corpus)
 - Text: The SnakeOILSystem shall write an abstract part class as an abstract part definition.
-- Rationale: Example: `abstract part def Vehicle;`.
+- Rationale: Example: `abstract part def Vehicle {`.
 - Parent: FR-10
 - Priority: Must
 - Verification method: Test

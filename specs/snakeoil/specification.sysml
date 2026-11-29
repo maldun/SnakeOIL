@@ -1421,7 +1421,7 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Structure forms (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 03: `abstract part def Vehicle;`. Example: `@abstract class Vehicle(Part): ...`.";
+            attribute 'Rationale' = "Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.";
             attribute 'Parent' = "FR-10, HR-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1440,7 +1440,7 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Structure forms (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.";
+            attribute 'Rationale' = "Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.";
             attribute 'Parent' = "FR-10, HR-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1556,7 +1556,7 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Structure translation (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `abstract part def Vehicle;`.";
+            attribute 'Rationale' = "Example: `abstract part def Vehicle {`.";
             attribute 'Parent' = "FR-10";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -5498,7 +5498,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "the scenario of abstract part definitions";
-            attribute 'c6' = "`abstract part def Vehicle;`";
+            attribute 'c6' = "`abstract part def Vehicle {`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-044'> TcSwr044 {
@@ -5508,7 +5508,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "the scenario of general types";
-            attribute 'c6' = "`part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`";
+            attribute 'c6' = "`part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-045'> TcSwr045 {
@@ -8276,7 +8276,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-039";
             attribute 'Given' = "the abstract part definition Vehicle without members and the part definition Engine without members";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `abstract part def Vehicle;` and `part def Engine;`";
+            attribute 'Then' = "the text has `abstract part def Vehicle {` and `part def Engine {`, each followed by `    }` (an empty part keeps the braces, as in slice 2)";
             // derived
             objective { verify requirement : 'REQ-SWR-039'; }
         }
@@ -8285,7 +8285,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-040";
             attribute 'Given' = "the part definitions PoweredVehicle (general type Vehicle, with a member) and HumanDrivenPoweredVehicle (general types HumanDrivenVehicle and PoweredVehicle, no member)";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`";
+            attribute 'Then' = "the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`";
             // derived
             objective { verify requirement : 'REQ-SWR-040'; }
         }
@@ -8328,10 +8328,10 @@ package Spec_snakeoil {
         verification def <'TC-TRN-007#scenario'> TcTrn007Scenario {
             attribute '@Title' = "The corpus structure examples are translated";
             attribute 'Verifies' = "REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027";
-            attribute 'Note' = "the golden texts are the target forms of PRT-13 to PRT-17 (`prototype/runs/prt-13..17-*.sysml`); they are fixed when the examples `examples/corpus_*.pyio` exist (T-34 to T-38), with the order of definitions as the writer gives it";
-            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`";
+            attribute 'Note' = "the golden texts are `tests/helpers/golden/corpus_parts.sysml`, `corpus_generalization.sysml`, `corpus_subsetting.sysml`, `corpus_redefinition.sysml` and `same_name_redefinition.sysml`; they follow the target forms of PRT-13 to PRT-17 with the writer's order of definitions (attribute definitions first, parts in source order, an empty part ends with `;`) and were accepted by the real pilot on 2026-11-29";
+            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`, and a model whose member `cyl` redefines the member `cyl` of its general type";
             attribute 'When' = "`translate` is run on each";
-            attribute 'Then' = "the exit code is 0 and the outputs equal the texts of `prototype/runs/prt-13-part-defs.sysml`, `prt-14-generalization.sysml`, `prt-15-subsetting.sysml` and `prt-16-redefinition.sysml` (without their first comment line), and `translate` of a part with a same-name redefinition gives the text of `prt-17-redefinition-same-name.sysml`";
+            attribute 'Then' = "the exit code is 0 and each output equals its golden file";
             // derived
             objective { verify requirement : 'REQ-STR-021'; verify requirement : 'REQ-STR-022'; verify requirement : 'REQ-STR-023'; verify requirement : 'REQ-STR-024'; verify requirement : 'REQ-STR-025'; verify requirement : 'REQ-STR-026'; verify requirement : 'REQ-STR-027'; }
         }

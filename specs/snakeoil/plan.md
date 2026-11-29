@@ -432,9 +432,10 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Demonstrator after this task: the four corpus examples are read completely, with no problem.
 
 ### T-37: Writing the structure forms
+- Done 2026-11-29 in the code (`writer/structure.py`: attribute definitions with members, `ref part`, `abstract`, `:>`, multiplicity, `subsets`, `redefines`). Decision: an empty part keeps `{ }` (TC-SWR-004 and two other old checks pin it), so the staged TC-SWR-043, TC-SWR-044, the goldens and the scenario text were changed from `;` to braces (the goldens are accepted by the real pilot again). All 39 staged checks of slice 7 pass, including translate (TC-TRN-007); the installed older copies still expect `;`: run `reinstall-slice7.sh` again.
 - Implements: REQ-SWR-037 to REQ-SWR-043, REQ-WRT-009
 - Touches: src/snakeoil/writer/structure.py, src/snakeoil/writer/names.py (collisions: a member named like the member it redefines is allowed, a duplicate is not)
-- Notes: an empty part definition now ends with `;` (today `{ }`; no existing check pins it, TC-SWR-043 and the goldens do). Built against hand-made models (stand-in of IF-002 v5), exact lines as in the scenarios; the order of definitions must keep a general type before its special type only if the pilot needs it (PRT-14 shows the pilot accepts the other order).
+- Notes: an empty part definition keeps its braces (`{` and `}`; TC-SWR-004 pins it, so the goldens and TC-SWR-043 follow it). Built against hand-made models (stand-in of IF-002 v5), exact lines as in the scenarios; the order of definitions must keep a general type before its special type only if the pilot needs it (PRT-14 shows the pilot accepts the other order).
 - Demonstrator after this task: the hand-made models of training 02 to 05 are written equal to the golden files.
 
 ### T-38: Translate, corpus examples, pilot

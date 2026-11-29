@@ -96,9 +96,9 @@ def test_tc_swr_042_reference_part_usages() -> None:
 
 @pytest.mark.req("REQ-SWR-039")
 def test_tc_swr_043_abstract_part_definitions() -> None:
-    """TC-SWR-043: an abstract part definition has the keyword abstract; an empty one ends with `;`.
+    """TC-SWR-043: an abstract part definition has the keyword abstract before `part def`.
 
-    Example: `abstract part def Vehicle;` and `part def Engine;`.
+    Example: `abstract part def Vehicle {` with its closing brace.
     """
     # Given an abstract part and an ordinary part, both without members
     model = StructureModel(
@@ -109,15 +109,15 @@ def test_tc_swr_043_abstract_part_definitions() -> None:
     text = write(model)
 
     # Then the lines are as in the example
-    assert "    abstract part def Vehicle;\n" in text
-    assert "    part def Engine;\n" in text
+    assert "    abstract part def Vehicle {\n    }\n" in text
+    assert "    part def Engine {\n    }\n" in text
 
 
 @pytest.mark.req("REQ-SWR-040")
 def test_tc_swr_044_general_types() -> None:
     """TC-SWR-044: the general types follow the name as `:>` and a comma separated list.
 
-    Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`.
+    Example: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`.
     """
     # Given a part with one general type and a member, and a part with two and no member
     model = StructureModel(
@@ -145,7 +145,8 @@ def test_tc_swr_044_general_types() -> None:
     # Then both lines are as in the example
     assert "    part def PoweredVehicle :> Vehicle {\n" in text
     assert (
-        "    part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;\n"
+        "    part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {\n"
+        "    }\n"
     ) in text
 
 

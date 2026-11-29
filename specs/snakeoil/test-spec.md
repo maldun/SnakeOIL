@@ -274,8 +274,8 @@
 | TC-RDR-014 | REQ-RDR-014 | component | 1 | the four corpus originals read as a whole | the attribute members, reference parts, abstract parts, general types, multiplicities, subsettings and redefinitions of training 02 to 05 in the model, and no problem | exact (stage 1) |
 | TC-SWR-041 | REQ-SWR-037 | unit | 1 | the scenario of attribute definition members | `attribute def VehicleStatus` with two attribute usages inside | exact (stage 1) |
 | TC-SWR-042 | REQ-SWR-038 | unit | 1 | the scenario of reference part usages | `ref part driver : Person;` | exact (stage 1) |
-| TC-SWR-043 | REQ-SWR-039 | unit | 1 | the scenario of abstract part definitions | `abstract part def Vehicle;` | exact (stage 1) |
-| TC-SWR-044 | REQ-SWR-040 | unit | 1 | the scenario of general types | `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;` | exact (stage 1) |
+| TC-SWR-043 | REQ-SWR-039 | unit | 1 | the scenario of abstract part definitions | `abstract part def Vehicle {` | exact (stage 1) |
+| TC-SWR-044 | REQ-SWR-040 | unit | 1 | the scenario of general types | `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {` | exact (stage 1) |
 | TC-SWR-045 | REQ-SWR-041 | unit | 1 | the scenario of multiplicity | `[*]`, `[4]` and `[4..6]` after the type | exact (stage 1) |
 | TC-SWR-046 | REQ-SWR-042 | unit | 1 | the scenario of subsets | `part eng : Engine subsets parts;` | exact (stage 1) |
 | TC-SWR-047 | REQ-SWR-043 | unit | 1 | the scenario of redefines | `part smallEng : SmallEngine redefines eng;` and the same-name form | exact (stage 1) |
@@ -2074,13 +2074,13 @@ package Snake {
 - Verifies: REQ-SWR-039
 - Given: the abstract part definition Vehicle without members and the part definition Engine without members
 - When: it is written
-- Then: the text has `abstract part def Vehicle;` and `part def Engine;`
+- Then: the text has `abstract part def Vehicle {` and `part def Engine {`, each followed by `    }` (an empty part keeps the braces, as in slice 2)
 
 ### TC-SWR-044 – General types
 - Verifies: REQ-SWR-040
 - Given: the part definitions PoweredVehicle (general type Vehicle, with a member) and HumanDrivenPoweredVehicle (general types HumanDrivenVehicle and PoweredVehicle, no member)
 - When: it is written
-- Then: the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle;`
+- Then: the text has `part def PoweredVehicle :> Vehicle {` and `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`
 
 ### TC-SWR-045 – Multiplicity
 - Verifies: REQ-SWR-041
