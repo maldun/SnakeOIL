@@ -333,6 +333,7 @@ class _Collisions:
             where,
         )
         for member in members:
+            self.named_like_type(owner, member)
             if isinstance(member, NestedPart):
                 self.members(
                     owner + member.name,
@@ -346,6 +347,21 @@ class _Collisions:
                         ("result", f"{owner}.{member.name}.result", member.line)
                     )
                 self.within(features, f"port '{member.name}' of '{owner}'")
+
+    def named_like_type(self, owner: str, member: Member) -> None:
+        """A usage named like its type is rejected by the pilot: the type resolves to the usage."""
+        if not isinstance(member, PartUsage | AttributeDef | PortUsage):
+            return
+        if isinstance(member, AttributeDef) and member.type in SCALAR_TYPES:
+            return
+        if quote(member_name(member)) != sysml_type(member.type):
+            return
+        message = (
+            f"'{owner}.{member.name}' is named like its type '{member.type}': "
+            "the usage would hide the type; rename the member"
+        )
+        problem = Problem(self.file, member.line, 1, member.name, "error", message)
+        self.diagnostics.report(problem)
 
     def within(self, items: list[tuple[str, str, int]], where: str) -> None:
         first: dict[str, tuple[str, int]] = {}

@@ -35,6 +35,7 @@ from snakeoil.reader.source import source_name
 from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
+MAX_BOUND = 2**31 - 1  # the pilot reads a multiplicity bound as a 32 bit integer
 
 
 def _base_names(node: ast.ClassDef) -> list[str]:
@@ -267,7 +268,9 @@ class _Reader:
             ):
                 name = statement.target.id
                 member = self.attribute(
-                    statement, name, self.type_name(statement.annotation.slice, name)
+                    statement,
+                    name,
+                    self.attribute_type(statement.annotation.slice, name),
                 )
                 if member is not None:
                     definition.members.append(member)
@@ -583,7 +586,7 @@ class _Reader:
         if kind == "Conjugate":
             return self.conjugated(statement, name, inner)
         if kind == "attribute":
-            return self.attribute(statement, name, self.type_name(inner, name))
+            return self.attribute(statement, name, self.attribute_type(inner, name))
         if kind == "Ref":
             return self.marked(statement, self.reference(statement, name, inner))
         if kind == "Many":
@@ -600,6 +603,14 @@ class _Reader:
             return None
         self.problem(statement, name, f"unsupported annotation for '{name}'")
         return None
+
+    def attribute_type(self, inner: ast.expr, name: str) -> str | None:
+        """The type in `attribute[T]`: a scalar, unit type or attribute definition, no part."""
+        if isinstance(inner, ast.Name) and inner.id in self.part_names:
+            message = f"attribute '{name}' is typed by the part '{inner.id}': an attribute needs a scalar, unit type or attribute definition (write {inner.id} for a part usage)"
+            self.problem(inner, name, message)
+            return None
+        return self.type_name(inner, name)
 
     def part_type(self, inner: ast.expr, name: str, form: str) -> str | None:
         """The part class named in `Ref[...]` or `Many[...]`, or None after an error."""
@@ -632,6 +643,12 @@ class _Reader:
             self.problem(statement, name, message)
             return None
         numbers = [b for b in bounds if b is not None]
+        if any(n > MAX_BOUND for n in numbers):
+            message = (
+                f"a bound of '{name}' is above {MAX_BOUND}, the largest the pilot reads"
+            )
+            self.problem(statement, name, message)
+            return None
         lower, upper = (0, None) if not numbers else (numbers[0], numbers[-1])
         if upper is not None and lower > upper:
             message = (
