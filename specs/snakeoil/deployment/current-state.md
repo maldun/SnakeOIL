@@ -2,7 +2,7 @@
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **State:** branch `goal/mvp`, slices 1 to 7 implemented (T-01 to T-38) and amendments A-01 to A-16; slices 1 to 4 verified independently, slice 5 verified with findings (`verification-report-slice5.md`, verified commit 6697b96; F-1 to F-5 fixed after it, F-6 and F-8 open for the owner); slice 6 (Snake, states) implemented 2026-11-28, not verified yet
+- **State:** branch `goal/mvp`, slices 1 to 7 implemented (T-01 to T-38) and amendments A-01 to A-17; slices 1 to 4 verified independently, slice 5 verified with findings (`verification-report-slice5.md`, verified commit 6697b96; F-1 to F-5 fixed after it, F-6 and F-8 open for the owner); slice 6 (Snake, states) verified with findings (`verification-report-slice6.md`, F-1 to F-3, F-5, F-7 fixed); slice 7 (structure forms) implemented 2026-11-29 and verified with findings (`verification-report-slice7.md`, F-1 to F-3 fixed, F-4 to F-6 and F-8 to F-12 open)
 - **Date:** 2026-11-28
 
 ## Try it

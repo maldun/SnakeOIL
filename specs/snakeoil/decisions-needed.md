@@ -1,0 +1,46 @@
+# Decisions and steps waiting for maldun
+
+Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-report-slice7.md` and the plan. Write your answer in the last column (or tell me); I act on it. "Recommendation" is mine, not a decision.
+
+## A. Steps only you can do (scripts are ready)
+| # | Step | How | Why now |
+|---|---|---|---|
+| A1 | Reinstall the corrected slice 7 tests and goldens | `bash specs/snakeoil/staging/slice7/reinstall-slice7.sh` | 11 tests are red because the installed writer test and five goldens are the old version (`part def X;`) |
+| A2 | Paste TR-SL7-001..005 | `bash specs/snakeoil/staging/slice7/patch-test-requirements-slice7.sh` | 29 trace errors "no test requirement applies" |
+| A3 | Patch the contract to IF-002 v5 | `bash specs/snakeoil/staging/slice7/patch-if-002-v5.sh` | the contract file still says v4 |
+| A4 | Commit and tag `plan-baseline-slice7` | `git add -A tests contracts specs && git commit`, `git tag plan-baseline-slice7` | marks the installed checks, as in slices 5 and 6 |
+| A5 | Slice 6 baseline tag `plan-baseline-slice6` | same | the tests are committed, the tag is missing |
+| A6 | Sign the goal file of G-MVP.CORPUS (GL4) | by hand | `goal_check` error; you agreed in chat on 2026-11-29 |
+| A7 | Review batches and Status lines | `req_review.py mark ... --by maldun`, `C-c r S` | slice 5, 6 and 7 requirements are still `Draft` |
+
+## B. Decisions on slice 7 behavior (the requirements are silent; see `implementation-log.md`, "Unspecified behavior")
+| # | Question | Recommendation | Your decision |
+|---|---|---|---|
+| B1 | F-1: `attribute[P]` with a part class is an error. Write it into REQ-SRD-060? | yes, one sentence | |
+| B2 | F-2: a usage named like its type is an error. New requirement REQ-SWR-044 (or widen REQ-SWR-036)? | widen REQ-SWR-036 with the example `part engine : engine` | |
+| B3 | F-3: bounds above 2147483647 are errors. Add to REQ-SRD-066? | yes | |
+| B4 | A multiplicity 1 to 1 is "none written", so `Many[P, Literal[1]]` loses its `[1]`. | accept and say so in REQ-SRD-065 | |
+| B5 | F-5: `[2..*]`, a multiplicity on `Ref`, and `subsets` together with `redefines` cannot be written; `@abstract(...)` and `@abstract` on a non-part are not reported; self-subsetting is accepted | list the first three in `docs/deviations.md` (D-12); report the two silent forms as errors | |
+| B6 | F-6: a default value on an attribute definition member is read and written (the v5 contract says `default` is None) | allow it and change the contract wording | |
+| B7 | F-4: add protected tests for the unpinned branches (three bounds, `Ref` of a non-part, `Literal[True]`, ...) | add a small batch to the slice 7 checks | |
+| B8 | F-11: forms the reader accepts and strict mypy rejects (`@abstract(1)`, `class Part(Part)`) | leave it (the type check reports them) | |
+| B9 | F-9: `goal_check` reports 78 GL5 errors (slice 7 requirements are in the scope of CORE and CORPUS but not frozen). | freeze nothing; record slice 7 as CORPUS only in the goal file | |
+
+## C. Older decisions still open
+| # | Question | Source | Your decision |
+|---|---|---|---|
+| C1 | Slice 6: the reader ignores a `staticmethod` decorator (add a clause to REQ-SRD-049/050?); a machine stays when one element is bad; a `...` or `pass` body is written `// ...` | handover, slice 6 item 4 | |
+| C2 | Slice 6: G-MVP.SNAKE branch name (`goal/mvp.snake` in `goal.md`, work on `goal/mvp`); then the goal acceptance | handover, slice 6 item 6 | |
+| C3 | Prototype declarations: paste PRT-01..08, 10, 11 into `prototype-tests.yaml` and decide the 8 waivers | `prototype/proposed-prototype-tests-prt01-08.yaml` | |
+| C4 | Slice 5: `flow(A.p, A.p)` and the same `perform` twice are accepted silently (warning?); order of problems; position of flows (D-9) | log "Unspecified behavior" | |
+| C5 | Confirm deviations D-4, D-5 (slice 4), D-7 to D-9 (slice 5), D-10 (slice 6), D-11 (slice 7) | `docs/deviations.md` | |
+| C6 | Re-approve in the review log the slice 5 items of A-13 to A-15 (REQ-SWR-012, 029, REQ-SRD-004, 031, 032, 038, scenarios TC-SWR-032, 033, TC-SRD-042..046) | handover, slice 5 item 4 | |
+| C7 | Requirement Status lines of slices 4 to 7 (Draft today); `requirement_set_status` needs `M-x requirement-delegate-gates` per file | requirement-mode | |
+| C8 | Push `origin/goal/mvp` and `origin/goal/mvp.core`; then the commit phase (merge to `main`, tag) | handover | |
+| C9 | The patterns goal: five open decisions in `ideas/patterns-goal-notes.md`, then explore phase | handover, open item 4 | |
+| C10 | Delete the old proposal files `test-requirements-slice5-unit-proposal.md`, `test-requirements-slice6-proposal.md` (already pasted) and, after A2, `test-requirements-slice7-proposal.md`; the Emacs autosave `#requirements.md#` | housekeeping | |
+
+## D. What I would do next once A1 to A4 are done
+1. Re-run the full suite and the large checks (expected: 509 passed fast, 17 large).
+2. Fix F-5 and F-6 as you decide in B5 and B6, tests first.
+3. Plan slice 8 (training 01 packages, imports, alias, comments; the requirement derivation example), including the public import form left open.
