@@ -13,7 +13,7 @@ from snakeoil.writer import write_structure
 
 HEADER = (
     "from typing import Literal\n\n"
-    "from snakeoil import Attribute, Many, Part, attribute\n\n\n"
+    "from snakeoil import Attribute, Many, Part, abstract, attribute\n\n\n"
 )
 
 
@@ -137,3 +137,43 @@ def test_f3_the_largest_bound_is_still_accepted() -> None:
     assert errors == []
     usage = next(m for p in model.parts for m in p.members if isinstance(m, PartUsage))
     assert (usage.lower, usage.upper) == (2147483647, 2147483647)
+
+
+@pytest.mark.req("REQ-SRD-061")
+@pytest.mark.parametrize(
+    ("body", "snippet"),
+    [
+        ("@abstract()\nclass A(Part): ...\n", "@abstract()"),
+        ("@abstract\nclass L(Attribute): ...\n", "@abstract\n"),
+        ("@abstract\nclass Plain: ...\n", "@abstract\n"),
+    ],
+    ids=["with arguments", "on an attribute definition", "on a plain class"],
+)
+def test_f5_abstract_misuse_is_an_error(body: str, snippet: str) -> None:
+    """F-5 (B5): `@abstract(...)` and `@abstract` on a non-part class are reported, not ignored.
+
+    Example: `@abstract\nclass L(Attribute)` is an error naming the class.
+    """
+    # Given a misused @abstract
+    # When it is read
+    _, errors, source = read(body)
+
+    # Then one error names the class at the decorator line
+    assert len(errors) == 1
+    assert "abstract" in errors[0].message
+    assert errors[0].line == line_of(source, snippet)
+
+
+@pytest.mark.req("REQ-SRD-059")
+def test_f6_default_in_attribute_member_is_kept() -> None:
+    """F-6 (B6): a default of an attribute definition member is read and written.
+
+    Example: `x: attribute[int] = 3` is `attribute x : Integer = 3;`.
+    """
+    # Given an attribute definition member with a default
+    model, errors, _ = read("class L(Attribute):\n    x: attribute[int] = 3\n")
+
+    # Then it is read with the default and written with it
+    assert errors == []
+    assert model.attribute_types[0].members[0].default == 3
+    assert "attribute x : Integer = 3;" in write_structure(model, Diagnostics())

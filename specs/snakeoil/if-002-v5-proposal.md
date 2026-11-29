@@ -8,7 +8,7 @@ Rows to change or add in the table:
 |---|---|
 | PartDef | add: abstract: bool (default False, v5); general_types: list[str] (default empty, v5; part class names in source order) |
 | PartUsage | add: reference: bool (default False, v5); lower: int and upper: int or None (v5; the multiplicity, default 1 and 1 meaning none written; `Many[P]` is 0 and None, written `[*]`); subsets: str or None (v5; the member name as written in the source); redefines: str or None (v5; the member name as written in the source) |
-| AttributeType | add: members: list[AttributeDef] (default empty, v5; the attribute usages of the attribute definition, `default` None) |
+| AttributeType | add: members: list[AttributeDef] (default empty, v5; the attribute usages of the attribute definition; a `default` is kept as in a part) |
 | NestedPart | unchanged (a nested class has no bases, no multiplicity) |
 
 Rules added: a general type names a part class of the model; `subsets` names a part member of the same class, `redefines` a part member of a general type (the reader checks both, REQ-SRD-068, REQ-SRD-070); `lower <= upper`; the type of an AttributeDef may be an attribute definition of the model (REQ-SRD-060). Writer: names are camel-cased by the writer, as for all other names.

@@ -122,7 +122,7 @@ class _Reader:
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
         for node in classes:
-            kind = self.classify(node, part_names)
+            kind = self.kind_of(node, part_names)
             if kind == "action":
                 continue
             if kind == "machine":
@@ -317,7 +317,23 @@ class _Reader:
                 definition.features.append(member)
         return definition
 
+    def kind_of(self, node: ast.ClassDef, part_names: set[str]) -> str:
+        """`classify`, and `@abstract` on a class that is no part is an error (REQ-SRD-061)."""
+        kind = self.classify(node, part_names)
+        if kind != "part":
+            for d in node.decorator_list:
+                if _decorator_name(d) == "abstract":
+                    message = (
+                        f"'@abstract' is only for part classes, '{node.name}' is none"
+                    )
+                    self.problem(d, node.name, message)
+        return kind
+
     def part(self, node: ast.ClassDef) -> PartDef:
+        for d in node.decorator_list:
+            if _decorator_name(d) == "abstract" and isinstance(d, ast.Call):
+                message = f"'@abstract' takes no arguments (class '{node.name}')"
+                self.problem(d, node.name, message)
         abstract = any(_decorator_name(d) == "abstract" for d in node.decorator_list)
         general = [n for n in _base_names(node) if n != "Part"]
         return PartDef(

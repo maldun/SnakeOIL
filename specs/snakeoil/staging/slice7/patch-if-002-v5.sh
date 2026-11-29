@@ -29,7 +29,7 @@ replace_once(
 )
 replace_once(
     "| AttributeType (v2) | name: str; line: int (an attribute definition, `class X(Attribute)`) |",
-    "| AttributeType (v2) | name: str; line: int; members: list[AttributeDef] (default empty, v5; the attribute usages of the attribute definition, `default` None) (an attribute definition, `class X(Attribute)`) |",
+    "| AttributeType (v2) | name: str; line: int; members: list[AttributeDef] (default empty, v5; the attribute usages of the attribute definition; a `default` is kept as in a part) (an attribute definition, `class X(Attribute)`) |",
 )
 marker = "\nProvider functions:"
 add = (
