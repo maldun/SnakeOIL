@@ -439,6 +439,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 - Demonstrator after this task: the hand-made models of training 02 to 05 are written equal to the golden files.
 
 ### T-38: Translate, corpus examples, pilot
+- Done 2026-11-29: `translate` needed no change; the four examples (written at staging time) pass strict mypy and ruff, translate to the golden texts and the 17 large checks pass, including SMOKE-TRN-005 for all four. D-11 was entered earlier. Not verified independently yet.
 - Implements: REQ-STR-021 to REQ-STR-027, REQ-REF-007, REQ-LIB-029
 - Touches: examples/corpus_parts.pyio, corpus_generalization.pyio, corpus_subsetting.pyio, corpus_redefinition.pyio (original, shipped), src/snakeoil/translate.py (only if needed), `docs/deviations.md` (D-11)
 - Demonstrator after this task: **slice 7 complete**: `translate` turns the four examples into SysML that the real pilot accepts (OC-1, OC-2).
