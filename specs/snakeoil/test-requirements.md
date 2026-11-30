@@ -521,7 +521,7 @@
 - Status: Draft
 
 ### TR-SL8-002 – Located package form sources credibility
-- Applies to: TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098
+- Applies to: TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SRD-099
 - Requirement: REQ-SRD-071
 - Group: Known answers
 - Kind: unit
@@ -532,7 +532,7 @@
 - Status: Draft
 
 ### TR-SL8-003 – Exact package form text credibility
-- Applies to: TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059
+- Applies to: TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059, TC-SWR-060
 - Requirement: REQ-SWR-044
 - Group: Known answers
 - Kind: unit
@@ -554,7 +554,7 @@
 - Status: Draft
 
 ### TR-SL8-005 – Slice 8 isolation credibility
-- Applies to: TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059
+- Applies to: TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059, TC-SRD-099, TC-SWR-060
 - Requirement: REQ-SRD-071
 - Group: Isolation
 - Kind: setup
@@ -573,4 +573,15 @@
 - Rationale: The change of the goldens is a consequence of the decision of maldun of 2026-11-29 (docstrings are documentation); it must not hide any other change of the expected output. Checked by a diff of the old and the new golden file with the `doc` blocks removed.
 - Credibility aspect: reference accuracy
 - Verified by: diff of each changed golden file at the plan gate
+- Status: Draft
+
+### TR-SL8-007 – Golden files changed by amendment A-21 credibility
+- Applies to: TC-TRN-001, TC-SWR-011, TC-IFC-002, TC-RQT-002, TC-WRT-004, TC-TRN-005, TC-WRT-007, TC-TRN-006, TC-WRT-008
+- Requirement: REQ-SRD-080, REQ-SWR-049
+- Group: Known answers
+- Kind: setup
+- Text: Every golden text that amendment A-21 changes shall differ from its previous version by added `doc` blocks only (with the body braces a unit type needs for it), and each added block shall repeat the docstring of the source class word for word.
+- Rationale: The four goldens (thermostat, thermostat_structure, lamp_actions, snake) change because maldun decided on 2026-11-30 that the docstrings of all elements are documentation; the change must not hide any other change of the expected output (as TR-SL8-006).
+- Credibility aspect: reference accuracy
+- Verified by: diff of each changed golden file at the plan gate (printed by install-a21.sh)
 - Status: Draft

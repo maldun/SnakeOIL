@@ -2,7 +2,9 @@ package ThermostatStructure {
     doc /* Room thermostat, structure only: an original example model of SnakeOIL. */
     private import ScalarValues::*;
 
-    attribute def Celsius :> Real;
+    attribute def Celsius :> Real {
+        doc /* Temperature in degrees Celsius. */
+    }
 
     port def TemperatureSensorReadingPort {
         out reading : Celsius;

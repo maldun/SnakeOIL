@@ -30,7 +30,7 @@ def test_if_002_v4_new_types_have_the_documented_fields() -> None:
     # When their fields are listed
     # Then they are as the contract says
     assert field_names(StateAction) == ["name", "kind", "body", "line"]
-    assert field_names(StateDef) == ["name", "initial", "actions", "line"]
+    assert field_names(StateDef) == ["name", "initial", "actions", "line", "doc"]
     assert field_names(TransitionDef) == [
         "name",
         "source",
@@ -45,6 +45,7 @@ def test_if_002_v4_new_types_have_the_documented_fields() -> None:
         "states",
         "transitions",
         "line",
+        "doc",
     ]
 
 

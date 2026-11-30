@@ -46,7 +46,7 @@ def test_if_002_v2_new_types_have_the_documented_fields() -> None:
         "visibility",
     ]
     assert field_names(PortUsage) == ["name", "type", "conjugated", "line"]
-    assert field_names(NestedPart) == ["name", "line", "members"]
+    assert field_names(NestedPart) == ["name", "line", "members", "doc"]
     assert field_names(Interface) == [
         "name",
         "ends",

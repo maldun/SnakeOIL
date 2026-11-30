@@ -15,6 +15,7 @@ package Snake {
     }
 
     state def GameFlow {
+        doc /* Idle until space is pressed, running until the snake hits a wall or itself. */
         ref snakeGame : SnakeGame;
         entry; then idle;
         state idle;

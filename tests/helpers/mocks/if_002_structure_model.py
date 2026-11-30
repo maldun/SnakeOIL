@@ -19,7 +19,9 @@ def example_model() -> StructureModel:
     """The structure model of examples/thermostat_structure.pyio (lines counted by hand)."""
     return StructureModel(
         module="thermostat_structure",
-        unit_types=[UnitType("Celsius", "float", 7)],
+        unit_types=[
+            UnitType("Celsius", "float", 7, doc=["Temperature in degrees Celsius."])
+        ],
         parts=[
             PartDef(
                 "TemperatureSensor",

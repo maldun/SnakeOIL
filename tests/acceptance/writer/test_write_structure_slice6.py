@@ -85,6 +85,9 @@ def snake_model() -> StructureModel:
             TransitionDef("crash", "Running", "Over", HIT, None, 40),
         ],
         20,
+        doc=[
+            "Idle until space is pressed, running until the snake hits a wall or itself."
+        ],
     )
     model = with_machine(machine, "snake")
     model.doc = [

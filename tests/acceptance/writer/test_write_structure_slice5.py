@@ -61,6 +61,7 @@ def lamp_actions_model() -> StructureModel:
             ),
             ActionFlow("glow_flow", (("Radiate", "glow"), ("Receive", "glow")), 60),
         ],
+        doc=["Switch on, shine, and light the wall."],
     )
     room = PartDef(
         "Room",

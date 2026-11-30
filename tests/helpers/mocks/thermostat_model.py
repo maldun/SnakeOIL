@@ -18,7 +18,9 @@ from snakeoil.model import (
 def thermostat_structure() -> StructureModel:
     return StructureModel(
         module="thermostat",
-        unit_types=[UnitType("Celsius", "float", 17)],
+        unit_types=[
+            UnitType("Celsius", "float", 17, doc=["Temperature in degrees Celsius."])
+        ],
         parts=[
             PartDef(
                 "TemperatureSensor",

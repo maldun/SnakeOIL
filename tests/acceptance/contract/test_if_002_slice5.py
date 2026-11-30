@@ -35,8 +35,8 @@ def test_if_002_v3_new_types_have_the_documented_fields() -> None:
     # Then they are as the contract says
     assert field_names(ActionParam) == ["name", "direction", "type", "line"]
     assert field_names(ActionFlow) == ["name", "ends", "line"]
-    assert field_names(NestedAction) == ["name", "line", "members"]
-    assert field_names(ActionDef) == ["name", "line", "members"]
+    assert field_names(NestedAction) == ["name", "line", "members", "doc"]
+    assert field_names(ActionDef) == ["name", "line", "members", "doc"]
     assert field_names(ActionUsage) == ["name", "type", "line"]
     assert field_names(PerformBinding) == ["name", "direction", "port", "feature"]
     assert field_names(Perform) == ["usage", "action", "bindings", "line"]

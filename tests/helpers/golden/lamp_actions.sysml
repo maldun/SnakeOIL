@@ -28,6 +28,7 @@ package LampActions {
     }
 
     action def Illuminate {
+        doc /* Switch on, shine, and light the wall. */
         action press {
             out request : Request;
         }
