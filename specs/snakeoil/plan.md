@@ -505,3 +505,10 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Files: `src/snakeoil/reader/packages.py`, `src/snakeoil/reader/structure.py`, `src/snakeoil/lib/__init__.py` (member lookup); no change of IF-002
 - Demonstrator after this task: a model with a wrong library member (`isq.Nope`) stops with an error at its line instead of producing text the pilot rejects.
 
+### T-43: Documentation of all elements (A-21)
+- Planned 2026-11-30, after maldun installs A-21. The model gets IF-002 v7 (`doc` on UnitType, NestedPart, ActionDef, NestedAction, StateMachineDef, StateDef); the readers keep the docstrings; the writer puts a doc block first in each body and gives a unit type a body when it has documentation.
+- Implements: REQ-SRD-080, REQ-SWR-049 (widened), IF-002 v7
+- Green when: `test_read_structure_a21.py`, `test_write_structure_a21.py`, `test_if_002_v7.py` and the four changed golden comparisons pass with the whole suite, `-m large`, strict mypy and ruff
+- Files: `src/snakeoil/model.py`, `src/snakeoil/reader/structure.py`, `reader/actions.py`, `reader/states.py`, `src/snakeoil/writer/structure.py`, `writer/actions.py`, `writer/states.py`; the unprotected unit test `tests/unit/test_behavior_scenarios.py` (TC-BEH-002 expects `ref` as the first line of the machine body; it comes after the doc block now)
+- Demonstrator after this task: `examples/thermostat.pyio`, `lamp_actions.pyio` and `snake.pyio` keep every docstring in the SysML text.
+

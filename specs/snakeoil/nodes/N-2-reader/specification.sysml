@@ -344,7 +344,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Subject' = "Reader"; // joined
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "IF-002 is extended to v6 by the slice 8 plan (planned before implementation); the additions keep the old fields. The contract file is protected and staged for the owner.";
+            attribute 'Rationale' = "IF-002 is extended to v6 by the slice 8 plan (planned before implementation) and to v7 by A-21 (documentation of the other elements); the additions keep the old fields. The contract file is protected and staged for the owner.";
             attribute 'Parent' = "REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

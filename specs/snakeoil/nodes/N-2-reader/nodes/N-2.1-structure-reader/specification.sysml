@@ -1382,23 +1382,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-079:Verified by:TC-SRD-088' from 'REQ-SRD-079' to 'TC-SRD-088';
         dependency 'REQ-SRD-079:Verified by:TC-SRD-098' from 'REQ-SRD-079' to 'TC-SRD-098';
         requirement def <'REQ-SRD-080'> ReqSrd080 {
-            doc /* The StructureReader shall read the docstring of the module and of a part, attribute or port definition class as its documentation, with the indentation of the source removed. */
+            doc /* The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) as its documentation, with the source indentation removed. */
             attribute '@Title' = "Docstring reading";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A docstring of only blank lines is no documentation, as for requirements (A-07).";
+            attribute 'Rationale' = "A docstring of only blank lines is no documentation, as for requirements (A-07). A-21 (F-3 of the slice 8 verification): the docstrings of unit types, nested parts, actions, state machines and states vanished silently; maldun decided on 2026-11-30 that they are documentation. Example: `class Celsius(float)` with the docstring `Degrees.` gives `attribute def Celsius :> Real { doc /* Degrees. */ }`.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-080";
+            attribute 'Verified by' = "TC-SRD-080, TC-SRD-099";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft";
         }
         dependency 'REQ-SRD-080:Parent:REQ-RDR-015' from 'REQ-SRD-080' to 'REQ-RDR-015';
         dependency 'REQ-SRD-080:Verified by:TC-SRD-080' from 'REQ-SRD-080' to 'TC-SRD-080';
+        dependency 'REQ-SRD-080:Verified by:TC-SRD-099' from 'REQ-SRD-080' to 'TC-SRD-099';
         requirement def <'REQ-SRD-081'> ReqSrd081 {
             doc /* The StructureReader shall keep the lines of a documentation text in their order. */
             attribute '@Title' = "Order of documentation lines";
@@ -1732,7 +1733,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077, TC-SRD-089 | Draft |
         //| | REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078, TC-SRD-094 | Draft |
         //| | REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079, TC-SRD-088, TC-SRD-098 | Draft |
-        //| | REQ-SRD-080 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-080 | Draft |
+        //| | REQ-SRD-080 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-080, TC-SRD-099 | Draft |
         //| | REQ-SRD-081 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-081 | Draft |
         //| | REQ-SRD-082 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-082 | Draft |
         //| | REQ-SRD-083 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-083 | Draft |

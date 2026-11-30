@@ -316,6 +316,7 @@
 | TC-SRD-096 | REQ-SRD-090 | unit | 1 | two docs about one alias | one warning, the later text kept | exact (stage 1) |
 | TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing, os and a relative import | two warnings (os, relative) | exact (stage 1) |
 | TC-SRD-098 | REQ-SRD-079 | unit | 1 | an alias target with two dots | one error naming Bad | exact (stage 1) |
+| TC-SRD-099 | REQ-SRD-080 | unit | 1 | docstrings on a unit type, nested part, action, nested action, state machine and state | each is the documentation of its element; a state without one has none | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
 | TC-SWR-048 | REQ-SWR-044 | unit | 1 | the private import of ISQ::TorqueValue and of ScalarValues::Integer | two import lines after the standard import, in this order | exact (stage 1) |
 | TC-SWR-049 | REQ-SWR-045 | unit | 1 | a public import of ISQ::TorqueValue | `public import ISQ::TorqueValue;` | exact (stage 1) |
@@ -329,6 +330,7 @@
 | TC-SWR-057 | REQ-SWR-053 | unit | 1 | a model with every element kind | documentation, imports, definitions, aliases, comments in this order | exact (stage 1) |
 | TC-SWR-058 | REQ-SWR-047, REQ-SWR-050 | unit | 1 | alias and comment names that are SysML keywords | the names in single quotes | exact (stage 1) |
 | TC-SWR-059 | REQ-SWR-054 | unit | 1 | comment marks and trailing spaces in comment text | `* /`, no trailing space | exact (stage 1) |
+| TC-SWR-060 | REQ-SWR-049 | unit | 1 | documentation on a unit type, action, nested action, nested part, state machine and state | a doc block as first element of each, the text of the scenario | exact (stage 1) |
 | TC-TRN-008 | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 | component | 1 | translate the three package originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
 | TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -2482,3 +2484,17 @@ package Snake {
 - Given: a one-line comment `x */ y`, a two-line comment with trailing spaces and `*/`, and a one-line comment `a */ b` of an alias
 - When: it is written
 - Then: `* /` instead of each `*/`, one asterisk line per text line, and no line of the text ends with a space
+
+### TC-SRD-099 – Docstrings of all elements
+- Verifies: REQ-SRD-080
+- Note: amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)
+- Given: a module with the unit type `Celsius` (docstring `Degrees.`), the part `Room` with the nested part class `Lamp` (`The lamp.`), the action `Shine` (two lines, `Shines,` and an indented `then stops.`) with the nested action `Glow` (`Gives light.`), and the state machine `Flow` (`The flow.`) with the states `Off` (`Dark.`) and `On` (no docstring)
+- When: it is read
+- Then: no problem; the documentation is `["Degrees."]`, `["The lamp."]`, `["Shines,", "then stops."]`, `["Gives light."]`, `["The flow."]`, `["Dark."]`, and `On` has none
+
+### TC-SWR-060 – Doc blocks of all elements
+- Verifies: REQ-SWR-049
+- Note: amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)
+- Given: a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)
+- When: it is written
+- Then: `attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted

@@ -6551,6 +6551,16 @@ package Spec_snakeoil {
             attribute 'c6' = "one error naming Bad";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-099'> TcSrd099 {
+            // style: row
+            attribute 'c1' = "TC-SRD-099";
+            attribute 'c2' = "REQ-SRD-080";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "docstrings on a unit type, nested part, action, nested action, state machine and state";
+            attribute 'c6' = "each is the documentation of its element; a state without one has none";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-WRT-010'> TcWrt010 {
             // style: row
             attribute 'c1' = "TC-WRT-010";
@@ -6679,6 +6689,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "comment marks and trailing spaces in comment text";
             attribute 'c6' = "`* /`, no trailing space";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-060'> TcSwr060 {
+            // style: row
+            attribute 'c1' = "TC-SWR-060";
+            attribute 'c2' = "REQ-SWR-049";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "documentation on a unit type, action, nested action, nested part, state machine and state";
+            attribute 'c6' = "a doc block as first element of each, the text of the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-008'> TcTrn008 {
@@ -9936,9 +9956,29 @@ package Spec_snakeoil {
             attribute 'Given' = "a one-line comment `x */ y`, a two-line comment with trailing spaces and `*/`, and a one-line comment `a */ b` of an alias";
             attribute 'When' = "it is written";
             attribute 'Then' = "`* /` instead of each `*/`, one asterisk line per text line, and no line of the text ends with a space";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SWR-054'; }
+        }
+        verification def <'TC-SRD-099#scenario'> TcSrd099Scenario {
+            attribute '@Title' = "Docstrings of all elements";
+            attribute 'Verifies' = "REQ-SRD-080";
+            attribute 'Note' = "amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)";
+            attribute 'Given' = "a module with the unit type `Celsius` (docstring `Degrees.`), the part `Room` with the nested part class `Lamp` (`The lamp.`), the action `Shine` (two lines, `Shines,` and an indented `then stops.`) with the nested action `Glow` (`Gives light.`), and the state machine `Flow` (`The flow.`) with the states `Off` (`Dark.`) and `On` (no docstring)";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "no problem; the documentation is `[\"Degrees.\"]`, `[\"The lamp.\"]`, `[\"Shines,\", \"then stops.\"]`, `[\"Gives light.\"]`, `[\"The flow.\"]`, `[\"Dark.\"]`, and `On` has none";
+            // derived
+            objective { verify requirement : 'REQ-SRD-080'; }
+        }
+        verification def <'TC-SWR-060#scenario'> TcSwr060Scenario {
+            attribute '@Title' = "Doc blocks of all elements";
+            attribute 'Verifies' = "REQ-SWR-049";
+            attribute 'Note' = "amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)";
+            attribute 'Given' = "a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SWR-049'; }
         }
     }
     // file: top-level-spec.md

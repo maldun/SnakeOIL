@@ -648,15 +648,15 @@
 ### REQ-SWR-049 – Documentation block
 - Level: low   Subject: StructureWriter
 - Group: Package form elements
-- Text: The StructureWriter shall write the documentation of a package or definition as a doc block in the form of REQ-RQW-012, REQ-RQW-014 and REQ-RQW-015, as its first element.
-- Rationale: One line is `doc /* text */`; several lines get one asterisk each.
+- Text: The StructureWriter shall write the documentation of a package or element as a doc block in the form of REQ-RQW-012, REQ-RQW-014 and REQ-RQW-015, as its first element, giving the element a body if it has none.
+- Rationale: One line is `doc /* text */`; several lines get one asterisk each. A-21: the elements are definitions, unit types, nested parts, actions, nested actions, state machines and states; `attribute def Celsius :> Real;` becomes a body with the doc block, a state without documentation stays `state on;`. The real pilot accepted these forms on 2026-11-30.
 - Parent: REQ-WRT-010
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-053
+- Verified by: TC-SWR-053, TC-SWR-060
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft
 
 ### REQ-SWR-050 – Comments
 - Level: low   Subject: StructureWriter
@@ -778,7 +778,7 @@ none
 | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
 | REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051, TC-SWR-058 | Draft |
 | REQ-SWR-048 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-052 | Draft |
-| REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053 | Draft |
+| REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053, TC-SWR-060 | Draft |
 | REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054, TC-SWR-058 | Draft |
 | REQ-SWR-054 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-059 | Draft |
 | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
