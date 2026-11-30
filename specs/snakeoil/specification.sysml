@@ -6499,7 +6499,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-052";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "two aliases Car, and an alias Automobile of a part Automobile";
+            attribute 'c5' = "two aliases Car, and an alias Automobile next to a part Automobile";
             attribute 'c6' = "one error naming both";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9527,7 +9527,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-046";
             attribute 'Given' = "the part Automobile marked private, the attribute definition Status marked public, the port definition Link marked private and the part Engine unmarked";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `private part def Automobile {`, `public attribute def Status {`, `private port def Link {` and `part def Engine {`";
+            attribute 'Then' = "the text has `private part def Automobile {`, `public attribute def Status;`, `private port def Link {` and `part def Engine {`";
             // derived
             objective { verify requirement : 'REQ-SWR-046'; }
         }
@@ -9579,9 +9579,9 @@ package Spec_snakeoil {
         verification def <'TC-SWR-056#scenario'> TcSwr056Scenario {
             attribute '@Title' = "Alias name collision";
             attribute 'Verifies' = "REQ-SWR-052";
-            attribute 'Given' = "a model with the aliases Car and car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile";
+            attribute 'Given' = "a model with two aliases Car of the part Automobile, and the alias Automobile of the part Engine next to the part Automobile";
             attribute 'When' = "it is written";
-            attribute 'Then' = "an error that names Car and car, and an error that names the alias Automobile and the part Automobile";
+            attribute 'Then' = "an error that names Car twice, and an error that names the alias Automobile and the part Automobile";
             // derived
             objective { verify requirement : 'REQ-SWR-052'; }
         }

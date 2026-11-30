@@ -48,8 +48,8 @@ Collected 2026-11-29 (section E added 2026-11-30 from `verification-report-slice
 ## E. Slice 8 (package forms), from `verification-report-slice8.md` (2026-11-30)
 | # | Question or step | Recommendation | Your decision |
 |---|---|---|---|
-| E1 | F-7b: record your approval of A-18 and A-19 in `implementation-log.md` (both are installed, the log says "Waits for maldun") | add `Approved by maldun, <date>` under both entries (I can write it on your word) | |
-| E2 | F-7a: regenerate the mirror (`model_sync.py --spec-dir specs/snakeoil --write`), stale since `e102d54` | run it (I can run it on your word; it only rewrites `specification.sysml`) | |
+| E1 | F-7b: record your approval of A-18 and A-19 in `implementation-log.md` (both are installed, the log says "Waits for maldun") | add `Approved by maldun, <date>` under both entries (I can write it on your word) | done 2026-11-30 (approved by maldun, logged) |
+| E2 | F-7a: regenerate the mirror (`model_sync.py --spec-dir specs/snakeoil --write`), stale since `e102d54` | run it (I can run it on your word; it only rewrites `specification.sysml`) | done 2026-11-30 (`--check` clean) |
 | E3 | F-1 (medium): `from snakeoil.lib.isq import Nope` and `isq.Nope` translate with exit 0, the pilot rejects | fix: scenario in `test-spec.md`, red protected check (amendment A-20), then the reader checks the name against the stub in `snakeoil.lib` and reports it with name and line | |
 | E4 | F-2: two comments, or a comment and an alias or definition, with the same name are written (pilot: duplicate warning) | error, as for aliases (widen REQ-SRD-079 to comment names); goes into A-20 | |
 | E5 | F-3: docstrings of unit types, nested parts, actions, state machines; `@private` on a nested part; `@private @public`; `x = isq.A.b`; a late string; a second `doc(..., about=X)` vanish silently | a warning "not part of the model" for each (one sentence in REQ-SRD-080 and REQ-SRD-077); `@private` on a nested part and `@private @public` an error | |
