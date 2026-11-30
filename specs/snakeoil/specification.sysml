@@ -3313,7 +3313,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-002'> TrSl8002 {
             doc /* The model sources of the package form reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
             attribute '@Title' = "Located package form sources credibility";
-            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086";
+            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -3340,11 +3340,23 @@ package Spec_snakeoil {
         dependency 'TR-SL8-002:Applies to:TC-SRD-085' from 'TR-SL8-002' to 'TC-SRD-085';
         dependency 'TR-SL8-002:Applies to:TC-RDR-015' from 'TR-SL8-002' to 'TC-RDR-015';
         dependency 'TR-SL8-002:Applies to:TC-SRD-086' from 'TR-SL8-002' to 'TC-SRD-086';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-087' from 'TR-SL8-002' to 'TC-SRD-087';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-088' from 'TR-SL8-002' to 'TC-SRD-088';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-089' from 'TR-SL8-002' to 'TC-SRD-089';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-090' from 'TR-SL8-002' to 'TC-SRD-090';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-091' from 'TR-SL8-002' to 'TC-SRD-091';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-092' from 'TR-SL8-002' to 'TC-SRD-092';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-093' from 'TR-SL8-002' to 'TC-SRD-093';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-094' from 'TR-SL8-002' to 'TC-SRD-094';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-095' from 'TR-SL8-002' to 'TC-SRD-095';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-096' from 'TR-SL8-002' to 'TC-SRD-096';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-097' from 'TR-SL8-002' to 'TC-SRD-097';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-098' from 'TR-SL8-002' to 'TC-SRD-098';
         dependency 'TR-SL8-002:Requirement:REQ-SRD-071' from 'TR-SL8-002' to 'REQ-SRD-071';
         requirement def <'TR-SL8-003'> TrSl8003 {
             doc /* The expected SysML lines of the package form writer checks shall be asserted as exact strings, including indentation, the order of the elements of a package (documentation, imports, definitions, aliases, comments), the keywords (`private`, `public`, `alias ... for`, `comment about`) and the blank lines. */
             attribute '@Title' = "Exact package form text credibility";
-            attribute 'Applies to' = "TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010";
+            attribute 'Applies to' = "TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059";
             attribute 'Requirement' = "REQ-SWR-044";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -3366,6 +3378,8 @@ package Spec_snakeoil {
         dependency 'TR-SL8-003:Applies to:TC-SWR-057' from 'TR-SL8-003' to 'TC-SWR-057';
         dependency 'TR-SL8-003:Applies to:TC-TRN-008' from 'TR-SL8-003' to 'TC-TRN-008';
         dependency 'TR-SL8-003:Applies to:TC-WRT-010' from 'TR-SL8-003' to 'TC-WRT-010';
+        dependency 'TR-SL8-003:Applies to:TC-SWR-058' from 'TR-SL8-003' to 'TC-SWR-058';
+        dependency 'TR-SL8-003:Applies to:TC-SWR-059' from 'TR-SL8-003' to 'TC-SWR-059';
         dependency 'TR-SL8-003:Requirement:REQ-SWR-044' from 'TR-SL8-003' to 'REQ-SWR-044';
         requirement def <'TR-SL8-004'> TrSl8004 {
             doc /* The type checks of the package forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project, and the stubs of `snakeoil.lib` shall be found as in an installed package. */
@@ -3388,7 +3402,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-005'> TrSl8005 {
             doc /* The unit checks of slice 8 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
             attribute '@Title' = "Slice 8 isolation credibility";
-            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086";
+            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -3428,6 +3442,20 @@ package Spec_snakeoil {
         dependency 'TR-SL8-005:Applies to:TC-SWR-056' from 'TR-SL8-005' to 'TC-SWR-056';
         dependency 'TR-SL8-005:Applies to:TC-SWR-057' from 'TR-SL8-005' to 'TC-SWR-057';
         dependency 'TR-SL8-005:Applies to:TC-SRD-086' from 'TR-SL8-005' to 'TC-SRD-086';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-087' from 'TR-SL8-005' to 'TC-SRD-087';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-088' from 'TR-SL8-005' to 'TC-SRD-088';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-089' from 'TR-SL8-005' to 'TC-SRD-089';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-090' from 'TR-SL8-005' to 'TC-SRD-090';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-091' from 'TR-SL8-005' to 'TC-SRD-091';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-092' from 'TR-SL8-005' to 'TC-SRD-092';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-093' from 'TR-SL8-005' to 'TC-SRD-093';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-094' from 'TR-SL8-005' to 'TC-SRD-094';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-095' from 'TR-SL8-005' to 'TC-SRD-095';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-096' from 'TR-SL8-005' to 'TC-SRD-096';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-097' from 'TR-SL8-005' to 'TC-SRD-097';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-098' from 'TR-SL8-005' to 'TC-SRD-098';
+        dependency 'TR-SL8-005:Applies to:TC-SWR-058' from 'TR-SL8-005' to 'TC-SWR-058';
+        dependency 'TR-SL8-005:Applies to:TC-SWR-059' from 'TR-SL8-005' to 'TC-SWR-059';
         dependency 'TR-SL8-005:Requirement:REQ-SRD-071' from 'TR-SL8-005' to 'REQ-SRD-071';
         requirement def <'TR-SL8-006'> TrSl8006 {
             doc /* Every golden text of an earlier slice that the amendment for REQ-SYN-035 changes shall differ from its previous version by added `doc` blocks only, and each added block shall repeat the docstring of the source class or module word for word. */

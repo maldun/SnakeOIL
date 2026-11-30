@@ -66,7 +66,7 @@ def test_f6_other_top_level_statements_give_a_warning() -> None:
     # Given a model with two statements that are no part of it, and allowed ones
     source = (
         '"""Docstring."""\n'  # 1
-        "import os\n"  # 2
+        "import typing\n"  # 2 (allowed; a foreign import warns, REQ-SRD-093)
         "from snakeoil import Part\n"  # 3
         "y = 5\n"  # 4
         'print("hi")\n'  # 5

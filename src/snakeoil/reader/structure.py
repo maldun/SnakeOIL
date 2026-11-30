@@ -36,6 +36,7 @@ from snakeoil.reader.source import source_name
 from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
+ALLOWED_MODULES = ("snakeoil", "typing", "__future__")  # imports that are no warning
 MAX_BOUND = 2**31 - 1  # the pilot reads a multiplicity bound as a 32 bit integer
 
 
@@ -109,7 +110,9 @@ class _Reader:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
         model.doc = doc_lines(ast.get_docstring(tree, clean=False))
+        self.late_strings(tree.body)
         self.packages.read_imports(tree, model)
+        self.packages.scan_aliases(tree)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
         for statement in tree.body:
             usage = self.check_top_level(statement)
@@ -149,9 +152,23 @@ class _Reader:
             | self.port_defs
             | {u.name for u in model.unit_types}
         )
+        self.packages.defined_at = {
+            c.name: c.lineno for c in classes if c.name in self.packages.names
+        }
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def late_strings(self, body: list[ast.stmt]) -> None:
+        """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""
+        for index, statement in enumerate(body):
+            if isinstance(statement, ast.ClassDef) and not any(
+                _is_requirement_decorator(d) for d in statement.decorator_list
+            ):
+                self.late_strings(statement.body)
+            elif index > 0 and _is_docstring(statement):
+                message = "this string is not the first statement of the module or of a class, so it is no documentation and is ignored"
+                self.problem(statement, "string", message, "warning")
 
     def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
         """Read the state machines after the parts: their guards read the subject's features."""
@@ -193,14 +210,15 @@ class _Reader:
         return None
 
     def check_other(self, statement: ast.stmt) -> None:
+        if isinstance(statement, ast.Import | ast.ImportFrom):
+            self.check_import(statement)
+            return
         if isinstance(
             statement,
             ast.ClassDef
-            | ast.Import
-            | ast.ImportFrom
             | ast.FunctionDef
             | ast.AsyncFunctionDef,  # helpers may hold requirement classes (TC-RQR-022)
-        ) or _is_docstring(statement):
+        ) or _is_docstring(statement):  # late strings: see late_strings
             return
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             target = statement.targets[0]
@@ -210,6 +228,30 @@ class _Reader:
             return
         message = "this statement is not part of the model and is ignored"
         self.problem(statement, source_name(statement), message, "warning")
+
+    def check_import(self, statement: ast.Import | ast.ImportFrom) -> None:
+        """Imports of other modules are not part of the model (REQ-SRD-093)."""
+        if isinstance(statement, ast.ImportFrom):
+            if statement.level:
+                module = "." * statement.level + (statement.module or "")
+                foreign = [module]
+            else:
+                foreign = [statement.module or ""]
+                foreign = [m for m in foreign if not _allowed_module(m)]
+        else:
+            foreign = [a.name for a in statement.names if not _allowed_module(a.name)]
+        if foreign:
+            shown = ", ".join(foreign)
+            message = f"the import of '{shown}' is not part of the model and is ignored"
+            self.problem(statement, shown, message, "warning")
+
+    def alias_as_type(self, node: ast.AST, name: str) -> bool:
+        """Report an alias used as a type (REQ-SRD-092); True if it was one."""
+        if name not in self.packages.alias_lines:
+            return False
+        message = f"'{name}' is an alias, and an alias is no type name: use the name it stands for"
+        self.problem(node, name, message)
+        return True
 
     def classify(self, node: ast.ClassDef, part_names: set[str]) -> str:
         """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
@@ -242,6 +284,8 @@ class _Reader:
             return kinds[names[0]]
         elif names[0] in SCALARS:
             return "unit"
+        elif self.alias_as_type(node, names[0]):
+            return "bad"
         else:
             message = f"unsupported base class '{names[0]}' of '{node.name}'"
         self.problem(node, node.name, message)
@@ -351,6 +395,10 @@ class _Reader:
             ):
                 message = f"'@{mark}' is only for part, attribute and port definition classes and takes no arguments ('{node.name}')"
                 self.problem(d, node.name, message)
+        marks = [_decorator_name(d) for d in node.decorator_list]
+        if "private" in marks and "public" in marks:
+            message = f"'{node.name}' is marked both @private and @public: use one"
+            self.problem(node, node.name, message)
         return kind
 
     def part(self, node: ast.ClassDef) -> PartDef:
@@ -378,11 +426,11 @@ class _Reader:
     @staticmethod
     def visibility(node: ast.ClassDef) -> str | None:
         """`@private` or `@public` on a definition class (REQ-SRD-076)."""
-        marks = [_decorator_name(d) for d in node.decorator_list]
-        for mark in ("private", "public"):
-            if mark in marks:
-                return mark
-        return None
+        marks = {_decorator_name(d) for d in node.decorator_list} & {
+            "private",
+            "public",
+        }
+        return marks.pop() if len(marks) == 1 else None
 
     def members(self, node: ast.ClassDef, top: bool = False) -> list[Member]:
         """The members of a part class in source order, nested parts included."""
@@ -437,6 +485,11 @@ class _Reader:
                 f"unsupported: nested class '{node.name}' must derive from Part only",
             )
             return None
+        for d in node.decorator_list:
+            mark = _decorator_name(d)
+            if mark in ("private", "public"):
+                message = f"'@{mark}' is not for the nested part class '{node.name}': it is a part usage, no definition"
+                self.problem(d, node.name, message)
         return NestedPart(node.name, node.lineno, self.members(node))
 
     def interface(
@@ -532,6 +585,8 @@ class _Reader:
         if isinstance(annotation, ast.Name):
             if annotation.id in self.known:
                 return annotation.id
+            if self.alias_as_type(annotation, annotation.id):
+                return None
             self.problem(annotation, annotation.id, f"undefined type '{annotation.id}'")
             return None
         if annotation is not None:
@@ -678,6 +733,8 @@ class _Reader:
         """The part class named in `Ref[...]` or `Many[...]`, or None after an error."""
         if isinstance(inner, ast.Name) and inner.id in self.part_names:
             return inner.id
+        if isinstance(inner, ast.Name) and self.alias_as_type(inner, inner.id):
+            return None
         message = f"{form} needs a part class of the model for '{name}'"
         self.problem(inner, name, message)
         return None
@@ -728,6 +785,8 @@ class _Reader:
         if isinstance(inner, ast.Name) and inner.id in self.known:
             message = f"Conjugate needs a port definition, '{inner.id}' is none"
             self.problem(inner, inner.id, message)
+        elif isinstance(inner, ast.Name) and self.alias_as_type(inner, inner.id):
+            pass
         elif isinstance(inner, ast.Name):
             self.problem(inner, inner.id, f"undefined type '{inner.id}'")
         else:
@@ -830,6 +889,10 @@ def _part_names(classes: list[ast.ClassDef]) -> set[str]:
                 names.add(name)
                 changed = True
     return names
+
+
+def _allowed_module(module: str) -> bool:
+    return any(module == m or module.startswith(f"{m}.") for m in ALLOWED_MODULES)
 
 
 def _decorator_name(node: ast.expr) -> str:

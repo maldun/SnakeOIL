@@ -8,12 +8,16 @@ Nothing is evaluated: the reader looks at the syntax only.
 
 import ast
 import inspect
-from collections.abc import Callable
+from typing import Protocol
 
-from snakeoil.lib import LIBRARY_PACKAGES
+from snakeoil.lib import LIBRARY_PACKAGES, library_members
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl, StructureModel
 
-Report = Callable[[ast.AST, str, str], None]
+
+class Report(Protocol):
+    def __call__(
+        self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None: ...
 
 
 def doc_lines(text: str | None) -> list[str]:
@@ -34,12 +38,17 @@ class PackageReader:
 
     def __init__(self, report: Report) -> None:
         self.report = report
-        self.modules: dict[str, str] = {}  # module alias -> SysML package
+        self.modules: dict[str, str] = {}  # module alias -> library module
         self.imported: dict[str, ImportDecl] = {}  # imported name -> its import
         self.names: set[str] = (
             set()
         )  # names of definitions, set by the structure reader
+        self.defined_at: dict[str, int] = {}  # definition name -> line, set by the same
         self.aliases: dict[str, AliasDecl] = {}
+        self.alias_lines: dict[
+            str, int
+        ] = {}  # every alias of the file -> its first line
+        self.comment_names: set[str] = set()
 
     # --- which statements belong here (the structure reader skips them) -----------------
 
@@ -60,6 +69,42 @@ class PackageReader:
                 _call_name(value) == "comment"
             )
         return False
+
+    def scan_aliases(self, tree: ast.Module) -> None:
+        """Note every alias of the file first: an alias is no type name (REQ-SRD-092)."""
+        for statement in tree.body:
+            if (
+                isinstance(statement, ast.Assign)
+                and self.claims(statement)
+                and not isinstance(statement.value, ast.Call)
+            ):
+                target = statement.targets[0]
+                assert isinstance(target, ast.Name)
+                self.alias_lines.setdefault(target.id, statement.lineno)
+
+    def later(self, name: str, line: int) -> int | None:
+        """The line of a definition or alias named `name` below `line`, if there is one."""
+        found = self.defined_at.get(name)
+        if found is None and name not in self.aliases:
+            found = self.alias_lines.get(name)
+        return found if found is not None and found > line else None
+
+    def report_later(self, statement: ast.stmt, name: str, what: str) -> bool:
+        """Report a name defined further down (REQ-SRD-091); True if it was reported."""
+        line = self.later(name, statement.lineno)
+        if line is None:
+            return False
+        self.report(
+            statement,
+            name,
+            f"{what} names '{name}', which is defined later (line {line}): define it above",
+        )
+        return True
+
+    def taken(self, name: str) -> bool:
+        return name in (
+            self.names | set(self.imported) | set(self.aliases) | self.comment_names
+        )
 
     # --- imports ------------------------------------------------------------------------
 
@@ -82,9 +127,10 @@ class PackageReader:
         parts = (node.module or "").split(".")
         if len(parts) == 2:  # from snakeoil.lib import isq
             for alias in node.names:
-                package = self.package_of(node, alias.name)
-                if package is not None:
-                    self.modules[alias.asname or alias.name] = package
+                if alias.name == "*":
+                    self.report(node, "*", "unsupported import of snakeoil.lib: *")
+                elif self.package_of(node, alias.name) is not None:
+                    self.modules[alias.asname or alias.name] = alias.name
             return
         package = self.package_of(node, parts[2]) if len(parts) == 3 else None
         if package is None:
@@ -97,6 +143,13 @@ class PackageReader:
             if alias.asname or alias.name == "*":
                 self.report(
                     node, alias.name, "import the name of a library member as it is"
+                )
+                continue
+            if alias.name not in library_members(parts[2]):
+                self.report(
+                    node,
+                    alias.name,
+                    f"'{alias.name}' is no member of the library module '{parts[2]}'",
                 )
                 continue
             declaration = ImportDecl(package, alias.name, node.lineno)
@@ -113,25 +166,36 @@ class PackageReader:
                     node, alias.name, "write `import snakeoil.lib.<module> as <name>`"
                 )
                 continue
-            package = self.package_of(node, parts[2])
-            if package is not None:
-                self.modules[alias.asname] = package
+            if self.package_of(node, parts[2]) is not None:
+                self.modules[alias.asname] = parts[2]
 
     # --- names in annotations and alias targets -----------------------------------------
 
     def qualified(self, node: ast.expr, context: str) -> str | None:
-        """`isq.TorqueValue` as `ISQ::TorqueValue`; None after reporting an unknown module alias."""
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
-            package = self.modules.get(node.value.id)
-            if package is None:
-                self.report(
-                    node,
-                    node.value.id,
-                    f"unknown module '{node.value.id}' in '{context}'",
-                )
-                return None
-            return f"{package}::{node.attr}"
-        return None
+        """`isq.TorqueValue` as `ISQ::TorqueValue`; None after reporting a problem."""
+        if not (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)):
+            self.report(
+                node,
+                context,
+                f"'{ast.unparse(node)}' in '{context}' is no library member: write <module>.<name>",
+            )
+            return None
+        module = self.modules.get(node.value.id)
+        if module is None:
+            self.report(
+                node,
+                node.value.id,
+                f"unknown module '{node.value.id}' in '{context}'",
+            )
+            return None
+        if node.attr not in library_members(module):
+            self.report(
+                node,
+                node.attr,
+                f"'{node.attr}' in '{context}' is no member of the library module '{module}'",
+            )
+            return None
+        return f"{LIBRARY_PACKAGES[module]}::{node.attr}"
 
     # --- aliases, comments, documentation (after the definitions are read) --------------
 
@@ -209,6 +273,10 @@ class PackageReader:
         ok, about = self.about_of(statement, call)
         if text is None or not ok:
             return
+        if about is not None and self.report_later(statement, about, "comment"):
+            return
+        if name is not None:
+            self.comment_names.add(name)
         if about is None:
             model.comments.append(CommentDecl(text, statement.lineno, name))
         elif about in self.aliases:
@@ -228,7 +296,17 @@ class PackageReader:
         if text is None or not ok:
             return
         if about is not None and about in self.aliases:
-            self.aliases[about].doc = text
+            alias = self.aliases[about]
+            if alias.doc:
+                self.report(
+                    statement,
+                    about,
+                    f"alias '{about}' already has documentation: the later text is kept",
+                    "warning",
+                )
+            alias.doc = text
+        elif about is not None and self.report_later(statement, about, "doc"):
+            return
         else:
             self.report(
                 statement,
@@ -241,13 +319,23 @@ class PackageReader:
         assert isinstance(target, ast.Name)
         value = statement.value
         if isinstance(value, ast.Call):  # Name = comment("...")
+            if self.taken(target.id):
+                self.report(
+                    statement,
+                    target.id,
+                    f"the comment name '{target.id}' is already used",
+                )
+                return
             self.comment(statement, value, model, target.id)
             return
-        known = self.names | set(self.imported) | set(self.aliases)
-        if target.id in known:
+        if self.taken(target.id):
             self.report(
                 statement, target.id, f"the alias name '{target.id}' is already used"
             )
+            return
+        if isinstance(value, ast.Name) and self.report_later(
+            statement, value.id, f"alias '{target.id}'"
+        ):
             return
         if isinstance(value, ast.Name) and value.id in self.imported:
             declaration = self.imported[value.id]
