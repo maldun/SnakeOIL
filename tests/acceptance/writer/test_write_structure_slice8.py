@@ -16,8 +16,8 @@ from snakeoil.model import (
     CommentDecl,
     ImportDecl,
     PartDef,
-    PortDefinition,
     PortDecl,
+    PortDefinition,
     StructureModel,
 )
 from snakeoil.writer import write_structure

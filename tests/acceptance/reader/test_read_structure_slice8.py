@@ -401,7 +401,7 @@ def test_tc_srd_086_an_imported_name_is_an_attribute_type() -> None:
     # When it is read
     # Then torque has the type TorqueValue and one error names Unknown at its line
     axle = part(model, "Axle")
-    torque = [m for m in axle.members if isinstance(m, AttributeDef)][0]
+    torque = next(m for m in axle.members if isinstance(m, AttributeDef))
     assert torque.type == "TorqueValue"
     (error,) = errors(diagnostics)
     assert "Unknown" in error.message
