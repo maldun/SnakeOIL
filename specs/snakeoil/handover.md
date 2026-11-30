@@ -1,10 +1,10 @@
 # Handover: SnakeOIL
 
-Updated 2026-11-30 (sixth session: slice 8 (package forms, T-39 to T-41, amendments A-18, A-19) implemented and verified with findings (`verification-report-slice8.md`, verified commit `4869586`); short version of the open items in `handover-after-verification-slice8.md`; every open decision is in `specs/snakeoil/decisions-needed.md`, section E for slice 8). Earlier: slice 7 implemented and verified with findings 2026-11-29; slice 6 2026-11-28. Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Updated 2026-11-30 (seventh session: the slice 8 findings are worked off. Amendment A-20 approved and installed, T-42 fixed F-1 to F-4, F-6 and F-10; amendment A-21 (docstrings of all elements, IF-002 v7) approved and installed, **T-43 is the next task, its checks are red now**). See "Seventh session" below. Earlier: slice 8 implemented and verified with findings in the sixth session (`verification-report-slice8.md`; `handover-after-verification-slice8.md` is the older short version, superseded by this file); slice 7 2026-11-29; slice 6 2026-11-28. Every open decision is in `specs/snakeoil/decisions-needed.md` (section E for slice 8). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
-SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual notation (`.pyio` files in, `.sysml` out). The aim: models precise enough that a coding agent can implement the program from them, and as much formal checking as possible. Concept: `input/Concept.md`. License: LGPL-3.0-or-later (`COPYING.LESSER`, GPL text in `COPYING`). Owner: Stefan Reiterer.
+SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual notation (`.pyio` files in, `.sysml` out). The aim: models precise enough that a coding agent can implement the program from them, and as much formal checking as possible. Concept: `input/Concept.md`. License: LGPL-3.0-or-later (`COPYING.LESSER`, GPL text in `COPYING`). Owner: maldun.
 
 ## Where things stand
 
@@ -90,7 +90,26 @@ Written 2026-11-30 on `goal/mvp`. Slice 8 = OMG training 01 (packages, imports, 
 
 **Specification.** REQ-SYN-030..037, REQ-STR-028..034, REQ-REF-008, REQ-LIB-030..033, REQ-RDR-015, REQ-SRD-071..086, REQ-WRT-010, REQ-SWR-044..053 (all `Draft`, review batches not logged); scenarios TC-LIB-030..033, TC-RDR-015, TC-SRD-071..086, TC-SWR-048..057, TC-WRT-010, TC-TRN-008, TC-REF-008, SMOKE-TRN-006; TR-SL8-001..006.
 
-**Independent verification** (fresh agent, `verification-report-slice8.md`, `d4b93c6`): verdict proposal Verified with findings; 578 fast, 20 large, mypy clean, ruff 2 findings in protected tests (F-10). Findings F-1 (unknown library member: translate exits 0, pilot rejects), F-2 (duplicate names of comments, aliases, definitions), F-3 (silent drops), F-4 (alias as type), F-6 (nine surviving mutants), F-7 (mirror stale, A-18/A-19 approval not logged), F-8 (GL4, GL5, G7, review, Status) are open; F-9 (stale documents) was fixed 2026-11-30 (this file, `deployment/current-state.md`, `prototype/status.md`). Decisions: `decisions-needed.md`, section E. The probe models and mutation scripts of the verifier are kept in `.stages/verification-slice8-probes/` (untracked, ignored).
+**Independent verification** (fresh agent, `verification-report-slice8.md`, `d4b93c6`): verdict proposal Verified with findings; 578 fast, 20 large, mypy clean, ruff 2 findings in protected tests (F-10). Findings: F-7 (mirror, approval of A-18/A-19) and F-9 (stale documents) fixed 2026-11-30; F-1 to F-4, F-6 and F-10 fixed by A-20 and T-42; the docstring part of F-3 is A-21 / T-43 (see "Seventh session"); F-8 (GL4, GL5, G7, review batches, Status lines) is the owner's (E11). Decisions: `decisions-needed.md`, section E. The probe models and mutation scripts of the verifier are kept in `.stages/verification-slice8-probes/` (untracked, ignored).
+
+## Seventh session (2026-11-30): A-20, T-42, A-21
+
+**A-20** (slice 8 findings, decided by maldun as E3 to E9 of `decisions-needed.md`; an alias before its target is an error). New Draft requirements REQ-SRD-087..094 and REQ-SWR-054, widened REQ-SRD-073, 077, 078, 079, REQ-SWR-047, 050; scenarios TC-SRD-087..098, TC-SWR-058, 059. Proposed `45588d0`, approved and installed by maldun (`f430de3`, tag `plan-baseline-a20`; staging in `staging/a20/`).
+
+**T-42 done** (`e57400b`): `lib/__init__.py` `library_members(module)` reads the classes and type aliases of a stub as syntax; `reader/packages.py` checks library members (import and `<alias>.<name>`), one set of taken names (definitions, imports, aliases, named comments), "defined later (line N)" for alias targets and `about=`, warning on a second doc of an alias, error for any other qualified form (`isq.A.b`); `reader/structure.py` warns about strings after the first statement of the module or a class body (not in requirement classes), warns about foreign and relative imports (`snakeoil`, `typing`, `__future__` are silent), reports an alias used as a type or base, `@private`/`@public` on a nested part class and both marks on one class. The unprotected unit test `tests/unit/test_f6_decisions_slice4.py` now uses `import typing` instead of `import os`. At `e57400b`: 597 fast, 20 large, ruff and strict mypy clean, `trace_check` 30 errors (all older). Unspecified behavior logged for review (end of the T-42 log entry).
+
+**A-21** (E5: docstrings of unit types, nested parts, actions, nested actions, state machines and states are written as `doc`). Widened REQ-SRD-080 and REQ-SWR-049 (no new requirement), IF-002 v7 (`doc: list[str]`, default empty, last field of the six types), scenarios TC-SRD-099, TC-SWR-060, TR-SL8-007 (changed goldens differ by doc blocks only). Proposed `731118f`, approved and installed by maldun (`e32e626`, tag `plan-baseline-a21`; staging in `staging/a21/`). The four amended goldens (`thermostat`, `thermostat_structure`: `attribute def Celsius :> Real { doc /* ... */ }`; `lamp_actions`: Illuminate; `snake`: GameFlow, doc before `ref`) and the text of TC-SWR-060 were accepted by the real pilot.
+
+**State now:** 24 failed, 581 passed. The red checks are exactly those of A-21: `test_if_002_v7.py` (6), the field lists in `test_if_002_slice4/5/6.py`, `test_if_002_structure_model.py` (stand-in and reader), `test_read_structure_a21.py`, `test_write_structure_a21.py`, the golden comparisons of TC-TRN-001, 005, 006, TC-RQT-002, TC-WRT-004, 007, 008, TC-SWR-011 and the stand-in model checks TC-WRT-001, 002, 005 (the mocks now pass `doc=` to `UnitType`).
+
+**Next task: T-43** (`plan.md`). A throwaway implementation made all of them green in a scratch copy, so the recipe is known:
+- `model.py`: `doc: list[str] = field(default_factory=list)` as the last field of UnitType, NestedPart, ActionDef, NestedAction, StateMachineDef, StateDef.
+- Readers: pass `doc_lines(ast.get_docstring(node, clean=False))` (from `reader/packages.py`) at the six constructions: `reader/structure.py` (UnitType, NestedPart: `self.documentation(node)`), `reader/actions.py` (ActionDef, NestedAction), `reader/states.py` (StateMachineDef, StateDef).
+- Writers (`doc_block` from `writer/packages.py`): `writer/structure.py` `unit_type` (a body only when there is documentation) and the NestedPart branch of `member_lines` (doc first); `writer/actions.py` `_nested` and `action_block`; `writer/states.py` `_state` (`state x;` only without actions and documentation) and `state_machine_block` (doc right after the head, before `ref`).
+- Adjust the unprotected `tests/unit/test_behavior_scenarios.py` TC-BEH-002: it expects `ref` as the first line of the machine body (now the second in the Snake model).
+- Green when: whole suite, `-m large`, strict mypy, ruff; then a log entry, update `prototype/status.md` and `deployment/current-state.md`.
+
+After T-43: the owner items E10 (D-13), E11 (GL4, GL5 scope of slice 8, review batches, Status lines), E12 (housekeeping), and the truncated line `Approved by: maldun, 2026-11-2` in `implementation-log.md` (before the A-18 entry; maldun to complete). Then slice 9 (RequirementDerivationExample) and the acceptance of G-MVP.CORPUS. A re-verification of A-20/T-42 and A-21/T-43 by a fresh agent is advisable before the goal acceptance.
 
 ## Try it
 
@@ -162,7 +181,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 
 1. The owner decisions and steps in `decisions-needed.md` (one file for all of them).
 2. Slices 4 to 8 are verified with findings (reports `verification-report-slice4*.md` to `-slice8.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 to 8 requirements.
-3. After the slice 8 decisions (section E): fixes for the approved findings, test first; then slice 9 (RequirementDerivationExample) and the acceptance of G-MVP.CORPUS. Later: the patterns goal (`ideas/patterns-goal-notes.md`, explore phase after the owner answers the open decisions).
+3. T-43 (A-21 is installed, its checks are red; recipe in "Seventh session"); then the owner items E10 to E12; then slice 9 (RequirementDerivationExample), a fresh verification of the slice 8 fixes, and the acceptance of G-MVP.CORPUS. Later: the patterns goal (`ideas/patterns-goal-notes.md`, explore phase after the owner answers the open decisions).
 4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.

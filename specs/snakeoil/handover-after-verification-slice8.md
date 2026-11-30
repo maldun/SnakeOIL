@@ -1,5 +1,7 @@
 # Handover after the verification of slice 8 (G-MVP.CORPUS)
 
+> Superseded by `handover.md` ("Seventh session", 2026-11-30): F-1 to F-4, F-6, F-7, F-9, F-10 are fixed; the docstring part of F-3 is A-21 / T-43.
+
 Written 2026-11-30 for a fresh session. Branch `goal/mvp`. Verified commit `4869586`; the report is `d4b93c6` (`specs/snakeoil/verification-report-slice8.md`, read it first). Use the nickname "maldun" for the owner. Scratch files go to the session's own tmp directory, not `/tmp`.
 
 ## State
