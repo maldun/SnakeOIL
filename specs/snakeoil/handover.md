@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-Updated 2026-11-29 (fourth session: slice 7 implemented T-34 to T-38, verified with findings (`verification-report-slice7.md`), F-1 to F-3 fixed, stale docs refreshed; every open decision is collected in `specs/snakeoil/decisions-needed.md`). Earlier: slice 6 implemented and verified with findings 2026-11-28; G-MVP.CORPUS planning started 2026-11-29. Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+Updated 2026-11-30 (sixth session: slice 8 (package forms, T-39 to T-41, amendments A-18, A-19) implemented and verified with findings (`verification-report-slice8.md`, verified commit `4869586`); short version of the open items in `handover-after-verification-slice8.md`; every open decision is in `specs/snakeoil/decisions-needed.md`, section E for slice 8). Earlier: slice 7 implemented and verified with findings 2026-11-29; slice 6 2026-11-28. Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
 
@@ -13,7 +13,7 @@ SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual no
 | G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
 | G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `verification-report-slice4-fixes.md` (verdict proposed Verified, V-1 and V-2 closed), `-a07.md`, `-amendments-a04-a06.md`). **Slice 5 (Flashlight actions) is implemented and verified with findings** (see below) |
 | G-MVP.SNAKE: states, transitions, guards, the Snake model | Slice 6 implemented (T-29 to T-33) and verified with findings (F-1 to F-3, F-5, F-7 fixed); baseline commit and goal acceptance open |
-| G-MVP.CORPUS: six further OMG examples (FR-10) | Slice 7 (structure forms, OMG training 02 to 05) implemented (T-34 to T-38) and verified with findings (F-1 to F-3 fixed); slice 8 (packages, imports, requirement derivation) is planned after it. The owner agreed to the goal in chat 2026-11-29 but has not signed the goal file (`goal_check` GL4) |
+| G-MVP.CORPUS: six further OMG examples (FR-10) | Slice 7 (structure forms, OMG training 02 to 05) implemented (T-34 to T-38) and verified with findings; slice 8 (packages, imports, aliases, comments, documentation: OMG training 01) implemented (T-39 to T-41) and verified with findings; slice 9 (RequirementDerivationExample) and the goal acceptance not started. The owner agreed to the goal in chat 2026-11-29 but has not signed the goal file (`goal_check` GL4) |
 
 Slice numbering (confirmed by the owner 2026-11-25): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
 
@@ -69,7 +69,7 @@ Written 2026-11-29 on `goal/mvp`. Slice 7 = OMG training 02 to 05 (part definiti
 
 **Staged 2026-11-29 (third session):** red acceptance tests of slice 7 in `specs/snakeoil/staging/slice7/` (contract v5, vocabulary, reader, writer, translate, smoke, five golden files accepted by the real pilot, `install-slice7.sh` which copies them into `tests/`); the four examples `examples/corpus_*.pyio` are written (free files, not yet type-checked: the vocabulary does not exist). Decisions inside them: field order and defaults of IF-002 v5 as in `if-002-v5-proposal.md` (multiplicity 1 to 1 = none written, so an explicit `Literal[1]` is not distinguished), an empty part ends with `;`, reader errors are asserted by line and by the names in the message, not by wording.
 
-**Next for the agent (slice 7), in order:** the owner steps first (see `decisions-needed.md`: reinstall script, TR-SL7 and IF-002 v5 patch scripts, baseline tag `plan-baseline-slice7`); then the review batches of the slice 7 requirements (marking is yours); then the open findings F-4 to F-6 and F-10 to F-12 of `verification-report-slice7.md` as you decide; then plan slice 8 (training 01 and the requirement derivation example). T-34 to T-38 are done (`plan.md`); the examples `examples/corpus_*.pyio` and the verification are described in the report.
+**Next for the agent (slice 7), done 2026-11-29 (kept for the record):** the owner steps first (see `decisions-needed.md`: reinstall script, TR-SL7 and IF-002 v5 patch scripts, baseline tag `plan-baseline-slice7`); then the review batches of the slice 7 requirements (marking is yours); then the open findings F-4 to F-6 and F-10 to F-12 of `verification-report-slice7.md` as you decide; then plan slice 8 (training 01 and the requirement derivation example). T-34 to T-38 are done (`plan.md`); the examples `examples/corpus_*.pyio` and the verification are described in the report.
 
 **Owner steps for CORPUS:** paste `test-requirements-slice7-proposal.md` into the protected `test-requirements.md` and apply `if-002-v5-proposal.md` to the contract, sign the goal file (GL4), set the Status lines (Approved) of the slice 7 requirements after the review batches, and the slice 6 baseline commit and tag (see "Open for the owner (slice 6)"; the working tree still holds the uncommitted slice 6 tests, contract, `test-requirements.md` and `architecture.sysml`).
 
@@ -81,6 +81,16 @@ Written 2026-11-29 on `goal/mvp`. Slice 7 = OMG training 02 to 05 (part definiti
 5. **Decisions left** (log "Unspecified behavior"): `flow(A.p, A.p)` and the same `perform` twice are accepted silently (warning?); the order of problems (action classes and port definitions come first); the output position of flows in D-9 or REQ-SWR-024. D-4, D-5 (slice 4) and D-7 to D-9 are still to be confirmed; push `origin/goal/mvp` and `origin/goal/mvp.core`; then the commit phase (merge to `main`, tag). The fast suite is 434 passed, the 12 large checks pass, ruff and strict mypy are clean at the last commit.
 
 **Tool note (requirement-mode):** the batch approval `requirement-approve-drafts` lives only on the branch `feat/approve-drafts` of `~/prog/Lisp/requirement-mode` (worktree `.claude/worktrees/approve-drafts`), not on `main`. It sets Status only; the review log needs `req_review.py mark ...` afterwards (items by ID, or `--group "<node path>:<group>"`), then `model_sync.py --write` for the mirror. Marking is the owner's sign-off: run it on their word.
+
+## Slice 8 (corpus package forms): implemented, verified with findings
+
+Written 2026-11-30 on `goal/mvp`. Slice 8 = OMG training 01 (packages, imports, aliases, comments, documentation, visibility). The requirement derivation example moved to a slice 9 of its own. Design and decisions: `corpus-design.md`, "Slice 8 design"; plan: `plan.md`, "Slice 8" (T-39 to T-41).
+
+**What exists.** Forms: `from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib import isq` (then `isq.TorqueValue`; module table `isq` to `ISQ`, `scalar_values` to `ScalarValues`), `public_import(...)` for a public import, `Car = Automobile` (alias, written `alias Car for Automobile;`, D-13 proposed), `comment("...")` unnamed or `Name = comment("...", about=X)`, docstrings of part, attribute and port definitions and of the module as `doc` (A-18: nine older goldens gained `doc` blocks), `@private` / `@public` on definitions. Code: `vocabulary.py`, `lib/isq.py`, `lib/scalar_values.py`, `reader/packages.py`, `writer/packages.py`, IF-002 v6 in `model.py`. Examples: `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` (goldens in `tests/helpers/golden/`, accepted by the real pilot, SMOKE-TRN-006). Protected checks installed by maldun (`fe5fd27`, tag `plan-baseline-slice8`), A-19 corrections installed (`4869586`).
+
+**Specification.** REQ-SYN-030..037, REQ-STR-028..034, REQ-REF-008, REQ-LIB-030..033, REQ-RDR-015, REQ-SRD-071..086, REQ-WRT-010, REQ-SWR-044..053 (all `Draft`, review batches not logged); scenarios TC-LIB-030..033, TC-RDR-015, TC-SRD-071..086, TC-SWR-048..057, TC-WRT-010, TC-TRN-008, TC-REF-008, SMOKE-TRN-006; TR-SL8-001..006.
+
+**Independent verification** (fresh agent, `verification-report-slice8.md`, `d4b93c6`): verdict proposal Verified with findings; 578 fast, 20 large, mypy clean, ruff 2 findings in protected tests (F-10). Findings F-1 (unknown library member: translate exits 0, pilot rejects), F-2 (duplicate names of comments, aliases, definitions), F-3 (silent drops), F-4 (alias as type), F-6 (nine surviving mutants), F-7 (mirror stale, A-18/A-19 approval not logged), F-8 (GL4, GL5, G7, review, Status) are open; F-9 (stale documents) was fixed 2026-11-30 (this file, `deployment/current-state.md`, `prototype/status.md`). Decisions: `decisions-needed.md`, section E. The probe models and mutation scripts of the verifier are kept in `.stages/verification-slice8-probes/` (untracked, ignored).
 
 ## Try it
 
@@ -151,8 +161,8 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 ## Next steps I would take
 
 1. The owner decisions and steps in `decisions-needed.md` (one file for all of them).
-2. Slices 4 to 7 are verified with findings (reports `verification-report-slice4*.md`, `-slice5.md`, `-slice6.md`, `-slice7.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 to 7 requirements.
-3. Later: the goal G-MVP.CORPUS slice 8; the patterns goal (`ideas/patterns-goal-notes.md`, explore phase after the owner answers the open decisions).
+2. Slices 4 to 8 are verified with findings (reports `verification-report-slice4*.md` to `-slice8.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 to 8 requirements.
+3. After the slice 8 decisions (section E): fixes for the approved findings, test first; then slice 9 (RequirementDerivationExample) and the acceptance of G-MVP.CORPUS. Later: the patterns goal (`ideas/patterns-goal-notes.md`, explore phase after the owner answers the open decisions).
 4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.

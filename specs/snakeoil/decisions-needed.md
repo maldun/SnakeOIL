@@ -1,6 +1,6 @@
 # Decisions and steps waiting for maldun
 
-Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-report-slice7.md` and the plan. Write your answer in the last column (or tell me); I act on it. "Recommendation" is mine, not a decision.
+Collected 2026-11-29 (section E added 2026-11-30 from `verification-report-slice8.md`) from `handover.md`, `implementation-log.md`, `verification-report-slice7.md` and the plan. Write your answer in the last column (or tell me); I act on it. "Recommendation" is mine, not a decision.
 
 ## A. Steps only you can do (scripts are ready)
 | # | Step | How | Why now |
@@ -44,3 +44,21 @@ Collected 2026-11-29 from `handover.md`, `implementation-log.md`, `verification-
 1. Re-run the full suite and the large checks (expected: 509 passed fast, 17 large).
 2. (Done 2026-11-29: F-4 to F-6, F-9 and F-11 are closed per B5 to B9.)
 3. Plan slice 8 (training 01 packages, imports, alias, comments; the requirement derivation example), including the public import form left open.
+
+## E. Slice 8 (package forms), from `verification-report-slice8.md` (2026-11-30)
+| # | Question or step | Recommendation | Your decision |
+|---|---|---|---|
+| E1 | F-7b: record your approval of A-18 and A-19 in `implementation-log.md` (both are installed, the log says "Waits for maldun") | add `Approved by maldun, <date>` under both entries (I can write it on your word) | |
+| E2 | F-7a: regenerate the mirror (`model_sync.py --spec-dir specs/snakeoil --write`), stale since `e102d54` | run it (I can run it on your word; it only rewrites `specification.sysml`) | |
+| E3 | F-1 (medium): `from snakeoil.lib.isq import Nope` and `isq.Nope` translate with exit 0, the pilot rejects | fix: scenario in `test-spec.md`, red protected check (amendment A-20), then the reader checks the name against the stub in `snakeoil.lib` and reports it with name and line | |
+| E4 | F-2: two comments, or a comment and an alias or definition, with the same name are written (pilot: duplicate warning) | error, as for aliases (widen REQ-SRD-079 to comment names); goes into A-20 | |
+| E5 | F-3: docstrings of unit types, nested parts, actions, state machines; `@private` on a nested part; `@private @public`; `x = isq.A.b`; a late string; a second `doc(..., about=X)` vanish silently | a warning "not part of the model" for each (one sentence in REQ-SRD-080 and REQ-SRD-077); `@private` on a nested part and `@private @public` an error | |
+| E6 | F-4: an alias cannot be a type or base (reader error, mypy accepts); misleading message for `doc` about a later alias | state the limit in a requirement ("an alias is no type name", message names the alias) instead of supporting it now; the `doc` message mentions the later definition | |
+| E7 | F-6: nine surviving mutants (quoting of alias and comment names, comment `*/` and trailing space, alias of alias, alias vs import clash, `from snakeoil.lib import isq as q`, member `as`, `@private` / `@public` precedence) | add the checks to A-20 (protected tests, staged by me, installed by you) | |
+| E8 | Behavior only the code defines (report, "Code against specification"): `from snakeoil.lib import isq as q` accepted, a second `import ... as x` accepted, `from . import x` / `import os` ignored silently, alias before its target accepted | write the accepted forms into REQ-SRD-071/073; `import os` and relative imports a warning | |
+| E9 | F-10: two ruff findings in protected slice 8 tests (RUF015, I001) | fix them in A-20 (no behavior change) | |
+| E10 | D-13 (alias written without `public`) | confirm | |
+| E11 | F-8: sign GL4 (goal file of G-MVP.CORPUS); GL5 scope of the 28 slice 8 requirements; review batches; Status lines | as B9: record slice 8 as CORPUS only (I can edit the scope on your word); review in batches when you have time | |
+| E12 | Housekeeping: delete `test-requirements.md.bak-before-slice8`, `#requirements.md#` (check for unsaved edits first), the pasted proposal files `test-requirements-slice{5,6,7,8}-*.md` | delete | |
+
+Once E1 to E9 are decided I write A-20 (scenarios, staged red tests and install script) and then the fixes, test first; after that slice 9 (RequirementDerivationExample).
