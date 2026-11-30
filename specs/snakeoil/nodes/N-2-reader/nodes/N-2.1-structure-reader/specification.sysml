@@ -32,7 +32,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
         //| | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
         //| | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
-        //| | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085 |
+        //| | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
         //|
         //| ## Requirements
         //|
@@ -1251,23 +1251,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-072:Parent:REQ-RDR-015' from 'REQ-SRD-072' to 'REQ-RDR-015';
         dependency 'REQ-SRD-072:Verified by:TC-SRD-072' from 'REQ-SRD-072' to 'TC-SRD-072';
         requirement def <'REQ-SRD-073'> ReqSrd073 {
-            doc /* The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and `<alias>.<name>` as a qualified SysML library name. */
+            doc /* The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module> [as <alias>]` and `<alias>.<name>` as a qualified SysML library name. */
             attribute '@Title' = "Module alias and qualified name";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `isq.TorqueValue` is `ISQ::TorqueValue`.";
+            attribute 'Rationale' = "Example: `isq.TorqueValue` is `ISQ::TorqueValue`. One module may have several aliases (A-20).";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-073";
+            attribute 'Verified by' = "TC-SRD-073, TC-SRD-093";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): `as` on the from form, several aliases";
         }
         dependency 'REQ-SRD-073:Parent:REQ-RDR-015' from 'REQ-SRD-073' to 'REQ-RDR-015';
         dependency 'REQ-SRD-073:Verified by:TC-SRD-073' from 'REQ-SRD-073' to 'TC-SRD-073';
+        dependency 'REQ-SRD-073:Verified by:TC-SRD-093' from 'REQ-SRD-073' to 'TC-SRD-093';
         requirement def <'REQ-SRD-074'> ReqSrd074 {
             doc /* If `<alias>.<name>` names a module alias that was not imported from snakeoil.lib, then the StructureReader shall report an error with the name and the line. */
             attribute '@Title' = "Unknown module alias";
@@ -1323,23 +1324,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-076:Parent:REQ-RDR-015' from 'REQ-SRD-076' to 'REQ-RDR-015';
         dependency 'REQ-SRD-076:Verified by:TC-SRD-076' from 'REQ-SRD-076' to 'TC-SRD-076';
         requirement def <'REQ-SRD-077'> ReqSrd077 {
-            doc /* If private or public is given arguments, or marks a class that is no part, attribute or port definition, or if `public_import` names no import, then the StructureReader shall report an error with the line. */
+            doc /* If private or public has arguments or marks no definition class, if both mark one class, or if `public_import` names no import, then the StructureReader shall report an error with the line. */
             attribute '@Title' = "Misused visibility mark";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract.";
+            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-077";
+            attribute 'Verified by' = "TC-SRD-077, TC-SRD-089";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks";
         }
         dependency 'REQ-SRD-077:Parent:REQ-RDR-015' from 'REQ-SRD-077' to 'REQ-RDR-015';
         dependency 'REQ-SRD-077:Verified by:TC-SRD-077' from 'REQ-SRD-077' to 'TC-SRD-077';
+        dependency 'REQ-SRD-077:Verified by:TC-SRD-089' from 'REQ-SRD-077' to 'TC-SRD-089';
         requirement def <'REQ-SRD-078'> ReqSrd078 {
             doc /* The StructureReader shall read a module-level assignment `<new> = <name>` of a definition name or a library name as an alias of that name. */
             attribute '@Title' = "Alias reading";
@@ -1347,35 +1349,38 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `Car = Automobile`, `Torque = isq.TorqueValue`.";
+            attribute 'Rationale' = "Example: `Car = Automobile`, `Torque = isq.TorqueValue`. The target may be another alias (`C = B`, A-20).";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-078";
+            attribute 'Verified by' = "TC-SRD-078, TC-SRD-094";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): alias of an alias stated";
         }
         dependency 'REQ-SRD-078:Parent:REQ-RDR-015' from 'REQ-SRD-078' to 'REQ-RDR-015';
         dependency 'REQ-SRD-078:Verified by:TC-SRD-078' from 'REQ-SRD-078' to 'TC-SRD-078';
+        dependency 'REQ-SRD-078:Verified by:TC-SRD-094' from 'REQ-SRD-078' to 'TC-SRD-094';
         requirement def <'REQ-SRD-079'> ReqSrd079 {
-            doc /* If the target of an alias is no definition of the model and no library member, or its name is taken, then the StructureReader shall report an error with the line. */
+            doc /* If the target of an alias is no definition, alias or library member, or its name is already used in the package, then the StructureReader shall report an error with the line. */
             attribute '@Title' = "Bad alias";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `Car = Unknown`.";
+            attribute 'Rationale' = "Example: `Car = Unknown`. Used names are those of definitions, imports, aliases and named comments (A-20). A target with more than one dot (`isq.TorqueValue.x`) is no library member (A-20, F-3).";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-079";
+            attribute 'Verified by' = "TC-SRD-079, TC-SRD-088, TC-SRD-098";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): names of comments and imports taken, dotted target";
         }
         dependency 'REQ-SRD-079:Parent:REQ-RDR-015' from 'REQ-SRD-079' to 'REQ-RDR-015';
         dependency 'REQ-SRD-079:Verified by:TC-SRD-079' from 'REQ-SRD-079' to 'TC-SRD-079';
+        dependency 'REQ-SRD-079:Verified by:TC-SRD-088' from 'REQ-SRD-079' to 'TC-SRD-088';
+        dependency 'REQ-SRD-079:Verified by:TC-SRD-098' from 'REQ-SRD-079' to 'TC-SRD-098';
         requirement def <'REQ-SRD-080'> ReqSrd080 {
             doc /* The StructureReader shall read the docstring of the module and of a part, attribute or port definition class as its documentation, with the indentation of the source removed. */
             attribute '@Title' = "Docstring reading";
@@ -1502,6 +1507,150 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-086:Parent:REQ-RDR-015' from 'REQ-SRD-086' to 'REQ-RDR-015';
         dependency 'REQ-SRD-086:Verified by:TC-SRD-086' from 'REQ-SRD-086' to 'TC-SRD-086';
+        requirement def <'REQ-SRD-087'> ReqSrd087 {
+            doc /* If an import or a qualified name `<alias>.<name>` names a member that the stub of its snakeoil.lib module does not define, then the StructureReader shall report an error with the name and the line. */
+            attribute '@Title' = "Unknown library member";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-1 of the slice 8 verification: `from snakeoil.lib.isq import Nope` translated with exit code 0 and the pilot rejected `ISQ::Nope`; strict mypy rejects it too. The members of a stub are its classes and type aliases. Example: `x: attribute[isq.Nope]`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-087";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-087:Parent:REQ-RDR-015' from 'REQ-SRD-087' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-087:Verified by:TC-SRD-087' from 'REQ-SRD-087' to 'TC-SRD-087';
+        requirement def <'REQ-SRD-088'> ReqSrd088 {
+            doc /* If the name of a named comment is already the name of a definition, an import, an alias or a named comment, then the StructureReader shall report an error with the name and the line. */
+            attribute '@Title' = "Taken comment name";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-2: a package has one set of member names; the pilot only warns \"Duplicate of other owned member name\". The first holder keeps the name. Example: `Comment1 = comment(\"a\")` twice.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-088";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-088:Parent:REQ-RDR-015' from 'REQ-SRD-088' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-088:Verified by:TC-SRD-088' from 'REQ-SRD-088' to 'TC-SRD-088';
+        requirement def <'REQ-SRD-089'> ReqSrd089 {
+            doc /* If a string statement is not the first statement of the module or of a class body, then the StructureReader shall report a warning with its line that the string is ignored. */
+            attribute '@Title' = "Ignored string statement";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-3: a string after a member (a \"late docstring\") vanished without a message; only the first string is documentation (REQ-SRD-080). Example: `\"\"\"Late text.\"\"\"` after `x: attribute[int]`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-095";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-089:Parent:REQ-RDR-015' from 'REQ-SRD-089' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-089:Verified by:TC-SRD-095' from 'REQ-SRD-089' to 'TC-SRD-095';
+        requirement def <'REQ-SRD-090'> ReqSrd090 {
+            doc /* If a doc statement is about an alias that already has documentation, then the StructureReader shall keep the later text and report a warning with the alias and the line. */
+            attribute '@Title' = "Repeated documentation of an alias";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-3: the second `doc(..., about=Car)` replaced the first without a message.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-096";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-090:Parent:REQ-RDR-015' from 'REQ-SRD-090' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-090:Verified by:TC-SRD-096' from 'REQ-SRD-090' to 'TC-SRD-096';
+        requirement def <'REQ-SRD-091'> ReqSrd091 {
+            doc /* If an alias target or an `about` names something defined further down in the file, then the StructureReader shall report an error with the name and the line, saying it is defined later. */
+            attribute '@Title' = "Name used before its definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-4 and decision of maldun 2026-11-30: strict mypy rejects a module-level name used before its definition, and the reader agrees (as REQ-SRD-020 for connect). Example: `B = A` before `class A(Part)`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-091";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-091:Parent:REQ-RDR-015' from 'REQ-SRD-091' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-091:Verified by:TC-SRD-091' from 'REQ-SRD-091' to 'TC-SRD-091';
+        requirement def <'REQ-SRD-092'> ReqSrd092 {
+            doc /* If an alias is used as a base class or as a member type, then the StructureReader shall report an error with the alias and the line, saying an alias is no type name. */
+            attribute '@Title' = "Alias as a type";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "F-4: strict mypy accepts it, but types come from definitions and library imports only; the old message (\"undefined type\") did not name the cause. Example: `B = A` then `class C(B)`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-090";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-092:Parent:REQ-RDR-015' from 'REQ-SRD-092' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-092:Verified by:TC-SRD-090' from 'REQ-SRD-092' to 'TC-SRD-090';
+        requirement def <'REQ-SRD-093'> ReqSrd093 {
+            doc /* If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line. */
+            attribute '@Title' = "Foreign import";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-097";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-093:Parent:REQ-RDR-015' from 'REQ-SRD-093' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-093:Verified by:TC-SRD-097' from 'REQ-SRD-093' to 'TC-SRD-097';
+        requirement def <'REQ-SRD-094'> ReqSrd094 {
+            doc /* If an import of snakeoil.lib has none of the forms of REQ-SRD-071 and REQ-SRD-073, then the StructureReader shall report an error with the import and the line. */
+            attribute '@Title' = "Unsupported library import form";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Package form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decision E8, F-6: the code refused these forms, no requirement said so. The forms are `from snakeoil.lib.<module> import <name>`, `from snakeoil.lib import <module> [as <alias>]` and `import snakeoil.lib.<module> as <alias>`. Examples: `import snakeoil.lib.isq` without `as`, `from snakeoil.lib.isq import *`, `from snakeoil.lib.isq import TorqueValue as T`.";
+            attribute 'Parent' = "REQ-RDR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-092";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SRD-094:Parent:REQ-RDR-015' from 'REQ-SRD-094' to 'REQ-RDR-015';
+        dependency 'REQ-SRD-094:Verified by:TC-SRD-092' from 'REQ-SRD-094' to 'TC-SRD-092';
         //| ## Assumptions
         //|
         //| none
@@ -1576,13 +1725,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-070 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-070 | Draft |
         //| | REQ-SRD-071 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-071 | Draft |
         //| | REQ-SRD-072 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-072 | Draft |
-        //| | REQ-SRD-073 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-073 | Draft |
+        //| | REQ-SRD-073 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-073, TC-SRD-093 | Draft |
         //| | REQ-SRD-074 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-074 | Draft |
         //| | REQ-SRD-075 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-075 | Draft |
         //| | REQ-SRD-076 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-076 | Draft |
-        //| | REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077 | Draft |
-        //| | REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078 | Draft |
-        //| | REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079 | Draft |
+        //| | REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077, TC-SRD-089 | Draft |
+        //| | REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078, TC-SRD-094 | Draft |
+        //| | REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079, TC-SRD-088, TC-SRD-098 | Draft |
         //| | REQ-SRD-080 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-080 | Draft |
         //| | REQ-SRD-081 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-081 | Draft |
         //| | REQ-SRD-082 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-082 | Draft |
@@ -1590,5 +1739,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-084 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-084 | Draft |
         //| | REQ-SRD-085 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-085 | Draft |
         //| | REQ-SRD-086 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-086 | Draft |
+        //| | REQ-SRD-087 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-087 | Draft |
+        //| | REQ-SRD-088 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-088 | Draft |
+        //| | REQ-SRD-089 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-095 | Draft |
+        //| | REQ-SRD-090 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-096 | Draft |
+        //| | REQ-SRD-091 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-091 | Draft |
+        //| | REQ-SRD-092 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-090 | Draft |
+        //| | REQ-SRD-093 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-097 | Draft |
+        //| | REQ-SRD-094 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-092 | Draft |
     }
 }

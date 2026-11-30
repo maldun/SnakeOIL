@@ -6403,6 +6403,126 @@ package Spec_snakeoil {
             attribute 'c6' = "one error each, with the line";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-087'> TcSrd087 {
+            // style: row
+            attribute 'c1' = "TC-SRD-087";
+            attribute 'c2' = "REQ-SRD-087";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the three uses of Nope and the counter case";
+            attribute 'c6' = "one error each naming Nope, no import; counter case: no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-088'> TcSrd088 {
+            // style: row
+            attribute 'c1' = "TC-SRD-088";
+            attribute 'c2' = "REQ-SRD-079, REQ-SRD-088";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "comments and aliases clashing with each other, a part and an import";
+            attribute 'c6' = "five errors with the name and line; the first holder stays";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-089'> TcSrd089 {
+            // style: row
+            attribute 'c1' = "TC-SRD-089";
+            attribute 'c2' = "REQ-SRD-077";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@private` on a nested part class, `@private @public` on one class";
+            attribute 'c6' = "two errors naming the class";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-090'> TcSrd090 {
+            // style: row
+            attribute 'c1' = "TC-SRD-090";
+            attribute 'c2' = "REQ-SRD-092";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an alias as base class, part type and attribute type";
+            attribute 'c6' = "four errors naming the alias";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-091'> TcSrd091 {
+            // style: row
+            attribute 'c1' = "TC-SRD-091";
+            attribute 'c2' = "REQ-SRD-091";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "alias target, comment and doc before the definition they name";
+            attribute 'c6' = "three errors; the doc message says defined later";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-092'> TcSrd092 {
+            // style: row
+            attribute 'c1' = "TC-SRD-092";
+            attribute 'c2' = "REQ-SRD-094";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "five unsupported import forms, one at a time";
+            attribute 'c6' = "one error each with the line, no import";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-093'> TcSrd093 {
+            // style: row
+            attribute 'c1' = "TC-SRD-093";
+            attribute 'c2' = "REQ-SRD-073";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`from ... import isq as q` and two aliases of one module";
+            attribute 'c6' = "both typed ISQ::TorqueValue, no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-094'> TcSrd094 {
+            // style: row
+            attribute 'c1' = "TC-SRD-094";
+            attribute 'c2' = "REQ-SRD-078";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an alias whose target is an alias";
+            attribute 'c6' = "two aliases, no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-095'> TcSrd095 {
+            // style: row
+            attribute 'c1' = "TC-SRD-095";
+            attribute 'c2' = "REQ-SRD-089";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a late string in a part and a second module string";
+            attribute 'c6' = "two warnings with the lines";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-096'> TcSrd096 {
+            // style: row
+            attribute 'c1' = "TC-SRD-096";
+            attribute 'c2' = "REQ-SRD-090";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "two docs about one alias";
+            attribute 'c6' = "one warning, the later text kept";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-097'> TcSrd097 {
+            // style: row
+            attribute 'c1' = "TC-SRD-097";
+            attribute 'c2' = "REQ-SRD-093";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "imports of `__future__`, typing, os and a relative import";
+            attribute 'c6' = "two warnings (os, relative)";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-098'> TcSrd098 {
+            // style: row
+            attribute 'c1' = "TC-SRD-098";
+            attribute 'c2' = "REQ-SRD-079";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an alias target with two dots";
+            attribute 'c6' = "one error naming Bad";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-WRT-010'> TcWrt010 {
             // style: row
             attribute 'c1' = "TC-WRT-010";
@@ -6511,6 +6631,26 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a model with every element kind";
             attribute 'c6' = "documentation, imports, definitions, aliases, comments in this order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-058'> TcSwr058 {
+            // style: row
+            attribute 'c1' = "TC-SWR-058";
+            attribute 'c2' = "REQ-SWR-047, REQ-SWR-050";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "alias and comment names that are SysML keywords";
+            attribute 'c6' = "the names in single quotes";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-059'> TcSwr059 {
+            // style: row
+            attribute 'c1' = "TC-SWR-059";
+            attribute 'c2' = "REQ-SWR-054";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "comment marks and trailing spaces in comment text";
+            attribute 'c6' = "`* /`, no trailing space";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-008'> TcTrn008 {
@@ -9628,9 +9768,149 @@ package Spec_snakeoil {
             attribute 'Given' = "`from snakeoil.lib.isq import TorqueValue` and a part with `torque: attribute[TorqueValue]` and `mass: attribute[Unknown]` at line 9";
             attribute 'When' = "it is read";
             attribute 'Then' = "the member torque has the type TorqueValue; one error naming Unknown at line 9";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-086'; }
+        }
+        verification def <'TC-SRD-087#scenario'> TcSrd087Scenario {
+            attribute '@Title' = "Unknown library member";
+            attribute 'Verifies' = "REQ-SRD-087";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "`from snakeoil.lib.isq import Nope`, a part member `torque: attribute[isq.Nope]` and `Bad = isq.Nope`; as a counter case the imports of TorqueValue, Integer, Boolean, Real and String and `attribute[isq.TorqueValue]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "an error naming Nope at each of the three lines, no import of Nope and no alias; the counter case has the five imports and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-087'; }
+        }
+        verification def <'TC-SRD-088#scenario'> TcSrd088Scenario {
+            attribute '@Title' = "Taken comment and alias names";
+            attribute 'Verifies' = "REQ-SRD-079, REQ-SRD-088";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "the part Automobile, then `Comment1 = comment(\"first\")`, `Comment1 = comment(\"second\")`, `Automobile = comment(...)`, `Car = Automobile`, `Car = comment(...)`, `Note = comment(\"a note\")`, `Note = Automobile` and `TorqueValue = Automobile` after the import of TorqueValue";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "five errors at the second Comment1, at Automobile, at the comment Car, at the alias Note and at TorqueValue, each naming its name; the comments Comment1 (first) and Note and the alias Car remain";
+            // derived
+            objective { verify requirement : 'REQ-SRD-079'; verify requirement : 'REQ-SRD-088'; }
+        }
+        verification def <'TC-SRD-089#scenario'> TcSrd089Scenario {
+            attribute '@Title' = "Visibility on a nested part or twice";
+            attribute 'Verifies' = "REQ-SRD-077";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "a part Car with a nested class `Wheel(Part)` under `@private`, and a part `Both` under `@private` and `@public`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two errors, naming Wheel and Both, at the line of the mark or the class; Both has no visibility";
+            // derived
+            objective { verify requirement : 'REQ-SRD-077'; }
+        }
+        verification def <'TC-SRD-090#scenario'> TcSrd090Scenario {
+            attribute '@Title' = "An alias is no type name";
+            attribute 'Verifies' = "REQ-SRD-092";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "the part A, the attribute definition M, the aliases `B = A`, `M2 = M`, `T2 = TorqueValue`, then `class C(B)` and a part D with `b: B`, `m: attribute[M2]`, `t: attribute[T2]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "four errors at `class C(B)`, `b: B`, `m: attribute[M2]` and `t: attribute[T2]`, each naming its alias and saying it is an alias";
+            // derived
+            objective { verify requirement : 'REQ-SRD-092'; }
+        }
+        verification def <'TC-SRD-091#scenario'> TcSrd091Scenario {
+            attribute '@Title' = "Name used before its definition";
+            attribute 'Verifies' = "REQ-SRD-091";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "`B = A`, `comment(\"early\", about=A)` and `doc(\"early\", about=Car)` before `class A(Part)` and `Car = A`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three errors at the first three lines naming A, A and Car; the error of the doc says that Car is defined later; only the alias Car and no comment remain";
+            // derived
+            objective { verify requirement : 'REQ-SRD-091'; }
+        }
+        verification def <'TC-SRD-092#scenario'> TcSrd092Scenario {
+            attribute '@Title' = "Unsupported library import forms";
+            attribute 'Verifies' = "REQ-SRD-094";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "one of: `import snakeoil.lib.isq`, `import snakeoil.lib as lib`, `from snakeoil.lib import *`, `from snakeoil.lib.isq import *`, `from snakeoil.lib.isq import TorqueValue as T`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at the line of the import naming it, and no import in the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-094'; }
+        }
+        verification def <'TC-SRD-093#scenario'> TcSrd093Scenario {
+            attribute '@Title' = "Module alias forms";
+            attribute 'Verifies' = "REQ-SRD-073";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "`from snakeoil.lib import isq as q`, `import snakeoil.lib.isq as units` and a part with `a: attribute[q.TorqueValue]` and `b: attribute[units.TorqueValue]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "both members have the type ISQ::TorqueValue and there is no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-073'; }
+        }
+        verification def <'TC-SRD-094#scenario'> TcSrd094Scenario {
+            attribute '@Title' = "Alias of an alias";
+            attribute 'Verifies' = "REQ-SRD-078";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "the part A, `B = A` and `C = B`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the aliases B (of A) and C (of B), in this order, and no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-078'; }
+        }
+        verification def <'TC-SRD-095#scenario'> TcSrd095Scenario {
+            attribute '@Title' = "String that is no docstring";
+            attribute 'Verifies' = "REQ-SRD-089";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "a module docstring, a part A with `x: attribute[int]` followed by the string `\"\"\"Late text.\"\"\"`, and a second string statement at module level";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two warnings at the two strings and no error; the module keeps its documentation and A has none";
+            // derived
+            objective { verify requirement : 'REQ-SRD-089'; }
+        }
+        verification def <'TC-SRD-096#scenario'> TcSrd096Scenario {
+            attribute '@Title' = "Second doc of one alias";
+            attribute 'Verifies' = "REQ-SRD-090";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "the part A, `Car = A`, `doc(\"first\", about=Car)` and `doc(\"second\", about=Car)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one warning naming Car at the second doc; the alias has the documentation `second`";
+            // derived
+            objective { verify requirement : 'REQ-SRD-090'; }
+        }
+        verification def <'TC-SRD-097#scenario'> TcSrd097Scenario {
+            attribute '@Title' = "Foreign import";
+            attribute 'Verifies' = "REQ-SRD-093";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "`from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two warnings, at `import os` naming os and at the relative import, and no error";
+            // derived
+            objective { verify requirement : 'REQ-SRD-093'; }
+        }
+        verification def <'TC-SRD-098#scenario'> TcSrd098Scenario {
+            attribute '@Title' = "Dotted alias target";
+            attribute 'Verifies' = "REQ-SRD-079";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "`Bad = isq.TorqueValue.x`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming Bad at its line and no alias";
+            // derived
+            objective { verify requirement : 'REQ-SRD-079'; }
+        }
+        verification def <'TC-SWR-058#scenario'> TcSwr058Scenario {
+            attribute '@Title' = "Quoted alias and comment names";
+            attribute 'Verifies' = "REQ-SWR-047, REQ-SWR-050";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "a model with a part named part, the alias item of it, a comment named comment and a comment about part";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the lines `alias 'item' for 'part';`, `comment 'comment' /* Named. */` and `comment about 'part' /* About. */`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-047'; verify requirement : 'REQ-SWR-050'; }
+        }
+        verification def <'TC-SWR-059#scenario'> TcSwr059Scenario {
+            attribute '@Title' = "Comment text form";
+            attribute 'Verifies' = "REQ-SWR-054";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
+            attribute 'Given' = "a one-line comment `x */ y`, a two-line comment with trailing spaces and `*/`, and a one-line comment `a */ b` of an alias";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`* /` instead of each `*/`, one asterisk line per text line, and no line of the text ends with a space";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SWR-054'; }
         }
     }
     // file: top-level-spec.md

@@ -32,7 +32,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
         //| | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
         //| | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
-        //| | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053 |
+        //| | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
         //|
         //| ## Requirements
         //|
@@ -870,7 +870,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-046:Parent:REQ-WRT-010' from 'REQ-SWR-046' to 'REQ-WRT-010';
         dependency 'REQ-SWR-046:Verified by:TC-SWR-050' from 'REQ-SWR-046' to 'TC-SWR-050';
         requirement def <'REQ-SWR-047'> ReqSwr047 {
-            doc /* The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target. */
+            doc /* The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target and every other name in the form of REQ-SWR-013. */
             attribute '@Title' = "Alias";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -881,12 +881,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-051";
+            attribute 'Verified by' = "TC-SWR-051, TC-SWR-058";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): quoting stated";
         }
         dependency 'REQ-SWR-047:Parent:REQ-WRT-010' from 'REQ-SWR-047' to 'REQ-WRT-010';
         dependency 'REQ-SWR-047:Verified by:TC-SWR-051' from 'REQ-SWR-047' to 'TC-SWR-051';
+        dependency 'REQ-SWR-047:Verified by:TC-SWR-058' from 'REQ-SWR-047' to 'TC-SWR-058';
         requirement def <'REQ-SWR-048'> ReqSwr048 {
             doc /* The StructureWriter shall write an alias with documentation or comments with a body that holds them, and an alias without them with a semicolon. */
             attribute '@Title' = "Alias body";
@@ -924,7 +925,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-049:Parent:REQ-WRT-010' from 'REQ-SWR-049' to 'REQ-WRT-010';
         dependency 'REQ-SWR-049:Verified by:TC-SWR-053' from 'REQ-SWR-049' to 'TC-SWR-053';
         requirement def <'REQ-SWR-050'> ReqSwr050 {
-            doc /* The StructureWriter shall write a named comment as `comment <Name> /* text *\/` and a comment about an element as `comment about <Name> /* text *\/`. */
+            doc /* The StructureWriter shall write a named comment as `comment <Name> /* text *\/` and a comment about an element as `comment about <Name> /* text *\/`, with the names in the form of REQ-SWR-013. */
             attribute '@Title' = "Comments";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -935,12 +936,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-054";
+            attribute 'Verified by' = "TC-SWR-054, TC-SWR-058";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): quoting stated";
         }
         dependency 'REQ-SWR-050:Parent:REQ-WRT-010' from 'REQ-SWR-050' to 'REQ-WRT-010';
         dependency 'REQ-SWR-050:Verified by:TC-SWR-054' from 'REQ-SWR-050' to 'TC-SWR-054';
+        dependency 'REQ-SWR-050:Verified by:TC-SWR-058' from 'REQ-SWR-050' to 'TC-SWR-058';
         requirement def <'REQ-SWR-051'> ReqSwr051 {
             doc /* The StructureWriter shall write the type of an attribute that is a library member with its qualified name. */
             attribute '@Title' = "Qualified library type";
@@ -995,6 +997,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-053:Parent:REQ-WRT-010' from 'REQ-SWR-053' to 'REQ-WRT-010';
         dependency 'REQ-SWR-053:Verified by:TC-SWR-057' from 'REQ-SWR-053' to 'TC-SWR-057';
+        requirement def <'REQ-SWR-054'> ReqSwr054 {
+            doc /* The StructureWriter shall write the text of a comment in the form of REQ-RQW-014 and REQ-RQW-015, without spaces at the end of a line. */
+            attribute '@Title' = "Comment text";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Package form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same form as documentation (REQ-SWR-049). Example: `a */ b` is written `a * / b`. F-6 of the slice 8 verification: nothing pinned it.";
+            attribute 'Parent' = "REQ-WRT-010";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-059";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft";
+        }
+        dependency 'REQ-SWR-054:Parent:REQ-WRT-010' from 'REQ-SWR-054' to 'REQ-WRT-010';
+        dependency 'REQ-SWR-054:Verified by:TC-SWR-059' from 'REQ-SWR-054' to 'TC-SWR-059';
         //| ## Assumptions
         //|
         //| none
@@ -1048,10 +1068,11 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
         //| | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
         //| | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
-        //| | REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051 | Draft |
+        //| | REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051, TC-SWR-058 | Draft |
         //| | REQ-SWR-048 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-052 | Draft |
         //| | REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053 | Draft |
-        //| | REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054 | Draft |
+        //| | REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054, TC-SWR-058 | Draft |
+        //| | REQ-SWR-054 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-059 | Draft |
         //| | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
         //| | REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
         //| | REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |

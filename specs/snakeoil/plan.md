@@ -498,3 +498,10 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Implements: REQ-WRT-010, REQ-SWR-044 to REQ-SWR-053, REQ-STR-028 to REQ-STR-034
 - Demonstrator after this task: `translate` turns the three package examples into SysML that matches the golden texts.
 
+### T-42: Fixes for the slice 8 findings (A-20)
+- Planned 2026-11-30, after maldun installs A-20. The reader checks library members against the stubs, refuses taken comment names, names used before their definition, aliases as types, a dotted alias target, misused visibility on nested part classes and on one class twice, and the unsupported library import forms; it warns about strings that are no docstring, a second doc of an alias and foreign imports.
+- Implements: REQ-SRD-073, 077, 078, 079, REQ-SRD-087 to REQ-SRD-094, REQ-SWR-047, 050, 054
+- Green when: `tests/acceptance/reader/test_read_structure_a20.py` and `tests/acceptance/writer/test_write_structure_a20.py` pass with the whole suite, `-m large`, strict mypy and ruff
+- Files: `src/snakeoil/reader/packages.py`, `src/snakeoil/reader/structure.py`, `src/snakeoil/lib/__init__.py` (member lookup); no change of IF-002
+- Demonstrator after this task: a model with a wrong library member (`isq.Nope`) stops with an error at its line instead of producing text the pilot rejects.
+

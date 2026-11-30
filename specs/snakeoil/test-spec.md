@@ -304,6 +304,18 @@
 | TC-SRD-084 | REQ-SRD-084 | unit | 1 | `doc("Alias doc.", about=Car)` after `Car = Automobile` | the alias Car has the documentation Alias doc. | exact (stage 1) |
 | TC-SRD-086 | REQ-SRD-086 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` and `torque: attribute[TorqueValue]` | the member has the type TorqueValue and no problem | exact (stage 1) |
 | TC-SRD-085 | REQ-SRD-085 | unit | 1 | `comment(5)` at line 6, `comment("t", about=Missing)` at line 7, `doc("t", about=Automobile)` at line 9 | one error each, with the line | exact (stage 1) |
+| TC-SRD-087 | REQ-SRD-087 | unit | 1 | the three uses of Nope and the counter case | one error each naming Nope, no import; counter case: no problem | exact (stage 1) |
+| TC-SRD-088 | REQ-SRD-079, REQ-SRD-088 | unit | 1 | comments and aliases clashing with each other, a part and an import | five errors with the name and line; the first holder stays | exact (stage 1) |
+| TC-SRD-089 | REQ-SRD-077 | unit | 1 | `@private` on a nested part class, `@private @public` on one class | two errors naming the class | exact (stage 1) |
+| TC-SRD-090 | REQ-SRD-092 | unit | 1 | an alias as base class, part type and attribute type | four errors naming the alias | exact (stage 1) |
+| TC-SRD-091 | REQ-SRD-091 | unit | 1 | alias target, comment and doc before the definition they name | three errors; the doc message says defined later | exact (stage 1) |
+| TC-SRD-092 | REQ-SRD-094 | unit | 1 | five unsupported import forms, one at a time | one error each with the line, no import | exact (stage 1) |
+| TC-SRD-093 | REQ-SRD-073 | unit | 1 | `from ... import isq as q` and two aliases of one module | both typed ISQ::TorqueValue, no problem | exact (stage 1) |
+| TC-SRD-094 | REQ-SRD-078 | unit | 1 | an alias whose target is an alias | two aliases, no problem | exact (stage 1) |
+| TC-SRD-095 | REQ-SRD-089 | unit | 1 | a late string in a part and a second module string | two warnings with the lines | exact (stage 1) |
+| TC-SRD-096 | REQ-SRD-090 | unit | 1 | two docs about one alias | one warning, the later text kept | exact (stage 1) |
+| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing, os and a relative import | two warnings (os, relative) | exact (stage 1) |
+| TC-SRD-098 | REQ-SRD-079 | unit | 1 | an alias target with two dots | one error naming Bad | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
 | TC-SWR-048 | REQ-SWR-044 | unit | 1 | the private import of ISQ::TorqueValue and of ScalarValues::Integer | two import lines after the standard import, in this order | exact (stage 1) |
 | TC-SWR-049 | REQ-SWR-045 | unit | 1 | a public import of ISQ::TorqueValue | `public import ISQ::TorqueValue;` | exact (stage 1) |
@@ -315,6 +327,8 @@
 | TC-SWR-055 | REQ-SWR-051 | unit | 1 | an attribute `torque` typed by the library member ISQ::TorqueValue | `attribute torque : ISQ::TorqueValue;` | exact (stage 1) |
 | TC-SWR-056 | REQ-SWR-052 | unit | 1 | two aliases Car, and an alias Automobile next to a part Automobile | one error naming both | exact (stage 1) |
 | TC-SWR-057 | REQ-SWR-053 | unit | 1 | a model with every element kind | documentation, imports, definitions, aliases, comments in this order | exact (stage 1) |
+| TC-SWR-058 | REQ-SWR-047, REQ-SWR-050 | unit | 1 | alias and comment names that are SysML keywords | the names in single quotes | exact (stage 1) |
+| TC-SWR-059 | REQ-SWR-054 | unit | 1 | comment marks and trailing spaces in comment text | `* /`, no trailing space | exact (stage 1) |
 | TC-TRN-008 | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 | component | 1 | translate the three package originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
 | TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -2370,3 +2384,101 @@ package Snake {
 - Given: `from snakeoil.lib.isq import TorqueValue` and a part with `torque: attribute[TorqueValue]` and `mass: attribute[Unknown]` at line 9
 - When: it is read
 - Then: the member torque has the type TorqueValue; one error naming Unknown at line 9
+
+### TC-SRD-087 – Unknown library member
+- Verifies: REQ-SRD-087
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: `from snakeoil.lib.isq import Nope`, a part member `torque: attribute[isq.Nope]` and `Bad = isq.Nope`; as a counter case the imports of TorqueValue, Integer, Boolean, Real and String and `attribute[isq.TorqueValue]`
+- When: it is read
+- Then: an error naming Nope at each of the three lines, no import of Nope and no alias; the counter case has the five imports and no problem
+
+### TC-SRD-088 – Taken comment and alias names
+- Verifies: REQ-SRD-079, REQ-SRD-088
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: the part Automobile, then `Comment1 = comment("first")`, `Comment1 = comment("second")`, `Automobile = comment(...)`, `Car = Automobile`, `Car = comment(...)`, `Note = comment("a note")`, `Note = Automobile` and `TorqueValue = Automobile` after the import of TorqueValue
+- When: it is read
+- Then: five errors at the second Comment1, at Automobile, at the comment Car, at the alias Note and at TorqueValue, each naming its name; the comments Comment1 (first) and Note and the alias Car remain
+
+### TC-SRD-089 – Visibility on a nested part or twice
+- Verifies: REQ-SRD-077
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: a part Car with a nested class `Wheel(Part)` under `@private`, and a part `Both` under `@private` and `@public`
+- When: it is read
+- Then: two errors, naming Wheel and Both, at the line of the mark or the class; Both has no visibility
+
+### TC-SRD-090 – An alias is no type name
+- Verifies: REQ-SRD-092
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: the part A, the attribute definition M, the aliases `B = A`, `M2 = M`, `T2 = TorqueValue`, then `class C(B)` and a part D with `b: B`, `m: attribute[M2]`, `t: attribute[T2]`
+- When: it is read
+- Then: four errors at `class C(B)`, `b: B`, `m: attribute[M2]` and `t: attribute[T2]`, each naming its alias and saying it is an alias
+
+### TC-SRD-091 – Name used before its definition
+- Verifies: REQ-SRD-091
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: `B = A`, `comment("early", about=A)` and `doc("early", about=Car)` before `class A(Part)` and `Car = A`
+- When: it is read
+- Then: three errors at the first three lines naming A, A and Car; the error of the doc says that Car is defined later; only the alias Car and no comment remain
+
+### TC-SRD-092 – Unsupported library import forms
+- Verifies: REQ-SRD-094
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: one of: `import snakeoil.lib.isq`, `import snakeoil.lib as lib`, `from snakeoil.lib import *`, `from snakeoil.lib.isq import *`, `from snakeoil.lib.isq import TorqueValue as T`
+- When: it is read
+- Then: one error at the line of the import naming it, and no import in the model
+
+### TC-SRD-093 – Module alias forms
+- Verifies: REQ-SRD-073
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: `from snakeoil.lib import isq as q`, `import snakeoil.lib.isq as units` and a part with `a: attribute[q.TorqueValue]` and `b: attribute[units.TorqueValue]`
+- When: it is read
+- Then: both members have the type ISQ::TorqueValue and there is no problem
+
+### TC-SRD-094 – Alias of an alias
+- Verifies: REQ-SRD-078
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: the part A, `B = A` and `C = B`
+- When: it is read
+- Then: the aliases B (of A) and C (of B), in this order, and no problem
+
+### TC-SRD-095 – String that is no docstring
+- Verifies: REQ-SRD-089
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: a module docstring, a part A with `x: attribute[int]` followed by the string `"""Late text."""`, and a second string statement at module level
+- When: it is read
+- Then: two warnings at the two strings and no error; the module keeps its documentation and A has none
+
+### TC-SRD-096 – Second doc of one alias
+- Verifies: REQ-SRD-090
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: the part A, `Car = A`, `doc("first", about=Car)` and `doc("second", about=Car)`
+- When: it is read
+- Then: one warning naming Car at the second doc; the alias has the documentation `second`
+
+### TC-SRD-097 – Foreign import
+- Verifies: REQ-SRD-093
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: `from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`
+- When: it is read
+- Then: two warnings, at `import os` naming os and at the relative import, and no error
+
+### TC-SRD-098 – Dotted alias target
+- Verifies: REQ-SRD-079
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: `Bad = isq.TorqueValue.x`
+- When: it is read
+- Then: one error naming Bad at its line and no alias
+
+### TC-SWR-058 – Quoted alias and comment names
+- Verifies: REQ-SWR-047, REQ-SWR-050
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: a model with a part named part, the alias item of it, a comment named comment and a comment about part
+- When: it is written
+- Then: the lines `alias 'item' for 'part';`, `comment 'comment' /* Named. */` and `comment about 'part' /* About. */`
+
+### TC-SWR-059 – Comment text form
+- Verifies: REQ-SWR-054
+- Note: amendment A-20 (findings of the slice 8 verification)
+- Given: a one-line comment `x */ y`, a two-line comment with trailing spaces and `*/`, and a one-line comment `a */ b` of an alias
+- When: it is written
+- Then: `* /` instead of each `*/`, one asterisk line per text line, and no line of the text ends with a space

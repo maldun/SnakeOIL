@@ -16,7 +16,7 @@
 | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
 | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
 | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
-| 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053 |
+| 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
 
 ## Requirements
 
@@ -622,15 +622,15 @@
 ### REQ-SWR-047 – Alias
 - Level: low   Subject: StructureWriter
 - Group: Package form elements
-- Text: The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target.
+- Text: The StructureWriter shall write an alias as `alias <Name> for <Target>;` with the qualified name of a library target and every other name in the form of REQ-SWR-013.
 - Rationale: Example: `alias Torque for ISQ::TorqueValue;`.
 - Parent: REQ-WRT-010
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-051
+- Verified by: TC-SWR-051, TC-SWR-058
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): quoting stated
 
 ### REQ-SWR-048 – Alias body
 - Level: low   Subject: StructureWriter
@@ -661,15 +661,15 @@
 ### REQ-SWR-050 – Comments
 - Level: low   Subject: StructureWriter
 - Group: Package form elements
-- Text: The StructureWriter shall write a named comment as `comment <Name> /* text */` and a comment about an element as `comment about <Name> /* text */`.
+- Text: The StructureWriter shall write a named comment as `comment <Name> /* text */` and a comment about an element as `comment about <Name> /* text */`, with the names in the form of REQ-SWR-013.
 - Rationale: Example: `comment about Automobile /* ... */`.
 - Parent: REQ-WRT-010
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-054
+- Verified by: TC-SWR-054, TC-SWR-058
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): quoting stated
 
 ### REQ-SWR-051 – Qualified library type
 - Level: low   Subject: StructureWriter
@@ -709,6 +709,19 @@
 - Verified by: TC-SWR-057
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
+
+### REQ-SWR-054 – Comment text
+- Level: low   Subject: StructureWriter
+- Group: Package form elements
+- Text: The StructureWriter shall write the text of a comment in the form of REQ-RQW-014 and REQ-RQW-015, without spaces at the end of a line.
+- Rationale: Same form as documentation (REQ-SWR-049). Example: `a */ b` is written `a * / b`. F-6 of the slice 8 verification: nothing pinned it.
+- Parent: REQ-WRT-010
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-059
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
 
 ## Assumptions
 
@@ -763,10 +776,11 @@ none
 | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
 | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
 | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
-| REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051 | Draft |
+| REQ-SWR-047 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-051, TC-SWR-058 | Draft |
 | REQ-SWR-048 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-052 | Draft |
 | REQ-SWR-049 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-053 | Draft |
-| REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054 | Draft |
+| REQ-SWR-050 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-054, TC-SWR-058 | Draft |
+| REQ-SWR-054 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-059 | Draft |
 | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
 | REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
 | REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |

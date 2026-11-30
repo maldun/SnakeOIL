@@ -16,7 +16,7 @@
 | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
 | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
 | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
-| 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085 |
+| 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
 
 ## Requirements
 
@@ -894,15 +894,15 @@
 ### REQ-SRD-073 – Module alias and qualified name
 - Level: low   Subject: StructureReader
 - Group: Package form reading
-- Text: The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and `<alias>.<name>` as a qualified SysML library name.
-- Rationale: Example: `isq.TorqueValue` is `ISQ::TorqueValue`.
+- Text: The StructureReader shall read the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module> [as <alias>]` and `<alias>.<name>` as a qualified SysML library name.
+- Rationale: Example: `isq.TorqueValue` is `ISQ::TorqueValue`. One module may have several aliases (A-20).
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-073
+- Verified by: TC-SRD-073, TC-SRD-093
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): `as` on the from form, several aliases
 
 ### REQ-SRD-074 – Unknown module alias
 - Level: low   Subject: StructureReader
@@ -946,41 +946,41 @@
 ### REQ-SRD-077 – Misused visibility mark
 - Level: low   Subject: StructureReader
 - Group: Package form problems
-- Text: If private or public is given arguments, or marks a class that is no part, attribute or port definition, or if `public_import` names no import, then the StructureReader shall report an error with the line.
-- Rationale: Same rule as REQ-SRD-061 for abstract.
+- Text: If private or public has arguments or marks no definition class, if both mark one class, or if `public_import` names no import, then the StructureReader shall report an error with the line.
+- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-077
+- Verified by: TC-SRD-077, TC-SRD-089
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks
 
 ### REQ-SRD-078 – Alias reading
 - Level: low   Subject: StructureReader
 - Group: Package form reading
 - Text: The StructureReader shall read a module-level assignment `<new> = <name>` of a definition name or a library name as an alias of that name.
-- Rationale: Example: `Car = Automobile`, `Torque = isq.TorqueValue`.
+- Rationale: Example: `Car = Automobile`, `Torque = isq.TorqueValue`. The target may be another alias (`C = B`, A-20).
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-078
+- Verified by: TC-SRD-078, TC-SRD-094
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): alias of an alias stated
 
 ### REQ-SRD-079 – Bad alias
 - Level: low   Subject: StructureReader
 - Group: Package form problems
-- Text: If the target of an alias is no definition of the model and no library member, or its name is taken, then the StructureReader shall report an error with the line.
-- Rationale: Example: `Car = Unknown`.
+- Text: If the target of an alias is no definition, alias or library member, or its name is already used in the package, then the StructureReader shall report an error with the line.
+- Rationale: Example: `Car = Unknown`. Used names are those of definitions, imports, aliases and named comments (A-20). A target with more than one dot (`isq.TorqueValue.x`) is no library member (A-20, F-3).
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-079
+- Verified by: TC-SRD-079, TC-SRD-088, TC-SRD-098
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): names of comments and imports taken, dotted target
 
 ### REQ-SRD-080 – Docstring reading
 - Level: low   Subject: StructureReader
@@ -1073,6 +1073,110 @@
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
+### REQ-SRD-087 – Unknown library member
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If an import or a qualified name `<alias>.<name>` names a member that the stub of its snakeoil.lib module does not define, then the StructureReader shall report an error with the name and the line.
+- Rationale: F-1 of the slice 8 verification: `from snakeoil.lib.isq import Nope` translated with exit code 0 and the pilot rejected `ISQ::Nope`; strict mypy rejects it too. The members of a stub are its classes and type aliases. Example: `x: attribute[isq.Nope]`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-087
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-088 – Taken comment name
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If the name of a named comment is already the name of a definition, an import, an alias or a named comment, then the StructureReader shall report an error with the name and the line.
+- Rationale: F-2: a package has one set of member names; the pilot only warns "Duplicate of other owned member name". The first holder keeps the name. Example: `Comment1 = comment("a")` twice.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-088
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-089 – Ignored string statement
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If a string statement is not the first statement of the module or of a class body, then the StructureReader shall report a warning with its line that the string is ignored.
+- Rationale: F-3: a string after a member (a "late docstring") vanished without a message; only the first string is documentation (REQ-SRD-080). Example: `"""Late text."""` after `x: attribute[int]`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-095
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-090 – Repeated documentation of an alias
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If a doc statement is about an alias that already has documentation, then the StructureReader shall keep the later text and report a warning with the alias and the line.
+- Rationale: F-3: the second `doc(..., about=Car)` replaced the first without a message.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-096
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-091 – Name used before its definition
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If an alias target or an `about` names something defined further down in the file, then the StructureReader shall report an error with the name and the line, saying it is defined later.
+- Rationale: F-4 and decision of maldun 2026-11-30: strict mypy rejects a module-level name used before its definition, and the reader agrees (as REQ-SRD-020 for connect). Example: `B = A` before `class A(Part)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-091
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-092 – Alias as a type
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If an alias is used as a base class or as a member type, then the StructureReader shall report an error with the alias and the line, saying an alias is no type name.
+- Rationale: F-4: strict mypy accepts it, but types come from definitions and library imports only; the old message ("undefined type") did not name the cause. Example: `B = A` then `class C(B)`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-090
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-093 – Foreign import
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line.
+- Rationale: Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-097
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
+### REQ-SRD-094 – Unsupported library import form
+- Level: low   Subject: StructureReader
+- Group: Package form problems
+- Text: If an import of snakeoil.lib has none of the forms of REQ-SRD-071 and REQ-SRD-073, then the StructureReader shall report an error with the import and the line.
+- Rationale: Decision E8, F-6: the code refused these forms, no requirement said so. The forms are `from snakeoil.lib.<module> import <name>`, `from snakeoil.lib import <module> [as <alias>]` and `import snakeoil.lib.<module> as <alias>`. Examples: `import snakeoil.lib.isq` without `as`, `from snakeoil.lib.isq import *`, `from snakeoil.lib.isq import TorqueValue as T`.
+- Parent: REQ-RDR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-092
+- Status: Draft
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+
 ## Assumptions
 
 none
@@ -1147,13 +1251,13 @@ none
 | REQ-SRD-070 | low | REQ-RDR-014 | StructureReader | – | – | TC-SRD-070 | Draft |
 | REQ-SRD-071 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-071 | Draft |
 | REQ-SRD-072 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-072 | Draft |
-| REQ-SRD-073 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-073 | Draft |
+| REQ-SRD-073 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-073, TC-SRD-093 | Draft |
 | REQ-SRD-074 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-074 | Draft |
 | REQ-SRD-075 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-075 | Draft |
 | REQ-SRD-076 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-076 | Draft |
-| REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077 | Draft |
-| REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078 | Draft |
-| REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079 | Draft |
+| REQ-SRD-077 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-077, TC-SRD-089 | Draft |
+| REQ-SRD-078 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-078, TC-SRD-094 | Draft |
+| REQ-SRD-079 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-079, TC-SRD-088, TC-SRD-098 | Draft |
 | REQ-SRD-080 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-080 | Draft |
 | REQ-SRD-081 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-081 | Draft |
 | REQ-SRD-082 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-082 | Draft |
@@ -1161,3 +1265,11 @@ none
 | REQ-SRD-084 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-084 | Draft |
 | REQ-SRD-085 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-085 | Draft |
 | REQ-SRD-086 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-086 | Draft |
+| REQ-SRD-087 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-087 | Draft |
+| REQ-SRD-088 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-088 | Draft |
+| REQ-SRD-089 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-095 | Draft |
+| REQ-SRD-090 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-096 | Draft |
+| REQ-SRD-091 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-091 | Draft |
+| REQ-SRD-092 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-090 | Draft |
+| REQ-SRD-093 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-097 | Draft |
+| REQ-SRD-094 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-092 | Draft |
