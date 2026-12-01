@@ -31,6 +31,7 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
+from snakeoil.reader.derivations import DerivationReader, is_usage_call
 from snakeoil.reader.packages import PackageReader, doc_lines
 from snakeoil.reader.source import source_name
 from snakeoil.reader.states import StateReader, has_machine_base
@@ -95,6 +96,7 @@ class _Reader:
         self.port_defs: set[str] = set()
         self.part_names: set[str] = set()
         self.actions = ActionReader(self, set())
+        self.usage_statements: list[ast.Assign] = []
         self.marks: list[_Mark] = []
         self.pending: list[_Pending] = []
         self.packages = PackageReader(self.problem)
@@ -114,13 +116,11 @@ class _Reader:
         self.packages.read_imports(tree, model)
         self.packages.scan_aliases(tree)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
-        for statement in tree.body:
-            usage = self.check_top_level(statement)
-            if usage is not None:
-                model.action_usages.append(usage)
-        part_names = _part_names(classes)
+        part_names = _part_names([c for c in classes if not _is_context(c)])
         self.actions.part_names = part_names
         self.part_names = part_names
+        self.derivations = DerivationReader(self, part_names)
+        self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
         self.known |= (
@@ -128,10 +128,13 @@ class _Reader:
         ) | set(self.packages.imported)
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
+        derived = self.derived_classes()
         for node in classes:
             kind = self.kind_of(node, part_names)
             if kind == "action":
                 continue
+            if kind in derived:
+                derived[kind].append(node)
             if kind == "machine":
                 machines.append(node)
             if kind == "part":
@@ -151,18 +154,49 @@ class _Reader:
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
         self.resolve_marks(model)
+        self.read_derivations(tree, model, derived)
         self.packages.names = (
             part_names
             | attribute_names
             | self.port_defs
             | {u.name for u in model.unit_types}
+            | {d.name for d in model.requirement_defs}
+            | {d.name for d in model.derivation_defs}
+            | {u.name for u in model.usages}
+            | {c.name for c in model.contexts}
         )
         self.packages.defined_at = {
             c.name: c.lineno for c in classes if c.name in self.packages.names
-        }
+        } | {u.name: u.line for u in model.usages}
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def read_top_level(self, tree: ast.Module, model: StructureModel) -> None:
+        """Check every statement of the module; collect the action usages."""
+        for statement in tree.body:
+            usage = self.check_top_level(statement)
+            if usage is not None:
+                model.action_usages.append(usage)
+
+    @staticmethod
+    def derived_classes() -> dict[str, list[ast.ClassDef]]:
+        return {"requirement": [], "derivation": [], "context": []}
+
+    def read_derivations(
+        self,
+        tree: ast.Module,
+        model: StructureModel,
+        derived: dict[str, list[ast.ClassDef]],
+    ) -> None:
+        """Requirement and derivation definitions, part usages, contexts (slice 9)."""
+        mine = {id(n) for nodes in derived.values() for n in nodes}
+        mine |= {id(s) for s in self.usage_statements}
+        first = {i.name: i.line for i in self.packages.imported.values()}
+        taken = self.derivations.check_names(tree, mine, first)
+        kept = {k: [n for n in v if id(n) not in taken] for k, v in derived.items()}
+        usages = [s for s in self.usage_statements if id(s) not in taken]
+        self.derivations.read(model, kept, usages)
 
     def late_strings(self, body: list[ast.stmt]) -> None:
         """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""
@@ -211,6 +245,13 @@ class _Reader:
             usage = self.actions.usage(statement)
             if usage is not None or self.actions.is_usage_statement(statement):
                 return usage
+        if (
+            isinstance(statement, ast.Assign)
+            and is_usage_call(statement)
+            and not _connect_call(statement.value)
+        ):
+            self.usage_statements.append(statement)
+            return None
         self.check_other(statement)
         return None
 
@@ -262,6 +303,9 @@ class _Reader:
         """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
         if not node.bases:
             return "plain"
+        derived = self.classify_derivation(node)
+        if derived is not None:
+            return derived
         if has_action_base(node) or has_machine_base(node):
             return self.classify_action(node)
         names = _base_names(node)
@@ -279,6 +323,16 @@ class _Reader:
         else:
             return self.classify_other(node, names)
         return "bad"
+
+    @staticmethod
+    def classify_derivation(node: ast.ClassDef) -> str | None:
+        """context, requirement or derivation (slice 9); None for any other class."""
+        if any(_decorator_name(d) == "usage" for d in node.decorator_list):
+            return "context"
+        if _only_base(node, "Requirement"):
+            marked = any(_is_requirement_decorator(d) for d in node.decorator_list)
+            return "plain" if marked else "requirement"
+        return "derivation" if _only_base(node, "Derivation") else None
 
     def classify_other(self, node: ast.ClassDef, names: list[str]) -> str:
         """A class without a part base: attribute, port definition, unit type or unsupported."""
@@ -896,6 +950,11 @@ def _part_names(classes: list[ast.ClassDef]) -> set[str]:
                 names.add(name)
                 changed = True
     return names
+
+
+def _is_context(node: ast.ClassDef) -> bool:
+    """A class marked `@usage`: a part usage without a type, no part definition (slice 9)."""
+    return any(_decorator_name(d) == "usage" for d in node.decorator_list)
 
 
 def _allowed_module(module: str) -> bool:
