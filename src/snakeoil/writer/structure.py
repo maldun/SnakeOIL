@@ -35,6 +35,7 @@ from snakeoil.writer.actions import (
     interface_perform_line,
     perform_lines,
 )
+from snakeoil.writer.derivations import IMPORT_LINE, derivation_blocks, needs_import
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.packages import (
     alias_block,
@@ -260,6 +261,7 @@ class _Collisions:
             ]
             + [(m.name, m.name, m.line) for m in self.model.state_machines]
             + [(a.name, a.name, a.line) for a in self.model.aliases]
+            + self.derivation_names()
             + ports,
             "the package",
         )
@@ -283,6 +285,16 @@ class _Collisions:
             self.members(part.name, part.members, f"part '{part.name}'")
         self.actions()
         self.machines()
+
+    def derivation_names(self) -> list[tuple[str, str, int]]:
+        """Names of requirement definitions, derivations, usages and contexts (REQ-SWR-062)."""
+        m = self.model
+        return (
+            [(r.name, r.name, r.line) for r in m.requirement_defs]
+            + [(d.name, d.name, d.line) for d in m.derivation_defs]
+            + [(usage_name(u.name), u.name, u.line) for u in m.usages]
+            + [(usage_name(c.name), c.name, c.line) for c in m.contexts]
+        )
 
     def machines(self) -> None:
         """Check the members of each state machine (REQ-SWR-035)."""
@@ -463,6 +475,7 @@ def write_structure(
     for machine in model.state_machines:
         check_reserved_machine(machine, diagnostics, file)
         blocks.append(state_machine_block(machine))
+    blocks += derivation_blocks(model)
     if requirements is not None:
         blocks += requirement_blocks(requirements, diagnostics, file)
     blocks += [alias_block(a) for a in model.aliases]
@@ -470,6 +483,8 @@ def write_structure(
     package = quote(upper_camel(model.module))
     lines = [f"package {package} {{", *doc_block(model.doc, INDENT)]
     lines.append(f"{INDENT}private import ScalarValues::*;")
+    if needs_import(model):
+        lines.append(IMPORT_LINE)
     lines += [import_line(i) for i in model.imports]
     for block in blocks:
         lines += ["", *block]
