@@ -4,7 +4,16 @@
 A requirement on a vehicle is derived into two requirements on its parts, and each is satisfied.
 """
 
-from snakeoil import Derivation, Derived, Original, Part, Requirement, ref, satisfy, usage
+from snakeoil import (
+    Derivation,
+    Derived,
+    Original,
+    Part,
+    Requirement,
+    ref,
+    satisfy,
+    usage,
+)
 
 
 class Vehicle(Part): ...

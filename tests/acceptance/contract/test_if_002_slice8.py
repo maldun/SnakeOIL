@@ -82,7 +82,7 @@ def test_if_002_v6_changed_and_new_types_have_the_documented_fields() -> None:
     assert field_names(ImportDecl) == ["package", "name", "line", "public"]
     assert field_names(AliasDecl) == ["name", "target", "line", "doc", "comments"]
     assert field_names(CommentDecl) == ["text", "line", "name", "about"]
-    assert field_names(StructureModel)[-4:] == [
+    assert field_names(StructureModel)[-8:-4] == [
         "doc",
         "imports",
         "aliases",

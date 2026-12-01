@@ -15,7 +15,13 @@ type attribute[V] = V  # noqa: PYI042
 
 
 class Part:
-    """Base class of the parts of a model: `class Heater(Part)`."""
+    """Base class of the parts of a model: `class Heater(Part)`.
+
+    A call may take nested part usages as keywords: `System(sub1=Subsystem1())` (REQ-LIB-034).
+    """
+
+    def __init__(self, **usages: "Part") -> None:
+        self.usages = usages
 
 
 class In:
@@ -108,6 +114,47 @@ def comment(text: str, *, about: object = None) -> Any:
 
 def doc(text: str, *, about: object) -> None:
     """The documentation of an alias: `doc("text", about=Car)` (REQ-LIB-032)."""
+
+
+class Requirement:
+    """Base class of a requirement definition without constraint: `class Req1(Requirement)` (REQ-LIB-034)."""
+
+
+class Original[R: Requirement]:
+    """Annotation of the original end of a derivation: `r1: Original[Req1]` (REQ-LIB-034)."""
+
+
+class Derived[R: Requirement]:
+    """Annotation of a derived end of a derivation: `r1_1: Derived[Req1_1]` (REQ-LIB-034)."""
+
+
+class Derivation:
+    """Base class of a derivation definition; a call is a derivation usage (REQ-LIB-034).
+
+    `D(r1=req1, r1_1=req1_1)` in a usage context binds each end to a `satisfy` declaration.
+    """
+
+    def __init__(self, **ends: Requirement) -> None:
+        self.ends = ends
+
+
+def usage[C: type](cls: C) -> C:
+    """Mark a part class as a part usage without a type: `@usage class Context(Part)` (REQ-LIB-034)."""
+    return cls
+
+
+def ref[T](target: T) -> T:
+    """A reference to a module-level usage in a context: `system = ref(system)` (REQ-LIB-034)."""
+    return target
+
+
+def satisfy[R: Requirement](requirement: type[R], *, by: str) -> R:
+    """A satisfy declaration in a context: `r = satisfy(Req1, by="system.sub1")`.
+
+    The path is a string, as for `subsets("parts")`; it is never evaluated in a translation
+    (REQ-LIB-034). The result stands for the requirement usage.
+    """
+    return requirement()
 
 
 class Interface:
@@ -244,16 +291,20 @@ __all__ = [
     "Action",
     "Attribute",
     "Conjugate",
+    "Derivation",
+    "Derived",
     "Flow",
     "In",
     "Interface",
     "Many",
+    "Original",
     "Out",
     "Param",
     "Part",
     "Port",
     "PortDef",
     "Ref",
+    "Requirement",
     "abstract",
     "always",
     "attribute",
@@ -268,6 +319,9 @@ __all__ = [
     "public",
     "public_import",
     "redefines",
+    "ref",
     "requirement",
+    "satisfy",
     "subsets",
+    "usage",
 ]

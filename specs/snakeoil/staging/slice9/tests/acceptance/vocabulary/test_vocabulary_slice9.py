@@ -70,8 +70,9 @@ def test_tc_lib_034_the_forms_pass_strict_mypy(tmp_path: Path) -> None:
     # Given a small model with the annotated ends and the calls
     source = tmp_path / "forms.py"
     source.write_text(
-        "from snakeoil import Derivation, Derived, Original, Part, Requirement\n"
-        "from snakeoil import ref, satisfy, usage\n\n\n"
+        "from snakeoil import (\n"
+        "    Derivation,\n    Derived,\n    Original,\n    Part,\n    Requirement,\n"
+        "    ref,\n    satisfy,\n    usage,\n)\n\n\n"
         "class R1(Requirement): ...\n\n\n"
         "class R2(Requirement): ...\n\n\n"
         "class D(Derivation):\n"

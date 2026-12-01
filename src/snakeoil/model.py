@@ -292,6 +292,86 @@ class CommentDecl:
 
 
 @dataclass
+class RequirementDecl:
+    """A requirement definition without constraint: `class R(Requirement)` (IF-002 v8)."""
+
+    name: str
+    line: int
+    doc: list[str] = field(default_factory=list)
+
+
+@dataclass
+class DerivationEnd:
+    """An end of a derivation definition: `r1: Original[R]` or `r1_1: Derived[R]` (IF-002 v8)."""
+
+    name: str
+    kind: str  # "original" or "derived"
+    type: str
+    line: int
+
+
+@dataclass
+class DerivationDef:
+    """A derivation definition: a class derived from Derivation (IF-002 v8)."""
+
+    name: str
+    ends: list[DerivationEnd]
+    line: int
+    doc: list[str] = field(default_factory=list)
+
+
+@dataclass
+class UsageDecl:
+    """A module-level part usage with nested usages: `x = T(a=A())` (IF-002 v8)."""
+
+    name: str
+    type: str
+    line: int
+    usages: list["UsageDecl"] = field(default_factory=list)
+
+
+@dataclass
+class ContextRef:
+    """A reference to a module-level usage in a context: `x = ref(x)` (IF-002 v8)."""
+
+    name: str
+    line: int
+
+
+@dataclass
+class SatisfyDecl:
+    """A satisfy declaration in a context: `r = satisfy(R, by="a.b")` (IF-002 v8)."""
+
+    name: str
+    requirement: str
+    path: list[str]
+    line: int
+
+
+@dataclass
+class DerivationUse:
+    """A derivation connection in a context: `D(a=x, b=y)` or `d = D(...)` (IF-002 v8)."""
+
+    definition: str
+    bindings: list[tuple[str, str]]
+    line: int
+    name: str | None = None
+
+
+ContextMember = ContextRef | SatisfyDecl | DerivationUse
+
+
+@dataclass
+class UsageContext:
+    """A part usage without a type: a class marked `@usage` (IF-002 v8)."""
+
+    name: str
+    line: int
+    members: list[ContextMember]
+    doc: list[str] = field(default_factory=list)
+
+
+@dataclass
 class StructureModel:
     """The structure of one model file."""
 
@@ -307,6 +387,10 @@ class StructureModel:
     imports: list[ImportDecl] = field(default_factory=list)  # IF-002 v6
     aliases: list[AliasDecl] = field(default_factory=list)  # IF-002 v6
     comments: list[CommentDecl] = field(default_factory=list)  # IF-002 v6
+    requirement_defs: list[RequirementDecl] = field(default_factory=list)  # IF-002 v8
+    derivation_defs: list[DerivationDef] = field(default_factory=list)  # IF-002 v8
+    usages: list[UsageDecl] = field(default_factory=list)  # IF-002 v8
+    contexts: list[UsageContext] = field(default_factory=list)  # IF-002 v8
 
 
 @dataclass
