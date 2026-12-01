@@ -199,6 +199,24 @@ class _Reader:
         kept = {k: [n for n in v if id(n) not in taken] for k, v in derived.items()}
         usages = [s for s in self.usage_statements if id(s) not in taken]
         self.derivations.read(model, kept, usages)
+        classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
+        self.check_import_clashes([c for c in classes if id(c) not in mine])
+        usage_names = {c.name for c in model.contexts} | {u.name for u in model.usages}
+        self.packages.lowered = {n[:1].lower() + n[1:] for n in usage_names}
+        self.packages.hidden = {c.name for c in model.contexts} | {
+            u.name for u in model.usages if u.name[:1].isupper()
+        }
+
+    def check_import_clashes(self, classes: list[ast.ClassDef]) -> None:
+        """A definition with the name of an import is an error (the checkers reject it too)."""
+        for node in classes:
+            declaration = self.packages.imported.get(node.name)
+            if declaration is not None:
+                message = (
+                    f"'{node.name}' is already taken by the import of "
+                    f"{declaration.package}::{declaration.name} (line {declaration.line})"
+                )
+                self.problem(node, node.name, message)
 
     def late_strings(self, body: list[ast.stmt]) -> None:
         """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""

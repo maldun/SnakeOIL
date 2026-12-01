@@ -166,9 +166,9 @@ class DerivationReader:
             if names.count(n) > 1
         ]
         kinds = [e.kind for e in ends]
-        if kinds.count("original") != 1:
+        if not problems and kinds.count("original") != 1:
             problems.append("it needs exactly one Original end")
-        if "derived" not in kinds:
+        if not problems and "derived" not in kinds:
             problems.append("it needs at least one Derived end")
         if problems:
             message = f"derivation '{node.name}': " + "; ".join(problems)
@@ -194,6 +194,12 @@ class DerivationReader:
             problems.append(f"the end '{statement.target.id}' takes no value")
             return None
         required = statement.annotation.slice.id
+        if required in self.alias_names:
+            problems.append(
+                f"the end '{statement.target.id}' is typed by the alias '{required}', "
+                "and an alias is no type name: use the name it stands for"
+            )
+            return None
         if required not in self.requirement_names:
             problems.append(
                 f"the end '{statement.target.id}' is typed by '{required}', which is no requirement definition"

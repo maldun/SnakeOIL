@@ -499,6 +499,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Demonstrator after this task: `translate` turns the three package examples into SysML that matches the golden texts.
 
 ### T-42: Fixes for the slice 8 findings (A-20)
+- Done 2026-11-30 / 2026-12-01 (`e57400b`, `6978b8a`; see `implementation-log.md`); re-verified by a fresh agent 2026-12-01 (`verification-report-a20-a21.md`).
 - Planned 2026-11-30, after maldun installs A-20. The reader checks library members against the stubs, refuses taken comment names, names used before their definition, aliases as types, a dotted alias target, misused visibility on nested part classes and on one class twice, and the unsupported library import forms; it warns about strings that are no docstring, a second doc of an alias and foreign imports.
 - Implements: REQ-SRD-073, 077, 078, 079, REQ-SRD-087 to REQ-SRD-094, REQ-SWR-047, 050, 054
 - Green when: `tests/acceptance/reader/test_read_structure_a20.py` and `tests/acceptance/writer/test_write_structure_a20.py` pass with the whole suite, `-m large`, strict mypy and ruff
@@ -506,6 +507,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Demonstrator after this task: a model with a wrong library member (`isq.Nope`) stops with an error at its line instead of producing text the pilot rejects.
 
 ### T-43: Documentation of all elements (A-21)
+- Done 2026-11-30 / 2026-12-01 (`e57400b`, `6978b8a`; see `implementation-log.md`); re-verified by a fresh agent 2026-12-01 (`verification-report-a20-a21.md`).
 - Planned 2026-11-30, after maldun installs A-21. The model gets IF-002 v7 (`doc` on UnitType, NestedPart, ActionDef, NestedAction, StateMachineDef, StateDef); the readers keep the docstrings; the writer puts a doc block first in each body and gives a unit type a body when it has documentation.
 - Implements: REQ-SRD-080, REQ-SWR-049 (widened), IF-002 v7
 - Green when: `test_read_structure_a21.py`, `test_write_structure_a21.py`, `test_if_002_v7.py` and the four changed golden comparisons pass with the whole suite, `-m large`, strict mypy and ruff

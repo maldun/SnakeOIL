@@ -49,6 +49,9 @@ class PackageReader:
             str, int
         ] = {}  # every alias of the file -> its first line
         self.comment_names: set[str] = set()
+        # part usages and contexts whose SysML name is written in lower case: no target
+        self.hidden: set[str] = set()
+        self.lowered: set[str] = set()
 
     # --- which statements belong here (the structure reader skips them) -----------------
 
@@ -102,9 +105,24 @@ class PackageReader:
         return True
 
     def taken(self, name: str) -> bool:
-        return name in (
-            self.names | set(self.imported) | set(self.aliases) | self.comment_names
+        return (
+            name
+            in (
+                self.names | set(self.imported) | set(self.aliases) | self.comment_names
+            )
+            or (name[:1].lower() + name[1:]) in self.lowered
         )
+
+    def report_hidden(self, statement: ast.stmt, name: str, what: str) -> bool:
+        """A context or an upper-case usage is written in lower case: no alias or comment target."""
+        if name not in self.hidden:
+            return False
+        self.report(
+            statement,
+            name,
+            f"{what} names '{name}', a part usage that is written in lower case: name a definition",
+        )
+        return True
 
     # --- imports ------------------------------------------------------------------------
 
@@ -273,7 +291,10 @@ class PackageReader:
         ok, about = self.about_of(statement, call)
         if text is None or not ok:
             return
-        if about is not None and self.report_later(statement, about, "comment"):
+        if about is not None and (
+            self.report_later(statement, about, "comment")
+            or self.report_hidden(statement, about, "comment")
+        ):
             return
         if name is not None:
             self.comment_names.add(name)
@@ -333,8 +354,9 @@ class PackageReader:
                 statement, target.id, f"the alias name '{target.id}' is already used"
             )
             return
-        if isinstance(value, ast.Name) and self.report_later(
-            statement, value.id, f"alias '{target.id}'"
+        if isinstance(value, ast.Name) and (
+            self.report_later(statement, value.id, f"alias '{target.id}'")
+            or self.report_hidden(statement, value.id, f"alias '{target.id}'")
         ):
             return
         if isinstance(value, ast.Name) and value.id in self.imported:
