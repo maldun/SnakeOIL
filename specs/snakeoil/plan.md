@@ -470,7 +470,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 
 **Requirements:** REQ-SYN-030..037, REQ-STR-028..034, REQ-REF-008 (system), N-1 (LIB-030..033), N-2 (RDR-015), N-2.1 (SRD-071..085), N-3 (WRT-010), N-3.1 (SWR-044..053)   **Status:** requirements drafted 2026-11-29 (Draft); scenarios, test requirements, IF-002 v6 proposal, red tests and the amendment for the docstring goldens still to do. Decisions and spike: `corpus-design.md`, "Slice 8 design".
 
-Slice 9 (RequirementDerivationExample) follows on its own, as decided by maldun on 2026-11-29.
+Slice 9 (RequirementDerivationExample) follows on its own, as decided by maldun on 2026-11-29; its plan is the section "Slice 9" below.
 
 ## Task list (planned)
 | Task | Implements | Green when | Depends on |
@@ -511,4 +511,56 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Green when: `test_read_structure_a21.py`, `test_write_structure_a21.py`, `test_if_002_v7.py` and the four changed golden comparisons pass with the whole suite, `-m large`, strict mypy and ruff
 - Files: `src/snakeoil/model.py`, `src/snakeoil/reader/structure.py`, `reader/actions.py`, `reader/states.py`, `src/snakeoil/writer/structure.py`, `writer/actions.py`, `writer/states.py`; the unprotected unit test `tests/unit/test_behavior_scenarios.py` (TC-BEH-002 expects `ref` as the first line of the machine body; it comes after the doc block now)
 - Demonstrator after this task: `examples/thermostat.pyio`, `lamp_actions.pyio` and `snake.pyio` keep every docstring in the SysML text.
+
+---
+
+# Slice 9: requirement derivation (G-MVP.CORPUS, OC-1 and OC-2 for the OMG RequirementDerivationExample)
+
+**Requirements:** REQ-SYN-038..042, REQ-STR-035..040, REQ-REF-009 (system), N-1 (LIB-034, 035), N-2 (RDR-016), N-2.1 (SRD-095..107), N-3 (WRT-011), N-3.1 (SWR-055..062)   **Status:** requirements drafted 2026-12-01 (Draft; planning, implementation and verification delegated to the agent by maldun, 2026-12-01). Design, forms and spike: `corpus-design.md`, "Slice 9 design". Scenarios: TC-LIB-034..035, TC-RDR-016, TC-SRD-100..112, TC-SWR-061..068, TC-WRT-011, TC-TRN-009, TC-REF-009, SMOKE-TRN-007. Test requirements: TR-SL9-001..005 (proposal `test-requirements-slice9-proposal.md`). Contract: IF-002 v8 (`staging/slice9/patch-if-002-v8.sh`). Prototype tests PRT-18 and PRT-19 (run, recorded; declaration proposed in `prototype/proposed-prototype-test-prt18.yaml`). Red tests, golden file and install script: `staging/slice9/`.
+
+**Split check.** Five tasks, one risk (the least Python-like forms), settled by the spike of 2026-12-01 (strict mypy, ruff, the module runs, the target is accepted by the real pilot): keep as one slice.
+
+**Deployment and feedback.** The current-state deployment is unchanged (`./dev` environment, `translate` from any commit); `deployment/current-state.md` and `prototype/status.md` are updated after T-48. Feedback slice: the end of the slice (a person writes a derivation model, VAL-001).
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-44 | vocabulary names, IF-002 v8 types in `model.py`, the example | the vocabulary checks, the contract checks and TC-LIB-035 | the install of the red checks |
+| T-45 | reader: requirement and derivation definitions, part usages | TC-SRD-100..105 | T-44 |
+| T-46 | reader: contexts (reference, satisfy, derivation usage) and the problems | TC-SRD-106..112, TC-RDR-016 | T-45 |
+| T-47 | writer: all new elements, the import, the order | TC-SWR-061..068, TC-WRT-011 | T-44 |
+| T-48 | translate, golden, pilot, docs | TC-TRN-009, SMOKE-TRN-007 (real pilot), the whole suite, `status.md`, `current-state.md` | T-46, T-47 |
+
+## Tasks (slice 9)
+
+### T-44: Vocabulary, model types and the example
+- Implements: REQ-LIB-034, REQ-LIB-035, REQ-RDR-016 (contract part)
+- Touches: `src/snakeoil/vocabulary.py`, `src/snakeoil/__init__.py`, `src/snakeoil/model.py` (apply `staging/slice9/model-v8.patch`), `examples/corpus_derivation.pyio` (exists, original)
+- Reuses: the vocabulary of slices 7 and 8 (`subsets`, `Many`, `abstract`)
+- Demonstrator after this task: a model with the derivation forms passes strict mypy and ruff (OC-2).
+- Done when: the checks of TC-LIB-034, 035 and the IF-002 v8 contract checks are green
+
+### T-45: Reading definitions and usages
+- Implements: REQ-SRD-095 to REQ-SRD-100
+- Touches: `src/snakeoil/reader/structure.py` and a new `reader/derivations.py`
+- Demonstrator after this task: `read_model` shows requirement definitions, derivation definitions and part usages.
+- Done when: TC-SRD-100..105 green
+
+### T-46: Reading contexts and problems
+- Implements: REQ-SRD-101 to REQ-SRD-107, REQ-RDR-016
+- Touches: `reader/derivations.py`, the taken-name set in `reader/packages.py`
+- Demonstrator after this task: `read_model` reads the whole example without a problem.
+- Done when: TC-SRD-106..112 and TC-RDR-016 green
+
+### T-47: Writing derivation forms
+- Implements: REQ-WRT-011, REQ-SWR-055 to REQ-SWR-062, REQ-STR-035 to REQ-STR-040
+- Touches: a new `writer/derivations.py`, `writer/structure.py` (order, import, collisions)
+- Demonstrator after this task: the hand-made model of the example is written as the golden text.
+- Done when: TC-SWR-061..068 and TC-WRT-011 green
+
+### T-48: Translate, pilot, documents
+- Implements: REQ-REF-009 and the end-to-end part of REQ-STR-035 to REQ-STR-040
+- Touches: `translate.py` (only if needed), `docs/deviations.md`, `prototype/status.md`, `deployment/current-state.md`, the log
+- Demonstrator after this task: **slice 9 complete**: `translate` turns the derivation example into SysML that the real pilot accepts (OC-1, OC-2).
+- Done when: all checks of slice 9 green incl. stage 3, the whole suite, ruff and strict mypy clean
 

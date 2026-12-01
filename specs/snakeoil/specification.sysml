@@ -31,7 +31,7 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -40,6 +40,8 @@ package Spec_snakeoil {
         //| | 15 | Structure translation (corpus) | Those forms become SysML (corpus, slice 7) | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 |
         //| | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
+        //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
+        //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 |
         //|
         //| ## Requirements
         //|
@@ -1972,6 +1974,241 @@ package Spec_snakeoil {
         }
         dependency 'REQ-REF-008:Parent:FR-10' from 'REQ-REF-008' to 'FR-10';
         dependency 'REQ-REF-008:Verified by:TC-REF-008' from 'REQ-REF-008' to 'TC-REF-008';
+        requirement def <'REQ-SYN-038'> ReqSyn038 {
+            doc /* The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition. */
+            attribute '@Title' = "Requirement definition without constraint";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-100, TC-SRD-101";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SYN-038:Parent:FR-10' from 'REQ-SYN-038' to 'FR-10';
+        dependency 'REQ-SYN-038:Parent:HR-001' from 'REQ-SYN-038' to 'HR-001';
+        dependency 'REQ-SYN-038:Verified by:TC-SRD-100' from 'REQ-SYN-038' to 'TC-SRD-100';
+        dependency 'REQ-SYN-038:Verified by:TC-SRD-101' from 'REQ-SYN-038' to 'TC-SRD-101';
+        requirement def <'REQ-SYN-039'> ReqSyn039 {
+            doc /* The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition. */
+            attribute '@Title' = "Derivation definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-102, TC-SRD-103";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SYN-039:Parent:FR-10' from 'REQ-SYN-039' to 'FR-10';
+        dependency 'REQ-SYN-039:Parent:HR-001' from 'REQ-SYN-039' to 'HR-001';
+        dependency 'REQ-SYN-039:Verified by:TC-SRD-102' from 'REQ-SYN-039' to 'TC-SRD-102';
+        dependency 'REQ-SYN-039:Verified by:TC-SRD-103' from 'REQ-SYN-039' to 'TC-SRD-103';
+        requirement def <'REQ-SYN-040'> ReqSyn040 {
+            doc /* The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages. */
+            attribute '@Title' = "Part usage with nested usages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-104, TC-SRD-105";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SYN-040:Parent:FR-10' from 'REQ-SYN-040' to 'FR-10';
+        dependency 'REQ-SYN-040:Parent:HR-001' from 'REQ-SYN-040' to 'HR-001';
+        dependency 'REQ-SYN-040:Verified by:TC-SRD-104' from 'REQ-SYN-040' to 'TC-SRD-104';
+        dependency 'REQ-SYN-040:Verified by:TC-SRD-105' from 'REQ-SYN-040' to 'TC-SRD-105';
+        requirement def <'REQ-SYN-041'> ReqSyn041 {
+            doc /* The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are references and satisfy declarations. */
+            attribute '@Title' = "Usage context with reference and satisfy";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system.sub1; }` is a class with `system = ref(system)` and `req1_1 = satisfy(Req1_1, by=\"system.sub1\")`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SYN-041:Parent:FR-10' from 'REQ-SYN-041' to 'FR-10';
+        dependency 'REQ-SYN-041:Parent:HR-001' from 'REQ-SYN-041' to 'HR-001';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-106' from 'REQ-SYN-041' to 'TC-SRD-106';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-107' from 'REQ-SYN-041' to 'TC-SRD-107';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-108' from 'REQ-SYN-041' to 'TC-SRD-108';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-111' from 'REQ-SYN-041' to 'TC-SRD-111';
+        requirement def <'REQ-SYN-042'> ReqSyn042 {
+            doc /* The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations. */
+            attribute '@Title' = "Derivation usage";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-109, TC-SRD-110";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SYN-042:Parent:FR-10' from 'REQ-SYN-042' to 'FR-10';
+        dependency 'REQ-SYN-042:Parent:HR-001' from 'REQ-SYN-042' to 'HR-001';
+        dependency 'REQ-SYN-042:Verified by:TC-SRD-109' from 'REQ-SYN-042' to 'TC-SRD-109';
+        dependency 'REQ-SYN-042:Verified by:TC-SRD-110' from 'REQ-SYN-042' to 'TC-SRD-110';
+        requirement def <'REQ-STR-035'> ReqStr035 {
+            doc /* The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition. */
+            attribute '@Title' = "Requirement definition translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `requirement def Req1;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-061, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-035:Parent:FR-10' from 'REQ-STR-035' to 'FR-10';
+        dependency 'REQ-STR-035:Verified by:TC-SWR-061' from 'REQ-STR-035' to 'TC-SWR-061';
+        dependency 'REQ-STR-035:Verified by:TC-TRN-009' from 'REQ-STR-035' to 'TC-TRN-009';
+        requirement def <'REQ-STR-036'> ReqStr036 {
+            doc /* The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends. */
+            attribute '@Title' = "Derivation definition translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-062, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-036:Parent:FR-10' from 'REQ-STR-036' to 'FR-10';
+        dependency 'REQ-STR-036:Verified by:TC-SWR-062' from 'REQ-STR-036' to 'TC-SWR-062';
+        dependency 'REQ-STR-036:Verified by:TC-TRN-009' from 'REQ-STR-036' to 'TC-TRN-009';
+        requirement def <'REQ-STR-037'> ReqStr037 {
+            doc /* The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage. */
+            attribute '@Title' = "Part usage translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-063, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-037:Parent:FR-10' from 'REQ-STR-037' to 'FR-10';
+        dependency 'REQ-STR-037:Verified by:TC-SWR-063' from 'REQ-STR-037' to 'TC-SWR-063';
+        dependency 'REQ-STR-037:Verified by:TC-TRN-009' from 'REQ-STR-037' to 'TC-TRN-009';
+        requirement def <'REQ-STR-038'> ReqStr038 {
+            doc /* The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage. */
+            attribute '@Title' = "Usage context translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-064, TC-SWR-065, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-038:Parent:FR-10' from 'REQ-STR-038' to 'FR-10';
+        dependency 'REQ-STR-038:Verified by:TC-SWR-064' from 'REQ-STR-038' to 'TC-SWR-064';
+        dependency 'REQ-STR-038:Verified by:TC-SWR-065' from 'REQ-STR-038' to 'TC-SWR-065';
+        dependency 'REQ-STR-038:Verified by:TC-TRN-009' from 'REQ-STR-038' to 'TC-TRN-009';
+        requirement def <'REQ-STR-039'> ReqStr039 {
+            doc /* The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations. */
+            attribute '@Title' = "Derivation usage translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-066, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-039:Parent:FR-10' from 'REQ-STR-039' to 'FR-10';
+        dependency 'REQ-STR-039:Verified by:TC-SWR-066' from 'REQ-STR-039' to 'TC-SWR-066';
+        dependency 'REQ-STR-039:Verified by:TC-TRN-009' from 'REQ-STR-039' to 'TC-TRN-009';
+        requirement def <'REQ-STR-040'> ReqStr040 {
+            doc /* The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage. */
+            attribute '@Title' = "Derivation library import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-067, TC-TRN-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-STR-040:Parent:FR-10' from 'REQ-STR-040' to 'FR-10';
+        dependency 'REQ-STR-040:Verified by:TC-SWR-067' from 'REQ-STR-040' to 'TC-SWR-067';
+        dependency 'REQ-STR-040:Verified by:TC-TRN-009' from 'REQ-STR-040' to 'TC-TRN-009';
+        requirement def <'REQ-REF-009'> ReqRef009 {
+            doc /* The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation. */
+            attribute '@Title' = "Derivation example acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-REF-009:Parent:FR-10' from 'REQ-REF-009' to 'FR-10';
+        dependency 'REQ-REF-009:Verified by:TC-REF-009' from 'REQ-REF-009' to 'TC-REF-009';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2086,6 +2323,18 @@ package Spec_snakeoil {
         //| | REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052, TC-TRN-008 | Draft |
         //| | REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055, TC-TRN-008 | Draft |
         //| | REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
+        //| | REQ-SYN-038 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-100, TC-SRD-101 | Draft |
+        //| | REQ-SYN-039 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-102, TC-SRD-103 | Draft |
+        //| | REQ-SYN-040 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-104, TC-SRD-105 | Draft |
+        //| | REQ-SYN-041 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111 | Draft |
+        //| | REQ-SYN-042 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-109, TC-SRD-110 | Draft |
+        //| | REQ-STR-035 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-061, TC-TRN-009 | Draft |
+        //| | REQ-STR-036 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-062, TC-TRN-009 | Draft |
+        //| | REQ-STR-037 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-063, TC-TRN-009 | Draft |
+        //| | REQ-STR-038 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-064, TC-SWR-065, TC-TRN-009 | Draft |
+        //| | REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
+        //| | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
+        //| | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -3313,7 +3562,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-002'> TrSl8002 {
             doc /* The model sources of the package form reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
             attribute '@Title' = "Located package form sources credibility";
-            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098";
+            attribute 'Applies to' = "TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SRD-099";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -3352,11 +3601,12 @@ package Spec_snakeoil {
         dependency 'TR-SL8-002:Applies to:TC-SRD-096' from 'TR-SL8-002' to 'TC-SRD-096';
         dependency 'TR-SL8-002:Applies to:TC-SRD-097' from 'TR-SL8-002' to 'TC-SRD-097';
         dependency 'TR-SL8-002:Applies to:TC-SRD-098' from 'TR-SL8-002' to 'TC-SRD-098';
+        dependency 'TR-SL8-002:Applies to:TC-SRD-099' from 'TR-SL8-002' to 'TC-SRD-099';
         dependency 'TR-SL8-002:Requirement:REQ-SRD-071' from 'TR-SL8-002' to 'REQ-SRD-071';
         requirement def <'TR-SL8-003'> TrSl8003 {
             doc /* The expected SysML lines of the package form writer checks shall be asserted as exact strings, including indentation, the order of the elements of a package (documentation, imports, definitions, aliases, comments), the keywords (`private`, `public`, `alias ... for`, `comment about`) and the blank lines. */
             attribute '@Title' = "Exact package form text credibility";
-            attribute 'Applies to' = "TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059";
+            attribute 'Applies to' = "TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059, TC-SWR-060";
             attribute 'Requirement' = "REQ-SWR-044";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -3380,6 +3630,7 @@ package Spec_snakeoil {
         dependency 'TR-SL8-003:Applies to:TC-WRT-010' from 'TR-SL8-003' to 'TC-WRT-010';
         dependency 'TR-SL8-003:Applies to:TC-SWR-058' from 'TR-SL8-003' to 'TC-SWR-058';
         dependency 'TR-SL8-003:Applies to:TC-SWR-059' from 'TR-SL8-003' to 'TC-SWR-059';
+        dependency 'TR-SL8-003:Applies to:TC-SWR-060' from 'TR-SL8-003' to 'TC-SWR-060';
         dependency 'TR-SL8-003:Requirement:REQ-SWR-044' from 'TR-SL8-003' to 'REQ-SWR-044';
         requirement def <'TR-SL8-004'> TrSl8004 {
             doc /* The type checks of the package forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project, and the stubs of `snakeoil.lib` shall be found as in an installed package. */
@@ -3402,7 +3653,7 @@ package Spec_snakeoil {
         requirement def <'TR-SL8-005'> TrSl8005 {
             doc /* The unit checks of slice 8 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
             attribute '@Title' = "Slice 8 isolation credibility";
-            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059";
+            attribute 'Applies to' = "TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059, TC-SRD-099, TC-SWR-060";
             attribute 'Requirement' = "REQ-SRD-071";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -3456,6 +3707,8 @@ package Spec_snakeoil {
         dependency 'TR-SL8-005:Applies to:TC-SRD-098' from 'TR-SL8-005' to 'TC-SRD-098';
         dependency 'TR-SL8-005:Applies to:TC-SWR-058' from 'TR-SL8-005' to 'TC-SWR-058';
         dependency 'TR-SL8-005:Applies to:TC-SWR-059' from 'TR-SL8-005' to 'TC-SWR-059';
+        dependency 'TR-SL8-005:Applies to:TC-SRD-099' from 'TR-SL8-005' to 'TC-SRD-099';
+        dependency 'TR-SL8-005:Applies to:TC-SWR-060' from 'TR-SL8-005' to 'TC-SWR-060';
         dependency 'TR-SL8-005:Requirement:REQ-SRD-071' from 'TR-SL8-005' to 'REQ-SRD-071';
         requirement def <'TR-SL8-006'> TrSl8006 {
             doc /* Every golden text of an earlier slice that the amendment for REQ-SYN-035 changes shall differ from its previous version by added `doc` blocks only, and each added block shall repeat the docstring of the source class or module word for word. */
@@ -3469,13 +3722,37 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "diff of each changed golden file at the plan gate";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-SL8-006:Applies to:TC-TRN-007' from 'TR-SL8-006' to 'TC-TRN-007';
         dependency 'TR-SL8-006:Applies to:TC-TRN-008' from 'TR-SL8-006' to 'TC-TRN-008';
         dependency 'TR-SL8-006:Applies to:TC-WRT-009' from 'TR-SL8-006' to 'TC-WRT-009';
         dependency 'TR-SL8-006:Applies to:TC-WRT-010' from 'TR-SL8-006' to 'TC-WRT-010';
         dependency 'TR-SL8-006:Requirement:REQ-SYN-035' from 'TR-SL8-006' to 'REQ-SYN-035';
+        requirement def <'TR-SL8-007'> TrSl8007 {
+            doc /* Every golden text that amendment A-21 changes shall differ from its previous version by added `doc` blocks only (with the body braces a unit type needs for it), and each added block shall repeat the docstring of the source class word for word. */
+            attribute '@Title' = "Golden files changed by amendment A-21 credibility";
+            attribute 'Applies to' = "TC-TRN-001, TC-SWR-011, TC-IFC-002, TC-RQT-002, TC-WRT-004, TC-TRN-005, TC-WRT-007, TC-TRN-006, TC-WRT-008";
+            attribute 'Requirement' = "REQ-SRD-080, REQ-SWR-049";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The four goldens (thermostat, thermostat_structure, lamp_actions, snake) change because maldun decided on 2026-11-30 that the docstrings of all elements are documentation; the change must not hide any other change of the expected output (as TR-SL8-006).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "diff of each changed golden file at the plan gate (printed by install-a21.sh)";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL8-007:Applies to:TC-TRN-001' from 'TR-SL8-007' to 'TC-TRN-001';
+        dependency 'TR-SL8-007:Applies to:TC-SWR-011' from 'TR-SL8-007' to 'TC-SWR-011';
+        dependency 'TR-SL8-007:Applies to:TC-IFC-002' from 'TR-SL8-007' to 'TC-IFC-002';
+        dependency 'TR-SL8-007:Applies to:TC-RQT-002' from 'TR-SL8-007' to 'TC-RQT-002';
+        dependency 'TR-SL8-007:Applies to:TC-WRT-004' from 'TR-SL8-007' to 'TC-WRT-004';
+        dependency 'TR-SL8-007:Applies to:TC-TRN-005' from 'TR-SL8-007' to 'TC-TRN-005';
+        dependency 'TR-SL8-007:Applies to:TC-WRT-007' from 'TR-SL8-007' to 'TC-WRT-007';
+        dependency 'TR-SL8-007:Applies to:TC-TRN-006' from 'TR-SL8-007' to 'TC-TRN-006';
+        dependency 'TR-SL8-007:Applies to:TC-WRT-008' from 'TR-SL8-007' to 'TC-WRT-008';
+        dependency 'TR-SL8-007:Requirement:REQ-SRD-080' from 'TR-SL8-007' to 'REQ-SRD-080';
+        dependency 'TR-SL8-007:Requirement:REQ-SWR-049' from 'TR-SL8-007' to 'REQ-SWR-049';
     }
     // file: test-spec.md
     package test_spec {
@@ -6741,6 +7018,286 @@ package Spec_snakeoil {
             attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "verdict (stage 4)";
         }
+        verification def <'TC-LIB-034'> TcLib034 {
+            // style: row
+            attribute 'c1' = "TC-LIB-034";
+            attribute 'c2' = "REQ-LIB-034";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Requirement`, `Derivation`, `Original[R]`, `Derived[R]`, `usage`, `ref`, `satisfy` and `Part(sub=Part())`";
+            attribute 'c6' = "each does nothing but return its input or an instance; `usage` and `ref` return their argument";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-LIB-035'> TcLib035 {
+            // style: row
+            attribute 'c1' = "TC-LIB-035";
+            attribute 'c2' = "REQ-LIB-035";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the shipped original `examples/corpus_derivation.pyio` copied to a .py file";
+            attribute 'c6' = "strict mypy and ruff report no findings";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RDR-016'> TcRdr016 {
+            // style: row
+            attribute 'c1' = "TC-RDR-016";
+            attribute 'c2' = "REQ-RDR-016";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`examples/corpus_derivation.pyio` read as a whole";
+            attribute 'c6' = "three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-100'> TcSrd100 {
+            // style: row
+            attribute 'c1' = "TC-SRD-100";
+            attribute 'c2' = "REQ-SRD-095";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`class StopInTime(Requirement)` with a docstring and `class BrakeForce(Requirement): ...`";
+            attribute 'c6' = "two requirement definitions, the first with its documentation";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-101'> TcSrd101 {
+            // style: row
+            attribute 'c1' = "TC-SRD-101";
+            attribute 'c2' = "REQ-SRD-096";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class derived from Requirement with `subject = Vehicle`";
+            attribute 'c6' = "one error naming the class and the requirement mark at its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-102'> TcSrd102 {
+            // style: row
+            attribute 'c1' = "TC-SRD-102";
+            attribute 'c2' = "REQ-SRD-097";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a derivation class with `stop: Original[StopInTime]` and two `Derived` members";
+            attribute 'c6' = "three ends in source order with kind and type";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-103'> TcSrd103 {
+            // style: row
+            attribute 'c1' = "TC-SRD-103";
+            attribute 'c2' = "REQ-SRD-098";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "five bad derivation classes";
+            attribute 'c6' = "one error naming the class at its line for each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-104'> TcSrd104 {
+            // style: row
+            attribute 'c1' = "TC-SRD-104";
+            attribute 'c2' = "REQ-SRD-099";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`vehicle = Vehicle(brakes=Brakes(), controller=Controller())` and a call nested two levels";
+            attribute 'c6' = "the usage vehicle with two nested usages, and the deeper nesting kept";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-105'> TcSrd105 {
+            // style: row
+            attribute 'c1' = "TC-SRD-105";
+            attribute 'c2' = "REQ-SRD-100";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`x = Nope()`, `y = Vehicle(Brakes())` and `z = Vehicle(brakes=3)`";
+            attribute 'c6' = "one error naming the usage at its line for each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-106'> TcSrd106 {
+            // style: row
+            attribute 'c1' = "TC-SRD-106";
+            attribute 'c2' = "REQ-SRD-101";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@usage class SafetyCase(Part)` with a docstring and members";
+            attribute 'c6' = "the context SafetyCase with its documentation and its members in source order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-107'> TcSrd107 {
+            // style: row
+            attribute 'c1' = "TC-SRD-107";
+            attribute 'c2' = "REQ-SRD-102";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`vehicle = ref(vehicle)` and `brake_force = satisfy(BrakeForce, by=\"vehicle.brakes\")`";
+            attribute 'c6' = "a reference vehicle and a declaration brake_force of BrakeForce with the path vehicle.brakes";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-108'> TcSrd108 {
+            // style: row
+            attribute 'c1' = "TC-SRD-108";
+            attribute 'c2' = "REQ-SRD-103";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "six bad references and declarations";
+            attribute 'c6' = "one error naming the member at its line for each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-109'> TcSrd109 {
+            // style: row
+            attribute 'c1' = "TC-SRD-109";
+            attribute 'c2' = "REQ-SRD-104";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a bare and an assigned call of a derivation class in a context";
+            attribute 'c6' = "two derivation usages, the first without a name, with their bindings in the order of the definition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-110'> TcSrd110 {
+            // style: row
+            attribute 'c1' = "TC-SRD-110";
+            attribute 'c2' = "REQ-SRD-105";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "five bad derivation usages";
+            attribute 'c6' = "one error naming the usage at its line for each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-111'> TcSrd111 {
+            // style: row
+            attribute 'c1' = "TC-SRD-111";
+            attribute 'c2' = "REQ-SRD-106";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`x = 3` inside a usage context";
+            attribute 'c6' = "one warning at its line and the rest of the context";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-112'> TcSrd112 {
+            // style: row
+            attribute 'c1' = "TC-SRD-112";
+            attribute 'c2' = "REQ-SRD-107";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement class, a part class and a usage with the names of earlier elements";
+            attribute 'c6' = "one error naming the name and the first line for each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-WRT-011'> TcWrt011 {
+            // style: row
+            attribute 'c1' = "TC-WRT-011";
+            attribute 'c2' = "REQ-WRT-011";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the structure model of the derivation original (built by hand as a stand-in for the reader)";
+            attribute 'c6' = "the text equals the golden text of TC-TRN-009 byte for byte";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-061'> TcSwr061 {
+            // style: row
+            attribute 'c1' = "TC-SWR-061";
+            attribute 'c2' = "REQ-SWR-055";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the requirement definitions StopInTime (with documentation) and BrakeForce";
+            attribute 'c6' = "a body with `doc` for the first, `requirement def BrakeForce;` for the second";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-062'> TcSwr062 {
+            // style: row
+            attribute 'c1' = "TC-SWR-062";
+            attribute 'c2' = "REQ-SWR-056";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the derivation StopDerivation with three ends";
+            attribute 'c6' = "`#derivation connection def StopDerivation {` and three end lines";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-063'> TcSwr063 {
+            // style: row
+            attribute 'c1' = "TC-SWR-063";
+            attribute 'c2' = "REQ-SWR-057";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the usage vehicle with two nested usages and a usage without nested ones";
+            attribute 'c6' = "a body with two part lines, and `part x : Brakes;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-064'> TcSwr064 {
+            // style: row
+            attribute 'c1' = "TC-SWR-064";
+            attribute 'c2' = "REQ-SWR-058";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the context SafetyCase with documentation and a reference";
+            attribute 'c6' = "`part safetyCase {`, the doc block, then `ref :>> vehicle;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-065'> TcSwr065 {
+            // style: row
+            attribute 'c1' = "TC-SWR-065";
+            attribute 'c2' = "REQ-SWR-059";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "three declarations with paths vehicle, vehicle.brakes and vehicle.controller";
+            attribute 'c6' = "three satisfy lines";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-066'> TcSwr066 {
+            // style: row
+            attribute 'c1' = "TC-SWR-066";
+            attribute 'c2' = "REQ-SWR-060";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an anonymous and a named derivation usage whose bindings are given in another order than the ends";
+            attribute 'c6' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the definition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-067'> TcSwr067 {
+            // style: row
+            attribute 'c1' = "TC-SWR-067";
+            attribute 'c2' = "REQ-SWR-061";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with a derivation and one without";
+            attribute 'c6' = "the import line once after the ScalarValues import, and none in the other";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-068'> TcSwr068 {
+            // style: row
+            attribute 'c1' = "TC-SWR-068";
+            attribute 'c2' = "REQ-SWR-062";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1";
+            attribute 'c6' = "the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-009'> TcTrn009 {
+            // style: row
+            attribute 'c1' = "TC-TRN-009";
+            attribute 'c2' = "REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate the derivation original";
+            attribute 'c6' = "exit 0 and the golden text of the scenario";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-009'> TcRef009 {
+            // style: row
+            attribute 'c1' = "TC-REF-009";
+            attribute 'c2' = "REQ-REF-009";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated derivation original checked by the real pilot";
+            attribute 'c6' = "ACCEPTED";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'SMOKE-TRN-007'> SmokeTrn007 {
+            // style: row
+            attribute 'c1' = "SMOKE-TRN-007";
+            attribute 'c2' = "REQ-REF-009, REQ-WRT-011";
+            attribute 'c3' = "smoke";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated derivation original and a variant with a named derivation checked by the real pilot";
+            attribute 'c6' = "ACCEPTED each";
+            attribute 'c7' = "verdict (stage 3)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -9976,9 +10533,262 @@ package Spec_snakeoil {
             attribute 'Given' = "a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)";
             attribute 'When' = "it is written";
             attribute 'Then' = "`attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SWR-049'; }
+        }
+        verification def <'TC-LIB-034#scenario'> TcLib034Scenario {
+            attribute '@Title' = "Derivation vocabulary";
+            attribute 'Verifies' = "REQ-LIB-034";
+            attribute 'Given' = "`snakeoil` imported with `Requirement`, `Derivation`, `Original`, `Derived`, `usage`, `ref` and `satisfy`";
+            attribute 'When' = "`usage(C)` and `ref(x)` are called, `satisfy(R, by=\"a.b\")` is called with a requirement class, and `Part(sub=Part())` is created";
+            attribute 'Then' = "`usage(C)` is `C`, `ref(x)` is `x`, `satisfy` returns an instance of `R` (a stand-in; it does nothing else), `Part(sub=Part())` gives a part, and mypy accepts `x: Original[R]` and `Derivation(a=b)` with `b` a requirement instance";
+            // derived
+            objective { verify requirement : 'REQ-LIB-034'; }
+        }
+        verification def <'TC-LIB-035#scenario'> TcLib035Scenario {
+            attribute '@Title' = "Corpus derivation example passes the checks";
+            attribute 'Verifies' = "REQ-LIB-035";
+            attribute 'Given' = "the shipped original `examples/corpus_derivation.pyio` copied to a .py file";
+            attribute 'When' = "strict mypy and ruff are run on the copy";
+            attribute 'Then' = "both report no findings";
+            // derived
+            objective { verify requirement : 'REQ-LIB-035'; }
+        }
+        verification def <'TC-RDR-016#scenario'> TcRdr016Scenario {
+            attribute '@Title' = "The corpus derivation example is read as a whole";
+            attribute 'Verifies' = "REQ-RDR-016";
+            attribute 'Given' = "`examples/corpus_derivation.pyio`";
+            attribute 'When' = "read_model is run on it";
+            attribute 'Then' = "the part definitions Vehicle, Brakes and Controller; the requirement definitions StopInTime (documentation \"The vehicle stops within the allowed distance.\"), BrakeForce and BrakeResponse; the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived); the usage vehicle of Vehicle with the usages brakes and controller; the context SafetyCase with the documentation, the reference vehicle, the declarations stop_in_time, brake_force and brake_response with the paths vehicle, vehicle.brakes and vehicle.controller, and one anonymous derivation usage of StopDerivation binding stop to stop_in_time, force to brake_force and response to brake_response; no problem";
+            // derived
+            objective { verify requirement : 'REQ-RDR-016'; }
+        }
+        verification def <'TC-SRD-100#scenario'> TcSrd100Scenario {
+            attribute '@Title' = "Requirement definition";
+            attribute 'Verifies' = "REQ-SRD-095";
+            attribute 'Given' = "`class StopInTime(Requirement)` with the docstring `The vehicle stops.` at line 5 and `class BrakeForce(Requirement): ...` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two requirement definitions: StopInTime at line 5 with the documentation `[\"The vehicle stops.\"]` and BrakeForce at line 9 without documentation; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-095'; }
+        }
+        verification def <'TC-SRD-101#scenario'> TcSrd101Scenario {
+            attribute '@Title' = "Requirement definition with a member";
+            attribute 'Verifies' = "REQ-SRD-096";
+            attribute 'Given' = "`class StopInTime(Requirement)` at line 5 with the member `subject = Vehicle` at line 6";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at line 5 naming StopInTime and the requirement mark; no requirement definition StopInTime";
+            // derived
+            objective { verify requirement : 'REQ-SRD-096'; }
+        }
+        verification def <'TC-SRD-102#scenario'> TcSrd102Scenario {
+            attribute '@Title' = "Derivation definition";
+            attribute 'Verifies' = "REQ-SRD-097";
+            attribute 'Given' = "the requirement definitions StopInTime, BrakeForce and BrakeResponse and `class StopDerivation(Derivation)` at line 12 with the members `stop: Original[StopInTime]`, `force: Derived[BrakeForce]` and `response: Derived[BrakeResponse]`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the derivation StopDerivation at line 12 with the ends stop (original, StopInTime), force (derived, BrakeForce) and response (derived, BrakeResponse), in this order; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-097'; }
+        }
+        verification def <'TC-SRD-103#scenario'> TcSrd103Scenario {
+            attribute '@Title' = "Bad derivation definition";
+            attribute 'Verifies' = "REQ-SRD-098";
+            attribute 'Given' = "five derivation classes: D1 with two Derived and no Original, D2 with two Original members and one Derived, D3 with an Original and no Derived, D4 with `stop: Original[Vehicle]` (a part class) and a Derived, D5 with the extra member `x: int`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming each of D1 to D5 at the line of its class; none of the five is in the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-098'; }
+        }
+        verification def <'TC-SRD-104#scenario'> TcSrd104Scenario {
+            attribute '@Title' = "Part usage";
+            attribute 'Verifies' = "REQ-SRD-099";
+            attribute 'Given' = "the part classes Vehicle, Brakes and Controller, `vehicle = Vehicle(brakes=Brakes(), controller=Controller())` at line 9 and `deep = Vehicle(brakes=Brakes(inner=Controller()))` at line 10";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the usage vehicle of Vehicle at line 9 with the usages brakes (Brakes) and controller (Controller), and the usage deep of Vehicle at line 10 with brakes holding inner (Controller); no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-099'; }
+        }
+        verification def <'TC-SRD-105#scenario'> TcSrd105Scenario {
+            attribute '@Title' = "Bad part usage";
+            attribute 'Verifies' = "REQ-SRD-100";
+            attribute 'Given' = "the part classes Vehicle and Brakes, `x = Nope()` at line 7, `y = Vehicle(Brakes())` at line 8 and `z = Vehicle(brakes=3)` at line 9";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at each of the lines 7, 8 and 9 naming x, y and z; none of the three is in the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-100'; }
+        }
+        verification def <'TC-SRD-106#scenario'> TcSrd106Scenario {
+            attribute '@Title' = "Usage context";
+            attribute 'Verifies' = "REQ-SRD-101";
+            attribute 'Given' = "`@usage class SafetyCase(Part)` at line 14 with the docstring `The satisfaction.`, the reference `vehicle`, the declaration `stop_in_time` and the derivation usage in this order";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the context SafetyCase at line 14 with the documentation `[\"The satisfaction.\"]` and the three members in source order; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-101'; }
+        }
+        verification def <'TC-SRD-107#scenario'> TcSrd107Scenario {
+            attribute '@Title' = "Reference and satisfy";
+            attribute 'Verifies' = "REQ-SRD-102";
+            attribute 'Given' = "the usage vehicle with the nested usage brakes, `vehicle = ref(vehicle)` at line 16 and `brake_force = satisfy(BrakeForce, by=\"vehicle.brakes\")` at line 17 in a context";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the reference vehicle at line 16 and the declaration brake_force of BrakeForce at line 17 with the path [\"vehicle\", \"brakes\"]; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-102'; }
+        }
+        verification def <'TC-SRD-108#scenario'> TcSrd108Scenario {
+            attribute '@Title' = "Bad reference or satisfy";
+            attribute 'Verifies' = "REQ-SRD-103";
+            attribute 'Given' = "in contexts, with the usage vehicle (nested usage brakes) at module level: `x = ref(nothing)`, `a = satisfy(BrakeForce, by=\"vehicle.nothing\")`, `b = satisfy(BrakeForce, by=\"other\")`, `c = satisfy(Vehicle, by=\"vehicle\")` (a part class), a second `a = satisfy(BrakeForce, by=\"vehicle\")` in the same context, and as a counter case `d = satisfy(BrakeForce, by=\"vehicle\")` without any reference in its context";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming the member at its line for each of the first five; the counter case gives no problem (a path may start with a module-level usage)";
+            // derived
+            objective { verify requirement : 'REQ-SRD-103'; }
+        }
+        verification def <'TC-SRD-109#scenario'> TcSrd109Scenario {
+            attribute '@Title' = "Derivation usage";
+            attribute 'Verifies' = "REQ-SRD-104";
+            attribute 'Given' = "the derivation StopDerivation and in a context the declarations stop_in_time, brake_force and brake_response, the bare call `StopDerivation(response=brake_response, stop=stop_in_time, force=brake_force)` at line 20 and `link = StopDerivation(stop=stop_in_time, force=brake_force, response=brake_force)` at line 21";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the definition (stop, force, response); the second binds response to brake_force; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-104'; }
+        }
+        verification def <'TC-SRD-110#scenario'> TcSrd110Scenario {
+            attribute '@Title' = "Bad derivation usage";
+            attribute 'Verifies' = "REQ-SRD-105";
+            attribute 'Given' = "in a context with the declarations of TC-SRD-109: `Nope(a=b)`, `StopDerivation(stop=stop_in_time, force=brake_force)`, `StopDerivation(stop=stop_in_time, force=brake_force, response=brake_response, extra=brake_force)`, `StopDerivation(stop=stop_in_time, force=brake_force, response=missing)` and `StopDerivation(stop=stop_in_time, force=brake_force, response=3)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at the line of each of the five calls naming the usage; none is in the model";
+            // derived
+            objective { verify requirement : 'REQ-SRD-105'; }
+        }
+        verification def <'TC-SRD-111#scenario'> TcSrd111Scenario {
+            attribute '@Title' = "Unreadable context content";
+            attribute 'Verifies' = "REQ-SRD-106";
+            attribute 'Given' = "a usage context with the declaration brake_force at line 16, `x = 3` at line 17 and the declaration brake_response at line 18";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one warning at line 17; the context has the two declarations; no error";
+            // derived
+            objective { verify requirement : 'REQ-SRD-106'; }
+        }
+        verification def <'TC-SRD-112#scenario'> TcSrd112Scenario {
+            attribute '@Title' = "Taken names of derivation elements";
+            attribute 'Verifies' = "REQ-SRD-107";
+            attribute 'Given' = "the part class Vehicle at line 4, `class Vehicle(Requirement)` at line 8, `Brakes = Vehicle()` and a context class named Vehicle, and as a counter case the usage `vehicle` of Vehicle (lower case)";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at each of the three later lines naming Vehicle and line 4; the usage `vehicle` gives no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-107'; }
+        }
+        verification def <'TC-WRT-011#scenario'> TcWrt011Scenario {
+            attribute '@Title' = "The corpus derivation example is written as the golden text";
+            attribute 'Verifies' = "REQ-WRT-011";
+            attribute 'Given' = "the structure model of `examples/corpus_derivation.pyio`, built by hand with the classes of IF-002 v8 (the reader is not used)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text equals the golden text of TC-TRN-009 byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-WRT-011'; }
+        }
+        verification def <'TC-SWR-061#scenario'> TcSwr061Scenario {
+            attribute '@Title' = "Requirement definitions";
+            attribute 'Verifies' = "REQ-SWR-055";
+            attribute 'Given' = "the requirement definitions StopInTime with the documentation `The vehicle stops.` and BrakeForce without";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`requirement def StopInTime {` with `doc /* The vehicle stops. */` and `}`, and `requirement def BrakeForce;`, each after a blank line";
+            // derived
+            objective { verify requirement : 'REQ-SWR-055'; }
+        }
+        verification def <'TC-SWR-062#scenario'> TcSwr062Scenario {
+            attribute '@Title' = "Derivation definition";
+            attribute 'Verifies' = "REQ-SWR-056";
+            attribute 'Given' = "the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived, BrakeForce, BrakeResponse)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`#derivation connection def StopDerivation {`, the lines `end #original stop : StopInTime;`, `end #derive force : BrakeForce;`, `end #derive response : BrakeResponse;` and `}`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-056'; }
+        }
+        verification def <'TC-SWR-063#scenario'> TcSwr063Scenario {
+            attribute '@Title' = "Part usage";
+            attribute 'Verifies' = "REQ-SWR-057";
+            attribute 'Given' = "the usage vehicle of Vehicle with the nested usages brakes (Brakes) and controller (Controller), and the usage spare of Brakes without nested usages";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`part vehicle : Vehicle {` with `part brakes : Brakes;` and `part controller : Controller;` and `}`, and `part spare : Brakes;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-057'; }
+        }
+        verification def <'TC-SWR-064#scenario'> TcSwr064Scenario {
+            attribute '@Title' = "Context and reference";
+            attribute 'Verifies' = "REQ-SWR-058";
+            attribute 'Given' = "the context SafetyCase with the documentation `The satisfaction.`, the reference vehicle and nothing else";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`part safetyCase {`, the line `doc /* The satisfaction. */`, the line `ref :>> vehicle;` and `}`, in this order";
+            // derived
+            objective { verify requirement : 'REQ-SWR-058'; }
+        }
+        verification def <'TC-SWR-065#scenario'> TcSwr065Scenario {
+            attribute '@Title' = "Satisfy declaration";
+            attribute 'Verifies' = "REQ-SWR-059";
+            attribute 'Given' = "the declarations stop_in_time (StopInTime, vehicle), brake_force (BrakeForce, vehicle.brakes) and brake_response (BrakeResponse, vehicle.controller)";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "`satisfy requirement stopInTime : StopInTime by vehicle;`, `satisfy requirement brakeForce : BrakeForce by vehicle.brakes;` and `satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-059'; }
+        }
+        verification def <'TC-SWR-066#scenario'> TcSwr066Scenario {
+            attribute '@Title' = "Derivation usage";
+            attribute 'Verifies' = "REQ-SWR-060";
+            attribute 'Given' = "the derivation usage without a name of StopDerivation with the bindings in the order response, stop, force, and the usage link of it with the bindings in the order of the ends";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, each with `end stop ::> stopInTime;`, `end force ::> brakeForce;` and `end response ::> brakeResponse;` in this order, and `}`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-060'; }
+        }
+        verification def <'TC-SWR-067#scenario'> TcSwr067Scenario {
+            attribute '@Title' = "Derivation import";
+            attribute 'Verifies' = "REQ-SWR-061";
+            attribute 'Given' = "a model with a derivation definition, a model with only a derivation usage in a context and a model with a requirement definition and no derivation";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the first two have `private import RequirementDerivation::*;` once, directly after `private import ScalarValues::*;`; the third has no such line";
+            // derived
+            objective { verify requirement : 'REQ-SWR-061'; }
+        }
+        verification def <'TC-SWR-068#scenario'> TcSwr068Scenario {
+            attribute '@Title' = "Order and collisions";
+            attribute 'Verifies' = "REQ-SWR-062";
+            attribute 'Given' = "a model whose lists hold a context, a part usage, a derivation definition and a requirement definition (the writer gets them by kind, each list in source order), and a second model with the usages Sys1 and sys1";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the blocks follow after the part definitions in the order requirement definition, derivation definition, usage, context; the second model gives one error naming sys1";
+            // derived
+            objective { verify requirement : 'REQ-SWR-062'; }
+        }
+        verification def <'TC-TRN-009#scenario'> TcTrn009Scenario {
+            attribute '@Title' = "The corpus derivation example is translated";
+            attribute 'Verifies' = "REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040";
+            attribute 'Note' = "the golden text is `specs/snakeoil/staging/slice9/golden/corpus_derivation.sysml` (installed as `tests/helpers/golden/corpus_derivation.sysml`); the package carries the docstring of the module as `doc`; each element block follows a blank line; it was accepted by the real pilot on 2026-12-01";
+            attribute 'Given' = "`examples/corpus_derivation.pyio`";
+            attribute 'When' = "`translate` is run on it";
+            attribute 'Then' = "the exit code is 0 and the output equals the golden file";
+            // derived
+            objective { verify requirement : 'REQ-STR-035'; verify requirement : 'REQ-STR-036'; verify requirement : 'REQ-STR-037'; verify requirement : 'REQ-STR-038'; verify requirement : 'REQ-STR-039'; verify requirement : 'REQ-STR-040'; }
+        }
+        verification def <'TC-REF-009#scenario'> TcRef009Scenario {
+            attribute '@Title' = "The pilot accepts the derivation example";
+            attribute 'Verifies' = "REQ-REF-009";
+            attribute 'Given' = "the output of TC-TRN-009 written to a file (SMOKE-TRN-007 is the automated check of this scenario)";
+            attribute 'When' = "the real pilot checks it (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED, with the requirement definitions, the derivation connection definition, the part usages, the satisfy declarations and the derivation connection usage in the model";
+            // derived
+            objective { verify requirement : 'REQ-REF-009'; }
+        }
+        verification def <'SMOKE-TRN-007#scenario'> SmokeTrn007Scenario {
+            attribute '@Title' = "The pilot accepts the translated corpus derivation example";
+            attribute 'Verifies' = "REQ-REF-009, REQ-WRT-011";
+            attribute 'Given' = "the output of TC-TRN-009 written to a file, and the same text with the derivation usage named `link`";
+            attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
+            attribute 'Then' = "the verdict is ACCEPTED for each";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-009'; verify requirement : 'REQ-WRT-011'; }
         }
     }
     // file: top-level-spec.md

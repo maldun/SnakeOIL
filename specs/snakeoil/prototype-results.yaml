@@ -102,3 +102,15 @@ prototype_results:
     date: 2026-11-29
     source: specs/snakeoil/prototype/runs/prt-17-redefinition-same-name.sysml
     fingerprint: 6d3f7a1a0e71
+  PRT-18:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-12-01
+    source: specs/snakeoil/prototype/runs/prt-18-derivation.sysml
+    fingerprint: e0ef9badef38
+  PRT-19:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-12-01
+    source: specs/snakeoil/prototype/runs/prt-19-derivation-named.sysml
+    fingerprint: 8a0a521d5af9

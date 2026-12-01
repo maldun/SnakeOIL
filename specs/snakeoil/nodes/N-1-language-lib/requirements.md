@@ -13,6 +13,7 @@
 | 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
 | 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
+| 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 
 ## Requirements
 
@@ -445,6 +446,32 @@
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
+### REQ-LIB-034 – Derivation vocabulary
+- Level: high   Subject: LanguageLib
+- Group: Derivation vocabulary (corpus)
+- Text: The LanguageLib shall provide the names Requirement, Derivation, Original, Derived, usage, ref and satisfy, and let Part take keyword arguments that are parts.
+- Rationale: Example: `System(sub1=Subsystem1())`. The names do nothing when run; the reader looks at the syntax only.
+- Parent: REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-034
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-LIB-035 – Corpus derivation example passes the checks
+- Level: high   Subject: LanguageLib
+- Group: Derivation vocabulary (corpus)
+- Text: The LanguageLib shall let the language version of the OMG RequirementDerivationExample pass strict mypy and ruff.
+- Rationale: OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyio`.
+- Parent: REQ-SYN-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-035
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
 ## Assumptions
 
 none
@@ -485,3 +512,5 @@ none
 | REQ-LIB-031 | high | REQ-SYN-033 | LanguageLib | – | – | TC-LIB-031 | Draft |
 | REQ-LIB-032 | high | REQ-SYN-032, REQ-SYN-036, REQ-SYN-037 | LanguageLib | – | – | TC-LIB-032 | Draft |
 | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
+| REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
+| REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |

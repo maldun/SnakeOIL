@@ -17,6 +17,8 @@
 | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
 | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
 | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
+| 11 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
+| 12 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
 
 ## Requirements
 
@@ -1177,6 +1179,175 @@
 - Status: Draft
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
 
+### REQ-SRD-095 – Requirement definition reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read a class derived from Requirement with no member except a docstring as a requirement definition with its documentation.
+- Rationale: Example: `class Req1(Requirement): ...` is the definition Req1 without documentation.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-100
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-096 – Requirement definition with members
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a class derived from Requirement has a member besides a docstring, then the StructureReader shall report an error naming the class and stating that constraints need the requirement mark.
+- Rationale: Limit of slice 9: a requirement with a constraint is written with `@requirement(id=...)`. Reported with the line.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-101
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-097 – Derivation definition reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read the members of a class derived from Derivation as ends in source order, each with its name, its kind (original or derived) and its requirement definition.
+- Rationale: Example: `r1: Original[Req1]` is the original end r1 of type Req1.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-102
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-098 – Bad derivation definition
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a derivation definition has not exactly one original end, no derived end or an end of another type, then the StructureReader shall report an error naming the definition.
+- Rationale: The library requires one original and one or more derived requirements.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-103
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-099 – Part usage reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read a module-level assignment of a call of a part class as a part usage with the nested usages of its keyword arguments, recursively.
+- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())` is the usage system of System with the usages sub1 and sub2.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-104
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-100 – Bad part usage
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a part usage call names no part class or has an argument that is no keyword call of a part class, then the StructureReader shall report an error naming the usage.
+- Rationale: Example: `x = Nope()`, `y = System(Subsystem1())` and `z = System(sub1=3)`; each error has the line of its statement.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-105
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-101 – Usage context reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read a class marked usage and derived from Part as a part usage without a type, with its documentation and its members in source order.
+- Rationale: Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-106
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-102 – Reference and satisfy reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read `<name> = ref(<usage>)` as a reference to a module-level usage and `<name> = satisfy(<Requirement>, by="<path>")` as a satisfy declaration with its requirement definition and its path.
+- Rationale: Example: `req1_1 = satisfy(Req1_1, by="system.sub1")` is the declaration req1_1 of Req1_1 by the path system.sub1.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-107
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-103 – Bad reference or satisfy
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a reference or satisfy declaration names no usage, path or requirement definition, or its name is taken, then the StructureReader shall report an error naming the member.
+- Rationale: Example: `by="system.sub9"` when system has no sub9.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-108
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-104 – Derivation usage reading
+- Level: low   Subject: StructureReader
+- Group: Derivation form reading
+- Text: The StructureReader shall read a call of a derivation class in a usage context as a derivation connection with its optional name, its definition and the satisfy declaration bound to each end.
+- Rationale: Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)`; the same declaration may serve two ends.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-109
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-105 – Bad derivation usage
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a derivation usage names an unknown class, an unknown end, leaves an end unbound or binds an end to no declaration, then the StructureReader shall report an error naming the usage.
+- Rationale: Example: `Req1_Derivation(r1=req1)` leaves r1_1 and r1_2 unbound.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-110
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-106 – Unreadable context content
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If a usage context holds a statement the StructureReader cannot read, then it shall report a warning naming the line and keep the rest of the context.
+- Rationale: As the late string of slice 8: the model is still translated, the author sees what was dropped.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-111
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SRD-107 – Taken names of derivation elements
+- Level: low   Subject: StructureReader
+- Group: Derivation form problems
+- Text: If the name of a derivation form element is already taken, then the StructureReader shall report an error naming the name.
+- Rationale: One set of taken names (definitions, imports, aliases, comments), as for the package forms (REQ-SRD-088); the error names the first line.
+- Parent: REQ-RDR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-112
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
 ## Assumptions
 
 none
@@ -1273,3 +1444,16 @@ none
 | REQ-SRD-092 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-090 | Draft |
 | REQ-SRD-093 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-097 | Draft |
 | REQ-SRD-094 | low | REQ-RDR-015 | StructureReader | – | – | TC-SRD-092 | Draft |
+| REQ-SRD-095 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-100 | Draft |
+| REQ-SRD-096 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-101 | Draft |
+| REQ-SRD-097 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-102 | Draft |
+| REQ-SRD-098 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-103 | Draft |
+| REQ-SRD-099 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-104 | Draft |
+| REQ-SRD-100 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-105 | Draft |
+| REQ-SRD-101 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-106 | Draft |
+| REQ-SRD-102 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-107 | Draft |
+| REQ-SRD-103 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-108 | Draft |
+| REQ-SRD-104 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-109 | Draft |
+| REQ-SRD-105 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-110 | Draft |
+| REQ-SRD-106 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-111 | Draft |
+| REQ-SRD-107 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-112 | Draft |

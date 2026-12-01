@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Requirement derivation: an original example model of SnakeOIL (the forms of the OMG RequirementDerivationExample).
+
+A requirement on a vehicle is derived into two requirements on its parts, and each is satisfied.
+"""
+
+from snakeoil import Derivation, Derived, Original, Part, Requirement, ref, satisfy, usage
+
+
+class Vehicle(Part): ...
+
+
+class Brakes(Part): ...
+
+
+class Controller(Part): ...
+
+
+class StopInTime(Requirement):
+    """The vehicle stops within the allowed distance."""
+
+
+class BrakeForce(Requirement): ...
+
+
+class BrakeResponse(Requirement): ...
+
+
+class StopDerivation(Derivation):
+    stop: Original[StopInTime]
+    force: Derived[BrakeForce]
+    response: Derived[BrakeResponse]
+
+
+vehicle = Vehicle(brakes=Brakes(), controller=Controller())
+
+
+@usage
+class SafetyCase(Part):
+    """The satisfaction of the requirements."""
+
+    vehicle = ref(vehicle)
+    stop_in_time = satisfy(StopInTime, by="vehicle")
+    brake_force = satisfy(BrakeForce, by="vehicle.brakes")
+    brake_response = satisfy(BrakeResponse, by="vehicle.controller")
+    StopDerivation(stop=stop_in_time, force=brake_force, response=brake_response)

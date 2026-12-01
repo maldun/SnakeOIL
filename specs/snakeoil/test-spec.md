@@ -335,6 +335,34 @@
 | TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
+| TC-LIB-034 | REQ-LIB-034 | unit | 1 | `Requirement`, `Derivation`, `Original[R]`, `Derived[R]`, `usage`, `ref`, `satisfy` and `Part(sub=Part())` | each does nothing but return its input or an instance; `usage` and `ref` return their argument | exact (stage 1) |
+| TC-LIB-035 | REQ-LIB-035 | component | 1 | the shipped original `examples/corpus_derivation.pyio` copied to a .py file | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-RDR-016 | REQ-RDR-016 | component | 1 | `examples/corpus_derivation.pyio` read as a whole | three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem | exact (stage 1) |
+| TC-SRD-100 | REQ-SRD-095 | unit | 1 | `class StopInTime(Requirement)` with a docstring and `class BrakeForce(Requirement): ...` | two requirement definitions, the first with its documentation | exact (stage 1) |
+| TC-SRD-101 | REQ-SRD-096 | unit | 1 | a class derived from Requirement with `subject = Vehicle` | one error naming the class and the requirement mark at its line | exact (stage 1) |
+| TC-SRD-102 | REQ-SRD-097 | unit | 1 | a derivation class with `stop: Original[StopInTime]` and two `Derived` members | three ends in source order with kind and type | exact (stage 1) |
+| TC-SRD-103 | REQ-SRD-098 | unit | 1 | five bad derivation classes | one error naming the class at its line for each | exact (stage 1) |
+| TC-SRD-104 | REQ-SRD-099 | unit | 1 | `vehicle = Vehicle(brakes=Brakes(), controller=Controller())` and a call nested two levels | the usage vehicle with two nested usages, and the deeper nesting kept | exact (stage 1) |
+| TC-SRD-105 | REQ-SRD-100 | unit | 1 | `x = Nope()`, `y = Vehicle(Brakes())` and `z = Vehicle(brakes=3)` | one error naming the usage at its line for each | exact (stage 1) |
+| TC-SRD-106 | REQ-SRD-101 | unit | 1 | `@usage class SafetyCase(Part)` with a docstring and members | the context SafetyCase with its documentation and its members in source order | exact (stage 1) |
+| TC-SRD-107 | REQ-SRD-102 | unit | 1 | `vehicle = ref(vehicle)` and `brake_force = satisfy(BrakeForce, by="vehicle.brakes")` | a reference vehicle and a declaration brake_force of BrakeForce with the path vehicle.brakes | exact (stage 1) |
+| TC-SRD-108 | REQ-SRD-103 | unit | 1 | six bad references and declarations | one error naming the member at its line for each | exact (stage 1) |
+| TC-SRD-109 | REQ-SRD-104 | unit | 1 | a bare and an assigned call of a derivation class in a context | two derivation usages, the first without a name, with their bindings in the order of the definition | exact (stage 1) |
+| TC-SRD-110 | REQ-SRD-105 | unit | 1 | five bad derivation usages | one error naming the usage at its line for each | exact (stage 1) |
+| TC-SRD-111 | REQ-SRD-106 | unit | 1 | `x = 3` inside a usage context | one warning at its line and the rest of the context | exact (stage 1) |
+| TC-SRD-112 | REQ-SRD-107 | unit | 1 | a requirement class, a part class and a usage with the names of earlier elements | one error naming the name and the first line for each | exact (stage 1) |
+| TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
+| TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
+| TC-SWR-062 | REQ-SWR-056 | unit | 1 | the derivation StopDerivation with three ends | `#derivation connection def StopDerivation {` and three end lines | exact (stage 1) |
+| TC-SWR-063 | REQ-SWR-057 | unit | 1 | the usage vehicle with two nested usages and a usage without nested ones | a body with two part lines, and `part x : Brakes;` | exact (stage 1) |
+| TC-SWR-064 | REQ-SWR-058 | unit | 1 | the context SafetyCase with documentation and a reference | `part safetyCase {`, the doc block, then `ref :>> vehicle;` | exact (stage 1) |
+| TC-SWR-065 | REQ-SWR-059 | unit | 1 | three declarations with paths vehicle, vehicle.brakes and vehicle.controller | three satisfy lines | exact (stage 1) |
+| TC-SWR-066 | REQ-SWR-060 | unit | 1 | an anonymous and a named derivation usage whose bindings are given in another order than the ends | `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the definition | exact (stage 1) |
+| TC-SWR-067 | REQ-SWR-061 | unit | 1 | a model with a derivation and one without | the import line once after the ScalarValues import, and none in the other | exact (stage 1) |
+| TC-SWR-068 | REQ-SWR-062 | unit | 1 | a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1 | the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision | exact (stage 1) |
+| TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
+| TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
+| SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -2498,3 +2526,172 @@ package Snake {
 - Given: a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)
 - When: it is written
 - Then: `attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted
+
+### TC-LIB-034 – Derivation vocabulary
+- Verifies: REQ-LIB-034
+- Given: `snakeoil` imported with `Requirement`, `Derivation`, `Original`, `Derived`, `usage`, `ref` and `satisfy`
+- When: `usage(C)` and `ref(x)` are called, `satisfy(R, by="a.b")` is called with a requirement class, and `Part(sub=Part())` is created
+- Then: `usage(C)` is `C`, `ref(x)` is `x`, `satisfy` returns an instance of `R` (a stand-in; it does nothing else), `Part(sub=Part())` gives a part, and mypy accepts `x: Original[R]` and `Derivation(a=b)` with `b` a requirement instance
+
+### TC-LIB-035 – Corpus derivation example passes the checks
+- Verifies: REQ-LIB-035
+- Given: the shipped original `examples/corpus_derivation.pyio` copied to a .py file
+- When: strict mypy and ruff are run on the copy
+- Then: both report no findings
+
+### TC-RDR-016 – The corpus derivation example is read as a whole
+- Verifies: REQ-RDR-016
+- Given: `examples/corpus_derivation.pyio`
+- When: read_model is run on it
+- Then: the part definitions Vehicle, Brakes and Controller; the requirement definitions StopInTime (documentation "The vehicle stops within the allowed distance."), BrakeForce and BrakeResponse; the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived); the usage vehicle of Vehicle with the usages brakes and controller; the context SafetyCase with the documentation, the reference vehicle, the declarations stop_in_time, brake_force and brake_response with the paths vehicle, vehicle.brakes and vehicle.controller, and one anonymous derivation usage of StopDerivation binding stop to stop_in_time, force to brake_force and response to brake_response; no problem
+
+### TC-SRD-100 – Requirement definition
+- Verifies: REQ-SRD-095
+- Given: `class StopInTime(Requirement)` with the docstring `The vehicle stops.` at line 5 and `class BrakeForce(Requirement): ...` at line 9
+- When: it is read
+- Then: two requirement definitions: StopInTime at line 5 with the documentation `["The vehicle stops."]` and BrakeForce at line 9 without documentation; no problem
+
+### TC-SRD-101 – Requirement definition with a member
+- Verifies: REQ-SRD-096
+- Given: `class StopInTime(Requirement)` at line 5 with the member `subject = Vehicle` at line 6
+- When: it is read
+- Then: one error at line 5 naming StopInTime and the requirement mark; no requirement definition StopInTime
+
+### TC-SRD-102 – Derivation definition
+- Verifies: REQ-SRD-097
+- Given: the requirement definitions StopInTime, BrakeForce and BrakeResponse and `class StopDerivation(Derivation)` at line 12 with the members `stop: Original[StopInTime]`, `force: Derived[BrakeForce]` and `response: Derived[BrakeResponse]`
+- When: it is read
+- Then: the derivation StopDerivation at line 12 with the ends stop (original, StopInTime), force (derived, BrakeForce) and response (derived, BrakeResponse), in this order; no problem
+
+### TC-SRD-103 – Bad derivation definition
+- Verifies: REQ-SRD-098
+- Given: five derivation classes: D1 with two Derived and no Original, D2 with two Original members and one Derived, D3 with an Original and no Derived, D4 with `stop: Original[Vehicle]` (a part class) and a Derived, D5 with the extra member `x: int`
+- When: it is read
+- Then: one error naming each of D1 to D5 at the line of its class; none of the five is in the model
+
+### TC-SRD-104 – Part usage
+- Verifies: REQ-SRD-099
+- Given: the part classes Vehicle, Brakes and Controller, `vehicle = Vehicle(brakes=Brakes(), controller=Controller())` at line 9 and `deep = Vehicle(brakes=Brakes(inner=Controller()))` at line 10
+- When: it is read
+- Then: the usage vehicle of Vehicle at line 9 with the usages brakes (Brakes) and controller (Controller), and the usage deep of Vehicle at line 10 with brakes holding inner (Controller); no problem
+
+### TC-SRD-105 – Bad part usage
+- Verifies: REQ-SRD-100
+- Given: the part classes Vehicle and Brakes, `x = Nope()` at line 7, `y = Vehicle(Brakes())` at line 8 and `z = Vehicle(brakes=3)` at line 9
+- When: it is read
+- Then: one error at each of the lines 7, 8 and 9 naming x, y and z; none of the three is in the model
+
+### TC-SRD-106 – Usage context
+- Verifies: REQ-SRD-101
+- Given: `@usage class SafetyCase(Part)` at line 14 with the docstring `The satisfaction.`, the reference `vehicle`, the declaration `stop_in_time` and the derivation usage in this order
+- When: it is read
+- Then: the context SafetyCase at line 14 with the documentation `["The satisfaction."]` and the three members in source order; no problem
+
+### TC-SRD-107 – Reference and satisfy
+- Verifies: REQ-SRD-102
+- Given: the usage vehicle with the nested usage brakes, `vehicle = ref(vehicle)` at line 16 and `brake_force = satisfy(BrakeForce, by="vehicle.brakes")` at line 17 in a context
+- When: it is read
+- Then: the reference vehicle at line 16 and the declaration brake_force of BrakeForce at line 17 with the path ["vehicle", "brakes"]; no problem
+
+### TC-SRD-108 – Bad reference or satisfy
+- Verifies: REQ-SRD-103
+- Given: in contexts, with the usage vehicle (nested usage brakes) at module level: `x = ref(nothing)`, `a = satisfy(BrakeForce, by="vehicle.nothing")`, `b = satisfy(BrakeForce, by="other")`, `c = satisfy(Vehicle, by="vehicle")` (a part class), a second `a = satisfy(BrakeForce, by="vehicle")` in the same context, and as a counter case `d = satisfy(BrakeForce, by="vehicle")` without any reference in its context
+- When: it is read
+- Then: one error naming the member at its line for each of the first five; the counter case gives no problem (a path may start with a module-level usage)
+
+### TC-SRD-109 – Derivation usage
+- Verifies: REQ-SRD-104
+- Given: the derivation StopDerivation and in a context the declarations stop_in_time, brake_force and brake_response, the bare call `StopDerivation(response=brake_response, stop=stop_in_time, force=brake_force)` at line 20 and `link = StopDerivation(stop=stop_in_time, force=brake_force, response=brake_force)` at line 21
+- When: it is read
+- Then: two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the definition (stop, force, response); the second binds response to brake_force; no problem
+
+### TC-SRD-110 – Bad derivation usage
+- Verifies: REQ-SRD-105
+- Given: in a context with the declarations of TC-SRD-109: `Nope(a=b)`, `StopDerivation(stop=stop_in_time, force=brake_force)`, `StopDerivation(stop=stop_in_time, force=brake_force, response=brake_response, extra=brake_force)`, `StopDerivation(stop=stop_in_time, force=brake_force, response=missing)` and `StopDerivation(stop=stop_in_time, force=brake_force, response=3)`
+- When: it is read
+- Then: one error at the line of each of the five calls naming the usage; none is in the model
+
+### TC-SRD-111 – Unreadable context content
+- Verifies: REQ-SRD-106
+- Given: a usage context with the declaration brake_force at line 16, `x = 3` at line 17 and the declaration brake_response at line 18
+- When: it is read
+- Then: one warning at line 17; the context has the two declarations; no error
+
+### TC-SRD-112 – Taken names of derivation elements
+- Verifies: REQ-SRD-107
+- Given: `from snakeoil.lib.isq import TorqueValue` at line 6, the part classes Vehicle and Brakes, then `class TorqueValue(Requirement)`, the usage `Vehicle = Brakes()` and the context `@usage class Brakes(Part)`, and as a counter case the usage `vehicle = Vehicle()` (lower case)
+- When: it is read
+- Then: one error at each of the three later statements naming TorqueValue, Vehicle and Brakes and the line of the first (the import and the two classes); the usage `vehicle` gives no problem
+
+### TC-WRT-011 – The corpus derivation example is written as the golden text
+- Verifies: REQ-WRT-011
+- Given: the structure model of `examples/corpus_derivation.pyio`, built by hand with the classes of IF-002 v8 (the reader is not used)
+- When: it is written
+- Then: the text equals the golden text of TC-TRN-009 byte for byte
+
+### TC-SWR-061 – Requirement definitions
+- Verifies: REQ-SWR-055
+- Given: the requirement definitions StopInTime with the documentation `The vehicle stops.` and BrakeForce without
+- When: it is written
+- Then: `requirement def StopInTime {` with `doc /* The vehicle stops. */` and `}`, and `requirement def BrakeForce;`, each after a blank line
+
+### TC-SWR-062 – Derivation definition
+- Verifies: REQ-SWR-056
+- Given: the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived, BrakeForce, BrakeResponse)
+- When: it is written
+- Then: `#derivation connection def StopDerivation {`, the lines `end #original stop : StopInTime;`, `end #derive force : BrakeForce;`, `end #derive response : BrakeResponse;` and `}`
+
+### TC-SWR-063 – Part usage
+- Verifies: REQ-SWR-057
+- Given: the usage vehicle of Vehicle with the nested usages brakes (Brakes) and controller (Controller), and the usage spare of Brakes without nested usages
+- When: it is written
+- Then: `part vehicle : Vehicle {` with `part brakes : Brakes;` and `part controller : Controller;` and `}`, and `part spare : Brakes;`
+
+### TC-SWR-064 – Context and reference
+- Verifies: REQ-SWR-058
+- Given: the context SafetyCase with the documentation `The satisfaction.`, the reference vehicle and nothing else
+- When: it is written
+- Then: `part safetyCase {`, the line `doc /* The satisfaction. */`, the line `ref :>> vehicle;` and `}`, in this order
+
+### TC-SWR-065 – Satisfy declaration
+- Verifies: REQ-SWR-059
+- Given: the declarations stop_in_time (StopInTime, vehicle), brake_force (BrakeForce, vehicle.brakes) and brake_response (BrakeResponse, vehicle.controller)
+- When: they are written
+- Then: `satisfy requirement stopInTime : StopInTime by vehicle;`, `satisfy requirement brakeForce : BrakeForce by vehicle.brakes;` and `satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;`
+
+### TC-SWR-066 – Derivation usage
+- Verifies: REQ-SWR-060
+- Given: the derivation usage without a name of StopDerivation with the bindings in the order response, stop, force, and the usage link of it with the bindings in the order of the ends
+- When: it is written
+- Then: `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, each with `end stop ::> stopInTime;`, `end force ::> brakeForce;` and `end response ::> brakeResponse;` in this order, and `}`
+
+### TC-SWR-067 – Derivation import
+- Verifies: REQ-SWR-061
+- Given: a model with a derivation definition, a model with only a derivation usage in a context and a model with a requirement definition and no derivation
+- When: they are written
+- Then: the first two have `private import RequirementDerivation::*;` once, directly after `private import ScalarValues::*;`; the third has no such line
+
+### TC-SWR-068 – Order and collisions
+- Verifies: REQ-SWR-062
+- Given: a model whose lists hold a context, a part usage, a derivation definition and a requirement definition (the writer gets them by kind, each list in source order), and a second model with the usages Sys1 and sys1
+- When: they are written
+- Then: the blocks follow after the part definitions in the order requirement definition, derivation definition, usage, context; the second model gives one error naming sys1
+
+### TC-TRN-009 – The corpus derivation example is translated
+- Verifies: REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040
+- Note: the golden text is `specs/snakeoil/staging/slice9/golden/corpus_derivation.sysml` (installed as `tests/helpers/golden/corpus_derivation.sysml`); the package carries the docstring of the module as `doc`; each element block follows a blank line; it was accepted by the real pilot on 2026-12-01
+- Given: `examples/corpus_derivation.pyio`
+- When: `translate` is run on it
+- Then: the exit code is 0 and the output equals the golden file
+
+### TC-REF-009 – The pilot accepts the derivation example
+- Verifies: REQ-REF-009
+- Given: the output of TC-TRN-009 written to a file (SMOKE-TRN-007 is the automated check of this scenario)
+- When: the real pilot checks it (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED, with the requirement definitions, the derivation connection definition, the part usages, the satisfy declarations and the derivation connection usage in the model
+
+### SMOKE-TRN-007 – The pilot accepts the translated corpus derivation example
+- Verifies: REQ-REF-009, REQ-WRT-011
+- Given: the output of TC-TRN-009 written to a file, and the same text with the derivation usage named `link`
+- When: the real pilot checks each (`snakeoil.refcheck check`)
+- Then: the verdict is ACCEPTED for each

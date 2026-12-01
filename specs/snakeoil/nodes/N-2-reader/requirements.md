@@ -7,8 +7,9 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015 |
+| 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
+
 
 ## Requirements
 
@@ -233,6 +234,19 @@
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
+### REQ-RDR-016 – Derivation forms in the model
+- Level: high   Subject: Reader
+- Group: Reading
+- Text: The Reader shall hand requirement definitions, derivation definitions, part usages with nested usages and usage contexts to the Writer in the structure model.
+- Rationale: IF-002 is extended to v8 by the slice 9 plan (planned before implementation); the additions keep the old fields. The contract file is protected and staged for the owner.
+- Parent: REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RDR-016
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
 ## Assumptions
 
 none
@@ -257,3 +271,4 @@ none
 | REQ-RDR-013 | high | REQ-SYN-006, REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | Reader | – | – | TC-RDR-013 | Draft |
 | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
 | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
+| REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |

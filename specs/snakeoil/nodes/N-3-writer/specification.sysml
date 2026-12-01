@@ -23,7 +23,8 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010 |
+        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011 |
+        //|
         //|
         //| ## Requirements
         //|
@@ -235,6 +236,30 @@ package Spec_snakeoil_nodes_N_3_writer {
         dependency 'REQ-WRT-010:Parent:REQ-STR-034' from 'REQ-WRT-010' to 'REQ-STR-034';
         dependency 'REQ-WRT-010:Parent:REQ-REF-008' from 'REQ-WRT-010' to 'REQ-REF-008';
         dependency 'REQ-WRT-010:Verified by:TC-WRT-010' from 'REQ-WRT-010' to 'TC-WRT-010';
+        requirement def <'REQ-WRT-011'> ReqWrt011 {
+            doc /* The Writer shall write the derivation form additions of the structure model as SysML text accepted by the pilot. */
+            attribute '@Title' = "Derivation forms in SysML";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts the target forms of the RequirementDerivationExample (spike 2026-12-01).";
+            attribute 'Parent' = "REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-WRT-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-WRT-011:Parent:REQ-STR-035' from 'REQ-WRT-011' to 'REQ-STR-035';
+        dependency 'REQ-WRT-011:Parent:REQ-STR-036' from 'REQ-WRT-011' to 'REQ-STR-036';
+        dependency 'REQ-WRT-011:Parent:REQ-STR-037' from 'REQ-WRT-011' to 'REQ-STR-037';
+        dependency 'REQ-WRT-011:Parent:REQ-STR-038' from 'REQ-WRT-011' to 'REQ-STR-038';
+        dependency 'REQ-WRT-011:Parent:REQ-STR-039' from 'REQ-WRT-011' to 'REQ-STR-039';
+        dependency 'REQ-WRT-011:Parent:REQ-STR-040' from 'REQ-WRT-011' to 'REQ-STR-040';
+        dependency 'REQ-WRT-011:Parent:REQ-REF-009' from 'REQ-WRT-011' to 'REQ-REF-009';
+        dependency 'REQ-WRT-011:Verified by:TC-WRT-011' from 'REQ-WRT-011' to 'TC-WRT-011';
         //| ## Assumptions
         //|
         //| none
@@ -252,5 +277,6 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| | REQ-WRT-008 | high | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-REF-006 | Writer | – | – | TC-WRT-008 | Draft |
         //| | REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |
         //| | REQ-WRT-010 | high | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008 | Writer | – | – | TC-WRT-010 | Draft |
+        //| | REQ-WRT-011 | high | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009 | Writer | – | – | TC-WRT-011 | Draft |
     }
 }

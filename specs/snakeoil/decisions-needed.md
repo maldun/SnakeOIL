@@ -61,4 +61,14 @@ Collected 2026-11-29 (section E added 2026-11-30 from `verification-report-slice
 | E11 | F-8: sign GL4 (goal file of G-MVP.CORPUS); GL5 scope of the 28 slice 8 requirements; review batches; Status lines | as B9: record slice 8 as CORPUS only (I can edit the scope on your word); review in batches when you have time | |
 | E12 | Housekeeping: delete `test-requirements.md.bak-before-slice8`, `#requirements.md#` (check for unsaved edits first), the pasted proposal files `test-requirements-slice{5,6,7,8}-*.md` | delete | |
 
-E1 to E9 are done: A-20 installed and fixed (T-42, `e57400b`); A-21 installed (`e32e626`), T-43 next. Open: E10 to E12; then slice 9 (RequirementDerivationExample).
+E1 to E9 are done: A-20 installed and fixed (T-42, `e57400b`); A-21 installed and implemented (T-43, `6978b8a`). Open: E10 to E12; slice 9 (RequirementDerivationExample) is planned, see section F.
+
+## F. Slice 9 (RequirementDerivationExample), planned 2026-12-01
+Planning, implementation and verification were delegated to the agent. The forms are the agent's decisions (`corpus-design.md`, "Slice 9 design"); a form you dislike is changed before you install the checks. Protected files cannot be written by the agent, so the install is yours.
+| # | Item | Action |
+|---|---|---|
+| F1 | The forms: `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, `x = T(a=A())`, `@usage class C(Part)` with `ref`, `satisfy(R, by="a.b")` and a call of `D` | agree or name changes |
+| F2 | Review of the requirements REQ-SYN-038..042, REQ-STR-035..040, REQ-REF-009, REQ-LIB-034, 035, REQ-RDR-016, REQ-WRT-011, REQ-SRD-095..107, REQ-SWR-055..062 and their scenarios (groups "Derivation ..."); Status lines | batches, as before (marking is yours) |
+| F3 | Install the red checks: `bash specs/snakeoil/staging/slice9/install-slice9.sh`, `patch-if-002-v8.sh`, `patch-test-requirements-slice9.sh`, paste `prototype/proposed-prototype-test-prt18.yaml` into `prototype-tests.yaml` (PRT-18, 19 are run and recorded), commit, tag `plan-baseline-slice9` | you run it; then I implement T-44 to T-48 and have a fresh agent verify |
+| F4 | GL5: the new SYN requirements are in the scope of CORE and CORPUS like those of slice 8 (E11) | decide with E11 |
+

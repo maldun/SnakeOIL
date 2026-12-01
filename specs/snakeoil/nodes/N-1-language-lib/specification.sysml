@@ -29,6 +29,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 4 | State machine vocabulary | Names for state machines (Snake, slice 6) | REQ-LIB-022, REQ-LIB-023, REQ-LIB-024 |
         //| | 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
         //| | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
+        //| | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
         //|
         //| ## Requirements
         //|
@@ -635,6 +636,46 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-033:Parent:REQ-SYN-003' from 'REQ-LIB-033' to 'REQ-SYN-003';
         dependency 'REQ-LIB-033:Verified by:TC-LIB-033' from 'REQ-LIB-033' to 'TC-LIB-033';
+        requirement def <'REQ-LIB-034'> ReqLib034 {
+            doc /* The LanguageLib shall provide the names Requirement, Derivation, Original, Derived, usage, ref and satisfy, and let Part take keyword arguments that are parts. */
+            attribute '@Title' = "Derivation vocabulary";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Derivation vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `System(sub1=Subsystem1())`. The names do nothing when run; the reader looks at the syntax only.";
+            attribute 'Parent' = "REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-034";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-LIB-034:Parent:REQ-SYN-038' from 'REQ-LIB-034' to 'REQ-SYN-038';
+        dependency 'REQ-LIB-034:Parent:REQ-SYN-039' from 'REQ-LIB-034' to 'REQ-SYN-039';
+        dependency 'REQ-LIB-034:Parent:REQ-SYN-040' from 'REQ-LIB-034' to 'REQ-SYN-040';
+        dependency 'REQ-LIB-034:Parent:REQ-SYN-041' from 'REQ-LIB-034' to 'REQ-SYN-041';
+        dependency 'REQ-LIB-034:Parent:REQ-SYN-042' from 'REQ-LIB-034' to 'REQ-SYN-042';
+        dependency 'REQ-LIB-034:Verified by:TC-LIB-034' from 'REQ-LIB-034' to 'TC-LIB-034';
+        requirement def <'REQ-LIB-035'> ReqLib035 {
+            doc /* The LanguageLib shall let the language version of the OMG RequirementDerivationExample pass strict mypy and ruff. */
+            attribute '@Title' = "Corpus derivation example passes the checks";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Derivation vocabulary (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyio`.";
+            attribute 'Parent' = "REQ-SYN-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-035";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-LIB-035:Parent:REQ-SYN-003' from 'REQ-LIB-035' to 'REQ-SYN-003';
+        dependency 'REQ-LIB-035:Verified by:TC-LIB-035' from 'REQ-LIB-035' to 'TC-LIB-035';
         //| ## Assumptions
         //|
         //| none
@@ -675,5 +716,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-031 | high | REQ-SYN-033 | LanguageLib | – | – | TC-LIB-031 | Draft |
         //| | REQ-LIB-032 | high | REQ-SYN-032, REQ-SYN-036, REQ-SYN-037 | LanguageLib | – | – | TC-LIB-032 | Draft |
         //| | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
+        //| | REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
+        //| | REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |
     }
 }

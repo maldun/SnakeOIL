@@ -15,7 +15,7 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -24,6 +24,8 @@
 | 15 | Structure translation (corpus) | Those forms become SysML (corpus, slice 7) | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027 |
 | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
+| 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
+| 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 |
 
 ## Requirements
 
@@ -1369,6 +1371,162 @@
 - Status: Draft
 - History: slice 8 draft, 2026-11-29
 
+### REQ-SYN-038 – Requirement definition without constraint
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition.
+- Rationale: Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-100, TC-SRD-101
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SYN-039 – Derivation definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition.
+- Rationale: Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-102, TC-SRD-103
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SYN-040 – Part usage with nested usages
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages.
+- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-104, TC-SRD-105
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SYN-041 – Usage context with reference and satisfy
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are references and satisfy declarations.
+- Rationale: Example: `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system.sub1; }` is a class with `system = ref(system)` and `req1_1 = satisfy(Req1_1, by="system.sub1")`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SYN-042 – Derivation usage
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations.
+- Rationale: Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-109, TC-SRD-110
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-035 – Requirement definition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition.
+- Rationale: Example: `requirement def Req1;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-061, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-036 – Derivation definition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends.
+- Rationale: Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-062, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-037 – Part usage translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage.
+- Rationale: Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-063, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-038 – Usage context translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage.
+- Rationale: Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-064, TC-SWR-065, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-039 – Derivation usage translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations.
+- Rationale: Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-066, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-STR-040 – Derivation library import
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage.
+- Rationale: The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-067, TC-TRN-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-REF-009 – Derivation example acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-009
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1481,6 +1639,18 @@
 | REQ-STR-033 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-052, TC-TRN-008 | Draft |
 | REQ-STR-034 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-055, TC-TRN-008 | Draft |
 | REQ-REF-008 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-008 | Draft |
+| REQ-SYN-038 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-100, TC-SRD-101 | Draft |
+| REQ-SYN-039 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-102, TC-SRD-103 | Draft |
+| REQ-SYN-040 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-104, TC-SRD-105 | Draft |
+| REQ-SYN-041 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111 | Draft |
+| REQ-SYN-042 | top | FR-10, HR-001 | SnakeOILSystem | – | – | TC-SRD-109, TC-SRD-110 | Draft |
+| REQ-STR-035 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-061, TC-TRN-009 | Draft |
+| REQ-STR-036 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-062, TC-TRN-009 | Draft |
+| REQ-STR-037 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-063, TC-TRN-009 | Draft |
+| REQ-STR-038 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-064, TC-SWR-065, TC-TRN-009 | Draft |
+| REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
+| REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
+| REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

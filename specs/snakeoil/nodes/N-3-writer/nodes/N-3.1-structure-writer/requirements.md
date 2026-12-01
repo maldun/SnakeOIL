@@ -17,6 +17,7 @@
 | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
 | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
 | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
+| 11 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
 
 ## Requirements
 
@@ -723,6 +724,110 @@
 - Status: Draft
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
 
+### REQ-SWR-055 – Requirement definition
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a requirement definition without constraint as `requirement def <name>;`, or with a body holding its documentation.
+- Rationale: Example: `requirement def Req1;`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-061
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-056 – Derivation definition
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a derivation definition as `#derivation connection def <name>` with one `end #original` or `end #derive` line per end, in source order.
+- Rationale: Example: `end #original r1 : Req1;`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-062
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-057 – Part usage
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a module-level part usage as `part <name> : <Type>` with a body of its nested usages, or `;` if it has none.
+- Rationale: Example: `part system : System { part sub1 : Subsystem1; }`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-063
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-058 – Usage context and reference
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a usage context as `part <name> { ... }` and a reference as `ref :>> <usage>;` as its first line after the documentation.
+- Rationale: Example: `ref :>> system;`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-064
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-059 – Satisfy declaration
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a satisfy declaration as `satisfy requirement <name> : <Requirement> by <path>;`.
+- Rationale: Example: `satisfy requirement req1_1 : Req1_1 by system.sub1;`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-065
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-060 – Derivation usage
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the definition.
+- Rationale: Example: `end r1_2 ::> req1_1;`.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-066
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-061 – Derivation import
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write `private import RequirementDerivation::*;` once, after the ScalarValues import, if the model has a derivation definition or usage, and otherwise not.
+- Rationale: Models without derivations keep their output byte for byte.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-067
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
+### REQ-SWR-062 – Order and collisions of derivation elements
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write requirement definitions, derivation definitions, part usages and contexts in this order after the state machines, each in source order, and report an error for two with the same SysML name.
+- Rationale: The writer groups blocks by kind (REQ-SWR-011). Example: the usages `Sys1` and `sys1` both give the SysML name `sys1`, as for the collisions of slices 5 and 6.
+- Parent: REQ-WRT-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-068
+- Status: Draft
+- History: slice 9 draft, 2026-12-01
+
 ## Assumptions
 
 none
@@ -784,3 +889,11 @@ none
 | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
 | REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
 | REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |
+| REQ-SWR-055 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-061 | Draft |
+| REQ-SWR-056 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-062 | Draft |
+| REQ-SWR-057 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-063 | Draft |
+| REQ-SWR-058 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-064 | Draft |
+| REQ-SWR-059 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-065 | Draft |
+| REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
+| REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
+| REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |

@@ -111,6 +111,10 @@ Written 2026-11-30 on `goal/mvp`. Slice 8 = OMG training 01 (packages, imports, 
 
 After T-43: the owner items E10 (D-13), E11 (GL4, GL5 scope of slice 8, review batches, Status lines), E12 (housekeeping), and the truncated line `Approved by: maldun, 2026-11-2` in `implementation-log.md` (before the A-18 entry; maldun to complete). Then slice 9 (RequirementDerivationExample) and the acceptance of G-MVP.CORPUS. A re-verification of A-20/T-42 and A-21/T-43 by a fresh agent is advisable before the goal acceptance.
 
+## Eighth session (2026-12-01): slice 9 planned, T-43 done
+
+T-43 is done (`6978b8a`). Slice 9 (RequirementDerivationExample) is planned: design `corpus-design.md` "Slice 9 design"; requirements REQ-SYN-038..042, REQ-STR-035..040, REQ-REF-009, REQ-LIB-034, 035, REQ-RDR-016, REQ-WRT-011, REQ-SRD-095..107, REQ-SWR-055..062 (Draft); scenarios in `test-spec.md`; `plan.md` "Slice 9" (T-44..T-48); example `examples/corpus_derivation.pyio`; staging `staging/slice9/` (red tests, golden, `install-slice9.sh`, `patch-if-002-v8.sh`, `patch-test-requirements-slice9.sh`, `model-v8.patch`, README); PRT-18, 19 run and recorded. **Waiting for the owner (`decisions-needed.md` section F):** review, then run the install scripts and tag `plan-baseline-slice9`. **Then the agent:** T-44 (vocabulary, apply `model-v8.patch`), T-45, T-46 (reader), T-47 (writer), T-48 (translate, pilot, docs), then verification by a fresh agent. Forms: `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, `x = T(a=A())`, `@usage class C(Part)` with `ref(x)`, `satisfy(R, by="a.b")` and a call of `D(end=name, ...)`. Do not use `git stash` with long-running background checks (it hid the working tree once).
+
 ## Try it
 
 ```bash

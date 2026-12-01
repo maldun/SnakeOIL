@@ -33,6 +33,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
         //| | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
         //| | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
+        //| | 11 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
         //|
         //| ## Requirements
         //|
@@ -1016,6 +1017,150 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-054:Parent:REQ-WRT-010' from 'REQ-SWR-054' to 'REQ-WRT-010';
         dependency 'REQ-SWR-054:Verified by:TC-SWR-059' from 'REQ-SWR-054' to 'TC-SWR-059';
+        requirement def <'REQ-SWR-055'> ReqSwr055 {
+            doc /* The StructureWriter shall write a requirement definition without constraint as `requirement def <name>;`, or with a body holding its documentation. */
+            attribute '@Title' = "Requirement definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `requirement def Req1;`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-061";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-055:Parent:REQ-WRT-011' from 'REQ-SWR-055' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-055:Verified by:TC-SWR-061' from 'REQ-SWR-055' to 'TC-SWR-061';
+        requirement def <'REQ-SWR-056'> ReqSwr056 {
+            doc /* The StructureWriter shall write a derivation definition as `#derivation connection def <name>` with one `end #original` or `end #derive` line per end, in source order. */
+            attribute '@Title' = "Derivation definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `end #original r1 : Req1;`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-062";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-056:Parent:REQ-WRT-011' from 'REQ-SWR-056' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-056:Verified by:TC-SWR-062' from 'REQ-SWR-056' to 'TC-SWR-062';
+        requirement def <'REQ-SWR-057'> ReqSwr057 {
+            doc /* The StructureWriter shall write a module-level part usage as `part <name> : <Type>` with a body of its nested usages, or `;` if it has none. */
+            attribute '@Title' = "Part usage";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part system : System { part sub1 : Subsystem1; }`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-063";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-057:Parent:REQ-WRT-011' from 'REQ-SWR-057' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-057:Verified by:TC-SWR-063' from 'REQ-SWR-057' to 'TC-SWR-063';
+        requirement def <'REQ-SWR-058'> ReqSwr058 {
+            doc /* The StructureWriter shall write a usage context as `part <name> { ... }` and a reference as `ref :>> <usage>;` as its first line after the documentation. */
+            attribute '@Title' = "Usage context and reference";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `ref :>> system;`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-064";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-058:Parent:REQ-WRT-011' from 'REQ-SWR-058' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-058:Verified by:TC-SWR-064' from 'REQ-SWR-058' to 'TC-SWR-064';
+        requirement def <'REQ-SWR-059'> ReqSwr059 {
+            doc /* The StructureWriter shall write a satisfy declaration as `satisfy requirement <name> : <Requirement> by <path>;`. */
+            attribute '@Title' = "Satisfy declaration";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `satisfy requirement req1_1 : Req1_1 by system.sub1;`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-065";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-059:Parent:REQ-WRT-011' from 'REQ-SWR-059' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-059:Verified by:TC-SWR-065' from 'REQ-SWR-059' to 'TC-SWR-065';
+        requirement def <'REQ-SWR-060'> ReqSwr060 {
+            doc /* The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the definition. */
+            attribute '@Title' = "Derivation usage";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `end r1_2 ::> req1_1;`.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-066";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-060:Parent:REQ-WRT-011' from 'REQ-SWR-060' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-060:Verified by:TC-SWR-066' from 'REQ-SWR-060' to 'TC-SWR-066';
+        requirement def <'REQ-SWR-061'> ReqSwr061 {
+            doc /* The StructureWriter shall write `private import RequirementDerivation::*;` once, after the ScalarValues import, if the model has a derivation definition or usage, and otherwise not. */
+            attribute '@Title' = "Derivation import";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models without derivations keep their output byte for byte.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-067";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-061:Parent:REQ-WRT-011' from 'REQ-SWR-061' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-061:Verified by:TC-SWR-067' from 'REQ-SWR-061' to 'TC-SWR-067';
+        requirement def <'REQ-SWR-062'> ReqSwr062 {
+            doc /* The StructureWriter shall write requirement definitions, derivation definitions, part usages and contexts in this order after the state machines, each in source order, and report an error for two with the same SysML name. */
+            attribute '@Title' = "Order and collisions of derivation elements";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer groups blocks by kind (REQ-SWR-011). Example: the usages `Sys1` and `sys1` both give the SysML name `sys1`, as for the collisions of slices 5 and 6.";
+            attribute 'Parent' = "REQ-WRT-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-068";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 9 draft, 2026-12-01";
+        }
+        dependency 'REQ-SWR-062:Parent:REQ-WRT-011' from 'REQ-SWR-062' to 'REQ-WRT-011';
+        dependency 'REQ-SWR-062:Verified by:TC-SWR-068' from 'REQ-SWR-062' to 'TC-SWR-068';
         //| ## Assumptions
         //|
         //| none
@@ -1077,5 +1222,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-051 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-055 | Draft |
         //| | REQ-SWR-052 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-056 | Draft |
         //| | REQ-SWR-053 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-057 | Draft |
+        //| | REQ-SWR-055 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-061 | Draft |
+        //| | REQ-SWR-056 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-062 | Draft |
+        //| | REQ-SWR-057 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-063 | Draft |
+        //| | REQ-SWR-058 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-064 | Draft |
+        //| | REQ-SWR-059 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-065 | Draft |
+        //| | REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
+        //| | REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
+        //| | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
     }
 }

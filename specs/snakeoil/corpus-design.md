@@ -117,3 +117,30 @@ Open points the requirements must settle: the module table (`isq` gives `ISQ`, `
 | T-39 | vocabulary: `private`, `public`, `comment`, `public_import`, the `snakeoil.lib` stubs (`isq`, `scalar_values`); spike result above is the proof for the type check |
 | T-40 | reader: imports and the mapping table, docstrings, aliases, comments, visibility marks; model v6 fields |
 | T-41 | writer: imports, doc, alias with body, comments, visibility; three examples `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` pass the pilot |
+
+## Slice 9 design (2026-12-01): RequirementDerivationExample
+Maldun delegated planning, implementation and verification of slice 9 to the agent on 2026-12-01; the forms below are the agent's decisions, logged for review (a form that maldun dislikes is changed by amendment before the checks are installed).
+
+**Target SysML** (`target.sysml` in the spike, ACCEPTED by the real pilot 2026-12-01; the OMG file itself is accepted too): `requirement def Req1;`, `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; ... }`, a package-level `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`, `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system; satisfy requirement req1_1 : Req1_1 by system.sub1; #derivation connection : Req1_Derivation { end r1 ::> req1; ... } }` and `private import RequirementDerivation::*;`.
+
+**Forms** (spike `spike9/`: strict mypy and ruff pass, the module runs):
+```python
+class Req1(Requirement): ...                      # requirement def Req1;
+class Req1_Derivation(Derivation):                # #derivation connection def Req1_Derivation {
+    r1: Original[Req1]                            #     end #original r1 : Req1;
+    r1_1: Derived[Req1_1]                         #     end #derive r1_1 : Req1_1; }
+system = System(sub1=Subsystem1(), sub2=Subsystem2())   # part system : System { part sub1 : Subsystem1; ... }
+
+@usage                                            # part satisfactionContext { ... }
+class SatisfactionContext(Part):
+    system = ref(system)                          # ref :>> system;
+    req1 = satisfy(Req1, by="system")             # satisfy requirement req1 : Req1 by system;
+    req1_1 = satisfy(Req1_1, by="system.sub1")    # ... by system.sub1;
+    Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)   # #derivation connection : Req1_Derivation { end r1 ::> req1; ... }
+    # d = Req1_Derivation(...) names the connection
+```
+Choices and why: (1) `by` is a string path, as `subsets("parts")` (slice 7): a typed attribute path would need `__getattr__` on `Part`, which turns off the attribute check of every model; (2) keyword arguments of a part call are nested usages (`Part.__init__(**usages: Part)`), as the action usage `x = X()` is a call; (3) `@usage` marks the class as a part usage without a type (the OMG `part satisfactionContext { ... }`), the name is the lower camel case of the class name, as for nested parts; (4) the derivation usage is a call statement inside the context, bare for the anonymous connection, assigned for a named one; its keywords are the ends of the definition, its values the names of `satisfy` members; (5) the import `private import RequirementDerivation::*;` is written by the writer whenever the model has a derivation (a definition or a usage), after `ScalarValues`; the model needs no import statement for it; (6) `Req1_1`-like names stay as written (the project selects no naming rules, so ruff accepts them); (7) a class deriving `Requirement` with no `@requirement` mark and no members except a docstring is an empty requirement definition; the existing `@requirement(id=...)` classes are untouched.
+**Not in this slice** (limit stated in the requirements): constraints inside such requirements (`require constraint` stays with `@requirement` classes), `satisfy` inside other parts than a context, derivation connections with a name given by the library (`derivations`), multiple `Original` ends.
+**Deviations for OC-1:** none expected; the example translates item by item (the package name and the order are the OMG ones; the blank lines between elements follow the writer layout).
+
+**Tasks** (about five, plan section "Slice 9"): T-44 vocabulary and the examples spike, T-45 reader: requirement and derivation definitions and part usages, T-46 reader: context (ref, satisfy, derivation usage) and problems, T-47 writer, T-48 translate, example, pilot. Split check: five tasks, one risk (the forms) settled by the spike; keep as one slice.
