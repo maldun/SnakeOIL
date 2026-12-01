@@ -7,11 +7,14 @@ package CorpusDerivation {
     private import ScalarValues::*;
     private import RequirementDerivation::*;
 
-    part def Vehicle;
+    part def Vehicle {
+    }
 
-    part def Brakes;
+    part def Brakes {
+    }
 
-    part def Controller;
+    part def Controller {
+    }
 
     requirement def StopInTime {
         doc /* The vehicle stops within the allowed distance. */
