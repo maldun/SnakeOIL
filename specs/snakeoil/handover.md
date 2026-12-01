@@ -1,5 +1,29 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-01, end of the eighth session)
+
+**State.** Branch `goal/mvp`, HEAD `16150fc`, working tree clean. Slices 1 to 9 are implemented and each verified independently (reports `specs/snakeoil/verification-report-slice*.md`, `-a20-a21.md`); the A-20/A-21 re-verification and the slice 9 verification found no blocker and all their findings are fixed (regression tests in `tests/unit/test_verification_findings_slice9.py` and `test_reverification_a20_a21.py`). Evidence: 657 fast and 21 large checks (real pilot, container engine) pass; `.venv/bin/ruff check src tests`, `.venv/bin/mypy src` clean; `trace_check.py` shows only the 30 older errors; `model_sync.py` clean. Requirements of slices 4 to 9 are all `Draft`.
+
+**What the project is.** SnakeOIL: Python dialect (`.pyio`) that compiles into SysML v2 text; goal G-MVP with subgoals CORE (Flashlight), SNAKE (state machine) and CORPUS (six more OMG examples: training 01 to 05 and RequirementDerivationExample, all now translate and the real pilot accepts them). Read the sections below for history; the workflow is the seven-phase `dev-workflow` (plan first, test first, fresh-agent verification, the owner approves gates).
+
+**What is left for G-MVP (all of it is the owner's, maldun; nothing is blocked on the agent):**
+1. Paste PRT-18 and PRT-19 from `specs/snakeoil/prototype/proposed-prototype-test-prt18.yaml` into the protected `prototype-tests.yaml` (results are already in `prototype-results.yaml`).
+2. Review the Draft requirements of slices 4 to 9 in batches (`req_review.py`), then set the Status lines; log approvals (`req_review.py mark ... --by maldun`).
+3. `decisions-needed.md`: E10 (D-13), E11 (sign GL4, GL5 scope of the slice 8 and 9 requirements), E12 (housekeeping), section F (slice 9 forms, D-14); also confirm D-4, D-5, D-7 to D-9, and complete the truncated line `Approved by: maldun, 2026-11-2` in `implementation-log.md`.
+4. The goal acceptance of G-MVP.CORPUS, G-MVP.SNAKE (branch name, baseline), then the commit phase: merge `goal/mvp.core` into `goal/mvp`, then into `main`, tag a version (the owner merges; `commit-phase` skill; `goal_check.py --parent-ref` before a subgoal merge).
+5. Optional cleanups the verifiers left: `ruff format` of three slice 8 test files and `Example:` lines in some protected test docstrings (protected: staged by the agent, installed by the owner), requirement groups over 10 items.
+
+**If you are an agent continuing:** do not start new slices without the owner. Useful work that needs no decision: prepare the commit-phase material (merge request draft, changelog, release notes; see `merge-request-g-mvp-core.md` for the format used for CORE), or explore the next goal ("patterns", `ideas/patterns-goal-notes.md`, explore phase, after the owner answers its open decisions). Bugs found later: write the failing regression test in `tests/unit/` first, then fix; log in `implementation-log.md`.
+
+**Rules that bit us (keep them):**
+- Protected paths (`tests/acceptance`, `tests/helpers`, `tests/smoke`, `contracts/`, `test-requirements.md`, `prototype-tests.yaml`, `stages.yaml`, `.claude/**`) are denied to agent edits. Stage changes in `specs/snakeoil/staging/<name>/` with an install script; the owner runs it. A defect in an installed protected file is corrected by a staged `fix-*.sh`, never by working around the denial.
+- Never `git stash` / `git checkout` in the working tree while background checks run (it once hid the working tree); use a scratch copy or `git worktree` in the scratchpad (and remove it afterwards).
+- Scratch files go to the session scratchpad, not `/tmp`. Use the nickname "maldun" for the owner in documents.
+- Fresh-agent verification: write a brief (`verification-brief-*.md`), spawn a general-purpose agent in the background, it writes only `verification-report-*.md`; then fix the findings test-first. Briefs of slices 5 to 9 and A-20/A-21 are in `specs/snakeoil/` as templates.
+- The forms of the language by slice are in `corpus-design.md`, `slice4-design.md` to `slice6-design.md` and `docs/deviations.md` (D-1 to D-14); the code is in `src/snakeoil/` (`vocabulary.py`, `model.py` = IF-002 v8, `reader/`, `writer/`, `translate.py`, `refcheck/`).
+
+**Slice 9 in one paragraph.** Forms: `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, `x = T(a=A())` (keywords are nested usages), `@usage class C(Part)` with `x = ref(x)`, `r = satisfy(R, by="x.a")` and a call `D(end=r, ...)` (bare = anonymous). Written as `requirement def`, `#derivation connection def`, `part x : T {...}`, `ref :>> x;`, `satisfy requirement`, `#derivation connection : D { end e ::> r; }` plus `private import RequirementDerivation::*;`. Code: `reader/derivations.py`, `writer/derivations.py`. Accepted limits (REQ-SRD-105): the type of a declaration is not compared with the end's type. A plain function call at module level is still only a warning.
+
 Updated 2026-12-01 (eighth session: T-43 done; slice 9 (RequirementDerivationExample) planned, implemented (T-44 to T-48), verified with findings and the findings fixed, see "Eighth session"; seventh session: the slice 8 findings are worked off. Amendment A-20 approved and installed, T-42 fixed F-1 to F-4, F-6 and F-10; amendment A-21 (docstrings of all elements, IF-002 v7) approved and installed, **T-43 done 2026-12-01, all checks green**). See "Seventh session" below. Earlier: slice 8 implemented and verified with findings in the sixth session (`verification-report-slice8.md`; `handover-after-verification-slice8.md` is the older short version, superseded by this file); slice 7 2026-11-29; slice 6 2026-11-28. Every open decision is in `specs/snakeoil/decisions-needed.md` (section E for slice 8). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
 
 ## What the project is
@@ -187,10 +211,7 @@ We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, 
 
 ## Next steps I would take
 
-1. The owner decisions and steps in `decisions-needed.md` (one file for all of them).
-2. Slices 4 to 8 are verified with findings (reports `verification-report-slice4*.md` to `-slice8.md`); a refresh of slice 3 is optional. Owner: set the Status of the slice 4 to 8 requirements.
-3. T-43 (A-21 is installed, its checks are red; recipe in "Seventh session"); then the owner items E10 to E12; then slice 9 (RequirementDerivationExample), a fresh verification of the slice 8 fixes, and the acceptance of G-MVP.CORPUS. Later: the patterns goal (`ideas/patterns-goal-notes.md`, explore phase after the owner answers the open decisions).
-4. Commit phase: merge into `goal/mvp`, then `main`, tag a version; the owner merges. Checks before it: `.venv/bin/ruff format --check src tests; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
+See "Start here" at the top: everything left is the owner's (reviews, signatures, install of PRT-18/19, goal acceptance, the merge to `main`). The checks before the merge: `.venv/bin/ruff format --check src; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
 
 Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.
 
