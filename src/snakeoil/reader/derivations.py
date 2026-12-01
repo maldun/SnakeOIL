@@ -64,27 +64,41 @@ def _func_name(call: ast.Call) -> str:
     return call.func.id if isinstance(call.func, ast.Name) else ""
 
 
-def is_usage_call(statement: ast.stmt) -> bool:
-    """`x = F(...)` at module level: a part usage, well formed or not."""
-    name, call = _call_of(statement)
-    return (
-        name is not None
-        and call is not None
-        and isinstance(statement, ast.Assign)
-        and bool(_func_name(call))
-    )
-
-
 class DerivationReader:
     """Reads the derivation forms of one file; problems go to the host."""
 
-    def __init__(self, host: Host, part_names: set[str]) -> None:
+    def __init__(
+        self,
+        host: Host,
+        part_names: set[str],
+        class_names: set[str],
+        alias_names: set[str],
+    ) -> None:
         self.host = host
         self.part_names = part_names
+        self.class_names = class_names
+        self.alias_names = alias_names
         self.requirements: dict[str, RequirementDecl] = {}
         self.derivations: dict[str, DerivationDef] = {}
         self.usages: dict[str, UsageDecl] = {}
         self.requirement_names: set[str] = set()
+
+    def claims(self, statement: ast.stmt) -> bool:
+        """`x = T(...)` at module level: a part usage, well formed or not (REQ-SRD-099, 100).
+
+        Calls of plain function names stay what they were: a statement outside the model
+        (a warning). A call is claimed if it names a part class, an alias or a class-like
+        name (upper case) that is no other class of the module.
+        """
+        name, call = _call_of(statement)
+        if not isinstance(statement, ast.Assign) or name is None or call is None:
+            return False
+        function = _func_name(call)
+        if not function:
+            return False
+        if function in self.part_names or function in self.alias_names:
+            return True
+        return function[:1].isupper() and function not in self.class_names
 
     # --- names ---------------------------------------------------------------------------
 
@@ -122,6 +136,13 @@ class DerivationReader:
         if all(_is_filler(s) for s in node.body):
             self.requirements[node.name] = RequirementDecl(node.name, node.lineno, doc)
             return
+        if any(
+            isinstance(st, ast.Expr) and isinstance(st.value, ast.JoinedStr)
+            for st in node.body
+        ):
+            message = f"'{node.name}' derives from Requirement: an f-string is no docstring, use a plain string"
+            self.host.problem(node, node.name, message)
+            return
         message = (
             f"'{node.name}' derives from Requirement and has a member: a requirement with a "
             "constraint is written with the requirement mark @requirement(id=...)"
@@ -138,6 +159,12 @@ class DerivationReader:
             end = self.end(statement, problems)
             if end is not None:
                 ends.append(end)
+        names = [e.name for e in ends]
+        problems += [
+            f"the end '{n}' is used twice"
+            for n in dict.fromkeys(names)
+            if names.count(n) > 1
+        ]
         kinds = [e.kind for e in ends]
         if kinds.count("original") != 1:
             problems.append("it needs exactly one Original end")
@@ -162,6 +189,9 @@ class DerivationReader:
             problems.append(
                 f"'{source_name(statement)}' is no end: write `name: Original[R]` or `name: Derived[R]`"
             )
+            return None
+        if statement.value is not None:
+            problems.append(f"the end '{statement.target.id}' takes no value")
             return None
         required = statement.annotation.slice.id
         if required not in self.requirement_names:
@@ -188,15 +218,22 @@ class DerivationReader:
     def nested(self, name: str, call: ast.Call) -> UsageDecl | str:
         """The usage of a call, or the text of what is wrong with it."""
         type_name = _func_name(call)
+        if type_name in self.alias_names:
+            return f"'{type_name}' is an alias, and an alias is no type name: use the name it stands for"
         if type_name not in self.part_names:
             shown = type_name or ast.unparse(call.func)
             return f"'{shown}' is no part class"
         if call.args:
             return "arguments must be keywords: `name=Part()`"
         inner: list[UsageDecl] = []
+        seen: set[str] = set()
         for keyword in call.keywords:
             if keyword.arg is None or not isinstance(keyword.value, ast.Call):
                 return "a nested usage is written `name=Part()`"
+            lowered = keyword.arg[:1].lower() + keyword.arg[1:]
+            if lowered in seen:
+                return f"the nested usage name '{lowered}' is used twice"
+            seen.add(lowered)
             found = self.nested(keyword.arg, keyword.value)
             if isinstance(found, str):
                 return found
@@ -332,7 +369,9 @@ class DerivationReader:
         if call.args:
             problem = "ends are keywords: `end=declaration`"
         for keyword in call.keywords:
-            if keyword.arg is None or keyword.arg not in {
+            if keyword.arg in given:
+                problem = f"the end '{keyword.arg}' is bound twice"
+            elif keyword.arg is None or keyword.arg not in {
                 e.name for e in definition.ends
             }:
                 problem = f"'{keyword.arg}' is no end of '{definition.name}'"

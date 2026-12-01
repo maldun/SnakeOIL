@@ -31,7 +31,7 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
-from snakeoil.reader.derivations import DerivationReader, is_usage_call
+from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader, doc_lines
 from snakeoil.reader.source import source_name
 from snakeoil.reader.states import StateReader, has_machine_base
@@ -119,7 +119,9 @@ class _Reader:
         part_names = _part_names([c for c in classes if not _is_context(c)])
         self.actions.part_names = part_names
         self.part_names = part_names
-        self.derivations = DerivationReader(self, part_names)
+        self.derivations = DerivationReader(
+            self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
+        )
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
@@ -247,7 +249,7 @@ class _Reader:
                 return usage
         if (
             isinstance(statement, ast.Assign)
-            and is_usage_call(statement)
+            and self.derivations.claims(statement)
             and not _connect_call(statement.value)
         ):
             self.usage_statements.append(statement)
@@ -324,10 +326,14 @@ class _Reader:
             return self.classify_other(node, names)
         return "bad"
 
-    @staticmethod
-    def classify_derivation(node: ast.ClassDef) -> str | None:
+    def classify_derivation(self, node: ast.ClassDef) -> str | None:
         """context, requirement or derivation (slice 9); None for any other class."""
-        if any(_decorator_name(d) == "usage" for d in node.decorator_list):
+        marks = [d for d in node.decorator_list if _decorator_name(d) == "usage"]
+        if marks:
+            if isinstance(marks[0], ast.Call) or not _only_base(node, "Part"):
+                message = f"unsupported: '@usage' is for a class derived from Part alone and takes no arguments ('{node.name}')"
+                self.problem(node, node.name, message)
+                return "bad"
             return "context"
         if _only_base(node, "Requirement"):
             marked = any(_is_requirement_decorator(d) for d in node.decorator_list)

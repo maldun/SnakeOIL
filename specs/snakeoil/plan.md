@@ -534,6 +534,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 ## Tasks (slice 9)
 
 ### T-44: Vocabulary, model types and the example
+- Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-LIB-034, REQ-LIB-035, REQ-RDR-016 (contract part)
 - Touches: `src/snakeoil/vocabulary.py`, `src/snakeoil/__init__.py`, `src/snakeoil/model.py` (apply `staging/slice9/model-v8.patch`), `examples/corpus_derivation.pyio` (exists, original)
 - Reuses: the vocabulary of slices 7 and 8 (`subsets`, `Many`, `abstract`)
@@ -541,24 +542,28 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Done when: the checks of TC-LIB-034, 035 and the IF-002 v8 contract checks are green
 
 ### T-45: Reading definitions and usages
+- Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-SRD-095 to REQ-SRD-100
 - Touches: `src/snakeoil/reader/structure.py` and a new `reader/derivations.py`
 - Demonstrator after this task: `read_model` shows requirement definitions, derivation definitions and part usages.
 - Done when: TC-SRD-100..105 green
 
 ### T-46: Reading contexts and problems
+- Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-SRD-101 to REQ-SRD-107, REQ-RDR-016
 - Touches: `reader/derivations.py`, the taken-name set in `reader/packages.py`
 - Demonstrator after this task: `read_model` reads the whole example without a problem.
 - Done when: TC-SRD-106..112 and TC-RDR-016 green
 
 ### T-47: Writing derivation forms
+- Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-WRT-011, REQ-SWR-055 to REQ-SWR-062, REQ-STR-035 to REQ-STR-040
 - Touches: a new `writer/derivations.py`, `writer/structure.py` (order, import, collisions)
 - Demonstrator after this task: the hand-made model of the example is written as the golden text.
 - Done when: TC-SWR-061..068 and TC-WRT-011 green
 
 ### T-48: Translate, pilot, documents
+- Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-REF-009 and the end-to-end part of REQ-STR-035 to REQ-STR-040
 - Touches: `translate.py` (only if needed), `docs/deviations.md`, `prototype/status.md`, `deployment/current-state.md`, the log
 - Demonstrator after this task: **slice 9 complete**: `translate` turns the derivation example into SysML that the real pilot accepts (OC-1, OC-2).

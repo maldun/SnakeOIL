@@ -1196,27 +1196,27 @@
 - Level: low   Subject: StructureReader
 - Group: Derivation form problems
 - Text: If a class derived from Requirement has a member besides a docstring, then the StructureReader shall report an error naming the class and stating that constraints need the requirement mark.
-- Rationale: Limit of slice 9: a requirement with a constraint is written with `@requirement(id=...)`. Reported with the line.
+- Rationale: Limit of slice 9: a requirement with a constraint is written with `@requirement(id=...)`. Reported with the line. An f-string as the docstring has its own message (F-4).
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-101
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-4), fixed 2026-12-01
 
 ### REQ-SRD-097 – Derivation definition reading
 - Level: low   Subject: StructureReader
 - Group: Derivation form reading
 - Text: The StructureReader shall read the members of a class derived from Derivation as ends in source order, each with its name, its kind (original or derived) and its requirement definition.
-- Rationale: Example: `r1: Original[Req1]` is the original end r1 of type Req1.
+- Rationale: Example: `r1: Original[Req1]` is the original end r1 of type Req1. The end names of one derivation are unique and an end takes no value (F-2, F-3).
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-102
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-3), fixed 2026-12-01
 
 ### REQ-SRD-098 – Bad derivation definition
 - Level: low   Subject: StructureReader
@@ -1235,40 +1235,40 @@
 - Level: low   Subject: StructureReader
 - Group: Derivation form reading
 - Text: The StructureReader shall read a module-level assignment of a call of a part class as a part usage with the nested usages of its keyword arguments, recursively.
-- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())` is the usage system of System with the usages sub1 and sub2.
+- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())` is the usage system of System with the usages sub1 and sub2. The nested usage names of one usage are unique, also by case of the first letter (F-2).
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-104
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2), fixed 2026-12-01
 
 ### REQ-SRD-100 – Bad part usage
 - Level: low   Subject: StructureReader
 - Group: Derivation form problems
 - Text: If a part usage call names no part class or has an argument that is no keyword call of a part class, then the StructureReader shall report an error naming the usage.
-- Rationale: Example: `x = Nope()`, `y = System(Subsystem1())` and `z = System(sub1=3)`; each error has the line of its statement.
+- Rationale: Example: `x = Nope()`, `y = System(Subsystem1())` and `z = System(sub1=3)`; each error has the line of its statement. Only a call of a part class, of an alias or of a class-like (upper case) name that is no other class of the module is read as a usage; the call of a plain function stays a warning (not part of the model), as before slice 9 (F-1).
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-105
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-1), fixed 2026-12-01
 
 ### REQ-SRD-101 – Usage context reading
 - Level: low   Subject: StructureReader
 - Group: Derivation form reading
 - Text: The StructureReader shall read a class marked usage and derived from Part as a part usage without a type, with its documentation and its members in source order.
-- Rationale: Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext.
+- Rationale: Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext. `@usage` needs a class derived from Part alone and takes no arguments, else an error (F-3).
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-106
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01
 
 ### REQ-SRD-102 – Reference and satisfy reading
 - Level: low   Subject: StructureReader
@@ -1313,14 +1313,14 @@
 - Level: low   Subject: StructureReader
 - Group: Derivation form problems
 - Text: If a derivation usage names an unknown class, an unknown end, leaves an end unbound or binds an end to no declaration, then the StructureReader shall report an error naming the usage.
-- Rationale: Example: `Req1_Derivation(r1=req1)` leaves r1_1 and r1_2 unbound.
+- Rationale: Example: `Req1_Derivation(r1=req1)` leaves r1_1 and r1_2 unbound. Accepted limits (F-5): the type of a declaration is not compared with the type of the end (TC-SRD-109 binds `response` to a declaration of another requirement), a derivation use binds each end once (a repeated keyword is an error), and a reference to a usage defined later in the file is read.
 - Parent: REQ-RDR-016
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-110
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-5), fixed 2026-12-01
 
 ### REQ-SRD-106 – Unreadable context content
 - Level: low   Subject: StructureReader

@@ -2361,13 +2361,13 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003 |
         //| | 7 | Golden file | – | TR-SL2-004 |
-        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004 |
+        //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006 |
         //| | 10 | Smoke | – | TR-SL2-007 |
-        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001 |
+        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
         //|
         //|
@@ -3740,7 +3740,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "diff of each changed golden file at the plan gate (printed by install-a21.sh)";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-SL8-007:Applies to:TC-TRN-001' from 'TR-SL8-007' to 'TC-TRN-001';
         dependency 'TR-SL8-007:Applies to:TC-SWR-011' from 'TR-SL8-007' to 'TC-SWR-011';
@@ -3753,6 +3752,131 @@ package Spec_snakeoil {
         dependency 'TR-SL8-007:Applies to:TC-WRT-008' from 'TR-SL8-007' to 'TC-WRT-008';
         dependency 'TR-SL8-007:Requirement:REQ-SRD-080' from 'TR-SL8-007' to 'REQ-SRD-080';
         dependency 'TR-SL8-007:Requirement:REQ-SWR-049' from 'TR-SL8-007' to 'REQ-SWR-049';
+        requirement def <'TR-SL9-001'> TrSl9001 {
+            doc /* The example `examples/corpus_derivation.pyio` shall hold every form of REQ-SYN-038 to REQ-SYN-042 and the same kinds of elements as the OMG RequirementDerivationExample (requirement definitions, a derivation connection definition with one original and two derived ends, part definitions, a part usage with two nested usages, a context with a reference, three satisfy declarations and a derivation usage), with the deviations of `docs/deviations.md` only. */
+            attribute '@Title' = "Derivation example is a faithful stand-in credibility";
+            attribute 'Applies to' = "TC-LIB-035, TC-RDR-016, TC-WRT-011, TC-TRN-009, SMOKE-TRN-007, TC-REF-009";
+            attribute 'Requirement' = "REQ-REF-009";
+            attribute 'Group' = "Stand-in fidelity";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The example is the acceptance example of slice 9 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden text and the target of the OMG file are accepted by the real pilot (spike of 2026-12-01, release 2026-09.1). The names are the original's own, the structure is the OMG one.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "review of the example against `RequirementDerivationExample.sysml` in `third_party/omg-examples/` at the plan gate";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL9-001:Applies to:TC-LIB-035' from 'TR-SL9-001' to 'TC-LIB-035';
+        dependency 'TR-SL9-001:Applies to:TC-RDR-016' from 'TR-SL9-001' to 'TC-RDR-016';
+        dependency 'TR-SL9-001:Applies to:TC-WRT-011' from 'TR-SL9-001' to 'TC-WRT-011';
+        dependency 'TR-SL9-001:Applies to:TC-TRN-009' from 'TR-SL9-001' to 'TC-TRN-009';
+        dependency 'TR-SL9-001:Applies to:SMOKE-TRN-007' from 'TR-SL9-001' to 'SMOKE-TRN-007';
+        dependency 'TR-SL9-001:Applies to:TC-REF-009' from 'TR-SL9-001' to 'TC-REF-009';
+        dependency 'TR-SL9-001:Requirement:REQ-REF-009' from 'TR-SL9-001' to 'REQ-REF-009';
+        requirement def <'TR-SL9-002'> TrSl9002 {
+            doc /* The model sources of the derivation form reader checks shall be complete small files, and the expected line of every problem and element shall be the line of the statement as located in the source text (the check finds the line of a unique snippet), not a number copied from the reader's output. */
+            attribute '@Title' = "Located derivation form sources credibility";
+            attribute 'Applies to' = "TC-SRD-100, TC-SRD-101, TC-SRD-102, TC-SRD-103, TC-SRD-104, TC-SRD-105, TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-109, TC-SRD-110, TC-SRD-111, TC-SRD-112, TC-RDR-016";
+            attribute 'Requirement' = "REQ-SRD-095";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The line numbers are the contract of IF-002 v8; reading them from the reader's own output would prove nothing (same as TR-SL8-002).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL9-002:Applies to:TC-SRD-100' from 'TR-SL9-002' to 'TC-SRD-100';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-101' from 'TR-SL9-002' to 'TC-SRD-101';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-102' from 'TR-SL9-002' to 'TC-SRD-102';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-103' from 'TR-SL9-002' to 'TC-SRD-103';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-104' from 'TR-SL9-002' to 'TC-SRD-104';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-105' from 'TR-SL9-002' to 'TC-SRD-105';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-106' from 'TR-SL9-002' to 'TC-SRD-106';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-107' from 'TR-SL9-002' to 'TC-SRD-107';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-108' from 'TR-SL9-002' to 'TC-SRD-108';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-109' from 'TR-SL9-002' to 'TC-SRD-109';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-110' from 'TR-SL9-002' to 'TC-SRD-110';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-111' from 'TR-SL9-002' to 'TC-SRD-111';
+        dependency 'TR-SL9-002:Applies to:TC-SRD-112' from 'TR-SL9-002' to 'TC-SRD-112';
+        dependency 'TR-SL9-002:Applies to:TC-RDR-016' from 'TR-SL9-002' to 'TC-RDR-016';
+        dependency 'TR-SL9-002:Requirement:REQ-SRD-095' from 'TR-SL9-002' to 'REQ-SRD-095';
+        requirement def <'TR-SL9-003'> TrSl9003 {
+            doc /* The expected SysML lines of the derivation form writer checks shall be asserted as exact strings, including indentation, the order of the blocks of a package, the metadata prefixes (`#derivation`, `#original`, `#derive`), the keywords (`ref :>>`, `satisfy requirement ... by`, `::>`) and the blank lines. */
+            attribute '@Title' = "Exact derivation form text credibility";
+            attribute 'Applies to' = "TC-SWR-061, TC-SWR-062, TC-SWR-063, TC-SWR-064, TC-SWR-065, TC-SWR-066, TC-SWR-067, TC-SWR-068, TC-TRN-009, TC-WRT-011";
+            attribute 'Requirement' = "REQ-SWR-055";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text is the product; any difference matters (same as TR-SL8-003). The golden text of the whole example is covered by TR-SL9-001.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL9-003:Applies to:TC-SWR-061' from 'TR-SL9-003' to 'TC-SWR-061';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-062' from 'TR-SL9-003' to 'TC-SWR-062';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-063' from 'TR-SL9-003' to 'TC-SWR-063';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-064' from 'TR-SL9-003' to 'TC-SWR-064';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-065' from 'TR-SL9-003' to 'TC-SWR-065';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-066' from 'TR-SL9-003' to 'TC-SWR-066';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-067' from 'TR-SL9-003' to 'TC-SWR-067';
+        dependency 'TR-SL9-003:Applies to:TC-SWR-068' from 'TR-SL9-003' to 'TC-SWR-068';
+        dependency 'TR-SL9-003:Applies to:TC-TRN-009' from 'TR-SL9-003' to 'TC-TRN-009';
+        dependency 'TR-SL9-003:Applies to:TC-WRT-011' from 'TR-SL9-003' to 'TC-WRT-011';
+        dependency 'TR-SL9-003:Requirement:REQ-SWR-055' from 'TR-SL9-003' to 'REQ-SWR-055';
+        requirement def <'TR-SL9-004'> TrSl9004 {
+            doc /* The type checks of the derivation forms shall use strict mypy and ruff of the versions in the lock file on a copy of the committed example or snippet, with the rules of the project, and the names of `snakeoil` shall be found as in an installed package. */
+            attribute '@Title' = "Derivation form type check credibility";
+            attribute 'Applies to' = "TC-LIB-034, TC-LIB-035";
+            attribute 'Requirement' = "REQ-LIB-034";
+            attribute 'Group' = "Type check";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Models must pass the checkers people use (FR-1, OC-2). The forms to watch are a class body that reads a module-level name (`vehicle = ref(vehicle)`), a call statement for the anonymous derivation, and `Original[R]` and `Derived[R]` as annotations; the spike of 2026-12-01 settled them for a stand-in vocabulary, T-44 settles them for the package.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-SL9-004:Applies to:TC-LIB-034' from 'TR-SL9-004' to 'TC-LIB-034';
+        dependency 'TR-SL9-004:Applies to:TC-LIB-035' from 'TR-SL9-004' to 'TC-LIB-035';
+        dependency 'TR-SL9-004:Requirement:REQ-LIB-034' from 'TR-SL9-004' to 'REQ-LIB-034';
+        requirement def <'TR-SL9-005'> TrSl9005 {
+            doc /* The unit checks of slice 9 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "Slice 9 isolation credibility";
+            attribute 'Applies to' = "TC-LIB-034, TC-SRD-100, TC-SRD-101, TC-SRD-102, TC-SRD-103, TC-SRD-104, TC-SRD-105, TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-109, TC-SRD-110, TC-SRD-111, TC-SRD-112, TC-SWR-061, TC-SWR-062, TC-SWR-063, TC-SWR-064, TC-SWR-065, TC-SWR-066, TC-SWR-067, TC-SWR-068";
+            attribute 'Requirement' = "REQ-SRD-095";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-SL9-005:Applies to:TC-LIB-034' from 'TR-SL9-005' to 'TC-LIB-034';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-100' from 'TR-SL9-005' to 'TC-SRD-100';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-101' from 'TR-SL9-005' to 'TC-SRD-101';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-102' from 'TR-SL9-005' to 'TC-SRD-102';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-103' from 'TR-SL9-005' to 'TC-SRD-103';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-104' from 'TR-SL9-005' to 'TC-SRD-104';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-105' from 'TR-SL9-005' to 'TC-SRD-105';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-106' from 'TR-SL9-005' to 'TC-SRD-106';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-107' from 'TR-SL9-005' to 'TC-SRD-107';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-108' from 'TR-SL9-005' to 'TC-SRD-108';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-109' from 'TR-SL9-005' to 'TC-SRD-109';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-110' from 'TR-SL9-005' to 'TC-SRD-110';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-111' from 'TR-SL9-005' to 'TC-SRD-111';
+        dependency 'TR-SL9-005:Applies to:TC-SRD-112' from 'TR-SL9-005' to 'TC-SRD-112';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-061' from 'TR-SL9-005' to 'TC-SWR-061';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-062' from 'TR-SL9-005' to 'TC-SWR-062';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-063' from 'TR-SL9-005' to 'TC-SWR-063';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-064' from 'TR-SL9-005' to 'TC-SWR-064';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-065' from 'TR-SL9-005' to 'TC-SWR-065';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-066' from 'TR-SL9-005' to 'TC-SWR-066';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-067' from 'TR-SL9-005' to 'TC-SWR-067';
+        dependency 'TR-SL9-005:Applies to:TC-SWR-068' from 'TR-SL9-005' to 'TC-SWR-068';
+        dependency 'TR-SL9-005:Requirement:REQ-SRD-095' from 'TR-SL9-005' to 'REQ-SRD-095';
     }
     // file: test-spec.md
     package test_spec {
@@ -10674,9 +10798,9 @@ package Spec_snakeoil {
         verification def <'TC-SRD-112#scenario'> TcSrd112Scenario {
             attribute '@Title' = "Taken names of derivation elements";
             attribute 'Verifies' = "REQ-SRD-107";
-            attribute 'Given' = "the part class Vehicle at line 4, `class Vehicle(Requirement)` at line 8, `Brakes = Vehicle()` and a context class named Vehicle, and as a counter case the usage `vehicle` of Vehicle (lower case)";
+            attribute 'Given' = "`from snakeoil.lib.isq import TorqueValue` at line 6, the part classes Vehicle and Brakes, then `class TorqueValue(Requirement)`, the usage `Vehicle = Brakes()` and the context `@usage class Brakes(Part)`, and as a counter case the usage `vehicle = Vehicle()` (lower case)";
             attribute 'When' = "it is read";
-            attribute 'Then' = "one error at each of the three later lines naming Vehicle and line 4; the usage `vehicle` gives no problem";
+            attribute 'Then' = "one error at each of the three later statements naming TorqueValue, Vehicle and Brakes and the line of the first (the import and the two classes); the usage `vehicle` gives no problem";
             // derived
             objective { verify requirement : 'REQ-SRD-107'; }
         }

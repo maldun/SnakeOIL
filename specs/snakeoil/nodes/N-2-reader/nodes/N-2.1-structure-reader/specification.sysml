@@ -1679,14 +1679,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Limit of slice 9: a requirement with a constraint is written with `@requirement(id=...)`. Reported with the line.";
+            attribute 'Rationale' = "Limit of slice 9: a requirement with a constraint is written with `@requirement(id=...)`. Reported with the line. An f-string as the docstring has its own message (F-4).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-101";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-4), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-096:Parent:REQ-RDR-016' from 'REQ-SRD-096' to 'REQ-RDR-016';
         dependency 'REQ-SRD-096:Verified by:TC-SRD-101' from 'REQ-SRD-096' to 'TC-SRD-101';
@@ -1697,14 +1697,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `r1: Original[Req1]` is the original end r1 of type Req1.";
+            attribute 'Rationale' = "Example: `r1: Original[Req1]` is the original end r1 of type Req1. The end names of one derivation are unique and an end takes no value (F-2, F-3).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-102";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-3), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-097:Parent:REQ-RDR-016' from 'REQ-SRD-097' to 'REQ-RDR-016';
         dependency 'REQ-SRD-097:Verified by:TC-SRD-102' from 'REQ-SRD-097' to 'TC-SRD-102';
@@ -1733,14 +1733,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())` is the usage system of System with the usages sub1 and sub2.";
+            attribute 'Rationale' = "Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())` is the usage system of System with the usages sub1 and sub2. The nested usage names of one usage are unique, also by case of the first letter (F-2).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-104";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-2), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-099:Parent:REQ-RDR-016' from 'REQ-SRD-099' to 'REQ-RDR-016';
         dependency 'REQ-SRD-099:Verified by:TC-SRD-104' from 'REQ-SRD-099' to 'TC-SRD-104';
@@ -1751,14 +1751,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `x = Nope()`, `y = System(Subsystem1())` and `z = System(sub1=3)`; each error has the line of its statement.";
+            attribute 'Rationale' = "Example: `x = Nope()`, `y = System(Subsystem1())` and `z = System(sub1=3)`; each error has the line of its statement. Only a call of a part class, of an alias or of a class-like (upper case) name that is no other class of the module is read as a usage; the call of a plain function stays a warning (not part of the model), as before slice 9 (F-1).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-105";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-1), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-100:Parent:REQ-RDR-016' from 'REQ-SRD-100' to 'REQ-RDR-016';
         dependency 'REQ-SRD-100:Verified by:TC-SRD-105' from 'REQ-SRD-100' to 'TC-SRD-105';
@@ -1769,14 +1769,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext.";
+            attribute 'Rationale' = "Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext. `@usage` needs a class derived from Part alone and takes no arguments, else an error (F-3).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-106";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-101:Parent:REQ-RDR-016' from 'REQ-SRD-101' to 'REQ-RDR-016';
         dependency 'REQ-SRD-101:Verified by:TC-SRD-106' from 'REQ-SRD-101' to 'TC-SRD-106';
@@ -1841,14 +1841,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `Req1_Derivation(r1=req1)` leaves r1_1 and r1_2 unbound.";
+            attribute 'Rationale' = "Example: `Req1_Derivation(r1=req1)` leaves r1_1 and r1_2 unbound. Accepted limits (F-5): the type of a declaration is not compared with the type of the end (TC-SRD-109 binds `response` to a declaration of another requirement), a derivation use binds each end once (a repeated keyword is an error), and a reference to a usage defined later in the file is read.";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-110";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-5), fixed 2026-12-01";
         }
         dependency 'REQ-SRD-105:Parent:REQ-RDR-016' from 'REQ-SRD-105' to 'REQ-RDR-016';
         dependency 'REQ-SRD-105:Verified by:TC-SRD-110' from 'REQ-SRD-105' to 'TC-SRD-110';
