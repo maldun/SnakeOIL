@@ -17,6 +17,7 @@ from snakeoil.model import (
     Perform,
     PerformBinding,
 )
+from snakeoil.reader.packages import doc_lines
 from snakeoil.reader.source import source_name
 
 
@@ -71,8 +72,14 @@ class ActionReader:
         self.usages: dict[str, str] = {}  # usage name -> action definition name
         self.port_features: dict[str, set[str]] = {}  # port definition -> features
 
+    @staticmethod
+    def documentation(node: ast.ClassDef) -> list[str]:
+        return doc_lines(ast.get_docstring(node, clean=False))
+
     def definition(self, node: ast.ClassDef) -> ActionDef:
-        definition = ActionDef(node.name, node.lineno, self.members(node))
+        definition = ActionDef(
+            node.name, node.lineno, self.members(node), self.documentation(node)
+        )
         self.definitions[node.name] = definition
         return definition
 
@@ -136,7 +143,9 @@ class ActionReader:
             )
             self.host.problem(node, node.name, message)
             return None
-        return NestedAction(node.name, node.lineno, self.members(node))
+        return NestedAction(
+            node.name, node.lineno, self.members(node), self.documentation(node)
+        )
 
     def parameter(self, statement: ast.AnnAssign, name: str) -> ActionParam | None:
         if statement.value is not None:

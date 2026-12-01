@@ -47,9 +47,9 @@ def test_tc_beh_002_the_initial_state_is_the_target_of_the_entry_transition() ->
     lines = [s.strip() for s in machine_lines(translate(SNAKE))]
 
     # Then the entry transition comes after the reference and before the states
-    assert lines[1].startswith("ref ")
-    assert lines[2] == "entry; then idle;"
-    assert lines[3] == "state idle;"
+    start = next(i for i, line in enumerate(lines) if line.startswith("ref "))
+    assert lines[start + 1] == "entry; then idle;"
+    assert lines[start + 2].startswith("state idle")
 
 
 @pytest.mark.req("REQ-BEH-003")

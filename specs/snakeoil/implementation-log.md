@@ -324,3 +324,9 @@ Approved by: maldun, 2026-11-2
 - Waits for: approval of maldun and the installation by maldun (`bash specs/snakeoil/staging/a21/install-a21.sh`, commit, tag `plan-baseline-a21`). Then T-43.
 - Approved by maldun, 2026-11-30; installed by maldun (`e32e626`, tag `plan-baseline-a21`): 24 failed, 581 passed, as expected.
 
+
+## T-43 (2026-12-01): documentation of all elements (A-21)
+- `model.py`: `doc: list[str]` (default empty) as last field of UnitType, NestedPart, ActionDef, NestedAction, StateMachineDef, StateDef (IF-002 v7).
+- Readers pass `doc_lines(ast.get_docstring(node, clean=False))` at the six constructions; writers emit `doc_block`: unit type gets a body only with documentation, nested part and nested action doc first, state `state x;` only without actions and documentation, machine doc right after the head before `ref`.
+- Unprotected `tests/unit/test_behavior_scenarios.py` TC-BEH-002 now finds `ref` instead of assuming it is the first body line.
+- Result: 605 fast passed, 20 large passed (real pilot), strict mypy and `ruff check` clean.

@@ -15,6 +15,7 @@ from snakeoil.model import (
 )
 from snakeoil.writer.actions import action_usage_name
 from snakeoil.writer.names import quote
+from snakeoil.writer.packages import doc_block
 from snakeoil.writer.requirements import render
 
 INDENT = "    "
@@ -39,9 +40,12 @@ def _action(action: StateAction, pad: str) -> str:
 
 
 def _state(state: StateDef, pad: str) -> list[str]:
-    if not state.actions:
+    if not state.actions and not state.doc:
         return [f"{pad}state {_name(state.name)};"]
-    inner = [_action(a, pad + INDENT) for a in state.actions]
+    inner = [
+        *doc_block(state.doc, pad + INDENT),
+        *(_action(a, pad + INDENT) for a in state.actions),
+    ]
     return [f"{pad}state {_name(state.name)} {{", *inner, f"{pad}}}"]
 
 
@@ -79,6 +83,7 @@ def state_machine_block(machine: StateMachineDef) -> list[str]:
     reference = subject_name(machine)
     lines = [
         f"{INDENT}state def {quote(machine.name)} {{",
+        *doc_block(machine.doc, pad),
         f"{pad}ref {quote(reference)} : {quote(machine.subject)};",
     ]
     initial = next((s for s in machine.states if s.initial), None)

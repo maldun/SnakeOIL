@@ -13,6 +13,7 @@ class UnitType:
     name: str
     base: str
     line: int
+    doc: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -134,6 +135,7 @@ class NestedAction:
     name: str
     line: int
     members: list["ActionMember"] = field(default_factory=list)
+    doc: list[str] = field(default_factory=list)
 
 
 ActionMember = ActionParam | ActionFlow | NestedAction
@@ -146,6 +148,7 @@ class ActionDef:
     name: str
     line: int
     members: list[ActionMember] = field(default_factory=list)
+    doc: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -184,6 +187,7 @@ class NestedPart:
     name: str
     line: int
     members: list["Member"] = field(default_factory=list)
+    doc: list[str] = field(default_factory=list)
 
 
 Member = (
@@ -229,6 +233,7 @@ class StateDef:
     initial: bool
     actions: list[StateAction]
     line: int
+    doc: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -252,6 +257,7 @@ class StateMachineDef:
     states: list[StateDef]
     transitions: list[TransitionDef]
     line: int
+    doc: list[str] = field(default_factory=list)
 
 
 @dataclass

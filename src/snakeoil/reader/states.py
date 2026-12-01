@@ -17,6 +17,7 @@ from snakeoil.model import (
     StateMachineDef,
     TransitionDef,
 )
+from snakeoil.reader.packages import doc_lines
 from snakeoil.reader.requirements import _Expressions, _Stop
 
 
@@ -89,7 +90,14 @@ class StateReader:
         if subject is None:
             return None
         states = self.states(node)
-        machine = StateMachineDef(node.name, subject.name, states, [], node.lineno)
+        machine = StateMachineDef(
+            node.name,
+            subject.name,
+            states,
+            [],
+            node.lineno,
+            doc_lines(ast.get_docstring(node, clean=False)),
+        )
         self.check_initial(node, states)
         names = {s.name for s in states}
         for statement in node.body:
@@ -166,7 +174,13 @@ class StateReader:
                 self.check_async(statement)
             elif isinstance(statement, ast.FunctionDef):
                 self.action(node, statement, actions)
-        return StateDef(node.name, initial, actions, node.lineno)
+        return StateDef(
+            node.name,
+            initial,
+            actions,
+            node.lineno,
+            doc_lines(ast.get_docstring(node, clean=False)),
+        )
 
     def action(
         self, state: ast.ClassDef, function: ast.FunctionDef, actions: list[StateAction]

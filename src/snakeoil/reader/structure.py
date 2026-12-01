@@ -138,7 +138,12 @@ class _Reader:
                 model.parts.append(self.part(node))
             elif kind == "unit":
                 model.unit_types.append(
-                    UnitType(node.name, _base_names(node)[0], node.lineno)
+                    UnitType(
+                        node.name,
+                        _base_names(node)[0],
+                        node.lineno,
+                        self.documentation(node),
+                    )
                 )
                 self.check_unit_body(node)
             elif kind == "attribute":
@@ -490,7 +495,9 @@ class _Reader:
             if mark in ("private", "public"):
                 message = f"'@{mark}' is not for the nested part class '{node.name}': it is a part usage, no definition"
                 self.problem(d, node.name, message)
-        return NestedPart(node.name, node.lineno, self.members(node))
+        return NestedPart(
+            node.name, node.lineno, self.members(node), self.documentation(node)
+        )
 
     def interface(
         self, statement: ast.Assign, before: list[Member]

@@ -75,7 +75,10 @@ def generated_ports(
 
 
 def unit_type(unit: UnitType) -> list[str]:
-    return [f"{INDENT}attribute def {quote(unit.name)} :> {sysml_type(unit.base)};"]
+    head = f"{INDENT}attribute def {quote(unit.name)} :> {sysml_type(unit.base)}"
+    if not unit.doc:
+        return [f"{head};"]
+    return [f"{head} {{", *doc_block(unit.doc, INDENT * 2), f"{INDENT}}}"]
 
 
 def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
@@ -142,7 +145,12 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
         name = quote(usage_name(member.name))
         inside = owner + member.name
         inner = [
-            line for m in member.members for line in member_lines(inside, m, depth + 1)
+            *doc_block(member.doc, pad + INDENT),
+            *(
+                line
+                for m in member.members
+                for line in member_lines(inside, m, depth + 1)
+            ),
         ]
         return [f"{pad}part {name} {{", *inner, f"{pad}}}"]
     if isinstance(member, Interface):

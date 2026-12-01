@@ -15,6 +15,7 @@ from snakeoil.model import (
     Perform,
 )
 from snakeoil.writer.names import lower_camel, quote
+from snakeoil.writer.packages import doc_block
 
 INDENT = "    "
 
@@ -57,14 +58,20 @@ def _member(member: ActionMember, depth: int) -> list[str]:
 
 def _nested(action: NestedAction, depth: int) -> list[str]:
     pad = INDENT * depth
-    inner = [line for m in action.members for line in _member(m, depth + 1)]
+    inner = [
+        *doc_block(action.doc, pad + INDENT),
+        *(line for m in action.members for line in _member(m, depth + 1)),
+    ]
     name = quote(action_usage_name(action.name))
     return [f"{pad}action {name} {{", *inner, f"{pad}}}"]
 
 
 def action_block(definition: ActionDef, usages: list[ActionUsage]) -> list[str]:
     """The definition, directly followed by the lines of its usages."""
-    inner = [line for m in definition.members for line in _member(m, 2)]
+    inner = [
+        *doc_block(definition.doc, INDENT * 2),
+        *(line for m in definition.members for line in _member(m, 2)),
+    ]
     lines = [f"{INDENT}action def {quote(definition.name)} {{", *inner, f"{INDENT}}}"]
     for usage in usages:
         name = quote(action_usage_name(usage.name))
