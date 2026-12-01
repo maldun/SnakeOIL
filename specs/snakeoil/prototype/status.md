@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-43 (A-21), 2026-12-01
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-47 (slice 9), 2026-12-01
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -30,6 +30,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | State machines and the Snake model (N-1, N-2.1, N-3.1; slice 6) | REQ-LIB-022 to 024, REQ-SRD-047 to 056, REQ-RDR-013, REQ-SWR-030 to 035, REQ-WRT-008, REQ-BEH-001 to 006, REQ-REF-006 | real | T-29 to T-33 | see git log | 2026-11-28 | `StateMachine`, `State`, `on_entry`, `on_exit`, `transition`; the state definition has a `ref` to the subject and guards read its features (A-16); `examples/snake.pyio` translates to the golden text and the real pilot accepts it; protected checks installed by the owner; verified with findings (`verification-report-slice6.md`, F-1 to F-3, F-5, F-7 fixed); deviation D-10 (`@staticmethod`) |
 | Structure forms of the corpus (N-1, N-2.1, N-3.1; slice 7) | REQ-LIB-025 to 029, REQ-SRD-059 to 070, REQ-RDR-014, REQ-SWR-037 to 043, REQ-WRT-009, REQ-STR-021 to 027, REQ-REF-007 | real | T-34 to T-38 | see git log | 2026-11-29 | `Ref`, `Many`, `abstract`, `subsets`, `redefines`, bases as general types, attribute definition members; the four `examples/corpus_*.pyio` translate to the golden texts and the real pilot accepts them; verified with findings (`verification-report-slice7.md`); deviations D-11, D-12 |
 | Package forms of the corpus (N-1, N-2.1, N-3.1; slice 8) | REQ-SYN-030 to 037, REQ-LIB-030 to 033, REQ-RDR-015, REQ-SRD-071 to 086, REQ-WRT-010, REQ-SWR-044 to 053, REQ-STR-028 to 034, REQ-REF-008 | real | T-39 to T-41 | 4869586 | 2026-11-29 | library imports (`from snakeoil.lib.isq import ...`, `from snakeoil.lib import isq`), `public_import`, aliases, `comment(...)`, docstrings as `doc` (A-18, nine goldens amended; A-19), `@private` / `@public`; `examples/corpus_packages`, `corpus_comments`, `corpus_documentation` translate to the goldens and the real pilot accepts them; verified with findings (`verification-report-slice8.md`); F-1 to F-4, F-6 fixed by A-20 / T-42 (`e57400b`: an unknown library member is now an error); docstrings of the other elements by A-21 / T-43 (IF-002 v7); deviation D-13 proposed |
+| Derivation forms of the corpus (N-1, N-2.1, N-3.1; slice 9) | REQ-SYN-038 to 042, REQ-STR-035 to 040, REQ-REF-009, REQ-LIB-034, 035, REQ-RDR-016, REQ-SRD-095 to 107, REQ-WRT-011, REQ-SWR-055 to 062 | real | T-44 to T-47 | 6978b8a+ | 2026-12-01 | `class R(Requirement)`, `class D(Derivation)`, `x = T(a=A())`, `@usage` contexts with `ref`, `satisfy`, derivation calls; `examples/corpus_derivation` translates to the golden text and the real pilot accepts it (SMOKE-TRN-007, PRT-18, 19); not verified independently yet |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.
