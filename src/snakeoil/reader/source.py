@@ -4,6 +4,7 @@
 import ast
 
 LIMIT = 40
+CLASS_MARKS = ("abstract", "private", "public", "usage")
 
 
 def source_name(node: ast.AST) -> str:
@@ -26,9 +27,16 @@ def decorator_text(node: ast.expr) -> str:
 
 
 def written_name(node: ast.expr) -> str | None:
-    """The name of a decorator written as a plain name; None for `a.b` and the like.
+    """The name a decorator counts as: a plain name, or `snakeoil.<class mark>`.
 
-    Only the plain form is defined, except where a requirement says more (REQ-SRD-109).
+    None for any other dotted name: it is defined nowhere (REQ-SRD-109, REQ-SRD-119).
     """
     target = node.func if isinstance(node, ast.Call) else node
+    if (
+        isinstance(target, ast.Attribute)
+        and isinstance(target.value, ast.Name)
+        and target.value.id == "snakeoil"
+        and target.attr in CLASS_MARKS
+    ):
+        return target.attr
     return target.id if isinstance(target, ast.Name) else None

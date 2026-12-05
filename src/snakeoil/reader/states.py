@@ -112,7 +112,7 @@ class StateReader:
         """The machine of a class, or None if its header or subject is wrong (reported)."""
         for d in node.decorator_list:
             # the visibility and abstract marks are reported with the classes
-            if _decorator_name(d) not in ("abstract", "private", "public"):
+            if written_name(d) not in ("abstract", "private", "public"):
                 self.host.check_decorator(d, node.name, ())
         if not _only_base(node, "StateMachine"):
             message = f"unsupported: '{node.name}' must derive from StateMachine only"
