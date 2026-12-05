@@ -35,7 +35,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 8 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
         //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
-        //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111 |
+        //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119 |
         //|
         //| ## Requirements
         //|
@@ -1698,14 +1698,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Lost construct problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Verification of G-MVP (second), G-1: it was ignored without a message. Owner decision 2026-12-05: error, also for harmless ones such as `@final`. Defined: part class `abstract`, `private`, `public`; attribute and port definition `private`, `public`; usage context `usage`; nested part, unit type, action, nested action, requirement definition and derivation definition none. The attribute form (`@snakeoil.private`) is not defined. Classes with a requirement decorator belong to the RequirementReader. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error, and a class without a base keeps the one error of REQ-SRD-108.";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: it was ignored without a message. Owner decision 2026-12-05: error, also for harmless ones such as `@final`. Defined: part class `abstract`, `private`, `public`; attribute and port definition `private`, `public`; usage context `usage`; nested part, unit type, action, nested action, requirement definition and derivation definition none. The attribute forms of the class marks count as the marks (REQ-SRD-119, A-25); any other dotted name is not defined. Classes with a requirement decorator belong to the RequirementReader. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error, and a class without a base keeps the one error of REQ-SRD-108.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-114";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-24 proposed 2026-12-05";
+            attribute 'History' = "A-24 proposed 2026-12-05; A-25 proposed 2026-12-05: rationale (attribute forms of the class marks)";
         }
         dependency 'REQ-SRD-109:Parent:REQ-RDR-006' from 'REQ-SRD-109' to 'REQ-RDR-006';
         dependency 'REQ-SRD-109:Verified by:TC-SRD-114' from 'REQ-SRD-109' to 'TC-SRD-114';
@@ -1745,6 +1745,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-111:Parent:REQ-RDR-006' from 'REQ-SRD-111' to 'REQ-RDR-006';
         dependency 'REQ-SRD-111:Verified by:TC-SRD-116' from 'REQ-SRD-111' to 'TC-SRD-116';
+        requirement def <'REQ-SRD-119'> ReqSrd119 {
+            doc /* The StructureReader shall read the class decorators `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage` as the marks of the same plain name. */
+            attribute '@Title' = "Attribute form of a class mark";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Lost construct problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "These forms were read before A-24, which made them errors; the draft of A-24 did not say so. Owner decision 2026-12-05: accept them, as `snakeoil.requirement` is accepted (REQ-RQR-029). A misplaced one is reported like the plain form, once. Only the module name `snakeoil` counts. Method marks (`port`, `transition`, `on_entry`, `on_exit`) have no attribute form.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-124";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-25 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-119:Parent:REQ-RDR-006' from 'REQ-SRD-119' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-119:Verified by:TC-SRD-124' from 'REQ-SRD-119' to 'TC-SRD-124';
         //| ## Assumptions
         //|
         //| none

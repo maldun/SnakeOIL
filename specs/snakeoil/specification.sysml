@@ -2401,8 +2401,8 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4259,11 +4259,41 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A24-003:Applies to:TC-REF-004' from 'TR-A24-003' to 'TC-REF-004';
         dependency 'TR-A24-003:Applies to:TC-REF-010' from 'TR-A24-003' to 'TC-REF-010';
         dependency 'TR-A24-003:Requirement:REQ-REF-010' from 'TR-A24-003' to 'REQ-REF-010';
+        requirement def <'TR-A25-001'> TrA25001 {
+            doc /* The checks of A-25 shall run without network and without a container engine, build their models from small source strings, and write no file. */
+            attribute '@Title' = "A-25 isolation";
+            attribute 'Applies to' = "TC-SRD-124";
+            attribute 'Requirement' = "REQ-SRD-119";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A25-001:Applies to:TC-SRD-124' from 'TR-A25-001' to 'TC-SRD-124';
+        dependency 'TR-A25-001:Requirement:REQ-SRD-119' from 'TR-A25-001' to 'REQ-SRD-119';
+        requirement def <'TR-A25-002'> TrA25002 {
+            doc /* Each check of an attribute form shall compare with the same source written with the plain mark, and assert the mark or the complete list of problems itself. */
+            attribute '@Title' = "A-25 known answers";
+            attribute 'Applies to' = "TC-SRD-124";
+            attribute 'Requirement' = "REQ-SRD-119";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison alone would pass if both forms were read wrongly.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A25-002:Applies to:TC-SRD-124' from 'TR-A25-002' to 'TC-SRD-124';
+        dependency 'TR-A25-002:Requirement:REQ-SRD-119' from 'TR-A25-002' to 'REQ-SRD-119';
     }
     // file: test-spec.md
     package test_spec {
@@ -7727,7 +7757,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-109";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
+            attribute 'c5' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
             attribute 'c6' = "for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7819,6 +7849,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod`";
             attribute 'c6' = "one error at each extra decorator, naming method and decorator; no problem for the counter case";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-124'> TcSrd124 {
+            // style: row
+            attribute 'c1' = "TC-SRD-124";
+            attribute 'c2' = "REQ-SRD-119";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type";
+            attribute 'c6' = "the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-032'> TcRqr032 {
@@ -12467,7 +12507,7 @@ package Spec_snakeoil {
         verification def <'TC-SRD-114#scenario'> TcSrd114Scenario {
             attribute '@Title' = "Decorator a class kind does not have is an error";
             attribute 'Verifies' = "REQ-SRD-109";
-            attribute 'Given' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
+            attribute 'Given' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
             attribute 'When' = "each is read";
             attribute 'Then' = "for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases";
             // derived
@@ -12596,9 +12636,18 @@ package Spec_snakeoil {
             attribute 'Given' = "a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`";
             attribute 'When' = "it is translated with -o";
             attribute 'Then' = "exit code 1, nothing written, one error for each of the three with file and line";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-112'; verify requirement : 'REQ-SRD-113'; verify requirement : 'REQ-RQR-030'; }
+        }
+        verification def <'TC-SRD-124#scenario'> TcSrd124Scenario {
+            attribute '@Title' = "The attribute form of a class mark counts as the mark";
+            attribute 'Verifies' = "REQ-SRD-119";
+            attribute 'Given' = "each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type";
+            attribute 'When' = "both forms are read";
+            attribute 'Then' = "the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SRD-119'; }
         }
     }
     // file: top-level-spec.md

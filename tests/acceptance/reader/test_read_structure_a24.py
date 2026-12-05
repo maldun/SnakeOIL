@@ -93,8 +93,8 @@ def test_tc_srd_114_an_unknown_class_decorator_is_an_error(kind: str) -> None:
             ("Step", "final"),
         ),
         (
-            "@snakeoil.private\nclass Box(Part):\n    pass\n",
-            "@snakeoil.private",
+            "@typing.private\nclass Box(Part):\n    pass\n",
+            "@typing.private",
             ("Box", "private"),
         ),
         (
@@ -110,7 +110,7 @@ def test_tc_srd_114_nested_classes_and_misplaced_forms(
 ) -> None:
     """TC-SRD-114: nested classes and forms that are not defined are errors too.
 
-    Example: `@snakeoil.private` on a part is one error naming Box.
+    Example: `@typing.private` on a part is one error naming Box.
     """
     # Given such a class / When it is read
     problems, source = read(body)

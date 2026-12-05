@@ -354,7 +354,7 @@
 | TC-SRD-113 | REQ-SRD-108 | unit | 1 | seven classes without a base; two requirement classes and a class inside a function | one error naming the class at its line for each; no error for the other three | exact (stage 1) |
 | TC-TRN-010 | REQ-SRD-108 | component | 1 | a model whose class has no base, translated with -o | exit code 1, nothing written, file, line and class named | exact (stage 1) |
 | TC-REF-010 | REQ-REF-010 | large | 3 | the eight ports from third_party/ (skipped if not fetched) | each ACCEPTED with the declarations of the example; strict mypy and ruff without findings | verdict (stage 3) |
-| TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
+| TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
 | TC-SRD-117 | REQ-SRD-112 | unit | 1 | a state `On` holding `class Dim(State)` and `class Note` | two errors, one at each class, naming `On` and the class | exact (stage 1) |
@@ -364,6 +364,7 @@
 | TC-SRD-121 | REQ-SRD-116 | unit | 1 | a state body with `foo = 3`, `inital = True`, `initial = 1`, `import os`; counter case: states with `initial: bool = True`, `initial = False`, `pass`, `...` | four errors at the lines of the statements, naming the state and the statement; no problem for the counter case | exact (stage 1) |
 | TC-SRD-122 | REQ-SRD-117 | unit | 1 | a machine marked `@final` and a state marked `@final` | one error at each decorator line, naming the class and `final` | exact (stage 1) |
 | TC-SRD-123 | REQ-SRD-118 | unit | 1 | a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod` | one error at each extra decorator, naming method and decorator; no problem for the counter case | exact (stage 1) |
+| TC-SRD-124 | REQ-SRD-119 | unit | 1 | each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type | the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
@@ -3101,7 +3102,7 @@ package Snake {
 
 ### TC-SRD-114 – Decorator a class kind does not have is an error
 - Verifies: REQ-SRD-109
-- Given: `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context
+- Given: `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context
 - When: each is read
 - Then: for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases
 
@@ -3188,3 +3189,9 @@ package Snake {
 - Given: a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`
 - When: it is translated with -o
 - Then: exit code 1, nothing written, one error for each of the three with file and line
+
+### TC-SRD-124 – The attribute form of a class mark counts as the mark
+- Verifies: REQ-SRD-119
+- Given: each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type
+- When: both forms are read
+- Then: the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class

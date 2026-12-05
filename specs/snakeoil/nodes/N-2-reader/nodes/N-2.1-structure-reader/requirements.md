@@ -17,7 +17,7 @@
 | 8 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
 | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
 | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
-| 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111 |
+| 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119 |
 
 ## Requirements
 
@@ -1208,14 +1208,14 @@
 - Level: low   Subject: StructureReader
 - Group: Lost construct problems
 - Text: If a class read by the StructureReader has a decorator that is not defined for its kind, then the StructureReader shall report an error naming class and decorator at the decorator's line.
-- Rationale: Verification of G-MVP (second), G-1: it was ignored without a message. Owner decision 2026-12-05: error, also for harmless ones such as `@final`. Defined: part class `abstract`, `private`, `public`; attribute and port definition `private`, `public`; usage context `usage`; nested part, unit type, action, nested action, requirement definition and derivation definition none. The attribute form (`@snakeoil.private`) is not defined. Classes with a requirement decorator belong to the RequirementReader. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error, and a class without a base keeps the one error of REQ-SRD-108.
+- Rationale: Verification of G-MVP (second), G-1: it was ignored without a message. Owner decision 2026-12-05: error, also for harmless ones such as `@final`. Defined: part class `abstract`, `private`, `public`; attribute and port definition `private`, `public`; usage context `usage`; nested part, unit type, action, nested action, requirement definition and derivation definition none. The attribute forms of the class marks count as the marks (REQ-SRD-119, A-25); any other dotted name is not defined. Classes with a requirement decorator belong to the RequirementReader. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error, and a class without a base keeps the one error of REQ-SRD-108.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-114
 - Status: Draft
-- History: A-24 proposed 2026-12-05
+- History: A-24 proposed 2026-12-05; A-25 proposed 2026-12-05: rationale (attribute forms of the class marks)
 
 ### REQ-SRD-110 – Class keyword
 - Level: low   Subject: StructureReader
@@ -1242,6 +1242,19 @@
 - Verified by: TC-SRD-116
 - Status: Draft
 - History: A-24 proposed 2026-12-05
+
+### REQ-SRD-119 – Attribute form of a class mark
+- Level: low   Subject: StructureReader
+- Group: Lost construct problems
+- Text: The StructureReader shall read the class decorators `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage` as the marks of the same plain name.
+- Rationale: These forms were read before A-24, which made them errors; the draft of A-24 did not say so. Owner decision 2026-12-05: accept them, as `snakeoil.requirement` is accepted (REQ-RQR-029). A misplaced one is reported like the plain form, once. Only the module name `snakeoil` counts. Method marks (`port`, `transition`, `on_entry`, `on_exit`) have no attribute form.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-124
+- Status: Draft
+- History: A-25 proposed 2026-12-05
 
 ## Assumptions
 

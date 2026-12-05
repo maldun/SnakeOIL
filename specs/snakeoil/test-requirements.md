@@ -7,8 +7,8 @@
 | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002 |
+| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -748,5 +748,27 @@
 - Text: Stage 3 of stages.yaml, which the merge requires, shall run every check marked large under tests/acceptance.
 - Rationale: Verification of G-MVP (second), G-2: no stage ran them, so the evidence for the OMG examples came only from runs by hand.
 - Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-A25-001 – A-25 isolation
+- Applies to: TC-SRD-124
+- Requirement: REQ-SRD-119
+- Group: Isolation
+- Kind: setup
+- Text: The checks of A-25 shall run without network and without a container engine, build their models from small source strings, and write no file.
+- Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-A25-002 – A-25 known answers
+- Applies to: TC-SRD-124
+- Requirement: REQ-SRD-119
+- Group: Known answers
+- Kind: unit
+- Text: Each check of an attribute form shall compare with the same source written with the plain mark, and assert the mark or the complete list of problems itself.
+- Rationale: A comparison alone would pass if both forms were read wrongly.
+- Credibility aspect: reference accuracy
 - Verified by: inspection
 - Status: Draft
