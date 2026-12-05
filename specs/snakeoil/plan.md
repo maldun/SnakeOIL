@@ -578,3 +578,9 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Demonstrator after this task: a class without a base is reported; the derivation example keeps `r1_1`.
 - Done when: TC-SRD-113, TC-TRN-010, TC-SWR-014 and TC-REF-010 green, whole suite green
 
+### T-50: Fixes of A-24 (second verification of G-MVP, G-1)
+- Done 2026-12-05 (see `implementation-log.md`).
+- Implements: REQ-SRD-109 to 118, REQ-RQR-030 to 033
+- Touches: `reader/structure.py`, `reader/states.py`, `reader/requirements.py`, `reader/actions.py`, `reader/source.py`, `tests/unit/test_lost_constructs.py`
+- Demonstrator after this task: a model with a construct that is not read stops the translation with a message at its line.
+- Done when: TC-SRD-114 to 123, TC-RQR-018, 032 to 035 and TC-TRN-011 green, whole suite green, stage 3 incl. `accept-pilot` green

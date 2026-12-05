@@ -28,7 +28,7 @@ from snakeoil.model import (
     RequirementModel,
     StructureModel,
 )
-from snakeoil.reader.source import source_name
+from snakeoil.reader.source import decorator_text, source_name, written_name
 
 COMPARE_OPS = {
     ast.Lt: "<",
@@ -121,6 +121,33 @@ class _Reader:
         for problem in sorted(self.pending, key=lambda p: (p.line, p.column)):
             self.diagnostics.report(problem)
         self.pending.clear()
+
+    def lost(self, node: ast.ClassDef) -> None:
+        """What a requirement class holds but is never read (REQ-RQR-030 to 033)."""
+        self.lost_header(node)
+        for index, statement in enumerate(node.body):
+            if _is_string(statement):
+                if index:
+                    message = "this string is not the first statement of the class and is ignored"
+                    self.report(statement, "string", message, "warning")
+            elif not _is_read(statement):
+                message = f"unsupported statement in the requirement '{node.name}': '{source_name(statement)}'"
+                self.report(statement, node.name, message)
+
+    def lost_header(self, node: ast.ClassDef) -> None:
+        for d in node.decorator_list:
+            # the visibility and abstract marks are reported by the structure reader
+            if _form(d) is None and written_name(d) not in (
+                "abstract",
+                "private",
+                "public",
+            ):
+                message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{node.name}'"
+                self.report(d, node.name, message)
+        if node.keywords:
+            shown = ", ".join(source_name(k) for k in node.keywords)
+            message = f"unsupported class keyword of '{node.name}': {shown}"
+            self.report(node, node.name, message)
 
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
@@ -439,6 +466,31 @@ class _Expressions:
         return Path(names)
 
 
+def _is_string(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and isinstance(statement.value.value, str)
+    )
+
+
+def _is_read(statement: ast.stmt) -> bool:
+    """The subject, the constraint, `pass` or `...`; a nested requirement class has its
+    own error."""
+    if isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef):
+        return statement.name == "constraint"
+    if isinstance(statement, ast.ClassDef):
+        return bool(_requirement_decorators(statement))
+    if isinstance(statement, ast.Expr):
+        value = statement.value
+        return isinstance(value, ast.Constant) and value.value is Ellipsis
+    if _assigned_name(statement) == "subject":
+        return True
+    if isinstance(statement, ast.Assign):
+        return _assigned_name(statement) == "constraint"
+    return isinstance(statement, ast.Pass)
+
+
 def read_requirements(
     source: str, file: str, structure: StructureModel, diagnostics: Diagnostics
 ) -> RequirementModel:
@@ -479,6 +531,7 @@ def read_requirements(
                 "write @requirement or @snakeoil.requirement",
             )
         else:
+            reader.lost(node)
             requirement = reader.requirement(node, requirement_id)
             if requirement is not None:
                 model.requirements.append(requirement)

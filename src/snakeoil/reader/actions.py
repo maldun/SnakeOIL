@@ -30,6 +30,10 @@ class Host(Protocol):
 
     def type_name(self, annotation: ast.expr | None, context: str) -> str | None: ...
 
+    def check_decorator(
+        self, decorator: ast.expr, owner: str, defined: tuple[str, ...]
+    ) -> None: ...
+
 
 def only_action_base(node: ast.ClassDef) -> bool:
     """True if `Action` is the only base and the class header has no keyword."""
@@ -143,6 +147,8 @@ class ActionReader:
             )
             self.host.problem(node, node.name, message)
             return None
+        for d in node.decorator_list:
+            self.host.check_decorator(d, node.name, ())
         return NestedAction(
             node.name, node.lineno, self.members(node), self.documentation(node)
         )

@@ -19,6 +19,7 @@ from snakeoil.model import (
 )
 from snakeoil.reader.packages import doc_lines
 from snakeoil.reader.requirements import _Expressions, _Stop
+from snakeoil.reader.source import source_name, written_name
 
 
 class Host(Protocol):
@@ -26,6 +27,10 @@ class Host(Protocol):
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None: ...
+
+    def check_decorator(
+        self, decorator: ast.expr, owner: str, defined: tuple[str, ...]
     ) -> None: ...
 
 
@@ -55,6 +60,29 @@ def _is_docstring(statement: ast.stmt) -> bool:
     )
 
 
+def _loses_nothing(statement: ast.stmt) -> bool:
+    """A string (documentation, or warned about as late), `pass` or `...`."""
+    return isinstance(statement, ast.Pass) or (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and (
+            isinstance(statement.value.value, str) or statement.value.value is Ellipsis
+        )
+    )
+
+
+def _target(statement: ast.stmt) -> str | None:
+    """The name `x = ...`, `x: T = ...` or `x: T` is about, else None."""
+    target: ast.expr
+    if isinstance(statement, ast.AnnAssign):
+        target = statement.target
+    elif isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+        target = statement.targets[0]
+    else:
+        return None
+    return target.id if isinstance(target, ast.Name) else None
+
+
 def _assigned(statement: ast.stmt, name: str) -> ast.expr | None:
     """The value of `name = value` or `name: T = value`, or None if the statement is another."""
     if (
@@ -82,6 +110,10 @@ class StateReader:
 
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None:
         """The machine of a class, or None if its header or subject is wrong (reported)."""
+        for d in node.decorator_list:
+            # the visibility and abstract marks are reported with the classes
+            if _decorator_name(d) not in ("abstract", "private", "public"):
+                self.host.check_decorator(d, node.name, ())
         if not _only_base(node, "StateMachine"):
             message = f"unsupported: '{node.name}' must derive from StateMachine only"
             self.host.problem(node, node.name, message)
@@ -102,12 +134,23 @@ class StateReader:
         names = {s.name for s in states}
         for statement in node.body:
             if isinstance(statement, ast.AsyncFunctionDef):
-                self.check_async(statement)
+                self.check_async(statement, ("transition",))
             elif isinstance(statement, ast.FunctionDef):
                 found = self.method(statement, subject, names)
                 if found is not None:
                     machine.transitions.append(found)
+            elif not (
+                isinstance(statement, ast.ClassDef)  # a state: see states()
+                or _loses_nothing(statement)
+                or _target(statement) == "subject"  # see subject()
+            ):
+                self.lost(statement, f"state machine '{node.name}'", node.name)
         return machine
+
+    def lost(self, statement: ast.stmt, owner: str, name: str) -> None:
+        """A statement that is no part of a machine or state (REQ-SRD-115, 116)."""
+        message = f"unsupported statement in the {owner}: '{source_name(statement)}'"
+        self.host.problem(statement, name, message)
 
     def method(
         self, function: ast.FunctionDef, subject: PartDef, states: set[str]
@@ -117,13 +160,34 @@ class StateReader:
         if "on_entry" in names or "on_exit" in names:
             message = f"'{function.name}': entry and exit actions belong in a state"
             self.host.problem(function, function.name, message)
+        marked = bool({"on_entry", "on_exit"} & set(names))
         if names.count("transition") > 1:
             message = f"'{function.name}' has more than one @transition"
             self.host.problem(function, function.name, message)
             return None
         if "transition" not in names:
+            if not marked:
+                self.unmarked(function, ("transition",))
             return None
+        self.check_extra(function, ("transition", "staticmethod"))
         return self.transition(function, subject, states)
+
+    def unmarked(
+        self,
+        function: ast.FunctionDef | ast.AsyncFunctionDef,
+        marks: tuple[str, ...],
+    ) -> None:
+        """A method without the mark of its place would be lost (REQ-SRD-113, 114)."""
+        wanted = " or ".join(f"@{m}" for m in marks)
+        message = f"the method '{function.name}' is not read: it has no {wanted}"
+        self.host.problem(function, function.name, message)
+
+    def check_extra(self, function: ast.FunctionDef, defined: tuple[str, ...]) -> None:
+        """Decorators a method's place does not define (REQ-SRD-118)."""
+        for d in function.decorator_list:
+            # entry and exit actions in a machine have their own error (REQ-SRD-058)
+            if written_name(d) not in ("on_entry", "on_exit"):
+                self.host.check_decorator(d, function.name, defined)
 
     def subject(self, node: ast.ClassDef) -> PartDef | None:
         values = [v for s in node.body if (v := _assigned(s, "subject")) is not None]
@@ -166,14 +230,21 @@ class StateReader:
     def state(self, node: ast.ClassDef) -> StateDef:
         initial = False
         actions: list[StateAction] = []
+        for d in node.decorator_list:
+            self.host.check_decorator(d, node.name, ())
         for statement in node.body:
             value = _assigned(statement, "initial")
-            if isinstance(value, ast.Constant) and value.value is True:
-                initial = True
+            if isinstance(value, ast.Constant) and isinstance(value.value, bool):
+                initial = initial or value.value
             elif isinstance(statement, ast.AsyncFunctionDef):
-                self.check_async(statement)
+                self.check_async(statement, ("on_entry", "on_exit"))
             elif isinstance(statement, ast.FunctionDef):
                 self.action(node, statement, actions)
+            elif isinstance(statement, ast.ClassDef):
+                message = f"unsupported: the state '{node.name}' holds the class '{statement.name}'"
+                self.host.problem(statement, statement.name, message)
+            elif not _loses_nothing(statement):
+                self.lost(statement, f"state '{node.name}'", node.name)
         return StateDef(
             node.name,
             initial,
@@ -187,6 +258,13 @@ class StateReader:
     ) -> None:
         """Read the entry or exit action of a method; a second one of a kind is an error."""
         kinds = {_decorator_name(d) for d in function.decorator_list}
+        if not kinds & {"on_entry", "on_exit"}:
+            self.unmarked(function, ("on_entry", "on_exit"))
+            return
+        for d in function.decorator_list:
+            self.host.check_decorator(
+                d, function.name, ("on_entry", "on_exit", "staticmethod")
+            )
         for kind in ("entry", "exit"):
             if f"on_{kind}" not in kinds:
                 continue
@@ -199,12 +277,16 @@ class StateReader:
             )
             actions.append(StateAction(function.name, kind, body, function.lineno))
 
-    def check_async(self, function: ast.AsyncFunctionDef) -> None:
-        """An async method under a decorator of the language would be lost: error."""
+    def check_async(
+        self, function: ast.AsyncFunctionDef, marks: tuple[str, ...]
+    ) -> None:
+        """An async method is never read: one error, whatever it is marked with."""
         names = {_decorator_name(d) for d in function.decorator_list}
         if names & {"on_entry", "on_exit", "transition"}:
             message = f"'{function.name}' must not be async: it is not read"
             self.host.problem(function, function.name, message)
+        else:
+            self.unmarked(function, marks)
 
     def check_initial(self, node: ast.ClassDef, states: list[StateDef]) -> None:
         initial = [s.name for s in states if s.initial]

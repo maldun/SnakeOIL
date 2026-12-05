@@ -33,12 +33,24 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader, doc_lines
-from snakeoil.reader.source import source_name
+from snakeoil.reader.source import decorator_text, source_name, written_name
 from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
 ALLOWED_MODULES = ("snakeoil", "typing", "__future__")  # imports that are no warning
 MAX_BOUND = 2**31 - 1  # the pilot reads a multiplicity bound as a 32 bit integer
+# The decorators each kind of class defines (REQ-SRD-109). A kind that is not listed here
+# is not checked: it is reported as unsupported, or another reader checks it.
+CLASS_DECORATORS: dict[str, tuple[str, ...]] = {
+    "part": ("abstract", "private", "public"),
+    "attribute": ("private", "public"),
+    "portdef": ("private", "public"),
+    "context": ("usage",),
+    "unit": (),
+    "action": (),
+    "requirement": (),
+    "derivation": (),
+}
 
 
 def _base_names(node: ast.ClassDef) -> list[str]:
@@ -474,8 +486,13 @@ class _Reader:
         return definition
 
     def kind_of(self, node: ast.ClassDef, part_names: set[str]) -> str:
-        """`classify`, and `@abstract` on a class that is no part is an error (REQ-SRD-061)."""
+        """`classify`, and the problems of the class's decorators and keywords."""
         kind = self.classify(node, part_names)
+        defined = CLASS_DECORATORS.get(kind)
+        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+            defined = None  # the requirement reader checks such a class
+        if defined is not None:
+            self.check_keywords(node)
         for d in node.decorator_list:
             mark = _decorator_name(d)
             if mark == "abstract" and kind != "part":
@@ -486,11 +503,29 @@ class _Reader:
             ):
                 message = f"'@{mark}' is only for part, attribute and port definition classes and takes no arguments ('{node.name}')"
                 self.problem(d, node.name, message)
+            elif defined is not None:
+                self.check_decorator(d, node.name, defined)
         marks = [_decorator_name(d) for d in node.decorator_list]
         if "private" in marks and "public" in marks:
             message = f"'{node.name}' is marked both @private and @public: use one"
             self.problem(node, node.name, message)
         return kind
+
+    def check_decorator(
+        self, decorator: ast.expr, owner: str, defined: tuple[str, ...]
+    ) -> None:
+        """A decorator its place does not define would be lost: error (REQ-SRD-109, 111)."""
+        if written_name(decorator) not in defined:
+            shown = decorator_text(decorator)
+            message = f"the decorator '@{shown}' is not defined for '{owner}'"
+            self.problem(decorator, owner, message)
+
+    def check_keywords(self, node: ast.ClassDef) -> None:
+        """A class keyword would be lost: one error (REQ-SRD-110)."""
+        if node.keywords:
+            shown = ", ".join(source_name(k) for k in node.keywords)
+            message = f"unsupported class keyword of '{node.name}': {shown}"
+            self.problem(node, node.name, message)
 
     def part(self, node: ast.ClassDef) -> PartDef:
         for d in node.decorator_list:
@@ -581,6 +616,8 @@ class _Reader:
             if mark in ("private", "public"):
                 message = f"'@{mark}' is not for the nested part class '{node.name}': it is a part usage, no definition"
                 self.problem(d, node.name, message)
+            else:
+                self.check_decorator(d, node.name, ())
         return NestedPart(
             node.name, node.lineno, self.members(node), self.documentation(node)
         )
@@ -661,6 +698,8 @@ class _Reader:
         if isinstance(statement, ast.FunctionDef) and any(
             isinstance(d, ast.Name) and d.id == "port" for d in statement.decorator_list
         ):
+            for d in statement.decorator_list:
+                self.check_decorator(d, statement.name, ("port",))
             return self.signature_port(statement)
         if (
             isinstance(statement, ast.Pass)
