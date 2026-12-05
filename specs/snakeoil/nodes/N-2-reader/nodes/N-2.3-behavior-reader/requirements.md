@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
 | 2 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
+| 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118 |
 
 ## Requirements
 
@@ -167,3 +168,95 @@
 - Verified by: TC-SRD-058
 - Status: Approved
 - History: slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
+
+### REQ-SRD-112 – Class inside a state
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If the body of a state class holds a class, then the BehaviorReader shall report an error naming the state and the class at the line of the class.
+- Rationale: Verification of G-MVP (second), G-1: a state nested in a state was dropped. Composite states are not supported yet.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-117, TC-TRN-011
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-113 – Machine method without a transition mark
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a method of a state machine class has no `transition` decorator, then the BehaviorReader shall report an error naming the method at its line.
+- Rationale: Verification of G-MVP (second), G-1: a forgotten or mistyped `@transition` lost the transition. A method with an entry or exit decorator keeps the one error of REQ-SRD-058.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-118, TC-TRN-011
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-114 – State method without an action mark
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a method of a state class has neither an `on_entry` nor an `on_exit` decorator, then the BehaviorReader shall report an error naming the method at its line.
+- Rationale: Verification of G-MVP (second), G-1: the action was lost. This includes a method marked `@transition` inside a state.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-119
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-115 – Other statement in a machine body
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a machine class body holds a statement other than its subject, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming the machine and the statement.
+- Rationale: Verification of G-MVP (second), G-1: attributes, assignments, imports and compound statements were dropped. Strings keep REQ-SRD-080 and REQ-SRD-089. The error is at the line of the statement.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-120
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-116 – Other statement in a state body
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a state class body holds a statement other than `initial = True` or `False`, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement.
+- Rationale: Verification of G-MVP (second), G-1: `foo = 3`, `inital = True` and `initial = 1` were dropped. `initial` may carry an annotation. A class is reported by REQ-SRD-112. The error is at the line of the statement.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-121
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-117 – Decorator on a machine or state class
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line.
+- Rationale: Verification of G-MVP (second), G-1: it was ignored. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-122
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-SRD-118 – Extra decorator on a machine or state method
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line.
+- Rationale: Verification of G-MVP (second), G-1: it was ignored. Defined: a transition method `transition` and `staticmethod`; an entry or exit method `on_entry`, `on_exit` and `staticmethod` (D-10). A method without its mark has the one error of REQ-SRD-113 or REQ-SRD-114; the cases of REQ-SRD-058 stay as they are.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-123
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+

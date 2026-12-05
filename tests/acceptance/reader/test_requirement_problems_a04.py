@@ -48,10 +48,10 @@ def test_tc_rqr_017_repeated_or_empty_id_is_an_error() -> None:
 def test_tc_rqr_018_requirement_without_constraint_gives_a_warning() -> None:
     """TC-RQR-018: a requirement without constraint gives a warning, the requirement stays.
 
-    Example: class `C` at line 22 with a misspelled `constrant`.
+    Example: class `C` at line 22 with a subject and nothing else.
     """
-    # Given a requirement class with a misspelled constraint
-    body = '@requirement(id="R1")\nclass C:\n    subject = T\n    constrant = lambda t: t.target > 0\n'
+    # Given a requirement class without a constraint
+    body = '@requirement(id="R1")\nclass C:\n    subject = T\n'
 
     # When it is read
     model, diagnostics = read(body)

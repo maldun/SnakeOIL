@@ -10,6 +10,7 @@
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
 | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
+| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033 |
 
 ## Requirements
 
@@ -238,14 +239,14 @@
 - Level: low   Subject: RequirementReader
 - Group: Problems
 - Text: If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line.
-- Rationale: Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.
+- Rationale: Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. A-24 (owner decision 2026-12-05) replaces this for the misspelled line itself: it is also an error (REQ-RQR-030); a requirement class without any constraint still gets only this warning. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-018
 - Status: Draft
-- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19
+- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error)
 
 ### REQ-RQR-019 – One constraint only
 - Level: low   Subject: RequirementReader
@@ -381,14 +382,66 @@
 - Level: low   Subject: RequirementReader
 - Group: Problems
 - Text: If a class has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming the class, with the two accepted forms, and shall not read the class.
-- Rationale: Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Other decorators (for example `@dataclass`) and plain classes are left alone. Example: `@sn.requirement(id="R1")` on class `X` gives an error at the class line.
+- Rationale: Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Replaced since: any other decorator on a requirement class is an error (REQ-RQR-031, A-24, owner decision 2026-12-05; before, `@dataclass` was left alone), and a class without a base and without requirement decorator is an error (REQ-SRD-108, A-22). Example: `@sn.requirement(id="R1")` on class `X` gives an error at the class line.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-029
 - Status: Draft
-- History: A-09, 2026-11-19
+- History: A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone)
+
+### REQ-RQR-030 – Other member in a requirement class
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement.
+- Rationale: Verification of G-MVP (second), G-1: a second condition under another name (`def upper`, `constraint2 = ...`), other assignments and nested classes were dropped. An annotated `constraint: T = ...` is not read and is such a statement. The error is at the line of the statement; where another requirement already reports the statement (subject forms, nested requirement class), that stays the one error.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-032, TC-TRN-011
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-RQR-031 – Extra decorator on a requirement class
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line.
+- Rationale: Verification of G-MVP (second), G-1: `@final` was ignored. Where a requirement already reports the decorator (REQ-RQR-029, a second requirement decorator, a visibility mark), that stays the one error.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-033
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-RQR-032 – Class keyword on a requirement class
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a requirement class has a class keyword, then the RequirementReader shall report an error naming the class and the keyword at the line of the class.
+- Rationale: Verification of G-MVP (second), G-1: the keyword was ignored.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-034
+- Status: Draft
+- History: A-24 proposed 2026-12-05
+
+### REQ-RQR-033 – Late string in a requirement class
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a string statement is not the first statement of a requirement class body, then the RequirementReader shall report a warning with its line that the string is ignored.
+- Rationale: Added while drafting A-24: such a string is dropped without a message today. A warning, not an error, as for every other late string (REQ-SRD-089).
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-035
+- Status: Draft
+- History: A-24 proposed 2026-12-05
 
 ## Assumptions
 
@@ -426,3 +479,7 @@ none
 | REQ-RQR-027 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-027 | Draft |
 | REQ-RQR-028 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-028 | Draft |
 | REQ-RQR-029 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-029 | Draft |
+| REQ-RQR-030 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-032, TC-TRN-011 | Draft |
+| REQ-RQR-031 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-033 | Draft |
+| REQ-RQR-032 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-034 | Draft |
+| REQ-RQR-033 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-035 | Draft |

@@ -2401,14 +2401,14 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
         //| | 10 | Smoke | – | TR-SL2-007 |
         //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
-        //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001 |
+        //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -4130,7 +4130,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A23-005:Applies to:TC-SYN-001' from 'TR-A23-005' to 'TC-SYN-001';
         dependency 'TR-A23-005:Applies to:TC-SYN-002' from 'TR-A23-005' to 'TC-SYN-002';
@@ -4190,6 +4189,81 @@ package Spec_snakeoil {
         dependency 'TR-A23-005:Applies to:TC-INT-014' from 'TR-A23-005' to 'TC-INT-014';
         dependency 'TR-A23-005:Applies to:TC-INT-015' from 'TR-A23-005' to 'TC-INT-015';
         dependency 'TR-A23-005:Requirement:REQ-REP-002' from 'TR-A23-005' to 'REQ-REP-002';
+        requirement def <'TR-A24-001'> TrA24001 {
+            doc /* The checks of A-24 shall run without network and without a container engine, build their models from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "A-24 isolation credibility";
+            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-TRN-011";
+            attribute 'Requirement' = "REQ-SRD-109";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A24-001:Applies to:TC-SRD-114' from 'TR-A24-001' to 'TC-SRD-114';
+        dependency 'TR-A24-001:Applies to:TC-SRD-115' from 'TR-A24-001' to 'TC-SRD-115';
+        dependency 'TR-A24-001:Applies to:TC-SRD-116' from 'TR-A24-001' to 'TC-SRD-116';
+        dependency 'TR-A24-001:Applies to:TC-SRD-117' from 'TR-A24-001' to 'TC-SRD-117';
+        dependency 'TR-A24-001:Applies to:TC-SRD-118' from 'TR-A24-001' to 'TC-SRD-118';
+        dependency 'TR-A24-001:Applies to:TC-SRD-119' from 'TR-A24-001' to 'TC-SRD-119';
+        dependency 'TR-A24-001:Applies to:TC-SRD-120' from 'TR-A24-001' to 'TC-SRD-120';
+        dependency 'TR-A24-001:Applies to:TC-SRD-121' from 'TR-A24-001' to 'TC-SRD-121';
+        dependency 'TR-A24-001:Applies to:TC-SRD-122' from 'TR-A24-001' to 'TC-SRD-122';
+        dependency 'TR-A24-001:Applies to:TC-SRD-123' from 'TR-A24-001' to 'TC-SRD-123';
+        dependency 'TR-A24-001:Applies to:TC-RQR-032' from 'TR-A24-001' to 'TC-RQR-032';
+        dependency 'TR-A24-001:Applies to:TC-RQR-033' from 'TR-A24-001' to 'TC-RQR-033';
+        dependency 'TR-A24-001:Applies to:TC-RQR-034' from 'TR-A24-001' to 'TC-RQR-034';
+        dependency 'TR-A24-001:Applies to:TC-RQR-035' from 'TR-A24-001' to 'TC-RQR-035';
+        dependency 'TR-A24-001:Applies to:TC-TRN-011' from 'TR-A24-001' to 'TC-TRN-011';
+        dependency 'TR-A24-001:Requirement:REQ-SRD-109' from 'TR-A24-001' to 'REQ-SRD-109';
+        requirement def <'TR-A24-002'> TrA24002 {
+            doc /* Each check shall compare the complete list of problems, by kind and line, with the expected one, and look for the named elements in the message, not for its wording. */
+            attribute '@Title' = "A-24 known answers";
+            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-TRN-011";
+            attribute 'Requirement' = "REQ-SRD-109";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that only finds one expected problem would pass with a second, misleading one.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A24-002:Applies to:TC-SRD-114' from 'TR-A24-002' to 'TC-SRD-114';
+        dependency 'TR-A24-002:Applies to:TC-SRD-115' from 'TR-A24-002' to 'TC-SRD-115';
+        dependency 'TR-A24-002:Applies to:TC-SRD-116' from 'TR-A24-002' to 'TC-SRD-116';
+        dependency 'TR-A24-002:Applies to:TC-SRD-117' from 'TR-A24-002' to 'TC-SRD-117';
+        dependency 'TR-A24-002:Applies to:TC-SRD-118' from 'TR-A24-002' to 'TC-SRD-118';
+        dependency 'TR-A24-002:Applies to:TC-SRD-119' from 'TR-A24-002' to 'TC-SRD-119';
+        dependency 'TR-A24-002:Applies to:TC-SRD-120' from 'TR-A24-002' to 'TC-SRD-120';
+        dependency 'TR-A24-002:Applies to:TC-SRD-121' from 'TR-A24-002' to 'TC-SRD-121';
+        dependency 'TR-A24-002:Applies to:TC-SRD-122' from 'TR-A24-002' to 'TC-SRD-122';
+        dependency 'TR-A24-002:Applies to:TC-SRD-123' from 'TR-A24-002' to 'TC-SRD-123';
+        dependency 'TR-A24-002:Applies to:TC-RQR-032' from 'TR-A24-002' to 'TC-RQR-032';
+        dependency 'TR-A24-002:Applies to:TC-RQR-033' from 'TR-A24-002' to 'TC-RQR-033';
+        dependency 'TR-A24-002:Applies to:TC-RQR-034' from 'TR-A24-002' to 'TC-RQR-034';
+        dependency 'TR-A24-002:Applies to:TC-RQR-035' from 'TR-A24-002' to 'TC-RQR-035';
+        dependency 'TR-A24-002:Applies to:TC-TRN-011' from 'TR-A24-002' to 'TC-TRN-011';
+        dependency 'TR-A24-002:Requirement:REQ-SRD-109' from 'TR-A24-002' to 'REQ-SRD-109';
+        requirement def <'TR-A24-003'> TrA24003 {
+            doc /* Stage 3 of stages.yaml, which the merge requires, shall run every check marked large under tests/acceptance. */
+            attribute '@Title' = "Large acceptance checks in the stages";
+            attribute 'Applies to' = "TC-REF-004, TC-REF-010";
+            attribute 'Requirement' = "REQ-REF-010";
+            attribute 'Group' = "Reference data";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-2: no stage ran them, so the evidence for the OMG examples came only from runs by hand.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A24-003:Applies to:TC-REF-004' from 'TR-A24-003' to 'TC-REF-004';
+        dependency 'TR-A24-003:Applies to:TC-REF-010' from 'TR-A24-003' to 'TC-REF-010';
+        dependency 'TR-A24-003:Requirement:REQ-REF-010' from 'TR-A24-003' to 'REQ-REF-010';
     }
     // file: test-spec.md
     package test_spec {
@@ -7452,10 +7526,10 @@ package Spec_snakeoil {
             attribute 'c1' = "TC-REF-004";
             attribute 'c2' = "REQ-REF-004";
             attribute 'c3' = "large";
-            attribute 'c4' = "4";
+            attribute 'c4' = "3";
             attribute 'c5' = "the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example";
             attribute 'c6' = "ACCEPTED";
-            attribute 'c7' = "verdict (stage 4)";
+            attribute 'c7' = "verdict (stage 3)";
         }
         verification def <'TC-LIB-034'> TcLib034 {
             // style: row
@@ -7642,10 +7716,160 @@ package Spec_snakeoil {
             attribute 'c1' = "TC-REF-010";
             attribute 'c2' = "REQ-REF-010";
             attribute 'c3' = "large";
-            attribute 'c4' = "4";
+            attribute 'c4' = "3";
             attribute 'c5' = "the eight ports from third_party/ (skipped if not fetched)";
             attribute 'c6' = "each ACCEPTED with the declarations of the example; strict mypy and ruff without findings";
-            attribute 'c7' = "verdict (stage 4)";
+            attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'TC-SRD-114'> TcSrd114 {
+            // style: row
+            attribute 'c1' = "TC-SRD-114";
+            attribute 'c2' = "REQ-SRD-109";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
+            attribute 'c6' = "for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-115'> TcSrd115 {
+            // style: row
+            attribute 'c1' = "TC-SRD-115";
+            attribute 'c2' = "REQ-SRD-110";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action";
+            attribute 'c6' = "one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-116'> TcSrd116 {
+            // style: row
+            attribute 'c1' = "TC-SRD-116";
+            attribute 'c2' = "REQ-SRD-111";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a port method marked `@final` and `@port`";
+            attribute 'c6' = "one error at the line of `@final` naming the method and `final`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-117'> TcSrd117 {
+            // style: row
+            attribute 'c1' = "TC-SRD-117";
+            attribute 'c2' = "REQ-SRD-112";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a state `On` holding `class Dim(State)` and `class Note`";
+            attribute 'c6' = "two errors, one at each class, naming `On` and the class";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-118'> TcSrd118 {
+            // style: row
+            attribute 'c1' = "TC-SRD-118";
+            attribute 'c2' = "REQ-SRD-113";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "machine methods: `switch_on` marked only `@staticmethod`, `go` marked `@transiton(Off, On)`, `wait` async and unmarked";
+            attribute 'c6' = "one error each at the line of the method, naming it";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-119'> TcSrd119 {
+            // style: row
+            attribute 'c1' = "TC-SRD-119";
+            attribute 'c2' = "REQ-SRD-114";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "state methods: `plain` marked only `@staticmethod`, `enter` marked `@on_entrty`, `move` marked `@transition(Off, On)`";
+            attribute 'c6' = "one error each at the line of the method, naming it";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-120'> TcSrd120 {
+            // style: row
+            attribute 'c1' = "TC-SRD-120";
+            attribute 'c2' = "REQ-SRD-115";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a machine body with `count: int = 1`, `foo = 3`, `import os`, `if True: pass`; counter case: a machine with docstring, subject, `pass`, `...` and a late string";
+            attribute 'c6' = "four errors at the lines of the statements, naming the machine and the statement; the counter case has one warning (the string) and no error";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-121'> TcSrd121 {
+            // style: row
+            attribute 'c1' = "TC-SRD-121";
+            attribute 'c2' = "REQ-SRD-116";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a state body with `foo = 3`, `inital = True`, `initial = 1`, `import os`; counter case: states with `initial: bool = True`, `initial = False`, `pass`, `...`";
+            attribute 'c6' = "four errors at the lines of the statements, naming the state and the statement; no problem for the counter case";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-122'> TcSrd122 {
+            // style: row
+            attribute 'c1' = "TC-SRD-122";
+            attribute 'c2' = "REQ-SRD-117";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a machine marked `@final` and a state marked `@final`";
+            attribute 'c6' = "one error at each decorator line, naming the class and `final`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-123'> TcSrd123 {
+            // style: row
+            attribute 'c1' = "TC-SRD-123";
+            attribute 'c2' = "REQ-SRD-118";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod`";
+            attribute 'c6' = "one error at each extra decorator, naming method and decorator; no problem for the counter case";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-032'> TcRqr032 {
+            // style: row
+            attribute 'c1' = "TC-RQR-032";
+            attribute 'c2' = "REQ-RQR-030";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
+            attribute 'c6' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-033'> TcRqr033 {
+            // style: row
+            attribute 'c1' = "TC-RQR-033";
+            attribute 'c2' = "REQ-RQR-031";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone";
+            attribute 'c6' = "one error at the line of `@final` naming class and `final`; no error for the counter case";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-034'> TcRqr034 {
+            // style: row
+            attribute 'c1' = "TC-RQR-034";
+            attribute 'c2' = "REQ-RQR-032";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement class with `metaclass=type`";
+            attribute 'c6' = "one error at the line of the class naming it and `metaclass`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-035'> TcRqr035 {
+            // style: row
+            attribute 'c1' = "TC-RQR-035";
+            attribute 'c2' = "REQ-RQR-033";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a requirement class with a string after its constraint";
+            attribute 'c6' = "one warning at the line of the string and no error";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-011'> TcTrn011 {
+            // style: row
+            attribute 'c1' = "TC-TRN-011";
+            attribute 'c2' = "REQ-SRD-112, REQ-SRD-113, REQ-RQR-030";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`";
+            attribute 'c6' = "exit code 1, nothing written, one error for each of the three with file and line";
+            attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-WRT-011'> TcWrt011 {
             // style: row
@@ -9361,7 +9585,7 @@ package Spec_snakeoil {
         verification def <'TC-RQR-018#scenario'> TcRqr018Scenario {
             attribute '@Title' = "A requirement without constraint gives a warning";
             attribute 'Verifies' = "REQ-RQR-018";
-            attribute 'Given' = "a requirement class `T` at line 12 with a misspelled `constrant` and no other constraint";
+            attribute 'Given' = "a requirement class `T` at line 12 with a subject and no constraint";
             attribute 'When' = "it is read and translated";
             attribute 'Then' = "a warning names `T` at line 12, the requirement is in the model with no constraint, and the exit code is 0";
             // derived
@@ -12237,9 +12461,144 @@ package Spec_snakeoil {
             attribute 'When' = "it is written (stage 1) and the text is checked by the real pilot (stage 3)";
             attribute 'Then' = "the text equals the expected file of the Snake model";
             attribute 'And' = "the pilot accepts it";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'IF-007'; verify requirement : 'IF-008'; verify requirement : 'REQ-WRT-003'; }
+        }
+        verification def <'TC-SRD-114#scenario'> TcSrd114Scenario {
+            attribute '@Title' = "Decorator a class kind does not have is an error";
+            attribute 'Verifies' = "REQ-SRD-109";
+            attribute 'Given' = "`@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases";
+            // derived
+            objective { verify requirement : 'REQ-SRD-109'; }
+        }
+        verification def <'TC-SRD-115#scenario'> TcSrd115Scenario {
+            attribute '@Title' = "A class keyword is an error";
+            attribute 'Verifies' = "REQ-SRD-110";
+            attribute 'Given' = "`metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too";
+            // derived
+            objective { verify requirement : 'REQ-SRD-110'; }
+        }
+        verification def <'TC-SRD-116#scenario'> TcSrd116Scenario {
+            attribute '@Title' = "An extra decorator on a port method is an error";
+            attribute 'Verifies' = "REQ-SRD-111";
+            attribute 'Given' = "a port method marked `@final` and `@port`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at the line of `@final` naming the method and `final`";
+            // derived
+            objective { verify requirement : 'REQ-SRD-111'; }
+        }
+        verification def <'TC-SRD-117#scenario'> TcSrd117Scenario {
+            attribute '@Title' = "A class inside a state is an error";
+            attribute 'Verifies' = "REQ-SRD-112";
+            attribute 'Given' = "a state `On` holding `class Dim(State)` and `class Note`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "two errors, one at each class, naming `On` and the class";
+            // derived
+            objective { verify requirement : 'REQ-SRD-112'; }
+        }
+        verification def <'TC-SRD-118#scenario'> TcSrd118Scenario {
+            attribute '@Title' = "A machine method without a transition mark is an error";
+            attribute 'Verifies' = "REQ-SRD-113";
+            attribute 'Given' = "machine methods: `switch_on` marked only `@staticmethod`, `go` marked `@transiton(Off, On)`, `wait` async and unmarked";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each at the line of the method, naming it";
+            // derived
+            objective { verify requirement : 'REQ-SRD-113'; }
+        }
+        verification def <'TC-SRD-119#scenario'> TcSrd119Scenario {
+            attribute '@Title' = "A state method without an action mark is an error";
+            attribute 'Verifies' = "REQ-SRD-114";
+            attribute 'Given' = "state methods: `plain` marked only `@staticmethod`, `enter` marked `@on_entrty`, `move` marked `@transition(Off, On)`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each at the line of the method, naming it";
+            // derived
+            objective { verify requirement : 'REQ-SRD-114'; }
+        }
+        verification def <'TC-SRD-120#scenario'> TcSrd120Scenario {
+            attribute '@Title' = "Another statement in a machine body is an error";
+            attribute 'Verifies' = "REQ-SRD-115";
+            attribute 'Given' = "a machine body with `count: int = 1`, `foo = 3`, `import os`, `if True: pass`; counter case: a machine with docstring, subject, `pass`, `...` and a late string";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "four errors at the lines of the statements, naming the machine and the statement; the counter case has one warning (the string) and no error";
+            // derived
+            objective { verify requirement : 'REQ-SRD-115'; }
+        }
+        verification def <'TC-SRD-121#scenario'> TcSrd121Scenario {
+            attribute '@Title' = "Another statement in a state body is an error";
+            attribute 'Verifies' = "REQ-SRD-116";
+            attribute 'Given' = "a state body with `foo = 3`, `inital = True`, `initial = 1`, `import os`; counter case: states with `initial: bool = True`, `initial = False`, `pass`, `...`";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "four errors at the lines of the statements, naming the state and the statement; no problem for the counter case";
+            // derived
+            objective { verify requirement : 'REQ-SRD-116'; }
+        }
+        verification def <'TC-SRD-122#scenario'> TcSrd122Scenario {
+            attribute '@Title' = "A decorator on a machine or state class is an error";
+            attribute 'Verifies' = "REQ-SRD-117";
+            attribute 'Given' = "a machine marked `@final` and a state marked `@final`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at each decorator line, naming the class and `final`";
+            // derived
+            objective { verify requirement : 'REQ-SRD-117'; }
+        }
+        verification def <'TC-SRD-123#scenario'> TcSrd123Scenario {
+            attribute '@Title' = "An extra decorator on a machine or state method is an error";
+            attribute 'Verifies' = "REQ-SRD-118";
+            attribute 'Given' = "a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod`";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "one error at each extra decorator, naming method and decorator; no problem for the counter case";
+            // derived
+            objective { verify requirement : 'REQ-SRD-118'; }
+        }
+        verification def <'TC-RQR-032#scenario'> TcRqr032Scenario {
+            attribute '@Title' = "Another member in a requirement class is an error";
+            attribute 'Verifies' = "REQ-RQR-030";
+            attribute 'Given' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
+            attribute 'When' = "the structure and the requirements are read";
+            attribute 'Then' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
+            // derived
+            objective { verify requirement : 'REQ-RQR-030'; }
+        }
+        verification def <'TC-RQR-033#scenario'> TcRqr033Scenario {
+            attribute '@Title' = "An extra decorator on a requirement class is an error";
+            attribute 'Verifies' = "REQ-RQR-031";
+            attribute 'Given' = "a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "one error at the line of `@final` naming class and `final`; no error for the counter case";
+            // derived
+            objective { verify requirement : 'REQ-RQR-031'; }
+        }
+        verification def <'TC-RQR-034#scenario'> TcRqr034Scenario {
+            attribute '@Title' = "A class keyword on a requirement class is an error";
+            attribute 'Verifies' = "REQ-RQR-032";
+            attribute 'Given' = "a requirement class with `metaclass=type`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error at the line of the class naming it and `metaclass`";
+            // derived
+            objective { verify requirement : 'REQ-RQR-032'; }
+        }
+        verification def <'TC-RQR-035#scenario'> TcRqr035Scenario {
+            attribute '@Title' = "A late string in a requirement class is a warning";
+            attribute 'Verifies' = "REQ-RQR-033";
+            attribute 'Given' = "a requirement class with a string after its constraint";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one warning at the line of the string and no error";
+            // derived
+            objective { verify requirement : 'REQ-RQR-033'; }
+        }
+        verification def <'TC-TRN-011#scenario'> TcTrn011Scenario {
+            attribute '@Title' = "Lost constructs stop the translation";
+            attribute 'Verifies' = "REQ-SRD-112, REQ-SRD-113, REQ-RQR-030";
+            attribute 'Given' = "a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`";
+            attribute 'When' = "it is translated with -o";
+            attribute 'Then' = "exit code 1, nothing written, one error for each of the three with file and line";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SRD-112'; verify requirement : 'REQ-SRD-113'; verify requirement : 'REQ-RQR-030'; }
         }
     }
     // file: top-level-spec.md

@@ -386,3 +386,20 @@ Approved by: maldun, 2026-11-2
 - Approved by: maldun, 2026-12-05 (review in chat, installation)
 - Committed by maldun (`c85744b`).
 - Status lines 2026-12-05: REQ-SRD-047 to 058 and REQ-SWR-030 to 036 approved by maldun in Emacs (a typo made there in the Subject line of REQ-SRD-047 was put back by the agent). IF-001 to 008, REQ-STR-002 and REQ-SWR-029 approved by maldun, executed by agent at their request. TR-A23-001 to 005 (protected file) approved by maldun in Emacs.
+
+
+## Amendment A-24 (proposed 2026-12-05): constructs dropped without a message, large acceptance checks
+- From `verification-report-g-mvp-2.md`: G-1 (unsupported constructs in state machines, requirement classes and on decorators and class keywords were dropped without a message) and G-2 (no stage runs the large checks under `tests/acceptance`). Decision of maldun 2026-12-05 (in chat): all cases of G-1 are errors, also harmless decorators such as `@final`.
+- Dividing rule (agreed by maldun 2026-12-05, in chat): what was lost without a message becomes an error; cases with an earlier decision for a warning stay warnings (REQ-SRD-027, REQ-SRD-089, REQ-SRD-106).
+- Replaces (agreed by maldun 2026-12-05, in chat):
+  - REQ-RQR-018, decision of 2026-11-19 (a misspelled `constrant` gives a warning): the misspelled line is now also an error (REQ-RQR-030). A class without any constraint still gets only the warning, so prose-only requirements stay possible. Requirement text unchanged.
+  - REQ-RQR-029, rationale of 2026-11-19 ("other decorators, for example `@dataclass`, and plain classes are left alone"): other decorators on a requirement class are errors (REQ-RQR-031); plain classes were already replaced by REQ-SRD-108 (A-22). Requirement text unchanged.
+- Requirements (Draft): new REQ-SRD-109 to 111 (N-2.1), REQ-SRD-112 to 118 (N-2.3), REQ-RQR-030 to 033 (N-2.2; 033, a warning for a late string in a requirement class, is the agent's addition); rationales of REQ-RQR-018 and 029. No Status line changed.
+- `architecture.sysml`: `satisfy` links; mirrors regenerated.
+- Scenarios: TC-SRD-114 to 123, TC-RQR-032 to 035, TC-TRN-011; TC-RQR-018 uses a class without constraint (the misspelled case moved to TC-RQR-032); TC-REF-004 and TC-REF-010 are stage 3.
+- Changes of approved checks (to review): TC-RQR-018 only (`staging/a24/patch_tc_rqr_018.py`, prints the diff).
+- Staged by the agent in `specs/snakeoil/staging/a24/`: four new test files, the patch, `test-requirements-a24.md` (TR-A24-001 to 003), `stages.yaml` (step `accept-pilot`, stage 3), `install-a24.sh`. Tests written directly by the agent, not delegated to the local model. A copy of the TC-RQR-018 test file into the staging folder was denied by the permission check, so the change is carried as the patch.
+- Drafted by the session that did the second verification of G-MVP: the verification of A-24 needs another fresh session.
+- Checked on a scratch copy with the script run (a second run changes nothing, seen on an earlier copy): fast 41 failed, 781 passed; large 50 passed. With a throwaway implementation there: fast 822 passed, large 50 passed (real pilot, ports present). The throwaway showed that a class without a base must keep its one error (REQ-SRD-108); the rationales of REQ-SRD-109 and 110 say so.
+- Not in A-24: verification findings F-5 to F-7, F-9 to F-12, F-14 to F-18, G-3 to G-5; `tests/unit/test_runner_concurrency.py` (large) is still in no stage.
+- Waits for: review and approval of maldun, then the installation by maldun (`bash specs/snakeoil/staging/a24/install-a24.sh`, commit, tag `plan-baseline-a24`). Then the implementation task.

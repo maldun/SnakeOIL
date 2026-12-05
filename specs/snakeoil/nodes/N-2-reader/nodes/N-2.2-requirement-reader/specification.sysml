@@ -28,6 +28,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
         //| | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
         //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
+        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033 |
         //|
         //| ## Requirements
         //|
@@ -346,14 +347,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.";
+            attribute 'Rationale' = "Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. A-24 (owner decision 2026-12-05) replaces this for the misspelled line itself: it is also an error (REQ-RQR-030); a requirement class without any constraint still gets only this warning. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.";
             attribute 'Parent' = "REQ-RDR-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-018";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19";
+            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error)";
         }
         dependency 'REQ-RQR-018:Parent:REQ-RDR-009' from 'REQ-RQR-018' to 'REQ-RDR-009';
         dependency 'REQ-RQR-018:Verified by:TC-RQR-018' from 'REQ-RQR-018' to 'TC-RQR-018';
@@ -545,17 +546,90 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Other decorators (for example `@dataclass`) and plain classes are left alone. Example: `@sn.requirement(id=\"R1\")` on class `X` gives an error at the class line.";
+            attribute 'Rationale' = "Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Replaced since: any other decorator on a requirement class is an error (REQ-RQR-031, A-24, owner decision 2026-12-05; before, `@dataclass` was left alone), and a class without a base and without requirement decorator is an error (REQ-SRD-108, A-22). Example: `@sn.requirement(id=\"R1\")` on class `X` gives an error at the class line.";
             attribute 'Parent' = "REQ-RDR-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-029";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-09, 2026-11-19";
+            attribute 'History' = "A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone)";
         }
         dependency 'REQ-RQR-029:Parent:REQ-RDR-009' from 'REQ-RQR-029' to 'REQ-RDR-009';
         dependency 'REQ-RQR-029:Verified by:TC-RQR-029' from 'REQ-RQR-029' to 'TC-RQR-029';
+        requirement def <'REQ-RQR-030'> ReqRqr030 {
+            doc /* If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. */
+            attribute '@Title' = "Other member in a requirement class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: a second condition under another name (`def upper`, `constraint2 = ...`), other assignments and nested classes were dropped. An annotated `constraint: T = ...` is not read and is such a statement. The error is at the line of the statement; where another requirement already reports the statement (subject forms, nested requirement class), that stays the one error.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-032, TC-TRN-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-RQR-030:Parent:REQ-RDR-006' from 'REQ-RQR-030' to 'REQ-RDR-006';
+        dependency 'REQ-RQR-030:Verified by:TC-RQR-032' from 'REQ-RQR-030' to 'TC-RQR-032';
+        dependency 'REQ-RQR-030:Verified by:TC-TRN-011' from 'REQ-RQR-030' to 'TC-TRN-011';
+        requirement def <'REQ-RQR-031'> ReqRqr031 {
+            doc /* If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. */
+            attribute '@Title' = "Extra decorator on a requirement class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: `@final` was ignored. Where a requirement already reports the decorator (REQ-RQR-029, a second requirement decorator, a visibility mark), that stays the one error.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-033";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-RQR-031:Parent:REQ-RDR-006' from 'REQ-RQR-031' to 'REQ-RDR-006';
+        dependency 'REQ-RQR-031:Verified by:TC-RQR-033' from 'REQ-RQR-031' to 'TC-RQR-033';
+        requirement def <'REQ-RQR-032'> ReqRqr032 {
+            doc /* If a requirement class has a class keyword, then the RequirementReader shall report an error naming the class and the keyword at the line of the class. */
+            attribute '@Title' = "Class keyword on a requirement class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: the keyword was ignored.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-034";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-RQR-032:Parent:REQ-RDR-006' from 'REQ-RQR-032' to 'REQ-RDR-006';
+        dependency 'REQ-RQR-032:Verified by:TC-RQR-034' from 'REQ-RQR-032' to 'TC-RQR-034';
+        requirement def <'REQ-RQR-033'> ReqRqr033 {
+            doc /* If a string statement is not the first statement of a requirement class body, then the RequirementReader shall report a warning with its line that the string is ignored. */
+            attribute '@Title' = "Late string in a requirement class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Added while drafting A-24: such a string is dropped without a message today. A warning, not an error, as for every other late string (REQ-SRD-089).";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-035";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-RQR-033:Parent:REQ-RDR-009' from 'REQ-RQR-033' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-033:Verified by:TC-RQR-035' from 'REQ-RQR-033' to 'TC-RQR-035';
         //| ## Assumptions
         //|
         //| none
@@ -592,5 +666,9 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-027 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-027 | Draft |
         //| | REQ-RQR-028 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-028 | Draft |
         //| | REQ-RQR-029 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-029 | Draft |
+        //| | REQ-RQR-030 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-032, TC-TRN-011 | Draft |
+        //| | REQ-RQR-031 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-033 | Draft |
+        //| | REQ-RQR-032 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-034 | Draft |
+        //| | REQ-RQR-033 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-035 | Draft |
     }
 }

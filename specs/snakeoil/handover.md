@@ -1,14 +1,37 @@
 # Handover: SnakeOIL
 
-## Update 2026-12-05: amendment A-23 installed
+## Start here (2026-12-05, after amendment A-23)
 
-Integration tests, contract suites and the missing checks of the G-MVP verification (F-3, F-4, F-13, F-15) are specified, reviewed by maldun and staged; see the A-23 entry of `implementation-log.md`. Installed by maldun, all checks green, TR-A23-001 to 005 logged. Next: commit and tag `plan-baseline-a23`, set the Status lines, verify G-MVP again. Open from the report: F-5 to F-12, F-14, F-16 to F-18. The moved state machine requirements are `Draft` now.
+**State.** Branch `goal/mvp`, HEAD `8a980e1`, tags up to `plan-baseline-a23`. Not committed: the commit-phase drafts of the ninth session (`CHANGELOG.md`, `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md`) and this handover. Nothing merged, tagged for release or pushed.
+
+**Since the verification of G-MVP** (`verification-report-g-mvp.md`, verdict proposal *Not verified*, five blockers; it verified `379fc95`):
+
+| Finding | State |
+|---|---|
+| F-1 classes without a base dropped | fixed (A-22, T-49) |
+| F-2 OMG examples not shown | ports and pilot check added (A-22, TC-REF-010), deviations D-15, D-16; confirmation by a SysML reader still open |
+| F-3 29 requirements without check, F-4 integration missing | checks, stand-ins, contract suites and TC-INT-001 to 015 added (A-23) |
+| F-8 ruff findings in the examples | examples fixed (T-49); how `.pyio` files are style-checked is not documented (open) |
+| F-13, F-15 | protected checks and architecture links added (A-23) |
+| F-5 to F-7, F-9 to F-12, F-14, F-16 to F-18 | open |
+
+**Evidence** (agent's own runs, not verification): on the installed A-23 tree 771 fast and 50 large checks pass (real pilot, nine ports present); after the status commits 771 fast pass, large not re-run (only status lines, history notes, mirrors and the log changed). Ruff and strict mypy clean, `trace_check` 0 errors (31 warnings), `decomp_check --require-files` 0 errors (10 warnings), `sysml_check` 0 errors (run before installation), `goal_check` 121 errors.
+
+**A-23 in short** (details: `implementation-log.md`). State machine requirements moved to the new nodes N-2.3 (REQ-SRD-047 to 058) and N-3.3 (REQ-SWR-030 to 036), IDs unchanged; new IF-001, 003, 005, 007, 008; REQ-STR-002 reworded to "first import"; all A-23 items Approved. Limits: the new checks could not be red first (each was shown to fail against broken copies, TR-A23-004); an integration step cannot swap one reader or writer inside a running translation (TR-A23-003). Tests were written directly by the agent.
+
+**Next**
+1. Verify G-MVP again with a fresh agent that did not see the A-22 and A-23 sessions: write `verification-brief-g-mvp-2.md` (briefs of earlier slices are templates), it writes only its report. It should recompute rather than trust this handover, and look at the A-23 checks critically (written by the same agent as the amendment).
+2. Owner (maldun): F-5 retroactive amendment record; F-6 review and Status lines (259 of 423 requirement blocks and 25 of 64 test requirements are still Draft), PRT-18 and PRT-19, the truncated `Approved by: maldun, 2026-11-2`; F-7 goal records; F-9 CI; F-11 stray files (E12); F-17 back up `third_party/omg-ports/` (untracked, only on this machine); the open items of `decisions-needed.md`.
+3. Agent, Phase 2 or 3 after decisions: F-10 documents, F-12 `quality.md`, F-14 unspecified behaviour, F-16 release material.
+4. Before the merge: bring the commit-phase drafts up to date (their figures predate A-22 and A-23).
+
+**Rules:** the "Rules that bit us" list in the eighth session section below still holds; `tests/integration/**`, `decomposition.yaml` and `stages.yaml` are protected too.
 
 ## Update 2026-12-05 (ninth session): commit-phase drafts
 
 Drafted, nothing merged, tagged or pushed: `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `CHANGELOG.md`; stale slice 9 lines in `deployment/current-state.md` and `prototype/status.md` corrected. Checks at `379fc95` as below (also 657 passed in a clean worktree). Corrections to the list below, details in the merge request draft: `goal/mvp.core` is already contained in `goal/mvp` (nothing to merge there); `Draft` Status lines are not limited to slices 4 to 9; `goal_check` has 128 errors (GL4, GL5; the 15 "frozen, but changed" are only the added `Frozen:` line); VAL-001/VAL-002 of the goal files do not match `test-spec.md`; no report verifies G-MVP as a whole; there is no CI for `merge_gate.py`.
 
-## Start here (2026-12-01, end of the eighth session)
+## Eighth session state (2026-12-01)
 
 **State.** Branch `goal/mvp`, HEAD `16150fc`, working tree clean. Slices 1 to 9 are implemented and each verified independently (reports `specs/snakeoil/verification-report-slice*.md`, `-a20-a21.md`); the A-20/A-21 re-verification and the slice 9 verification found no blocker and all their findings are fixed (regression tests in `tests/unit/test_verification_findings_slice9.py` and `test_reverification_a20_a21.py`). Evidence: 657 fast and 21 large checks (real pilot, container engine) pass; `.venv/bin/ruff check src tests`, `.venv/bin/mypy src` clean; `trace_check.py` shows only the 30 older errors; `model_sync.py` clean. Requirements of slices 4 to 9 are all `Draft`.
 

@@ -334,7 +334,7 @@
 | TC-TRN-008 | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 | component | 1 | translate the three package originals | exit 0 and the golden texts of the scenario | exact (stage 1) |
 | TC-REF-008 | REQ-REF-008 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
-| TC-REF-004 | REQ-REF-004 | large | 4 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 4) |
+| TC-REF-004 | REQ-REF-004 | large | 3 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 3) |
 | TC-LIB-034 | REQ-LIB-034 | unit | 1 | `Requirement`, `Derivation`, `Original[R]`, `Derived[R]`, `usage`, `ref`, `satisfy` and `Part(sub=Part())` | each does nothing but return its input or an instance; `usage` and `ref` return their argument | exact (stage 1) |
 | TC-LIB-035 | REQ-LIB-035 | component | 1 | the shipped original `examples/corpus_derivation.pyio` copied to a .py file | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-RDR-016 | REQ-RDR-016 | component | 1 | `examples/corpus_derivation.pyio` read as a whole | three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem | exact (stage 1) |
@@ -353,7 +353,22 @@
 | TC-SRD-112 | REQ-SRD-107 | unit | 1 | a requirement class, a part class and a usage with the names of earlier elements | one error naming the name and the first line for each | exact (stage 1) |
 | TC-SRD-113 | REQ-SRD-108 | unit | 1 | seven classes without a base; two requirement classes and a class inside a function | one error naming the class at its line for each; no error for the other three | exact (stage 1) |
 | TC-TRN-010 | REQ-SRD-108 | component | 1 | a model whose class has no base, translated with -o | exit code 1, nothing written, file, line and class named | exact (stage 1) |
-| TC-REF-010 | REQ-REF-010 | large | 4 | the eight ports from third_party/ (skipped if not fetched) | each ACCEPTED with the declarations of the example; strict mypy and ruff without findings | verdict (stage 4) |
+| TC-REF-010 | REQ-REF-010 | large | 3 | the eight ports from third_party/ (skipped if not fetched) | each ACCEPTED with the declarations of the example; strict mypy and ruff without findings | verdict (stage 3) |
+| TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
+| TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
+| TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
+| TC-SRD-117 | REQ-SRD-112 | unit | 1 | a state `On` holding `class Dim(State)` and `class Note` | two errors, one at each class, naming `On` and the class | exact (stage 1) |
+| TC-SRD-118 | REQ-SRD-113 | unit | 1 | machine methods: `switch_on` marked only `@staticmethod`, `go` marked `@transiton(Off, On)`, `wait` async and unmarked | one error each at the line of the method, naming it | exact (stage 1) |
+| TC-SRD-119 | REQ-SRD-114 | unit | 1 | state methods: `plain` marked only `@staticmethod`, `enter` marked `@on_entrty`, `move` marked `@transition(Off, On)` | one error each at the line of the method, naming it | exact (stage 1) |
+| TC-SRD-120 | REQ-SRD-115 | unit | 1 | a machine body with `count: int = 1`, `foo = 3`, `import os`, `if True: pass`; counter case: a machine with docstring, subject, `pass`, `...` and a late string | four errors at the lines of the statements, naming the machine and the statement; the counter case has one warning (the string) and no error | exact (stage 1) |
+| TC-SRD-121 | REQ-SRD-116 | unit | 1 | a state body with `foo = 3`, `inital = True`, `initial = 1`, `import os`; counter case: states with `initial: bool = True`, `initial = False`, `pass`, `...` | four errors at the lines of the statements, naming the state and the statement; no problem for the counter case | exact (stage 1) |
+| TC-SRD-122 | REQ-SRD-117 | unit | 1 | a machine marked `@final` and a state marked `@final` | one error at each decorator line, naming the class and `final` | exact (stage 1) |
+| TC-SRD-123 | REQ-SRD-118 | unit | 1 | a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod` | one error at each extra decorator, naming method and decorator; no problem for the counter case | exact (stage 1) |
+| TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
+| TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
+| TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
+| TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
+| TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
 | TC-SWR-062 | REQ-SWR-056 | unit | 1 | the derivation StopDerivation with three ends | `#derivation connection def StopDerivation {` and three end lines | exact (stage 1) |
@@ -1110,7 +1125,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-RQR-018 – A requirement without constraint gives a warning
 - Verifies: REQ-RQR-018
-- Given: a requirement class `T` at line 12 with a misspelled `constrant` and no other constraint
+- Given: a requirement class `T` at line 12 with a subject and no constraint
 - When: it is read and translated
 - Then: a warning names `T` at line 12, the requirement is in the model with no constraint, and the exit code is 0
 
@@ -3083,3 +3098,93 @@ package Snake {
 - When: it is written (stage 1) and the text is checked by the real pilot (stage 3)
 - Then: the text equals the expected file of the Snake model
 - And: the pilot accepts it
+
+### TC-SRD-114 – Decorator a class kind does not have is an error
+- Verifies: REQ-SRD-109
+- Given: `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@snakeoil.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context
+- When: each is read
+- Then: for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases
+
+### TC-SRD-115 – A class keyword is an error
+- Verifies: REQ-SRD-110
+- Given: `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action
+- When: each is read
+- Then: one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too
+
+### TC-SRD-116 – An extra decorator on a port method is an error
+- Verifies: REQ-SRD-111
+- Given: a port method marked `@final` and `@port`
+- When: it is read
+- Then: one error at the line of `@final` naming the method and `final`
+
+### TC-SRD-117 – A class inside a state is an error
+- Verifies: REQ-SRD-112
+- Given: a state `On` holding `class Dim(State)` and `class Note`
+- When: it is read
+- Then: two errors, one at each class, naming `On` and the class
+
+### TC-SRD-118 – A machine method without a transition mark is an error
+- Verifies: REQ-SRD-113
+- Given: machine methods: `switch_on` marked only `@staticmethod`, `go` marked `@transiton(Off, On)`, `wait` async and unmarked
+- When: it is read
+- Then: one error each at the line of the method, naming it
+
+### TC-SRD-119 – A state method without an action mark is an error
+- Verifies: REQ-SRD-114
+- Given: state methods: `plain` marked only `@staticmethod`, `enter` marked `@on_entrty`, `move` marked `@transition(Off, On)`
+- When: it is read
+- Then: one error each at the line of the method, naming it
+
+### TC-SRD-120 – Another statement in a machine body is an error
+- Verifies: REQ-SRD-115
+- Given: a machine body with `count: int = 1`, `foo = 3`, `import os`, `if True: pass`; counter case: a machine with docstring, subject, `pass`, `...` and a late string
+- When: each is read
+- Then: four errors at the lines of the statements, naming the machine and the statement; the counter case has one warning (the string) and no error
+
+### TC-SRD-121 – Another statement in a state body is an error
+- Verifies: REQ-SRD-116
+- Given: a state body with `foo = 3`, `inital = True`, `initial = 1`, `import os`; counter case: states with `initial: bool = True`, `initial = False`, `pass`, `...`
+- When: each is read
+- Then: four errors at the lines of the statements, naming the state and the statement; no problem for the counter case
+
+### TC-SRD-122 – A decorator on a machine or state class is an error
+- Verifies: REQ-SRD-117
+- Given: a machine marked `@final` and a state marked `@final`
+- When: it is read
+- Then: one error at each decorator line, naming the class and `final`
+
+### TC-SRD-123 – An extra decorator on a machine or state method is an error
+- Verifies: REQ-SRD-118
+- Given: a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod`
+- When: each is read
+- Then: one error at each extra decorator, naming method and decorator; no problem for the counter case
+
+### TC-RQR-032 – Another member in a requirement class is an error
+- Verifies: REQ-RQR-030
+- Given: requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class
+- When: the structure and the requirements are read
+- Then: one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class
+
+### TC-RQR-033 – An extra decorator on a requirement class is an error
+- Verifies: REQ-RQR-031
+- Given: a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone
+- When: each is read
+- Then: one error at the line of `@final` naming class and `final`; no error for the counter case
+
+### TC-RQR-034 – A class keyword on a requirement class is an error
+- Verifies: REQ-RQR-032
+- Given: a requirement class with `metaclass=type`
+- When: it is read
+- Then: one error at the line of the class naming it and `metaclass`
+
+### TC-RQR-035 – A late string in a requirement class is a warning
+- Verifies: REQ-RQR-033
+- Given: a requirement class with a string after its constraint
+- When: it is read
+- Then: one warning at the line of the string and no error
+
+### TC-TRN-011 – Lost constructs stop the translation
+- Verifies: REQ-SRD-112, REQ-SRD-113, REQ-RQR-030
+- Given: a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`
+- When: it is translated with -o
+- Then: exit code 1, nothing written, one error for each of the three with file and line

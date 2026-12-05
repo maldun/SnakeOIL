@@ -27,6 +27,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
         //| |---|---|---|---|
         //| | 1 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
         //| | 2 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
+        //| | 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118 |
         //|
         //| ## Requirements
         //|
@@ -244,9 +245,136 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
             attribute 'Verified by' = "TC-SRD-058";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)";
-            // blank-after: 0
         }
         dependency 'REQ-SRD-058:Parent:REQ-RDR-013' from 'REQ-SRD-058' to 'REQ-RDR-013';
         dependency 'REQ-SRD-058:Verified by:TC-SRD-058' from 'REQ-SRD-058' to 'TC-SRD-058';
+        requirement def <'REQ-SRD-112'> ReqSrd112 {
+            doc /* If the body of a state class holds a class, then the BehaviorReader shall report an error naming the state and the class at the line of the class. */
+            attribute '@Title' = "Class inside a state";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: a state nested in a state was dropped. Composite states are not supported yet.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-117, TC-TRN-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-112:Parent:REQ-RDR-013' from 'REQ-SRD-112' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-112:Verified by:TC-SRD-117' from 'REQ-SRD-112' to 'TC-SRD-117';
+        dependency 'REQ-SRD-112:Verified by:TC-TRN-011' from 'REQ-SRD-112' to 'TC-TRN-011';
+        requirement def <'REQ-SRD-113'> ReqSrd113 {
+            doc /* If a method of a state machine class has no `transition` decorator, then the BehaviorReader shall report an error naming the method at its line. */
+            attribute '@Title' = "Machine method without a transition mark";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: a forgotten or mistyped `@transition` lost the transition. A method with an entry or exit decorator keeps the one error of REQ-SRD-058.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-118, TC-TRN-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-113:Parent:REQ-RDR-013' from 'REQ-SRD-113' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-113:Verified by:TC-SRD-118' from 'REQ-SRD-113' to 'TC-SRD-118';
+        dependency 'REQ-SRD-113:Verified by:TC-TRN-011' from 'REQ-SRD-113' to 'TC-TRN-011';
+        requirement def <'REQ-SRD-114'> ReqSrd114 {
+            doc /* If a method of a state class has neither an `on_entry` nor an `on_exit` decorator, then the BehaviorReader shall report an error naming the method at its line. */
+            attribute '@Title' = "State method without an action mark";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: the action was lost. This includes a method marked `@transition` inside a state.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-119";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-114:Parent:REQ-RDR-013' from 'REQ-SRD-114' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-114:Verified by:TC-SRD-119' from 'REQ-SRD-114' to 'TC-SRD-119';
+        requirement def <'REQ-SRD-115'> ReqSrd115 {
+            doc /* If a machine class body holds a statement other than its subject, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming the machine and the statement. */
+            attribute '@Title' = "Other statement in a machine body";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: attributes, assignments, imports and compound statements were dropped. Strings keep REQ-SRD-080 and REQ-SRD-089. The error is at the line of the statement.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-120";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-115:Parent:REQ-RDR-013' from 'REQ-SRD-115' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-115:Verified by:TC-SRD-120' from 'REQ-SRD-115' to 'TC-SRD-120';
+        requirement def <'REQ-SRD-116'> ReqSrd116 {
+            doc /* If a state class body holds a statement other than `initial = True` or `False`, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement. */
+            attribute '@Title' = "Other statement in a state body";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: `foo = 3`, `inital = True` and `initial = 1` were dropped. `initial` may carry an annotation. A class is reported by REQ-SRD-112. The error is at the line of the statement.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-121";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-116:Parent:REQ-RDR-013' from 'REQ-SRD-116' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-116:Verified by:TC-SRD-121' from 'REQ-SRD-116' to 'TC-SRD-121';
+        requirement def <'REQ-SRD-117'> ReqSrd117 {
+            doc /* If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line. */
+            attribute '@Title' = "Decorator on a machine or state class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: it was ignored. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-122";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-117:Parent:REQ-RDR-013' from 'REQ-SRD-117' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-117:Verified by:TC-SRD-122' from 'REQ-SRD-117' to 'TC-SRD-122';
+        requirement def <'REQ-SRD-118'> ReqSrd118 {
+            doc /* If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line. */
+            attribute '@Title' = "Extra decorator on a machine or state method";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP (second), G-1: it was ignored. Defined: a transition method `transition` and `staticmethod`; an entry or exit method `on_entry`, `on_exit` and `staticmethod` (D-10). A method without its mark has the one error of REQ-SRD-113 or REQ-SRD-114; the cases of REQ-SRD-058 stay as they are.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-123";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-24 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-118:Parent:REQ-RDR-013' from 'REQ-SRD-118' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-118:Verified by:TC-SRD-123' from 'REQ-SRD-118' to 'TC-SRD-123';
     }
 }
