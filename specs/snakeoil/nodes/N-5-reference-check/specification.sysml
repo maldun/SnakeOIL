@@ -9,9 +9,11 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Requirements: Reference check N-5 (node)
@@ -27,6 +29,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
         //| | 3 | Check the corpus | Run the pilot on many files | REQ-CHK-009, REQ-CHK-010 |
         //| | 4 | Environment | Pinned release and library | REQ-CHK-011 |
+        //| | 5 | Interface contracts | What the node hands to others | IF-005 |
         //|
         //| ## Requirements
         //|
@@ -263,5 +266,25 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | REQ-CHK-009 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-009 | Draft |
         //| | REQ-CHK-010 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-010 | Draft |
         //| | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
+        //|
+        requirement def <'IF-005'> If005 {
+            doc /* The ReferenceCheck shall provide the result of a check as a report with the verdict accepted or rejected and each pilot message with its severity, text, line and column. */
+            attribute '@Title' = "Check report interface";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Interface contracts";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between the reference check and the author (IF-005). A message without a position has no line and column. The stand-in replays recorded reports.";
+            attribute 'Parent' = "REQ-REF-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
+            attribute 'Verified by' = "TC-IFC-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-23 proposed 2026-12-05";
+            // blank-after: 0
+        }
+        dependency 'IF-005:Parent:REQ-REF-001' from 'IF-005' to 'REQ-REF-001';
+        dependency 'IF-005:Verified by:TC-IFC-005' from 'IF-005' to 'TC-IFC-005';
     }
 }

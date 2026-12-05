@@ -11,6 +11,7 @@
 | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
 | 3 | Check the corpus | Run the pilot on many files | REQ-CHK-009, REQ-CHK-010 |
 | 4 | Environment | Pinned release and library | REQ-CHK-011 |
+| 5 | Interface contracts | What the node hands to others | IF-005 |
 
 ## Requirements
 
@@ -190,3 +191,16 @@
 | REQ-CHK-009 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-009 | Draft |
 | REQ-CHK-010 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-010 | Draft |
 | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
+
+### IF-005 – Check report interface
+- Level: high   Subject: ReferenceCheck
+- Group: Interface contracts
+- Text: The ReferenceCheck shall provide the result of a check as a report with the verdict accepted or rejected and each pilot message with its severity, text, line and column.
+- Rationale: Contract between the reference check and the author (IF-005). A message without a position has no line and column. The stand-in replays recorded reports.
+- Parent: REQ-REF-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: TC-IFC-005
+- Status: Draft
+- History: A-23 proposed 2026-12-05

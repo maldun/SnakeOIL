@@ -8,9 +8,11 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         private import Spec_snakeoil_nodes_N_1_language_lib::**;
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;

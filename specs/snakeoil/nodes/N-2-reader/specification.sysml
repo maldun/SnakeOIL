@@ -8,9 +8,11 @@ package Spec_snakeoil_nodes_N_2_reader {
         private import Spec_snakeoil_nodes_N_1_language_lib::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -25,6 +27,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| |---|---|---|---|
         //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
         //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
+        //| | 3 | Interface contracts | What the node hands to others | IF-007 |
         //|
         //|
         //| ## Requirements
@@ -145,15 +148,17 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Contract between reader and writer (IF-002). The stand-in is the fake structure-model builder of the writer's checks; the contract is described in contracts/IF-002-structure-model.md.";
-            attribute 'Parent' = "REQ-RDR-002";
+            attribute 'Parent' = "REQ-RDR-002, REQ-STR-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-002";
+            attribute 'Whole-node' = "interface of the whole reader; decided at integration step 1 of N-2";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up)";
         }
         dependency 'IF-002:Parent:REQ-RDR-002' from 'IF-002' to 'REQ-RDR-002';
+        dependency 'IF-002:Parent:REQ-STR-004' from 'IF-002' to 'REQ-STR-004';
         dependency 'IF-002:Verified by:TC-IFC-002' from 'IF-002' to 'TC-IFC-002';
         requirement def <'REQ-RDR-007'> ReqRdr007 {
             doc /* The Reader shall provide the requirements of a model as a requirement model. */
@@ -222,6 +227,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RDR-010";
+            attribute 'Whole-node' = "holds for all readers of the node; decided at integration step 1 of N-2";
             attribute 'Status' = "Draft";
             attribute 'History' = "A-07 (amendments verification F-4), 2026-11-19";
         }
@@ -235,15 +241,17 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.";
-            attribute 'Parent' = "REQ-RDR-007";
+            attribute 'Parent' = "REQ-RDR-007, REQ-RQT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IFC-006";
+            attribute 'Whole-node' = "interface of the whole reader; decided at integration step 2 of N-2";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up)";
         }
         dependency 'IF-006:Parent:REQ-RDR-007' from 'IF-006' to 'REQ-RDR-007';
+        dependency 'IF-006:Parent:REQ-RQT-001' from 'IF-006' to 'REQ-RQT-001';
         dependency 'IF-006:Verified by:TC-IFC-006' from 'IF-006' to 'TC-IFC-006';
         requirement def <'REQ-RDR-011'> ReqRdr011 {
             doc /* The Reader shall hand attribute definitions, port definitions, conjugated and typed port usages, nested part usages and interfaces to the Writer in the structure model. */
@@ -410,5 +418,26 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
         //| | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
         //| | REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |
+        //|
+        requirement def <'IF-007'> If007 {
+            doc /* The Reader shall provide the state machines of a model as a list in the structure model, each with its name, line, subject, states and transitions, in source order. */
+            attribute '@Title' = "Behavior model interface";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Interface contracts";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between behavior reader and behavior writer (IF-007): the list `state_machines` of the structure model (IF-002 v4); no separate model. The stand-in is built from fixed data of the Snake example.";
+            attribute 'Parent' = "REQ-BEH-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
+            attribute 'Verified by' = "TC-IFC-007";
+            attribute 'Whole-node' = "interface of the whole reader; decided at integration step 3 of N-2";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-23 proposed 2026-12-05";
+            // blank-after: 0
+        }
+        dependency 'IF-007:Parent:REQ-BEH-001' from 'IF-007' to 'REQ-BEH-001';
+        dependency 'IF-007:Verified by:TC-IFC-007' from 'IF-007' to 'TC-IFC-007';
     }
 }

@@ -9,9 +9,11 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Requirements: Diagnostics N-4 (node)
@@ -163,15 +165,16 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Group' = "Problem record";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Contract between the nodes and the diagnostics (IF-004). The stand-in is the fake problem sink; see contracts/IF-004-problem-record.md.";
-            attribute 'Parent' = "REQ-DIA-001";
+            attribute 'Parent' = "REQ-DIA-001, REQ-DGN-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-004";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up)";
         }
         dependency 'IF-004:Parent:REQ-DIA-001' from 'IF-004' to 'REQ-DIA-001';
+        dependency 'IF-004:Parent:REQ-DGN-001' from 'IF-004' to 'REQ-DGN-001';
         dependency 'IF-004:Verified by:TC-IFC-004' from 'IF-004' to 'TC-IFC-004';
         //| ## Assumptions
         //|

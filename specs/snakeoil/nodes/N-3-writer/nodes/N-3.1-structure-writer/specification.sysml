@@ -9,8 +9,10 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -29,11 +31,10 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
         //| | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
         //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
-        //| | 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
-        //| | 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
-        //| | 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
-        //| | 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-        //| | 11 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+        //| | 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
+        //| | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
+        //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+        //| | 10 | Interface contracts | What the node hands to others | IF-008 |
         //|
         //| ## Requirements
         //|
@@ -553,143 +554,18 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Action layout and problems";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.";
-            attribute 'Parent' = "REQ-SWR-015";
+            attribute 'Parent' = "REQ-SWR-015, REQ-WRT-007";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-031, TC-SWR-032";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up)";
         }
         dependency 'REQ-SWR-029:Parent:REQ-SWR-015' from 'REQ-SWR-029' to 'REQ-SWR-015';
+        dependency 'REQ-SWR-029:Parent:REQ-WRT-007' from 'REQ-SWR-029' to 'REQ-WRT-007';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-031' from 'REQ-SWR-029' to 'TC-SWR-031';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-032' from 'REQ-SWR-029' to 'TC-SWR-032';
-        requirement def <'REQ-SWR-030'> ReqSwr030 {
-            doc /* The StructureWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref <subject> : <Part>;` named after the camel-cased class name of the subject. */
-            attribute '@Title' = "State definitions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine elements";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-006 (A-16). Example: `state def GameFlow { ref snakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28.";
-            attribute 'Parent' = "REQ-WRT-008";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-034";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-030:Parent:REQ-WRT-008' from 'REQ-SWR-030' to 'REQ-WRT-008';
-        dependency 'REQ-SWR-030:Verified by:TC-SWR-034' from 'REQ-SWR-030' to 'TC-SWR-034';
-        requirement def <'REQ-SWR-031'> ReqSwr031 {
-            doc /* The StructureWriter shall write each state as `state <name>;` or as a state with a body when it has actions, and the initial state as the target `entry; then <name>;` before the states. */
-            attribute '@Title' = "States and the entry transition";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine elements";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-002. Round 03: `entry; then idle;` accepted.";
-            attribute 'Parent' = "REQ-WRT-008";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-035";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-031:Parent:REQ-WRT-008' from 'REQ-SWR-031' to 'REQ-WRT-008';
-        dependency 'REQ-SWR-031:Verified by:TC-SWR-035' from 'REQ-SWR-031' to 'TC-SWR-035';
-        requirement def <'REQ-SWR-032'> ReqSwr032 {
-            doc /* The StructureWriter shall write an entry action as `entry action <name>;` and an exit action as `exit action <name>;` in the body of its state, each with the source text of the Python body as a comment. */
-            attribute '@Title' = "Entry and exit actions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine elements";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-003: the SysML result holds the name only; real action bodies come in a later goal.";
-            attribute 'Parent' = "REQ-WRT-008";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-036";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-032:Parent:REQ-WRT-008' from 'REQ-SWR-032' to 'REQ-WRT-008';
-        dependency 'REQ-SWR-032:Verified by:TC-SWR-036' from 'REQ-SWR-032' to 'TC-SWR-036';
-        requirement def <'REQ-SWR-033'> ReqSwr033 {
-            doc /* The StructureWriter shall write a transition as `transition <name> first <source> if <condition> then <target>;`, the condition being the trigger and the guard joined with `and` when both exist and the one that exists otherwise, with the feature paths written from the reference to the subject. */
-            attribute '@Title' = "Transitions with conditions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine elements";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-004, REQ-BEH-005. Example: `transition begin first idle if snakeGame.keyIn == \"space\" then running;`. The condition uses the expression writer of the requirements (minimal parentheses, REQ-SWR precedence rules).";
-            attribute 'Parent' = "REQ-WRT-008";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-037";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-033:Parent:REQ-WRT-008' from 'REQ-SWR-033' to 'REQ-WRT-008';
-        dependency 'REQ-SWR-033:Verified by:TC-SWR-037' from 'REQ-SWR-033' to 'TC-SWR-037';
-        requirement def <'REQ-SWR-034'> ReqSwr034 {
-            doc /* The StructureWriter shall write the state definitions after the part definitions, in source order. */
-            attribute '@Title' = "Order of state definitions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine layout and problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A state definition refers to a part, so the part comes first; keeps the output the same for the same model (REQ-WRT-002). Extends REQ-SWR-021 and REQ-SWR-028.";
-            attribute 'Parent' = "REQ-WRT-002";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-038";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-034:Parent:REQ-WRT-002' from 'REQ-SWR-034' to 'REQ-WRT-002';
-        dependency 'REQ-SWR-034:Verified by:TC-SWR-038' from 'REQ-SWR-034' to 'TC-SWR-038';
-        requirement def <'REQ-SWR-035'> ReqSwr035 {
-            doc /* If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012. */
-            attribute '@Title' = "Names in state machines";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine layout and problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Applies REQ-SWR-012 to REQ-SWR-015 to state machines. Example: a transition named `start` clashes with an inherited name (round 03), `begin` does not.";
-            attribute 'Parent' = "REQ-SWR-015";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-039";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SWR-035:Parent:REQ-SWR-015' from 'REQ-SWR-035' to 'REQ-SWR-015';
-        dependency 'REQ-SWR-035:Verified by:TC-SWR-039' from 'REQ-SWR-035' to 'TC-SWR-039';
-        requirement def <'REQ-SWR-036'> ReqSwr036 {
-            doc /* If the reference to the subject of a machine would get the same name as the subject part, then the StructureWriter shall report an error naming the machine. */
-            attribute '@Title' = "Subject reference named like its part";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureWriter"; // joined
-            attribute 'Group' = "State machine layout and problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The reference is the camel-cased class name of the subject; for a part written in lower camel case (`class gadget(Part)`) it equals the type name and the pilot rejects `ref gadget : gadget;` (verification finding F-1 of slice 6, A-17).";
-            attribute 'Parent' = "REQ-SWR-015";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-040";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17)";
-        }
-        dependency 'REQ-SWR-036:Parent:REQ-SWR-015' from 'REQ-SWR-036' to 'REQ-SWR-015';
-        dependency 'REQ-SWR-036:Verified by:TC-SWR-040' from 'REQ-SWR-036' to 'TC-SWR-040';
         requirement def <'REQ-SWR-037'> ReqSwr037 {
             doc /* The StructureWriter shall write each member of an attribute definition as an attribute usage with its camel case name and its type inside the attribute definition. */
             attribute '@Title' = "Attribute definition members";
@@ -1230,5 +1106,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
         //| | REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
         //| | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
+        //|
+        requirement def <'IF-008'> If008 {
+            doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */
+            attribute '@Title' = "Fragment interface";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Interface contracts";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Contract between the three writers (IF-008). A fragment writer returns a list of lines indented for the package body; there is no sink object. Behavior blocks come before requirement blocks. The stand-in collects blocks in order and assembles no package.";
+            attribute 'Parent' = "REQ-WRT-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
+            attribute 'Verified by' = "TC-IFC-008";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-23 proposed 2026-12-05";
+            // blank-after: 0
+        }
+        dependency 'IF-008:Parent:REQ-WRT-001' from 'IF-008' to 'REQ-WRT-001';
+        dependency 'IF-008:Verified by:TC-IFC-008' from 'IF-008' to 'TC-IFC-008';
     }
 }

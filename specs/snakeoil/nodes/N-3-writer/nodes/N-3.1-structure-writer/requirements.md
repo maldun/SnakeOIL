@@ -13,11 +13,10 @@
 | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
 | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
 | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
-| 7 | State machine elements | State machine elements written as SysML | REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033 |
-| 8 | State machine layout and problems | Order and name collisions for state machines | REQ-SWR-034, REQ-SWR-035, REQ-SWR-036 |
-| 9 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
-| 10 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-| 11 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+| 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
+| 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
+| 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+| 10 | Interface contracts | What the node hands to others | IF-008 |
 
 ## Requirements
 
@@ -391,104 +390,13 @@
 - Group: Action layout and problems
 - Text: If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
 - Rationale: Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.
-- Parent: REQ-SWR-015
+- Parent: REQ-SWR-015, REQ-WRT-007
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-031, TC-SWR-032
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior
-
-### REQ-SWR-030 – State definitions
-- Level: low   Subject: StructureWriter
-- Group: State machine elements
-- Text: The StructureWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref <subject> : <Part>;` named after the camel-cased class name of the subject.
-- Rationale: REQ-BEH-001, REQ-BEH-006 (A-16). Example: `state def GameFlow { ref snakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28.
-- Parent: REQ-WRT-008
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-034
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-031 – States and the entry transition
-- Level: low   Subject: StructureWriter
-- Group: State machine elements
-- Text: The StructureWriter shall write each state as `state <name>;` or as a state with a body when it has actions, and the initial state as the target `entry; then <name>;` before the states.
-- Rationale: REQ-BEH-001, REQ-BEH-002. Round 03: `entry; then idle;` accepted.
-- Parent: REQ-WRT-008
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-035
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-032 – Entry and exit actions
-- Level: low   Subject: StructureWriter
-- Group: State machine elements
-- Text: The StructureWriter shall write an entry action as `entry action <name>;` and an exit action as `exit action <name>;` in the body of its state, each with the source text of the Python body as a comment.
-- Rationale: REQ-BEH-003: the SysML result holds the name only; real action bodies come in a later goal.
-- Parent: REQ-WRT-008
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-036
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-033 – Transitions with conditions
-- Level: low   Subject: StructureWriter
-- Group: State machine elements
-- Text: The StructureWriter shall write a transition as `transition <name> first <source> if <condition> then <target>;`, the condition being the trigger and the guard joined with `and` when both exist and the one that exists otherwise, with the feature paths written from the reference to the subject.
-- Rationale: REQ-BEH-004, REQ-BEH-005. Example: `transition begin first idle if snakeGame.keyIn == "space" then running;`. The condition uses the expression writer of the requirements (minimal parentheses, REQ-SWR precedence rules).
-- Parent: REQ-WRT-008
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-037
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-034 – Order of state definitions
-- Level: low   Subject: StructureWriter
-- Group: State machine layout and problems
-- Text: The StructureWriter shall write the state definitions after the part definitions, in source order.
-- Rationale: A state definition refers to a part, so the part comes first; keeps the output the same for the same model (REQ-WRT-002). Extends REQ-SWR-021 and REQ-SWR-028.
-- Parent: REQ-WRT-002
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-038
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-035 – Names in state machines
-- Level: low   Subject: StructureWriter
-- Group: State machine layout and problems
-- Text: If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012.
-- Rationale: Applies REQ-SWR-012 to REQ-SWR-015 to state machines. Example: a transition named `start` clashes with an inherited name (round 03), `begin` does not.
-- Parent: REQ-SWR-015
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-039
-- Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28
-
-### REQ-SWR-036 – Subject reference named like its part
-- Level: low   Subject: StructureWriter
-- Group: State machine layout and problems
-- Text: If the reference to the subject of a machine would get the same name as the subject part, then the StructureWriter shall report an error naming the machine.
-- Rationale: The reference is the camel-cased class name of the subject; for a part written in lower camel case (`class gadget(Part)`) it equals the type name and the pilot rejects `ref gadget : gadget;` (verification finding F-1 of slice 6, A-17).
-- Parent: REQ-SWR-015
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-040
-- Status: Approved
-- History: slice 6 verification finding, 2026-11-28 (A-17)
+- Status: Draft
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up)
 
 ### REQ-SWR-037 – Attribute definition members
 - Level: low   Subject: StructureWriter
@@ -897,3 +805,16 @@ none
 | REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
 | REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
 | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
+
+### IF-008 – Fragment interface
+- Level: low   Subject: StructureWriter
+- Group: Interface contracts
+- Text: The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece.
+- Rationale: Contract between the three writers (IF-008). A fragment writer returns a list of lines indented for the package body; there is no sink object. Behavior blocks come before requirement blocks. The stand-in collects blocks in order and assembles no package.
+- Parent: REQ-WRT-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: TC-IFC-008
+- Status: Draft
+- History: A-23 proposed 2026-12-05

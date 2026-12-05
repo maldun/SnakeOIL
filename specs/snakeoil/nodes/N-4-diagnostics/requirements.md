@@ -109,13 +109,13 @@
 - Group: Problem record
 - Text: The Diagnostics shall accept a problem record from any node and keep it in reporting order.
 - Rationale: Contract between the nodes and the diagnostics (IF-004). The stand-in is the fake problem sink; see contracts/IF-004-problem-record.md.
-- Parent: REQ-DIA-001
+- Parent: REQ-DIA-001, REQ-DGN-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-004
 - Status: Draft
-- History: –
+- History: A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up)
 
 ## Assumptions
 

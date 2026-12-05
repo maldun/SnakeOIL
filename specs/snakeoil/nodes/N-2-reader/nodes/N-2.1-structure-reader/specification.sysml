@@ -8,9 +8,11 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         private import Spec_snakeoil_nodes_N_1_language_lib::**;
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -27,14 +29,12 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108 |
         //| | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
         //| | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
-        //| | 5 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
-        //| | 6 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
-        //| | 7 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
-        //| | 8 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
-        //| | 9 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
-        //| | 10 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
-        //| | 11 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
-        //| | 12 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
+        //| | 5 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
+        //| | 6 | Structure form problems | Problems found while reading structure forms (slice 7) | REQ-SRD-064, REQ-SRD-066, REQ-SRD-068, REQ-SRD-070 |
+        //| | 7 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
+        //| | 8 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
+        //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
+        //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
         //|
         //| ## Requirements
         //|
@@ -783,223 +783,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-041:Parent:REQ-RDR-012' from 'REQ-SRD-041' to 'REQ-RDR-012';
         dependency 'REQ-SRD-041:Verified by:TC-SRD-041' from 'REQ-SRD-041' to 'TC-SRD-041';
-        requirement def <'REQ-SRD-047'> ReqSrd047 {
-            doc /* The StructureReader shall read a module-level class with the single base StateMachine as a state machine with its name, its line and its subject, the part class named by the class attribute `subject`. */
-            attribute '@Title' = "State machine classes";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine reading";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `class GameFlow(StateMachine): subject = SnakeGame`. The subject becomes `ref snakeGame : SnakeGame;` (A-16).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-047";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-047:Parent:REQ-RDR-013' from 'REQ-SRD-047' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-047:Verified by:TC-SRD-047' from 'REQ-SRD-047' to 'TC-SRD-047';
-        requirement def <'REQ-SRD-048'> ReqSrd048 {
-            doc /* The StructureReader shall read each nested class with the single base State as a state of the machine in source order, and the state with the class attribute `initial = True` as the initial state. */
-            attribute '@Title' = "States and the initial state";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine reading";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `class Idle(State): initial = True`. The annotated form `initial: bool = True` is read the same way (A-17, F-3).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-048, TC-SRD-058";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-048:Parent:REQ-RDR-013' from 'REQ-SRD-048' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-048:Verified by:TC-SRD-048' from 'REQ-SRD-048' to 'TC-SRD-048';
-        dependency 'REQ-SRD-048:Verified by:TC-SRD-058' from 'REQ-SRD-048' to 'TC-SRD-058';
-        requirement def <'REQ-SRD-049'> ReqSrd049 {
-            doc /* The StructureReader shall read each method of a state decorated with on_entry or on_exit as an entry action or an exit action with its name, in source order, and keep the source text of its body. */
-            attribute '@Title' = "Entry and exit actions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine reading";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The SysML result holds the name and the body as a comment (REQ-BEH-003). The body is never executed (DR-5). The body is kept as unparsed text, formatting normalized (A-17, F-4); a second action of a kind is an error (REQ-SRD-057).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-049";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-049:Parent:REQ-RDR-013' from 'REQ-SRD-049' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-049:Verified by:TC-SRD-049' from 'REQ-SRD-049' to 'TC-SRD-049';
-        requirement def <'REQ-SRD-050'> ReqSrd050 {
-            doc /* The StructureReader shall read each method of a machine decorated with transition(source, target) as a transition with the name of the method, its source state, its target state and its line. */
-            attribute '@Title' = "Transitions";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine reading";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `@transition(Idle, Running) def begin(g): ...` gives the transition `begin` from `Idle` to `Running`. The name comes from the method (design sheet point 4).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-050";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-050:Parent:REQ-RDR-013' from 'REQ-SRD-050' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-050:Verified by:TC-SRD-050' from 'REQ-SRD-050' to 'TC-SRD-050';
-        requirement def <'REQ-SRD-051'> ReqSrd051 {
-            doc /* The StructureReader shall read the single return expression of a transition method, and the lambda given as trigger, with the constraint expression subset, the first parameter standing for the subject, and hand both as guard and trigger of the transition. */
-            attribute '@Title' = "Guards and triggers";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine reading";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-005: both are joined with `and` by the writer. The function is the guard, the lambda an optional trigger (decision of maldun 2026-11-28). Example: `g.key_in == \"space\"` is the feature path `keyIn` of the subject.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-051";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-051:Parent:REQ-RDR-013' from 'REQ-SRD-051' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-051:Verified by:TC-SRD-051' from 'REQ-SRD-051' to 'TC-SRD-051';
-        requirement def <'REQ-SRD-052'> ReqSrd052 {
-            doc /* If a state machine has no class attribute `subject` or its subject is not a part class of the model, then the StructureReader shall report an error with the name of the machine and its line. */
-            attribute '@Title' = "Missing or wrong subject";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Without a subject there is nothing the guards can read (A-16).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-052";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-052:Parent:REQ-RDR-013' from 'REQ-SRD-052' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-052:Verified by:TC-SRD-052' from 'REQ-SRD-052' to 'TC-SRD-052';
-        requirement def <'REQ-SRD-053'> ReqSrd053 {
-            doc /* If a state machine has no initial state or more than one, then the StructureReader shall report an error naming the machine and, for more than one, the states. */
-            attribute '@Title' = "Not exactly one initial state";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-002 needs one target for `entry; then ...;`. Decision proposed 2026-11-28: no initial state is an error too (to be confirmed by maldun).";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-053";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-053:Parent:REQ-RDR-013' from 'REQ-SRD-053' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-053:Verified by:TC-SRD-053' from 'REQ-SRD-053' to 'TC-SRD-053';
-        requirement def <'REQ-SRD-054'> ReqSrd054 {
-            doc /* If the source or the target of a transition is not a state of its own machine, then the StructureReader shall report an error naming the transition and the state, with the line of the transition. */
-            attribute '@Title' = "Unknown source or target";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `@transition(Idle, Elsewhere)` with `Elsewhere` defined in another machine.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-054";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-054:Parent:REQ-RDR-013' from 'REQ-SRD-054' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-054:Verified by:TC-SRD-054' from 'REQ-SRD-054' to 'TC-SRD-054';
-        requirement def <'REQ-SRD-055'> ReqSrd055 {
-            doc /* If the body of a transition method is not a single return of an expression of the constraint expression subset, or a feature path of a guard or trigger does not start at the first parameter with a feature of the subject, then the StructureReader shall report an error naming the transition and the construct, with its line. */
-            attribute '@Title' = "Guard outside the subset or off the subject";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-006 as amended by A-16: every feature path starts at the subject. Same subset as for requirement constraints (OQ-9), so no locals and no calls.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-055";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-055:Parent:REQ-RDR-013' from 'REQ-SRD-055' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-055:Verified by:TC-SRD-055' from 'REQ-SRD-055' to 'TC-SRD-055';
-        requirement def <'REQ-SRD-056'> ReqSrd056 {
-            doc /* If a class has StateMachine and another base, a nested class of a machine is no State, a state class has another base or a name used twice in the machine, or a decorator has the wrong arguments, then the StructureReader shall report an error with the name and the line. */
-            attribute '@Title' = "Malformed state machine class";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-039 and REQ-SRD-041 for actions: nothing is dropped silently.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-056";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-056:Parent:REQ-RDR-013' from 'REQ-SRD-056' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-056:Verified by:TC-SRD-056' from 'REQ-SRD-056' to 'TC-SRD-056';
-        requirement def <'REQ-SRD-057'> ReqSrd057 {
-            doc /* If a state has more than one entry action or more than one exit action, then the StructureReader shall report an error naming the second one and its line. */
-            attribute '@Title' = "Second entry or exit action";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The pilot rejects a state with more than one entry action (\"at most one entry action\"); verification finding F-2 of slice 6 (A-17). The first action of each kind is kept.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-057";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-057:Parent:REQ-RDR-013' from 'REQ-SRD-057' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-057:Verified by:TC-SRD-057' from 'REQ-SRD-057' to 'TC-SRD-057';
-        requirement def <'REQ-SRD-058'> ReqSrd058 {
-            doc /* If a method has more than one transition decorator, an async method has a decorator of the language, a method of the machine has an entry or exit decorator, or a machine gives its subject more than once, then the StructureReader shall report an error with the name and the line. */
-            attribute '@Title' = "Constructs that would be lost";
-            attribute 'Level' = "low";
-            attribute 'Subject' = "StructureReader"; // joined
-            attribute 'Group' = "State machine problems";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-056: nothing is dropped silently (verification finding F-3 of slice 6, A-17). For a repeated subject the first one is used.";
-            attribute 'Parent' = "REQ-RDR-013";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-058";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28";
-        }
-        dependency 'REQ-SRD-058:Parent:REQ-RDR-013' from 'REQ-SRD-058' to 'REQ-RDR-013';
-        dependency 'REQ-SRD-058:Verified by:TC-SRD-058' from 'REQ-SRD-058' to 'TC-SRD-058';
         requirement def <'REQ-SRD-059'> ReqSrd059 {
             doc /* The StructureReader shall read each annotated member attribute[T] of a class derived from Attribute as a member of the attribute definition with its name, its type and its line. */
             attribute '@Title' = "Attribute definition members";

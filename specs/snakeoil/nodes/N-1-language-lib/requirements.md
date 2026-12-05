@@ -14,6 +14,7 @@
 | 5 | Structure form vocabulary | Names for structure forms (corpus, slice 7) | REQ-LIB-025, REQ-LIB-026, REQ-LIB-027, REQ-LIB-028, REQ-LIB-029 |
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
+| 8 | Interface contracts | What the node hands to others | IF-001 |
 
 ## Requirements
 
@@ -514,3 +515,16 @@ none
 | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
 | REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
 | REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |
+
+### IF-001 – Model vocabulary interface
+- Level: high   Subject: LanguageLib
+- Group: Interface contracts
+- Text: The LanguageLib shall provide the names Part, Port, Requirement, StateMachine, implies and always for import from the package snakeoil.
+- Rationale: Contract between the language library, the reader and the model author (IF-001). The stand-in offers these names and checks nothing. Example: `from snakeoil import Part, Port`.
+- Parent: REQ-SYN-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: TC-IFC-001
+- Status: Draft
+- History: A-23 proposed 2026-12-05

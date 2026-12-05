@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
+| 3 | Interface contracts | What the node hands to others | IF-007 |
 
 
 ## Requirements
@@ -96,13 +97,14 @@
 - Group: Reading
 - Text: The Reader shall provide the structure model as a list of unit types and a list of parts, each with its name and line, in source order.
 - Rationale: Contract between reader and writer (IF-002). The stand-in is the fake structure-model builder of the writer's checks; the contract is described in contracts/IF-002-structure-model.md.
-- Parent: REQ-RDR-002
+- Parent: REQ-RDR-002, REQ-STR-004
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-002
+- Whole-node: interface of the whole reader; decided at integration step 1 of N-2
 - Status: Draft
-- History: –
+- History: A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up)
 
 ### REQ-RDR-007 – Requirement model
 - Level: high   Subject: Reader
@@ -153,6 +155,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-010
+- Whole-node: holds for all readers of the node; decided at integration step 1 of N-2
 - Status: Draft
 - History: A-07 (amendments verification F-4), 2026-11-19
 
@@ -161,13 +164,14 @@
 - Group: Reading
 - Text: The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order.
 - Rationale: Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.
-- Parent: REQ-RDR-007
+- Parent: REQ-RDR-007, REQ-RQT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IFC-006
+- Whole-node: interface of the whole reader; decided at integration step 2 of N-2
 - Status: Draft
-- History: –
+- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up)
 
 ### REQ-RDR-011 – Port, attribute and nesting forms in the model
 - Level: high   Subject: Reader
@@ -272,3 +276,17 @@ none
 | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
 | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
 | REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |
+
+### IF-007 – Behavior model interface
+- Level: high   Subject: Reader
+- Group: Interface contracts
+- Text: The Reader shall provide the state machines of a model as a list in the structure model, each with its name, line, subject, states and transitions, in source order.
+- Rationale: Contract between behavior reader and behavior writer (IF-007): the list `state_machines` of the structure model (IF-002 v4); no separate model. The stand-in is built from fixed data of the Snake example.
+- Parent: REQ-BEH-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: TC-IFC-007
+- Whole-node: interface of the whole reader; decided at integration step 3 of N-2
+- Status: Draft
+- History: A-23 proposed 2026-12-05

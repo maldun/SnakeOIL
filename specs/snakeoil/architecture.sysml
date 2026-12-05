@@ -20,6 +20,15 @@ package SnakeOILArchitecture {
     port def TextPort { out item text : SysMLText; }
     port def ProblemPort { out item problem : ProblemRecord; }
 
+    // Modules of the code and their parts (A-23, F-15):
+    //   LanguageLib       vocabulary.py, lib/
+    //   StructureReader   reader/structure.py, source.py, actions.py, packages.py, derivations.py
+    //   RequirementReader reader/requirements.py
+    //   BehaviorReader    reader/states.py
+    //   StructureWriter   writer/structure.py, actions.py, packages.py, derivations.py, names.py, keywords.py
+    //   RequirementWriter writer/requirements.py
+    //   BehaviorWriter    writer/states.py (name collisions of state machines are found in writer/structure.py)
+    //   Diagnostics       diagnostics.py;  ReferenceCheck  refcheck/;  translate.py joins reader and writer
     part def LanguageLib { doc /* names a model may import (IF-001) */ }
     part def StructureReader; part def RequirementReader; part def BehaviorReader;
     part def Reader {
@@ -58,6 +67,8 @@ package SnakeOILArchitecture {
         part devEnvironment : DevEnvironment;
 
         // information flows between the parts (the contracts are IF-001 .. IF-008)
+        // the reader reads the member lists of the library modules `snakeoil.lib` (A-23, F-15)
+        dependency libraryMembers from reader to languageLib;
         flow of StructureModel from reader.structureOut.structure to writer.structureIn.structure;
         flow of RequirementModel from reader.requirementOut.requirements to writer.requirementIn.requirements;
         flow of BehaviorModel from reader.behaviorOut.behavior to writer.behaviorIn.behavior;
@@ -308,6 +319,17 @@ package SnakeOILArchitecture {
     requirement reqTrn003 : Spec_snakeoil::requirements::ReqTrn003;
     satisfy reqTrn003 by system;
 
+    // interface requirements IF-001, 003, 005, 007, 008 (A-23)
+    requirement if001 : Spec_snakeoil_nodes_N_1_language_lib::requirements::If001;
+    satisfy if001 by system.languageLib;
+    requirement if003 : Spec_snakeoil_nodes_N_3_writer::requirements::If003;
+    satisfy if003 by system.writer;
+    requirement if005 : Spec_snakeoil_nodes_N_5_reference_check::requirements::If005;
+    satisfy if005 by system.referenceCheck;
+    requirement if007 : Spec_snakeoil_nodes_N_2_reader::requirements::If007;
+    satisfy if007 by system.reader;
+    requirement if008 : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::If008;
+    satisfy if008 by system.writer.structureWriter;
     // interface requirements (IF-002 provided by the reader, IF-004 by the diagnostics)
     requirement if002 : Spec_snakeoil_nodes_N_2_reader::requirements::If002;
     satisfy if002 by system.reader;
@@ -487,44 +509,44 @@ package SnakeOILArchitecture {
     satisfy reqRdr013Node by system.reader;
     requirement reqWrt008Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt008;
     satisfy reqWrt008Node by system.writer;
-    requirement reqSrd047Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd047;
-    satisfy reqSrd047Node by system.reader.structureReader;
-    requirement reqSrd048Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd048;
-    satisfy reqSrd048Node by system.reader.structureReader;
-    requirement reqSrd049Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd049;
-    satisfy reqSrd049Node by system.reader.structureReader;
-    requirement reqSrd050Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd050;
-    satisfy reqSrd050Node by system.reader.structureReader;
-    requirement reqSrd051Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd051;
-    satisfy reqSrd051Node by system.reader.structureReader;
-    requirement reqSrd052Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd052;
-    satisfy reqSrd052Node by system.reader.structureReader;
-    requirement reqSrd053Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd053;
-    satisfy reqSrd053Node by system.reader.structureReader;
-    requirement reqSrd054Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd054;
-    satisfy reqSrd054Node by system.reader.structureReader;
-    requirement reqSrd055Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd055;
-    satisfy reqSrd055Node by system.reader.structureReader;
-    requirement reqSrd056Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd056;
-    satisfy reqSrd056Node by system.reader.structureReader;
-    requirement reqSwr030Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr030;
-    satisfy reqSwr030Node by system.writer.structureWriter;
-    requirement reqSwr031Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr031;
-    satisfy reqSwr031Node by system.writer.structureWriter;
-    requirement reqSwr032Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr032;
-    satisfy reqSwr032Node by system.writer.structureWriter;
-    requirement reqSwr033Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr033;
-    satisfy reqSwr033Node by system.writer.structureWriter;
-    requirement reqSwr034Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr034;
-    satisfy reqSwr034Node by system.writer.structureWriter;
-    requirement reqSwr035Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr035;
-    satisfy reqSwr035Node by system.writer.structureWriter;
-    requirement reqSrd057Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd057;
-    satisfy reqSrd057Node by system.reader.structureReader;
-    requirement reqSrd058Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd058;
-    satisfy reqSrd058Node by system.reader.structureReader;
-    requirement reqSwr036Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr036;
-    satisfy reqSwr036Node by system.writer.structureWriter;
+    requirement reqSrd047Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd047;
+    satisfy reqSrd047Node by system.reader.behaviorReader;
+    requirement reqSrd048Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd048;
+    satisfy reqSrd048Node by system.reader.behaviorReader;
+    requirement reqSrd049Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd049;
+    satisfy reqSrd049Node by system.reader.behaviorReader;
+    requirement reqSrd050Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd050;
+    satisfy reqSrd050Node by system.reader.behaviorReader;
+    requirement reqSrd051Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd051;
+    satisfy reqSrd051Node by system.reader.behaviorReader;
+    requirement reqSrd052Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd052;
+    satisfy reqSrd052Node by system.reader.behaviorReader;
+    requirement reqSrd053Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd053;
+    satisfy reqSrd053Node by system.reader.behaviorReader;
+    requirement reqSrd054Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd054;
+    satisfy reqSrd054Node by system.reader.behaviorReader;
+    requirement reqSrd055Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd055;
+    satisfy reqSrd055Node by system.reader.behaviorReader;
+    requirement reqSrd056Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd056;
+    satisfy reqSrd056Node by system.reader.behaviorReader;
+    requirement reqSwr030Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr030;
+    satisfy reqSwr030Node by system.writer.behaviorWriter;
+    requirement reqSwr031Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr031;
+    satisfy reqSwr031Node by system.writer.behaviorWriter;
+    requirement reqSwr032Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr032;
+    satisfy reqSwr032Node by system.writer.behaviorWriter;
+    requirement reqSwr033Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr033;
+    satisfy reqSwr033Node by system.writer.behaviorWriter;
+    requirement reqSwr034Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr034;
+    satisfy reqSwr034Node by system.writer.behaviorWriter;
+    requirement reqSwr035Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr035;
+    satisfy reqSwr035Node by system.writer.behaviorWriter;
+    requirement reqSrd057Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd057;
+    satisfy reqSrd057Node by system.reader.behaviorReader;
+    requirement reqSrd058Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd058;
+    satisfy reqSrd058Node by system.reader.behaviorReader;
+    requirement reqSwr036Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr036;
+    satisfy reqSwr036Node by system.writer.behaviorWriter;
 
     // slice 7: corpus structure forms (REQ-SYN-023..029, REQ-STR-021..027, REQ-REF-007, node level)
     requirement reqSyn023 : Spec_snakeoil::requirements::ReqSyn023;

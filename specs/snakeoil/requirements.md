@@ -96,6 +96,7 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-005
+- Whole-node: needs the vocabulary and the reader together; decided at integration step 5 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -153,6 +154,7 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-009
+- Whole-node: needs the vocabulary and the reader together; decided at integration step 5 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -265,15 +267,16 @@
 ### REQ-STR-002 – Scalar library import
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure translation
-- Text: The SnakeOILSystem shall begin every package with the import of the SysML scalar value library.
+- Text: The SnakeOILSystem shall write the import of the SysML scalar value library as the first import of every package.
 - Rationale: Found in round 03: Integer, Real, Boolean and String fail to resolve without `private import ScalarValues::*;`.
 - Parent: FR-2
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-002
-- Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Status: Draft
+- History: Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved)
 
 ### REQ-STR-003 – Scalar type mapping
 - Level: top   Subject: SnakeOILSystem
@@ -285,6 +288,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-003
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -311,6 +315,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-005
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -337,6 +342,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-007
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -350,6 +356,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-008
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -363,6 +370,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-009
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -376,6 +384,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-010
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -480,6 +489,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-003
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -506,6 +516,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-RQT-005
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -757,6 +768,7 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-004
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -769,9 +781,9 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
-- Verified by: TC-REF-005
+- Verified by: SMOKE-TRN-001
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-23 proposed 2026-12-05: Verified by points at the existing check SMOKE-TRN-001 (TC-REF-005 never existed)
 
 ### REQ-REF-006 – Snake output acceptance
 - Level: top   Subject: SnakeOILSystem
@@ -796,6 +808,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-001
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -809,6 +822,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-002
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -822,6 +836,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-003
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
@@ -1537,6 +1552,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-REF-010
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
 

@@ -1,5 +1,13 @@
 # Handover: SnakeOIL
 
+## Update 2026-12-05: amendment A-23 installed
+
+Integration tests, contract suites and the missing checks of the G-MVP verification (F-3, F-4, F-13, F-15) are specified, reviewed by maldun and staged; see the A-23 entry of `implementation-log.md`. Installed by maldun, all checks green, TR-A23-001 to 005 logged. Next: commit and tag `plan-baseline-a23`, set the Status lines, verify G-MVP again. Open from the report: F-5 to F-12, F-14, F-16 to F-18. The moved state machine requirements are `Draft` now.
+
+## Update 2026-12-05 (ninth session): commit-phase drafts
+
+Drafted, nothing merged, tagged or pushed: `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `CHANGELOG.md`; stale slice 9 lines in `deployment/current-state.md` and `prototype/status.md` corrected. Checks at `379fc95` as below (also 657 passed in a clean worktree). Corrections to the list below, details in the merge request draft: `goal/mvp.core` is already contained in `goal/mvp` (nothing to merge there); `Draft` Status lines are not limited to slices 4 to 9; `goal_check` has 128 errors (GL4, GL5; the 15 "frozen, but changed" are only the added `Frozen:` line); VAL-001/VAL-002 of the goal files do not match `test-spec.md`; no report verifies G-MVP as a whole; there is no CI for `merge_gate.py`.
+
 ## Start here (2026-12-01, end of the eighth session)
 
 **State.** Branch `goal/mvp`, HEAD `16150fc`, working tree clean. Slices 1 to 9 are implemented and each verified independently (reports `specs/snakeoil/verification-report-slice*.md`, `-a20-a21.md`); the A-20/A-21 re-verification and the slice 9 verification found no blocker and all their findings are fixed (regression tests in `tests/unit/test_verification_findings_slice9.py` and `test_reverification_a20_a21.py`). Evidence: 657 fast and 21 large checks (real pilot, container engine) pass; `.venv/bin/ruff check src tests`, `.venv/bin/mypy src` clean; `trace_check.py` shows only the 30 older errors; `model_sync.py` clean. Requirements of slices 4 to 9 are all `Draft`.

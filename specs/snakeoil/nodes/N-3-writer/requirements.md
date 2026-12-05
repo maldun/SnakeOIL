@@ -8,6 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011 |
+| 2 | Interface contracts | What the node hands to others | IF-003 |
 
 
 ## Requirements
@@ -48,6 +49,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-003
+- Whole-node: the pilot judges the whole text; decided at integration step 3 of N-3
 - Status: Draft
 - History: –
 
@@ -173,3 +175,17 @@ none
 | REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |
 | REQ-WRT-010 | high | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008 | Writer | – | – | TC-WRT-010 | Draft |
 | REQ-WRT-011 | high | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009 | Writer | – | – | TC-WRT-011 | Draft |
+
+### IF-003 – SysML text interface
+- Level: high   Subject: Writer
+- Group: Interface contracts
+- Text: The Writer shall provide the translation of a model as one SysML v2 package in text with line feeds as line ends, ending with one.
+- Rationale: Contract between the writer, the reference check and a reading agent (IF-003). The stand-in replays pilot-accepted expected files. Example: `package Snake {` ... `}`.
+- Parent: REQ-STR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Verified by: TC-IFC-003
+- Whole-node: interface of the whole writer; decided at integration step 1 of N-3
+- Status: Draft
+- History: A-23 proposed 2026-12-05

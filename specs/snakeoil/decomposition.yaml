@@ -211,7 +211,7 @@ decomposition:
       location: tests/helpers/mocks/if_001_model_vocabulary.py
       does:
       - offers the names a model may import (Part, Port, Requirement, StateMachine,
-        implies, always, expr)
+        implies, always)
       does_not:
       - checks types
       - runs any behavior
@@ -352,10 +352,12 @@ decomposition:
       reason: 'MVP speed: small, needed by reader and writer'
     - child: N-2
       test: tests/integration/N-0/step_05
+      decides: [REQ-SYN-005, REQ-SYN-009]
       reason: 'MVP speed: structure part first (N-2.1), thin end-to-end slice with
         N-3.1'
     - child: N-3
       test: tests/integration/N-0/step_06
+      decides: [REQ-STR-002, REQ-STR-003, REQ-STR-005, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-RQT-003, REQ-RQT-005, REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-REF-004, REQ-REF-010]
       reason: 'MVP speed: structure part first (N-3.1) closes the first end-to-end
         slice'
   - node: N-2
@@ -363,18 +365,23 @@ decomposition:
     order:
     - child: N-2.1
       test: tests/integration/N-2/step_01
+      decides: [IF-002, REQ-RDR-010]
     - child: N-2.2
       test: tests/integration/N-2/step_02
+      decides: [IF-006]
     - child: N-2.3
       test: tests/integration/N-2/step_03
+      decides: [IF-007]
   - node: N-3
     skeleton: tests/integration/N-3/step_00
     order:
     - child: N-3.1
       test: tests/integration/N-3/step_01
+      decides: [IF-003]
       reason: 'MVP speed: owns the fragment sink and writes structure; closes the
         first end-to-end slice before requirements and behavior'
     - child: N-3.2
       test: tests/integration/N-3/step_02
     - child: N-3.3
       test: tests/integration/N-3/step_03
+      decides: [REQ-WRT-003]

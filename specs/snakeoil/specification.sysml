@@ -8,9 +8,11 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -137,6 +139,7 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-005";
+            attribute 'Whole-node' = "needs the vocabulary and the reader together; decided at integration step 5 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -214,6 +217,7 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-009";
+            attribute 'Whole-node' = "needs the vocabulary and the reader together; decided at integration step 5 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -376,7 +380,7 @@ package Spec_snakeoil {
         dependency 'REQ-STR-001:Parent:FR-2' from 'REQ-STR-001' to 'FR-2';
         dependency 'REQ-STR-001:Verified by:TC-STR-001' from 'REQ-STR-001' to 'TC-STR-001';
         requirement def <'REQ-STR-002'> ReqStr002 {
-            doc /* The SnakeOILSystem shall begin every package with the import of the SysML scalar value library. */
+            doc /* The SnakeOILSystem shall write the import of the SysML scalar value library as the first import of every package. */
             attribute '@Title' = "Scalar library import";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -388,8 +392,9 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-002";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved)";
         }
         dependency 'REQ-STR-002:Parent:FR-2' from 'REQ-STR-002' to 'FR-2';
         dependency 'REQ-STR-002:Verified by:TC-STR-002' from 'REQ-STR-002' to 'TC-STR-002';
@@ -406,6 +411,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-003";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -442,6 +448,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-005";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -478,6 +485,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-007";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -496,6 +504,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-008";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -514,6 +523,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-009";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -532,6 +542,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-010";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -681,6 +692,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-003";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -717,6 +729,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-RQT-005";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -1066,6 +1079,7 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-004";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -1084,13 +1098,13 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
-            attribute 'Verified by' = "TC-REF-005";
+            attribute 'Verified by' = "SMOKE-TRN-001";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-23 proposed 2026-12-05: Verified by points at the existing check SMOKE-TRN-001 (TC-REF-005 never existed)";
         }
         dependency 'REQ-REF-005:Parent:FR-2' from 'REQ-REF-005' to 'FR-2';
         dependency 'REQ-REF-005:Parent:NFR-5' from 'REQ-REF-005' to 'NFR-5';
-        dependency 'REQ-REF-005:Verified by:TC-REF-005' from 'REQ-REF-005' to 'TC-REF-005';
+        dependency 'REQ-REF-005:Verified by:SMOKE-TRN-001' from 'REQ-REF-005' to 'SMOKE-TRN-001';
         requirement def <'REQ-REF-006'> ReqRef006 {
             doc /* The SnakeOILSystem shall produce, from the Snake example model, SysML accepted by the pilot implementation. */
             attribute '@Title' = "Snake output acceptance";
@@ -1123,6 +1137,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-001";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -1141,6 +1156,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-002";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -1160,6 +1176,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-003";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
         }
@@ -2222,6 +2239,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-010";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05";
         }
@@ -2366,9 +2384,11 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -2381,13 +2401,13 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
-        //| | 9 | Contracts | – | TR-SL2-006 |
+        //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
         //| | 10 | Smoke | – | TR-SL2-007 |
-        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001 |
+        //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001 |
         //|
         //|
@@ -3923,12 +3943,253 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A22-002:Applies to:TC-SRD-113' from 'TR-A22-002' to 'TC-SRD-113';
         dependency 'TR-A22-002:Applies to:TC-TRN-010' from 'TR-A22-002' to 'TC-TRN-010';
         dependency 'TR-A22-002:Applies to:TC-SWR-014' from 'TR-A22-002' to 'TC-SWR-014';
         dependency 'TR-A22-002:Requirement:REQ-SRD-108' from 'TR-A22-002' to 'REQ-SRD-108';
+        requirement def <'TR-A23-001'> TrA23001 {
+            doc /* The expected SysML lines, messages and exit codes of these checks shall be written by hand in the check, from the scenario, and not taken from a run of the product. */
+            attribute '@Title' = "A-23 known answers";
+            attribute 'Applies to' = "TC-SYN-001, TC-SYN-002, TC-SYN-003, TC-SYN-006, TC-SYN-007, TC-SYN-009, TC-SYN-010, TC-STR-001, TC-STR-002, TC-STR-003, TC-STR-004, TC-STR-005, TC-STR-006, TC-STR-007, TC-STR-008, TC-STR-009, TC-STR-010, TC-DGN-001, TC-DGN-002, TC-DGN-003, TC-DGN-004, TC-DGN-005, TC-REP-001, TC-REP-002, TC-REP-003, TC-REP-004, TC-REF-001, TC-REF-002, TC-REF-003, TC-SRD-023, TC-SRD-024, TC-SRD-025, TC-SRD-026, TC-SRD-027, TC-SRD-028, TC-SRD-029, TC-SWR-023";
+            attribute 'Requirement' = "REQ-STR-001";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An expected value copied from the product only repeats it.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A23-001:Applies to:TC-SYN-001' from 'TR-A23-001' to 'TC-SYN-001';
+        dependency 'TR-A23-001:Applies to:TC-SYN-002' from 'TR-A23-001' to 'TC-SYN-002';
+        dependency 'TR-A23-001:Applies to:TC-SYN-003' from 'TR-A23-001' to 'TC-SYN-003';
+        dependency 'TR-A23-001:Applies to:TC-SYN-006' from 'TR-A23-001' to 'TC-SYN-006';
+        dependency 'TR-A23-001:Applies to:TC-SYN-007' from 'TR-A23-001' to 'TC-SYN-007';
+        dependency 'TR-A23-001:Applies to:TC-SYN-009' from 'TR-A23-001' to 'TC-SYN-009';
+        dependency 'TR-A23-001:Applies to:TC-SYN-010' from 'TR-A23-001' to 'TC-SYN-010';
+        dependency 'TR-A23-001:Applies to:TC-STR-001' from 'TR-A23-001' to 'TC-STR-001';
+        dependency 'TR-A23-001:Applies to:TC-STR-002' from 'TR-A23-001' to 'TC-STR-002';
+        dependency 'TR-A23-001:Applies to:TC-STR-003' from 'TR-A23-001' to 'TC-STR-003';
+        dependency 'TR-A23-001:Applies to:TC-STR-004' from 'TR-A23-001' to 'TC-STR-004';
+        dependency 'TR-A23-001:Applies to:TC-STR-005' from 'TR-A23-001' to 'TC-STR-005';
+        dependency 'TR-A23-001:Applies to:TC-STR-006' from 'TR-A23-001' to 'TC-STR-006';
+        dependency 'TR-A23-001:Applies to:TC-STR-007' from 'TR-A23-001' to 'TC-STR-007';
+        dependency 'TR-A23-001:Applies to:TC-STR-008' from 'TR-A23-001' to 'TC-STR-008';
+        dependency 'TR-A23-001:Applies to:TC-STR-009' from 'TR-A23-001' to 'TC-STR-009';
+        dependency 'TR-A23-001:Applies to:TC-STR-010' from 'TR-A23-001' to 'TC-STR-010';
+        dependency 'TR-A23-001:Applies to:TC-DGN-001' from 'TR-A23-001' to 'TC-DGN-001';
+        dependency 'TR-A23-001:Applies to:TC-DGN-002' from 'TR-A23-001' to 'TC-DGN-002';
+        dependency 'TR-A23-001:Applies to:TC-DGN-003' from 'TR-A23-001' to 'TC-DGN-003';
+        dependency 'TR-A23-001:Applies to:TC-DGN-004' from 'TR-A23-001' to 'TC-DGN-004';
+        dependency 'TR-A23-001:Applies to:TC-DGN-005' from 'TR-A23-001' to 'TC-DGN-005';
+        dependency 'TR-A23-001:Applies to:TC-REP-001' from 'TR-A23-001' to 'TC-REP-001';
+        dependency 'TR-A23-001:Applies to:TC-REP-002' from 'TR-A23-001' to 'TC-REP-002';
+        dependency 'TR-A23-001:Applies to:TC-REP-003' from 'TR-A23-001' to 'TC-REP-003';
+        dependency 'TR-A23-001:Applies to:TC-REP-004' from 'TR-A23-001' to 'TC-REP-004';
+        dependency 'TR-A23-001:Applies to:TC-REF-001' from 'TR-A23-001' to 'TC-REF-001';
+        dependency 'TR-A23-001:Applies to:TC-REF-002' from 'TR-A23-001' to 'TC-REF-002';
+        dependency 'TR-A23-001:Applies to:TC-REF-003' from 'TR-A23-001' to 'TC-REF-003';
+        dependency 'TR-A23-001:Applies to:TC-SRD-023' from 'TR-A23-001' to 'TC-SRD-023';
+        dependency 'TR-A23-001:Applies to:TC-SRD-024' from 'TR-A23-001' to 'TC-SRD-024';
+        dependency 'TR-A23-001:Applies to:TC-SRD-025' from 'TR-A23-001' to 'TC-SRD-025';
+        dependency 'TR-A23-001:Applies to:TC-SRD-026' from 'TR-A23-001' to 'TC-SRD-026';
+        dependency 'TR-A23-001:Applies to:TC-SRD-027' from 'TR-A23-001' to 'TC-SRD-027';
+        dependency 'TR-A23-001:Applies to:TC-SRD-028' from 'TR-A23-001' to 'TC-SRD-028';
+        dependency 'TR-A23-001:Applies to:TC-SRD-029' from 'TR-A23-001' to 'TC-SRD-029';
+        dependency 'TR-A23-001:Applies to:TC-SWR-023' from 'TR-A23-001' to 'TC-SWR-023';
+        dependency 'TR-A23-001:Requirement:REQ-STR-001' from 'TR-A23-001' to 'REQ-STR-001';
+        requirement def <'TR-A23-002'> TrA23002 {
+            doc /* Each contract suite shall run the same checks against the stand-in and against the real provider, and each stand-in shall be built from hand-written or recorded data without calling the provider. */
+            attribute '@Title' = "A-23 contract suites";
+            attribute 'Applies to' = "TC-IFC-001, TC-IFC-003, TC-IFC-005, TC-IFC-007, TC-IFC-008";
+            attribute 'Requirement' = "IF-001";
+            attribute 'Group' = "Contracts";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A stand-in that calls the provider cannot disagree with it.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A23-002:Applies to:TC-IFC-001' from 'TR-A23-002' to 'TC-IFC-001';
+        dependency 'TR-A23-002:Applies to:TC-IFC-003' from 'TR-A23-002' to 'TC-IFC-003';
+        dependency 'TR-A23-002:Applies to:TC-IFC-005' from 'TR-A23-002' to 'TC-IFC-005';
+        dependency 'TR-A23-002:Applies to:TC-IFC-007' from 'TR-A23-002' to 'TC-IFC-007';
+        dependency 'TR-A23-002:Applies to:TC-IFC-008' from 'TR-A23-002' to 'TC-IFC-008';
+        dependency 'TR-A23-002:Requirement:IF-001' from 'TR-A23-002' to 'IF-001';
+        requirement def <'TR-A23-003'> TrA23003 {
+            doc /* An integration step shall use the real parts of its own and earlier steps and stand-ins for the later ones; where the code offers no way to swap a part, the step shall compare that part's share of the result with its stand-in's. */
+            attribute '@Title' = "A-23 integration steps";
+            attribute 'Applies to' = "TC-INT-001, TC-INT-002, TC-INT-003, TC-INT-004, TC-INT-005, TC-INT-006, TC-INT-007, TC-INT-008, TC-INT-009, TC-INT-010, TC-INT-011, TC-INT-012, TC-INT-013, TC-INT-014, TC-INT-015";
+            attribute 'Requirement' = "IF-002";
+            attribute 'Group' = "Stand-in fidelity";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The readers and writers of one node call each other directly; a step cannot always replace one in a running translation. This limit is accepted rather than changing the code.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A23-003:Applies to:TC-INT-001' from 'TR-A23-003' to 'TC-INT-001';
+        dependency 'TR-A23-003:Applies to:TC-INT-002' from 'TR-A23-003' to 'TC-INT-002';
+        dependency 'TR-A23-003:Applies to:TC-INT-003' from 'TR-A23-003' to 'TC-INT-003';
+        dependency 'TR-A23-003:Applies to:TC-INT-004' from 'TR-A23-003' to 'TC-INT-004';
+        dependency 'TR-A23-003:Applies to:TC-INT-005' from 'TR-A23-003' to 'TC-INT-005';
+        dependency 'TR-A23-003:Applies to:TC-INT-006' from 'TR-A23-003' to 'TC-INT-006';
+        dependency 'TR-A23-003:Applies to:TC-INT-007' from 'TR-A23-003' to 'TC-INT-007';
+        dependency 'TR-A23-003:Applies to:TC-INT-008' from 'TR-A23-003' to 'TC-INT-008';
+        dependency 'TR-A23-003:Applies to:TC-INT-009' from 'TR-A23-003' to 'TC-INT-009';
+        dependency 'TR-A23-003:Applies to:TC-INT-010' from 'TR-A23-003' to 'TC-INT-010';
+        dependency 'TR-A23-003:Applies to:TC-INT-011' from 'TR-A23-003' to 'TC-INT-011';
+        dependency 'TR-A23-003:Applies to:TC-INT-012' from 'TR-A23-003' to 'TC-INT-012';
+        dependency 'TR-A23-003:Applies to:TC-INT-013' from 'TR-A23-003' to 'TC-INT-013';
+        dependency 'TR-A23-003:Applies to:TC-INT-014' from 'TR-A23-003' to 'TC-INT-014';
+        dependency 'TR-A23-003:Applies to:TC-INT-015' from 'TR-A23-003' to 'TC-INT-015';
+        dependency 'TR-A23-003:Requirement:IF-002' from 'TR-A23-003' to 'IF-002';
+        requirement def <'TR-A23-004'> TrA23004 {
+            doc /* Because the product already exists, each new check shall be shown to fail once against a deliberately broken expected value, stand-in or copy of the product, and the run shall be recorded in the implementation log. */
+            attribute '@Title' = "A-23 ability to fail";
+            attribute 'Applies to' = "TC-SYN-001, TC-SYN-002, TC-SYN-003, TC-SYN-006, TC-SYN-007, TC-SYN-009, TC-SYN-010, TC-STR-001, TC-STR-002, TC-STR-003, TC-STR-004, TC-STR-005, TC-STR-006, TC-STR-007, TC-STR-008, TC-STR-009, TC-STR-010, TC-DGN-001, TC-DGN-002, TC-DGN-003, TC-DGN-004, TC-DGN-005, TC-REP-001, TC-REP-002, TC-REP-003, TC-REP-004, TC-REF-001, TC-REF-002, TC-REF-003, TC-SRD-023, TC-SRD-024, TC-SRD-025, TC-SRD-026, TC-SRD-027, TC-SRD-028, TC-SRD-029, TC-SWR-023, TC-IFC-001, TC-IFC-003, TC-IFC-005, TC-IFC-007, TC-IFC-008, TC-INT-001, TC-INT-002, TC-INT-003, TC-INT-004, TC-INT-005, TC-INT-006, TC-INT-007, TC-INT-008, TC-INT-009, TC-INT-010, TC-INT-011, TC-INT-012, TC-INT-013, TC-INT-014, TC-INT-015";
+            attribute 'Requirement' = "REQ-DGN-001";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "These checks cannot be red before the code; without this they could pass whatever the product does.";
+            attribute 'Credibility aspect' = "power and false-alarm rate";
+            attribute 'Verified by' = "mutation";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A23-004:Applies to:TC-SYN-001' from 'TR-A23-004' to 'TC-SYN-001';
+        dependency 'TR-A23-004:Applies to:TC-SYN-002' from 'TR-A23-004' to 'TC-SYN-002';
+        dependency 'TR-A23-004:Applies to:TC-SYN-003' from 'TR-A23-004' to 'TC-SYN-003';
+        dependency 'TR-A23-004:Applies to:TC-SYN-006' from 'TR-A23-004' to 'TC-SYN-006';
+        dependency 'TR-A23-004:Applies to:TC-SYN-007' from 'TR-A23-004' to 'TC-SYN-007';
+        dependency 'TR-A23-004:Applies to:TC-SYN-009' from 'TR-A23-004' to 'TC-SYN-009';
+        dependency 'TR-A23-004:Applies to:TC-SYN-010' from 'TR-A23-004' to 'TC-SYN-010';
+        dependency 'TR-A23-004:Applies to:TC-STR-001' from 'TR-A23-004' to 'TC-STR-001';
+        dependency 'TR-A23-004:Applies to:TC-STR-002' from 'TR-A23-004' to 'TC-STR-002';
+        dependency 'TR-A23-004:Applies to:TC-STR-003' from 'TR-A23-004' to 'TC-STR-003';
+        dependency 'TR-A23-004:Applies to:TC-STR-004' from 'TR-A23-004' to 'TC-STR-004';
+        dependency 'TR-A23-004:Applies to:TC-STR-005' from 'TR-A23-004' to 'TC-STR-005';
+        dependency 'TR-A23-004:Applies to:TC-STR-006' from 'TR-A23-004' to 'TC-STR-006';
+        dependency 'TR-A23-004:Applies to:TC-STR-007' from 'TR-A23-004' to 'TC-STR-007';
+        dependency 'TR-A23-004:Applies to:TC-STR-008' from 'TR-A23-004' to 'TC-STR-008';
+        dependency 'TR-A23-004:Applies to:TC-STR-009' from 'TR-A23-004' to 'TC-STR-009';
+        dependency 'TR-A23-004:Applies to:TC-STR-010' from 'TR-A23-004' to 'TC-STR-010';
+        dependency 'TR-A23-004:Applies to:TC-DGN-001' from 'TR-A23-004' to 'TC-DGN-001';
+        dependency 'TR-A23-004:Applies to:TC-DGN-002' from 'TR-A23-004' to 'TC-DGN-002';
+        dependency 'TR-A23-004:Applies to:TC-DGN-003' from 'TR-A23-004' to 'TC-DGN-003';
+        dependency 'TR-A23-004:Applies to:TC-DGN-004' from 'TR-A23-004' to 'TC-DGN-004';
+        dependency 'TR-A23-004:Applies to:TC-DGN-005' from 'TR-A23-004' to 'TC-DGN-005';
+        dependency 'TR-A23-004:Applies to:TC-REP-001' from 'TR-A23-004' to 'TC-REP-001';
+        dependency 'TR-A23-004:Applies to:TC-REP-002' from 'TR-A23-004' to 'TC-REP-002';
+        dependency 'TR-A23-004:Applies to:TC-REP-003' from 'TR-A23-004' to 'TC-REP-003';
+        dependency 'TR-A23-004:Applies to:TC-REP-004' from 'TR-A23-004' to 'TC-REP-004';
+        dependency 'TR-A23-004:Applies to:TC-REF-001' from 'TR-A23-004' to 'TC-REF-001';
+        dependency 'TR-A23-004:Applies to:TC-REF-002' from 'TR-A23-004' to 'TC-REF-002';
+        dependency 'TR-A23-004:Applies to:TC-REF-003' from 'TR-A23-004' to 'TC-REF-003';
+        dependency 'TR-A23-004:Applies to:TC-SRD-023' from 'TR-A23-004' to 'TC-SRD-023';
+        dependency 'TR-A23-004:Applies to:TC-SRD-024' from 'TR-A23-004' to 'TC-SRD-024';
+        dependency 'TR-A23-004:Applies to:TC-SRD-025' from 'TR-A23-004' to 'TC-SRD-025';
+        dependency 'TR-A23-004:Applies to:TC-SRD-026' from 'TR-A23-004' to 'TC-SRD-026';
+        dependency 'TR-A23-004:Applies to:TC-SRD-027' from 'TR-A23-004' to 'TC-SRD-027';
+        dependency 'TR-A23-004:Applies to:TC-SRD-028' from 'TR-A23-004' to 'TC-SRD-028';
+        dependency 'TR-A23-004:Applies to:TC-SRD-029' from 'TR-A23-004' to 'TC-SRD-029';
+        dependency 'TR-A23-004:Applies to:TC-SWR-023' from 'TR-A23-004' to 'TC-SWR-023';
+        dependency 'TR-A23-004:Applies to:TC-IFC-001' from 'TR-A23-004' to 'TC-IFC-001';
+        dependency 'TR-A23-004:Applies to:TC-IFC-003' from 'TR-A23-004' to 'TC-IFC-003';
+        dependency 'TR-A23-004:Applies to:TC-IFC-005' from 'TR-A23-004' to 'TC-IFC-005';
+        dependency 'TR-A23-004:Applies to:TC-IFC-007' from 'TR-A23-004' to 'TC-IFC-007';
+        dependency 'TR-A23-004:Applies to:TC-IFC-008' from 'TR-A23-004' to 'TC-IFC-008';
+        dependency 'TR-A23-004:Applies to:TC-INT-001' from 'TR-A23-004' to 'TC-INT-001';
+        dependency 'TR-A23-004:Applies to:TC-INT-002' from 'TR-A23-004' to 'TC-INT-002';
+        dependency 'TR-A23-004:Applies to:TC-INT-003' from 'TR-A23-004' to 'TC-INT-003';
+        dependency 'TR-A23-004:Applies to:TC-INT-004' from 'TR-A23-004' to 'TC-INT-004';
+        dependency 'TR-A23-004:Applies to:TC-INT-005' from 'TR-A23-004' to 'TC-INT-005';
+        dependency 'TR-A23-004:Applies to:TC-INT-006' from 'TR-A23-004' to 'TC-INT-006';
+        dependency 'TR-A23-004:Applies to:TC-INT-007' from 'TR-A23-004' to 'TC-INT-007';
+        dependency 'TR-A23-004:Applies to:TC-INT-008' from 'TR-A23-004' to 'TC-INT-008';
+        dependency 'TR-A23-004:Applies to:TC-INT-009' from 'TR-A23-004' to 'TC-INT-009';
+        dependency 'TR-A23-004:Applies to:TC-INT-010' from 'TR-A23-004' to 'TC-INT-010';
+        dependency 'TR-A23-004:Applies to:TC-INT-011' from 'TR-A23-004' to 'TC-INT-011';
+        dependency 'TR-A23-004:Applies to:TC-INT-012' from 'TR-A23-004' to 'TC-INT-012';
+        dependency 'TR-A23-004:Applies to:TC-INT-013' from 'TR-A23-004' to 'TC-INT-013';
+        dependency 'TR-A23-004:Applies to:TC-INT-014' from 'TR-A23-004' to 'TC-INT-014';
+        dependency 'TR-A23-004:Applies to:TC-INT-015' from 'TR-A23-004' to 'TC-INT-015';
+        dependency 'TR-A23-004:Requirement:REQ-DGN-001' from 'TR-A23-004' to 'REQ-DGN-001';
+        requirement def <'TR-A23-005'> TrA23005 {
+            doc /* The stage 0 and 1 checks of A-23 shall run without network and without a container engine and write no file outside a temporary folder; only the pilot parts of TC-INT-007 and TC-INT-015 are marked large and use the pinned real pilot. */
+            attribute '@Title' = "A-23 isolation";
+            attribute 'Applies to' = "TC-SYN-001, TC-SYN-002, TC-SYN-003, TC-SYN-006, TC-SYN-007, TC-SYN-009, TC-SYN-010, TC-STR-001, TC-STR-002, TC-STR-003, TC-STR-004, TC-STR-005, TC-STR-006, TC-STR-007, TC-STR-008, TC-STR-009, TC-STR-010, TC-DGN-001, TC-DGN-002, TC-DGN-003, TC-DGN-004, TC-DGN-005, TC-REP-001, TC-REP-002, TC-REP-003, TC-REP-004, TC-REF-001, TC-REF-002, TC-REF-003, TC-SRD-023, TC-SRD-024, TC-SRD-025, TC-SRD-026, TC-SRD-027, TC-SRD-028, TC-SRD-029, TC-SWR-023, TC-IFC-001, TC-IFC-003, TC-IFC-005, TC-IFC-007, TC-IFC-008, TC-INT-001, TC-INT-002, TC-INT-003, TC-INT-004, TC-INT-005, TC-INT-006, TC-INT-007, TC-INT-008, TC-INT-009, TC-INT-010, TC-INT-011, TC-INT-012, TC-INT-013, TC-INT-014, TC-INT-015";
+            attribute 'Requirement' = "REQ-REP-002";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 stays below 2 minutes (M27).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A23-005:Applies to:TC-SYN-001' from 'TR-A23-005' to 'TC-SYN-001';
+        dependency 'TR-A23-005:Applies to:TC-SYN-002' from 'TR-A23-005' to 'TC-SYN-002';
+        dependency 'TR-A23-005:Applies to:TC-SYN-003' from 'TR-A23-005' to 'TC-SYN-003';
+        dependency 'TR-A23-005:Applies to:TC-SYN-006' from 'TR-A23-005' to 'TC-SYN-006';
+        dependency 'TR-A23-005:Applies to:TC-SYN-007' from 'TR-A23-005' to 'TC-SYN-007';
+        dependency 'TR-A23-005:Applies to:TC-SYN-009' from 'TR-A23-005' to 'TC-SYN-009';
+        dependency 'TR-A23-005:Applies to:TC-SYN-010' from 'TR-A23-005' to 'TC-SYN-010';
+        dependency 'TR-A23-005:Applies to:TC-STR-001' from 'TR-A23-005' to 'TC-STR-001';
+        dependency 'TR-A23-005:Applies to:TC-STR-002' from 'TR-A23-005' to 'TC-STR-002';
+        dependency 'TR-A23-005:Applies to:TC-STR-003' from 'TR-A23-005' to 'TC-STR-003';
+        dependency 'TR-A23-005:Applies to:TC-STR-004' from 'TR-A23-005' to 'TC-STR-004';
+        dependency 'TR-A23-005:Applies to:TC-STR-005' from 'TR-A23-005' to 'TC-STR-005';
+        dependency 'TR-A23-005:Applies to:TC-STR-006' from 'TR-A23-005' to 'TC-STR-006';
+        dependency 'TR-A23-005:Applies to:TC-STR-007' from 'TR-A23-005' to 'TC-STR-007';
+        dependency 'TR-A23-005:Applies to:TC-STR-008' from 'TR-A23-005' to 'TC-STR-008';
+        dependency 'TR-A23-005:Applies to:TC-STR-009' from 'TR-A23-005' to 'TC-STR-009';
+        dependency 'TR-A23-005:Applies to:TC-STR-010' from 'TR-A23-005' to 'TC-STR-010';
+        dependency 'TR-A23-005:Applies to:TC-DGN-001' from 'TR-A23-005' to 'TC-DGN-001';
+        dependency 'TR-A23-005:Applies to:TC-DGN-002' from 'TR-A23-005' to 'TC-DGN-002';
+        dependency 'TR-A23-005:Applies to:TC-DGN-003' from 'TR-A23-005' to 'TC-DGN-003';
+        dependency 'TR-A23-005:Applies to:TC-DGN-004' from 'TR-A23-005' to 'TC-DGN-004';
+        dependency 'TR-A23-005:Applies to:TC-DGN-005' from 'TR-A23-005' to 'TC-DGN-005';
+        dependency 'TR-A23-005:Applies to:TC-REP-001' from 'TR-A23-005' to 'TC-REP-001';
+        dependency 'TR-A23-005:Applies to:TC-REP-002' from 'TR-A23-005' to 'TC-REP-002';
+        dependency 'TR-A23-005:Applies to:TC-REP-003' from 'TR-A23-005' to 'TC-REP-003';
+        dependency 'TR-A23-005:Applies to:TC-REP-004' from 'TR-A23-005' to 'TC-REP-004';
+        dependency 'TR-A23-005:Applies to:TC-REF-001' from 'TR-A23-005' to 'TC-REF-001';
+        dependency 'TR-A23-005:Applies to:TC-REF-002' from 'TR-A23-005' to 'TC-REF-002';
+        dependency 'TR-A23-005:Applies to:TC-REF-003' from 'TR-A23-005' to 'TC-REF-003';
+        dependency 'TR-A23-005:Applies to:TC-SRD-023' from 'TR-A23-005' to 'TC-SRD-023';
+        dependency 'TR-A23-005:Applies to:TC-SRD-024' from 'TR-A23-005' to 'TC-SRD-024';
+        dependency 'TR-A23-005:Applies to:TC-SRD-025' from 'TR-A23-005' to 'TC-SRD-025';
+        dependency 'TR-A23-005:Applies to:TC-SRD-026' from 'TR-A23-005' to 'TC-SRD-026';
+        dependency 'TR-A23-005:Applies to:TC-SRD-027' from 'TR-A23-005' to 'TC-SRD-027';
+        dependency 'TR-A23-005:Applies to:TC-SRD-028' from 'TR-A23-005' to 'TC-SRD-028';
+        dependency 'TR-A23-005:Applies to:TC-SRD-029' from 'TR-A23-005' to 'TC-SRD-029';
+        dependency 'TR-A23-005:Applies to:TC-SWR-023' from 'TR-A23-005' to 'TC-SWR-023';
+        dependency 'TR-A23-005:Applies to:TC-IFC-001' from 'TR-A23-005' to 'TC-IFC-001';
+        dependency 'TR-A23-005:Applies to:TC-IFC-003' from 'TR-A23-005' to 'TC-IFC-003';
+        dependency 'TR-A23-005:Applies to:TC-IFC-005' from 'TR-A23-005' to 'TC-IFC-005';
+        dependency 'TR-A23-005:Applies to:TC-IFC-007' from 'TR-A23-005' to 'TC-IFC-007';
+        dependency 'TR-A23-005:Applies to:TC-IFC-008' from 'TR-A23-005' to 'TC-IFC-008';
+        dependency 'TR-A23-005:Applies to:TC-INT-001' from 'TR-A23-005' to 'TC-INT-001';
+        dependency 'TR-A23-005:Applies to:TC-INT-002' from 'TR-A23-005' to 'TC-INT-002';
+        dependency 'TR-A23-005:Applies to:TC-INT-003' from 'TR-A23-005' to 'TC-INT-003';
+        dependency 'TR-A23-005:Applies to:TC-INT-004' from 'TR-A23-005' to 'TC-INT-004';
+        dependency 'TR-A23-005:Applies to:TC-INT-005' from 'TR-A23-005' to 'TC-INT-005';
+        dependency 'TR-A23-005:Applies to:TC-INT-006' from 'TR-A23-005' to 'TC-INT-006';
+        dependency 'TR-A23-005:Applies to:TC-INT-007' from 'TR-A23-005' to 'TC-INT-007';
+        dependency 'TR-A23-005:Applies to:TC-INT-008' from 'TR-A23-005' to 'TC-INT-008';
+        dependency 'TR-A23-005:Applies to:TC-INT-009' from 'TR-A23-005' to 'TC-INT-009';
+        dependency 'TR-A23-005:Applies to:TC-INT-010' from 'TR-A23-005' to 'TC-INT-010';
+        dependency 'TR-A23-005:Applies to:TC-INT-011' from 'TR-A23-005' to 'TC-INT-011';
+        dependency 'TR-A23-005:Applies to:TC-INT-012' from 'TR-A23-005' to 'TC-INT-012';
+        dependency 'TR-A23-005:Applies to:TC-INT-013' from 'TR-A23-005' to 'TC-INT-013';
+        dependency 'TR-A23-005:Applies to:TC-INT-014' from 'TR-A23-005' to 'TC-INT-014';
+        dependency 'TR-A23-005:Applies to:TC-INT-015' from 'TR-A23-005' to 'TC-INT-015';
+        dependency 'TR-A23-005:Requirement:REQ-REP-002' from 'TR-A23-005' to 'REQ-REP-002';
     }
     // file: test-spec.md
     package test_spec {
@@ -3937,9 +4198,11 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -7504,6 +7767,496 @@ package Spec_snakeoil {
             attribute 'c6' = "ACCEPTED each";
             attribute 'c7' = "verdict (stage 3)";
         }
+        verification def <'TC-SYN-001'> TcSyn001 {
+            // style: row
+            attribute 'c1' = "TC-SYN-001";
+            attribute 'c2' = "REQ-SYN-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Only valid Python is accepted: a file whose line 1 is `class Lamp(:`";
+            attribute 'c6' = "exit code 1, no output, one error with the file, line 1 and the name `syntax`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-002'> TcSyn002 {
+            // style: row
+            attribute 'c1' = "TC-SYN-002";
+            attribute 'c2' = "REQ-SYN-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Model code is not executed: a model with `os.system(\"touch ran\")` and `open(\"ran2\", \"w\")` at module level, run in an empty folder";
+            attribute 'c6' = "exit code 0; neither `ran` nor `ran2` exists";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-003'> TcSyn003 {
+            // style: row
+            attribute 'c1' = "TC-SYN-003";
+            attribute 'c2' = "REQ-SYN-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Features without a type annotation are reported: three models: a part member `on = 1`; a port function parameter `setpoint` without annotation; a constraint parameter `l` without annotation";
+            attribute 'c6' = "exit code 1 and an error at the line of the feature naming `on`, `setpoint` and `l`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-006'> TcSyn006 {
+            // style: row
+            attribute 'c1' = "TC-SYN-006";
+            attribute 'c2' = "REQ-SYN-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A state machine is a class with nested states: a part Lamp and `class LampFlow(StateMachine)` with `subject = Lamp` and the nested states Off (initial) and On";
+            attribute 'c6' = "the text has `state def LampFlow` with `state off;` and `state on;` and `entry; then off;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-007'> TcSyn007 {
+            // style: row
+            attribute 'c1' = "TC-SYN-007";
+            attribute 'c2' = "REQ-SYN-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A declarative port is read: lamp.pyio";
+            attribute 'c6' = "the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-009'> TcSyn009 {
+            // style: row
+            attribute 'c1' = "TC-SYN-009";
+            attribute 'c2' = "REQ-SYN-009";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Unit types of the four base types: classes derived from int, float, bool and str with the body `pass`, and a part attribute typed by the int one";
+            attribute 'c6' = "`attribute def` Count :> Integer, Ratio :> Real, Flag :> Boolean, Tag :> String; the attribute is typed Count";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SYN-010'> TcSyn010 {
+            // style: row
+            attribute 'c1' = "TC-SYN-010";
+            attribute 'c2' = "REQ-SYN-010";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A signature port is read: lamp.pyio";
+            attribute 'c6' = "the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-001'> TcStr001 {
+            // style: row
+            attribute 'c1' = "TC-STR-001";
+            attribute 'c2' = "REQ-STR-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "One package named after the module: lamp.pyio";
+            attribute 'c6' = "the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-002'> TcStr002 {
+            // style: row
+            attribute 'c1' = "TC-STR-002";
+            attribute 'c2' = "REQ-STR-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "The scalar library is imported first: lamp.pyio with and without module docstring";
+            attribute 'c6' = "in both the first import inside the package is `private import ScalarValues::*;`; only the package doc comes before it";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-003'> TcStr003 {
+            // style: row
+            attribute 'c1' = "TC-STR-003";
+            attribute 'c2' = "REQ-STR-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Scalar types are mapped: lamp.pyio";
+            attribute 'c6' = "`attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-004'> TcStr004 {
+            // style: row
+            attribute 'c1' = "TC-STR-004";
+            attribute 'c2' = "REQ-STR-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Part classes are part definitions: lamp.pyio";
+            attribute 'c6' = "`part def Sensor` and `part def Heater`, and no other part definition";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-005'> TcStr005 {
+            // style: row
+            attribute 'c1' = "TC-STR-005";
+            attribute 'c2' = "REQ-STR-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A member typed by a part is a part usage: lamp.pyio";
+            attribute 'c6' = "`part sensor : Sensor;` inside Heater";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-006'> TcStr006 {
+            // style: row
+            attribute 'c1' = "TC-STR-006";
+            attribute 'c2' = "REQ-STR-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Scalar and unit members are attributes: lamp.pyio";
+            attribute 'c6' = "`attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-007'> TcStr007 {
+            // style: row
+            attribute 'c1' = "TC-STR-007";
+            attribute 'c2' = "REQ-STR-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Member names in lower camel case, type names unchanged: lamp.pyio";
+            attribute 'c6' = "`max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-008'> TcStr008 {
+            // style: row
+            attribute 'c1' = "TC-STR-008";
+            attribute 'c2' = "REQ-STR-008";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A declarative port: lamp.pyio";
+            attribute 'c6' = "`port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-009'> TcStr009 {
+            // style: row
+            attribute 'c1' = "TC-STR-009";
+            attribute 'c2' = "REQ-STR-009";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A signature port: lamp.pyio";
+            attribute 'c6' = "`port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`; `port status : HeaterStatusPort;` inside Heater";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-STR-010'> TcStr010 {
+            // style: row
+            attribute 'c1' = "TC-STR-010";
+            attribute 'c2' = "REQ-STR-010";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Unit types are attribute definitions: lamp.pyio";
+            attribute 'c6' = "`attribute def Celsius :> Real;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-001'> TcDgn001 {
+            // style: row
+            attribute 'c1' = "TC-DGN-001";
+            attribute 'c2' = "REQ-DGN-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A problem names file, line and element: `undef.pyio` with `level: Brightness` at line 5";
+            attribute 'c6' = "exit code 1 and a message with `undef.pyio`, line 5 and `Brightness`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-002'> TcDgn002 {
+            // style: row
+            attribute 'c1' = "TC-DGN-002";
+            attribute 'c2' = "REQ-DGN-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "An undefined type is reported: the model of TC-DGN-001";
+            attribute 'c6' = "the message says that the type `Brightness` is undefined";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-003'> TcDgn003 {
+            // style: row
+            attribute 'c1' = "TC-DGN-003";
+            attribute 'c2' = "REQ-DGN-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Unsupported constructs are reported: models with, one each: a part member without annotation; a class without a base; a top-level statement `y = 5`";
+            attribute 'c6' = "a message at the line of the construct for each: an error for the first two, a warning for the third";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-004'> TcDgn004 {
+            // style: row
+            attribute 'c1' = "TC-DGN-004";
+            attribute 'c2' = "REQ-DGN-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Reserved names are reported: a part with the attribute `start` at line 5";
+            attribute 'c6' = "exit code 0 and a warning at line 5 naming `start` as used by the SysML libraries";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-005'> TcDgn005 {
+            // style: row
+            attribute 'c1' = "TC-DGN-005";
+            attribute 'c2' = "REQ-DGN-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "No output when there is an error: the model of TC-DGN-001";
+            attribute 'c6' = "nothing on standard output; the output file is not created";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REP-001'> TcRep001 {
+            // style: row
+            attribute 'c1' = "TC-REP-001";
+            attribute 'c2' = "REQ-REP-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Identical output: `examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders";
+            attribute 'c6' = "the two outputs of each model are equal byte for byte";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REP-002'> TcRep002 {
+            // style: row
+            attribute 'c1' = "TC-REP-002";
+            attribute 'c2' = "REQ-REP-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Translation needs no network: `examples/thermostat.pyio` and a process in which creating a socket raises";
+            attribute 'c6' = "exit code 0 and the text equals that of a normal run";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REP-003'> TcRep003 {
+            // style: row
+            attribute 'c1' = "TC-REP-003";
+            attribute 'c2' = "REQ-REP-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "One command per check: DEV_MODE=local";
+            attribute 'c6' = "exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REP-004'> TcRep004 {
+            // style: row
+            attribute 'c1' = "TC-REP-004";
+            attribute 'c2' = "REQ-REP-004";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "0";
+            attribute 'c5' = "The container recipe: `containers/Containerfile` and `requirements-dev.lock`";
+            attribute 'c6' = "the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them";
+            attribute 'c7' = "exact (stage 0)";
+        }
+        verification def <'TC-REF-001'> TcRef001 {
+            // style: row
+            attribute 'c1' = "TC-REF-001";
+            attribute 'c2' = "REQ-REF-001";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "A file is checked and the verdict reported: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken`";
+            attribute 'c6' = "the runner gets the file; `ACCEPTED` and exit code 0; `REJECTED`, all 5 messages and exit code 1";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-002'> TcRef002 {
+            // style: row
+            attribute 'c1' = "TC-REF-002";
+            attribute 'c2' = "REQ-REF-002";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "The examples are fetched into an untracked folder: a temporary root with the pin file and a fake downloader";
+            attribute 'c6' = "the example lies under `third_party/omg-examples/<tag>/`; the repository's `.gitignore` excludes `/third_party/`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-003'> TcRef003 {
+            // style: row
+            attribute 'c1' = "TC-REF-003";
+            attribute 'c2' = "REQ-REF-003";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "The corpus run reports each file: a list of two existing files and a fake runner answering accepted, then rejected";
+            attribute 'c6' = "one verdict line per file with its name, the last line `1 accepted, 1 rejected`, exit code 1";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-001'> TcIfc001 {
+            // style: row
+            attribute 'c1' = "TC-IFC-001";
+            attribute 'c2' = "IF-001";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Vocabulary: stand-in and real package: the stand-in vocabulary and the package snakeoil";
+            attribute 'c6' = "Part, Port, Requirement, StateMachine, implies and always can be imported; a class can derive from Part, Requirement and StateMachine; implies and always can be called";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-003'> TcIfc003 {
+            // style: row
+            attribute 'c1' = "TC-IFC-003";
+            attribute 'c2' = "IF-003";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "SysML text: stand-in and real writer: the stand-in that replays the expected files of the thermostat structure and Snake models, and the real translation of both";
+            attribute 'c6' = "the text starts with `package ` or the package's name line and ends with `}` and a line feed, without carriage returns; two requests give the same text, and stand-in and real text are equal";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-005'> TcIfc005 {
+            // style: row
+            attribute 'c1' = "TC-IFC-005";
+            attribute 'c2' = "IF-005";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Check report: stand-in and real reader of transcripts: the stand-in reports and the reports read from the recorded transcripts `accepted_clean`, `accepted_with_warning`, `rejected_broken`";
+            attribute 'c6' = "accepted, accepted, rejected; each message has severity ERROR or WARNING and a text; line and column are both numbers or both empty; a report is accepted exactly if it has no ERROR";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-007'> TcIfc007 {
+            // style: row
+            attribute 'c1' = "TC-IFC-007";
+            attribute 'c2' = "IF-007";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Behavior model: stand-in and real reader: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio`";
+            attribute 'c6' = "each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order; stand-in and real list are equal";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-IFC-008'> TcIfc008 {
+            // style: row
+            attribute 'c1' = "TC-IFC-008";
+            attribute 'c2' = "IF-008";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "Fragments: stand-in and real writers: the blocks of the stand-in and the blocks of the requirement writer (thermostat) and the behavior writer (Snake)";
+            attribute 'c6' = "every block is a non-empty list of lines indented for the package body, without a package line; each real block is one contiguous piece of the written package, in the order given";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-001'> TcInt001 {
+            // style: row
+            attribute 'c1' = "TC-INT-001";
+            attribute 'c2' = "IF-002, IF-003, IF-005";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 0: walking skeleton, all stand-ins: stand-ins for vocabulary, structure model, problem sink, SysML text and check report";
+            attribute 'c6' = "the chain ends with an accepted report and no error in the sink";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-002'> TcInt002 {
+            // style: row
+            attribute 'c1' = "TC-INT-002";
+            attribute 'c2' = "REQ-ENV-005";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 1: real development environment: the chain of step 0 as a script";
+            attribute 'c6' = "exit code 0 for the working chain, and a non-zero exit code when the script fails";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-003'> TcInt003 {
+            // style: row
+            attribute 'c1' = "TC-INT-003";
+            attribute 'c2' = "IF-003, IF-005";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 2: real reference check: the replayed SysML text in a file, the real check code and a fake runner with recorded transcripts";
+            attribute 'c6' = "the real report has the same verdict and messages as the report stand-in, for an accepted and a rejected run";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-004'> TcInt004 {
+            // style: row
+            attribute 'c1' = "TC-INT-004";
+            attribute 'c2' = "IF-001";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 3: real vocabulary: `examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2";
+            attribute 'c6' = "no finding, and every name the examples import is provided by the real package; the chain ends accepted";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-005'> TcInt005 {
+            // style: row
+            attribute 'c1' = "TC-INT-005";
+            attribute 'c2' = "IF-004";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 4: real diagnostics: the chain of step 3 with the real problem sink";
+            attribute 'c6' = "both are listed in order, formatted `file:line:column: kind: message [name]`, and the error flag is set";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-006'> TcInt006 {
+            // style: row
+            attribute 'c1' = "TC-INT-006";
+            attribute 'c2' = "IF-002, REQ-SYN-005, REQ-SYN-009";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-0 step 5: real reader: the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed";
+            attribute 'c6' = "the structure model equals the structure stand-in; the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-007'> TcInt007 {
+            // style: row
+            attribute 'c1' = "TC-INT-007";
+            attribute 'c2' = "IF-003, REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-RQT-003, REQ-RQT-005, REQ-STR-002, REQ-STR-003, REQ-STR-005, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-REF-004, REQ-REF-010";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "3";
+            attribute 'c5' = "N-0 step 6: the whole translator, no stand-in: the examples thermostat, thermostat_structure and snake, a broken model, a missing path and, if present, the OMG ports";
+            attribute 'c6' = "standard output equals the expected file, and -o writes the same text; exit codes 0, 1 for the broken model and 2 with the path for the missing one; the thermostat text holds the requirement documentation and the `// always` comment; the pilot accepts the outputs and the ports (skipped if absent)";
+            attribute 'c7' = "verdict (stage 1 and 3)";
+        }
+        verification def <'TC-INT-008'> TcInt008 {
+            // style: row
+            attribute 'c1' = "TC-INT-008";
+            attribute 'c2' = "IF-002, IF-006, IF-007";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-2 step 0: reader skeleton: the stand-ins of the structure, requirement and behavior models";
+            attribute 'c6' = "every requirement subject and every machine subject is a part of the structure model it belongs to";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-009'> TcInt009 {
+            // style: row
+            attribute 'c1' = "TC-INT-009";
+            attribute 'c2' = "IF-002, REQ-RDR-010";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-2 step 1: real structure reader: `examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct";
+            attribute 'c6' = "unit types and parts equal the stand-in's; the problem is named after the member concerned";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-010'> TcInt010 {
+            // style: row
+            attribute 'c1' = "TC-INT-010";
+            attribute 'c2' = "IF-006";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-2 step 2: real requirement reader: `examples/thermostat.pyio` read by the real structure and requirement readers";
+            attribute 'c6' = "they equal the requirement stand-in, and every subject is a part the structure reader found";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-011'> TcInt011 {
+            // style: row
+            attribute 'c1' = "TC-INT-011";
+            attribute 'c2' = "IF-007";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-2 step 3: real behavior reader: `examples/snake.pyio` and a machine whose subject is no part";
+            attribute 'c6' = "the machines equal the behavior stand-in; one error names the machine and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-012'> TcInt012 {
+            // style: row
+            attribute 'c1' = "TC-INT-012";
+            attribute 'c2' = "IF-008";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-3 step 0: writer skeleton: stand-in blocks for structure, requirements and behavior and the replayed expected text";
+            attribute 'c6' = "the collected blocks are in the order structure, behavior, requirements, each found in the replayed text";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-013'> TcInt013 {
+            // style: row
+            attribute 'c1' = "TC-INT-013";
+            attribute 'c2' = "IF-002, IF-003";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-3 step 1: real structure writer: the structure stand-in of the thermostat";
+            attribute 'c6' = "the text equals the expected file of the thermostat structure";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-014'> TcInt014 {
+            // style: row
+            attribute 'c1' = "TC-INT-014";
+            attribute 'c2' = "IF-006, IF-008";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "1";
+            attribute 'c5' = "N-3 step 2: real requirement writer: the requirement stand-in and its structure model";
+            attribute 'c6' = "the requirement definitions come after the part definitions, as the blocks of the requirement writer, and each requirement prose gives a warning";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-INT-015'> TcInt015 {
+            // style: row
+            attribute 'c1' = "TC-INT-015";
+            attribute 'c2' = "IF-007, IF-008, REQ-WRT-003";
+            attribute 'c3' = "integration";
+            attribute 'c4' = "3";
+            attribute 'c5' = "N-3 step 3: real behavior writer: the Snake structure model with the behavior stand-in's machines";
+            attribute 'c6' = "the text equals the expected file of the Snake model; the pilot accepts it";
+            attribute 'c7' = "verdict (stage 1 and 3)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -11019,9 +11772,474 @@ package Spec_snakeoil {
             attribute 'Given' = "the ports `package_example`, `comment_example`, `documentation_example`, `part_definition_example`, `generalization_example`, `subsetting_example`, `redefinition_example` and `requirement_derivation_example` in `third_party/omg-ports/` (not committed; a check is skipped if its port is absent)";
             attribute 'When' = "each is translated and the result is checked by the pilot, and each port copied to a .py file is checked by strict mypy and ruff";
             attribute 'Then' = "each translation holds the declarations of the example under their names and is ACCEPTED; neither checker reports a finding; the deviations of `docs/deviations.md` are the only differences";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-010'; }
+        }
+        verification def <'TC-SYN-001#scenario'> TcSyn001Scenario {
+            attribute '@Title' = "Only valid Python is accepted";
+            attribute 'Verifies' = "REQ-SYN-001";
+            attribute 'Given' = "a file whose line 1 is `class Lamp(:`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 1, no output, one error with the file, line 1 and the name `syntax`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-001'; }
+        }
+        verification def <'TC-SYN-002#scenario'> TcSyn002Scenario {
+            attribute '@Title' = "Model code is not executed";
+            attribute 'Verifies' = "REQ-SYN-002";
+            attribute 'Given' = "a model with `os.system(\"touch ran\")` and `open(\"ran2\", \"w\")` at module level, run in an empty folder";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0";
+            attribute 'And' = "neither `ran` nor `ran2` exists";
+            // derived
+            objective { verify requirement : 'REQ-SYN-002'; }
+        }
+        verification def <'TC-SYN-003#scenario'> TcSyn003Scenario {
+            attribute '@Title' = "Features without a type annotation are reported";
+            attribute 'Verifies' = "REQ-SYN-003";
+            attribute 'Given' = "three models: a part member `on = 1`; a port function parameter `setpoint` without annotation; a constraint parameter `l` without annotation";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1 and an error at the line of the feature naming `on`, `setpoint` and `l`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-003'; }
+        }
+        verification def <'TC-SYN-006#scenario'> TcSyn006Scenario {
+            attribute '@Title' = "A state machine is a class with nested states";
+            attribute 'Verifies' = "REQ-SYN-006";
+            attribute 'Given' = "a part Lamp and `class LampFlow(StateMachine)` with `subject = Lamp` and the nested states Off (initial) and On";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the text has `state def LampFlow` with `state off;` and `state on;` and `entry; then off;`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-006'; }
+        }
+        verification def <'TC-SYN-007#scenario'> TcSyn007Scenario {
+            attribute '@Title' = "A declarative port is read";
+            attribute 'Verifies' = "REQ-SYN-007";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-007'; }
+        }
+        verification def <'TC-SYN-009#scenario'> TcSyn009Scenario {
+            attribute '@Title' = "Unit types of the four base types";
+            attribute 'Verifies' = "REQ-SYN-009";
+            attribute 'Given' = "classes derived from int, float, bool and str with the body `pass`, and a part attribute typed by the int one";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute def` Count :> Integer, Ratio :> Real, Flag :> Boolean, Tag :> String";
+            attribute 'And' = "the attribute is typed Count";
+            // derived
+            objective { verify requirement : 'REQ-SYN-009'; }
+        }
+        verification def <'TC-SYN-010#scenario'> TcSyn010Scenario {
+            attribute '@Title' = "A signature port is read";
+            attribute 'Verifies' = "REQ-SYN-010";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-010'; }
+        }
+        verification def <'TC-STR-001#scenario'> TcStr001Scenario {
+            attribute '@Title' = "One package named after the module";
+            attribute 'Verifies' = "REQ-STR-001";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line";
+            // derived
+            objective { verify requirement : 'REQ-STR-001'; }
+        }
+        verification def <'TC-STR-002#scenario'> TcStr002Scenario {
+            attribute '@Title' = "The scalar library is imported";
+            attribute 'Verifies' = "REQ-STR-002";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`); and the same model with a module docstring";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "in both texts the first import inside the package is `private import ScalarValues::*;`";
+            attribute 'And' = "without docstring it is the first line inside the package, with docstring only the package's `doc` comes before it";
+            // derived
+            objective { verify requirement : 'REQ-STR-002'; }
+        }
+        verification def <'TC-STR-003#scenario'> TcStr003Scenario {
+            attribute '@Title' = "Scalar types are mapped";
+            attribute 'Verifies' = "REQ-STR-003";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;`";
+            // derived
+            objective { verify requirement : 'REQ-STR-003'; }
+        }
+        verification def <'TC-STR-004#scenario'> TcStr004Scenario {
+            attribute '@Title' = "Part classes are part definitions";
+            attribute 'Verifies' = "REQ-STR-004";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`part def Sensor` and `part def Heater`, and no other part definition";
+            // derived
+            objective { verify requirement : 'REQ-STR-004'; }
+        }
+        verification def <'TC-STR-005#scenario'> TcStr005Scenario {
+            attribute '@Title' = "A member typed by a part is a part usage";
+            attribute 'Verifies' = "REQ-STR-005";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`part sensor : Sensor;` inside Heater";
+            // derived
+            objective { verify requirement : 'REQ-STR-005'; }
+        }
+        verification def <'TC-STR-006#scenario'> TcStr006Scenario {
+            attribute '@Title' = "Scalar and unit members are attributes";
+            attribute 'Verifies' = "REQ-STR-006";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater";
+            // derived
+            objective { verify requirement : 'REQ-STR-006'; }
+        }
+        verification def <'TC-STR-007#scenario'> TcStr007Scenario {
+            attribute '@Title' = "Member names in lower camel case, type names unchanged";
+            attribute 'Verifies' = "REQ-STR-007";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`max_value` is written `maxValue` and `power_on` is written `powerOn`";
+            attribute 'And' = "Celsius, Sensor and Heater keep their names";
+            // derived
+            objective { verify requirement : 'REQ-STR-007'; }
+        }
+        verification def <'TC-STR-008#scenario'> TcStr008Scenario {
+            attribute '@Title' = "A declarative port";
+            attribute 'Verifies' = "REQ-STR-008";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`";
+            attribute 'And' = "`port powerOn : HeaterPowerOnPort;` inside Heater";
+            // derived
+            objective { verify requirement : 'REQ-STR-008'; }
+        }
+        verification def <'TC-STR-009#scenario'> TcStr009Scenario {
+            attribute '@Title' = "A signature port";
+            attribute 'Verifies' = "REQ-STR-009";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`";
+            attribute 'And' = "`port status : HeaterStatusPort;` inside Heater";
+            // derived
+            objective { verify requirement : 'REQ-STR-009'; }
+        }
+        verification def <'TC-STR-010#scenario'> TcStr010Scenario {
+            attribute '@Title' = "Unit types are attribute definitions";
+            attribute 'Verifies' = "REQ-STR-010";
+            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute def Celsius :> Real;`";
+            // derived
+            objective { verify requirement : 'REQ-STR-010'; }
+        }
+        verification def <'TC-DGN-001#scenario'> TcDgn001Scenario {
+            attribute '@Title' = "A problem names file, line and element";
+            attribute 'Verifies' = "REQ-DGN-001";
+            attribute 'Given' = "`undef.pyio` with `level: Brightness` at line 5";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 1 and a message with `undef.pyio`, line 5 and `Brightness`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-001'; }
+        }
+        verification def <'TC-DGN-002#scenario'> TcDgn002Scenario {
+            attribute '@Title' = "An undefined type is reported";
+            attribute 'Verifies' = "REQ-DGN-002";
+            attribute 'Given' = "the model of TC-DGN-001";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the message says that the type `Brightness` is undefined";
+            // derived
+            objective { verify requirement : 'REQ-DGN-002'; }
+        }
+        verification def <'TC-DGN-003#scenario'> TcDgn003Scenario {
+            attribute '@Title' = "Unsupported constructs are reported";
+            attribute 'Verifies' = "REQ-DGN-003";
+            attribute 'Given' = "models with, one each: a part member without annotation; a class without a base; a top-level statement `y = 5`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "a message at the line of the construct for each: an error for the first two, a warning for the third";
+            // derived
+            objective { verify requirement : 'REQ-DGN-003'; }
+        }
+        verification def <'TC-DGN-004#scenario'> TcDgn004Scenario {
+            attribute '@Title' = "Reserved names are reported";
+            attribute 'Verifies' = "REQ-DGN-004";
+            attribute 'Given' = "a part with the attribute `start` at line 5";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and a warning at line 5 naming `start` as used by the SysML libraries";
+            // derived
+            objective { verify requirement : 'REQ-DGN-004'; }
+        }
+        verification def <'TC-DGN-005#scenario'> TcDgn005Scenario {
+            attribute '@Title' = "No output when there is an error";
+            attribute 'Verifies' = "REQ-DGN-005";
+            attribute 'Given' = "the model of TC-DGN-001";
+            attribute 'When' = "it is translated without -o, and with -o to a path that does not exist";
+            attribute 'Then' = "nothing on standard output";
+            attribute 'And' = "the output file is not created";
+            // derived
+            objective { verify requirement : 'REQ-DGN-005'; }
+        }
+        verification def <'TC-REP-001#scenario'> TcRep001Scenario {
+            attribute '@Title' = "Identical output";
+            attribute 'Verifies' = "REQ-REP-001";
+            attribute 'Given' = "`examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders";
+            attribute 'When' = "each copy is translated in its own process, with PYTHONHASHSEED 1 and 2";
+            attribute 'Then' = "the two outputs of each model are equal byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-REP-001'; }
+        }
+        verification def <'TC-REP-002#scenario'> TcRep002Scenario {
+            attribute '@Title' = "Translation needs no network";
+            attribute 'Verifies' = "REQ-REP-002";
+            attribute 'Given' = "`examples/thermostat.pyio` and a process in which creating a socket raises";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and the text equals that of a normal run";
+            // derived
+            objective { verify requirement : 'REQ-REP-002'; }
+        }
+        verification def <'TC-REP-003#scenario'> TcRep003Scenario {
+            attribute '@Title' = "One command per check";
+            attribute 'Verifies' = "REQ-REP-003";
+            attribute 'Given' = "DEV_MODE=local";
+            attribute 'When' = "`./dev --dry-run test`, `lint` and `types` are run";
+            attribute 'Then' = "exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src`";
+            // derived
+            objective { verify requirement : 'REQ-REP-003'; }
+        }
+        verification def <'TC-REP-004#scenario'> TcRep004Scenario {
+            attribute '@Title' = "The container recipe";
+            attribute 'Verifies' = "REQ-REP-004";
+            attribute 'Given' = "`containers/Containerfile` and `requirements-dev.lock`";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the recipe names Python 3.12 and a Java 21 JDK and installs from the lock";
+            attribute 'And' = "every line of the lock is `name==version` and pytest, ruff and mypy are among them";
+            // derived
+            objective { verify requirement : 'REQ-REP-004'; }
+        }
+        verification def <'TC-REF-001#scenario'> TcRef001Scenario {
+            attribute '@Title' = "A file is checked and the verdict reported";
+            attribute 'Verifies' = "REQ-REF-001";
+            attribute 'Given' = "an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken`";
+            attribute 'When' = "the file is checked once with each";
+            attribute 'Then' = "the runner gets the file";
+            attribute 'And' = "`ACCEPTED` and exit code 0; `REJECTED`, all 5 messages and exit code 1";
+            // derived
+            objective { verify requirement : 'REQ-REF-001'; }
+        }
+        verification def <'TC-REF-002#scenario'> TcRef002Scenario {
+            attribute '@Title' = "The examples are fetched into an untracked folder";
+            attribute 'Verifies' = "REQ-REF-002";
+            attribute 'Given' = "a temporary root with the pin file and a fake downloader";
+            attribute 'When' = "the examples are fetched";
+            attribute 'Then' = "the example lies under `third_party/omg-examples/<tag>/`";
+            attribute 'And' = "the repository's `.gitignore` excludes `/third_party/`";
+            // derived
+            objective { verify requirement : 'REQ-REF-002'; }
+        }
+        verification def <'TC-REF-003#scenario'> TcRef003Scenario {
+            attribute '@Title' = "The corpus run reports each file";
+            attribute 'Verifies' = "REQ-REF-003";
+            attribute 'Given' = "a list of two existing files and a fake runner answering accepted, then rejected";
+            attribute 'When' = "the corpus is checked";
+            attribute 'Then' = "one verdict line per file with its name, the last line `1 accepted, 1 rejected`, exit code 1";
+            // derived
+            objective { verify requirement : 'REQ-REF-003'; }
+        }
+        verification def <'TC-IFC-001#scenario'> TcIfc001Scenario {
+            attribute '@Title' = "Vocabulary: stand-in and real package";
+            attribute 'Verifies' = "IF-001";
+            attribute 'Given' = "the stand-in vocabulary and the package snakeoil";
+            attribute 'When' = "the same checks run against both";
+            attribute 'Then' = "Part, Port, Requirement, StateMachine, implies and always can be imported";
+            attribute 'And' = "a class can derive from Part, Requirement and StateMachine; implies and always can be called";
+            // derived
+            objective { verify requirement : 'IF-001'; }
+        }
+        verification def <'TC-IFC-003#scenario'> TcIfc003Scenario {
+            attribute '@Title' = "SysML text: stand-in and real writer";
+            attribute 'Verifies' = "IF-003";
+            attribute 'Given' = "the stand-in that replays the expected files of the thermostat structure and Snake models, and the real translation of both";
+            attribute 'When' = "the same checks run against both";
+            attribute 'Then' = "the text starts with `package ` or the package's name line and ends with `}` and a line feed, without carriage returns";
+            attribute 'And' = "two requests give the same text, and stand-in and real text are equal";
+            // derived
+            objective { verify requirement : 'IF-003'; }
+        }
+        verification def <'TC-IFC-005#scenario'> TcIfc005Scenario {
+            attribute '@Title' = "Check report: stand-in and real reader of transcripts";
+            attribute 'Verifies' = "IF-005";
+            attribute 'Given' = "the stand-in reports and the reports read from the recorded transcripts `accepted_clean`, `accepted_with_warning`, `rejected_broken`";
+            attribute 'When' = "the same checks run against both";
+            attribute 'Then' = "accepted, accepted, rejected";
+            attribute 'And' = "each message has severity ERROR or WARNING and a text; line and column are both numbers or both empty";
+            attribute 'And#2' = "a report is accepted exactly if it has no ERROR"; // repeat
+            // derived
+            objective { verify requirement : 'IF-005'; }
+        }
+        verification def <'TC-IFC-007#scenario'> TcIfc007Scenario {
+            attribute '@Title' = "Behavior model: stand-in and real reader";
+            attribute 'Verifies' = "IF-007";
+            attribute 'Given' = "the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio`";
+            attribute 'When' = "the same checks run against both";
+            attribute 'Then' = "each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order";
+            attribute 'And' = "stand-in and real list are equal";
+            // derived
+            objective { verify requirement : 'IF-007'; }
+        }
+        verification def <'TC-IFC-008#scenario'> TcIfc008Scenario {
+            attribute '@Title' = "Fragments: stand-in and real writers";
+            attribute 'Verifies' = "IF-008";
+            attribute 'Given' = "the blocks of the stand-in and the blocks of the requirement writer (thermostat) and the behavior writer (Snake)";
+            attribute 'When' = "each is collected and the two models are written";
+            attribute 'Then' = "every block is a non-empty list of lines indented for the package body, without a package line";
+            attribute 'And' = "each real block is one contiguous piece of the written package, in the order given";
+            // derived
+            objective { verify requirement : 'IF-008'; }
+        }
+        verification def <'TC-INT-001#scenario'> TcInt001Scenario {
+            attribute '@Title' = "N-0 step 0: walking skeleton, all stand-ins";
+            attribute 'Verifies' = "IF-002, IF-003, IF-005";
+            attribute 'Given' = "stand-ins for vocabulary, structure model, problem sink, SysML text and check report";
+            attribute 'When' = "a model is passed through the chain: structure stand-in, replayed text, recorded check";
+            attribute 'Then' = "the chain ends with an accepted report and no error in the sink";
+            // derived
+            objective { verify requirement : 'IF-002'; verify requirement : 'IF-003'; verify requirement : 'IF-005'; }
+        }
+        verification def <'TC-INT-002#scenario'> TcInt002Scenario {
+            attribute '@Title' = "N-0 step 1: real development environment";
+            attribute 'Verifies' = "REQ-ENV-005";
+            attribute 'Given' = "the chain of step 0 as a script";
+            attribute 'When' = "it is run through `./dev exec` with DEV_MODE=local";
+            attribute 'Then' = "exit code 0 for the working chain, and a non-zero exit code when the script fails";
+            // derived
+            objective { verify requirement : 'REQ-ENV-005'; }
+        }
+        verification def <'TC-INT-003#scenario'> TcInt003Scenario {
+            attribute '@Title' = "N-0 step 2: real reference check";
+            attribute 'Verifies' = "IF-003, IF-005";
+            attribute 'Given' = "the replayed SysML text in a file, the real check code and a fake runner with recorded transcripts";
+            attribute 'When' = "the file is checked";
+            attribute 'Then' = "the real report has the same verdict and messages as the report stand-in, for an accepted and a rejected run";
+            // derived
+            objective { verify requirement : 'IF-003'; verify requirement : 'IF-005'; }
+        }
+        verification def <'TC-INT-004#scenario'> TcInt004Scenario {
+            attribute '@Title' = "N-0 step 3: real vocabulary";
+            attribute 'Verifies' = "IF-001";
+            attribute 'Given' = "`examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2";
+            attribute 'When' = "strict mypy checks the copies and the chain runs";
+            attribute 'Then' = "no finding, and every name the examples import is provided by the real package";
+            attribute 'And' = "the chain ends accepted";
+            // derived
+            objective { verify requirement : 'IF-001'; }
+        }
+        verification def <'TC-INT-005#scenario'> TcInt005Scenario {
+            attribute '@Title' = "N-0 step 4: real diagnostics";
+            attribute 'Verifies' = "IF-004";
+            attribute 'Given' = "the chain of step 3 with the real problem sink";
+            attribute 'When' = "a warning and an error are reported into it";
+            attribute 'Then' = "both are listed in order, formatted `file:line:column: kind: message [name]`, and the error flag is set";
+            // derived
+            objective { verify requirement : 'IF-004'; }
+        }
+        verification def <'TC-INT-006#scenario'> TcInt006Scenario {
+            attribute '@Title' = "N-0 step 5: real reader";
+            attribute 'Verifies' = "IF-002, REQ-SYN-005, REQ-SYN-009";
+            attribute 'Given' = "the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the structure model equals the structure stand-in";
+            attribute 'And' = "the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error";
+            // derived
+            objective { verify requirement : 'IF-002'; verify requirement : 'REQ-SYN-005'; verify requirement : 'REQ-SYN-009'; }
+        }
+        verification def <'TC-INT-007#scenario'> TcInt007Scenario {
+            attribute '@Title' = "N-0 step 6: the whole translator, no stand-in";
+            attribute 'Verifies' = "IF-003, REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-RQT-003, REQ-RQT-005, REQ-STR-002, REQ-STR-003, REQ-STR-005, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-REF-004, REQ-REF-010";
+            attribute 'Given' = "the examples thermostat, thermostat_structure and snake, a broken model, a missing path and, if present, the OMG ports";
+            attribute 'When' = "each is run through `python -m snakeoil translate` (stage 1) and the outputs are checked by the real pilot (stage 3)";
+            attribute 'Then' = "standard output equals the expected file, and -o writes the same text";
+            attribute 'And' = "exit codes 0, 1 for the broken model and 2 with the path for the missing one";
+            attribute 'And#2' = "the thermostat text holds the requirement documentation and the `// always` comment"; // repeat
+            attribute 'And#3' = "the pilot accepts the outputs and the ports (skipped if absent)"; // repeat
+            // derived
+            objective { verify requirement : 'IF-003'; verify requirement : 'REQ-TRN-001'; verify requirement : 'REQ-TRN-002'; verify requirement : 'REQ-TRN-003'; verify requirement : 'REQ-RQT-003'; verify requirement : 'REQ-RQT-005'; verify requirement : 'REQ-STR-002'; verify requirement : 'REQ-STR-003'; verify requirement : 'REQ-STR-005'; verify requirement : 'REQ-STR-007'; verify requirement : 'REQ-STR-008'; verify requirement : 'REQ-STR-009'; verify requirement : 'REQ-STR-010'; verify requirement : 'REQ-REF-004'; verify requirement : 'REQ-REF-010'; }
+        }
+        verification def <'TC-INT-008#scenario'> TcInt008Scenario {
+            attribute '@Title' = "N-2 step 0: reader skeleton";
+            attribute 'Verifies' = "IF-002, IF-006, IF-007";
+            attribute 'Given' = "the stand-ins of the structure, requirement and behavior models";
+            attribute 'When' = "they are put together for the thermostat and the Snake example";
+            attribute 'Then' = "every requirement subject and every machine subject is a part of the structure model it belongs to";
+            // derived
+            objective { verify requirement : 'IF-002'; verify requirement : 'IF-006'; verify requirement : 'IF-007'; }
+        }
+        verification def <'TC-INT-009#scenario'> TcInt009Scenario {
+            attribute '@Title' = "N-2 step 1: real structure reader";
+            attribute 'Verifies' = "IF-002, REQ-RDR-010";
+            attribute 'Given' = "`examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct";
+            attribute 'When' = "they are read and the state machine list is compared apart";
+            attribute 'Then' = "unit types and parts equal the stand-in's";
+            attribute 'And' = "the problem is named after the member concerned";
+            // derived
+            objective { verify requirement : 'IF-002'; verify requirement : 'REQ-RDR-010'; }
+        }
+        verification def <'TC-INT-010#scenario'> TcInt010Scenario {
+            attribute '@Title' = "N-2 step 2: real requirement reader";
+            attribute 'Verifies' = "IF-006";
+            attribute 'Given' = "`examples/thermostat.pyio` read by the real structure and requirement readers";
+            attribute 'When' = "the requirements are compared";
+            attribute 'Then' = "they equal the requirement stand-in, and every subject is a part the structure reader found";
+            // derived
+            objective { verify requirement : 'IF-006'; }
+        }
+        verification def <'TC-INT-011#scenario'> TcInt011Scenario {
+            attribute '@Title' = "N-2 step 3: real behavior reader";
+            attribute 'Verifies' = "IF-007";
+            attribute 'Given' = "`examples/snake.pyio` and a machine whose subject is no part";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the machines equal the behavior stand-in";
+            attribute 'And' = "one error names the machine and its line";
+            // derived
+            objective { verify requirement : 'IF-007'; }
+        }
+        verification def <'TC-INT-012#scenario'> TcInt012Scenario {
+            attribute '@Title' = "N-3 step 0: writer skeleton";
+            attribute 'Verifies' = "IF-008";
+            attribute 'Given' = "stand-in blocks for structure, requirements and behavior and the replayed expected text";
+            attribute 'When' = "the blocks are collected in order";
+            attribute 'Then' = "the collected blocks are in the order structure, behavior, requirements, each found in the replayed text";
+            // derived
+            objective { verify requirement : 'IF-008'; }
+        }
+        verification def <'TC-INT-013#scenario'> TcInt013Scenario {
+            attribute '@Title' = "N-3 step 1: real structure writer";
+            attribute 'Verifies' = "IF-002, IF-003";
+            attribute 'Given' = "the structure stand-in of the thermostat";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the text equals the expected file of the thermostat structure";
+            // derived
+            objective { verify requirement : 'IF-002'; verify requirement : 'IF-003'; }
+        }
+        verification def <'TC-INT-014#scenario'> TcInt014Scenario {
+            attribute '@Title' = "N-3 step 2: real requirement writer";
+            attribute 'Verifies' = "IF-006, IF-008";
+            attribute 'Given' = "the requirement stand-in and its structure model";
+            attribute 'When' = "they are written";
+            attribute 'Then' = "the requirement definitions come after the part definitions, as the blocks of the requirement writer, and each requirement prose gives a warning";
+            // derived
+            objective { verify requirement : 'IF-006'; verify requirement : 'IF-008'; }
+        }
+        verification def <'TC-INT-015#scenario'> TcInt015Scenario {
+            attribute '@Title' = "N-3 step 3: real behavior writer";
+            attribute 'Verifies' = "IF-007, IF-008, REQ-WRT-003";
+            attribute 'Given' = "the Snake structure model with the behavior stand-in's machines";
+            attribute 'When' = "it is written (stage 1) and the text is checked by the real pilot (stage 3)";
+            attribute 'Then' = "the text equals the expected file of the Snake model";
+            attribute 'And' = "the pilot accepts it";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'IF-007'; verify requirement : 'IF-008'; verify requirement : 'REQ-WRT-003'; }
         }
     }
     // file: top-level-spec.md
@@ -11031,9 +12249,11 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
@@ -11248,9 +12468,11 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_2_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::**;
         private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::**;
+        private import Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::**;
         private import Spec_snakeoil_nodes_N_3_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::**;
         private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::**;
+        private import Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::**;
         private import Spec_snakeoil_nodes_N_4_diagnostics::**;
         private import Spec_snakeoil_nodes_N_5_reference_check::**;
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;

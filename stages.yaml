@@ -10,4 +10,6 @@ steps:
   - {id: lint,     stage: 1, cmd: ".venv/bin/ruff check src tests", needs: []}
   - {id: types,    stage: 1, cmd: ".venv/bin/mypy src", needs: []}
   - {id: accept,   stage: 1, cmd: ".venv/bin/pytest tests/acceptance -q", needs: []}
+  - {id: integrate, stage: 1, cmd: ".venv/bin/pytest tests/integration -q", needs: [accept]}
+  - {id: integrate-pilot, stage: 3, cmd: ".venv/bin/pytest tests/integration -q -m large", needs: [integrate]}
   - {id: smoke,    stage: 3, cmd: ".venv/bin/pytest tests/smoke -q -m large", needs: [accept]}

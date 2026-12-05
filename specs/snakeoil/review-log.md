@@ -483,3 +483,113 @@
 | TC-SRD-057 | check | 3b83fe696391 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
 | TC-SRD-058 | check | f9af5e59907b | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
 | TC-SWR-040 | check | 28196d28acd6 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| IF-002 | requirement | b72108b8ea40 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| IF-004 | requirement | b4ef14c906ca | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| IF-006 | requirement | 8c96296eda9c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SWR-029 | requirement | c14511b90fd4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-005 | requirement | 35ea9e66e67d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-002 | requirement | 83ee1a8020ff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-004 | requirement | ce3cdd6d1951 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-010 | requirement | 8b625e47f96f | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RQT-003 | requirement | 8338a2000a0b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RQT-005 | requirement | 6d7b984f32c8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-003 | requirement | b73681ff447d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-005 | requirement | 644b1bab51b3 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-007 | requirement | 735cb920f1c7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-008 | requirement | d07b40f30770 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-009 | requirement | 431a815ae643 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-010 | requirement | a201b71064c4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SYN-005 | requirement | be5329b0ceab | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SYN-009 | requirement | ea32853153fb | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-001 | requirement | 9fe8413bcd70 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-002 | requirement | 5021c2e971df | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-003 | requirement | 34a368653f03 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RDR-010 | requirement | 7ca4afc256f6 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-WRT-003 | requirement | 8a8dd4e677a9 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| TC-SYN-001 | check | 0564e36a7d62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-002 | check | 2af9d55d90fe | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-003 | check | 7ff2d4928965 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-006 | check | 19125ad5f59a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-007 | check | ab068fe56687 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-010 | check | 52afb50b4cd8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-001 | check | 3ec1abe16ac4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-002 | check | e0bd7f94f3b2 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-003 | check | bc0a565fa010 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-004 | check | ec68a7a17047 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-005 | check | b6cff5c7dfb2 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-006 | check | d48115526f0d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-007 | check | 9b29e3352499 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-008 | check | 8e11eff5fedc | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-009 | check | a0981fc303cf | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-010 | check | d49b01f7341d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-001 | check | c18a7182c2de | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-002 | check | 7502b8a3632a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-003 | check | 59ccbdff01d7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-004 | check | 885e8a79205d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-005 | check | de4bed822e25 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-001 | check | 833d6e29ab52 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-002 | check | 64c10fec5427 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-003 | check | 10d6da074734 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-004 | check | 52efec444eb5 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-001 | check | aac398e7522f | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-003 | check | 0e9911b0a5b0 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-005 | check | 6343aa660407 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-007 | check | bd51121af41a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-008 | check | a4d1ae19a0dd | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-001 | check | 02c3e38cf56b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-002 | check | 1b44b9010342 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-003 | check | 008894c3b12b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-004 | check | 8e1ee3a0e730 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-005 | check | e9b38693b03a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-006 | check | 92b55bb2b994 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-007 | check | ddb677ae0f41 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-008 | check | fb652071714a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-009 | check | 84deb3f885e4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-010 | check | 17b0f9bf2ed8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-011 | check | 296abda4b68e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-012 | check | d0c9148a43ee | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-013 | check | 871fdd6a2b71 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-014 | check | 5afe783b1e52 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-015 | check | c91eaac9da5e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-001 | check | f0234ddc72fb | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-002 | check | e4f88ab1e505 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-003 | check | d03493a57711 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-009 | check | 69e0ee559746 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading | group | f8606da3dcf7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SRD-047 | requirement | 6a90b925d811 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-048 | requirement | c6631a0d7cdd | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-049 | requirement | 40cc20b225ae | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-050 | requirement | 0440aab8485b | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-051 | requirement | cbfde9e207dc | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems | group | 9f148c1e92a1 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SRD-052 | requirement | 2e24d462f164 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-053 | requirement | add7c62c51c4 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-054 | requirement | 8f41c5c1389f | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-055 | requirement | 63222ae05409 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-056 | requirement | b27a3318aa8f | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-057 | requirement | eccb3b109314 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-058 | requirement | a976902d9e5a | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements | group | 1200ecf38d4e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SWR-030 | requirement | 49677f03210f | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-031 | requirement | 0526fbcfbe26 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-032 | requirement | 1ce6bdf48374 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-033 | requirement | 424cdd63492a | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems | group | 5c677eda60f4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SWR-034 | requirement | f836d57a8195 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| REQ-SWR-035 | requirement | 8ecdc055a451 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| REQ-SWR-036 | requirement | 230140ac4600 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| group:N-1-language-lib:Interface contracts | group | f4e500a0ed23 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-001 | requirement | f1a01838bc21 | maldun | 2026-12-05 | approved | group verdict group:N-1-language-lib:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-2-reader:Interface contracts | group | a4004749f9a9 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-007 | requirement | 89b4c33da3bb | maldun | 2026-12-05 | approved | group verdict group:N-2-reader:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-3-writer:Interface contracts | group | b27570ee8018 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-003 | requirement | fbdc1c84d5ee | maldun | 2026-12-05 | approved | group verdict group:N-3-writer:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Interface contracts | group | f6a8064a202d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-008 | requirement | 8910f101bac6 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-5-reference-check:Interface contracts | group | f2ed6fd48ee8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-005 | requirement | 2e7b5ec5e9ce | maldun | 2026-12-05 | approved | group verdict group:N-5-reference-check:Interface contracts: A-23 review in chat 2026-12-05 |
+| TR-A23-001 | test requirement | b60f89996049 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-002 | test requirement | 5a0f7addd790 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-003 | test requirement | 09098be5ccff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-004 | test requirement | ec8983780a62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-005 | test requirement | f9cc2c69c42c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
