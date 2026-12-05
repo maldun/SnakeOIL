@@ -60,7 +60,7 @@ class HysteresisPositive:
     """Prose hint, not verified: the hysteresis is always greater than zero."""
 
     subject = Thermostat
-    constraint = lambda t: always(t.hysteresis > 0.0)  # noqa: E731
+    constraint = lambda t: always(t.hysteresis > 0.0)
 
 
 @requirement(id="REQ-T-003")

@@ -320,9 +320,9 @@ class _Reader:
         return True
 
     def classify(self, node: ast.ClassDef, part_names: set[str]) -> str:
-        """part, unit, plain (no base: ignored) or bad (reported as unsupported)."""
+        """part, unit, plain (the requirement reader's) or bad (reported as unsupported)."""
         if not node.bases:
-            return "plain"
+            return self.classify_without_base(node)
         derived = self.classify_derivation(node)
         if derived is not None:
             return derived
@@ -342,6 +342,14 @@ class _Reader:
             self.problem(node, node.name, message)
         else:
             return self.classify_other(node, names)
+        return "bad"
+
+    def classify_without_base(self, node: ast.ClassDef) -> str:
+        """Only a requirement class needs no base; any other is an error (REQ-SRD-108)."""
+        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+            return "plain"
+        message = f"'{node.name}' has no base class: it needs a base class such as Part"
+        self.problem(node, node.name, message)
         return "bad"
 
     def classify_derivation(self, node: ast.ClassDef) -> str | None:

@@ -6,13 +6,22 @@ import re
 from snakeoil.writer.keywords import SYSML_KEYWORDS
 
 PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-# Underscores between two letters or digits are removed, the next character is capitalized.
+# Underscores between two letters or digits; `_joined` decides what becomes of them.
 SEPARATOR = re.compile(r"(?<=[^\W_])_+([^\W_])")
 
 
 def camel(name: str) -> str:
     """`max_safe` gives `maxSafe`, `a__b` gives `aB`; other underscores stay."""
-    return SEPARATOR.sub(lambda match: match.group(1).upper(), name)
+    return SEPARATOR.sub(_joined, name)
+
+
+def _joined(match: re.Match[str]) -> str:
+    """The underscores are removed and the next character is capitalized, but between
+    two digits they stay: `r1_1` and `r11` are different names (REQ-SWR-014)."""
+    before = match.string[match.start() - 1]
+    if before.isdigit() and match[1].isdigit():
+        return match[0]
+    return match[1].upper()
 
 
 def lower_camel(name: str) -> str:

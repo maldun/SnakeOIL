@@ -571,3 +571,10 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Demonstrator after this task: **slice 9 complete**: `translate` turns the derivation example into SysML that the real pilot accepts (OC-1, OC-2).
 - Done when: all checks of slice 9 green incl. stage 3, the whole suite, ruff and strict mypy clean
 
+### T-49: Fixes of A-22 (verification of G-MVP, F-1, F-2, F-8)
+- Done 2026-12-05 (see `implementation-log.md`).
+- Implements: REQ-SRD-108, REQ-SWR-014, REQ-REF-010
+- Touches: `reader/structure.py`, `writer/names.py`, the two thermostat examples, unit tests
+- Demonstrator after this task: a class without a base is reported; the derivation example keeps `r1_1`.
+- Done when: TC-SRD-113, TC-TRN-010, TC-SWR-014 and TC-REF-010 green, whole suite green
+

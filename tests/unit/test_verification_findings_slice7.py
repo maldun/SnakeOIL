@@ -158,10 +158,13 @@ def test_f5_abstract_misuse_is_an_error(body: str, snippet: str) -> None:
     # When it is read
     _, errors, source = read(body)
 
-    # Then one error names the class at the decorator line
-    assert len(errors) == 1
-    assert "abstract" in errors[0].message
-    assert errors[0].line == line_of(source, snippet)
+    # Then one error about @abstract names the class at the decorator line
+    # (a class without a base has its own error as well, REQ-SRD-108)
+    (problem,) = [e for e in errors if "abstract" in e.message]
+    assert problem.line == line_of(source, snippet)
+    assert [
+        e for e in errors if e is not problem and "base class" not in e.message
+    ] == []
 
 
 @pytest.mark.req("REQ-SRD-059")

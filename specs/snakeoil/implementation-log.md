@@ -358,3 +358,12 @@ Approved by: maldun, 2026-11-2
 - Not in A-22: verification findings F-3 (29 requirements without check), F-4 (integration; maldun: to be written, planned as the next amendment), F-5 to F-18.
 - Waits for: approval of maldun and the installation by maldun (`bash specs/snakeoil/staging/a22/install-a22.sh`, commit, tag `plan-baseline-a22`). Then the implementation task.
 - Approved by: maldun, 2026-12-05; installed by maldun (`3619df0`, tag `plan-baseline-a22`)
+
+## T-49 (2026-12-05): fixes of A-22
+- Done test-first against the installed A-22 checks (11 fast and 1 large red at `plan-baseline-a22`) and a new unit test `tests/unit/test_examples_checkers.py` (red for the two thermostat examples).
+- `reader/structure.py`: `classify_without_base` (REQ-SRD-108): only a requirement class needs no base, any other top-level class without one is an error. `writer/names.py`: `_joined` keeps underscores between two digits (REQ-SWR-014).
+- Finding F-8 of the verification of G-MVP: the unused `noqa` in `thermostat.pyio` and the import order in `thermostat_structure.pyio` fixed; every example is now checked by ruff and strict mypy as a `.py` copy. `ruff check examples` still finds no `.pyio` file (configuration or user text: open, Phase 2).
+- Changed an agent-written unit test: `test_f5_abstract_misuse_is_an_error` expects the one error about `@abstract` and allows the base-class error beside it.
+- Unspecified behavior (for review): the message names `Part` as the example of a base; `@abstract`, `@private` or `@public` on a class without a base give their own error as well; a package name from a file name follows the digit rule too (`lesson_1_2` stays).
+- Result (own feedback, not verification): 686 fast and 37 large pass (real pilot, the eight ports present), ruff and strict mypy clean on `src`.
+
