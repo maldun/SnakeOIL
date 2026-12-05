@@ -103,8 +103,8 @@
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-002
 - Whole-node: interface of the whole reader; decided at integration step 1 of N-2
-- Status: Draft
-- History: A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up)
+- Status: Approved
+- History: A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
 
 ### REQ-RDR-007 – Requirement model
 - Level: high   Subject: Reader
@@ -170,8 +170,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IFC-006
 - Whole-node: interface of the whole reader; decided at integration step 2 of N-2
-- Status: Draft
-- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up)
+- Status: Approved
+- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
 
 ### REQ-RDR-011 – Port, attribute and nesting forms in the model
 - Level: high   Subject: Reader
@@ -288,5 +288,5 @@ none
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-007
 - Whole-node: interface of the whole reader; decided at integration step 3 of N-2
-- Status: Draft
-- History: A-23 proposed 2026-12-05
+- Status: Approved
+- History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request

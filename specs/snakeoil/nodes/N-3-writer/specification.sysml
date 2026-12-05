@@ -297,8 +297,8 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-003";
             attribute 'Whole-node' = "interface of the whole writer; decided at integration step 1 of N-3";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request";
             // blank-after: 0
         }
         dependency 'IF-003:Parent:REQ-STR-001' from 'IF-003' to 'REQ-STR-001';

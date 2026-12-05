@@ -393,8 +393,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-STR-002";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
         }
         dependency 'REQ-STR-002:Parent:FR-2' from 'REQ-STR-002' to 'FR-2';
         dependency 'REQ-STR-002:Verified by:TC-STR-002' from 'REQ-STR-002' to 'TC-STR-002';
@@ -3959,7 +3959,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "An expected value copied from the product only repeats it.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A23-001:Applies to:TC-SYN-001' from 'TR-A23-001' to 'TC-SYN-001';
         dependency 'TR-A23-001:Applies to:TC-SYN-002' from 'TR-A23-001' to 'TC-SYN-002';
@@ -4010,7 +4010,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A stand-in that calls the provider cannot disagree with it.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A23-002:Applies to:TC-IFC-001' from 'TR-A23-002' to 'TC-IFC-001';
         dependency 'TR-A23-002:Applies to:TC-IFC-003' from 'TR-A23-002' to 'TC-IFC-003';
@@ -4029,7 +4029,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The readers and writers of one node call each other directly; a step cannot always replace one in a running translation. This limit is accepted rather than changing the code.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A23-003:Applies to:TC-INT-001' from 'TR-A23-003' to 'TC-INT-001';
         dependency 'TR-A23-003:Applies to:TC-INT-002' from 'TR-A23-003' to 'TC-INT-002';
@@ -4058,7 +4058,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "These checks cannot be red before the code; without this they could pass whatever the product does.";
             attribute 'Credibility aspect' = "power and false-alarm rate";
             attribute 'Verified by' = "mutation";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A23-004:Applies to:TC-SYN-001' from 'TR-A23-004' to 'TC-SYN-001';
         dependency 'TR-A23-004:Applies to:TC-SYN-002' from 'TR-A23-004' to 'TC-SYN-002';
@@ -4129,7 +4129,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 stays below 2 minutes (M27).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-A23-005:Applies to:TC-SYN-001' from 'TR-A23-005' to 'TC-SYN-001';

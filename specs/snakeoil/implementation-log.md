@@ -384,4 +384,5 @@ Approved by: maldun, 2026-11-2
 - TR-A23-004: 24 deliberately broken copies of product and stand-ins; all 85 new fast checks and all 13 new large checks failed at least once.
 - Installed by maldun (reported in chat 2026-12-05). Agent's run on the installed tree: fast 771 and large 50 passed, ruff and strict mypy clean, `trace_check` 0 errors, `decomp_check --require-files` 0 errors, mirrors regenerated; TR-A23-001 to 005 logged in `review-log.md`.
 - Approved by: maldun, 2026-12-05 (review in chat, installation)
-- Waits for: commit and tag `plan-baseline-a23`.
+- Committed by maldun (`c85744b`).
+- Status lines 2026-12-05: REQ-SRD-047 to 058 and REQ-SWR-030 to 036 approved by maldun in Emacs (a typo made there in the Subject line of REQ-SRD-047 was put back by the agent). IF-001 to 008, REQ-STR-002 and REQ-SWR-029 approved by maldun, executed by agent at their request. TR-A23-001 to 005 (protected file) approved by maldun in Emacs.

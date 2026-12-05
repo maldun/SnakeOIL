@@ -22,7 +22,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-047
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved confirmed in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-048 – States and the initial state
@@ -35,7 +35,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-048, TC-SRD-058
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-049 – Entry and exit actions
@@ -48,7 +48,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-049
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-050 – Transitions
@@ -61,7 +61,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-050
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-051 – Guards and triggers
@@ -74,7 +74,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-051
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-052 – Missing or wrong subject
@@ -87,7 +87,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-052
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-053 – Not exactly one initial state
@@ -100,7 +100,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-053
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-054 – Unknown source or target
@@ -113,7 +113,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-054
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-055 – Guard outside the subset or off the subject
@@ -126,7 +126,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-055
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-056 – Malformed state machine class
@@ -139,7 +139,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-056
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-057 – Second entry or exit action
@@ -152,7 +152,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-057
-- Status: Draft
+- Status: Approved
 - History: slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)
 
 ### REQ-SRD-058 – Constructs that would be lost
@@ -165,5 +165,5 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-058
-- Status: Draft
+- Status: Approved
 - History: slice 6 verification finding, 2026-11-28 (A-17); Approved confirmed in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-2.1, subject BehaviorReader (was Approved)

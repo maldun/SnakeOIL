@@ -22,7 +22,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-034
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
 
 ### REQ-SWR-031 – States and the entry transition
@@ -35,7 +35,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-035
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
 
 ### REQ-SWR-032 – Entry and exit actions
@@ -48,7 +48,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-036
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
 
 ### REQ-SWR-033 – Transitions with conditions
@@ -61,7 +61,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-037
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
 
 ### REQ-SWR-034 – Order of state definitions
@@ -74,7 +74,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-038
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
 
 ### REQ-SWR-035 – Names in state machines
@@ -87,7 +87,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-039
-- Status: Draft
+- Status: Approved
 - History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)
 
 ### REQ-SWR-036 – Subject reference named like its part
@@ -100,5 +100,5 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-040
-- Status: Draft
-- History: slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)
+- Status: Approved
+- History: slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05

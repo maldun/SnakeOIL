@@ -395,8 +395,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-031, TC-SWR-032
-- Status: Draft
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up)
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
 
 ### REQ-SWR-037 – Attribute definition members
 - Level: low   Subject: StructureWriter
@@ -816,5 +816,5 @@ none
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-008
-- Status: Draft
-- History: A-23 proposed 2026-12-05
+- Status: Approved
+- History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request

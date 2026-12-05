@@ -170,8 +170,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
         }
         dependency 'IF-004:Parent:REQ-DIA-001' from 'IF-004' to 'REQ-DIA-001';
         dependency 'IF-004:Parent:REQ-DGN-001' from 'IF-004' to 'REQ-DGN-001';

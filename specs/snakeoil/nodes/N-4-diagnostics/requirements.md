@@ -114,8 +114,8 @@
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-004
-- Status: Draft
-- History: A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up)
+- Status: Approved
+- History: A-23 proposed 2026-12-05: parent REQ-DGN-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
 
 ## Assumptions
 

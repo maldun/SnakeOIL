@@ -43,7 +43,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-034";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
         }
         dependency 'REQ-SWR-030:Parent:REQ-WRT-008' from 'REQ-SWR-030' to 'REQ-WRT-008';
@@ -61,7 +61,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-035";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
         }
         dependency 'REQ-SWR-031:Parent:REQ-WRT-008' from 'REQ-SWR-031' to 'REQ-WRT-008';
@@ -79,7 +79,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-036";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
         }
         dependency 'REQ-SWR-032:Parent:REQ-WRT-008' from 'REQ-SWR-032' to 'REQ-WRT-008';
@@ -97,7 +97,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-037";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
         }
         dependency 'REQ-SWR-033:Parent:REQ-WRT-008' from 'REQ-SWR-033' to 'REQ-WRT-008';
@@ -115,7 +115,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-038";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
         }
         dependency 'REQ-SWR-034:Parent:REQ-WRT-002' from 'REQ-SWR-034' to 'REQ-WRT-002';
@@ -133,7 +133,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-039";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)";
         }
         dependency 'REQ-SWR-035:Parent:REQ-SWR-015' from 'REQ-SWR-035' to 'REQ-SWR-015';
@@ -152,8 +152,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-040";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05";
             // blank-after: 0
         }
         dependency 'REQ-SWR-036:Parent:REQ-SWR-015' from 'REQ-SWR-036' to 'REQ-SWR-015';

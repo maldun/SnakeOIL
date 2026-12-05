@@ -275,8 +275,8 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-STR-002
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
-- Status: Draft
-- History: Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved)
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-11-24; A-23 2026-12-05 (maldun): reworded to 'first import', because the module documentation of A-18 comes before it (was Approved); A-23 Approved by maldun 2026-12-05, executed by agent at their request
 
 ### REQ-STR-003 – Scalar type mapping
 - Level: top   Subject: SnakeOILSystem

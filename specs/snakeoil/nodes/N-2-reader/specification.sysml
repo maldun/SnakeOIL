@@ -154,8 +154,8 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-002";
             attribute 'Whole-node' = "interface of the whole reader; decided at integration step 1 of N-2";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-STR-004 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
         }
         dependency 'IF-002:Parent:REQ-RDR-002' from 'IF-002' to 'REQ-RDR-002';
         dependency 'IF-002:Parent:REQ-STR-004' from 'IF-002' to 'REQ-STR-004';
@@ -247,8 +247,8 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IFC-006";
             attribute 'Whole-node' = "interface of the whole reader; decided at integration step 2 of N-2";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
         }
         dependency 'IF-006:Parent:REQ-RDR-007' from 'IF-006' to 'REQ-RDR-007';
         dependency 'IF-006:Parent:REQ-RQT-001' from 'IF-006' to 'REQ-RQT-001';
@@ -433,8 +433,8 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-007";
             attribute 'Whole-node' = "interface of the whole reader; decided at integration step 3 of N-2";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request";
             // blank-after: 0
         }
         dependency 'IF-007:Parent:REQ-BEH-001' from 'IF-007' to 'REQ-BEH-001';

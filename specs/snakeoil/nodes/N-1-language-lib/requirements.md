@@ -526,5 +526,5 @@ none
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
 - Verified by: TC-IFC-001
-- Status: Draft
-- History: A-23 proposed 2026-12-05
+- Status: Approved
+- History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request

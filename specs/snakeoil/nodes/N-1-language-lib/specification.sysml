@@ -735,8 +735,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the contract suite passes against the stand-in and against the real provider";
             attribute 'Verified by' = "TC-IFC-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-23 proposed 2026-12-05";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request";
             // blank-after: 0
         }
         dependency 'IF-001:Parent:REQ-SYN-001' from 'IF-001' to 'REQ-SYN-001';
