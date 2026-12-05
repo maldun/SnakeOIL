@@ -402,7 +402,7 @@ Approved by: maldun, 2026-11-2
 - Drafted by the session that did the second verification of G-MVP: the verification of A-24 needs another fresh session.
 - Checked on a scratch copy with the script run (a second run changes nothing, seen on an earlier copy): fast 41 failed, 781 passed; large 50 passed. With a throwaway implementation there: fast 822 passed, large 50 passed (real pilot, ports present). The throwaway showed that a class without a base must keep its one error (REQ-SRD-108); the rationales of REQ-SRD-109 and 110 say so.
 - Not in A-24: verification findings F-5 to F-7, F-9 to F-12, F-14 to F-18, G-3 to G-5; `tests/unit/test_runner_concurrency.py` (large) is still in no stage.
-- Waits for: review and approval of maldun, then the installation by maldun (`bash specs/snakeoil/staging/a24/install-a24.sh`, commit, tag `plan-baseline-a24`). Then the implementation task.
+- Approved by: maldun, 2026-12-05; installed, committed and tagged by maldun (`2333d7c`, tag `plan-baseline-a24`; reported in chat). This line: maldun, executed by Claude Sonnet 5.5 at their request, 2026-12-05, recorded after the implementation. No item review is logged in `review-log.md`; the Status lines are unchanged.
 
 ## T-50: Fixes of A-24 (constructs dropped without a message), 2026-12-05
 - Installed and tagged by maldun (`2333d7c`, `plan-baseline-a24`). Status of the task: done, committed (`aafaad9`).
@@ -420,7 +420,7 @@ Approved by: maldun, 2026-11-2
 - Changes of approved checks (to review): TC-SRD-114 only (`staging/a25/patch_tc_srd_114.py`, prints the diff).
 - Staged in `specs/snakeoil/staging/a25/`: `test_read_structure_a25.py`, the patch, `test-requirements-a25.md` (TR-A25-001, 002), `install-a25.sh`. Written directly by the agent.
 - Checked on a scratch copy with the script run (a second run changes nothing): fast 8 failed, 833 passed. With a throwaway implementation there: fast 841 passed, large 50 passed (real pilot), strict mypy and ruff clean. No new stage step: TC-SRD-124 runs in stage 1.
-- Waits for: review and approval of maldun, then the installation by maldun (`bash specs/snakeoil/staging/a25/install-a25.sh`, commit, tag `plan-baseline-a25`). Then the implementation task.
+- Approved by: maldun, 2026-12-05; installed, committed and tagged by maldun (`b36aac9`, tag `plan-baseline-a25`; reported in chat). This line: maldun, executed by Claude Sonnet 5.5 at their request, 2026-12-05, recorded after the implementation. No item review is logged in `review-log.md`; the Status lines are unchanged.
 
 ## T-51: Attribute forms of the class marks (A-25), 2026-12-05
 - Installed, committed and tagged by maldun (`b36aac9`, `plan-baseline-a25`). Status of the task: done, committed (`5bd67dc`).
