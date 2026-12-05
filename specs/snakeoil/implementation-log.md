@@ -423,7 +423,7 @@ Approved by: maldun, 2026-11-2
 - Waits for: review and approval of maldun, then the installation by maldun (`bash specs/snakeoil/staging/a25/install-a25.sh`, commit, tag `plan-baseline-a25`). Then the implementation task.
 
 ## T-51: Attribute forms of the class marks (A-25), 2026-12-05
-- Installed, committed and tagged by maldun (`b36aac9`, `plan-baseline-a25`). Status of the task: done, not committed yet.
+- Installed, committed and tagged by maldun (`b36aac9`, `plan-baseline-a25`). Status of the task: done, committed (`5bd67dc`).
 - Code: `reader/source.py` (`written_name` counts `snakeoil.<class mark>` as the mark), `reader/states.py` (machine decorators use it, which also fixes the two errors found in T-50).
 - Closes the open question of T-50.
 - Result (own feedback, not verification): fast 841 passed; ruff check and strict mypy on `src` clean. Local stage ladder up to 3: all steps pass except `format` (three protected test files, F-9, older); the large unit check passes. `trace_check` and `model_sync` 0 errors.

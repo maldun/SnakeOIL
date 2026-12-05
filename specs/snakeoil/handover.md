@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-05, after T-51, A-25)
 
-A-25 (attribute forms of the class marks, `plan-baseline-a25`, `b36aac9`) is implemented by T-51: 841 fast and 50 large checks pass (agent's own runs). The open question of T-50 is closed. Still open: sign the Draft requirements of A-24 and A-25, and verify A-24, A-25, T-50 and T-51 with a fresh agent. Below: the state after T-50.
+A-25 (attribute forms of the class marks, `plan-baseline-a25`, `b36aac9`) is implemented by T-51 (`5bd67dc`): 841 fast and 50 large checks pass (agent's own runs). The open question of T-50 is closed. Still open: sign the Draft requirements of A-24 and A-25, and verify A-24, A-25, T-50 and T-51 with a fresh agent. Below: the state after T-50.
 
 ## After T-50, fixes of A-24
 
