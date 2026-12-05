@@ -2,12 +2,12 @@
 
 ## Start here (2026-12-05, after T-50, fixes of A-24)
 
-**State.** Branch `goal/mvp`, HEAD `2333d7c` (`plan-baseline-a24`). The second verification of G-MVP (`verification-report-g-mvp-2.md`, verdict proposal *Not verified*, verified `8a980e1`) found G-1 (constructs dropped without a message) and G-2 (no stage ran the large acceptance checks). A-24 addresses both; T-50 implements it and is not committed yet.
+**State.** Branch `goal/mvp`, HEAD at the T-50 commits (code `aafaad9`) on top of `2333d7c` (`plan-baseline-a24`). The second verification of G-MVP (`verification-report-g-mvp-2.md`, verdict proposal *Not verified*, verified `8a980e1`) found G-1 (constructs dropped without a message) and G-2 (no stage ran the large acceptance checks). A-24 addresses both; T-50 implements it (committed).
 
 **Evidence** (agent's own runs, not verification): 830 fast and 50 large checks pass (real pilot); ruff check and strict mypy on `src` clean; stage 0 `format` fails on three protected test files (F-9, older than T-50).
 
 **Next**
-1. Owner (maldun): commit T-50; decide the open question in the T-50 entry of `implementation-log.md` (`@snakeoil.private` and the like are errors now, they were honored before); sign the new requirements of A-24 (Draft).
+1. Owner (maldun): decide the open question in the T-50 entry of `implementation-log.md` (`@snakeoil.private` and the like are errors now, they were honored before); sign the new requirements of A-24 (Draft).
 2. Verify A-24 and T-50 with a fresh agent (the drafting session also did the second verification and the implementation).
 3. The other findings of both reports stay as listed below and in `verification-report-g-mvp-2.md`.
 

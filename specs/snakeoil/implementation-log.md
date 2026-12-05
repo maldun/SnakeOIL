@@ -405,7 +405,7 @@ Approved by: maldun, 2026-11-2
 - Waits for: review and approval of maldun, then the installation by maldun (`bash specs/snakeoil/staging/a24/install-a24.sh`, commit, tag `plan-baseline-a24`). Then the implementation task.
 
 ## T-50: Fixes of A-24 (constructs dropped without a message), 2026-12-05
-- Installed and tagged by maldun (`2333d7c`, `plan-baseline-a24`). Status of the task: done, not committed yet.
+- Installed and tagged by maldun (`2333d7c`, `plan-baseline-a24`). Status of the task: done, committed (`aafaad9`).
 - Code: `reader/structure.py` (table `CLASS_DECORATORS`, class keywords, extra decorators on port methods and nested parts), `reader/actions.py` (decorators on nested actions), `reader/states.py` (machine and state decorators, unread statements, unmarked methods, extra method decorators), `reader/requirements.py` (`_Reader.lost`: members, decorators, keywords, late strings), `reader/source.py` (`decorator_text`, `written_name`).
 - Unit tests: `tests/unit/test_lost_constructs.py` (8 cases: one construct gives one error, never two). Written directly, not delegated to the local model.
 - Result (own feedback, not verification): fast 830 passed; ruff check and strict mypy on `src` clean. Local stage ladder up to 3: accept, integrate, lint, types, accept-pilot, integrate-pilot, smoke pass; the large unit check (in no stage) passes. Stage 0 `format` fails on three protected test files, as at `8a980e1` (verification F-9), not changed by this task.
