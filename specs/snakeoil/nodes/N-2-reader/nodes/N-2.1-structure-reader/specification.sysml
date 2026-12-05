@@ -24,7 +24,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028 |
+        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108 |
         //| | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
         //| | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
         //| | 5 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
@@ -1888,6 +1888,25 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-107:Parent:REQ-RDR-016' from 'REQ-SRD-107' to 'REQ-RDR-016';
         dependency 'REQ-SRD-107:Verified by:TC-SRD-112' from 'REQ-SRD-107' to 'TC-SRD-112';
+        requirement def <'REQ-SRD-108'> ReqSrd108 {
+            doc /* If a class at the top level of a model file has no base class and no requirement decorator, then the StructureReader shall report an error at the line of the class, naming the class and saying that it needs a base class. */
+            attribute '@Title' = "Class without a base class";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of G-MVP, F-1: such a class was dropped without a message (a forgotten `(Part)`, a mistyped requirement decorator, `@usage` without Part). Owner decision 2026-12-05: error, also for an empty class. A class inside a function stays a helper (REQ-SRD-027); a nested class is REQ-SRD-015's concern. Example: `class Wheel:` on line 4 gives an error at line 4 naming Wheel.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-113, TC-TRN-010";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-22 proposed 2026-12-05";
+        }
+        dependency 'REQ-SRD-108:Parent:REQ-RDR-006' from 'REQ-SRD-108' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-108:Verified by:TC-SRD-113' from 'REQ-SRD-108' to 'TC-SRD-113';
+        dependency 'REQ-SRD-108:Verified by:TC-TRN-010' from 'REQ-SRD-108' to 'TC-TRN-010';
         //| ## Assumptions
         //|
         //| none
@@ -1997,5 +2016,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-105 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-110 | Draft |
         //| | REQ-SRD-106 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-111 | Draft |
         //| | REQ-SRD-107 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-112 | Draft |
+        //| | REQ-SRD-108 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-113, TC-TRN-010 | Draft |
     }
 }

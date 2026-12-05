@@ -84,7 +84,7 @@
 
 | TC-SWR-013 | REQ-SWR-013 | unit | 1 | the 123 recorded keywords as member names | each written in single quotes | exact (stage 1) |
 | TC-SWR-016 | REQ-SWR-013 | unit | 1 | odd names and package names | quoted exactly where needed | exact (stage 1) |
-| TC-SWR-014 | REQ-SWR-014 | unit | 1 | eight member names | camel case rule | exact (stage 1) |
+| TC-SWR-014 | REQ-SWR-014 | unit | 1 | thirteen member names | camel case rule | exact (stage 1) |
 | TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
 | TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
 
@@ -351,6 +351,9 @@
 | TC-SRD-110 | REQ-SRD-105 | unit | 1 | five bad derivation usages | one error naming the usage at its line for each | exact (stage 1) |
 | TC-SRD-111 | REQ-SRD-106 | unit | 1 | `x = 3` inside a usage context | one warning at its line and the rest of the context | exact (stage 1) |
 | TC-SRD-112 | REQ-SRD-107 | unit | 1 | a requirement class, a part class and a usage with the names of earlier elements | one error naming the name and the first line for each | exact (stage 1) |
+| TC-SRD-113 | REQ-SRD-108 | unit | 1 | seven classes without a base; two requirement classes and a class inside a function | one error naming the class at its line for each; no error for the other three | exact (stage 1) |
+| TC-TRN-010 | REQ-SRD-108 | component | 1 | a model whose class has no base, translated with -o | exit code 1, nothing written, file, line and class named | exact (stage 1) |
+| TC-REF-010 | REQ-REF-010 | large | 4 | the eight ports from third_party/ (skipped if not fetched) | each ACCEPTED with the declarations of the example; strict mypy and ruff without findings | verdict (stage 4) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
 | TC-SWR-062 | REQ-SWR-056 | unit | 1 | the derivation StopDerivation with three ends | `#derivation connection def StopDerivation {` and three end lines | exact (stage 1) |
@@ -876,9 +879,9 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-SWR-014 – Camel case rule
 - Verifies: REQ-SWR-014
-- Given: Members named max_safe, a__b, _x, _, x_, __x__, my_2nd and plain.
+- Given: Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.
 - When: They are written.
-- Then: The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd and plain.
+- Then: The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd, plain, r1_1, a1__2, v1_2_3, x1Y and a1.
 
 ### TC-SWR-015 – One error each naming both
 - Verifies: REQ-SWR-015
@@ -1082,7 +1085,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-RQR-022 – A requirement class in a function or in a class is an error naming it
 - Verifies: REQ-RQR-022
-- Given: a requirement class inside a function and another inside a class, each at line 23
+- Given: a requirement class inside a function and another inside a part class, each at line 23
 - When: they are read
 - Then: each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model
 
@@ -2695,3 +2698,21 @@ package Snake {
 - Given: the output of TC-TRN-009 written to a file, and the same text with the derivation usage named `link`
 - When: the real pilot checks each (`snakeoil.refcheck check`)
 - Then: the verdict is ACCEPTED for each
+
+### TC-SRD-113 – A class without a base is an error
+- Verifies: REQ-SRD-108
+- Given: after a part class, one of: `class Wheel:` with an attribute, `class Empty: pass`, a class with only a docstring, `class Parentheses():`, `class Keyword(metaclass=type):`, a class with the mistyped decorator `@requirment(id="R-1")`, `@usage class Context:`; and as counter cases a class marked `@requirement`, one marked `@snakeoil.requirement` and a class inside a function
+- When: the structure and the requirements are read
+- Then: for each of the seven one error at the line of the class, naming it and saying it needs a base class; no error for the counter cases
+
+### TC-TRN-010 – A model with a class without a base is not translated
+- Verifies: REQ-SRD-108
+- Given: a model file whose only class is `class Wheel:` at line 4
+- When: `translate` is run on it with an output file
+- Then: exit code 1, nothing on standard output, no output file, and the message names the file, line 4 and Wheel
+
+### TC-REF-010 – The OMG training and derivation examples are accepted
+- Verifies: REQ-REF-010
+- Given: the ports `package_example`, `comment_example`, `documentation_example`, `part_definition_example`, `generalization_example`, `subsetting_example`, `redefinition_example` and `requirement_derivation_example` in `third_party/omg-ports/` (not committed; a check is skipped if its port is absent)
+- When: each is translated and the result is checked by the pilot, and each port copied to a .py file is checked by strict mypy and ruff
+- Then: each translation holds the declarations of the example under their names and is ACCEPTED; neither checker reports a finding; the deviations of `docs/deviations.md` are the only differences

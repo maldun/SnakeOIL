@@ -103,10 +103,15 @@ def test_tc_swr_016_odd_names_are_quoted_plain_names_are_not() -> None:
         ("__x__", "__x__"),
         ("my_2nd", "my2nd"),
         ("plain", "plain"),
+        ("r1_1", "r1_1"),
+        ("a1__2", "a1__2"),
+        ("v1_2_3", "v1_2_3"),
+        ("x1_y", "x1Y"),
+        ("a_1", "a1"),
     ],
 )
 def test_tc_swr_014_camel_case_rule(python_name: str, sysml_name: str) -> None:
-    """TC-SWR-014: only underscores between two letters or digits are removed.
+    """TC-SWR-014: underscores between two letters or digits are removed, not between two digits.
 
     Example: `a__b` gives `aB`; `_` stays `_` (it used to become an empty name).
     """

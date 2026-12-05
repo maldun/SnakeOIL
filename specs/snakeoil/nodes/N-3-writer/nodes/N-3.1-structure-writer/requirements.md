@@ -194,15 +194,15 @@
 ### REQ-SWR-014 – Camel case rule
 - Level: low   Subject: StructureWriter
 - Group: Names
-- Text: The StructureWriter shall remove an underscore between two letters or digits and capitalize the character after it, and keep every other underscore.
-- Rationale: Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`.
+- Text: The StructureWriter shall remove underscores that stand between two letters or digits, unless both of these are digits, capitalize the character after them, and keep every other underscore.
+- Rationale: Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`, `r1_1` stays `r1_1`, `x1_y` gives `x1Y`, `a_1` gives `a1`. A-22 (verification of G-MVP, F-2): the underscore between two digits is kept, because `r1_1` of the OMG derivation example became `r11`, the name of another thing.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-014
-- Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- Status: Draft
+- History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)
 
 ### REQ-SWR-015 – Name collisions
 - Level: low   Subject: StructureWriter

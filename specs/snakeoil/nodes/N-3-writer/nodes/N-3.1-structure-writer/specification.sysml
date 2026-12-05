@@ -275,20 +275,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-013:Parent:REQ-WRT-001' from 'REQ-SWR-013' to 'REQ-WRT-001';
         dependency 'REQ-SWR-013:Verified by:TC-SWR-013' from 'REQ-SWR-013' to 'TC-SWR-013';
         requirement def <'REQ-SWR-014'> ReqSwr014 {
-            doc /* The StructureWriter shall remove an underscore between two letters or digits and capitalize the character after it, and keep every other underscore. */
+            doc /* The StructureWriter shall remove underscores that stand between two letters or digits, unless both of these are digits, capitalize the character after them, and keep every other underscore. */
             attribute '@Title' = "Camel case rule";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Names";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`.";
+            attribute 'Rationale' = "Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`, `r1_1` stays `r1_1`, `x1_y` gives `x1Y`, `a_1` gives `a1`. A-22 (verification of G-MVP, F-2): the underscore between two digits is kept, because `r1_1` of the OMG derivation example became `r11`, the name of another thing.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-014";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)";
         }
         dependency 'REQ-SWR-014:Parent:REQ-WRT-001' from 'REQ-SWR-014' to 'REQ-WRT-001';
         dependency 'REQ-SWR-014:Verified by:TC-SWR-014' from 'REQ-SWR-014' to 'TC-SWR-014';

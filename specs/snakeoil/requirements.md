@@ -15,7 +15,7 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -1527,6 +1527,19 @@
 - Status: Draft
 - History: slice 9 draft, 2026-12-01
 
+### REQ-REF-010 – Training example acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names.
+- Rationale: OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-010
+- Status: Draft
+- History: A-22 proposed 2026-12-05
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1651,6 +1664,7 @@
 | REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
 | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
 | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
+| REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

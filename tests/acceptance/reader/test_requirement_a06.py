@@ -19,7 +19,7 @@ def test_tc_rqr_022_requirement_class_not_at_top_level_is_an_error() -> None:
     """
     # Given a requirement class inside a function and another inside a class
     in_function = f'def f():\n    @requirement(id="R1")\n    class X:\n        subject = T\n        {LAMBDA}\n'
-    in_class = f'class Outer:\n    @requirement(id="R2")\n    class Y:\n        subject = T\n        {LAMBDA}\n'
+    in_class = f'class Outer(Part):\n    @requirement(id="R2")\n    class Y:\n        subject = T\n        {LAMBDA}\n'
 
     # When they are read
     results = [read(in_function), read(in_class)]

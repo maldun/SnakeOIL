@@ -31,7 +31,7 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -2209,6 +2209,25 @@ package Spec_snakeoil {
         }
         dependency 'REQ-REF-009:Parent:FR-10' from 'REQ-REF-009' to 'FR-10';
         dependency 'REQ-REF-009:Verified by:TC-REF-009' from 'REQ-REF-009' to 'TC-REF-009';
+        requirement def <'REQ-REF-010'> ReqRef010 {
+            doc /* The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names. */
+            attribute '@Title' = "Training example acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-010";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-22 proposed 2026-12-05";
+        }
+        dependency 'REQ-REF-010:Parent:FR-10' from 'REQ-REF-010' to 'FR-10';
+        dependency 'REQ-REF-010:Parent:FR-2' from 'REQ-REF-010' to 'FR-2';
+        dependency 'REQ-REF-010:Verified by:TC-REF-010' from 'REQ-REF-010' to 'TC-REF-010';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2335,6 +2354,7 @@ package Spec_snakeoil {
         //| | REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
         //| | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
         //| | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
+        //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -4647,7 +4667,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-014";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "eight member names";
+            attribute 'c5' = "thirteen member names";
             attribute 'c6' = "camel case rule";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7302,6 +7322,36 @@ package Spec_snakeoil {
             attribute 'c6' = "one error naming the name and the first line for each";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-113'> TcSrd113 {
+            // style: row
+            attribute 'c1' = "TC-SRD-113";
+            attribute 'c2' = "REQ-SRD-108";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "seven classes without a base; two requirement classes and a class inside a function";
+            attribute 'c6' = "one error naming the class at its line for each; no error for the other three";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-010'> TcTrn010 {
+            // style: row
+            attribute 'c1' = "TC-TRN-010";
+            attribute 'c2' = "REQ-SRD-108";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model whose class has no base, translated with -o";
+            attribute 'c6' = "exit code 1, nothing written, file, line and class named";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-010'> TcRef010 {
+            // style: row
+            attribute 'c1' = "TC-REF-010";
+            attribute 'c2' = "REQ-REF-010";
+            attribute 'c3' = "large";
+            attribute 'c4' = "4";
+            attribute 'c5' = "the eight ports from third_party/ (skipped if not fetched)";
+            attribute 'c6' = "each ACCEPTED with the declarations of the example; strict mypy and ruff without findings";
+            attribute 'c7' = "verdict (stage 4)";
+        }
         verification def <'TC-WRT-011'> TcWrt011 {
             // style: row
             attribute 'c1' = "TC-WRT-011";
@@ -8257,9 +8307,9 @@ package Spec_snakeoil {
         verification def <'TC-SWR-014#scenario'> TcSwr014Scenario {
             attribute '@Title' = "Camel case rule";
             attribute 'Verifies' = "REQ-SWR-014";
-            attribute 'Given' = "Members named max_safe, a__b, _x, _, x_, __x__, my_2nd and plain.";
+            attribute 'Given' = "Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.";
             attribute 'When' = "They are written.";
-            attribute 'Then' = "The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd and plain.";
+            attribute 'Then' = "The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd, plain, r1_1, a1__2, v1_2_3, x1Y and a1.";
             // derived
             objective { verify requirement : 'REQ-SWR-014'; }
         }
@@ -8562,7 +8612,7 @@ package Spec_snakeoil {
         verification def <'TC-RQR-022#scenario'> TcRqr022Scenario {
             attribute '@Title' = "A requirement class in a function or in a class is an error naming it";
             attribute 'Verifies' = "REQ-RQR-022";
-            attribute 'Given' = "a requirement class inside a function and another inside a class, each at line 23";
+            attribute 'Given' = "a requirement class inside a function and another inside a part class, each at line 23";
             attribute 'When' = "they are read";
             attribute 'Then' = "each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model";
             // derived
@@ -10910,9 +10960,36 @@ package Spec_snakeoil {
             attribute 'Given' = "the output of TC-TRN-009 written to a file, and the same text with the derivation usage named `link`";
             attribute 'When' = "the real pilot checks each (`snakeoil.refcheck check`)";
             attribute 'Then' = "the verdict is ACCEPTED for each";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-009'; verify requirement : 'REQ-WRT-011'; }
+        }
+        verification def <'TC-SRD-113#scenario'> TcSrd113Scenario {
+            attribute '@Title' = "A class without a base is an error";
+            attribute 'Verifies' = "REQ-SRD-108";
+            attribute 'Given' = "after a part class, one of: `class Wheel:` with an attribute, `class Empty: pass`, a class with only a docstring, `class Parentheses():`, `class Keyword(metaclass=type):`, a class with the mistyped decorator `@requirment(id=\"R-1\")`, `@usage class Context:`; and as counter cases a class marked `@requirement`, one marked `@snakeoil.requirement` and a class inside a function";
+            attribute 'When' = "the structure and the requirements are read";
+            attribute 'Then' = "for each of the seven one error at the line of the class, naming it and saying it needs a base class; no error for the counter cases";
+            // derived
+            objective { verify requirement : 'REQ-SRD-108'; }
+        }
+        verification def <'TC-TRN-010#scenario'> TcTrn010Scenario {
+            attribute '@Title' = "A model with a class without a base is not translated";
+            attribute 'Verifies' = "REQ-SRD-108";
+            attribute 'Given' = "a model file whose only class is `class Wheel:` at line 4";
+            attribute 'When' = "`translate` is run on it with an output file";
+            attribute 'Then' = "exit code 1, nothing on standard output, no output file, and the message names the file, line 4 and Wheel";
+            // derived
+            objective { verify requirement : 'REQ-SRD-108'; }
+        }
+        verification def <'TC-REF-010#scenario'> TcRef010Scenario {
+            attribute '@Title' = "The OMG training and derivation examples are accepted";
+            attribute 'Verifies' = "REQ-REF-010";
+            attribute 'Given' = "the ports `package_example`, `comment_example`, `documentation_example`, `part_definition_example`, `generalization_example`, `subsetting_example`, `redefinition_example` and `requirement_derivation_example` in `third_party/omg-ports/` (not committed; a check is skipped if its port is absent)";
+            attribute 'When' = "each is translated and the result is checked by the pilot, and each port copied to a .py file is checked by strict mypy and ruff";
+            attribute 'Then' = "each translation holds the declarations of the example under their names and is ACCEPTED; neither checker reports a finding; the deviations of `docs/deviations.md` are the only differences";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-010'; }
         }
     }
     // file: top-level-spec.md

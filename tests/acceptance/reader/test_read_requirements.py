@@ -74,7 +74,10 @@ def test_tc_rqr_001_requirement_class_gives_id_name_and_line() -> None:
     assert [(r.id, r.name, r.line) for r in model.requirements] == [
         ("REQ-X-1", "Positive", 22)
     ]
-    plain, _ = read("class Plain:\n    subject = T\n")
+    source = HEADER + "class Plain:\n    subject = T\n"
+    diagnostics = Diagnostics()  # the structure reader reports the class (REQ-SRD-108)
+    structure = read_source(source, "m.pyio", diagnostics)
+    plain = read_requirements(source, "m.pyio", structure, diagnostics)
     assert plain.requirements == []
 
 
