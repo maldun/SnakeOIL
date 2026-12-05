@@ -357,3 +357,4 @@ Approved by: maldun, 2026-11-2
 - Checked on a scratch copy with the script run (twice, the second run changes no content): fast 11 failed, 662 passed; large 1 failed (TC-REF-010, derivation example), 36 passed. With a throwaway implementation there: large 37 passed; fast 672 passed, 1 failed, the unprotected unit test `test_f5_abstract_misuse_is_an_error[on a plain class]`, which expects one error where `@abstract class Plain` now has two (to be adjusted in the implementation task).
 - Not in A-22: verification findings F-3 (29 requirements without check), F-4 (integration; maldun: to be written, planned as the next amendment), F-5 to F-18.
 - Waits for: approval of maldun and the installation by maldun (`bash specs/snakeoil/staging/a22/install-a22.sh`, commit, tag `plan-baseline-a22`). Then the implementation task.
+- Approved by: maldun, 2026-12-05; installed by maldun (`3619df0`, tag `plan-baseline-a22`)

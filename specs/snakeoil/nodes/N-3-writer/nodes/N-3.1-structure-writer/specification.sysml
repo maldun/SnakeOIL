@@ -287,7 +287,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-014";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)";
         }
         dependency 'REQ-SWR-014:Parent:REQ-WRT-001' from 'REQ-SWR-014' to 'REQ-WRT-001';
@@ -1181,7 +1181,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
         //| | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012, TC-SWR-033 | Draft |
         //| | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
-        //| | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
+        //| | REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Approved |
         //| | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
         //| | REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
         //| | REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |

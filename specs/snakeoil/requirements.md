@@ -1537,8 +1537,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-REF-010
-- Status: Draft
-- History: A-22 proposed 2026-12-05
+- Status: Approved
+- History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
 
 ## Assumptions
 
@@ -1664,7 +1664,7 @@
 | REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
 | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
 | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
-| REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Draft |
+| REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

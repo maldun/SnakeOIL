@@ -650,7 +650,7 @@
 - Rationale: The OMG files and their ports are EPL-2.0 and never committed (owner decision 2026-11-16); a pass must not claim a file that was not read. The listed names show that the example's own declarations are there; whether the structure is the same is confirmed by a person.
 - Credibility aspect: reference accuracy
 - Verified by: review of each port and its translation against the OMG file by a SysML-literate person
-- Status: Draft
+- Status: Approved
 
 ### TR-A22-002 – A-22 isolation credibility
 - Applies to: TC-SRD-113, TC-TRN-010, TC-SWR-014
@@ -661,4 +661,4 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved

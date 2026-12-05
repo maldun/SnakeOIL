@@ -1901,8 +1901,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-113, TC-TRN-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-22 proposed 2026-12-05";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05";
         }
         dependency 'REQ-SRD-108:Parent:REQ-RDR-006' from 'REQ-SRD-108' to 'REQ-RDR-006';
         dependency 'REQ-SRD-108:Verified by:TC-SRD-113' from 'REQ-SRD-108' to 'TC-SRD-113';
@@ -2016,6 +2016,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-105 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-110 | Draft |
         //| | REQ-SRD-106 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-111 | Draft |
         //| | REQ-SRD-107 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-112 | Draft |
-        //| | REQ-SRD-108 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-113, TC-TRN-010 | Draft |
+        //| | REQ-SRD-108 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-113, TC-TRN-010 | Approved |
     }
 }

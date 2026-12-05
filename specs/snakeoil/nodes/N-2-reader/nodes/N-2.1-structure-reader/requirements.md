@@ -1358,8 +1358,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-113, TC-TRN-010
-- Status: Draft
-- History: A-22 proposed 2026-12-05
+- Status: Approved
+- History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
 
 ## Assumptions
 
@@ -1470,4 +1470,4 @@ none
 | REQ-SRD-105 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-110 | Draft |
 | REQ-SRD-106 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-111 | Draft |
 | REQ-SRD-107 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-112 | Draft |
-| REQ-SRD-108 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-113, TC-TRN-010 | Draft |
+| REQ-SRD-108 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-113, TC-TRN-010 | Approved |

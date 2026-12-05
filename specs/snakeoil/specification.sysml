@@ -2222,8 +2222,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-22 proposed 2026-12-05";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05";
         }
         dependency 'REQ-REF-010:Parent:FR-10' from 'REQ-REF-010' to 'FR-10';
         dependency 'REQ-REF-010:Parent:FR-2' from 'REQ-REF-010' to 'FR-2';
@@ -2354,7 +2354,7 @@ package Spec_snakeoil {
         //| | REQ-STR-039 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-066, TC-TRN-009 | Draft |
         //| | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
         //| | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
-        //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Draft |
+        //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2381,14 +2381,14 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002 |
         //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006 |
         //| | 10 | Smoke | – | TR-SL2-007 |
         //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001 |
-        //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002 |
+        //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -3872,7 +3872,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-SL9-005:Applies to:TC-LIB-034' from 'TR-SL9-005' to 'TC-LIB-034';
         dependency 'TR-SL9-005:Applies to:TC-SRD-100' from 'TR-SL9-005' to 'TC-SRD-100';
@@ -3897,6 +3896,39 @@ package Spec_snakeoil {
         dependency 'TR-SL9-005:Applies to:TC-SWR-067' from 'TR-SL9-005' to 'TC-SWR-067';
         dependency 'TR-SL9-005:Applies to:TC-SWR-068' from 'TR-SL9-005' to 'TC-SWR-068';
         dependency 'TR-SL9-005:Requirement:REQ-SRD-095' from 'TR-SL9-005' to 'REQ-SRD-095';
+        requirement def <'TR-A22-001'> TrA22001 {
+            doc /* The check of the OMG examples shall use the ports in `third_party/omg-ports/` of the examples of the pinned release and the pilot of that release, shall be skipped, not passed, for a port that is absent, and shall allow no difference to the example except the deviations recorded in docs/deviations.md. */
+            attribute '@Title' = "OMG ports reference data credibility";
+            attribute 'Applies to' = "TC-REF-010";
+            attribute 'Requirement' = "REQ-REF-010";
+            attribute 'Group' = "Reference data";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The OMG files and their ports are EPL-2.0 and never committed (owner decision 2026-11-16); a pass must not claim a file that was not read. The listed names show that the example's own declarations are there; whether the structure is the same is confirmed by a person.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "review of each port and its translation against the OMG file by a SysML-literate person";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-A22-001:Applies to:TC-REF-010' from 'TR-A22-001' to 'TC-REF-010';
+        dependency 'TR-A22-001:Requirement:REQ-REF-010' from 'TR-A22-001' to 'REQ-REF-010';
+        requirement def <'TR-A22-002'> TrA22002 {
+            doc /* The unit checks of A-22 shall run without network and without a container engine, build their models in memory or from small source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "A-22 isolation credibility";
+            attribute 'Applies to' = "TC-SRD-113, TC-TRN-010, TC-SWR-014";
+            attribute 'Requirement' = "REQ-SRD-108";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Approved";
+            // blank-after: 0
+        }
+        dependency 'TR-A22-002:Applies to:TC-SRD-113' from 'TR-A22-002' to 'TC-SRD-113';
+        dependency 'TR-A22-002:Applies to:TC-TRN-010' from 'TR-A22-002' to 'TC-TRN-010';
+        dependency 'TR-A22-002:Applies to:TC-SWR-014' from 'TR-A22-002' to 'TC-SWR-014';
+        dependency 'TR-A22-002:Requirement:REQ-SRD-108' from 'TR-A22-002' to 'REQ-SRD-108';
     }
     // file: test-spec.md
     package test_spec {

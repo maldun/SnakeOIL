@@ -201,7 +201,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-014
-- Status: Draft
+- Status: Approved
 - History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)
 
 ### REQ-SWR-015 – Name collisions
@@ -848,7 +848,7 @@ none
 | REQ-SWR-011 | low | REQ-WRT-002 | StructureWriter | – | – | TC-SWR-011 | Draft |
 | REQ-SWR-012 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-012, TC-SWR-033 | Draft |
 | REQ-SWR-013 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-013 | Draft |
-| REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Draft |
+| REQ-SWR-014 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-014 | Approved |
 | REQ-SWR-015 | low | REQ-WRT-001 | StructureWriter | – | – | TC-SWR-015 | Draft |
 | REQ-SWR-016 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-017 | Draft |
 | REQ-SWR-017 | low | REQ-WRT-006 | StructureWriter | – | – | TC-SWR-018 | Draft |
