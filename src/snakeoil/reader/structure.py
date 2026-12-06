@@ -694,6 +694,12 @@ class _Reader:
                 if isinstance(target, ast.Name):
                     message = f"member '{target.id}' has no type annotation"
                     self.problem(statement, target.id, message)
+                else:
+                    shown = ast.unparse(target)
+                    message = (
+                        f"unsupported assignment target in part '{part}': '{shown}'"
+                    )
+                    self.problem(statement, shown, message)
             return None
         if isinstance(statement, ast.FunctionDef) and any(
             isinstance(d, ast.Name) and d.id == "port" for d in statement.decorator_list

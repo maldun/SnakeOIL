@@ -144,6 +144,17 @@ class _Reader:
             ):
                 message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{node.name}'"
                 self.report(d, node.name, message)
+        for d in node.decorator_list:
+            if _form(d) == "known" and isinstance(d, ast.Call):
+                extra = [ast.unparse(a) for a in d.args] + [
+                    ast.unparse(k) for k in d.keywords if k.arg != "id"
+                ]
+                if extra:
+                    message = (
+                        f"unsupported argument of the requirement decorator of "
+                        f"'{node.name}': {', '.join(extra)}"
+                    )
+                    self.report(d, node.name, message)
         if node.keywords:
             shown = ", ".join(source_name(k) for k in node.keywords)
             message = f"unsupported class keyword of '{node.name}': {shown}"
