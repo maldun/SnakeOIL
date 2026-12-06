@@ -120,11 +120,34 @@ class _Reader:
         column = getattr(node, "col_offset", 0) + 1
         self.diagnostics.report(Problem(self.file, line, column, name, kind, message))
 
+    def type_parameters(self, tree: ast.Module) -> None:
+        """Type parameters of a class or method are never read: an error (finding F-3)."""
+        for node in ast.walk(tree):
+            methods = (
+                [
+                    n
+                    for n in node.body
+                    if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef)
+                ]
+                if isinstance(node, ast.ClassDef)
+                else []
+            )
+            for item in [node, *methods]:
+                if (
+                    isinstance(
+                        item, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
+                    )
+                    and item.type_params
+                ):
+                    message = f"unsupported: '{item.name}' has type parameters, which are not read"
+                    self.problem(item, item.name, message)
+
     def read(self, tree: ast.Module) -> StructureModel:
         model = StructureModel(module=Path(self.file).stem)
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
         model.doc = doc_lines(ast.get_docstring(tree, clean=False))
         self.late_strings(tree.body)
+        self.type_parameters(tree)
         self.packages.read_imports(tree, model)
         self.packages.scan_aliases(tree)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
@@ -341,6 +364,9 @@ class _Reader:
         if has_action_base(node) or has_machine_base(node):
             return self.classify_action(node)
         names = _base_names(node)
+        if len(set(names)) != len(names):
+            message = f"'{node.name}' names a base class more than once"
+            self.problem(node, node.name, message)
         if len(names) != len(node.bases):
             self.problem(
                 node,
@@ -473,11 +499,7 @@ class _Reader:
                 and _subscripted(statement.annotation) == "Port"
             ):
                 member = self.annotated(statement, statement.target.id)
-                if statement.value is not None:
-                    name = statement.target.id
-                    self.problem(
-                        statement, name, f"unsupported default value of '{name}'"
-                    )
+                if statement.value is not None:  # reported by subscripted()
                     member = None
             else:
                 self.unsupported_member(statement, f"port definition '{node.name}'")
@@ -847,6 +869,8 @@ class _Reader:
         if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
             direction = _type_name(inner.elts[0])
             port_type = self.type_name(inner.elts[1], name)
+            if statement.value is not None:
+                self.problem(statement, name, f"unsupported default value of '{name}'")
             if direction not in ("In", "Out"):
                 self.problem(
                     statement, name, f"unsupported port direction for '{name}'"

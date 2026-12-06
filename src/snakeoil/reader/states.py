@@ -83,6 +83,15 @@ def _target(statement: ast.stmt) -> str | None:
     return target.id if isinstance(target, ast.Name) else None
 
 
+def _bool_annotation(statement: ast.stmt) -> bool:
+    """No annotation, or `bool`."""
+    if not isinstance(statement, ast.AnnAssign):
+        return True
+    return (
+        isinstance(statement.annotation, ast.Name) and statement.annotation.id == "bool"
+    )
+
+
 def _assigned(statement: ast.stmt, name: str) -> ast.expr | None:
     """The value of `name = value` or `name: T = value`, or None if the statement is another."""
     if (
@@ -190,6 +199,7 @@ class StateReader:
                 self.host.check_decorator(d, function.name, defined)
 
     def subject(self, node: ast.ClassDef) -> PartDef | None:
+        declared = [s for s in node.body if _target(s) == "subject"]
         values = [v for s in node.body if (v := _assigned(s, "subject")) is not None]
         if not values:
             self.host.problem(
@@ -198,7 +208,7 @@ class StateReader:
                 f"state machine '{node.name}' has no subject: write subject = Part",
             )
             return None
-        if len(values) > 1:  # the first one is used, the rest is reported
+        if len(declared) > 1:  # the first one is used, the rest is reported
             self.host.problem(
                 node, node.name, f"state machine '{node.name}' has several subjects"
             )
@@ -229,12 +239,22 @@ class StateReader:
 
     def state(self, node: ast.ClassDef) -> StateDef:
         initial = False
+        seen = False
         actions: list[StateAction] = []
         for d in node.decorator_list:
             self.host.check_decorator(d, node.name, ())
         for statement in node.body:
             value = _assigned(statement, "initial")
             if isinstance(value, ast.Constant) and isinstance(value.value, bool):
+                if seen:
+                    message = (
+                        f"'initial' is set more than once in the state '{node.name}'"
+                    )
+                    self.host.problem(statement, node.name, message)
+                elif not _bool_annotation(statement):
+                    message = f"'initial' in the state '{node.name}' may only be annotated bool"
+                    self.host.problem(statement, node.name, message)
+                seen = True
                 initial = initial or value.value
             elif isinstance(statement, ast.AsyncFunctionDef):
                 self.check_async(statement, ("on_entry", "on_exit"))
@@ -265,6 +285,16 @@ class StateReader:
             self.host.check_decorator(
                 d, function.name, ("on_entry", "on_exit", "staticmethod")
             )
+            if (
+                _decorator_name(d) in ("on_entry", "on_exit")
+                and isinstance(d, ast.Call)
+                and (d.args or d.keywords)
+            ):
+                message = (
+                    f"'@{_decorator_name(d)}' takes no arguments ('{function.name}')"
+                )
+                self.host.problem(d, function.name, message)
+        self.check_signature(function, state.name)
         for kind in ("entry", "exit"):
             if f"on_{kind}" not in kinds:
                 continue
@@ -276,6 +306,20 @@ class StateReader:
                 ast.unparse(s) for s in function.body if not _is_docstring(s)
             )
             actions.append(StateAction(function.name, kind, body, function.lineno))
+
+    def check_signature(self, function: ast.FunctionDef, owner: str) -> None:
+        """An entry or exit action takes the subject and nothing else."""
+        a = function.args
+        if (
+            len(a.args) != 1
+            or a.vararg
+            or a.kwarg
+            or a.kwonlyargs
+            or a.posonlyargs
+            or a.defaults
+        ):
+            message = f"the action '{function.name}' of '{owner}' needs exactly one parameter (the subject), without a default"
+            self.host.problem(function, function.name, message)
 
     def check_async(
         self, function: ast.AsyncFunctionDef, marks: tuple[str, ...]
@@ -366,8 +410,33 @@ class StateReader:
                 function.name,
                 "unsupported statement in a guard: only one return is allowed",
             )
+        self.check_function_form(function, subject, "guard")
         parameter = arguments.args[0].arg
         return _Expressions(parameter, subject, self.parts).tree(body[0].value)
+
+    def check_function_form(
+        self, function: ast.FunctionDef, subject: PartDef, what: str
+    ) -> None:
+        """A guard has no default, takes the subject and returns bool (or no annotation)."""
+        arguments = function.args
+        if arguments.defaults or arguments.posonlyargs:
+            raise _Stop(
+                function, function.name, f"the {what} parameter has a default value"
+            )
+        annotation = arguments.args[0].annotation
+        if annotation is not None and not (
+            isinstance(annotation, ast.Name) and annotation.id == subject.name
+        ):
+            raise _Stop(
+                arguments.args[0],
+                function.name,
+                f"the {what} parameter must be annotated '{subject.name}' (the subject)",
+            )
+        returns = function.returns
+        if returns is not None and not (
+            isinstance(returns, ast.Name) and returns.id == "bool"
+        ):
+            raise _Stop(function, function.name, f"the {what} must return bool")
 
     def trigger(
         self, function: ast.FunctionDef, decorator: ast.expr, subject: PartDef

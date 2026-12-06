@@ -433,3 +433,9 @@ Approved by: maldun, 2026-11-2
 - F-1: `tools/no_skips.py` runs pytest and fails when any check was skipped; `staging/a26/install-a26.sh` (for maldun, `stages.yaml` is protected) puts it into the step `accept-pilot`. A line in TR-A24-003 is still to be added by maldun.
 - Test first (red before, green after): `tests/unit/test_lost_constructs_f2.py` (6 cases failed before), `tests/unit/test_no_skips.py` (2 of 3 failed before the tool existed). Code: `reader/requirements.py` (`lost_header`), `reader/structure.py` (`member`).
 - Result (own run, not verification): 847 fast passed, ruff and strict mypy on `src` clean; large not re-run. F-3 to F-9 are untouched.
+
+## A-26, part 2 (proposed 2026-12-06): finding F-3, more constructs dropped silently
+- Now errors, each with a regression test written first (`tests/unit/test_lost_constructs_f3.py`: 21 cases red before, plus 8 cases that the plain forms stay accepted): type parameters of a class or method (`reader/structure.py` `type_parameters`); arguments of `@on_entry`/`@on_exit` (an empty call stays accepted); `initial` set twice or annotated other than `bool`; a second `subject` (also the annotation-only form); guard and constraint function: a default, a parameter annotation other than the subject, a return annotation other than `bool`; an entry or exit action with other than exactly one parameter; a default on a `Port[...]` member of a part; a base class named twice.
+- Unchanged by decision: `@private @private` and similar repeats lose nothing.
+- New behavior no requirement states yet (wording for maldun): all of the above, and the messages. Part of the same amendment as F-1 and F-2 (REQ-SRD-120 and following, not yet written).
+- Result (own run, not verification): 879 fast passed, ruff and strict mypy on `src` clean, all examples and ports translate; large run started, see below.

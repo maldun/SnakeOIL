@@ -315,6 +315,15 @@ class _Reader:
             raise _unsupported(function, "constraint: exactly one parameter is needed")
         argument = arguments.args[0]
         annotation = argument.annotation
+        if arguments.defaults or arguments.posonlyargs:
+            raise _unsupported(function, "constraint: a parameter with a default")
+        returns = function.returns
+        if returns is not None and not (
+            isinstance(returns, ast.Name) and returns.id == "bool"
+        ):
+            raise _unsupported(
+                function, "constraint: the return annotation is not bool"
+            )
         if not (isinstance(annotation, ast.Name) and annotation.id == subject.name):
             message = f"parameter '{argument.arg}' needs the type annotation '{subject.name}' (the subject part)"
             raise _Stop(argument, argument.arg, message)
