@@ -550,6 +550,10 @@ def read_requirements(
                 f"class '{node.name}' has an unknown form of the requirement decorator: "
                 "write @requirement or @snakeoil.requirement",
             )
+        elif any(
+            isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases
+        ):
+            continue  # the structure reader reports the decorator of a machine
         else:
             reader.lost(node)
             requirement = reader.requirement(node, requirement_id)

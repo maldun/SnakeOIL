@@ -392,7 +392,7 @@ class _Reader:
 
     def classify_derivation(self, node: ast.ClassDef) -> str | None:
         """context, requirement or derivation (slice 9); None for any other class."""
-        marks = [d for d in node.decorator_list if _decorator_name(d) == "usage"]
+        marks = [d for d in node.decorator_list if written_name(d) == "usage"]
         if marks:
             if isinstance(marks[0], ast.Call) or not _only_base(node, "Part"):
                 message = f"unsupported: '@usage' is for a class derived from Part alone and takes no arguments ('{node.name}')"
@@ -516,7 +516,7 @@ class _Reader:
         if defined is not None:
             self.check_keywords(node)
         for d in node.decorator_list:
-            mark = _decorator_name(d)
+            mark = written_name(d)
             if mark == "abstract" and kind != "part":
                 message = f"'@abstract' is only for part classes, '{node.name}' is none"
                 self.problem(d, node.name, message)
@@ -527,7 +527,7 @@ class _Reader:
                 self.problem(d, node.name, message)
             elif defined is not None:
                 self.check_decorator(d, node.name, defined)
-        marks = [_decorator_name(d) for d in node.decorator_list]
+        marks = [written_name(d) for d in node.decorator_list]
         if "private" in marks and "public" in marks:
             message = f"'{node.name}' is marked both @private and @public: use one"
             self.problem(node, node.name, message)

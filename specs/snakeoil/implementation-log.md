@@ -439,3 +439,8 @@ Approved by: maldun, 2026-11-2
 - Unchanged by decision: `@private @private` and similar repeats lose nothing.
 - New behavior no requirement states yet (wording for maldun): all of the above, and the messages. Part of the same amendment as F-1 and F-2 (REQ-SRD-120 and following, not yet written).
 - Result (own run, not verification): 879 fast passed, ruff and strict mypy on `src` clean, all examples and ports translate; large run started, see below.
+
+## A-26, part 3 (proposed 2026-12-06): finding F-4, two errors for one decorator
+- Cause: the class mark checks counted any dotted name ending in a mark (`typing.private`) as that mark, so the old check and the REQ-SRD-109 check both reported it. They now use `written_name` (only the plain name or `snakeoil.<mark>`): `kind_of` (abstract, private, public, both marks), `classify_derivation` (usage). A `@requirement` class with a `StateMachine` base is left to the structure reader (`read_requirements` skips it), which gives one error.
+- Test first: `tests/unit/test_lost_constructs_f4.py` (21 cases red before: 3 places by 2 modules by up to 4 marks, and `@requirement` on a machine).
+- Result (own run, not verification): 904 fast passed, ruff and strict mypy on `src` clean, all examples and ports translate; large run started.
