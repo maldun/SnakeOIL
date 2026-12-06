@@ -18,7 +18,7 @@ from snakeoil.model import (
     PerformBinding,
 )
 from snakeoil.reader.packages import doc_lines
-from snakeoil.reader.source import source_name
+from snakeoil.reader.source import keyword_note, source_name
 
 
 class Host(Protocol):
@@ -144,6 +144,7 @@ class ActionReader:
         if not only_action_base(node):
             message = (
                 f"unsupported: nested class '{node.name}' must derive from Action only"
+                f"{keyword_note(node)}"
             )
             self.host.problem(node, node.name, message)
             return None

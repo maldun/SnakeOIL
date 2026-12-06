@@ -444,3 +444,8 @@ Approved by: maldun, 2026-11-2
 - Cause: the class mark checks counted any dotted name ending in a mark (`typing.private`) as that mark, so the old check and the REQ-SRD-109 check both reported it. They now use `written_name` (only the plain name or `snakeoil.<mark>`): `kind_of` (abstract, private, public, both marks), `classify_derivation` (usage). A `@requirement` class with a `StateMachine` base is left to the structure reader (`read_requirements` skips it), which gives one error.
 - Test first: `tests/unit/test_lost_constructs_f4.py` (21 cases red before: 3 places by 2 modules by up to 4 marks, and `@requirement` on a machine).
 - Result (own run, not verification): 904 fast passed, ruff and strict mypy on `src` clean, all examples and ports translate; large run started.
+
+## A-26, part 4 (proposed 2026-12-06): finding F-5, the keyword error names the keyword
+- The older messages "must derive from Action / Part / StateMachine / State only" now end with ` (class keyword: metaclass=type)` when the class has keywords (`keyword_note` in `reader/source.py`): action, nested action, nested part, machine, state. A state with only a keyword is still read, so the machine no longer also reports "no initial state" (one error, as REQ-SRD-110 says).
+- Test first: `tests/unit/test_lost_constructs_f5.py` (5 cases red before). TC-SRD-115 still exempts the action in its code (protected; a wording change of the test is for maldun).
+- Result (own run, not verification): 909 fast passed, ruff and strict mypy on `src` clean, all examples and ports translate; large run started.

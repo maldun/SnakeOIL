@@ -21,6 +21,13 @@ def source_name(node: ast.AST) -> str:
     return text if len(text) <= LIMIT else text[: LIMIT - 3] + "..."
 
 
+def keyword_note(node: ast.ClassDef) -> str:
+    """` (class keyword: metaclass=type)` for a class with keywords, else nothing."""
+    if not node.keywords:
+        return ""
+    return " (class keyword: " + ", ".join(source_name(k) for k in node.keywords) + ")"
+
+
 def decorator_text(node: ast.expr) -> str:
     """A decorator as written, without its arguments: `final`, `snakeoil.private`."""
     return source_name(node.func if isinstance(node, ast.Call) else node)

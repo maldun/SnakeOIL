@@ -33,7 +33,12 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader, doc_lines
-from snakeoil.reader.source import decorator_text, source_name, written_name
+from snakeoil.reader.source import (
+    decorator_text,
+    keyword_note,
+    source_name,
+    written_name,
+)
 from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
@@ -425,7 +430,7 @@ class _Reader:
             return "machine"  # the state reader checks the header
         if only_action_base(node):
             return "action"
-        message = f"unsupported: '{node.name}' must derive from Action only"
+        message = f"unsupported: '{node.name}' must derive from Action only{keyword_note(node)}"
         self.problem(node, node.name, message)
         return "bad"
 
@@ -630,7 +635,8 @@ class _Reader:
             self.problem(
                 node,
                 node.name,
-                f"unsupported: nested class '{node.name}' must derive from Part only",
+                f"unsupported: nested class '{node.name}' must derive from Part only"
+                f"{keyword_note(node)}",
             )
             return None
         for d in node.decorator_list:

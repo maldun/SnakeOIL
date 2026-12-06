@@ -19,7 +19,7 @@ from snakeoil.model import (
 )
 from snakeoil.reader.packages import doc_lines
 from snakeoil.reader.requirements import _Expressions, _Stop
-from snakeoil.reader.source import source_name, written_name
+from snakeoil.reader.source import keyword_note, source_name, written_name
 
 
 class Host(Protocol):
@@ -38,12 +38,13 @@ def has_machine_base(node: ast.ClassDef) -> bool:
     return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)
 
 
-def _only_base(node: ast.ClassDef, base: str) -> bool:
+def _only_base(node: ast.ClassDef, base: str, keywords: bool = False) -> bool:
+    """One base `base`; with `keywords` a class keyword is not looked at."""
     return (
         len(node.bases) == 1
         and isinstance(node.bases[0], ast.Name)
         and node.bases[0].id == base
-        and not node.keywords
+        and (keywords or not node.keywords)
     )
 
 
@@ -124,7 +125,7 @@ class StateReader:
             if written_name(d) not in ("abstract", "private", "public"):
                 self.host.check_decorator(d, node.name, ())
         if not _only_base(node, "StateMachine"):
-            message = f"unsupported: '{node.name}' must derive from StateMachine only"
+            message = f"unsupported: '{node.name}' must derive from StateMachine only{keyword_note(node)}"
             self.host.problem(node, node.name, message)
             return None
         subject = self.subject(node)
@@ -225,9 +226,12 @@ class StateReader:
         for statement in node.body:
             if not isinstance(statement, ast.ClassDef):
                 continue
-            if not _only_base(statement, "State"):
-                message = f"unsupported: '{statement.name}' in the state machine '{node.name}' must derive from State only"
+            bases_only_state = _only_base(statement, "State", keywords=True)
+            if not bases_only_state or statement.keywords:
+                message = f"unsupported: '{statement.name}' in the state machine '{node.name}' must derive from State only{keyword_note(statement)}"
                 self.host.problem(statement, statement.name, message)
+                if bases_only_state:  # the state itself is still read (one error)
+                    states.append(self.state(statement))
             elif any(s.name == statement.name for s in states):
                 message = (
                     f"the state '{statement.name}' is defined twice in '{node.name}'"
