@@ -19,7 +19,12 @@ from snakeoil.model import (
 )
 from snakeoil.reader.packages import doc_lines
 from snakeoil.reader.requirements import _Expressions, _Stop
-from snakeoil.reader.source import keyword_note, source_name, written_name
+from snakeoil.reader.source import (
+    decorator_text,
+    keyword_note,
+    source_name,
+    written_name,
+)
 
 
 class Host(Protocol):
@@ -190,6 +195,14 @@ class StateReader:
         """A method without the mark of its place would be lost (REQ-SRD-113, 114)."""
         wanted = " or ".join(f"@{m}" for m in marks)
         message = f"the method '{function.name}' is not read: it has no {wanted}"
+        for d in function.decorator_list:
+            shown = decorator_text(d)
+            for mark in marks:
+                if shown == f"snakeoil.{mark}":
+                    message = (
+                        f"the method '{function.name}' is not read: "
+                        f"write @{mark}, not @{shown}"
+                    )
         self.host.problem(function, function.name, message)
 
     def check_extra(self, function: ast.FunctionDef, defined: tuple[str, ...]) -> None:

@@ -269,6 +269,11 @@ class _Reader:
                 and isinstance(statement.targets[0], ast.Name)
                 and statement.targets[0].id == "constraint"
             )
+            or (
+                isinstance(statement, ast.AnnAssign)
+                and isinstance(statement.target, ast.Name)
+                and statement.target.id == "constraint"
+            )
         ]
         if len(members) > 1:
             raise _Stop(
@@ -295,6 +300,13 @@ class _Reader:
                 )
             assert isinstance(member, ast.FunctionDef)
             return self.function(member, subject)
+        if isinstance(member, ast.AnnAssign):
+            raise _Stop(
+                member,
+                node.name,
+                f"unsupported constraint of the requirement '{node.name}': "
+                "write constraint = ... without an annotation",
+            )
         assert isinstance(member, ast.Assign)
         if not isinstance(member.value, ast.Lambda):
             raise _unsupported(
@@ -506,7 +518,7 @@ def _is_read(statement: ast.stmt) -> bool:
         return isinstance(value, ast.Constant) and value.value is Ellipsis
     if _assigned_name(statement) == "subject":
         return True
-    if isinstance(statement, ast.Assign):
+    if isinstance(statement, ast.Assign | ast.AnnAssign):
         return _assigned_name(statement) == "constraint"
     return isinstance(statement, ast.Pass)
 

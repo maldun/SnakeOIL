@@ -1,6 +1,21 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-05, after T-51, A-25)
+## Start here (2026-12-07, after the A-26 fixes)
+
+**State.** Branch `goal/mvp`. Fresh-agent verification of A-24, A-25, T-50, T-51 is done: `verification-report-a24-a25.md` (verified `1fd625a`, verdict proposal *Verified with findings*, no blocker, 9 findings; the report and `CHANGELOG.md` are still untracked). Amendment **A-26** (proposed, not approved; log entries "A-26" and parts 2 to 6 in `implementation-log.md`) fixes F-1 to F-7 test-first, all committed, nothing pushed: F-2 `0e33c4c` (F-1 tool and F-2), F-3 `e0c6270`, F-4 `41e0f5b`, F-5 `9eb0e9e`, F-6 `4e0ba4d`, F-7 (this commit). Evidence (agent's own runs, not verification): 922 fast and 50 large checks pass (the large run was last repeated after F-6; F-7 touched `reader/requirements.py` and `reader/states.py` and the large run is not repeated), ruff and strict mypy on `src` clean, all examples and OMG ports translate.
+
+**What A-26 did.** F-1: `tools/no_skips.py` (a skipped check fails a stage). F-2: extra arguments of `@requirement(...)` and non-name assignment targets in a part are errors. F-3: type parameters, arguments of `@on_entry`/`@on_exit`, repeated or mis-annotated `initial`, second `subject`, guard/constraint/entry-action signatures, defaults of port members, repeated bases are errors. F-4: only the plain name or `snakeoil.<mark>` counts as a class mark (one error, not two). F-5: keyword errors name the keyword. F-6: tests for 11 of 17 mutation survivors (six are equivalent mutants). F-7 (code part): wording of two messages.
+
+**Next**
+1. Owner (maldun): run `specs/snakeoil/staging/a26/install-a26.sh` (puts `tools/no_skips.py` into the step `accept-pilot` of the protected `stages.yaml`; F-1 stays open until then, add a line to TR-A24-003). Decide `staging/a26/requirement-wording-proposal.md` (changed Texts, new REQ-SRD-120, 121, REQ-RQR-034, and what REQ-RQR-033 should be); approve A-26; sign the Draft items of A-24, A-25, A-26 (F-9); the earlier owner items below stay.
+2. Agent after those decisions: write the accepted requirements and scenarios (TC for each new rule; the new unit tests are free and may be promoted), regenerate mirrors (`model_sync.py --write`), run `trace_check.py` and `req_lint.py`.
+3. Docs still stale (F-8): `deployment/current-state.md` (State line names slices 1 to 9 and A-21 only), the old "After T-50 ... Next" section below, "(proposed)" headings of A-24 and A-25 in `implementation-log.md`, `CHANGELOG.md` (untracked; its "Known limits" should list what is still not an error). Commit the verification report and the changelog when you want them in the history.
+4. Verify A-26 with a fresh agent after approval (this session also wrote the fixes). Equivalent mutants and the decisions of the F-6 entry are listed in its log entry.
+5. Not touched: F-3 items that were left (`@private @private` repeats lose nothing), TC-SRD-115 still exempts the action in its code (protected), `ruff format` of three protected test files, `tests/unit/test_runner_concurrency.py` in no stage, GL4/GL5, the owner items of earlier sessions.
+
+**Rules that still hold:** protected paths are staged in `specs/snakeoil/staging/<name>/` with an install script; scratch files go to the session scratchpad; use "maldun"; regression test first, red then green, then log; no `git stash`/`git checkout` in the working tree.
+
+## Earlier start (2026-12-05, after T-51, A-25)
 
 A-25 (attribute forms of the class marks, `plan-baseline-a25`, `b36aac9`) is implemented by T-51 (`5bd67dc`): 841 fast and 50 large checks pass (agent's own runs). The open question of T-50 is closed. Still open: sign the Draft requirements of A-24 and A-25, and verify A-24, A-25, T-50 and T-51 with a fresh agent. Brief for that agent: `verification-brief-a24-a25.md`. Below: the state after T-50.
 

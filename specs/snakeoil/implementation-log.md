@@ -455,3 +455,8 @@ Approved by: maldun, 2026-11-2
 - Left as equivalent mutants (no output differs): 13 to 16 (`private`/`public` on unit type, action, requirement, derivation are caught by an earlier branch of `kind_of`), 21 (a method mark in `CLASS_MARKS` changes no message), 56 (`initial = value.value` instead of `or`: a repeat is an error since F-3, so last wins is unobservable).
 - Not changed: TC-SRD-114/121/123/124 and TC-RQR-033 in the protected scenarios and tests; the new tests are free tests and may be promoted by maldun.
 - Result (own run, not verification): 919 fast passed, ruff clean; large run started.
+
+## A-26, part 6 (proposed 2026-12-06): finding F-7, wording
+- Code, test first (`tests/unit/test_lost_constructs_f7.py`, 3 cases red before): a method mark written with the module name (`@snakeoil.transition`, `@snakeoil.on_entry`) now says "write @transition, not @snakeoil.transition" instead of "has no @transition" (`unmarked` in `reader/states.py`); an annotated `constraint: T = ...` gives one error that names the class and no extra warning "has no constraint" (`reader/requirements.py`: `constraint()`, `_is_read`).
+- Requirements: not edited. The changed Texts, the new REQ-SRD-120, 121 and REQ-RQR-034 and the open question about REQ-RQR-033 are in `staging/a26/requirement-wording-proposal.md` for maldun.
+- Result (own run, not verification): 922 fast passed, ruff and strict mypy on `src` clean; large not re-run for this part.
