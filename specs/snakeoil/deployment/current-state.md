@@ -3,7 +3,7 @@
 Not a release: no tag. Refreshed after every green task merge.
 
 - **State:** branch `goal/mvp`, slices 1 to 9 implemented (T-01 to T-51) and amendments A-01 to A-27 (A-24 and A-25 approved by maldun; A-26 and A-27 proposed, not approved; A-26 verified with findings in `verification-report-a26.md`, F-A1 to F-A6 fixed after it; F-1 of the earlier report closed by maldun's install on 2026-12-11) ; slices 1 to 4 verified independently, slice 5 verified with findings (`verification-report-slice5.md`, verified commit 6697b96; F-1 to F-5 fixed after it, F-6 and F-8 open for the owner); slice 6 (Snake, states) verified with findings (`verification-report-slice6.md`, F-1 to F-3, F-5, F-7 fixed); slice 7 (structure forms) verified with findings (`verification-report-slice7.md`, F-1 to F-6, F-9, F-11 closed); slice 8 (package forms, T-39 to T-41, amendments A-18 and A-19) implemented 2026-11-29 and verified with findings (`verification-report-slice8.md`, verified commit 4869586; F-1 to F-4, F-6, F-7, F-9, F-10 fixed by A-20 and T-42 on 2026-11-30, F-8 is maldun's). Slices 1 to 9 = T-01 to T-48, amendments A-01 to A-21 (slice 9 implemented and verified with findings 2026-12-01, `verification-report-slice9.md`, F-1 to F-6 fixed by `tests/unit/test_verification_findings_slice9.py`)
-- **Date:** 2026-12-11 (A-26 fixes and A-27 proposal; 959 fast and 50 large checks pass locally, agent's own runs; the large run predates the last small fixes of F-A4)
+- **Date:** 2026-12-11 (A-26 fixes and A-27 proposal; 959 fast and 50 large checks pass locally, agent's own runs; 50 large pass at `911032a`, 4 min 44 s)
 
 ## Try it
 ```bash
