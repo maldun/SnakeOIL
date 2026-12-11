@@ -1,6 +1,10 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-07, after the A-26 fixes)
+## Start here (2026-12-11, A-26 wording installed)
+
+**Update.** maldun approved the wording proposal, installed F-1 (`stages.yaml`) and the TR changes, and decided REQ-RQR-033 stays a warning. Requirements and scenarios are written (REQ-SRD-120 to 122, REQ-RQR-034, TC-SRD-125 to 127, TC-RQR-036), `trace_check` 0 errors, `req_lint` 0 errors. Next: a fresh agent verifies A-26 with `verification-brief-a26.md`; maldun approves A-26 and signs the Draft items of A-24, A-25, A-26 (F-9). The request for an amendment-approval command is in the requirement-mode repo (`specs/requirement-mode/patches/request-approve-amendment.md`). The section below is the state before this update.
+
+## State after the A-26 fixes (2026-12-07)
 
 **State.** Branch `goal/mvp`. Fresh-agent verification of A-24, A-25, T-50, T-51 is done: `verification-report-a24-a25.md` (verified `1fd625a`, verdict proposal *Verified with findings*, no blocker, 9 findings; the report and `CHANGELOG.md` are still untracked). Amendment **A-26** (proposed, not approved; log entries "A-26" and parts 2 to 6 in `implementation-log.md`) fixes F-1 to F-7 test-first, all committed, nothing pushed: F-2 `0e33c4c` (F-1 tool and F-2), F-3 `e0c6270`, F-4 `41e0f5b`, F-5 `9eb0e9e`, F-6 `4e0ba4d`, F-7 (this commit). Evidence (agent's own runs, not verification): 922 fast and 50 large checks pass (the large run was last repeated after F-6; F-7 touched `reader/requirements.py` and `reader/states.py` and the large run is not repeated), ruff and strict mypy on `src` clean, all examples and OMG ports translate.
 
