@@ -428,15 +428,15 @@ Approved by: maldun, 2026-11-2
 - Closes the open question of T-50.
 - Result (own feedback, not verification): fast 841 passed; ruff check and strict mypy on `src` clean. Local stage ladder up to 3: all steps pass except `format` (three protected test files, F-9, older); the large unit check passes. `trace_check` and `model_sync` 0 errors.
 
-## Amendment A-26 (proposed 2026-12-06): findings F-1 and F-2 of `verification-report-a24-a25.md`
+## Amendment A-26 (approved 2026-12-11, drafted 2026-12-06): findings F-1 and F-2 of `verification-report-a24-a25.md`
 - F-2a: extra arguments of `@requirement(...)` (any besides `id`) are an error that names them. F-2b: an assignment in a part whose target is not a plain name (`x, y = 1, 2`, `self.x = 3`, `d['x'] = 3`) is an error. Both were dropped silently. Wording for maldun to decide: a new REQ-RQR-034 and a REQ-SRD-120 (Draft, not yet written into the requirement files).
 - F-1: `tools/no_skips.py` runs pytest and fails when any check was skipped; `staging/a26/install-a26.sh` (for maldun, `stages.yaml` is protected) puts it into the step `accept-pilot`. A line in TR-A24-003 is still to be added by maldun.
 - Test first (red before, green after): `tests/unit/test_lost_constructs_f2.py` (6 cases failed before), `tests/unit/test_no_skips.py` (2 of 3 failed before the tool existed). Code: `reader/requirements.py` (`lost_header`), `reader/structure.py` (`member`).
 - Result (own run, not verification): 847 fast passed, ruff and strict mypy on `src` clean; large not re-run. F-3 to F-9 are untouched.
 
 - Scope: this entry and its parts 2 to 10 (F-1 to F-7 of `verification-report-a24-a25.md`, F-A1 to F-A8 of `verification-report-a26.md`).
-- Decided by: –
-- Date: –
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-11
 
 ## A-26, part 2 (proposed 2026-12-06): finding F-3, more constructs dropped silently
 - Now errors, each with a regression test written first (`tests/unit/test_lost_constructs_f3.py`: 21 cases red before, plus 8 cases that the plain forms stay accepted): type parameters of a class or method (`reader/structure.py` `type_parameters`); arguments of `@on_entry`/`@on_exit` (an empty call stays accepted); `initial` set twice or annotated other than `bool`; a second `subject` (also the annotation-only form); guard and constraint function: a default, a parameter annotation other than the subject, a return annotation other than `bool`; an entry or exit action with other than exactly one parameter; a default on a `Port[...]` member of a part; a base class named twice.
@@ -484,12 +484,12 @@ Approved by: maldun, 2026-11-2
 - Not done: the F-A1 low part for requirement classes (`V(Lamp, Lamp)` gives two messages); `tools/` in a lint stage (needs a change of the protected `stages.yaml`); the approval and tag of A-26 and A-27 (maldun, F-A7 a); `docs/deviations.md` has no word on the new errors (optional).  (F-A1 low part and docs/deviations.md: done in part 10.)
 - Result of the full `pytest -q -m large` after part 9 (own run, not verification): 50 passed in 4 min 44 s at `911032a`; `trace_check` 0 errors, `model_sync --check` clean after maldun installed the A-27 test requirements.
 
-## Amendment A-27 (proposed 2026-12-11): split of REQ-SRD-122, REQ-RQR-035
+## Amendment A-27 (approved 2026-12-11, drafted the same day): split of REQ-SRD-122, REQ-RQR-035
 - Decisions of maldun (questionnaire 2026-12-11): entry and exit actions accept no return annotation or `-> None` only; the Text names entry and exit actions; REQ-SRD-122 is split.
 - Requirements (all Draft): REQ-SRD-122 (`initial`), 123 (second `subject`), 124 (arguments of the marks), 125 (signature of guard and entry/exit action); REQ-SRD-120 says "a class or a method of a class"; new REQ-RQR-035 (form of `def constraint`). Scenarios TC-SRD-127 to 130, TC-RQR-037; test requirements installed by maldun (`911032a`).
 - Details: see "A-26, part 9 and A-27" above.
-- Decided by: –
-- Date: –
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-11
 
 ## A-26, part 10 (2026-12-11): markers, F-A1 low part, F-A8 (5)
 - Markers: `@pytest.mark.req` for REQ-SRD-120 to 125 and REQ-RQR-035 on the existing unit tests (`test_lost_constructs_f2.py`, `f3`, `f8`, `f9`); `trace_check` 0 errors, 32 warnings (down from 39, all older REQ-SYN markers).
