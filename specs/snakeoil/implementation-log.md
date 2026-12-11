@@ -388,7 +388,7 @@ Approved by: maldun, 2026-11-2
 - Status lines 2026-12-05: REQ-SRD-047 to 058 and REQ-SWR-030 to 036 approved by maldun in Emacs (a typo made there in the Subject line of REQ-SRD-047 was put back by the agent). IF-001 to 008, REQ-STR-002 and REQ-SWR-029 approved by maldun, executed by agent at their request. TR-A23-001 to 005 (protected file) approved by maldun in Emacs.
 
 
-## Amendment A-24 (proposed 2026-12-05): constructs dropped without a message, large acceptance checks
+## Amendment A-24 (drafted 2026-12-05, awaiting approval): constructs dropped without a message, large acceptance checks
 - From `verification-report-g-mvp-2.md`: G-1 (unsupported constructs in state machines, requirement classes and on decorators and class keywords were dropped without a message) and G-2 (no stage runs the large checks under `tests/acceptance`). Decision of maldun 2026-12-05 (in chat): all cases of G-1 are errors, also harmless decorators such as `@final`.
 - Dividing rule (agreed by maldun 2026-12-05, in chat): what was lost without a message becomes an error; cases with an earlier decision for a warning stay warnings (REQ-SRD-027, REQ-SRD-089, REQ-SRD-106).
 - Replaces (agreed by maldun 2026-12-05, in chat):
@@ -412,7 +412,7 @@ Approved by: maldun, 2026-11-2
 - Finding (agent's own mistake in drafting A-24, for maldun): the rationale of REQ-SRD-109 and TC-SRD-114 make the attribute form of a class mark an error, but before this task `@snakeoil.private`, `@snakeoil.abstract` and `@snakeoil.usage` were honored, not dropped. A model written that way now fails to translate. This was not pointed out at the review of A-24. No example or port in the repository uses the form. `@snakeoil.requirement` stays accepted (REQ-RQR-029). Implemented as approved; open question: keep, or accept the attribute forms by an amendment.
 - Behavior no requirement states (for review): an `async` method without a mark gets the error of REQ-SRD-113 or 114; `@snakeoil.transition` counts as no `@transition`; `subject: Part` without a value in a machine gives only "has no subject"; an annotated `constraint` gives its error and the warning "has no constraint"; the wording of the new messages.
 
-## Amendment A-25 (proposed 2026-12-05): attribute forms of the class marks
+## Amendment A-25 (drafted 2026-12-05, awaiting approval): attribute forms of the class marks
 - Source: open question of T-50. Before A-24, `@snakeoil.abstract`, `@snakeoil.private`, `@snakeoil.public` and `@snakeoil.usage` were read; A-24 made them errors, and its draft did not say so (agent's mistake). maldun asked for this amendment (in chat, 2026-12-05).
 - Finding in T-50 (defect): `@snakeoil.private` or `@snakeoil.abstract` on a state machine, and `@snakeoil.private` on a requirement class, give two errors, against the "one error" of REQ-SRD-117 and REQ-RQR-031. TC-SRD-124 covers it; fixed with the implementation of A-25.
 - Requirements: new REQ-SRD-119 (Draft, N-2.1); rationale of REQ-SRD-109 changed. Only the module name `snakeoil`; method marks have no attribute form (they were never read).

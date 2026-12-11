@@ -19,4 +19,5 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 
 ### Known limits
 - Not covered: actions with bodies, `do`, accept triggers, composite and parallel states, formal checks.
+- Not yet an error (A-26 closed the rest): `@private @private` repeats lose nothing silently; the action check of TC-SRD-115 still exempts the action in its protected code.
 - Where the dialect differs from the OMG forms: `docs/deviations.md`.

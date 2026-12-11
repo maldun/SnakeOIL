@@ -19,7 +19,7 @@
 
 A-25 (attribute forms of the class marks, `plan-baseline-a25`, `b36aac9`) is implemented by T-51 (`5bd67dc`): 841 fast and 50 large checks pass (agent's own runs). The open question of T-50 is closed. Still open: sign the Draft requirements of A-24 and A-25, and verify A-24, A-25, T-50 and T-51 with a fresh agent. Brief for that agent: `verification-brief-a24-a25.md`. Below: the state after T-50.
 
-## After T-50, fixes of A-24
+## After T-50, fixes of A-24 (superseded by the start section above; its Next list is done or moved)
 
 **State.** Branch `goal/mvp`, HEAD at the T-50 commits (code `aafaad9`) on top of `2333d7c` (`plan-baseline-a24`). The second verification of G-MVP (`verification-report-g-mvp-2.md`, verdict proposal *Not verified*, verified `8a980e1`) found G-1 (constructs dropped without a message) and G-2 (no stage ran the large acceptance checks). A-24 addresses both; T-50 implements it (committed).
 
