@@ -12,5 +12,5 @@ steps:
   - {id: accept,   stage: 1, cmd: ".venv/bin/pytest tests/acceptance -q", needs: []}
   - {id: integrate, stage: 1, cmd: ".venv/bin/pytest tests/integration -q", needs: [accept]}
   - {id: integrate-pilot, stage: 3, cmd: ".venv/bin/pytest tests/integration -q -m large", needs: [integrate]}
-  - {id: accept-pilot, stage: 3, cmd: ".venv/bin/pytest tests/acceptance -q -m large", needs: [accept]}
+  - {id: accept-pilot, stage: 3, cmd: ".venv/bin/python tools/no_skips.py tests/acceptance -q -m large", needs: [accept]}
   - {id: smoke,    stage: 3, cmd: ".venv/bin/pytest tests/smoke -q -m large", needs: [accept]}
