@@ -739,6 +739,12 @@ class _Reader:
             or _is_ellipsis(statement)
         ):
             return None
+        if isinstance(statement, ast.FunctionDef) and any(
+            decorator_text(d) == "snakeoil.port" for d in statement.decorator_list
+        ):
+            message = f"the method '{statement.name}' is not read: write @port, not @snakeoil.port"
+            self.problem(statement, statement.name, message)
+            return None
         kind = type(statement).__name__
         message = f"unsupported construct in part '{part}': {kind}"
         self.problem(statement, source_name(statement), message)

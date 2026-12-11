@@ -333,6 +333,12 @@ class StateReader:
     ) -> None:
         """An entry or exit action takes the subject (annotated or not) and returns None."""
         a = function.args
+        if len(a.posonlyargs) == 1 and not (
+            a.args or a.vararg or a.kwarg or a.kwonlyargs or a.defaults
+        ):
+            message = f"the action '{function.name}' must take the subject as a plain parameter, not positional-only"
+            self.host.problem(function, function.name, message)
+            return
         if (
             len(a.args) != 1
             or a.vararg
