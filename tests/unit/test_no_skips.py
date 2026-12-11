@@ -52,3 +52,72 @@ def test_a_failing_check_keeps_its_exit_code(tmp_path: Path) -> None:
 
     # Then the exit code is not zero
     assert result.returncode != 0
+
+
+def test_the_message_says_skipped_or_xfailed_and_gives_the_reason(
+    tmp_path: Path,
+) -> None:
+    """Example: a strict xfail (a deferral) counts too, and the reason is printed."""
+    # Given a skipped check and a strict xfail
+    body = (
+        "import pytest\n\n"
+        "@pytest.mark.skip(reason='no engine')\ndef test_b():\n    pass\n\n"
+        "@pytest.mark.xfail(strict=True, reason='deferred')\ndef test_c():\n    assert False\n"
+    )
+
+    # When the wrapper runs it
+    result = _run(tmp_path, body)
+
+    # Then it fails, counts both, and names both reasons
+    output = result.stdout + result.stderr
+    assert result.returncode == 1
+    assert "2 skipped or xfailed" in output
+    assert "no engine" in output
+    assert "deferred" in output
+
+
+def test_a_caller_junit_file_is_kept(tmp_path: Path) -> None:
+    """Example: `--junitxml=<path>` of the caller is written there, not replaced."""
+    # Given a caller that asks for its own junit file
+    (tmp_path / "test_x.py").write_text("def test_a():\n    pass\n")
+    mine = tmp_path / "mine.xml"
+
+    # When the wrapper runs it
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(TOOL),
+            str(tmp_path / "test_x.py"),
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            f"--junitxml={mine}",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    # Then the file exists and the run is green
+    assert result.returncode == 0
+    assert mine.exists()
+
+
+def test_a_collection_error_fails(tmp_path: Path) -> None:
+    """Example: a file that does not import gives a non-zero exit."""
+    # Given a file with a syntax error
+    # When the wrapper runs it
+    result = _run(tmp_path, "def test_a(:\n")
+
+    # Then the exit code is not zero
+    assert result.returncode != 0
+
+
+def test_no_collected_check_keeps_exit_code_five(tmp_path: Path) -> None:
+    """Example: a directory without checks gives pytest's exit code 5 (nothing proved)."""
+    # Given an empty test file
+    # When the wrapper runs it
+    result = _run(tmp_path, "x = 1\n")
+
+    # Then the exit code is 5
+    assert result.returncode == 5

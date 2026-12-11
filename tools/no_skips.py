@@ -14,22 +14,36 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
+def _junit_path(arguments: list[str], fallback: Path) -> tuple[Path, list[str]]:
+    """The junit file of the caller if it gave one, else ours (added to the arguments)."""
+    for argument in arguments:
+        if argument.startswith("--junitxml="):
+            return Path(argument.split("=", 1)[1]), arguments
+    return fallback, [*arguments, f"--junitxml={fallback}"]
+
+
+def _reasons(report: Path) -> list[str]:
+    reasons = []
+    for case in ET.parse(report).getroot().iter("testcase"):
+        for skipped in case.iter("skipped"):
+            name = f"{case.get('classname', '')}::{case.get('name', '')}"
+            reasons.append(f"  {name}: {skipped.get('message', '')}")
+    return reasons
+
+
 def main(arguments: list[str]) -> int:
     with tempfile.TemporaryDirectory() as folder:
-        report = Path(folder) / "report.xml"
+        report, arguments = _junit_path(arguments, Path(folder) / "report.xml")
         code = subprocess.run(
-            [sys.executable, "-m", "pytest", *arguments, f"--junitxml={report}"],
-            check=False,
+            [sys.executable, "-m", "pytest", *arguments], check=False
         ).returncode
-        skipped = (
-            sum(1 for _ in ET.parse(report).getroot().iter("skipped"))
-            if report.exists()
-            else 0
-        )
-    if code == 0 and skipped:
+        reasons = _reasons(report) if report.exists() else []
+    if code == 0 and reasons:
         print(
-            f"no_skips: {skipped} skipped: a skipped check proves nothing", flush=True
+            f"no_skips: {len(reasons)} skipped or xfailed: a skipped check proves nothing",
+            flush=True,
         )
+        print("\n".join(reasons), flush=True)
         return 1
     return code
 
