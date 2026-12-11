@@ -7861,6 +7861,36 @@ package Spec_snakeoil {
             attribute 'c6' = "the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-125'> TcSrd125 {
+            // style: row
+            attribute 'c1' = "TC-SRD-125";
+            attribute 'c2' = "REQ-SRD-120";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class with type parameters, a class naming a base twice, a part member `Port[...]` with a value";
+            attribute 'c6' = "one error each, naming class or member";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-126'> TcSrd126 {
+            // style: row
+            attribute 'c1' = "TC-SRD-126";
+            attribute 'c2' = "REQ-SRD-121";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "assignments `x, y = 1, 2`, `self.x = 3`, `d['x'] = 3` in a part";
+            attribute 'c6' = "one error each, naming the target";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-127'> TcSrd127 {
+            // style: row
+            attribute 'c1' = "TC-SRD-127";
+            attribute 'c2' = "REQ-SRD-122";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a state with `initial` set twice or annotated `int`, a second `subject`, `@on_entry(1)`, a guard with a default or an extra parameter";
+            attribute 'c6' = "one error each, naming it";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQR-032'> TcRqr032 {
             // style: row
             attribute 'c1' = "TC-RQR-032";
@@ -7899,6 +7929,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a requirement class with a string after its constraint";
             attribute 'c6' = "one warning at the line of the string and no error";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-036'> TcRqr036 {
+            // style: row
+            attribute 'c1' = "TC-RQR-036";
+            attribute 'c2' = "REQ-RQR-034";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@requirement(id='X', note='y')`";
+            attribute 'c6' = "one error naming the argument `note`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-011'> TcTrn011 {
@@ -12630,6 +12670,15 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-RQR-033'; }
         }
+        verification def <'TC-RQR-036#scenario'> TcRqr036Scenario {
+            attribute '@Title' = "An extra argument of a requirement decorator is an error";
+            attribute 'Verifies' = "REQ-RQR-034";
+            attribute 'Given' = "a requirement class decorated `@requirement(id='X', note='y')`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming the argument `note`";
+            // derived
+            objective { verify requirement : 'REQ-RQR-034'; }
+        }
         verification def <'TC-TRN-011#scenario'> TcTrn011Scenario {
             attribute '@Title' = "Lost constructs stop the translation";
             attribute 'Verifies' = "REQ-SRD-112, REQ-SRD-113, REQ-RQR-030";
@@ -12645,9 +12694,36 @@ package Spec_snakeoil {
             attribute 'Given' = "each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type";
             attribute 'When' = "both forms are read";
             attribute 'Then' = "the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-119'; }
+        }
+        verification def <'TC-SRD-125#scenario'> TcSrd125Scenario {
+            attribute '@Title' = "Type parameters, repeated base and port default are errors";
+            attribute 'Verifies' = "REQ-SRD-120";
+            attribute 'Given' = "a class with type parameters, a class that names the same base twice, a part member `Port[...]` with a value";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the class or member and the construct";
+            // derived
+            objective { verify requirement : 'REQ-SRD-120'; }
+        }
+        verification def <'TC-SRD-126#scenario'> TcSrd126Scenario {
+            attribute '@Title' = "An assignment target that is not a name is an error";
+            attribute 'Verifies' = "REQ-SRD-121";
+            attribute 'Given' = "a part class with `x, y = 1, 2`, `self.x = 3` and `d['x'] = 3`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the target";
+            // derived
+            objective { verify requirement : 'REQ-SRD-121'; }
+        }
+        verification def <'TC-SRD-127#scenario'> TcSrd127Scenario {
+            attribute '@Title' = "Wrong forms in a state machine are errors";
+            attribute 'Verifies' = "REQ-SRD-122";
+            attribute 'Given' = "a state that sets `initial` twice, a state with `initial: int = True`, a machine with a second `subject`, `@on_entry(1)`, a guard with a default and an entry action with an extra parameter";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming it";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SRD-122'; }
         }
     }
     // file: top-level-spec.md

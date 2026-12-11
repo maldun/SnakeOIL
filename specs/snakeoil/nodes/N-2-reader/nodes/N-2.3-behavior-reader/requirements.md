@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
 | 2 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
-| 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118 |
+| 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118, REQ-SRD-122 |
 
 ## Requirements
 
@@ -224,7 +224,7 @@
 ### REQ-SRD-116 – Other statement in a state body
 - Level: low   Subject: BehaviorReader
 - Group: State machine lost constructs
-- Text: If a state class body holds a statement other than `initial = True` or `False`, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement.
+- Text: If a state class body holds a statement other than `initial = True`, `initial = False` (annotated `bool` or not annotated, once), a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement.
 - Rationale: Verification of G-MVP (second), G-1: `foo = 3`, `inital = True` and `initial = 1` were dropped. `initial` may carry an annotation. A class is reported by REQ-SRD-112. The error is at the line of the statement.
 - Parent: REQ-RDR-013
 - Priority: Must
@@ -237,7 +237,7 @@
 ### REQ-SRD-117 – Decorator on a machine or state class
 - Level: low   Subject: BehaviorReader
 - Group: State machine lost constructs
-- Text: If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line.
+- Text: If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line. The visibility marks and `abstract` on such a class have the error of REQ-SRD-061 or REQ-SRD-077, not a second one.
 - Rationale: Verification of G-MVP (second), G-1: it was ignored. Where REQ-SRD-061 or REQ-SRD-077 already report the decorator, that stays the one error.
 - Parent: REQ-RDR-013
 - Priority: Must
@@ -250,7 +250,7 @@
 ### REQ-SRD-118 – Extra decorator on a machine or state method
 - Level: low   Subject: BehaviorReader
 - Group: State machine lost constructs
-- Text: If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line.
+- Text: If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line. A transition method defines `transition` and `staticmethod`; an entry or exit method defines `on_entry`, `on_exit` and `staticmethod`.
 - Rationale: Verification of G-MVP (second), G-1: it was ignored. Defined: a transition method `transition` and `staticmethod`; an entry or exit method `on_entry`, `on_exit` and `staticmethod` (D-10). A method without its mark has the one error of REQ-SRD-113 or REQ-SRD-114; the cases of REQ-SRD-058 stay as they are.
 - Parent: REQ-RDR-013
 - Priority: Must
@@ -260,3 +260,16 @@
 - Status: Draft
 - History: A-24 proposed 2026-12-05
 
+
+### REQ-SRD-122 – Wrong forms in a state machine
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a state sets `initial` more than once or annotated other than `bool`, or a machine has a second `subject`, or `@on_entry` or `@on_exit` has arguments, or a guard or entry action has a default, an extra parameter or an annotation that is not the subject (`bool` as return), then the BehaviorReader shall report an error naming it.
+- Rationale: Verification of A-24/A-25, F-3: these were dropped or misread without a message. Split from the proposal's REQ-SRD-120 by node: the structure part is REQ-SRD-120.
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-127
+- Status: Draft
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11

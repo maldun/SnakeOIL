@@ -10,7 +10,7 @@
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
 | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033 |
+| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034 |
 
 ## Requirements
 
@@ -238,7 +238,7 @@
 ### REQ-RQR-018 – No constraint
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line.
+- Text: If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line. A misspelled or annotated constraint line is an error (REQ-RQR-030).
 - Rationale: Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. A-24 (owner decision 2026-12-05) replaces this for the misspelled line itself: it is also an error (REQ-RQR-030); a requirement class without any constraint still gets only this warning. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -394,7 +394,7 @@
 ### REQ-RQR-030 – Other member in a requirement class
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement.
+- Text: If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it.
 - Rationale: Verification of G-MVP (second), G-1: a second condition under another name (`def upper`, `constraint2 = ...`), other assignments and nested classes were dropped. An annotated `constraint: T = ...` is not read and is such a statement. The error is at the line of the statement; where another requirement already reports the statement (subject forms, nested requirement class), that stays the one error.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -407,7 +407,7 @@
 ### REQ-RQR-031 – Extra decorator on a requirement class
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line.
+- Text: If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. `abstract`, `private` and `public` are reported by the structure reader and not twice.
 - Rationale: Verification of G-MVP (second), G-1: `@final` was ignored. Where a requirement already reports the decorator (REQ-RQR-029, a second requirement decorator, a visibility mark), that stays the one error.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -442,6 +442,19 @@
 - Verified by: TC-RQR-035
 - Status: Draft
 - History: A-24 proposed 2026-12-05
+
+### REQ-RQR-034 – Extra argument of a requirement decorator
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a requirement decorator has an argument besides `id`, then the RequirementReader shall report an error naming the argument.
+- Rationale: Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-036
+- Status: Draft
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11
 
 ## Assumptions
 

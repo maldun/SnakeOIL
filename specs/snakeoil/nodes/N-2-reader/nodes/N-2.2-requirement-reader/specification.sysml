@@ -28,7 +28,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
         //| | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
         //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033 |
+        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034 |
         //|
         //| ## Requirements
         //|
@@ -341,7 +341,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-017:Verified by:TC-RQR-017' from 'REQ-RQR-017' to 'TC-RQR-017';
         dependency 'REQ-RQR-017:Verified by:TC-RQR-030' from 'REQ-RQR-017' to 'TC-RQR-030';
         requirement def <'REQ-RQR-018'> ReqRqr018 {
-            doc /* If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line. */
+            doc /* If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line. A misspelled or annotated constraint line is an error (REQ-RQR-030). */
             attribute '@Title' = "No constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -558,7 +558,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-029:Parent:REQ-RDR-009' from 'REQ-RQR-029' to 'REQ-RDR-009';
         dependency 'REQ-RQR-029:Verified by:TC-RQR-029' from 'REQ-RQR-029' to 'TC-RQR-029';
         requirement def <'REQ-RQR-030'> ReqRqr030 {
-            doc /* If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. */
+            doc /* If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it. */
             attribute '@Title' = "Other member in a requirement class";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -577,7 +577,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-030:Verified by:TC-RQR-032' from 'REQ-RQR-030' to 'TC-RQR-032';
         dependency 'REQ-RQR-030:Verified by:TC-TRN-011' from 'REQ-RQR-030' to 'TC-TRN-011';
         requirement def <'REQ-RQR-031'> ReqRqr031 {
-            doc /* If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. */
+            doc /* If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. `abstract`, `private` and `public` are reported by the structure reader and not twice. */
             attribute '@Title' = "Extra decorator on a requirement class";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -630,6 +630,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-033:Parent:REQ-RDR-009' from 'REQ-RQR-033' to 'REQ-RDR-009';
         dependency 'REQ-RQR-033:Verified by:TC-RQR-035' from 'REQ-RQR-033' to 'TC-RQR-035';
+        requirement def <'REQ-RQR-034'> ReqRqr034 {
+            doc /* If a requirement decorator has an argument besides `id`, then the RequirementReader shall report an error naming the argument. */
+            attribute '@Title' = "Extra argument of a requirement decorator";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-036";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11";
+        }
+        dependency 'REQ-RQR-034:Parent:REQ-RDR-006' from 'REQ-RQR-034' to 'REQ-RDR-006';
+        dependency 'REQ-RQR-034:Verified by:TC-RQR-036' from 'REQ-RQR-034' to 'TC-RQR-036';
         //| ## Assumptions
         //|
         //| none

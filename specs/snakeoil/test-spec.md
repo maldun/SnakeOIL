@@ -365,10 +365,14 @@
 | TC-SRD-122 | REQ-SRD-117 | unit | 1 | a machine marked `@final` and a state marked `@final` | one error at each decorator line, naming the class and `final` | exact (stage 1) |
 | TC-SRD-123 | REQ-SRD-118 | unit | 1 | a transition with `@final`, an entry action with `@final`, an exit action with `@transition(Off, On)`; counter case: one method marked `on_entry`, `on_exit` and `staticmethod` | one error at each extra decorator, naming method and decorator; no problem for the counter case | exact (stage 1) |
 | TC-SRD-124 | REQ-SRD-119 | unit | 1 | each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type | the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class | exact (stage 1) |
+| TC-SRD-125 | REQ-SRD-120 | unit | 1 | a class with type parameters, a class naming a base twice, a part member `Port[...]` with a value | one error each, naming class or member | exact (stage 1) |
+| TC-SRD-126 | REQ-SRD-121 | unit | 1 | assignments `x, y = 1, 2`, `self.x = 3`, `d['x'] = 3` in a part | one error each, naming the target | exact (stage 1) |
+| TC-SRD-127 | REQ-SRD-122 | unit | 1 | a state with `initial` set twice or annotated `int`, a second `subject`, `@on_entry(1)`, a guard with a default or an extra parameter | one error each, naming it | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
 | TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
+| TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` | one error naming the argument `note` | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
@@ -3184,6 +3188,12 @@ package Snake {
 - When: it is read
 - Then: one warning at the line of the string and no error
 
+### TC-RQR-036 – An extra argument of a requirement decorator is an error
+- Verifies: REQ-RQR-034
+- Given: a requirement class decorated `@requirement(id='X', note='y')`
+- When: it is read
+- Then: one error naming the argument `note`
+
 ### TC-TRN-011 – Lost constructs stop the translation
 - Verifies: REQ-SRD-112, REQ-SRD-113, REQ-RQR-030
 - Given: a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`
@@ -3195,3 +3205,21 @@ package Snake {
 - Given: each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type
 - When: both forms are read
 - Then: the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class
+
+### TC-SRD-125 – Type parameters, repeated base and port default are errors
+- Verifies: REQ-SRD-120
+- Given: a class with type parameters, a class that names the same base twice, a part member `Port[...]` with a value
+- When: it is read
+- Then: one error each, naming the class or member and the construct
+
+### TC-SRD-126 – An assignment target that is not a name is an error
+- Verifies: REQ-SRD-121
+- Given: a part class with `x, y = 1, 2`, `self.x = 3` and `d['x'] = 3`
+- When: it is read
+- Then: one error each, naming the target
+
+### TC-SRD-127 – Wrong forms in a state machine are errors
+- Verifies: REQ-SRD-122
+- Given: a state that sets `initial` twice, a state with `initial: int = True`, a machine with a second `subject`, `@on_entry(1)`, a guard with a default and an entry action with an extra parameter
+- When: it is read
+- Then: one error each, naming it

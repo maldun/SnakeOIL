@@ -27,7 +27,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
         //| |---|---|---|---|
         //| | 1 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
         //| | 2 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
-        //| | 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118 |
+        //| | 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118, REQ-SRD-122 |
         //|
         //| ## Requirements
         //|
@@ -323,7 +323,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
         dependency 'REQ-SRD-115:Parent:REQ-RDR-013' from 'REQ-SRD-115' to 'REQ-RDR-013';
         dependency 'REQ-SRD-115:Verified by:TC-SRD-120' from 'REQ-SRD-115' to 'TC-SRD-120';
         requirement def <'REQ-SRD-116'> ReqSrd116 {
-            doc /* If a state class body holds a statement other than `initial = True` or `False`, a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement. */
+            doc /* If a state class body holds a statement other than `initial = True`, `initial = False` (annotated `bool` or not annotated, once), a class, a method, a string, `pass` or `...`, then the BehaviorReader shall report an error naming state and statement. */
             attribute '@Title' = "Other statement in a state body";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorReader"; // joined
@@ -341,7 +341,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
         dependency 'REQ-SRD-116:Parent:REQ-RDR-013' from 'REQ-SRD-116' to 'REQ-RDR-013';
         dependency 'REQ-SRD-116:Verified by:TC-SRD-121' from 'REQ-SRD-116' to 'TC-SRD-121';
         requirement def <'REQ-SRD-117'> ReqSrd117 {
-            doc /* If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line. */
+            doc /* If a state machine class or a state class has a decorator, then the BehaviorReader shall report an error naming the class and the decorator at the decorator's line. The visibility marks and `abstract` on such a class have the error of REQ-SRD-061 or REQ-SRD-077, not a second one. */
             attribute '@Title' = "Decorator on a machine or state class";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorReader"; // joined
@@ -359,7 +359,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
         dependency 'REQ-SRD-117:Parent:REQ-RDR-013' from 'REQ-SRD-117' to 'REQ-RDR-013';
         dependency 'REQ-SRD-117:Verified by:TC-SRD-122' from 'REQ-SRD-117' to 'TC-SRD-122';
         requirement def <'REQ-SRD-118'> ReqSrd118 {
-            doc /* If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line. */
+            doc /* If a transition, entry or exit method has a decorator that its place does not define, then the BehaviorReader shall report an error naming the method and the decorator at the decorator's line. A transition method defines `transition` and `staticmethod`; an entry or exit method defines `on_entry`, `on_exit` and `staticmethod`. */
             attribute '@Title' = "Extra decorator on a machine or state method";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorReader"; // joined
@@ -373,8 +373,28 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader {
             attribute 'Verified by' = "TC-SRD-123";
             attribute 'Status' = "Draft";
             attribute 'History' = "A-24 proposed 2026-12-05";
+            // blank-after: 2
         }
         dependency 'REQ-SRD-118:Parent:REQ-RDR-013' from 'REQ-SRD-118' to 'REQ-RDR-013';
         dependency 'REQ-SRD-118:Verified by:TC-SRD-123' from 'REQ-SRD-118' to 'TC-SRD-123';
+        requirement def <'REQ-SRD-122'> ReqSrd122 {
+            doc /* If a state sets `initial` more than once or annotated other than `bool`, or a machine has a second `subject`, or `@on_entry` or `@on_exit` has arguments, or a guard or entry action has a default, an extra parameter or an annotation that is not the subject (`bool` as return), then the BehaviorReader shall report an error naming it. */
+            attribute '@Title' = "Wrong forms in a state machine";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "BehaviorReader"; // joined
+            attribute 'Group' = "State machine lost constructs";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-3: these were dropped or misread without a message. Split from the proposal's REQ-SRD-120 by node: the structure part is REQ-SRD-120.";
+            attribute 'Parent' = "REQ-RDR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-127";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11";
+            // blank-after: 0
+        }
+        dependency 'REQ-SRD-122:Parent:REQ-RDR-013' from 'REQ-SRD-122' to 'REQ-RDR-013';
+        dependency 'REQ-SRD-122:Verified by:TC-SRD-127' from 'REQ-SRD-122' to 'TC-SRD-127';
     }
 }

@@ -35,7 +35,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 8 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
         //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
-        //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119 |
+        //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
         //|
         //| ## Requirements
         //|
@@ -1692,7 +1692,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-108:Verified by:TC-SRD-113' from 'REQ-SRD-108' to 'TC-SRD-113';
         dependency 'REQ-SRD-108:Verified by:TC-TRN-010' from 'REQ-SRD-108' to 'TC-TRN-010';
         requirement def <'REQ-SRD-109'> ReqSrd109 {
-            doc /* If a class read by the StructureReader has a decorator that is not defined for its kind, then the StructureReader shall report an error naming class and decorator at the decorator's line. */
+            doc /* If a class read by the StructureReader has a decorator that is not defined for its kind, then the StructureReader shall report an error naming class and decorator at the decorator's line. Defined are: for a part class `abstract`, `private`, `public`; for an attribute and a port definition `private`, `public`; for a usage context `usage`; for any other class none. The forms `snakeoil.<mark>` of these marks count as the marks (REQ-SRD-119); any other dotted name is not defined. */
             attribute '@Title' = "Decorator a class kind does not have";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1710,7 +1710,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-109:Parent:REQ-RDR-006' from 'REQ-SRD-109' to 'REQ-RDR-006';
         dependency 'REQ-SRD-109:Verified by:TC-SRD-114' from 'REQ-SRD-109' to 'TC-SRD-114';
         requirement def <'REQ-SRD-110'> ReqSrd110 {
-            doc /* If a class read by the StructureReader has a class keyword, then the StructureReader shall report one error naming the class and the keyword at the line of the class. */
+            doc /* If a class read by the StructureReader has a class keyword, then the StructureReader shall report one error naming the class and the keyword at the line of the class; the message names the class keyword for every class kind. */
             attribute '@Title' = "Class keyword";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1746,7 +1746,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-111:Parent:REQ-RDR-006' from 'REQ-SRD-111' to 'REQ-RDR-006';
         dependency 'REQ-SRD-111:Verified by:TC-SRD-116' from 'REQ-SRD-111' to 'TC-SRD-116';
         requirement def <'REQ-SRD-119'> ReqSrd119 {
-            doc /* The StructureReader shall read the class decorators `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage` as the marks of the same plain name. */
+            doc /* The StructureReader shall read the class decorators `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage` as the marks of the same plain name. Only the module name `snakeoil` counts; the method marks `port`, `transition`, `on_entry` and `on_exit` have no attribute form, and the message for them says to write the mark without the module. */
             attribute '@Title' = "Attribute form of a class mark";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1763,6 +1763,42 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-119:Parent:REQ-RDR-006' from 'REQ-SRD-119' to 'REQ-RDR-006';
         dependency 'REQ-SRD-119:Verified by:TC-SRD-124' from 'REQ-SRD-119' to 'TC-SRD-124';
+        requirement def <'REQ-SRD-120'> ReqSrd120 {
+            doc /* If a class has type parameters, or names the same base class twice, or a part member `Port[...]` has a value, then the StructureReader shall report an error naming the class or member and the construct. */
+            attribute '@Title' = "Type parameters, repeated base, port default";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Lost construct problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-3: these were dropped without a message. Split from the proposal's REQ-SRD-120 by node: the behavior part is REQ-SRD-122.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-125";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11";
+        }
+        dependency 'REQ-SRD-120:Parent:REQ-RDR-006' from 'REQ-SRD-120' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-120:Verified by:TC-SRD-125' from 'REQ-SRD-120' to 'TC-SRD-125';
+        requirement def <'REQ-SRD-121'> ReqSrd121 {
+            doc /* If an assignment in a part class has a target that is not a plain name, then the StructureReader shall report an error naming the target. */
+            attribute '@Title' = "Assignment target that is not a name";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Lost construct problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-2b: `x, y = 1, 2`, `self.x = 3` and `d['x'] = 3` were dropped.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-126";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11";
+        }
+        dependency 'REQ-SRD-121:Parent:REQ-RDR-006' from 'REQ-SRD-121' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-121:Verified by:TC-SRD-126' from 'REQ-SRD-121' to 'TC-SRD-126';
         //| ## Assumptions
         //|
         //| none

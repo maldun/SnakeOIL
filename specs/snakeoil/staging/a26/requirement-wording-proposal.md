@@ -1,6 +1,6 @@
 # A-26: proposed wording of requirements (for maldun to decide; nothing here is applied)
 
-Status: Draft
+Status: Approved
 
 From `verification-report-a24-a25.md` F-7 (1), (3) and the new behavior of F-2 to F-5 of A-26. The items below are all `Draft` today, so a changed Text needs no new review of an approved item, but each change is yours to accept. Definitions move from the Rationale into the Text; the Rationale keeps the history.
 
