@@ -18,7 +18,7 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Requirements: SnakeOIL (system level, N-0)
         //|
-        //| **Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+        //| **Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Approved   **Plan baseline:** plan-baseline
         //|
         //| <!-- System-level requirements of the G-MVP scope. Children refine them (decomposition.yaml). Draft of 2026-11-16. -->
         //|

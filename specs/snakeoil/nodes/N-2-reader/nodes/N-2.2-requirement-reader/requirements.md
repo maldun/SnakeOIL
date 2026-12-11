@@ -24,8 +24,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-001, TC-RQR-031
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-002 – Subject part
 - Level: low   Subject: RequirementReader
@@ -37,8 +37,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-003 – Prose
 - Level: low   Subject: RequirementReader
@@ -50,8 +50,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-004 – Constraint function
 - Level: low   Subject: RequirementReader
@@ -63,8 +63,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-005 – Constraint lambda
 - Level: low   Subject: RequirementReader
@@ -76,8 +76,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-006 – Parameter annotation
 - Level: low   Subject: RequirementReader
@@ -89,8 +89,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-007 – Comparisons
 - Level: low   Subject: RequirementReader
@@ -102,8 +102,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-008 – Logic
 - Level: low   Subject: RequirementReader
@@ -115,8 +115,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-009 – Arithmetic
 - Level: low   Subject: RequirementReader
@@ -128,8 +128,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-010 – Literals
 - Level: low   Subject: RequirementReader
@@ -141,8 +141,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-011 – Attribute paths
 - Level: low   Subject: RequirementReader
@@ -154,8 +154,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-012 – Implication
 - Level: low   Subject: RequirementReader
@@ -167,8 +167,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-012
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-013 – Always
 - Level: low   Subject: RequirementReader
@@ -180,8 +180,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-013
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-014 – Unknown member
 - Level: low   Subject: RequirementReader
@@ -193,8 +193,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-014
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-015 – Unsupported expression
 - Level: low   Subject: RequirementReader
@@ -206,8 +206,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-015
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-016 – Missing id or subject
 - Level: low   Subject: RequirementReader
@@ -219,8 +219,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-016
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-017 – Unique and non-empty id
 - Level: low   Subject: RequirementReader
@@ -232,8 +232,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-017, TC-RQR-030
-- Status: Draft
-- History: A-04 (found by the slice 3 verification, F-1, F-3), 2026-11-19
+- Status: Approved
+- History: A-04 (found by the slice 3 verification, F-1, F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-018 – No constraint
 - Level: low   Subject: RequirementReader
@@ -245,8 +245,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-018
-- Status: Draft
-- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error)
+- Status: Approved
+- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-019 – One constraint only
 - Level: low   Subject: RequirementReader
@@ -258,8 +258,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-019
-- Status: Draft
-- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19
+- Status: Approved
+- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-020 – Name without constraint
 - Level: low   Subject: RequirementReader
@@ -271,8 +271,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-020
-- Status: Draft
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+- Status: Approved
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-021 – Negated bool
 - Level: low   Subject: RequirementReader
@@ -284,8 +284,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-021
-- Status: Draft
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+- Status: Approved
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-022 – Requirement at the top level
 - Level: low   Subject: RequirementReader
@@ -297,8 +297,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-022
-- Status: Draft
-- History: A-06 (slice 3 verification F-4), 2026-11-19
+- Status: Approved
+- History: A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-023 – Form of the subject
 - Level: low   Subject: RequirementReader
@@ -310,8 +310,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-023
-- Status: Draft
-- History: A-06 (slice 3 verification F-4), 2026-11-19
+- Status: Approved
+- History: A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-024 – Static method constraint
 - Level: low   Subject: RequirementReader
@@ -323,8 +323,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-024
-- Status: Draft
-- History: A-06 (slice 3 verification F-4), 2026-11-19
+- Status: Approved
+- History: A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-025 – One subject
 - Level: low   Subject: RequirementReader
@@ -336,8 +336,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-025
-- Status: Draft
-- History: A-07 (amendments verification F-3), 2026-11-19
+- Status: Approved
+- History: A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-026 – One requirement decorator
 - Level: low   Subject: RequirementReader
@@ -349,8 +349,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-026, TC-RQR-031
-- Status: Draft
-- History: A-07 (amendments verification F-3), 2026-11-19
+- Status: Approved
+- History: A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-027 – Plain static method
 - Level: low   Subject: RequirementReader
@@ -362,8 +362,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-027
-- Status: Draft
-- History: A-07 (amendments verification F-3), 2026-11-19
+- Status: Approved
+- History: A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-028 – Problems in line order
 - Level: low   Subject: RequirementReader
@@ -375,8 +375,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-028
-- Status: Draft
-- History: A-07 (amendments verification F-4), 2026-11-19
+- Status: Approved
+- History: A-07 (amendments verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-029 – Unknown decorator form
 - Level: low   Subject: RequirementReader
@@ -388,8 +388,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-029
-- Status: Draft
-- History: A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone)
+- Status: Approved
+- History: A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-030 – Other member in a requirement class
 - Level: low   Subject: RequirementReader
@@ -401,8 +401,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-032, TC-TRN-011
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-031 – Extra decorator on a requirement class
 - Level: low   Subject: RequirementReader
@@ -414,8 +414,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-033
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-032 – Class keyword on a requirement class
 - Level: low   Subject: RequirementReader
@@ -427,8 +427,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-034
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-033 – Late string in a requirement class
 - Level: low   Subject: RequirementReader
@@ -440,8 +440,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-035
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-034 – Extra argument of a requirement decorator
 - Level: low   Subject: RequirementReader
@@ -453,8 +453,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-036
-- Status: Draft
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11
+- Status: Approved
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-RQR-035 – Form of a constraint method
 - Level: low   Subject: RequirementReader
@@ -466,8 +466,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-037
-- Status: Draft
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+- Status: Approved
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11
 
 ## Assumptions
 

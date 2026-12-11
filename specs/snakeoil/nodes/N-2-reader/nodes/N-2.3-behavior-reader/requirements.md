@@ -179,8 +179,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-117, TC-TRN-011
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-113 – Machine method without a transition mark
 - Level: low   Subject: BehaviorReader
@@ -192,8 +192,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-118, TC-TRN-011
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-114 – State method without an action mark
 - Level: low   Subject: BehaviorReader
@@ -205,8 +205,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-119
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-115 – Other statement in a machine body
 - Level: low   Subject: BehaviorReader
@@ -218,8 +218,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-120
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-116 – Other statement in a state body
 - Level: low   Subject: BehaviorReader
@@ -231,8 +231,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-121
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-117 – Decorator on a machine or state class
 - Level: low   Subject: BehaviorReader
@@ -244,8 +244,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-122
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-118 – Extra decorator on a machine or state method
 - Level: low   Subject: BehaviorReader
@@ -257,8 +257,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-123
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-122 – Repeated or mis-annotated initial
 - Level: low   Subject: BehaviorReader
@@ -270,8 +270,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-127
-- Status: Draft
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+- Status: Approved
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-123 – Second subject of a machine
 - Level: low   Subject: BehaviorReader
@@ -283,8 +283,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-128
-- Status: Draft
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+- Status: Approved
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-124 – Arguments of an entry or exit mark
 - Level: low   Subject: BehaviorReader
@@ -296,8 +296,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-129
-- Status: Draft
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+- Status: Approved
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-125 – Signature of a guard or an entry or exit action
 - Level: low   Subject: BehaviorReader
@@ -309,5 +309,5 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-130
-- Status: Draft
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+- Status: Approved
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11

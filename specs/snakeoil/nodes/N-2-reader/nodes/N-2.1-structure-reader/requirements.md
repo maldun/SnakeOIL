@@ -564,8 +564,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-059
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-060 – Attribute typed by an attribute class
 - Level: low   Subject: StructureReader
@@ -577,8 +577,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-060
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-061 – Reference parts
 - Level: low   Subject: StructureReader
@@ -590,8 +590,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-061
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-062 – Abstract part classes
 - Level: low   Subject: StructureReader
@@ -603,8 +603,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-062
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-063 – General types
 - Level: low   Subject: StructureReader
@@ -616,8 +616,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-063
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-064 – Wrong base of a part class
 - Level: low   Subject: StructureReader
@@ -629,8 +629,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-064
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-065 – Multiplicity
 - Level: low   Subject: StructureReader
@@ -642,8 +642,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-065
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-066 – Wrong multiplicity
 - Level: low   Subject: StructureReader
@@ -655,8 +655,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-066
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-067 – Subsets
 - Level: low   Subject: StructureReader
@@ -668,8 +668,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-067
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-068 – Subsets of an unknown member
 - Level: low   Subject: StructureReader
@@ -681,8 +681,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-068
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-069 – Redefines
 - Level: low   Subject: StructureReader
@@ -694,8 +694,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-069
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-070 – Redefines of an unknown member
 - Level: low   Subject: StructureReader
@@ -707,8 +707,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-070
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-071 – Library import reading
 - Level: low   Subject: StructureReader
@@ -720,8 +720,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-071
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-072 – Unknown library module
 - Level: low   Subject: StructureReader
@@ -733,8 +733,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-072
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-073 – Module alias and qualified name
 - Level: low   Subject: StructureReader
@@ -746,8 +746,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-073, TC-SRD-093
-- Status: Draft
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): `as` on the from form, several aliases
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): `as` on the from form, several aliases; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-074 – Unknown module alias
 - Level: low   Subject: StructureReader
@@ -759,8 +759,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-074
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-075 – Public import reading
 - Level: low   Subject: StructureReader
@@ -772,8 +772,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-075
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-076 – Visibility reading
 - Level: low   Subject: StructureReader
@@ -785,8 +785,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-076
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-077 – Misused visibility mark
 - Level: low   Subject: StructureReader
@@ -798,8 +798,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-077, TC-SRD-089
-- Status: Draft
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-078 – Alias reading
 - Level: low   Subject: StructureReader
@@ -811,8 +811,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-078, TC-SRD-094
-- Status: Draft
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): alias of an alias stated
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): alias of an alias stated; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-079 – Bad alias
 - Level: low   Subject: StructureReader
@@ -824,8 +824,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-079, TC-SRD-088, TC-SRD-098
-- Status: Draft
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): names of comments and imports taken, dotted target
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): names of comments and imports taken, dotted target; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-080 – Docstring reading
 - Level: low   Subject: StructureReader
@@ -837,8 +837,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-080, TC-SRD-099
-- Status: Draft
-- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-081 – Order of documentation lines
 - Level: low   Subject: StructureReader
@@ -850,8 +850,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-081
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-082 – Comment reading
 - Level: low   Subject: StructureReader
@@ -863,8 +863,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-082
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-083 – Comment about an element
 - Level: low   Subject: StructureReader
@@ -876,8 +876,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-083
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-084 – Documentation of an alias
 - Level: low   Subject: StructureReader
@@ -889,8 +889,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-084
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-085 – Bad comment or doc
 - Level: low   Subject: StructureReader
@@ -902,8 +902,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-085
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-086 – Imported name as attribute type
 - Level: low   Subject: StructureReader
@@ -915,8 +915,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-086
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-087 – Unknown library member
 - Level: low   Subject: StructureReader
@@ -928,8 +928,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-087
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-088 – Taken comment name
 - Level: low   Subject: StructureReader
@@ -941,8 +941,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-088
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-089 – Ignored string statement
 - Level: low   Subject: StructureReader
@@ -954,8 +954,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-095
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-090 – Repeated documentation of an alias
 - Level: low   Subject: StructureReader
@@ -967,8 +967,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-096
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-091 – Name used before its definition
 - Level: low   Subject: StructureReader
@@ -980,8 +980,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-091
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-092 – Alias as a type
 - Level: low   Subject: StructureReader
@@ -993,8 +993,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-090
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-093 – Foreign import
 - Level: low   Subject: StructureReader
@@ -1006,8 +1006,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-097
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-094 – Unsupported library import form
 - Level: low   Subject: StructureReader
@@ -1019,8 +1019,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-092
-- Status: Draft
-- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft
+- Status: Approved
+- History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-095 – Requirement definition reading
 - Level: low   Subject: StructureReader
@@ -1032,8 +1032,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-100
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-096 – Requirement definition with members
 - Level: low   Subject: StructureReader
@@ -1045,8 +1045,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-101
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-4), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-4), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-097 – Derivation definition reading
 - Level: low   Subject: StructureReader
@@ -1058,8 +1058,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-102
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-3), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-3), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-098 – Bad derivation definition
 - Level: low   Subject: StructureReader
@@ -1071,8 +1071,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-103
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-099 – Part usage reading
 - Level: low   Subject: StructureReader
@@ -1084,8 +1084,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-104
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-100 – Bad part usage
 - Level: low   Subject: StructureReader
@@ -1097,8 +1097,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-105
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-1), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-1), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-101 – Usage context reading
 - Level: low   Subject: StructureReader
@@ -1110,8 +1110,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-106
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-102 – Reference and satisfy reading
 - Level: low   Subject: StructureReader
@@ -1123,8 +1123,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-107
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-103 – Bad reference or satisfy
 - Level: low   Subject: StructureReader
@@ -1136,8 +1136,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-108
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-104 – Derivation usage reading
 - Level: low   Subject: StructureReader
@@ -1149,8 +1149,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-109
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-105 – Bad derivation usage
 - Level: low   Subject: StructureReader
@@ -1162,8 +1162,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-110
-- Status: Draft
-- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-5), fixed 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-5), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-106 – Unreadable context content
 - Level: low   Subject: StructureReader
@@ -1175,8 +1175,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-111
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-107 – Taken names of derivation elements
 - Level: low   Subject: StructureReader
@@ -1188,8 +1188,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-112
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-108 – Class without a base class
 - Level: low   Subject: StructureReader
@@ -1214,8 +1214,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-114
-- Status: Draft
-- History: A-24 proposed 2026-12-05; A-25 proposed 2026-12-05: rationale (attribute forms of the class marks)
+- Status: Approved
+- History: A-24 proposed 2026-12-05; A-25 proposed 2026-12-05: rationale (attribute forms of the class marks); Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-110 – Class keyword
 - Level: low   Subject: StructureReader
@@ -1227,8 +1227,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-115
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-111 – Extra decorator on a port method
 - Level: low   Subject: StructureReader
@@ -1240,8 +1240,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-116
-- Status: Draft
-- History: A-24 proposed 2026-12-05
+- Status: Approved
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-119 – Attribute form of a class mark
 - Level: low   Subject: StructureReader
@@ -1253,8 +1253,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-124
-- Status: Draft
-- History: A-25 proposed 2026-12-05
+- Status: Approved
+- History: A-25 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-120 – Type parameters, repeated base, port default
 - Level: low   Subject: StructureReader
@@ -1266,8 +1266,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-125
-- Status: Draft
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; A-27 proposed 2026-12-11: text (or a method of a class), rationale
+- Status: Approved
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; A-27 proposed 2026-12-11: text (or a method of a class), rationale; Approved in batch in Emacs on 2026-12-11
 
 ### REQ-SRD-121 – Assignment target that is not a name
 - Level: low   Subject: StructureReader
@@ -1279,8 +1279,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-126
-- Status: Draft
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11
+- Status: Approved
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11
 
 ## Assumptions
 
