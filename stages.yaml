@@ -6,9 +6,9 @@ stages:
   long_run_max_age_days: 7
 
 steps:
-  - {id: format,   stage: 0, cmd: ".venv/bin/ruff format --check src tests", needs: []}
-  - {id: lint,     stage: 1, cmd: ".venv/bin/ruff check src tests", needs: []}
-  - {id: types,    stage: 1, cmd: ".venv/bin/mypy src", needs: []}
+  - {id: format,   stage: 0, cmd: ".venv/bin/ruff format --check src tools tests", needs: []}
+  - {id: lint,     stage: 1, cmd: ".venv/bin/ruff check src tools tests", needs: []}
+  - {id: types,    stage: 1, cmd: ".venv/bin/mypy src tools", needs: []}
   - {id: accept,   stage: 1, cmd: ".venv/bin/pytest tests/acceptance -q", needs: []}
   - {id: integrate, stage: 1, cmd: ".venv/bin/pytest tests/integration -q", needs: [accept]}
   - {id: integrate-pilot, stage: 3, cmd: ".venv/bin/pytest tests/integration -q -m large", needs: [integrate]}
