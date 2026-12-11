@@ -1,6 +1,19 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-11, after the A-26 verification and its fixes)
+## Start here (2026-12-11, after A-26 part 10)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. HEAD `ffe0872` (code and docs of part 10 in `96346a6`). A-27 test requirements are installed (`911032a`); `trace_check` 0 errors, 32 warnings (older REQ-SYN markers only); `@pytest.mark.req` markers for REQ-SRD-120 to 125 and REQ-RQR-035 are in. F-A1 (low part, `V(Lamp, Lamp)`) and F-A8 (5, `docs/deviations.md`) are fixed, log entry "A-26, part 10". Evidence (agent's own runs, not verification): 960 fast pass; ruff and strict mypy on `src` and `tools` clean; the last full large run (50) passed at `911032a`, not repeated after part 10 (only `classify` in `reader/structure.py` changed).
+
+**Next**
+1. **Owner (maldun):** run `specs/snakeoil/staging/a28/install-tools-lint.sh` from the repository root (adds `tools` to the steps format, lint, types of the protected `stages.yaml`; closes F-A6 (4)). Approve A-26 and A-27 (the headings still say "proposed"; record it in a commit of your own, F-A7 a) and sign the Draft items of A-24 to A-27 (F-9).
+2. **Agent:** repeat the large run once (`pytest -q -m large`); then verify A-26/A-27 again with a fresh agent (new brief; the old one is `verification-brief-a26.md`); then the commit phase (`CHANGELOG.md`, merge request, release notes are drafts that predate A-22 to A-27).
+3. **Left out on purpose, still open:** `@private @private` repeats lose nothing; TC-SRD-115 exempts the action in its protected code; `ruff format` fails on three protected test files; `tests/unit/test_runner_concurrency.py` is in no stage; GL4, GL5; the owner items of earlier sessions below.
+
+**Other sessions.** A requirement-mode command that approves an amendment is requested in `/home/maldun/prog/Lisp/requirement-mode/specs/requirement-mode/patches/request-approve-amendment.md` (another session works on it); nothing in SnakeOIL waits for it.
+
+**Rules that still hold:** protected paths (`tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`, `test-requirements.md`, `decomposition.yaml`, `plausibility.yaml`, `deferred.md`) are staged in `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the repository root; scratch files go to the session scratchpad; use "maldun"; regression test first, red then green, then log; no `git stash`/`git checkout` in the working tree; Approved, Verified and Validated are set by people only; commit messages end with the Co-Authored-By line; a verifier is a fresh agent that did not write the fixes.
+
+## Earlier start (2026-12-11, after the A-26 verification and its fixes; superseded)
 
 **State.** Branch `goal/mvp`, nothing pushed, no CI. A-26 was verified by a fresh agent: `verification-report-a26.md` (verified `4026b46`, verdict proposal *Verified with findings*, no blocker, 2 medium and 6 low findings F-A1 to F-A8). Since then (log: A-26 parts 8 and 9, A-27): F-A1, F-A2 (code), F-A3, F-A4 (a, b, d), F-A5 (tests), F-A6 fixed test first; F-A8 docs refreshed; A-27 (proposed, not approved) splits REQ-SRD-122 into 122 to 125, words REQ-SRD-120 as "class or method of a class", adds REQ-RQR-035, with scenarios TC-SRD-127 to 130, TC-RQR-037. Evidence (agent's own runs): 959 fast pass; ruff and strict mypy on `src` and `tools` clean; the full large run (50) passes at `911032a`, after all fixes of this session.
 
