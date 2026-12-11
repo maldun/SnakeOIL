@@ -47,6 +47,7 @@ def test_f2a_extra_arguments_of_the_requirement_decorator_are_an_error(
     assert "text" in errors[0] or "foo" in errors[0]
 
 
+@pytest.mark.req("REQ-SRD-121")
 @pytest.mark.parametrize(
     ("statement", "shown"),
     [

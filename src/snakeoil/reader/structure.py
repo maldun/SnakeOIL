@@ -368,6 +368,7 @@ class _Reader:
         if len(set(names)) != len(names):
             message = f"'{node.name}' names a base class more than once"
             self.problem(node, node.name, message)
+            return "bad"
         if len(names) != len(node.bases):
             self.problem(
                 node,
@@ -408,8 +409,6 @@ class _Reader:
     def classify_other(self, node: ast.ClassDef, names: list[str]) -> str:
         """A class without a part base: attribute, port definition, unit type or unsupported."""
         kinds = {"Attribute": "attribute", "PortDef": "portdef"}
-        if len(set(names)) != len(names):
-            return "bad"  # "names a base class more than once" is reported already
         if len(names) > 1:
             message = f"unsupported: '{node.name}' has several base classes"
         elif names[0] in kinds:

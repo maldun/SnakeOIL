@@ -20,3 +20,18 @@ Needed for OC-2 (every example construct is either expressible or on this list).
 | D-14 | `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system.sub1; #derivation connection : D { end r ::> req1; } }` (RequirementDerivationExample) | a class marked `@usage` and derived from Part: `system = ref(system)`, `req1 = satisfy(Req1, by="system.sub1")` (the path is a string, as `subsets("parts")`), and a call `D(r=req1)` (bare for the anonymous connection); keyword arguments of `System(sub1=Subsystem1())` are the nested usages; the import `private import RequirementDerivation::*;` is written by the writer | a Python class body cannot hold these SysML statements; a typed attribute path would need `__getattr__` on `Part` and turn off the attribute check of every model; decided by the agent 2026-12-01 (delegated by maldun), to be confirmed |
 | D-15 | a named documentation, `doc Document1 /* ... */` (training 01, Documentation Example) | the documentation of a class is its docstring and has no name: `doc /* ... */` | nothing in the example refers to the name; a form for it is not worth its cost; proposed by the agent 2026-12-05 (A-22) |
 | D-16 | the order of declarations, and files without `private import ScalarValues::*;` (training 01 to 05, RequirementDerivationExample) | a type is written before its use (Python), the writer groups definitions by kind (requirement and derivation definitions after part definitions, comments of the package after the aliases) and always writes `private import ScalarValues::*;`, before the other imports | these declarations mean the same in any order; a string as forward reference is not accepted; the added import changes no name of the examples; proposed by the agent 2026-12-05 (A-22) |
+
+## Python forms that are errors, not silent losses
+
+The examples never use these forms. The reader (A-24 to A-27) reports each one as one error that names the class, member or method, because the model has no place for it and dropping it without a message would change the meaning of the file.
+
+| Form | Error | Requirement |
+|---|---|---|
+| type parameters of a class or method (`class A[T](Part)`, `def p[T](...)`) | one error each | REQ-SRD-120 |
+| a base named twice (`class A(Part, Part)`, `class V(Lamp, Lamp)`), a default value on a port member (`x: Port[In, int] = 3`) | one error | REQ-SRD-120 |
+| an assignment target that is not a plain name in a part (`x, y = 1, 2`, `self.x = 3`, `d['x'] = 3`) | one error naming the target | REQ-SRD-121 |
+| `initial` set twice or annotated other than `bool` in a state | one error naming the state | REQ-SRD-122 |
+| a second `subject` in a machine | one error | REQ-SRD-123 |
+| arguments of `@on_entry` or `@on_exit` (`@on_entry(1)`, `@on_exit(x=2)`) | one error naming the method | REQ-SRD-124 |
+| a guard, constraint, entry or exit action with a default, an extra, keyword-only or positional-only parameter, a parameter annotation other than the subject, or a return annotation other than `bool` (guard, constraint) or `None` (action) | one error naming the method, at its line | REQ-SRD-125, REQ-RQR-035 |
+| extra arguments of `@requirement(...)` (anything but `id=`) | one error naming the argument | REQ-RQR-034 |

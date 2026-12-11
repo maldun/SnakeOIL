@@ -29,6 +29,7 @@ def _line_of(source: str, text: str) -> int:
     return next(i for i, line in enumerate(source.splitlines(), 1) if text in line)
 
 
+@pytest.mark.req("REQ-SRD-125")
 @pytest.mark.parametrize("mark", ["on_entry", "on_exit"])
 @pytest.mark.parametrize(
     "signature",
@@ -64,6 +65,7 @@ def test_entry_and_exit_signature_errors_name_the_action_and_its_line(
     ]
 
 
+@pytest.mark.req("REQ-SRD-125")
 def test_positional_only_subject_of_an_action_gets_its_own_message() -> None:
     """Example: `def e(l: Lamp, /)` has one parameter; the message says what is wrong."""
     # Given an entry action whose subject is positional-only
@@ -85,6 +87,7 @@ def test_positional_only_subject_of_an_action_gets_its_own_message() -> None:
     ]
 
 
+@pytest.mark.req("REQ-SRD-125")
 def test_positional_only_guard_parameter_is_an_error() -> None:
     """Example: a guard `def go(lamp: Lamp, /)` is an error that names the guard."""
     # Given a transition guard with a positional-only parameter

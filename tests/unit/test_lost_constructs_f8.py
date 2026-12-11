@@ -31,6 +31,7 @@ def _machine(action: str) -> str:
     )
 
 
+@pytest.mark.req("REQ-SRD-120")
 def test_method_type_parameters_give_one_error() -> None:
     errors = _errors(
         HEADER.replace(
@@ -42,6 +43,7 @@ def test_method_type_parameters_give_one_error() -> None:
     assert "'p' has type parameters" in errors[0][1]
 
 
+@pytest.mark.req("REQ-SRD-120")
 def test_class_and_method_type_parameters_give_two_errors() -> None:
     source = "from snakeoil import Part, port\n\n\nclass A[T](Part):\n    @port\n    def p[U](self) -> int: ...\n"
     errors = _errors(source)
@@ -57,6 +59,7 @@ def test_top_level_function_is_not_read_and_stays_silent() -> None:
     assert _errors(HEADER + "def helper[T](x: T) -> T:\n    return x\n") == []
 
 
+@pytest.mark.req("REQ-SRD-120")
 @pytest.mark.parametrize("base", ["Attribute", "PortDef", "float"])
 def test_repeated_base_gives_one_error(base: str) -> None:
     source = (
@@ -68,6 +71,16 @@ def test_repeated_base_gives_one_error(base: str) -> None:
     assert "more than once" in errors[0][1]
 
 
+@pytest.mark.req("REQ-SRD-120")
+def test_repeated_part_base_of_a_class_with_a_subject_gives_one_error() -> None:
+    """F-A1 (low): `class V(Lamp, Lamp)` is reported once, not again as a member error."""
+    source = HEADER + '@requirement(id="R")\nclass V(Lamp, Lamp):\n    subject = Lamp\n'
+    errors = _errors(source)
+    assert len(errors) == 1, errors
+    assert "more than once" in errors[0][1]
+
+
+@pytest.mark.req("REQ-SRD-125")
 @pytest.mark.parametrize("mark", ["on_entry", "on_exit"])
 @pytest.mark.parametrize(
     ("signature", "fragment"),
