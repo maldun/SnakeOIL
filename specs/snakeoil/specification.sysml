@@ -4192,7 +4192,7 @@ package Spec_snakeoil {
         requirement def <'TR-A24-001'> TrA24001 {
             doc /* The checks of A-24 shall run without network and without a container engine, build their models from small source strings, and write no file outside a temporary folder. */
             attribute '@Title' = "A-24 isolation credibility";
-            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-RQR-036, TC-SRD-125, TC-SRD-126, TC-SRD-127, TC-TRN-011";
+            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-RQR-036, TC-RQR-037, TC-SRD-125, TC-SRD-126, TC-SRD-127, TC-SRD-128, TC-SRD-129, TC-SRD-130, TC-TRN-011";
             attribute 'Requirement' = "REQ-SRD-109";
             attribute 'Group' = "Isolation";
             attribute 'Kind' = "setup";
@@ -4217,15 +4217,19 @@ package Spec_snakeoil {
         dependency 'TR-A24-001:Applies to:TC-RQR-034' from 'TR-A24-001' to 'TC-RQR-034';
         dependency 'TR-A24-001:Applies to:TC-RQR-035' from 'TR-A24-001' to 'TC-RQR-035';
         dependency 'TR-A24-001:Applies to:TC-RQR-036' from 'TR-A24-001' to 'TC-RQR-036';
+        dependency 'TR-A24-001:Applies to:TC-RQR-037' from 'TR-A24-001' to 'TC-RQR-037';
         dependency 'TR-A24-001:Applies to:TC-SRD-125' from 'TR-A24-001' to 'TC-SRD-125';
         dependency 'TR-A24-001:Applies to:TC-SRD-126' from 'TR-A24-001' to 'TC-SRD-126';
         dependency 'TR-A24-001:Applies to:TC-SRD-127' from 'TR-A24-001' to 'TC-SRD-127';
+        dependency 'TR-A24-001:Applies to:TC-SRD-128' from 'TR-A24-001' to 'TC-SRD-128';
+        dependency 'TR-A24-001:Applies to:TC-SRD-129' from 'TR-A24-001' to 'TC-SRD-129';
+        dependency 'TR-A24-001:Applies to:TC-SRD-130' from 'TR-A24-001' to 'TC-SRD-130';
         dependency 'TR-A24-001:Applies to:TC-TRN-011' from 'TR-A24-001' to 'TC-TRN-011';
         dependency 'TR-A24-001:Requirement:REQ-SRD-109' from 'TR-A24-001' to 'REQ-SRD-109';
         requirement def <'TR-A24-002'> TrA24002 {
             doc /* Each check shall compare the complete list of problems, by kind and line, with the expected one, and look for the named elements in the message, not for its wording. */
             attribute '@Title' = "A-24 known answers";
-            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-RQR-036, TC-SRD-125, TC-SRD-126, TC-SRD-127, TC-TRN-011";
+            attribute 'Applies to' = "TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-RQR-036, TC-RQR-037, TC-SRD-125, TC-SRD-126, TC-SRD-127, TC-SRD-128, TC-SRD-129, TC-SRD-130, TC-TRN-011";
             attribute 'Requirement' = "REQ-SRD-109";
             attribute 'Group' = "Known answers";
             attribute 'Kind' = "unit";
@@ -4250,9 +4254,13 @@ package Spec_snakeoil {
         dependency 'TR-A24-002:Applies to:TC-RQR-034' from 'TR-A24-002' to 'TC-RQR-034';
         dependency 'TR-A24-002:Applies to:TC-RQR-035' from 'TR-A24-002' to 'TC-RQR-035';
         dependency 'TR-A24-002:Applies to:TC-RQR-036' from 'TR-A24-002' to 'TC-RQR-036';
+        dependency 'TR-A24-002:Applies to:TC-RQR-037' from 'TR-A24-002' to 'TC-RQR-037';
         dependency 'TR-A24-002:Applies to:TC-SRD-125' from 'TR-A24-002' to 'TC-SRD-125';
         dependency 'TR-A24-002:Applies to:TC-SRD-126' from 'TR-A24-002' to 'TC-SRD-126';
         dependency 'TR-A24-002:Applies to:TC-SRD-127' from 'TR-A24-002' to 'TC-SRD-127';
+        dependency 'TR-A24-002:Applies to:TC-SRD-128' from 'TR-A24-002' to 'TC-SRD-128';
+        dependency 'TR-A24-002:Applies to:TC-SRD-129' from 'TR-A24-002' to 'TC-SRD-129';
+        dependency 'TR-A24-002:Applies to:TC-SRD-130' from 'TR-A24-002' to 'TC-SRD-130';
         dependency 'TR-A24-002:Applies to:TC-TRN-011' from 'TR-A24-002' to 'TC-TRN-011';
         dependency 'TR-A24-002:Requirement:REQ-SRD-109' from 'TR-A24-002' to 'REQ-SRD-109';
         requirement def <'TR-A24-003'> TrA24003 {
