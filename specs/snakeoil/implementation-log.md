@@ -462,7 +462,7 @@ Approved by: maldun, 2026-11-2
 - Result (own run, not verification): 922 fast passed, ruff and strict mypy on `src` clean; large not re-run for this part.
 
 ## A-26, part 7 (2026-12-11): accepted wording written
-- maldun approved the wording proposal (`staging/a26/requirement-wording-proposal.md`, Status Approved) on 2026-12-11 and installed F-1 (`stages.yaml`, `accept-pilot` runs `tools/no_skips.py`). REQ-RQR-033 stays as it is (a warning); the proposal did not record another decision, to be confirmed.
+- maldun approved the wording proposal (`staging/a26/requirement-wording-proposal.md`, Status Approved) on 2026-12-11 and installed F-1 (`stages.yaml`, `accept-pilot` runs `tools/no_skips.py`). REQ-RQR-033 stays a warning (decision of maldun, 2026-12-11).
 - Written (all Draft): changed Texts of REQ-SRD-109, 110, 116, 117, 118, 119 and REQ-RQR-018, 030, 031; new REQ-SRD-120 (structure: type parameters, repeated base, port default), REQ-SRD-121 (assignment target), REQ-SRD-122 (behavior: `initial`, second `subject`, `@on_entry` arguments, guard and entry action signature; the proposal's REQ-SRD-120 split by node), REQ-RQR-034.
 - Scenarios TC-SRD-125 to 127 and TC-RQR-036 in `test-spec.md` (the unit tests of F-2 and F-3 already cover them; they carry no `req` marker yet). `satisfy` links added to `architecture.sysml`, mirrors regenerated (`model_sync.py --write`, then `--check` clean).
 - `trace_check`: 4 errors left, all "no test requirement applies" for the four new checks. Fix is staged for maldun (protected file): `staging/a26/install-a26-test-requirements.sh` adds them to TR-A24-001 and TR-A24-002 and writes the F-1 line into TR-A24-003. `req_lint.py` not run yet.
