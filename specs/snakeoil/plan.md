@@ -583,7 +583,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Implements: REQ-SRD-109 to 118, REQ-RQR-030 to 033
 - Touches: `reader/structure.py`, `reader/states.py`, `reader/requirements.py`, `reader/actions.py`, `reader/source.py`, `tests/unit/test_lost_constructs.py`
 - Demonstrator after this task: a model with a construct that is not read stops the translation with a message at its line.
-- Done when: TC-SRD-114 to 123, TC-RQR-018, 032 to 035 and TC-TRN-011 green, whole suite green, stage 3 incl. `accept-pilot` green
+- Done when: TC-SRD-114 to 123, TC-RQR-018, 032 to 035 and TC-TRN-011 green, whole suite green, stage 3 incl. `accept-pilot` green (a skipped or xfailed large check fails the step, `tools/no_skips.py`, A-26)
 
 ### T-51: Attribute forms of the class marks (A-25)
 - Done 2026-12-05 (see `implementation-log.md`).

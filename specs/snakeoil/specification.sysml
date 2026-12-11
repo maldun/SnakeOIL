@@ -7895,8 +7895,38 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-122";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a state with `initial` set twice or annotated `int`, a second `subject`, `@on_entry(1)`, a guard with a default or an extra parameter";
-            attribute 'c6' = "one error each, naming it";
+            attribute 'c5' = "a state that sets `initial` twice, a state with `initial: int = True`";
+            attribute 'c6' = "one error each, naming the state";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-128'> TcSrd128 {
+            // style: row
+            attribute 'c1' = "TC-SRD-128";
+            attribute 'c2' = "REQ-SRD-123";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a machine with a second `subject`";
+            attribute 'c6' = "one error naming the machine";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-129'> TcSrd129 {
+            // style: row
+            attribute 'c1' = "TC-SRD-129";
+            attribute 'c2' = "REQ-SRD-124";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`@on_entry(1)` and `@on_exit(x=2)`";
+            attribute 'c6' = "one error each, naming the method";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-130'> TcSrd130 {
+            // style: row
+            attribute 'c1' = "TC-SRD-130";
+            attribute 'c2' = "REQ-SRD-125";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "guards and entry and exit actions with a default, an extra, a keyword-only or a positional-only parameter, a wrong parameter annotation, a wrong return annotation";
+            attribute 'c6' = "one error each, naming the method, at its line";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-032'> TcRqr032 {
@@ -7947,6 +7977,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "`@requirement(id='X', note='y')`";
             attribute 'c6' = "one error naming the argument `note`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-RQR-037'> TcRqr037 {
+            // style: row
+            attribute 'c1' = "TC-RQR-037";
+            attribute 'c2' = "REQ-RQR-035";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int`";
+            attribute 'c6' = "one error each, naming the method";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-011'> TcTrn011 {
@@ -12687,6 +12727,15 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-RQR-034'; }
         }
+        verification def <'TC-RQR-037#scenario'> TcRqr037Scenario {
+            attribute '@Title' = "A wrong form of a constraint method is an error";
+            attribute 'Verifies' = "REQ-RQR-035";
+            attribute 'Given' = "a requirement class with `def constraint(lamp: Lamp, x=1)`, with `-> int`, with `-> None` and with a parameter annotated `int`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the method";
+            // derived
+            objective { verify requirement : 'REQ-RQR-035'; }
+        }
         verification def <'TC-TRN-011#scenario'> TcTrn011Scenario {
             attribute '@Title' = "Lost constructs stop the translation";
             attribute 'Verifies' = "REQ-SRD-112, REQ-SRD-113, REQ-RQR-030";
@@ -12724,14 +12773,41 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-SRD-121'; }
         }
         verification def <'TC-SRD-127#scenario'> TcSrd127Scenario {
-            attribute '@Title' = "Wrong forms in a state machine are errors";
+            attribute '@Title' = "Repeated or mis-annotated initial is an error";
             attribute 'Verifies' = "REQ-SRD-122";
-            attribute 'Given' = "a state that sets `initial` twice, a state with `initial: int = True`, a machine with a second `subject`, `@on_entry(1)`, a guard with a default and an entry action with an extra parameter";
+            attribute 'Given' = "a state that sets `initial = True` twice, and a state with `initial: int = True`";
             attribute 'When' = "it is read";
-            attribute 'Then' = "one error each, naming it";
-            // blank-after: 0
+            attribute 'Then' = "one error each, naming the state";
             // derived
             objective { verify requirement : 'REQ-SRD-122'; }
+        }
+        verification def <'TC-SRD-128#scenario'> TcSrd128Scenario {
+            attribute '@Title' = "A second subject is an error";
+            attribute 'Verifies' = "REQ-SRD-123";
+            attribute 'Given' = "a machine with `subject = Lamp` and a second `subject = Lamp`";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error naming the machine";
+            // derived
+            objective { verify requirement : 'REQ-SRD-123'; }
+        }
+        verification def <'TC-SRD-129#scenario'> TcSrd129Scenario {
+            attribute '@Title' = "Arguments of an entry or exit mark are an error";
+            attribute 'Verifies' = "REQ-SRD-124";
+            attribute 'Given' = "a state with `@on_entry(1)` on one method and `@on_exit(x=2)` on another";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the method";
+            // derived
+            objective { verify requirement : 'REQ-SRD-124'; }
+        }
+        verification def <'TC-SRD-130#scenario'> TcSrd130Scenario {
+            attribute '@Title' = "A wrong signature of a guard or an action is an error";
+            attribute 'Verifies' = "REQ-SRD-125";
+            attribute 'Given' = "guards and entry and exit actions with a default value, an extra parameter, a keyword-only parameter, a positional-only parameter, a parameter annotated `int` or `'Lamp'`, and a return annotation `int`; beside them the plain forms with and without annotation and `-> None` for an action";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each for the wrong ones, naming the method at its line; none for the plain forms";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SRD-125'; }
         }
     }
     // file: top-level-spec.md

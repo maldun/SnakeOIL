@@ -559,6 +559,12 @@ package SnakeOILArchitecture {
     satisfy reqSrd117Node by system.reader.behaviorReader;
     requirement reqSrd122Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd122;
     satisfy reqSrd122Node by system.reader.behaviorReader;
+    requirement reqSrd123Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd123;
+    satisfy reqSrd123Node by system.reader.behaviorReader;
+    requirement reqSrd124Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd124;
+    satisfy reqSrd124Node by system.reader.behaviorReader;
+    requirement reqSrd125Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd125;
+    satisfy reqSrd125Node by system.reader.behaviorReader;
     requirement reqSrd118Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_3_behavior_reader::requirements::ReqSrd118;
     satisfy reqSrd118Node by system.reader.behaviorReader;
     requirement reqSwr036Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer::requirements::ReqSwr036;
@@ -945,6 +951,8 @@ package SnakeOILArchitecture {
     satisfy reqRqr033Node by system.reader.requirementReader;
     requirement reqRqr034Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr034;
     satisfy reqRqr034Node by system.reader.requirementReader;
+    requirement reqRqr035Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr035;
+    satisfy reqRqr035Node by system.reader.requirementReader;
     requirement reqRqw001Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::requirements::ReqRqw001;
     satisfy reqRqw001Node by system.writer.requirementWriter;
     requirement reqRqw002Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::requirements::ReqRqw002;

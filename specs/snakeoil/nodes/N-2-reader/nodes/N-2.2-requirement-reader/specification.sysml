@@ -28,7 +28,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
         //| | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
         //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034 |
+        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035 |
         //|
         //| ## Requirements
         //|
@@ -648,6 +648,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-034:Parent:REQ-RDR-006' from 'REQ-RQR-034' to 'REQ-RDR-006';
         dependency 'REQ-RQR-034:Verified by:TC-RQR-036' from 'REQ-RQR-034' to 'TC-RQR-036';
+        requirement def <'REQ-RQR-035'> ReqRqr035 {
+            doc /* If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter that is not annotated with the subject, then the RequirementReader shall report an error naming the method. */
+            attribute '@Title' = "Form of a constraint method";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Behavior of the code since slice 3 that no requirement stated (F-A4 (c) of the A-26 verification); `-> 'bool'` and `-> None` are errors too. The lambda form has no annotations.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-037";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)";
+        }
+        dependency 'REQ-RQR-035:Parent:REQ-RDR-006' from 'REQ-RQR-035' to 'REQ-RDR-006';
+        dependency 'REQ-RQR-035:Verified by:TC-RQR-037' from 'REQ-RQR-035' to 'TC-RQR-037';
         //| ## Assumptions
         //|
         //| none

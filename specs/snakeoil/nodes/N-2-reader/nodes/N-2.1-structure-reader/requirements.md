@@ -1259,15 +1259,15 @@
 ### REQ-SRD-120 – Type parameters, repeated base, port default
 - Level: low   Subject: StructureReader
 - Group: Lost construct problems
-- Text: If a class has type parameters, or names the same base class twice, or a part member `Port[...]` has a value, then the StructureReader shall report an error naming the class or member and the construct.
-- Rationale: Verification of A-24/A-25, F-3: these were dropped without a message. Split from the proposal's REQ-SRD-120 by node: the behavior part is REQ-SRD-122.
+- Text: If a class or a method of a class has type parameters, or a class names the same base class twice, or a part member `Port[...]` has a value, then the StructureReader shall report an error naming the class or member and the construct.
+- Rationale: Verification of A-24/A-25, F-3: these were dropped without a message. Split from the proposal's REQ-SRD-120 by node: the behavior part is REQ-SRD-122 to 125. Functions outside a class and classes inside functions are not read and give no error (REQ-SRD-027); F-A4 of the A-26 verification.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-125
 - Status: Draft
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; A-27 proposed 2026-12-11: text (or a method of a class), rationale
 
 ### REQ-SRD-121 – Assignment target that is not a name
 - Level: low   Subject: StructureReader

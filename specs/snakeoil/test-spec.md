@@ -367,12 +367,16 @@
 | TC-SRD-124 | REQ-SRD-119 | unit | 1 | each of `snakeoil.abstract` on a part, `snakeoil.private` on a part and on a port definition, `snakeoil.public` on an attribute definition and `snakeoil.usage` on a usage context, and beside it the same model with the plain mark; misplaced: `snakeoil.private` on a unit type, a nested part, a state machine and a requirement class, `snakeoil.abstract` on a state machine, `snakeoil.usage` on a unit type | the attribute form gives no problem and the same model as the plain form, with the mark set; each misplaced one gives exactly one error, at the same line as the plain form, naming the class | exact (stage 1) |
 | TC-SRD-125 | REQ-SRD-120 | unit | 1 | a class with type parameters, a class naming a base twice, a part member `Port[...]` with a value | one error each, naming class or member | exact (stage 1) |
 | TC-SRD-126 | REQ-SRD-121 | unit | 1 | assignments `x, y = 1, 2`, `self.x = 3`, `d['x'] = 3` in a part | one error each, naming the target | exact (stage 1) |
-| TC-SRD-127 | REQ-SRD-122 | unit | 1 | a state with `initial` set twice or annotated `int`, a second `subject`, `@on_entry(1)`, a guard with a default or an extra parameter | one error each, naming it | exact (stage 1) |
+| TC-SRD-127 | REQ-SRD-122 | unit | 1 | a state that sets `initial` twice, a state with `initial: int = True` | one error each, naming the state | exact (stage 1) |
+| TC-SRD-128 | REQ-SRD-123 | unit | 1 | a machine with a second `subject` | one error naming the machine | exact (stage 1) |
+| TC-SRD-129 | REQ-SRD-124 | unit | 1 | `@on_entry(1)` and `@on_exit(x=2)` | one error each, naming the method | exact (stage 1) |
+| TC-SRD-130 | REQ-SRD-125 | unit | 1 | guards and entry and exit actions with a default, an extra, a keyword-only or a positional-only parameter, a wrong parameter annotation, a wrong return annotation | one error each, naming the method, at its line | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
 | TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
 | TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` | one error naming the argument `note` | exact (stage 1) |
+| TC-RQR-037 | REQ-RQR-035 | unit | 1 | `def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int` | one error each, naming the method | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
@@ -3194,6 +3198,12 @@ package Snake {
 - When: it is read
 - Then: one error naming the argument `note`
 
+### TC-RQR-037 – A wrong form of a constraint method is an error
+- Verifies: REQ-RQR-035
+- Given: a requirement class with `def constraint(lamp: Lamp, x=1)`, with `-> int`, with `-> None` and with a parameter annotated `int`
+- When: it is read
+- Then: one error each, naming the method
+
 ### TC-TRN-011 – Lost constructs stop the translation
 - Verifies: REQ-SRD-112, REQ-SRD-113, REQ-RQR-030
 - Given: a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`
@@ -3218,8 +3228,26 @@ package Snake {
 - When: it is read
 - Then: one error each, naming the target
 
-### TC-SRD-127 – Wrong forms in a state machine are errors
+### TC-SRD-127 – Repeated or mis-annotated initial is an error
 - Verifies: REQ-SRD-122
-- Given: a state that sets `initial` twice, a state with `initial: int = True`, a machine with a second `subject`, `@on_entry(1)`, a guard with a default and an entry action with an extra parameter
+- Given: a state that sets `initial = True` twice, and a state with `initial: int = True`
 - When: it is read
-- Then: one error each, naming it
+- Then: one error each, naming the state
+
+### TC-SRD-128 – A second subject is an error
+- Verifies: REQ-SRD-123
+- Given: a machine with `subject = Lamp` and a second `subject = Lamp`
+- When: it is read
+- Then: one error naming the machine
+
+### TC-SRD-129 – Arguments of an entry or exit mark are an error
+- Verifies: REQ-SRD-124
+- Given: a state with `@on_entry(1)` on one method and `@on_exit(x=2)` on another
+- When: it is read
+- Then: one error each, naming the method
+
+### TC-SRD-130 – A wrong signature of a guard or an action is an error
+- Verifies: REQ-SRD-125
+- Given: guards and entry and exit actions with a default value, an extra parameter, a keyword-only parameter, a positional-only parameter, a parameter annotated `int` or `'Lamp'`, and a return annotation `int`; beside them the plain forms with and without annotation and `-> None` for an action
+- When: it is read
+- Then: one error each for the wrong ones, naming the method at its line; none for the plain forms

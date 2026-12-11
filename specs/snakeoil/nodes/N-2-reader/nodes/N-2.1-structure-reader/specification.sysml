@@ -1764,20 +1764,20 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-119:Parent:REQ-RDR-006' from 'REQ-SRD-119' to 'REQ-RDR-006';
         dependency 'REQ-SRD-119:Verified by:TC-SRD-124' from 'REQ-SRD-119' to 'TC-SRD-124';
         requirement def <'REQ-SRD-120'> ReqSrd120 {
-            doc /* If a class has type parameters, or names the same base class twice, or a part member `Port[...]` has a value, then the StructureReader shall report an error naming the class or member and the construct. */
+            doc /* If a class or a method of a class has type parameters, or a class names the same base class twice, or a part member `Port[...]` has a value, then the StructureReader shall report an error naming the class or member and the construct. */
             attribute '@Title' = "Type parameters, repeated base, port default";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Lost construct problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Verification of A-24/A-25, F-3: these were dropped without a message. Split from the proposal's REQ-SRD-120 by node: the behavior part is REQ-SRD-122.";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-3: these were dropped without a message. Split from the proposal's REQ-SRD-120 by node: the behavior part is REQ-SRD-122 to 125. Functions outside a class and classes inside functions are not read and give no error (REQ-SRD-027); F-A4 of the A-26 verification.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-125";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; A-27 proposed 2026-12-11: text (or a method of a class), rationale";
         }
         dependency 'REQ-SRD-120:Parent:REQ-RDR-006' from 'REQ-SRD-120' to 'REQ-RDR-006';
         dependency 'REQ-SRD-120:Verified by:TC-SRD-125' from 'REQ-SRD-120' to 'TC-SRD-125';

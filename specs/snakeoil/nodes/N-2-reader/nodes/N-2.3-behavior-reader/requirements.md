@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | State machine reading | State machine elements read from the syntax tree | REQ-SRD-047, REQ-SRD-048, REQ-SRD-049, REQ-SRD-050, REQ-SRD-051 |
 | 2 | State machine problems | Problems found while reading state machines | REQ-SRD-052, REQ-SRD-053, REQ-SRD-054, REQ-SRD-055, REQ-SRD-056, REQ-SRD-057, REQ-SRD-058 |
-| 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118, REQ-SRD-122 |
+| 3 | State machine lost constructs | Constructs of state machines that would be lost | REQ-SRD-112, REQ-SRD-113, REQ-SRD-114, REQ-SRD-115, REQ-SRD-116, REQ-SRD-117, REQ-SRD-118, REQ-SRD-122, REQ-SRD-123, REQ-SRD-124, REQ-SRD-125 |
 
 ## Requirements
 
@@ -260,16 +260,54 @@
 - Status: Draft
 - History: A-24 proposed 2026-12-05
 
-
-### REQ-SRD-122 – Wrong forms in a state machine
+### REQ-SRD-122 – Repeated or mis-annotated initial
 - Level: low   Subject: BehaviorReader
 - Group: State machine lost constructs
-- Text: If a state sets `initial` more than once or annotated other than `bool`, or a machine has a second `subject`, or `@on_entry` or `@on_exit` has arguments, or a guard or entry action has a default, an extra parameter or an annotation that is not the subject (`bool` as return), then the BehaviorReader shall report an error naming it.
-- Rationale: Verification of A-24/A-25, F-3: these were dropped or misread without a message. Split from the proposal's REQ-SRD-120 by node: the structure part is REQ-SRD-120.
+- Text: If a state sets `initial` more than once, or annotated other than `bool`, then the BehaviorReader shall report an error naming the state.
+- Rationale: Verification of A-24/A-25, F-3. REQ-SRD-116 states the allowed forms; this one states the errors. Was one of six conditions of the first REQ-SRD-122 (split by A-27, F-A7).
 - Parent: REQ-RDR-013
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-127
 - Status: Draft
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+
+### REQ-SRD-123 – Second subject of a machine
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a state machine class has a second `subject`, then the BehaviorReader shall report an error naming the machine.
+- Rationale: Verification of A-24/A-25, F-3. Split from the first REQ-SRD-122 (A-27, F-A7).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-128
+- Status: Draft
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+
+### REQ-SRD-124 – Arguments of an entry or exit mark
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If `@on_entry` or `@on_exit` has arguments, then the BehaviorReader shall report an error naming the method.
+- Rationale: Verification of A-24/A-25, F-3. Split from the first REQ-SRD-122 (A-27, F-A7).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-129
+- Status: Draft
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
+
+### REQ-SRD-125 – Signature of a guard or an entry or exit action
+- Level: low   Subject: BehaviorReader
+- Group: State machine lost constructs
+- Text: If a guard, an entry action or an exit action has a default value, an extra or positional-only parameter, a parameter annotation that is not the subject, or a return annotation other than `bool` (guard) or `None` (action), then the BehaviorReader shall report an error naming the method.
+- Rationale: Verification of A-24/A-25, F-3, and A-26 verification F-A2. A parameter or return without annotation is accepted. Owner decisions of 2026-12-11: actions accept no return annotation or `None` only; the text names entry and exit actions (the code checks both). A positional-only subject has its own message, the others say that exactly one parameter is needed. Split from the first REQ-SRD-122 (A-27, F-A7).
+- Parent: REQ-RDR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-130
+- Status: Draft
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7)
