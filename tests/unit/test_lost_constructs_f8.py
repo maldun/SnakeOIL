@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+"""Findings F-A1 and F-A2 of verification-report-a26.md: one error each, and the
+annotation rule of REQ-SRD-122 for entry and exit actions (TC-SRD-125, TC-SRD-127)."""
+
+import pytest
+
+from snakeoil.diagnostics import Diagnostics
+from snakeoil.reader import read_requirements, read_source
+
+HEADER = (
+    "from snakeoil import Part, State, StateMachine, attribute, on_entry, on_exit, port\n\n\n"
+    "class Lamp(Part):\n    level: attribute[int]\n\n\n"
+)
+
+
+def _errors(source: str) -> list[tuple[int, str]]:
+    diagnostics = Diagnostics()
+    model = read_source(source, "m.pyio", diagnostics)
+    read_requirements(source, "m.pyio", model, diagnostics)
+    return [(p.line, p.message) for p in diagnostics.problems if p.kind == "error"]
+
+
+def _machine(action: str) -> str:
+    return (
+        HEADER
+        + "class Flow(StateMachine):\n    subject = Lamp\n\n"
+        + "    class Off(State):\n        initial = True\n\n"
+        + "".join(
+            "    " + line if line.strip() else line for line in action.splitlines(True)
+        )
+    )
+
+
+def test_method_type_parameters_give_one_error() -> None:
+    errors = _errors(
+        HEADER.replace(
+            "level: attribute[int]\n",
+            "level: attribute[int]\n\n    @port\n    def p[T](self, x: int) -> int: ...\n",
+        )
+    )
+    assert len(errors) == 1
+    assert "'p' has type parameters" in errors[0][1]
+
+
+def test_class_and_method_type_parameters_give_two_errors() -> None:
+    source = "from snakeoil import Part, port\n\n\nclass A[T](Part):\n    @port\n    def p[U](self) -> int: ...\n"
+    errors = _errors(source)
+    assert sorted(m for _, m in errors if "has type parameters" in m) == [
+        "unsupported: 'A' has type parameters, which are not read",
+        "unsupported: 'p' has type parameters, which are not read",
+    ]
+    assert len(errors) == 2
+
+
+def test_top_level_function_is_not_read_and_stays_silent() -> None:
+    """REQ-SRD-027: functions outside a class are not part of the model."""
+    assert _errors(HEADER + "def helper[T](x: T) -> T:\n    return x\n") == []
+
+
+@pytest.mark.parametrize("base", ["Attribute", "PortDef", "float"])
+def test_repeated_base_gives_one_error(base: str) -> None:
+    source = (
+        f"from snakeoil import {base if base != 'float' else 'Part'}\n\n\n"
+        f"class V({base}, {base}):\n    pass\n"
+    )
+    errors = _errors(source)
+    assert len(errors) == 1
+    assert "more than once" in errors[0][1]
+
+
+@pytest.mark.parametrize("mark", ["on_entry", "on_exit"])
+@pytest.mark.parametrize(
+    ("signature", "fragment"),
+    [
+        ("def e(l: int) -> None: ...", "must be annotated 'Lamp'"),
+        ("def e(l: 'Lamp') -> None: ...", "must be annotated 'Lamp'"),
+        ("def e(l: Lamp) -> int: ...", "must return None"),
+    ],
+)
+def test_entry_and_exit_action_annotations_are_checked(
+    mark: str, signature: str, fragment: str
+) -> None:
+    source = _machine(f"    @{mark}\n    @staticmethod\n    {signature}\n")
+    errors = _errors(source)
+    assert len(errors) == 1, errors
+    assert fragment in errors[0][1]
+    assert "'e'" in errors[0][1]
+
+
+@pytest.mark.parametrize(
+    "signature",
+    [
+        "def e(l: Lamp) -> None: ...",
+        "def e(l): ...",
+        "def e(l: Lamp): ...",
+    ],
+)
+def test_plain_entry_action_forms_stay_accepted(signature: str) -> None:
+    assert (
+        _errors(_machine(f"    @on_entry\n    @staticmethod\n    {signature}\n")) == []
+    )

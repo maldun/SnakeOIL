@@ -126,24 +126,20 @@ class _Reader:
         self.diagnostics.report(Problem(self.file, line, column, name, kind, message))
 
     def type_parameters(self, tree: ast.Module) -> None:
-        """Type parameters of a class or method are never read: an error (finding F-3)."""
+        """Type parameters of a class or of a method of a class are never read: an error.
+
+        Functions outside a class are not part of the model (REQ-SRD-027).
+        """
         for node in ast.walk(tree):
-            methods = (
-                [
-                    n
-                    for n in node.body
-                    if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef)
-                ]
-                if isinstance(node, ast.ClassDef)
-                else []
-            )
+            if not isinstance(node, ast.ClassDef):
+                continue
+            methods = [
+                n
+                for n in node.body
+                if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef)
+            ]
             for item in [node, *methods]:
-                if (
-                    isinstance(
-                        item, ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
-                    )
-                    and item.type_params
-                ):
+                if item.type_params:
                     message = f"unsupported: '{item.name}' has type parameters, which are not read"
                     self.problem(item, item.name, message)
 
@@ -412,6 +408,8 @@ class _Reader:
     def classify_other(self, node: ast.ClassDef, names: list[str]) -> str:
         """A class without a part base: attribute, port definition, unit type or unsupported."""
         kinds = {"Attribute": "attribute", "PortDef": "portdef"}
+        if len(set(names)) != len(names):
+            return "bad"  # "names a base class more than once" is reported already
         if len(names) > 1:
             message = f"unsupported: '{node.name}' has several base classes"
         elif names[0] in kinds:

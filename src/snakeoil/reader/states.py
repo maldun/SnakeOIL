@@ -136,7 +136,7 @@ class StateReader:
         subject = self.subject(node)
         if subject is None:
             return None
-        states = self.states(node)
+        states = self.states(node, subject.name)
         machine = StateMachineDef(
             node.name,
             subject.name,
@@ -234,7 +234,7 @@ class StateReader:
             self.host.problem(node, node.name, message)
         return part
 
-    def states(self, node: ast.ClassDef) -> list[StateDef]:
+    def states(self, node: ast.ClassDef, subject: str) -> list[StateDef]:
         states: list[StateDef] = []
         for statement in node.body:
             if not isinstance(statement, ast.ClassDef):
@@ -244,17 +244,17 @@ class StateReader:
                 message = f"unsupported: '{statement.name}' in the state machine '{node.name}' must derive from State only{keyword_note(statement)}"
                 self.host.problem(statement, statement.name, message)
                 if bases_only_state:  # the state itself is still read (one error)
-                    states.append(self.state(statement))
+                    states.append(self.state(statement, subject))
             elif any(s.name == statement.name for s in states):
                 message = (
                     f"the state '{statement.name}' is defined twice in '{node.name}'"
                 )
                 self.host.problem(statement, statement.name, message)
             else:
-                states.append(self.state(statement))
+                states.append(self.state(statement, subject))
         return states
 
-    def state(self, node: ast.ClassDef) -> StateDef:
+    def state(self, node: ast.ClassDef, subject: str) -> StateDef:
         initial = False
         seen = False
         actions: list[StateAction] = []
@@ -276,7 +276,7 @@ class StateReader:
             elif isinstance(statement, ast.AsyncFunctionDef):
                 self.check_async(statement, ("on_entry", "on_exit"))
             elif isinstance(statement, ast.FunctionDef):
-                self.action(node, statement, actions)
+                self.action(node, statement, actions, subject)
             elif isinstance(statement, ast.ClassDef):
                 message = f"unsupported: the state '{node.name}' holds the class '{statement.name}'"
                 self.host.problem(statement, statement.name, message)
@@ -291,7 +291,11 @@ class StateReader:
         )
 
     def action(
-        self, state: ast.ClassDef, function: ast.FunctionDef, actions: list[StateAction]
+        self,
+        state: ast.ClassDef,
+        function: ast.FunctionDef,
+        actions: list[StateAction],
+        subject: str,
     ) -> None:
         """Read the entry or exit action of a method; a second one of a kind is an error."""
         kinds = {_decorator_name(d) for d in function.decorator_list}
@@ -311,7 +315,7 @@ class StateReader:
                     f"'@{_decorator_name(d)}' takes no arguments ('{function.name}')"
                 )
                 self.host.problem(d, function.name, message)
-        self.check_signature(function, state.name)
+        self.check_signature(function, state.name, subject)
         for kind in ("entry", "exit"):
             if f"on_{kind}" not in kinds:
                 continue
@@ -324,8 +328,10 @@ class StateReader:
             )
             actions.append(StateAction(function.name, kind, body, function.lineno))
 
-    def check_signature(self, function: ast.FunctionDef, owner: str) -> None:
-        """An entry or exit action takes the subject and nothing else."""
+    def check_signature(
+        self, function: ast.FunctionDef, owner: str, subject: str
+    ) -> None:
+        """An entry or exit action takes the subject (annotated or not) and returns None."""
         a = function.args
         if (
             len(a.args) != 1
@@ -336,6 +342,19 @@ class StateReader:
             or a.defaults
         ):
             message = f"the action '{function.name}' of '{owner}' needs exactly one parameter (the subject), without a default"
+            self.host.problem(function, function.name, message)
+            return
+        annotation = a.args[0].annotation
+        if annotation is not None and not (
+            isinstance(annotation, ast.Name) and annotation.id == subject
+        ):
+            message = f"the parameter of the action '{function.name}' must be annotated '{subject}' (the subject)"
+            self.host.problem(a.args[0], function.name, message)
+        returns = function.returns
+        if returns is not None and not (
+            isinstance(returns, ast.Constant) and returns.value is None
+        ):
+            message = f"the action '{function.name}' must return None"
             self.host.problem(function, function.name, message)
 
     def check_async(
