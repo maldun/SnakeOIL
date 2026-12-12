@@ -45,8 +45,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-001, TC-RQR-031";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-001:Parent:REQ-RDR-007' from 'REQ-RQR-001' to 'REQ-RDR-007';
         dependency 'REQ-RQR-001:Verified by:TC-RQR-001' from 'REQ-RQR-001' to 'TC-RQR-001';
@@ -64,8 +64,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-002";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-002:Parent:REQ-RDR-007' from 'REQ-RQR-002' to 'REQ-RDR-007';
         dependency 'REQ-RQR-002:Verified by:TC-RQR-002' from 'REQ-RQR-002' to 'TC-RQR-002';
@@ -82,8 +82,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-003";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-003:Parent:REQ-RDR-007' from 'REQ-RQR-003' to 'REQ-RDR-007';
         dependency 'REQ-RQR-003:Verified by:TC-RQR-003' from 'REQ-RQR-003' to 'TC-RQR-003';
@@ -100,8 +100,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-004";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-004:Parent:REQ-RDR-008' from 'REQ-RQR-004' to 'REQ-RDR-008';
         dependency 'REQ-RQR-004:Verified by:TC-RQR-004' from 'REQ-RQR-004' to 'TC-RQR-004';
@@ -118,8 +118,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-005:Parent:REQ-RDR-008' from 'REQ-RQR-005' to 'REQ-RDR-008';
         dependency 'REQ-RQR-005:Verified by:TC-RQR-005' from 'REQ-RQR-005' to 'TC-RQR-005';
@@ -136,8 +136,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-006";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-006:Parent:REQ-RDR-008' from 'REQ-RQR-006' to 'REQ-RDR-008';
         dependency 'REQ-RQR-006:Verified by:TC-RQR-006' from 'REQ-RQR-006' to 'TC-RQR-006';
@@ -154,8 +154,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-007";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-007:Parent:REQ-RDR-008' from 'REQ-RQR-007' to 'REQ-RDR-008';
         dependency 'REQ-RQR-007:Verified by:TC-RQR-007' from 'REQ-RQR-007' to 'TC-RQR-007';
@@ -172,8 +172,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-008:Parent:REQ-RDR-008' from 'REQ-RQR-008' to 'REQ-RDR-008';
         dependency 'REQ-RQR-008:Verified by:TC-RQR-008' from 'REQ-RQR-008' to 'TC-RQR-008';
@@ -190,8 +190,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-009:Parent:REQ-RDR-008' from 'REQ-RQR-009' to 'REQ-RDR-008';
         dependency 'REQ-RQR-009:Verified by:TC-RQR-009' from 'REQ-RQR-009' to 'TC-RQR-009';
@@ -208,8 +208,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-010";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-010:Parent:REQ-RDR-008' from 'REQ-RQR-010' to 'REQ-RDR-008';
         dependency 'REQ-RQR-010:Verified by:TC-RQR-010' from 'REQ-RQR-010' to 'TC-RQR-010';
@@ -226,8 +226,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-011";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-011:Parent:REQ-RDR-008' from 'REQ-RQR-011' to 'REQ-RDR-008';
         dependency 'REQ-RQR-011:Verified by:TC-RQR-011' from 'REQ-RQR-011' to 'TC-RQR-011';
@@ -244,8 +244,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-012";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-012:Parent:REQ-RDR-008' from 'REQ-RQR-012' to 'REQ-RDR-008';
         dependency 'REQ-RQR-012:Verified by:TC-RQR-012' from 'REQ-RQR-012' to 'TC-RQR-012';
@@ -262,8 +262,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-013";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-013:Parent:REQ-RDR-008' from 'REQ-RQR-013' to 'REQ-RDR-008';
         dependency 'REQ-RQR-013:Verified by:TC-RQR-013' from 'REQ-RQR-013' to 'TC-RQR-013';
@@ -280,8 +280,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-014";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-014:Parent:REQ-RDR-009' from 'REQ-RQR-014' to 'REQ-RDR-009';
         dependency 'REQ-RQR-014:Verified by:TC-RQR-014' from 'REQ-RQR-014' to 'TC-RQR-014';
@@ -298,8 +298,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-015";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-015:Parent:REQ-RDR-009' from 'REQ-RQR-015' to 'REQ-RDR-009';
         dependency 'REQ-RQR-015:Verified by:TC-RQR-015' from 'REQ-RQR-015' to 'TC-RQR-015';
@@ -316,8 +316,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-016";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "–";
         }
         dependency 'REQ-RQR-016:Parent:REQ-RDR-009' from 'REQ-RQR-016' to 'REQ-RDR-009';
         dependency 'REQ-RQR-016:Verified by:TC-RQR-016' from 'REQ-RQR-016' to 'TC-RQR-016';
@@ -334,8 +334,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-017, TC-RQR-030";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-04 (found by the slice 3 verification, F-1, F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-04 (found by the slice 3 verification, F-1, F-3), 2026-11-19";
         }
         dependency 'REQ-RQR-017:Parent:REQ-RDR-009' from 'REQ-RQR-017' to 'REQ-RDR-009';
         dependency 'REQ-RQR-017:Verified by:TC-RQR-017' from 'REQ-RQR-017' to 'TC-RQR-017';
@@ -371,8 +371,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-019";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19";
         }
         dependency 'REQ-RQR-019:Parent:REQ-RDR-009' from 'REQ-RQR-019' to 'REQ-RDR-009';
         dependency 'REQ-RQR-019:Verified by:TC-RQR-019' from 'REQ-RQR-019' to 'TC-RQR-019';
@@ -389,8 +389,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-020";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19";
         }
         dependency 'REQ-RQR-020:Parent:REQ-RDR-009' from 'REQ-RQR-020' to 'REQ-RDR-009';
         dependency 'REQ-RQR-020:Verified by:TC-RQR-020' from 'REQ-RQR-020' to 'TC-RQR-020';
@@ -407,8 +407,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-021";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19";
         }
         dependency 'REQ-RQR-021:Parent:REQ-RDR-008' from 'REQ-RQR-021' to 'REQ-RDR-008';
         dependency 'REQ-RQR-021:Verified by:TC-RQR-021' from 'REQ-RQR-021' to 'TC-RQR-021';
@@ -425,8 +425,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-022";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19";
         }
         dependency 'REQ-RQR-022:Parent:REQ-RDR-009' from 'REQ-RQR-022' to 'REQ-RDR-009';
         dependency 'REQ-RQR-022:Verified by:TC-RQR-022' from 'REQ-RQR-022' to 'TC-RQR-022';
@@ -443,8 +443,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-023";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19";
         }
         dependency 'REQ-RQR-023:Parent:REQ-RDR-009' from 'REQ-RQR-023' to 'REQ-RDR-009';
         dependency 'REQ-RQR-023:Verified by:TC-RQR-023' from 'REQ-RQR-023' to 'TC-RQR-023';
@@ -461,8 +461,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-024";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19";
         }
         dependency 'REQ-RQR-024:Parent:REQ-RDR-009' from 'REQ-RQR-024' to 'REQ-RDR-009';
         dependency 'REQ-RQR-024:Verified by:TC-RQR-024' from 'REQ-RQR-024' to 'TC-RQR-024';
@@ -479,8 +479,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-025";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
         }
         dependency 'REQ-RQR-025:Parent:REQ-RDR-009' from 'REQ-RQR-025' to 'REQ-RDR-009';
         dependency 'REQ-RQR-025:Verified by:TC-RQR-025' from 'REQ-RQR-025' to 'TC-RQR-025';
@@ -497,8 +497,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-026, TC-RQR-031";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
         }
         dependency 'REQ-RQR-026:Parent:REQ-RDR-009' from 'REQ-RQR-026' to 'REQ-RDR-009';
         dependency 'REQ-RQR-026:Verified by:TC-RQR-026' from 'REQ-RQR-026' to 'TC-RQR-026';
@@ -516,8 +516,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-027";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-3), 2026-11-19";
         }
         dependency 'REQ-RQR-027:Parent:REQ-RDR-009' from 'REQ-RQR-027' to 'REQ-RDR-009';
         dependency 'REQ-RQR-027:Verified by:TC-RQR-027' from 'REQ-RQR-027' to 'TC-RQR-027';
@@ -534,8 +534,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-028";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-07 (amendments verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-07 (amendments verification F-4), 2026-11-19";
         }
         dependency 'REQ-RQR-028:Parent:REQ-RDR-009' from 'REQ-RQR-028' to 'REQ-RDR-009';
         dependency 'REQ-RQR-028:Verified by:TC-RQR-028' from 'REQ-RQR-028' to 'TC-RQR-028';
@@ -552,8 +552,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-029";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-11";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone)";
         }
         dependency 'REQ-RQR-029:Parent:REQ-RDR-009' from 'REQ-RQR-029' to 'REQ-RDR-009';
         dependency 'REQ-RQR-029:Verified by:TC-RQR-029' from 'REQ-RQR-029' to 'TC-RQR-029';

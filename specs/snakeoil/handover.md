@@ -1,5 +1,11 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-12, after A-26 part 11 and the approval reset)
+
+- **State.** Branch `goal/mvp`, nothing pushed, no CI. A-26/A-27 verified again (`verification-report-a26-a27.md`, Verified with findings). V-3 and V-1 fixed (`56786e1`); 984 fast checks pass, the large run was last run before that fix.
+- **Approvals.** maldun's batch approval of 2026-12-11 (`fec493f`) had set more than intended. On maldun's request the 77 older requirements (49 in N-2.1, 28 in N-2.2) and the Status of `requirements.md` are back to Draft; the 24 of A-24 to A-27 stay Approved. This replaces the "Draft items are signed" statement below. `requirement-approve-drafts` on those two files would approve the 77 again.
+- **Open.** V-2 (`TR-A24-001` to `003` are Draft, no review-log entries), V-4 to V-9, `ruff format` of three protected test files (keeps stage 0 red), then the commit phase.
+
 ## Start here (2026-12-11, after A-26 part 10)
 
 **State.** Branch `goal/mvp`, nothing pushed, no CI. HEAD `ffe0872` (code and docs of part 10 in `96346a6`). A-27 test requirements are installed (`911032a`); `trace_check` 0 errors, 32 warnings (older REQ-SYN markers only); `@pytest.mark.req` markers for REQ-SRD-120 to 125 and REQ-RQR-035 are in. F-A1 (low part, `V(Lamp, Lamp)`) and F-A8 (5, `docs/deviations.md`) are fixed, log entry "A-26, part 10". Evidence (agent's own runs, not verification): 960 fast pass; ruff and strict mypy on `src` and `tools` clean; the full large run (50) passed again at `fec493f` (3 min 26 s, 2026-12-11), after part 10.
