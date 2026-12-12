@@ -2,19 +2,21 @@
 
 ## Start here (2026-12-12, after the second A-26/A-27 verification)
 
-**State.** Branch `goal/mvp`, nothing pushed, no CI, working tree clean apart from this file. HEAD `a4e1674`.
+**State.** Branch `goal/mvp`, nothing pushed, no CI, working tree clean apart from this file. HEAD `4f6a468`.
 
 **Done in this session**
 - A-26 and A-27 verified again by a session that had not written the fixes: `verification-report-a26-a27.md` (verified `fcbbf31`, verdict proposal *Verified with findings*, no blocker, V-1 to V-9). The verdict is maldun's and is not given yet (`98026bd`).
-- V-3 (a second error for a repeated part base used as a subject) and V-1 (weak checks) fixed test first (`56786e1`, log "A-26, part 11", `tests/unit/test_lost_constructs_f10.py`). 984 fast checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, `model_sync --check` clean. The large run (50) passed at `fcbbf31`, **not repeated after `56786e1`**. The fix is not verified by a fresh session.
+- V-3 (a second error for a repeated part base used as a subject) and V-1 (weak checks) fixed test first (`56786e1`, log "A-26, part 11", `tests/unit/test_lost_constructs_f10.py`).
+- V-4 to V-7 fixed test first (`4f6a468`, log "A-26, part 12", `tests/unit/test_lost_constructs_f11.py`). After it (own runs): 998 fast and 50 large checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 23 examples and ports translate, `test_doc_check` 10 older errors. Parts 11 and 12 are not verified by a fresh session.
 - Approvals: the batch approval `fec493f` had set more than intended. The 77 older requirements (49 in N-2.1, 28 in N-2.2) and the Status of `requirements.md` are Draft again (`8b179dc`); the 24 of A-24 to A-27 stay Approved. maldun then signed `TR-A24-001` to `003` and `TR-A25-001`, `002` (`a4e1674`). This replaces the "Draft items are signed" statement below.
 - One claim of the report is wrong: under V-3 it says `v = V()` gives a second error. A valid part class gives the same error, so that is no finding.
 
 **Next**
 1. **Owner (maldun):** give the verdict on the report; decide whether the review log gets entries for the A-24 to A-27 items (the rest of V-2); tags for A-26 and A-27 if wanted.
-2. **Agent, test first:** V-4 (a class inside a function still errors, against the Rationale of REQ-SRD-120), V-5 (messages for positional-only guards and constraints; REQ-RQR-035 does not state the parameter list rules; a lambda default is dropped), V-6 (12 `test_doc_check` errors in `f8`), V-7 (`no_skips.py --junitxml path` as two arguments), and the line check of TC-SRD-126.
-3. **Stage 0:** `ruff format` fails on three protected slice 8 test files, so `merge_gate.py` cannot pass. Stage reformatted copies with an install script for maldun.
-4. **Then:** repeat the large run, verify part 11 and the later fixes with a fresh session, commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
+2. **Owner (maldun):** the new Text proposed for `REQ-RQR-035` (parameter list rules of a constraint, log "A-26, part 12"; the Text is Approved and not edited).
+3. **Agent:** the `trigger=` lambda of a transition drops a default, `*a` and keyword-only parameters without a message (`lambda g=1: True` is accepted); not one of the findings. TC-SRD-126 still asserts no line.
+4. **Stage 0:** `ruff format` fails on three protected slice 8 test files, so `merge_gate.py` cannot pass. Stage reformatted copies with an install script for maldun.
+5. **Then:** verify parts 11 and 12 with a fresh session, commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
 
 **Careful**
 - `requirement-approve-drafts` approves every Draft item of a file: in the two N-2 files that is the 77 again; in `test-requirements.md` the 25 Draft items `TR-SL5-004` to `TR-SL9-005`. Sign single items with `C-c r S`.
