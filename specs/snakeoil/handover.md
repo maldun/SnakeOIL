@@ -1,12 +1,28 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-12, after A-26 part 11 and the approval reset)
+## Start here (2026-12-12, after the second A-26/A-27 verification)
 
-- **State.** Branch `goal/mvp`, nothing pushed, no CI. A-26/A-27 verified again (`verification-report-a26-a27.md`, Verified with findings). V-3 and V-1 fixed (`56786e1`); 984 fast checks pass, the large run was last run before that fix.
-- **Approvals.** maldun's batch approval of 2026-12-11 (`fec493f`) had set more than intended. On maldun's request the 77 older requirements (49 in N-2.1, 28 in N-2.2) and the Status of `requirements.md` are back to Draft; the 24 of A-24 to A-27 stay Approved. This replaces the "Draft items are signed" statement below. `requirement-approve-drafts` on those two files would approve the 77 again.
-- **Open.** V-2 (`TR-A24-001` to `003` are Draft, no review-log entries), V-4 to V-9, `ruff format` of three protected test files (keeps stage 0 red), then the commit phase.
+**State.** Branch `goal/mvp`, nothing pushed, no CI, working tree clean apart from this file. HEAD `a4e1674`.
 
-## Start here (2026-12-11, after A-26 part 10)
+**Done in this session**
+- A-26 and A-27 verified again by a session that had not written the fixes: `verification-report-a26-a27.md` (verified `fcbbf31`, verdict proposal *Verified with findings*, no blocker, V-1 to V-9). The verdict is maldun's and is not given yet (`98026bd`).
+- V-3 (a second error for a repeated part base used as a subject) and V-1 (weak checks) fixed test first (`56786e1`, log "A-26, part 11", `tests/unit/test_lost_constructs_f10.py`). 984 fast checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, `model_sync --check` clean. The large run (50) passed at `fcbbf31`, **not repeated after `56786e1`**. The fix is not verified by a fresh session.
+- Approvals: the batch approval `fec493f` had set more than intended. The 77 older requirements (49 in N-2.1, 28 in N-2.2) and the Status of `requirements.md` are Draft again (`8b179dc`); the 24 of A-24 to A-27 stay Approved. maldun then signed `TR-A24-001` to `003` and `TR-A25-001`, `002` (`a4e1674`). This replaces the "Draft items are signed" statement below.
+- One claim of the report is wrong: under V-3 it says `v = V()` gives a second error. A valid part class gives the same error, so that is no finding.
+
+**Next**
+1. **Owner (maldun):** give the verdict on the report; decide whether the review log gets entries for the A-24 to A-27 items (the rest of V-2); tags for A-26 and A-27 if wanted.
+2. **Agent, test first:** V-4 (a class inside a function still errors, against the Rationale of REQ-SRD-120), V-5 (messages for positional-only guards and constraints; REQ-RQR-035 does not state the parameter list rules; a lambda default is dropped), V-6 (12 `test_doc_check` errors in `f8`), V-7 (`no_skips.py --junitxml path` as two arguments), and the line check of TC-SRD-126.
+3. **Stage 0:** `ruff format` fails on three protected slice 8 test files, so `merge_gate.py` cannot pass. Stage reformatted copies with an install script for maldun.
+4. **Then:** repeat the large run, verify part 11 and the later fixes with a fresh session, commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
+
+**Careful**
+- `requirement-approve-drafts` approves every Draft item of a file: in the two N-2 files that is the 77 again; in `test-requirements.md` the 25 Draft items `TR-SL5-004` to `TR-SL9-005`. Sign single items with `C-c r S`.
+- V-8, GL4, GL5, `tests/unit/test_runner_concurrency.py` in no stage: left open.
+
+**Rules that still hold:** as listed in the next section.
+
+## Earlier start (2026-12-11, after A-26 part 10; superseded)
 
 **State.** Branch `goal/mvp`, nothing pushed, no CI. HEAD `ffe0872` (code and docs of part 10 in `96346a6`). A-27 test requirements are installed (`911032a`); `trace_check` 0 errors, 32 warnings (older REQ-SYN markers only); `@pytest.mark.req` markers for REQ-SRD-120 to 125 and REQ-RQR-035 are in. F-A1 (low part, `V(Lamp, Lamp)`) and F-A8 (5, `docs/deviations.md`) are fixed, log entry "A-26, part 10". Evidence (agent's own runs, not verification): 960 fast pass; ruff and strict mypy on `src` and `tools` clean; the full large run (50) passed again at `fec493f` (3 min 26 s, 2026-12-11), after part 10.
 
