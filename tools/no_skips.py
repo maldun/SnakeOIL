@@ -16,9 +16,14 @@ from pathlib import Path
 
 def _junit_path(arguments: list[str], fallback: Path) -> tuple[Path, list[str]]:
     """The junit file of the caller if it gave one, else ours (added to the arguments)."""
-    for argument in arguments:
-        if argument.startswith("--junitxml="):
-            return Path(argument.split("=", 1)[1]), arguments
+    for index, argument in enumerate(arguments):
+        option, equals, value = argument.partition("=")
+        if option not in ("--junitxml", "--junit-xml"):
+            continue
+        if equals:
+            return Path(value), arguments
+        if index + 1 < len(arguments):
+            return Path(arguments[index + 1]), arguments
     return fallback, [*arguments, f"--junitxml={fallback}"]
 
 

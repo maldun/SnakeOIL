@@ -33,20 +33,31 @@ def _machine(action: str) -> str:
 
 @pytest.mark.req("REQ-SRD-120")
 def test_method_type_parameters_give_one_error() -> None:
-    errors = _errors(
-        HEADER.replace(
-            "level: attribute[int]\n",
-            "level: attribute[int]\n\n    @port\n    def p[T](self, x: int) -> int: ...\n",
-        )
+    """Example: `def p[T]` in a part is reported once."""
+    # Given a part with a generic port method
+    source = HEADER.replace(
+        "level: attribute[int]\n",
+        "level: attribute[int]\n\n    @port\n    def p[T](self, x: int) -> int: ...\n",
     )
+
+    # When it is read
+    errors = _errors(source)
+
+    # Then one error names the method
     assert len(errors) == 1
     assert "'p' has type parameters" in errors[0][1]
 
 
 @pytest.mark.req("REQ-SRD-120")
 def test_class_and_method_type_parameters_give_two_errors() -> None:
+    """Example: `class A[T]` with `def p[U]` gives one error for each."""
+    # Given a generic part with a generic method
     source = "from snakeoil import Part, port\n\n\nclass A[T](Part):\n    @port\n    def p[U](self) -> int: ...\n"
+
+    # When it is read
     errors = _errors(source)
+
+    # Then there are exactly the two errors
     assert sorted(m for _, m in errors if "has type parameters" in m) == [
         "unsupported: 'A' has type parameters, which are not read",
         "unsupported: 'p' has type parameters, which are not read",
@@ -55,27 +66,45 @@ def test_class_and_method_type_parameters_give_two_errors() -> None:
 
 
 def test_top_level_function_is_not_read_and_stays_silent() -> None:
-    """REQ-SRD-027: functions outside a class are not part of the model."""
-    assert _errors(HEADER + "def helper[T](x: T) -> T:\n    return x\n") == []
+    """Example: `def helper[T]` outside a class gives nothing (REQ-SRD-027)."""
+    # Given a generic function beside the model
+    source = HEADER + "def helper[T](x: T) -> T:\n    return x\n"
+
+    # When it is read
+    errors = _errors(source)
+
+    # Then there is no error
+    assert errors == []
 
 
 @pytest.mark.req("REQ-SRD-120")
 @pytest.mark.parametrize("base", ["Attribute", "PortDef", "float"])
 def test_repeated_base_gives_one_error(base: str) -> None:
+    """Example: `class V(float, float)` is reported once."""
+    # Given a class that names a base twice
     source = (
         f"from snakeoil import {base if base != 'float' else 'Part'}\n\n\n"
         f"class V({base}, {base}):\n    pass\n"
     )
+
+    # When it is read
     errors = _errors(source)
+
+    # Then one error says so
     assert len(errors) == 1
     assert "more than once" in errors[0][1]
 
 
 @pytest.mark.req("REQ-SRD-120")
 def test_repeated_part_base_of_a_class_with_a_subject_gives_one_error() -> None:
-    """F-A1 (low): `class V(Lamp, Lamp)` is reported once, not again as a member error."""
+    """Example: `class V(Lamp, Lamp)` is reported once, not again as a member error."""
+    # Given a requirement class that names a base twice
     source = HEADER + '@requirement(id="R")\nclass V(Lamp, Lamp):\n    subject = Lamp\n'
+
+    # When it is read
     errors = _errors(source)
+
+    # Then one error says so
     assert len(errors) == 1, errors
     assert "more than once" in errors[0][1]
 
@@ -93,8 +122,14 @@ def test_repeated_part_base_of_a_class_with_a_subject_gives_one_error() -> None:
 def test_entry_and_exit_action_annotations_are_checked(
     mark: str, signature: str, fragment: str
 ) -> None:
+    """Example: `def e(l: int) -> None` as an entry action is one error."""
+    # Given a state with a wrongly annotated action
     source = _machine(f"    @{mark}\n    @staticmethod\n    {signature}\n")
+
+    # When it is read
     errors = _errors(source)
+
+    # Then one error names the action
     assert len(errors) == 1, errors
     assert fragment in errors[0][1]
     assert "'e'" in errors[0][1]
@@ -109,6 +144,12 @@ def test_entry_and_exit_action_annotations_are_checked(
     ],
 )
 def test_plain_entry_action_forms_stay_accepted(signature: str) -> None:
-    assert (
-        _errors(_machine(f"    @on_entry\n    @staticmethod\n    {signature}\n")) == []
-    )
+    """Example: `def e(l)` without annotations is accepted."""
+    # Given a state with a plain entry action
+    source = _machine(f"    @on_entry\n    @staticmethod\n    {signature}\n")
+
+    # When it is read
+    errors = _errors(source)
+
+    # Then there is no error
+    assert errors == []

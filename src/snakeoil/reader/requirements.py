@@ -318,17 +318,9 @@ class _Reader:
         self, function: ast.FunctionDef, subject: PartDef
     ) -> tuple[str, Expr, bool]:
         arguments = function.args
-        if (
-            len(arguments.args) != 1
-            or arguments.vararg
-            or arguments.kwarg
-            or arguments.kwonlyargs
-        ):
-            raise _unsupported(function, "constraint: exactly one parameter is needed")
+        self.parameter_list(function, arguments)
         argument = arguments.args[0]
         annotation = argument.annotation
-        if arguments.defaults or arguments.posonlyargs:
-            raise _unsupported(function, "constraint: a parameter with a default")
         returns = function.returns
         if returns is not None and not (
             isinstance(returns, ast.Name) and returns.id == "bool"
@@ -359,15 +351,27 @@ class _Reader:
             )
         return self.expression(body[0].value, argument.arg, subject)
 
-    def lambda_(self, lam: ast.Lambda, subject: PartDef) -> tuple[str, Expr, bool]:
-        arguments = lam.args
+    @staticmethod
+    def parameter_list(node: ast.AST, arguments: ast.arguments) -> None:
+        """A constraint takes the subject as one plain parameter without a default."""
         if (
-            len(arguments.args) != 1
+            len(arguments.posonlyargs) + len(arguments.args) != 1
             or arguments.vararg
             or arguments.kwarg
             or arguments.kwonlyargs
         ):
-            raise _unsupported(lam, "constraint: exactly one parameter is needed")
+            raise _unsupported(node, "constraint: exactly one parameter is needed")
+        if arguments.posonlyargs:
+            message = (
+                "constraint: the subject must be a plain parameter, not positional-only"
+            )
+            raise _unsupported(node, message)
+        if arguments.defaults:
+            raise _unsupported(node, "constraint: a parameter with a default")
+
+    def lambda_(self, lam: ast.Lambda, subject: PartDef) -> tuple[str, Expr, bool]:
+        arguments = lam.args
+        self.parameter_list(lam, arguments)
         return self.expression(lam.body, arguments.args[0].arg, subject)
 
     def expression(

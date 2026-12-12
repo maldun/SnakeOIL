@@ -104,7 +104,7 @@ def test_positional_only_guard_parameter_is_an_error() -> None:
     assert errors == [
         (
             _line_of(source, "def go("),
-            "transition 'go': exactly one parameter (the subject) is needed (go)",
+            "transition 'go': the guard must take the subject as a plain parameter, not positional-only (go)",
         )
     ]
 

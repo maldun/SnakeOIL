@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 TOOL = Path(__file__).resolve().parents[2] / "tools" / "no_skips.py"
 
 
@@ -135,3 +137,30 @@ def test_a_skip_beside_a_collection_error_keeps_the_exit_code(tmp_path: Path) ->
 
     # Then the exit code of pytest is kept
     assert result.returncode == 2
+
+
+@pytest.mark.parametrize(
+    "option",
+    [["--junitxml", "{}"], ["--junit-xml={}"], ["--junit-xml", "{}"]],
+    ids=["two arguments", "dashed", "dashed two arguments"],
+)
+def test_every_spelling_of_the_caller_junit_file_is_kept(
+    tmp_path: Path, option: list[str]
+) -> None:
+    """Example: `--junitxml mine.xml` is written, not replaced by the wrapper's own file."""
+    # Given a passing check and a caller that asks for its own junit file
+    (tmp_path / "test_x.py").write_text("def test_a():\n    pass\n")
+    mine = tmp_path / "mine.xml"
+    arguments = [part.format(mine) for part in option]
+
+    # When the wrapper runs it
+    result = subprocess.run(
+        [sys.executable, str(TOOL), str(tmp_path / "test_x.py"), "-q", *arguments],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    # Then the file exists and the run is green
+    assert result.returncode == 0
+    assert mine.exists()

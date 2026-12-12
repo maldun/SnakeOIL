@@ -433,13 +433,19 @@ class StateReader:
     def guard(self, function: ast.FunctionDef, subject: PartDef) -> Expr:
         arguments = function.args
         if (
-            len(arguments.args) != 1
+            len(arguments.posonlyargs) + len(arguments.args) != 1
             or arguments.vararg
             or arguments.kwarg
             or arguments.kwonlyargs
         ):
             raise _Stop(
                 function, function.name, "exactly one parameter (the subject) is needed"
+            )
+        if arguments.posonlyargs:
+            raise _Stop(
+                function,
+                function.name,
+                "the guard must take the subject as a plain parameter, not positional-only",
             )
         body = [s for s in function.body if not _is_docstring(s)]
         if (
@@ -461,7 +467,7 @@ class StateReader:
     ) -> None:
         """A guard has no default, takes the subject and returns bool (or no annotation)."""
         arguments = function.args
-        if arguments.defaults or arguments.posonlyargs:
+        if arguments.defaults:
             raise _Stop(
                 function, function.name, f"the {what} parameter has a default value"
             )

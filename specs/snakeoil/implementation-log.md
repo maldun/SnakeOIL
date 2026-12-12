@@ -502,3 +502,13 @@ Approved by: maldun, 2026-11-2
 - V-1: exact problems (count, line, name) for TC-SRD-127 to 129 and TC-RQR-037, one `req` marker per case; further cases for the signature rules of actions, guards and constraint methods; `no_skips.py` keeps exit code 2 beside a skip. The six markers on the `assert errors` test of `test_lost_constructs_f3.py` are removed, and the loose assertion in `f9` is exact. These checks were green at once; each of 14 mutants (the 12 survivors and the two halves of the V-3 fix) now makes the suite fail.
 - Not done: the wording findings V-4, V-5; V-6, V-7.
 - Result (own run, not verification): 984 fast passed, ruff and strict mypy on `src` and `tools` clean; large run not repeated.
+
+## A-26, part 12 (2026-12-12): findings V-4 to V-7 of `verification-report-a26-a27.md`
+- Test first (`tests/unit/test_lost_constructs_f11.py` and `test_no_skips.py`, 13 cases red before).
+- V-4: `type_parameters` no longer looks inside functions and methods, as the Rationale of REQ-SRD-120 says; a class under a top-level `if` is still reported.
+- V-5: a positional-only subject of a guard or constraint has its own message; a parameter beside a positional-only one says that exactly one is needed; `constraint = lambda lamp=1: ...` is an error now (the default was dropped), and so is `lambda a, /, lamp`. The older assertion in `test_lost_constructs_f9.py` follows the new guard message.
+- V-6: docstrings and Given/When/Then in `test_lost_constructs_f8.py`; `test_doc_check.py` has 10 errors again, none in the new files.
+- V-7: `tools/no_skips.py` keeps the caller's junit file for `--junitxml` and `--junit-xml`, with `=` or as two arguments.
+- Not done, wording for maldun (the Text is Approved, so not edited). Proposed Text of REQ-RQR-035: "If the constraint of a requirement class (a `def constraint` or a lambda) does not take exactly one plain parameter without a default, or a `def constraint` annotates it with other than the subject or has a return annotation other than `bool`, then the RequirementReader shall report an error naming the method or lambda."
+- Seen, not fixed: the `trigger=` lambda of a transition drops a default, `*a` and keyword-only parameters without a message.
+- Result (own run, not verification): 998 fast and 50 large checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 13 examples and 10 ports translate.

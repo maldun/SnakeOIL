@@ -128,9 +128,16 @@ class _Reader:
     def type_parameters(self, tree: ast.Module) -> None:
         """Type parameters of a class or of a method of a class are never read: an error.
 
-        Functions outside a class are not part of the model (REQ-SRD-027).
+        Functions outside a class are not part of the model, nor is anything inside a
+        function (REQ-SRD-027).
         """
-        for node in ast.walk(tree):
+        functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+        pending: list[ast.AST] = [tree]
+        while pending:
+            node = pending.pop(0)
+            pending.extend(
+                c for c in ast.iter_child_nodes(node) if not isinstance(c, functions)
+            )
             if not isinstance(node, ast.ClassDef):
                 continue
             methods = [
