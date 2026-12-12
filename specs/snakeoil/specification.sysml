@@ -4200,7 +4200,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A24-001:Applies to:TC-SRD-114' from 'TR-A24-001' to 'TC-SRD-114';
         dependency 'TR-A24-001:Applies to:TC-SRD-115' from 'TR-A24-001' to 'TC-SRD-115';
@@ -4237,7 +4237,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A check that only finds one expected problem would pass with a second, misleading one.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A24-002:Applies to:TC-SRD-114' from 'TR-A24-002' to 'TC-SRD-114';
         dependency 'TR-A24-002:Applies to:TC-SRD-115' from 'TR-A24-002' to 'TC-SRD-115';
@@ -4274,7 +4274,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Verification of G-MVP (second), G-2: no stage ran them, so the evidence for the OMG examples came only from runs by hand.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A24-003:Applies to:TC-REF-004' from 'TR-A24-003' to 'TC-REF-004';
         dependency 'TR-A24-003:Applies to:TC-REF-010' from 'TR-A24-003' to 'TC-REF-010';
@@ -4290,7 +4290,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A25-001:Applies to:TC-SRD-124' from 'TR-A25-001' to 'TC-SRD-124';
         dependency 'TR-A25-001:Requirement:REQ-SRD-119' from 'TR-A25-001' to 'REQ-SRD-119';
@@ -4305,7 +4305,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A comparison alone would pass if both forms were read wrongly.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-A25-002:Applies to:TC-SRD-124' from 'TR-A25-002' to 'TC-SRD-124';

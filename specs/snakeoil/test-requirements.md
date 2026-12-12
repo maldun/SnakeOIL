@@ -727,7 +727,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A24-002 – A-24 known answers
 - Applies to: TC-SRD-114, TC-SRD-115, TC-SRD-116, TC-SRD-117, TC-SRD-118, TC-SRD-119, TC-SRD-120, TC-SRD-121, TC-SRD-122, TC-SRD-123, TC-RQR-032, TC-RQR-033, TC-RQR-034, TC-RQR-035, TC-RQR-036, TC-RQR-037, TC-SRD-125, TC-SRD-126, TC-SRD-127, TC-SRD-128, TC-SRD-129, TC-SRD-130, TC-TRN-011
@@ -738,7 +738,7 @@
 - Rationale: A check that only finds one expected problem would pass with a second, misleading one.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A24-003 – Large acceptance checks in the stages
 - Applies to: TC-REF-004, TC-REF-010
@@ -749,7 +749,7 @@
 - Rationale: Verification of G-MVP (second), G-2: no stage ran them, so the evidence for the OMG examples came only from runs by hand.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A25-001 – A-25 isolation
 - Applies to: TC-SRD-124
@@ -760,7 +760,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A25-002 – A-25 known answers
 - Applies to: TC-SRD-124
@@ -771,4 +771,4 @@
 - Rationale: A comparison alone would pass if both forms were read wrongly.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
