@@ -496,3 +496,9 @@ Approved by: maldun, 2026-11-2
 - F-A1 (low), test first (`test_repeated_part_base_of_a_class_with_a_subject_gives_one_error`, red before): `classify` in `reader/structure.py` returns "bad" right after "names a base class more than once", so `V(Lamp, Lamp)` no longer gets a second member error; the now unreachable check in `classify_other` is removed.
 - F-A8 (5): `docs/deviations.md` has a section "Python forms that are errors" for REQ-SRD-120 to 125, REQ-RQR-034, REQ-RQR-035.
 - Result (own run, not verification): 960 fast passed, ruff and strict mypy clean. The large run was not repeated (only `classify` changed).
+
+## A-26, part 11 (2026-12-12): findings V-3 and V-1 of `verification-report-a26-a27.md`
+- V-3, test first (`tests/unit/test_lost_constructs_f10.py`, the repeated-base case red before): since part 10 `classify` dropped every class with a repeated base, so a part class used as a requirement subject was also reported as an undefined type. Now only a requirement class and a class that is no part class are dropped; a part class is still read (`reader/structure.py`).
+- V-1: exact problems (count, line, name) for TC-SRD-127 to 129 and TC-RQR-037, one `req` marker per case; further cases for the signature rules of actions, guards and constraint methods; `no_skips.py` keeps exit code 2 beside a skip. The six markers on the `assert errors` test of `test_lost_constructs_f3.py` are removed, and the loose assertion in `f9` is exact. These checks were green at once; each of 14 mutants (the 12 survivors and the two halves of the V-3 fix) now makes the suite fail.
+- Not done: the wording findings V-4, V-5; V-6, V-7.
+- Result (own run, not verification): 984 fast passed, ruff and strict mypy on `src` and `tools` clean; large run not repeated.

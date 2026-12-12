@@ -95,12 +95,6 @@ BAD = {
 }
 
 
-@pytest.mark.req("REQ-SRD-120")
-@pytest.mark.req("REQ-SRD-122")
-@pytest.mark.req("REQ-SRD-123")
-@pytest.mark.req("REQ-SRD-124")
-@pytest.mark.req("REQ-SRD-125")
-@pytest.mark.req("REQ-RQR-035")
 @pytest.mark.parametrize("body", list(BAD.values()), ids=list(BAD))
 def test_f3_a_construct_that_was_dropped_is_an_error(body: str) -> None:
     """Example: `class A[T](Part)` is an error, not a silent loss of `[T]`."""

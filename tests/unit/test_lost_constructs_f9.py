@@ -101,9 +101,12 @@ def test_positional_only_guard_parameter_is_an_error() -> None:
     errors = _errors(source)
 
     # Then one error at the line of the def, naming `go`
-    assert len(errors) == 1
-    assert errors[0][0] == _line_of(source, "def go(")
-    assert "'go'" in errors[0][1] or "go" in errors[0][1]
+    assert errors == [
+        (
+            _line_of(source, "def go("),
+            "transition 'go': exactly one parameter (the subject) is needed (go)",
+        )
+    ]
 
 
 def test_async_method_with_type_parameters_gives_the_type_parameter_error() -> None:

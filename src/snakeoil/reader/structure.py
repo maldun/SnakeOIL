@@ -368,7 +368,11 @@ class _Reader:
         if len(set(names)) != len(names):
             message = f"'{node.name}' names a base class more than once"
             self.problem(node, node.name, message)
-            return "bad"
+            if node.name not in part_names or any(
+                _is_requirement_decorator(d) for d in node.decorator_list
+            ):
+                return "bad"
+            return "part"  # still read, so a use of it is no second error
         if len(names) != len(node.bases):
             self.problem(
                 node,

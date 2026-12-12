@@ -121,3 +121,17 @@ def test_no_collected_check_keeps_exit_code_five(tmp_path: Path) -> None:
 
     # Then the exit code is 5
     assert result.returncode == 5
+
+
+def test_a_skip_beside_a_collection_error_keeps_the_exit_code(tmp_path: Path) -> None:
+    """Example: pytest's exit code 2 is not turned into 1 because something was skipped."""
+    # Given a module skipped as a whole and a file that does not import
+    (tmp_path / "test_skipped.py").write_text(
+        "import pytest\n\npytest.skip('no engine', allow_module_level=True)\n"
+    )
+
+    # When the wrapper runs both
+    result = _run(tmp_path, "def test_a(:\n")
+
+    # Then the exit code of pytest is kept
+    assert result.returncode == 2
