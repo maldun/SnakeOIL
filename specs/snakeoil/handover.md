@@ -1,6 +1,18 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-13, after a computer crash and A-26 part 13)
+## Start here (2026-12-13, after the third verification of G-MVP)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. H-1 (output in the locale's encoding) is fixed (`3e63680`, not verified by a second session).
+
+**Next, owner (maldun)**
+1. H-2: the stages `unit` and `unit-pilot` are installed (maldun, `staging/unit-stage/`; all 10 stages pass locally). `tests/unit` itself is still not a protected path: a deny rule in `.claude/settings.json` is yours to decide.
+2. B-1: one retroactive approval record for the changed protected checks, or revert. B-2: a SysML-literate review of the OMG ports (OC-1).
+3. H-3, H-4: goal records (CORPUS agreement, GL5) and approvals. Verdicts on the A-24 to A-27 reports.
+4. Proposed requirement texts: output encoding (log "H-1"), trigger rule (log part 13), `REQ-RQR-035` (log part 12).
+
+**Next, agent** (test first): M-1 (a `@port` parameter default and a port member value are dropped silently), M-2 (huge integer default: exit 0, pilot rejects), `trigger=None` (L finding), then the release documents (M-6, M-7; `handover-commit-phase.md`).
+
+## Earlier start (2026-12-13, after a computer crash and A-26 part 13; superseded)
 
 **State.** Branch `goal/mvp`, nothing pushed, no CI. The crash lost nothing: the last session had ended at `b62fae7` with a clean tree. Part 13 is committed (`dad0a61`), and so is the `ruff format` layout of the three slice 8 test files (installed by maldun): `ruff format --check src tools tests` passes.
 
