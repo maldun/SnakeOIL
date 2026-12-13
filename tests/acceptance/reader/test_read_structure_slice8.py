@@ -120,9 +120,7 @@ def test_tc_srd_074_an_unknown_module_alias_is_an_error() -> None:
     Example: `x: attribute[unknown.Mass]`.
     """
     # Given a member that uses a module alias nobody imported
-    _, diagnostics, source = read(
-        "class Axle(Part):\n    x: attribute[unknown.Mass]\n"
-    )
+    _, diagnostics, source = read("class Axle(Part):\n    x: attribute[unknown.Mass]\n")
 
     # When it is read
     # Then one error names unknown at the line of the member
@@ -210,9 +208,7 @@ def test_tc_srd_078_aliases_are_read() -> None:
     """
     # Given a part and two aliases
     model, diagnostics, source = read(
-        "class Automobile(Part): ...\n\n\n"
-        "Car = Automobile\n"
-        "Torque = isq.TorqueValue\n"
+        "class Automobile(Part): ...\n\n\nCar = Automobile\nTorque = isq.TorqueValue\n"
     )
 
     # When it is read
@@ -288,10 +284,7 @@ def test_tc_srd_081_documentation_keeps_its_lines() -> None:
     Example: `First line.`, an empty line, `Second.`.
     """
     # Given a docstring of three lines inside an indented class body
-    model, _, _ = read(
-        "class A(Part):\n"
-        '    """First line.\n\n    Second.\n    """\n'
-    )
+    model, _, _ = read('class A(Part):\n    """First line.\n\n    Second.\n    """\n')
 
     # When it is read
     # Then the three lines are there without the indentation

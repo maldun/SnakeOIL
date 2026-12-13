@@ -98,7 +98,9 @@ def test_tc_swr_050_marked_definitions_have_a_visibility_keyword() -> None:
         ],
         attribute_types=[AttributeType("Status", 3, visibility="public")],
         port_defs=[
-            PortDefinition("Link", [PortDecl("x", "in", "int", 5)], 4, visibility="private")
+            PortDefinition(
+                "Link", [PortDecl("x", "in", "int", 5)], 4, visibility="private"
+            )
         ],
     )
 

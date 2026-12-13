@@ -21,9 +21,7 @@ pytestmark = [
 
 @pytest.mark.req("REQ-WRT-010")
 @pytest.mark.req("REQ-REF-008")
-@pytest.mark.parametrize(
-    "name", ["packages", "comments", "documentation"]
-)
+@pytest.mark.parametrize("name", ["packages", "comments", "documentation"])
 def test_smoke_trn_006_translated_package_examples_are_accepted_by_the_real_pilot(
     name: str, tmp_path: Path
 ) -> None:
