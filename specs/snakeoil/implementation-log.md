@@ -525,3 +525,8 @@ Approved by: maldun, 2026-11-2
 - Now the output file and standard output are UTF-8 (`translate.py`, `__main__.py`). The text is encoded before the file is opened, so text that cannot be encoded (a lone surrogate from a `\ud800` escape in a docstring) gives a message, exit code 2 and leaves the file.
 - No requirement states the encoding. Proposed Text: "The SnakeOILSystem shall write the SysML text in UTF-8, independently of the locale."
 - Like all of `tests/unit`, the new checks run in no stage (H-2).
+
+## M-1 of `verification-report-g-mvp-3.md` (2026-12-13): port defaults and values
+- Test first (`tests/unit/test_lost_port_values.py`, 9 cases red before): a default of a parameter of a `@port` method, and the value of a member annotated with a port definition or `Conjugate[P]`, were dropped without a message. Each is an error now (`reader/structure.py`); the port is still read, so a `connect` to it gives no second error.
+- Not done: statements in the body of a `@port` method are still not read, and no requirement says so (also named in M-1).
+- No requirement states the two new errors (REQ-SRD-120 covers only `Port[...]` values). Proposed Text: "If a member typed by a port definition has a value, or a parameter of a port method has a default, then the StructureReader shall report an error naming the member or parameter."

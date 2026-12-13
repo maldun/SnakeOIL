@@ -782,6 +782,7 @@ class _Reader:
         ):
             return self.subscripted(statement, name, annotation.value.id, annotation)
         if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
+            self.no_value(statement, name)
             return PortUsage(name, annotation.id, False, statement.lineno)
         type_name = self.type_name(annotation, name)
         if type_name is None:
@@ -889,8 +890,7 @@ class _Reader:
         if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
             direction = _type_name(inner.elts[0])
             port_type = self.type_name(inner.elts[1], name)
-            if statement.value is not None:
-                self.problem(statement, name, f"unsupported default value of '{name}'")
+            self.no_value(statement, name)
             if direction not in ("In", "Out"):
                 self.problem(
                     statement, name, f"unsupported port direction for '{name}'"
@@ -900,6 +900,11 @@ class _Reader:
             return None
         self.problem(statement, name, f"unsupported annotation for '{name}'")
         return None
+
+    def no_value(self, statement: ast.AnnAssign, name: str) -> None:
+        """A port has no value: report one instead of dropping it."""
+        if statement.value is not None:
+            self.problem(statement, name, f"unsupported default value of '{name}'")
 
     def attribute_type(self, inner: ast.expr, name: str) -> str | None:
         """The type in `attribute[T]`: a scalar, unit type or attribute definition, no part."""
@@ -963,6 +968,7 @@ class _Reader:
         self, statement: ast.AnnAssign, name: str, inner: ast.expr
     ) -> PortUsage | None:
         if isinstance(inner, ast.Name) and inner.id in self.port_defs:
+            self.no_value(statement, name)
             return PortUsage(name, inner.id, True, statement.lineno)
         if isinstance(inner, ast.Name) and inner.id in self.known:
             message = f"Conjugate needs a port definition, '{inner.id}' is none"
@@ -999,6 +1005,10 @@ class _Reader:
             message = f"unsupported parameters of the port '{function.name}': only self and annotated parameters"
             self.problem(function, function.name, message)
             return None
+        # the defaults belong to the last parameters; a port writes none of them
+        for argument in arguments.args[len(arguments.args) - len(arguments.defaults) :]:
+            message = f"unsupported default value of '{argument.arg}' of the port '{function.name}'"
+            self.problem(function, argument.arg, message)
         inputs: list[tuple[str, str]] = []
         for argument in function.args.args[1:]:  # the first parameter is self
             if argument.annotation is None:
