@@ -13,11 +13,23 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 - Actions: definitions, usages, parameters, succession flows, performs.
 - State machines with entry and exit actions and guarded transitions.
 - Specialization, abstract definitions, multiplicity, references, subsetting, redefinition.
-- Library imports, public imports, aliases, comments, documentation from docstrings, visibility.
+- Library imports, public imports, aliases, comments, documentation from docstrings, visibility. The class marks are also read as `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage`.
 - Requirement derivation: derivation definitions, part usages, `satisfy`, derivation connections.
 - Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
 
+- The SysML text is written in UTF-8, to a file and to standard output, whatever the locale.
+
+### Errors instead of silent loss
+A construct that the model has no place for is an error at its line, not left out of the output:
+- classes without a base class, unknown decorators, class keywords, extra members of requirements, machines and states, methods without their mark;
+- type parameters, a base class named twice, assignment targets that are not plain names;
+- repeated or wrongly annotated `initial` and `subject`, arguments of `@on_entry` and `@on_exit`, extra arguments of `@requirement`;
+- signatures of guards, constraints, actions and `trigger=` lambdas with defaults, extra parameters or other annotations;
+- defaults of port method parameters and values of port members;
+- integers the pilot cannot read (beyond -2147483647 to 2147483647).
+
 ### Known limits
 - Not covered: actions with bodies, `do`, accept triggers, composite and parallel states, formal checks.
-- Not yet an error (A-26 closed the rest): `@private @private` repeats lose nothing silently; the action check of TC-SRD-115 still exempts the action in its protected code.
+- Accepted with at most a pilot warning: a requirement id equal to a part definition name, the same method name for an entry and an exit action, a wrongly typed default, a non-boolean constraint, a guard that returns a string.
+- Statements in the body of a `@port` method are not read. A repeated mark (`@private @private`) is read once, without a message.
 - Where the dialect differs from the OMG forms: `docs/deviations.md`.

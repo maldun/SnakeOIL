@@ -1,9 +1,21 @@
-# Current-state deployment: SnakeOIL (slices 1 to 9, A-24 to A-26)
+# Current-state deployment: SnakeOIL (goal G-MVP)
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **State:** branch `goal/mvp`, slices 1 to 9 implemented (T-01 to T-51) and amendments A-01 to A-27 (A-24 and A-25 approved by maldun; A-26 and A-27 proposed, not approved; A-26 verified with findings in `verification-report-a26.md`, F-A1 to F-A6 fixed after it; F-1 of the earlier report closed by maldun's install on 2026-12-11) ; slices 1 to 4 verified independently, slice 5 verified with findings (`verification-report-slice5.md`, verified commit 6697b96; F-1 to F-5 fixed after it, F-6 and F-8 open for the owner); slice 6 (Snake, states) verified with findings (`verification-report-slice6.md`, F-1 to F-3, F-5, F-7 fixed); slice 7 (structure forms) verified with findings (`verification-report-slice7.md`, F-1 to F-6, F-9, F-11 closed); slice 8 (package forms, T-39 to T-41, amendments A-18 and A-19) implemented 2026-11-29 and verified with findings (`verification-report-slice8.md`, verified commit 4869586; F-1 to F-4, F-6, F-7, F-9, F-10 fixed by A-20 and T-42 on 2026-11-30, F-8 is maldun's). Slices 1 to 9 = T-01 to T-48, amendments A-01 to A-21 (slice 9 implemented and verified with findings 2026-12-01, `verification-report-slice9.md`, F-1 to F-6 fixed by `tests/unit/test_verification_findings_slice9.py`)
-- **Date:** 2026-12-11 (A-26 fixes and A-27 proposal; 959 fast and 50 large checks pass locally, agent's own runs; 50 large pass at `911032a`, 4 min 44 s)
+- **Commit:** `0750c55` on `goal/mvp`, 2026-12-13 16:44. Not merged into `main`, not pushed.
+- **Stages passed on it** (local run, no CI): all 10 of `stages.yaml`, the pilot steps included: unit 334, acceptance 677, integration 21, large 18 + 13 + 18 + 1.
+- **Real run on it:** `examples/thermostat.pyio` translates (two prose warnings, exit code 0) and the real pilot says ACCEPTED.
+- **Built:** slices 1 to 9 (T-01 to T-51), amendments A-01 to A-27, and the fixes of A-26 parts 8 to 13 and of the third verification (H-1, H-2, M-1, M-2, `trigger=None`).
+- **How to reach it:** check out the commit and follow "Try it"; there is no server and no artifact.
+- **Verification:** `verification-report-g-mvp-3.md` (verified `856526a`) proposes **Not verified**; the verdict is maldun's and is not given. The fixes after it are not verified by a second session. History of the slice reports: `handover.md`.
+
+## Known gaps (from `verification-report-g-mvp-3.md`)
+- Open blockers, both for a person: protected checks changed without an approval record (B-1); no SysML-literate review of the OMG ports (B-2).
+- Goal records are incomplete (`goal_check` errors, CORPUS not agreed) and many requirements are still `Draft`.
+- No CI, so `merge_gate.py` cannot pass.
+- The translator exits 0 and writes a file for: a requirement id equal to a part definition name, the same method name for an entry and an exit action, a wrongly typed default, a non-boolean constraint (the pilot only warns), a guard that returns a string (no warning at all).
+- Statements in the body of a `@port` method are not read.
+- `architecture.sysml` does not mirror the node tree; the code rules of the updated workflow are not met.
 
 ## Try it
 ```bash
@@ -21,6 +33,8 @@ Write your own model like `examples/thermostat.pyio`: parts (`class X(Part)`), a
 - Covered: slice 8 (package forms of OMG training 01: library imports `from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib import isq`, `public_import(...)`, aliases `Car = Automobile`, `comment(...)` named or unnamed and `about=...`, docstrings as `doc`, `@private` / `@public`; the three `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`; deviation D-13 proposed), slice 7 (structure forms: attribute definition members, `Ref`, `Many`, `abstract`, bases for specialization, `subsets("name")`, `redefines(Class.member)`; the four `examples/corpus_*.pyio`, OMG training 02 to 05, deviation D-11), slice 6 (state machines: `StateMachine`, `State`, `on_entry`, `on_exit`, `transition`, each method under `@staticmethod`; the Snake model `examples/snake.pyio`), slice 5 (Flashlight actions: `Action`, `Param`, `flow`, `perform`, action usages as `x = X()`, performs in parts and `connect(..., perform=...)`; the full Flashlight example), slice 4 (structure half of Flashlight: attribute and port definitions, typed and conjugated ports, nested parts, interfaces; deviations in `docs/deviations.md`), slice 1 (container recipe, `./dev`, reference check), slice 2 (vocabulary, diagnostics, structure reader and writer, translate command) and slice 3 (requirements with prose and constraints).
 - Covered: slice 9 (requirement derivation, `RequirementDerivationExample`): `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, module-level part usages `x = T(a=A())`, `@usage` contexts with `ref`, `satisfy(R, by="a.b")` and derivation calls, written as `requirement def`, `#derivation connection def`, `part x : T { ... }`, `ref :>>`, `satisfy requirement`, `#derivation connection : D { end r ::> x; }` and `private import RequirementDerivation::*;`; the example `examples/corpus_derivation.pyio` translates and the real pilot accepts it (T-44 to T-48, verified with findings, `verification-report-slice9.md`).
 - Since T-50: a construct the language does not read (an unknown decorator such as `@final`, a class keyword, an extra member of a requirement, machine or state, a method without its mark) is an error at its line; before, it was dropped without a message.
+- Since A-24 to A-27 and the fixes of 2026-12-13, also errors: type parameters, a base named twice, assignment targets that are not plain names, arguments and signatures of the marks and their methods that have no place in the model (table in `docs/deviations.md`); defaults and values of ports; an integer beyond -2147483647 to 2147483647; extra parameters of a `trigger=` lambda. `trigger=None` means no trigger.
+- The SysML text is UTF-8, to the file and to standard output, in every locale.
 - Not yet: actions with bodies, `do`, accept triggers, composite and parallel states in state machines, constraints inside derivation-related requirement definitions, formal checks.
 - Known limits: docstrings of every element are written as `doc` (A-21, T-43); an alias is no type name (reported as an error since T-42, by decision). Fixed by T-42: a wrong library member (`isq.Nope`) is an error at its line.
 - Real runs on 2026-11-19: the example `examples/thermostat.pyio` translates and the real pilot accepts the result; a faulty model gives two messages and exit code 1.
