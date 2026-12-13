@@ -11,11 +11,12 @@ Each folder `third_party/manual-tests/review/<n>-<name>/` holds `1-original.sysm
 `2-port-*.pyio` (our Python form) and `3-translated.sysml` (the output; the pilot accepted all
 nine). Compare 1 with 3, in Emacs with `M-x ediff-files`.
 
-**Aid: model comparison.** `6-differences.txt` in each folder lists the elements that differ
-between the models the pilot resolves from 1 and 3, without regard to order and layout (the
-order of connection ends, flow ends and parameters is kept). It is an agent's throwaway script
-(`third_party/manual-tests/semantic/`), not verified. It caught three planted changes
-(conjugation, swapped `connect` ends, reversed flow). `private import ScalarValues::*;` aside:
+**Aid: a check program per example.** `python3 third_party/manual-tests/review/<n>-<name>/check.py`
+translates the port afresh, lets the pilot resolve original and translation, and passes only
+if the models differ in exactly the elements the program lists, each with its reason (order
+and layout do not count; the order of connection ends, flow ends and parameters does). It also
+plants one change and fails if that goes unnoticed. Needs `third_party/` and the image
+`snakeoil-dev`; an agent's local aid, not committed and not verified. All nine pass.
 
 | n | Differences found | Deviation |
 |---|---|---|
