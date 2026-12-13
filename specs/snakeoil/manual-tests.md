@@ -1,0 +1,107 @@
+# Manual tests of G-MVP (checks only a person can do)
+
+Prepared 2026-12-13 by the agent at `8809095`. Run all commands from the repository root with
+`export PYTHONPATH=src`. The files are in `third_party/manual-tests/` (not committed, the OMG
+files are EPL-2.0). Write your findings below each test; the boxes are yours.
+
+## M-A  SysML review of the OMG ports (OC-1, TR-A22-001, blocker B-2)
+Who: a person who reads SysML.
+
+Each folder `third_party/manual-tests/review/<n>-<name>/` holds `1-original.sysml` (OMG),
+`2-port-*.pyio` (our Python form) and `3-translated.sysml` (the output; the pilot accepted all
+nine). Compare 1 with 3, in Emacs with `M-x ediff-files`.
+
+**Aid: model comparison.** `6-differences.txt` in each folder lists the elements that differ
+between the models the pilot resolves from 1 and 3, without regard to order and layout (the
+order of connection ends, flow ends and parameters is kept). It is an agent's throwaway script
+(`third_party/manual-tests/semantic/`), not verified. It caught three planted changes
+(conjugation, swapped `connect` ends, reversed flow). `private import ScalarValues::*;` aside:
+
+| n | Differences found | Deviation |
+|---|---|---|
+| 1 | `context` is a part definition; `illuminateRegion` is a definition plus a usage; the port file's header as `doc` (`Context` and `IlluminateRegion` were mapped to the original spelling) | D-1, D-7 |
+| 2, 3, 5, 6, 7, 9 | none | – |
+| 4 | the documentation `Document1` has no name | D-15 |
+| 8 | the two anonymous redefinitions are named `cyl` and typed `: Cylinder` | D-11 |
+
+It shows that the structure is the same apart from these rows, not that the deviations are
+acceptable. It does not replace your review.
+
+Question per example: **is it the same structure, and is every difference on the list in
+`docs/deviations.md`?** Order, formatting and comments alone are no finding (D-16).
+
+| n | Example | Same? | Differences not on the list |
+|---|---|---|---|
+| 1 | Flashlight (actions and states of the flashlight) | | |
+| 2 | Package Example | | |
+| 3 | Comment Example | | |
+| 4 | Documentation Example | | |
+| 5 | Part Definition Example | | |
+| 6 | Generalization Example | | |
+| 7 | Subsetting Example | | |
+| 8 | Redefinition Example | | |
+| 9 | RequirementDerivationExample | | |
+
+Deviations still marked as proposals, to confirm or reject: D-4, D-5, D-7 to D-9, D-13 to D-16.
+
+- [ ] The ports and translations express the same structure as the OMG files.
+
+## Behaviour (aid, no own test)
+The pilot does not execute actions or state machines. Flows, performs and connection order of
+the Flashlight are part of the model comparison of M-A. For the Snake model the guards of the
+Python model and of the translated SysML agree on all 32 cases (both transitions, every
+combination of inputs; a planted `or` to `and` gave 8 differences):
+
+    .venv/bin/python -m snakeoil translate examples/snake.pyio -o /tmp/snake.sysml
+    PYTHONPATH=src .venv/bin/python third_party/manual-tests/semantic/snake_behaviour.py /tmp/snake.sysml
+
+It evaluates the SysML conditions with Python's operator rules. Entry and exit actions have no
+behaviour to compare: their bodies are not translated (written as `// ...`).
+
+## M-B  Ordinary editor and style check (OC-2)
+1. Open `examples/snake.pyio` in your editor. It should highlight like Python. Editors do not
+   know the ending `.pyio`, so tell it once:
+   - Emacs: `(add-to-list 'auto-mode-alist '("\\.pyio\\'" . python-mode))`
+   - VS Code: `"files.associations": {"*.pyio": "python"}`
+2. Run the checks:
+
+        .venv/bin/ruff check --extension pyio:python examples/*.pyio
+        MYPYPATH=src .venv/bin/mypy --strict examples/snake.pyio
+
+3. Make a deliberate mistake (misspell `Part`, or give an attribute a wrong type) and see that
+   the checker or your editor marks it.
+
+Both commands passed on 2026-12-13.
+
+- [ ] Highlighting and checks behave like Python, and what differs is documented.
+
+## M-C  Trust in the pilot verdict (VAL-001)
+    .venv/bin/python -m snakeoil.refcheck check third_party/manual-tests/own-files/*.sysml
+
+Expected: `good.sysml` ACCEPTED; `faulty.sysml` REJECTED, line 3, unknown type `NoSuchType`.
+Then check two SysML files of your own. VAL-001 also asks to compare with the pilot's own GUI
+(the Jupyter kernel of the OMG release). That GUI is **not set up here**; without it this test
+is only half done.
+
+- [ ] The verdicts are right and I trust them.
+
+## M-D  Same output on a second machine (OC-6)
+Copy the repository and `third_party/manual-tests/two-machines/expected.sha256` to the other
+machine, then:
+
+    mkdir -p /tmp/om && for f in examples/*.pyio; do
+      python -m snakeoil translate "$f" -o "/tmp/om/$(basename "$f" .pyio).sysml"; done
+    (cd /tmp/om && sha256sum -c -) < third_party/manual-tests/two-machines/expected.sha256
+
+Every line must say `OK` (13 files). Translating needs Python 3.12 only, no network.
+
+- [ ] A second machine gave identical files.
+
+## M-E  Your own models (VAL-003, VAL-004; descriptive, no pass or fail)
+Write a small model of something you know and translate it. Note every warning about a reserved
+name, every rejection by the pilot, every construct you missed, and every message you did not
+understand.
+
+| Model | What happened |
+|---|---|
+| | |
