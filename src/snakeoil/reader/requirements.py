@@ -28,6 +28,7 @@ from snakeoil.model import (
     RequirementModel,
     StructureModel,
 )
+from snakeoil.reader.numbers import PILOT_INTEGERS, outside_pilot_range
 from snakeoil.reader.source import decorator_text, source_name, written_name
 
 COMPARE_OPS = {
@@ -440,12 +441,15 @@ class _Expressions:
             if isinstance(number, bool):
                 raise _unsupported(node, "negation of a bool: use not")
             if isinstance(number, int | float) and not isinstance(number, bool):
-                return self.constant(ast.Constant(value=-number))
+                negated = ast.Constant(value=-number)
+                return self.constant(ast.copy_location(negated, node))
             return Neg(self.tree(operand))
         raise _unsupported(node, f"operator {type(node.op).__name__}")
 
     def constant(self, node: ast.Constant) -> Const:
         value = node.value
+        if outside_pilot_range(value):
+            raise _unsupported(node, f"number outside {PILOT_INTEGERS}")
         if isinstance(value, bool | int | str) or (
             isinstance(value, float) and math.isfinite(value)
         ):

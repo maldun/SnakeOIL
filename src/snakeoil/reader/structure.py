@@ -32,6 +32,7 @@ from snakeoil.reader.actions import (
     only_action_base,
 )
 from snakeoil.reader.derivations import DerivationReader
+from snakeoil.reader.numbers import MAX_INTEGER, PILOT_INTEGERS, outside_pilot_range
 from snakeoil.reader.packages import PackageReader, doc_lines
 from snakeoil.reader.source import (
     decorator_text,
@@ -43,7 +44,6 @@ from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
 ALLOWED_MODULES = ("snakeoil", "typing", "__future__")  # imports that are no warning
-MAX_BOUND = 2**31 - 1  # the pilot reads a multiplicity bound as a 32 bit integer
 # The decorators each kind of class defines (REQ-SRD-109). A kind that is not listed here
 # is not checked: it is reported as unsupported, or another reader checks it.
 CLASS_DECORATORS: dict[str, tuple[str, ...]] = {
@@ -949,10 +949,8 @@ class _Reader:
             self.problem(statement, name, message)
             return None
         numbers = [b for b in bounds if b is not None]
-        if any(n > MAX_BOUND for n in numbers):
-            message = (
-                f"a bound of '{name}' is above {MAX_BOUND}, the largest the pilot reads"
-            )
+        if any(n > MAX_INTEGER for n in numbers):
+            message = f"a bound of '{name}' is above {MAX_INTEGER}, the largest the pilot reads"
             self.problem(statement, name, message)
             return None
         lower, upper = (0, None) if not numbers else (numbers[0], numbers[-1])
@@ -989,6 +987,10 @@ class _Reader:
         plain, default = _literal(statement.value)
         if not plain:
             self.problem(statement, name, f"unsupported default value of '{name}'")
+            default = None
+        elif outside_pilot_range(default):
+            message = f"the default of '{name}' is outside {PILOT_INTEGERS}"
+            self.problem(statement, name, message)
             default = None
         return AttributeDef(name, type_name, default, statement.lineno)
 

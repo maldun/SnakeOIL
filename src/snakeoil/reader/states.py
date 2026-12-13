@@ -492,6 +492,8 @@ class StateReader:
         assert isinstance(decorator, ast.Call)
         for keyword in decorator.keywords:
             lam = keyword.value
+            if isinstance(lam, ast.Constant) and lam.value is None:
+                return None  # the default of the library: no trigger
             one = "the trigger must be a lambda with one parameter"
             if not isinstance(lam, ast.Lambda):
                 raise _Stop(function, function.name, one)

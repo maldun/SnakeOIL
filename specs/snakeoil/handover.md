@@ -2,15 +2,16 @@
 
 ## Start here (2026-12-13, after the third verification of G-MVP)
 
-**State.** Branch `goal/mvp`, nothing pushed, no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. H-1 (output in the locale's encoding) is fixed (`3e63680`, not verified by a second session).
+**State.** Branch `goal/mvp`, nothing pushed, no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. Since the report: H-1 (output encoding, `3e63680`), H-2 (stages for `tests/unit`, `2e311a5`) and M-1 (port defaults and values, `06d3b25`) are fixed and committed; M-2 (integers the pilot cannot read) and `trigger=None` are fixed and committed too. None of these is verified by a second session. All 10 stages pass locally.
 
 **Next, owner (maldun)**
 1. H-2: the stages `unit` and `unit-pilot` are installed (maldun, `staging/unit-stage/`; all 10 stages pass locally). `tests/unit` itself is still not a protected path: a deny rule in `.claude/settings.json` is yours to decide.
 2. B-1: one retroactive approval record for the changed protected checks, or revert. B-2: a SysML-literate review of the OMG ports (OC-1).
 3. H-3, H-4: goal records (CORPUS agreement, GL5) and approvals. Verdicts on the A-24 to A-27 reports.
-4. Proposed requirement texts: output encoding (log "H-1"), trigger rule (log part 13), `REQ-RQR-035` (log part 12).
+4. Proposed requirement texts in `implementation-log.md`: output encoding ("H-1"), port values ("M-1"), integer limit ("M-2"), trigger rule (part 13), `REQ-RQR-035` (part 12).
+5. Decide: should statements in the body of a `@port` method stay ignored (M-1; the thermostat examples write `raise NotImplementedError` there)?
 
-**Next, agent** (test first): M-1 (a `@port` parameter default and a port member value are dropped silently), M-2 (huge integer default: exit 0, pilot rejects), `trigger=None` (L finding), then the release documents (M-6, M-7; `handover-commit-phase.md`).
+**Next, agent:** the release documents (M-6, M-7; `handover-commit-phase.md`). Left from the report: the other items of the M-2 row (accepted with pilot warnings or silently), L-6, `test_doc_check` 10 older errors. Then a second verification of the fixes above by a fresh session.
 
 ## Earlier start (2026-12-13, after a computer crash and A-26 part 13; superseded)
 
