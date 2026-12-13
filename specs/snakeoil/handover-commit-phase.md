@@ -16,12 +16,11 @@ For the session that runs `commit-phase`. History is in `handover.md`; the revie
 4. Draft requirements: many are still `Draft`, among them the 77 set back on 2026-12-12. Do **not** run `requirement-approve-drafts` on the N-2 files unless all of them are meant.
 5. Older owner items in `handover.md` (review log entries, tags of A-26 and A-27, PRT declarations, backup of `third_party/omg-ports/`), not rechecked today.
 
-## Agent's work (drafting needs none of the above)
-1. Update `CHANGELOG.md`: it predates most of A-22 to A-27 (errors for constructs that were dropped silently are under no heading).
-2. Update `merge-request-g-mvp.md` and `release-notes-v0.1.0.md`; take their open issues from `verification-report-g-mvp-3.md`.
-3. Update `deployment/current-state.md`.
-4. History: do **not** rewrite it (the `plan-baseline-*` tags point into it); propose a merge as it is.
-5. Optional, test first: C-6, C-7.
+## Agent's work
+Done on 2026-12-13: `CHANGELOG.md`, `deployment/current-state.md` (`59748ce`), `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`.
+- Bring their figures up to date again after a verdict or further fixes.
+- History: do **not** rewrite it (the `plan-baseline-*` tags point into it); propose a merge as it is.
+- Optional: `prototype/status.md` (last updated at T-47; the FR-3 formal part row says "not yet"), the 10 `test_doc_check` errors.
 
 ## Never
 Merge, tag, push; set Approved, Verified or Validated; edit protected paths (stage them in

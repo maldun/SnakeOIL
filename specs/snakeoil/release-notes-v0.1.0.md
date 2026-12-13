@@ -4,7 +4,7 @@
 See `CHANGELOG.md`, section 0.1.0.
 
 ## Changed / Fixed
-First release.
+First release. It is not verified as a whole yet: `verification-report-g-mvp-3.md` proposes *Not verified*.
 
 ## Resolved feedback
 None recorded.
@@ -18,13 +18,15 @@ None recorded.
 
 ## Known issues
 - Not covered: actions with bodies, `do`, accept triggers, composite and parallel states in state machines, formal checks.
+- The translator writes a file (exit code 0) for: a requirement id equal to a part definition name, the same method name for an entry and an exit action, a wrongly typed default, a non-boolean constraint (the reference tooling only warns), a guard that returns a string (no warning).
+- Statements in the body of a `@port` method are not read. A repeated mark (`@private @private`) is read once, without a message.
 - An alias is no type name. A plain function call at module level is only a warning. The type of a derivation declaration is not compared with the end's type.
-- Large models are slow (about 15 s for 50,000 parts, slice 2 finding F-10).
+- Large models are slow (about 15 s for 50,000 parts, slice 2 finding F-10; not measured again).
 - `-o -` creates a file named `-`; output is not written atomically (slice 2 finding F-11).
-- No deferrals recorded (no `deferred.md`).
+- No deferrals recorded (`deferred.md`).
 
 ## For deployment (Phase 6)
 - Artifact: to be decided (no `deploy/build.sh`, no CI); today the tool runs from a checkout.
 - Target: a developer machine with Python 3.12; podman or docker for the reference check; the first check downloads the pinned kernel (126 MB).
-- Smoke tests: `tests/smoke/` (`.venv/bin/pytest tests/smoke -q -m large`).
+- Smoke tests: `tests/smoke/` (`.venv/bin/pytest tests/smoke -q -m large`; SMOKE-TRN-001 to 007, SMOKE-CHK-001 to 003, SMOKE-ENV-001, SMOKE-RQT-001).
 - How to try it: `specs/snakeoil/deployment/current-state.md`.
