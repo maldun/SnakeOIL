@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-13, after the third verification of G-MVP)
 
-**State.** Branch `goal/mvp`, nothing pushed, no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. Since the report: H-1 (output encoding, `3e63680`), H-2 (stages for `tests/unit`, `2e311a5`) and M-1 (port defaults and values, `06d3b25`) are fixed and committed; M-2 (integers the pilot cannot read) and `trigger=None` are fixed and committed too. None of these is verified by a second session. All 10 stages pass locally.
+**State.** Branch `goal/mvp`, pushed to `origin` up to `85c9245` (2026-12-13), no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. Since the report: H-1 (output encoding, `3e63680`), H-2 (stages for `tests/unit`, `2e311a5`) and M-1 (port defaults and values, `06d3b25`) are fixed and committed; M-2 (integers the pilot cannot read) and `trigger=None` are fixed and committed too. None of these is verified by a second session. All 10 stages pass locally.
 
 **Next, owner (maldun)**
 1. H-2: the stages `unit` and `unit-pilot` are installed (maldun, `staging/unit-stage/`; all 10 stages pass locally). `tests/unit` itself is still not a protected path: a deny rule in `.claude/settings.json` is yours to decide.

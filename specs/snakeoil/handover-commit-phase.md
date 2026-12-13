@@ -6,7 +6,7 @@ For the session that runs `commit-phase`. History is in `handover.md`; the revie
 ## State
 - **Read first:** `verification-report-g-mvp-3.md` proposes *Not verified* (blockers B-1, B-2). The commit phase may draft documents, nothing merges before a verdict. Its findings replace the list C-1 to C-7 as the source of open issues; H-1 is fixed (`3e63680`), for H-2 the stages `unit` and `unit-pilot` are installed (all 10 pass locally).
 - Branch `goal/mvp`, 279 commits and more ahead of `main`; `main` has nothing that is not in it, so no conflicts are expected.
-- Nothing pushed since `origin/goal/mvp` (over 40 commits), no CI, no release tag.
+- Pushed to `origin/goal/mvp` up to `85c9245` (2026-12-13); no CI, no release tag.
 - All 8 project stages passed locally on `8648c04`, pilot included.
 
 ## Before a merge (not the agent's to decide)

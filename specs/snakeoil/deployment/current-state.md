@@ -2,7 +2,7 @@
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **Commit:** `0750c55` on `goal/mvp`, 2026-12-13 16:44. Not merged into `main`, not pushed.
+- **Commit:** `0750c55` on `goal/mvp`, 2026-12-13 16:44. Not merged into `main`; pushed to `origin/goal/mvp`.
 - **Stages passed on it** (local run, no CI): all 10 of `stages.yaml`, the pilot steps included: unit 334, acceptance 677, integration 21, large 18 + 13 + 18 + 1.
 - **Real run on it:** `examples/thermostat.pyio` translates (two prose warnings, exit code 0) and the real pilot says ACCEPTED.
 - **Built:** slices 1 to 9 (T-01 to T-51), amendments A-01 to A-27, and the fixes of A-26 parts 8 to 13 and of the third verification (H-1, H-2, M-1, M-2, `trigger=None`).

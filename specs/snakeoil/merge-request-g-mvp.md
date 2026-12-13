@@ -80,7 +80,7 @@ The clone used the repository's `.venv` and `third_party/`. Not run here: a fres
 See the known issues in `release-notes-v0.1.0.md`. Also open: lower findings of the slice reports (slice 1 F-5 to F-9, F-11; slice 2 F-7 to F-11; A-07 verification F-2 and F-5), and the low findings of `verification-report-g-mvp-3.md`. None is accepted by a person yet.
 
 ### History
-Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it, and commits are partly pushed. `origin/goal/mvp` is 49 commits behind the local branch.
+Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it, and the commits are pushed (`origin/goal/mvp`, up to `85c9245` on 2026-12-13).
 
 ### Conflict resolutions after rebase
 None: `main` has no commit that `goal/mvp` lacks (fast-forward).
