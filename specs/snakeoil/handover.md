@@ -1,6 +1,31 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-13, after the third verification of G-MVP)
+## Start here (2026-12-13, end of day: fixes verified, manual review started)
+
+**State.** Branch `goal/mvp`, code at `144c9a3`, pushed; the commit of this handover comes on top. No CI. All 10 stages of `stages.yaml` pass locally (last run on the tree of `144c9a3`, before its commit). The check of the goal as a whole still stands at **Not verified** (`verification-report-g-mvp-3.md`: B-1, B-2, H-3, H-4 open); the verdict is maldun's.
+
+**Done since the section below**
+- The fixes of the third report were verified (`verification-report-g-mvp-3-fixes.md`, proposal *Verified with findings*); its findings N-1, N-3 to N-7 were fixed (`b52a01d`).
+- `b52a01d` was verified (`verification-report-g-mvp-3-fixes-2.md`, proposal *Verified with findings*, three medium, from writing `-o` through a temporary file). Fixed in `144c9a3`: the output is written into again, a failed write puts the old content back, a closed standard output gives no traceback. **`144c9a3` is not verified by a second session.**
+- Manual test sheet `manual-tests.md`. For its test M-A each of the 9 OMG examples has a check program that compares the model of the original with the model of the translation; all 9 pass.
+- Explore note for the formal checks goal (TLA+, implementation experiment): `ideas/formal-checks-goal-notes.md`. Not a goal yet.
+
+**Next, owner (maldun)**
+1. M-A, the SysML review of the OMG ports (closes B-2): run `python3 third_party/manual-tests/review/<n>-<name>/check.py` and judge the listed differences; the table in `manual-tests.md` is still empty. Main question: D-1 (Flashlight, `context` is only a part definition). Seen on the way: the Flashlight port's header comment becomes a `doc` (remove it from the port file if unwanted); the OMG derivation example itself binds `r1_2 ::> req1_1`.
+2. Approvals: the empty "Approved by" of the `stages.yaml` record (end of `implementation-log.md`); B-1, the retroactive record for the changed protected checks; H-3, H-4 (goal records); verdicts on the A-24 to A-27 and the two fix reports.
+3. Proposed requirement texts in `implementation-log.md` (output encoding, port values, integer limit, trigger rule, `REQ-RQR-035`).
+4. Decide: statements in the body of a `@port` method stay ignored? `tests/unit` as a protected path? The six questions at the end of the explore note.
+
+**Next, agent**
+- Include `144c9a3` in the next verification of G-MVP.
+- Open: W-6 (a very long number in `@requirement` arguments or an action body gives a traceback), W-7 (some file name and path errors); `-o /dev/stdout >> log` empties the log before writing, as before `b52a01d`; the other items of the M-2 row; L-6; `test_doc_check` 10 older errors.
+- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md` and `deployment/current-state.md` predate `b52a01d` and `144c9a3`.
+
+**Careful**
+- The check programs live in `third_party/manual-tests/`, which is gitignored: they are on maldun's machine only and quote OMG (EPL-2.0) elements. Running one rewrites the files 3 to 6 of its folder. They need podman, the image `snakeoil-dev`, the pilot and the ports.
+- Run the stages with `python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml` (not with `.venv/bin/python`).
+
+## Earlier start (2026-12-13, after the third verification of G-MVP; superseded)
 
 **State.** Branch `goal/mvp`, pushed to `origin` up to `85c9245` (2026-12-13), no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. Since the report: H-1 (output encoding, `3e63680`), H-2 (stages for `tests/unit`, `2e311a5`) and M-1 (port defaults and values, `06d3b25`) are fixed and committed; M-2 (integers the pilot cannot read) and `trigger=None` are fixed and committed too. None of these is verified by a second session. All 10 stages pass locally.
 
