@@ -18,7 +18,7 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 - Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
 
 - The SysML text is written in UTF-8, to a file and to standard output, whatever the locale. The package name is taken from the file name read as UTF-8.
-- An output file is replaced in one step: if writing fails, the old file stays. The directory of the output must be writable.
+- The output file is written into, so it keeps its owner, group, mode and links. If writing fails, the old content is put back; a killed process can leave a part of the text.
 
 ### Errors instead of silent loss
 A construct that the model has no place for is an error at its line, not left out of the output:

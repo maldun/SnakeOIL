@@ -550,3 +550,10 @@ Approved by: maldun, 2026-11-2
 - What: the steps `unit` (stage 1) and `unit-pilot` (stage 3) were added to `stages.yaml`, commit `2e311a5` (finding H-2). Nothing was removed or loosened.
 - How: staged by the agent as `staging/unit-stage/install-unit-stage.sh`; maldun ran the script and asked for the commit. The new checks of H-1 therefore run in the stages now.
 - Proposed as an amendment of a protected check. Number: – . Approved by: – (to be filled in by maldun; the agent does not record an approval).
+
+## W-1 to W-4, W-8 and W-9 of `verification-report-g-mvp-3-fixes-2.md` (2026-12-13)
+- Test first (`tests/unit/test_output_findings.py`): 6 cases red before (a second name of the output, `/dev/stdout` appending to a log, a link loop, a closed standard output with and without `-o`, old content that cannot be put back).
+- W-2, W-3, W-4, W-5: the writing through a temporary file of `b52a01d` is undone, as maldun decided on 2026-12-13. The output is written into as before; if writing fails, the old content is put back, and a part of a new file is removed (`translate.py`, `write_file`). If the old content cannot be put back, the message says so. This replaces the N-3 line above: a killed process can leave a part of the text again, as before `b52a01d`; the directory need not be writable.
+- W-1: a closed standard output no longer ends with a traceback; a translation into a file exits 0, one to standard output 2.
+- W-8, W-9: a check for a file name that is not UTF-8; the check of a non-regular output uses a named pipe instead of `/dev/null`. The other surviving mutants of W-8 concerned the temporary file, which is gone, or remain (the syntax-error path, the unprintable node).
+- Not done: W-6 (a very long number in `@requirement` arguments or an action body still gives a traceback) and W-7 (file name and path errors older than `b52a01d`).

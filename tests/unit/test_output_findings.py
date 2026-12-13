@@ -1,17 +1,20 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
-"""Findings N-1, N-3, N-4 and N-6 of verification-report-g-mvp-3-fixes.md."""
+"""Findings N-1, N-3, N-4 and N-6 of verification-report-g-mvp-3-fixes.md and W-1 to W-4,
+W-8 and W-9 of verification-report-g-mvp-3-fixes-2.md."""
 
 import io
 import os
 import stat
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
 
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.reader import read_requirements, read_source
+from snakeoil.reader.source import module_name
 from snakeoil.translate import main
 
 SRC = Path(__file__).resolve().parents[2] / "src"
@@ -50,6 +53,30 @@ def _model(tmp_path: Path, name: str = "m.pyio") -> Path:
     return path
 
 
+def _large_model(tmp_path: Path) -> Path:
+    path = tmp_path / "m.pyio"
+    parts = "".join(f"class P{i}(Part):\n    pass\n\n\n" for i in range(100))
+    path.write_text("from snakeoil import Part\n\n\n" + parts)
+    return path
+
+
+def _translate_limited(model: Path, output: Path) -> subprocess.CompletedProcess[bytes]:
+    """Translate with a limit of 1024 bytes for any file."""
+    script = (
+        "import resource, signal, sys\n"
+        "from snakeoil.translate import main\n"
+        "signal.signal(signal.SIGXFSZ, signal.SIG_IGN)\n"
+        "resource.setrlimit(resource.RLIMIT_FSIZE, (1024, 1024))\n"
+        "sys.exit(main(sys.argv[1:], stdout=sys.stdout, stderr=sys.stderr))\n"
+    )
+    return subprocess.run(
+        [sys.executable, "-c", script, str(model), "-o", str(output)],
+        capture_output=True,
+        check=False,
+        env={**os.environ, "PYTHONPATH": str(SRC)},
+    )
+
+
 @pytest.mark.req("REQ-TRN-001")
 @pytest.mark.parametrize(
     "environment",
@@ -79,25 +106,11 @@ def test_a_file_name_with_umlauts_gives_the_same_package(
 def test_a_write_that_fails_half_way_leaves_the_output_file(tmp_path: Path) -> None:
     """Example: a file size limit below the size of the output."""
     # Given a large model, an existing output file and a limit of 1024 bytes
-    path = tmp_path / "m.pyio"
-    parts = "".join(f"class P{i}(Part):\n    pass\n\n\n" for i in range(100))
-    path.write_text("from snakeoil import Part\n\n\n" + parts)
+    path = _large_model(tmp_path)
     output = tmp_path / "out.sysml"
     output.write_text("old")
-    script = (
-        "import resource, signal, sys\n"
-        "from snakeoil.translate import main\n"
-        "signal.signal(signal.SIGXFSZ, signal.SIG_IGN)\n"
-        "resource.setrlimit(resource.RLIMIT_FSIZE, (1024, 1024))\n"
-        "sys.exit(main(sys.argv[1:], stdout=sys.stdout, stderr=sys.stderr))\n"
-    )
     # When the model is translated into the file
-    done = subprocess.run(
-        [sys.executable, "-c", script, str(path), "-o", str(output)],
-        capture_output=True,
-        check=False,
-        env={**os.environ, "PYTHONPATH": str(SRC)},
-    )
+    done = _translate_limited(path, output)
     # Then it fails, the file is as before and nothing is left behind
     assert done.returncode == 2, done.stderr
     assert output.read_text() == "old"
@@ -141,12 +154,139 @@ def test_a_read_only_output_file_is_not_replaced(tmp_path: Path) -> None:
 
 @pytest.mark.req("REQ-TRN-001")
 def test_an_output_that_is_no_regular_file_is_written_into(tmp_path: Path) -> None:
-    """Example: `-o /dev/null` must not replace the device."""
-    # Given the null device as the output, when the model is translated
-    done = _run([str(_model(tmp_path)), "-o", os.devnull], {})
-    # Then it succeeds and the device is still a device
+    """Example: `-o` on a named pipe writes into the pipe, which stays one."""
+    # Given a named pipe as the output, with a reader
+    fifo = tmp_path / "pipe"
+    os.mkfifo(fifo)
+    received: list[str] = []
+    reader = threading.Thread(target=lambda: received.append(fifo.read_text()))
+    reader.daemon = True
+    reader.start()
+    # When the model is translated into it
+    done = _run([str(_model(tmp_path)), "-o", str(fifo)], {})
+    reader.join(timeout=10)
+    # Then the reader gets the text and the pipe is still a pipe
     assert done.returncode == 0, done.stderr
-    assert not Path(os.devnull).is_file()
+    assert received and received[0].startswith("package M {")
+    assert fifo.is_fifo()
+
+
+@pytest.mark.req("REQ-TRN-001")
+def test_the_output_file_is_written_into_not_replaced(tmp_path: Path) -> None:
+    """Example: a second name of the output sees the new text (W-2)."""
+    # Given an output file with a second name: replacing it would leave that one behind,
+    # as it would leave behind its group, access lists and attributes
+    output = tmp_path / "out.sysml"
+    output.write_text("old")
+    other = tmp_path / "other.sysml"
+    other.hardlink_to(output)
+    arguments = [str(_model(tmp_path)), "-o", str(output)]
+    # When the model is translated into it
+    code = main(arguments, stdout=io.StringIO(), stderr=io.StringIO())
+    # Then both names give the new text
+    assert code == 0
+    assert other.read_text().startswith("package M {")
+
+
+@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.skipif(not Path("/dev/stdout").exists(), reason="no /dev/stdout")
+def test_dev_stdout_redirected_to_a_log_keeps_what_follows(tmp_path: Path) -> None:
+    """Example: `{ translate -o /dev/stdout; echo AFTER; } >> log` (W-3)."""
+    # Given a standard output that appends to a file
+    log = tmp_path / "log"
+    with log.open("ab") as stream:
+        # When the model is translated to /dev/stdout and more is written afterwards
+        done = _run([str(_model(tmp_path)), "-o", "/dev/stdout"], {}, stdout=stream)
+        stream.write(b"AFTER\n")
+    # Then the file holds both
+    assert done.returncode == 0, done.stderr
+    assert log.read_text().startswith("package M {")
+    assert log.read_text().endswith("AFTER\n")
+
+
+@pytest.mark.req("REQ-TRN-002")
+def test_a_link_loop_as_output_is_a_failure_of_the_translator(tmp_path: Path) -> None:
+    """Example: `-o a` where a links to b and b to a (W-4)."""
+    # Given two links to each other
+    first, second = tmp_path / "a", tmp_path / "b"
+    first.symlink_to(second)
+    second.symlink_to(first)
+    errors = io.StringIO()
+    arguments = [str(_model(tmp_path)), "-o", str(first)]
+    # When the model is translated into one of them
+    code = main(arguments, stdout=io.StringIO(), stderr=errors)
+    # Then there is a message, exit code 2, and both are still links
+    assert code == 2
+    assert "cannot write the output" in errors.getvalue()
+    assert first.is_symlink() and second.is_symlink()
+
+
+@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.parametrize(
+    ("to_file", "code"), [(True, 0), (False, 2)], ids=["to-a-file", "to-stdout"]
+)
+def test_a_closed_standard_output(tmp_path: Path, to_file: bool, code: int) -> None:
+    """Example: `translate m.pyio -o out.sysml >&-` ended with exit code 1 (W-1)."""
+    # Given a shell that closes standard output
+    arguments = [str(_model(tmp_path))]
+    if to_file:
+        arguments += ["-o", str(tmp_path / "out.sysml")]
+    command = [sys.executable, "-m", "snakeoil", "translate", *arguments]
+    # When the model is translated
+    done = subprocess.run(
+        ["sh", "-c", 'exec "$0" "$@" >&-', *command],
+        stderr=subprocess.PIPE,
+        check=False,
+        env={**os.environ, "PYTHONPATH": str(SRC)},
+    )
+    # Then only a translation to standard output fails, without a traceback
+    assert done.returncode == code, done.stderr
+    assert b"Traceback" not in done.stderr
+
+
+@pytest.mark.req("REQ-TRN-002")
+def test_old_content_that_cannot_be_put_back_is_said(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Example: the disk fails for the new text and again for the old one."""
+    # Given an output whose every write cuts the file and fails
+    output = tmp_path / "out.sysml"
+    output.write_text("old")
+
+    def broken(path: Path, data: bytes) -> int:
+        path.write_text("")
+        raise OSError("disk broken")
+
+    model = _model(tmp_path)
+    monkeypatch.setattr(Path, "write_bytes", broken)
+    errors = io.StringIO()
+    # When the model is translated into it
+    code = main([str(model), "-o", str(output)], stdout=io.StringIO(), stderr=errors)
+    # Then the message says that the old content is lost
+    assert code == 2
+    assert "the old content could not be put back" in errors.getvalue()
+
+
+@pytest.mark.req("REQ-TRN-002")
+def test_a_failed_write_leaves_no_new_file(tmp_path: Path) -> None:
+    """Example: a file size limit, and no output file before."""
+    # Given a large model and a limit of 1024 bytes, but no output file
+    path = _large_model(tmp_path)
+    output = tmp_path / "out.sysml"
+    # When the model is translated into a new file
+    done = _translate_limited(path, output)
+    # Then it fails and no part of a file is left
+    assert done.returncode == 2, done.stderr
+    assert not output.exists()
+
+
+@pytest.mark.req("REQ-TRN-001")
+def test_a_file_name_that_is_not_utf_8_is_kept_as_it_is() -> None:
+    """Example: the byte 0xff in a name stays as the locale decoded it."""
+    # Given such a name, when the module name is taken from it
+    name = module_name("bad\udcff.pyio")
+    # Then it is the stem as given
+    assert name == "bad\udcff"
 
 
 @pytest.mark.req("REQ-TRN-002")

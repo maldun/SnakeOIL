@@ -7,9 +7,8 @@ Exit code 0: no error. 1: the model has an error, nothing is written.
 2: the translator itself failed (missing or unreadable file, bad call).
 """
 
+import contextlib
 import os
-import secrets
-import stat
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TextIO
@@ -38,28 +37,36 @@ def parse(argv: Sequence[str]) -> tuple[Path, Path | None] | None:
 
 
 def write_file(output: Path, data: bytes) -> None:
-    """Write the data in one step: a failure leaves an existing file as it is.
+    """Write the data into the output; a failed write puts the old content back.
 
-    The data goes into a new file beside the output, which then replaces it. A link
-    stays a link and the file keeps its mode. A device or pipe is written into.
+    The output is written into, never replaced, so it keeps its owner, group, mode,
+    access lists and links. A process that is killed while writing can still leave a
+    part of the text.
     """
-    if output.exists() and not output.is_file():
-        output.write_bytes(data)
-        return
-    target = output.resolve()
-    mode = stat.S_IMODE(target.stat().st_mode) if target.exists() else None
-    if mode is not None and not os.access(target, os.W_OK):
-        raise PermissionError(f"not writable: '{output}'")
-    new = target.with_name(f".snakeoil-{secrets.token_hex()}.tmp")
+    existed = output.exists()
+    old = None
+    if output.is_file():
+        with contextlib.suppress(OSError):  # a file that may be written, but not read
+            old = output.read_bytes()
     try:
-        # created with 0o666 less the umask, as a plain write creates a file
-        with open(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o666), "wb") as f:
-            f.write(data)
-        if mode is not None:
-            new.chmod(mode)
-        new.replace(target)
-    finally:
-        new.unlink(missing_ok=True)
+        output.write_bytes(data)
+    except OSError as error:
+        if not existed and output.is_file():
+            os.unlink(os.path.realpath(output))  # the part of a new file
+        elif old is not None and not _put_back(output, old):
+            message = f"{error}; the old content could not be put back"
+            raise OSError(message) from error
+        raise
+
+
+def _put_back(output: Path, old: bytes) -> bool:
+    """True if the file holds its old content again."""
+    try:
+        if output.read_bytes() != old:
+            output.write_bytes(old)
+    except OSError:
+        return False
+    return True
 
 
 def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str | None:
