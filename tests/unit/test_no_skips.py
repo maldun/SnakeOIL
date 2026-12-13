@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 """Finding F-1 of verification-report-a24-a25.md: a skipped large check is no proof."""
 
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -164,3 +165,24 @@ def test_every_spelling_of_the_caller_junit_file_is_kept(
     # Then the file exists and the run is green
     assert result.returncode == 0
     assert mine.exists()
+
+
+def test_a_junit_option_without_a_value_is_left_to_pytest(tmp_path: Path) -> None:
+    """Given `--junitxml` as the last argument,
+    When the junit file is chosen,
+    Then ours is added and nothing raises.
+
+    Example:
+        --junitxml
+    """
+    # Given the tool as a module
+    spec = importlib.util.spec_from_file_location("no_skips", TOOL)
+    assert spec is not None and spec.loader is not None
+    no_skips = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(no_skips)
+    fallback = tmp_path / "ours.xml"
+    # When the option has no value
+    path, arguments = no_skips._junit_path(["--junitxml"], fallback)
+    # Then ours is added
+    assert path == fallback
+    assert arguments == ["--junitxml", f"--junitxml={fallback}"]

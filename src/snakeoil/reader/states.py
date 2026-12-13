@@ -492,12 +492,26 @@ class StateReader:
         assert isinstance(decorator, ast.Call)
         for keyword in decorator.keywords:
             lam = keyword.value
-            if not (isinstance(lam, ast.Lambda) and len(lam.args.args) == 1):
-                raise _Stop(
-                    function,
-                    function.name,
-                    "the trigger must be a lambda with one parameter",
+            one = "the trigger must be a lambda with one parameter"
+            if not isinstance(lam, ast.Lambda):
+                raise _Stop(function, function.name, one)
+            arguments = lam.args
+            if (
+                len(arguments.posonlyargs) + len(arguments.args) != 1
+                or arguments.vararg
+                or arguments.kwarg
+                or arguments.kwonlyargs
+            ):
+                raise _Stop(function, function.name, one)
+            if arguments.posonlyargs:
+                message = (
+                    "the trigger must take the subject as a plain parameter, "
+                    "not positional-only"
                 )
+                raise _Stop(function, function.name, message)
+            if arguments.defaults:
+                message = "the trigger parameter has a default value"
+                raise _Stop(function, function.name, message)
             return _Expressions(lam.args.args[0].arg, subject, self.parts).tree(
                 lam.body
             )

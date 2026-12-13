@@ -1,6 +1,18 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-12, after the second A-26/A-27 verification)
+## Start here (2026-12-13, after a computer crash and A-26 part 13)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. The crash lost nothing: the last session had ended at `b62fae7` with a clean tree. Part 13 is committed.
+
+**Done:** parts 11 and 12 verified (`verification-report-a26-parts11-12.md`, proposal *Verified with findings*); P-1 to P-4 fixed test first (log "A-26, part 13"): the `trigger=` lambda drops nothing silently. 1008 fast checks pass (own run); the 50 large checks passed at `b62fae7`, not repeated after part 13.
+
+**Next**
+1. **Owner (maldun):** run `bash specs/snakeoil/staging/format-slice8/install-format-slice8.sh` from the repository root; verdicts on `verification-report-a26-a27.md` and the parts 11-12 report; proposed Texts for `REQ-RQR-035` (log part 12) and the trigger rule (log part 13); the review log entries and tags of the list below.
+2. **Agent:** verify part 13 with a fresh session if wanted; then the commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
+
+The **Careful** notes of the next section still hold.
+
+## Earlier start (2026-12-12, after the second A-26/A-27 verification; its Next items 3 to 5 are done except the commit phase)
 
 **State.** Branch `goal/mvp`, nothing pushed, no CI, working tree clean apart from this file. HEAD `4f6a468`.
 

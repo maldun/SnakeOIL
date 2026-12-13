@@ -512,3 +512,10 @@ Approved by: maldun, 2026-11-2
 - Not done, wording for maldun (the Text is Approved, so not edited). Proposed Text of REQ-RQR-035: "If the constraint of a requirement class (a `def constraint` or a lambda) does not take exactly one plain parameter without a default, or a `def constraint` annotates it with other than the subject or has a return annotation other than `bool`, then the RequirementReader shall report an error naming the method or lambda."
 - Seen, not fixed: the `trigger=` lambda of a transition drops a default, `*a` and keyword-only parameters without a message.
 - Result (own run, not verification): 998 fast and 50 large checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 13 examples and 10 ports translate.
+
+## A-26, part 13 (2026-12-13): findings P-1 to P-4 of `verification-report-a26-parts11-12.md`
+- P-1, test first (`tests/unit/test_lost_constructs_f12.py`, 7 trigger cases red before): the lambda given as `trigger=` takes exactly one plain parameter without a default, else an error naming the transition (`reader/states.py`, `trigger`). Before, further parameters and defaults were dropped silently.
+- P-2 to P-4: checks added (`test_lost_constructs_f12.py`, `test_no_skips.py`), green at once.
+- Staged: `staging/format-slice8/install-format-slice8.sh` puts the `ruff format` layout into the three protected slice 8 test files (same syntax trees), so that stage 0 `format` can pass. To be run by maldun.
+- Not done, wording for maldun: no requirement states the parameter rules of the trigger lambda. Proposed Text: "If the lambda given as trigger does not take exactly one plain parameter without a default, then the BehaviorReader shall report an error naming the transition."
+- Result (own run, not verification): 1008 fast passed, ruff lint and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 23 examples and ports translate as at `b62fae7`.
