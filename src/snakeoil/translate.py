@@ -75,11 +75,13 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     if diagnostics.has_errors:
         return MODEL_ERROR
     try:
+        # encoded before the file is opened: a failure leaves an existing file as it is
+        data = text.encode("utf-8")
         if output is None:
             stdout.write(text)
         else:
-            output.write_text(text)
-    except OSError as error:
+            output.write_bytes(data)
+    except (OSError, UnicodeError) as error:
         print(f"cannot write the output: {error}", file=stderr)
         return FAILED
     return OK

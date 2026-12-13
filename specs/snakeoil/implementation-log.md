@@ -519,3 +519,9 @@ Approved by: maldun, 2026-11-2
 - Staged: `staging/format-slice8/install-format-slice8.sh` puts the `ruff format` layout into the three protected slice 8 test files (same syntax trees), so that stage 0 `format` can pass. To be run by maldun.
 - Not done, wording for maldun: no requirement states the parameter rules of the trigger lambda. Proposed Text: "If the lambda given as trigger does not take exactly one plain parameter without a default, then the BehaviorReader shall report an error naming the transition."
 - Result (own run, not verification): 1008 fast passed, ruff lint and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 23 examples and ports translate as at `b62fae7`.
+
+## H-1 of `verification-report-g-mvp-3.md` (2026-12-13): output encoding
+- Test first (`tests/unit/test_output_encoding.py`, 4 cases red before): `translate` wrote in the encoding of the locale. In an ASCII locale a non-ASCII model gave a traceback, exit code 1 and an emptied output file; in a Latin-1 locale, Latin-1 bytes.
+- Now the output file and standard output are UTF-8 (`translate.py`, `__main__.py`). The text is encoded before the file is opened, so text that cannot be encoded (a lone surrogate from a `\ud800` escape in a docstring) gives a message, exit code 2 and leaves the file.
+- No requirement states the encoding. Proposed Text: "The SnakeOILSystem shall write the SysML text in UTF-8, independently of the locale."
+- Like all of `tests/unit`, the new checks run in no stage (H-2).
