@@ -116,6 +116,22 @@ def _assigned(statement: ast.stmt, name: str) -> ast.expr | None:
     return None
 
 
+def _trigger_fault(arguments: ast.arguments) -> str | None:
+    """Why the parameters of a trigger lambda are not one plain parameter, or None."""
+    if (
+        len(arguments.posonlyargs) + len(arguments.args) != 1
+        or arguments.vararg
+        or arguments.kwarg
+        or arguments.kwonlyargs
+    ):
+        return "the trigger must be a lambda with one parameter"
+    if arguments.posonlyargs:
+        return "the trigger must take the subject as a plain parameter, not positional-only"
+    if arguments.defaults:
+        return "the trigger parameter has a default value"
+    return None
+
+
 class StateReader:
     """Reads machine classes into state machines of the structure model."""
 
@@ -494,25 +510,10 @@ class StateReader:
             lam = keyword.value
             if isinstance(lam, ast.Constant) and lam.value is None:
                 return None  # the default of the library: no trigger
-            one = "the trigger must be a lambda with one parameter"
             if not isinstance(lam, ast.Lambda):
+                one = "the trigger must be a lambda with one parameter"
                 raise _Stop(function, function.name, one)
-            arguments = lam.args
-            if (
-                len(arguments.posonlyargs) + len(arguments.args) != 1
-                or arguments.vararg
-                or arguments.kwarg
-                or arguments.kwonlyargs
-            ):
-                raise _Stop(function, function.name, one)
-            if arguments.posonlyargs:
-                message = (
-                    "the trigger must take the subject as a plain parameter, "
-                    "not positional-only"
-                )
-                raise _Stop(function, function.name, message)
-            if arguments.defaults:
-                message = "the trigger parameter has a default value"
+            if message := _trigger_fault(lam.args):
                 raise _Stop(function, function.name, message)
             return _Expressions(lam.args.args[0].arg, subject, self.parts).tree(
                 lam.body

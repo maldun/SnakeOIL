@@ -536,3 +536,17 @@ Approved by: maldun, 2026-11-2
 - `trigger=None`, test first (`tests/unit/test_trigger_none.py`): the default of the library signature was an error; it means no trigger now (`reader/states.py`).
 - Not done: the other items in the M-2 row, which the translator accepts with pilot warnings or silently (id equal to a part definition name, same name for entry and exit action, wrongly typed default, non-boolean constraint, `return "abc"` as a guard).
 - No requirement states the integer limit (REQ-SRD-066 covers multiplicity bounds). Proposed Text: "If an integer default or an integer in a constraint, guard or trigger is beyond -2147483647 to 2147483647, then the StructureReader, RequirementReader or BehaviorReader shall report an error with its line." As a requirement it would be split per reader.
+
+## N-1, N-3, N-4, N-6, N-7 of `verification-report-g-mvp-3-fixes.md` (2026-12-13)
+- Test first (`tests/unit/test_output_findings.py`): 5 cases red before (the file name in an ASCII and a Latin-1 locale, a write that fails half way, a full standard output, the name of a very long number). The cases for `trigger=False`, `0`, `''`, `...` and a name (N-6), a link and mode of the output, a device as output and a read-only output describe behaviour to keep and were green.
+- N-1: the package name comes from the file name read as UTF-8, whatever the locale (`reader/source.py`, `module_name`). A name that is not UTF-8 stays as the locale decoded it.
+- N-3: the output file is written beside itself and then replaced (`translate.py`, `write_file`); a link stays a link, the mode is kept, a device or pipe is written into, a read-only file is still refused. New: the directory must be writable, and a hard link to the old output keeps the old text. A full standard output ends with 2, not 120.
+- N-4: a very long number is named as one. A lone surrogate still ends with exit 2 without a line (Phase 2 decides).
+- N-5: the two port errors and the integer limit are in `docs/deviations.md`. The requirement texts proposed above are still not in the requirements.
+- N-7: the trigger parameter rules are their own function, so `StateReader.trigger` is below the complexity limit again. The constants standard is still not adopted.
+- Result (own run, not verification): all 10 stages of `stages.yaml` pass on a dirty tree, ruff and strict mypy pass, the 13 examples and 10 ports translate as before.
+
+## Record for `stages.yaml` (finding N-2 of `verification-report-g-mvp-3-fixes.md`, written 2026-12-13)
+- What: the steps `unit` (stage 1) and `unit-pilot` (stage 3) were added to `stages.yaml`, commit `2e311a5` (finding H-2). Nothing was removed or loosened.
+- How: staged by the agent as `staging/unit-stage/install-unit-stage.sh`; maldun ran the script and asked for the commit. The new checks of H-1 therefore run in the stages now.
+- Proposed as an amendment of a protected check. Number: – . Approved by: – (to be filled in by maldun; the agent does not record an approval).

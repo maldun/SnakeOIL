@@ -2,9 +2,23 @@
 """Names for problems found in the syntax tree: what the author wrote, not the tree's class."""
 
 import ast
+import os
+from pathlib import Path
 
 LIMIT = 40
 CLASS_MARKS = ("abstract", "private", "public", "usage")
+
+
+def module_name(file: str) -> str:
+    """The file name without its suffix, read as UTF-8 whatever the locale says.
+
+    A name that is not UTF-8 stays as the locale decoded it.
+    """
+    stem = Path(file).stem
+    try:
+        return os.fsencode(stem).decode("utf-8")
+    except UnicodeError:
+        return stem
 
 
 def source_name(node: ast.AST) -> str:
@@ -16,7 +30,9 @@ def source_name(node: ast.AST) -> str:
         node = node.value
     try:
         text = " ".join(ast.unparse(node).split())
-    except (ValueError, RecursionError):  # pragma: no cover
+    except (ValueError, RecursionError):  # an integer too long to print
+        if isinstance(node, ast.Constant):
+            return "a very long number"
         return type(node).__name__
     return text if len(text) <= LIMIT else text[: LIMIT - 3] + "..."
 

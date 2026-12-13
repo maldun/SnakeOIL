@@ -37,6 +37,7 @@ from snakeoil.reader.packages import PackageReader, doc_lines
 from snakeoil.reader.source import (
     decorator_text,
     keyword_note,
+    module_name,
     source_name,
     written_name,
 )
@@ -151,7 +152,7 @@ class _Reader:
                     self.problem(item, item.name, message)
 
     def read(self, tree: ast.Module) -> StructureModel:
-        model = StructureModel(module=Path(self.file).stem)
+        model = StructureModel(module=module_name(self.file))
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
         model.doc = doc_lines(ast.get_docstring(tree, clean=False))
         self.late_strings(tree.body)
@@ -1149,7 +1150,7 @@ def read_source(source: str, file: str, diagnostics: Diagnostics) -> StructureMo
             file, error.lineno or 0, error.offset or 0, "syntax", "error", error.msg
         )
         diagnostics.report(problem)
-        return StructureModel(module=Path(file).stem)
+        return StructureModel(module=module_name(file))
     return _Reader(file, diagnostics).read(tree)
 
 

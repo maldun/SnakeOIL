@@ -7,6 +7,9 @@ Exit code 0: no error. 1: the model has an error, nothing is written.
 2: the translator itself failed (missing or unreadable file, bad call).
 """
 
+import os
+import secrets
+import stat
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TextIO
@@ -32,6 +35,31 @@ def parse(argv: Sequence[str]) -> tuple[Path, Path | None] | None:
     if len(arguments) != 1:
         return None
     return Path(arguments[0]), output
+
+
+def write_file(output: Path, data: bytes) -> None:
+    """Write the data in one step: a failure leaves an existing file as it is.
+
+    The data goes into a new file beside the output, which then replaces it. A link
+    stays a link and the file keeps its mode. A device or pipe is written into.
+    """
+    if output.exists() and not output.is_file():
+        output.write_bytes(data)
+        return
+    target = output.resolve()
+    mode = stat.S_IMODE(target.stat().st_mode) if target.exists() else None
+    if mode is not None and not os.access(target, os.W_OK):
+        raise PermissionError(f"not writable: '{output}'")
+    new = target.with_name(f".snakeoil-{secrets.token_hex()}.tmp")
+    try:
+        # created with 0o666 less the umask, as a plain write creates a file
+        with open(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o666), "wb") as f:
+            f.write(data)
+        if mode is not None:
+            new.chmod(mode)
+        new.replace(target)
+    finally:
+        new.unlink(missing_ok=True)
 
 
 def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str | None:
@@ -75,12 +103,12 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     if diagnostics.has_errors:
         return MODEL_ERROR
     try:
-        # encoded before the file is opened: a failure leaves an existing file as it is
         data = text.encode("utf-8")
         if output is None:
             stdout.write(text)
+            stdout.flush()  # a full disk or a closed pipe shows here, not at exit
         else:
-            output.write_bytes(data)
+            write_file(output, data)
     except (OSError, UnicodeError) as error:
         print(f"cannot write the output: {error}", file=stderr)
         return FAILED

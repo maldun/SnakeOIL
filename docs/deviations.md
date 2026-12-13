@@ -35,3 +35,5 @@ The examples never use these forms. The reader (A-24 to A-27) reports each one a
 | arguments of `@on_entry` or `@on_exit` (`@on_entry(1)`, `@on_exit(x=2)`) | one error naming the method | REQ-SRD-124 |
 | a guard, constraint, entry or exit action with a default, an extra, keyword-only or positional-only parameter, a parameter annotation other than the subject, or a return annotation other than `bool` (guard, constraint) or `None` (action) | one error naming the method, at its line | REQ-SRD-125, REQ-RQR-035 |
 | extra arguments of `@requirement(...)` (anything but `id=`) | one error naming the argument | REQ-RQR-034 |
+| a default of a parameter of a `@port` method, a value on a member typed by a port definition or `Conjugate[...]` | one error naming the member or parameter | none yet |
+| an integer default, or an integer in a constraint, guard or trigger, beyond -2147483647 to 2147483647 (the OMG pilot cannot read it) | one error at its line | none yet |
