@@ -27,7 +27,7 @@ package Spec_snakeoil {
         //| |---|---|---|---|
         //| | 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
         //| | 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009, REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 |
-        //| | 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
+        //| | 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007, REQ-STR-042 |
         //| | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
@@ -2267,6 +2267,24 @@ package Spec_snakeoil {
         dependency 'REQ-STR-041:Parent:FR-10' from 'REQ-STR-041' to 'FR-10';
         dependency 'REQ-STR-041:Verified by:TC-SWR-069' from 'REQ-STR-041' to 'TC-SWR-069';
         dependency 'REQ-STR-041:Verified by:TC-TRN-012' from 'REQ-STR-041' to 'TC-TRN-012';
+        requirement def <'REQ-STR-042'> ReqStr042 {
+            doc /* The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports. */
+            attribute '@Title' = "Order of the model file";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-30 proposed 2026-12-15";
+        }
+        dependency 'REQ-STR-042:Parent:FR-2' from 'REQ-STR-042' to 'FR-2';
+        dependency 'REQ-STR-042:Verified by:TC-TRN-013' from 'REQ-STR-042' to 'TC-TRN-013';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2395,6 +2413,7 @@ package Spec_snakeoil {
         //| | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
         //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
         //| | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
+        //| | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2423,8 +2442,8 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4328,10 +4347,47 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A25-002:Applies to:TC-SRD-124' from 'TR-A25-002' to 'TC-SRD-124';
         dependency 'TR-A25-002:Requirement:REQ-SRD-119' from 'TR-A25-002' to 'REQ-SRD-119';
+        requirement def <'TR-A29-001'> TrA29001 {
+            doc /* The checks of A-29 shall run without network and without a container engine, build their models from source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "A-29 isolation";
+            attribute 'Applies to' = "TC-SRD-131, TC-SRD-132, TC-SRD-133, TC-SWR-069, TC-SWR-070, TC-SWR-071, TC-TRN-012";
+            attribute 'Requirement' = "REQ-SRD-101";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A29-001:Applies to:TC-SRD-131' from 'TR-A29-001' to 'TC-SRD-131';
+        dependency 'TR-A29-001:Applies to:TC-SRD-132' from 'TR-A29-001' to 'TC-SRD-132';
+        dependency 'TR-A29-001:Applies to:TC-SRD-133' from 'TR-A29-001' to 'TC-SRD-133';
+        dependency 'TR-A29-001:Applies to:TC-SWR-069' from 'TR-A29-001' to 'TC-SWR-069';
+        dependency 'TR-A29-001:Applies to:TC-SWR-070' from 'TR-A29-001' to 'TC-SWR-070';
+        dependency 'TR-A29-001:Applies to:TC-SWR-071' from 'TR-A29-001' to 'TC-SWR-071';
+        dependency 'TR-A29-001:Applies to:TC-TRN-012' from 'TR-A29-001' to 'TC-TRN-012';
+        dependency 'TR-A29-001:Requirement:REQ-SRD-101' from 'TR-A29-001' to 'REQ-SRD-101';
+        requirement def <'TR-A29-002'> TrA29002 {
+            doc /* The expected members and text of a context shall be those of the same class as a part definition, compared completely. */
+            attribute '@Title' = "A-29 known answers from the part definition";
+            attribute 'Applies to' = "TC-SRD-131, TC-SWR-069";
+            attribute 'Requirement' = "REQ-SRD-101";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A list of expected substrings would miss a dropped member, which is the defect of A-29.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A29-002:Applies to:TC-SRD-131' from 'TR-A29-002' to 'TC-SRD-131';
+        dependency 'TR-A29-002:Applies to:TC-SWR-069' from 'TR-A29-002' to 'TC-SWR-069';
+        dependency 'TR-A29-002:Requirement:REQ-SRD-101' from 'TR-A29-002' to 'REQ-SRD-101';
     }
     // file: test-spec.md
     package test_spec {
@@ -6356,7 +6412,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "a model with a part first in the source and attribute and port definitions after it";
-            attribute 'c6' = "definitions written before the part";
+            attribute 'c6' = "part, attribute and port definition in the order of their lines";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-023'> TcSwr023 {
@@ -6435,8 +6491,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-028";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort";
-            attribute 'c6' = "the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`";
+            attribute 'c5' = "a model whose lines have the part Context, the action definition IlluminateRegion, its usage and the port definition OnOffCmdPort";
+            attribute 'c6' = "the text has them in the order of their lines";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-031'> TcSwr031 {
@@ -6516,7 +6572,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "the scenario of order of state definitions";
-            attribute 'c6' = "state definitions after the part definitions";
+            attribute 'c6' = "state definitions at the place of their lines";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-039'> TcSwr039 {
@@ -7726,7 +7782,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "a bare and an assigned call of a derivation class in a context";
-            attribute 'c6' = "two derivation usages, the first without a name, with their bindings in the order of the definition";
+            attribute 'c6' = "two derivation usages, the first without a name, with their bindings in the order of the call";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SRD-110'> TcSrd110 {
@@ -8069,6 +8125,16 @@ package Spec_snakeoil {
             attribute 'c6' = "exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-TRN-013'> TcTrn013 {
+            // style: row
+            attribute 'c1' = "TC-TRN-013";
+            attribute 'c2' = "REQ-STR-042";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model file with comments between its parts";
+            attribute 'c6' = "exit code 0, the comments and parts in file order";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-WRT-011'> TcWrt011 {
             // style: row
             attribute 'c1' = "TC-WRT-011";
@@ -8136,7 +8202,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "an anonymous and a named derivation usage whose bindings are given in another order than the ends";
-            attribute 'c6' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the definition";
+            attribute 'c6' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the bindings";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-067'> TcSwr067 {
@@ -8187,6 +8253,26 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a context with the members `max_safe` and `maxSafe`";
             attribute 'c6' = "one error naming both";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-072'> TcSwr072 {
+            // style: row
+            attribute 'c1' = "TC-SWR-072";
+            attribute 'c2' = "REQ-SWR-065";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port";
+            attribute 'c6' = "the elements in the order of the file, the port definition before its part";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-073'> TcSwr073 {
+            // style: row
+            attribute 'c1' = "TC-SWR-073";
+            attribute 'c2' = "REQ-SWR-065";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a machine with a state, a transition, a state and a transition";
+            attribute 'c6' = "the reference and the entry first, then the four in file order";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-009'> TcTrn009 {
@@ -10771,7 +10857,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-021";
             attribute 'Given' = "a model whose source has the part Room first and then the attribute definition Request and the port definition RequestPort";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `attribute def Request;` before `port def RequestPort` before `part def Room`";
+            attribute 'Then' = "the text has `part def Room` before `attribute def Request;` before `port def RequestPort`";
             // derived
             objective { verify requirement : 'REQ-SWR-021'; }
         }
@@ -10841,9 +10927,9 @@ package Spec_snakeoil {
         verification def <'TC-SWR-030#scenario'> TcSwr030Scenario {
             attribute '@Title' = "Order of action definitions";
             attribute 'Verifies' = "REQ-SWR-028";
-            attribute 'Given' = "a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort";
+            attribute 'Given' = "a model whose source has the part Context first, then the action definition IlluminateRegion, the usage illuminate_region, and the port definition OnOffCmdPort";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`";
+            attribute 'Then' = "the text has `part def Context` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `port def OnOffCmdPort`";
             // derived
             objective { verify requirement : 'REQ-SWR-028'; }
         }
@@ -10916,7 +11002,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-034";
             attribute 'Given' = "a model whose source has the state machine GameFlow first, then the part SnakeGame, then the port definition KeyPort";
             attribute 'When' = "it is written";
-            attribute 'Then' = "the text has `port def KeyPort` before `part def SnakeGame` before `state def GameFlow`";
+            attribute 'Then' = "the text has `state def GameFlow` before `part def SnakeGame` before `port def KeyPort`";
             // derived
             objective { verify requirement : 'REQ-SWR-034'; }
         }
@@ -11941,7 +12027,7 @@ package Spec_snakeoil {
             attribute '@Title' = "Doc blocks of all elements";
             attribute 'Verifies' = "REQ-SWR-049";
             attribute 'Note' = "amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)";
-            attribute 'Given' = "a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)";
+            attribute 'Given' = "a hand-made model whose lines have the unit type, the part, the action and the machine, with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)";
             attribute 'When' = "it is written";
             attribute 'Then' = "`attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted";
             // derived
@@ -12060,7 +12146,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SRD-104";
             attribute 'Given' = "the derivation StopDerivation and in a context the declarations stop_in_time, brake_force and brake_response, the bare call `StopDerivation(response=brake_response, stop=stop_in_time, force=brake_force)` at line 20 and `link = StopDerivation(stop=stop_in_time, force=brake_force, response=brake_force)` at line 21";
             attribute 'When' = "it is read";
-            attribute 'Then' = "two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the definition (stop, force, response); the second binds response to brake_force; no problem";
+            attribute 'Then' = "two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the call (the first: response, stop, force); the second binds response to brake_force; no problem";
             // derived
             objective { verify requirement : 'REQ-SRD-104'; }
         }
@@ -12150,7 +12236,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-060";
             attribute 'Given' = "the derivation usage without a name of StopDerivation with the bindings in the order response, stop, force, and the usage link of it with the bindings in the order of the ends";
             attribute 'When' = "it is written";
-            attribute 'Then' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, each with `end stop ::> stopInTime;`, `end force ::> brakeForce;` and `end response ::> brakeResponse;` in this order, and `}`";
+            attribute 'Then' = "`#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the first with the end lines of response, stop and force, the second with those of stop, force and response, and `}`";
             // derived
             objective { verify requirement : 'REQ-SWR-060'; }
         }
@@ -12968,9 +13054,36 @@ package Spec_snakeoil {
             attribute 'Given' = "the model of TC-SRD-131 as a file";
             attribute 'When' = "it is translated";
             attribute 'Then' = "exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-STR-041'; }
+        }
+        verification def <'TC-SWR-072#scenario'> TcSwr072Scenario {
+            attribute '@Title' = "Elements keep their order";
+            attribute 'Verifies' = "REQ-SWR-065";
+            attribute 'Given' = "a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the elements in the order of the file, the port definition before its part";
+            // derived
+            objective { verify requirement : 'REQ-SWR-065'; }
+        }
+        verification def <'TC-SWR-073#scenario'> TcSwr073Scenario {
+            attribute '@Title' = "States and transitions keep their order";
+            attribute 'Verifies' = "REQ-SWR-065";
+            attribute 'Given' = "a machine with a state, a transition, a state and a transition";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the reference and the entry first, then the four in file order";
+            // derived
+            objective { verify requirement : 'REQ-SWR-065'; }
+        }
+        verification def <'TC-TRN-013#scenario'> TcTrn013Scenario {
+            attribute '@Title' = "Order of the model file";
+            attribute 'Verifies' = "REQ-STR-042";
+            attribute 'Given' = "a model file with comments between its parts";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "exit code 0, the comments and parts in file order";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-STR-042'; }
         }
     }
     // file: top-level-spec.md

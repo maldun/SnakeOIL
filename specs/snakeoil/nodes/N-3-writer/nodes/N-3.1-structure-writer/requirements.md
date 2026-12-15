@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
 | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
-| 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
+| 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021, REQ-SWR-065 |
 | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
 | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
 | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
@@ -609,7 +609,7 @@
 ### REQ-SWR-053 – Order of a package
 - Level: low   Subject: StructureWriter
 - Group: Package form elements
-- Text: The StructureWriter shall write the package in the order: documentation, imports, the definitions as before, aliases, comments.
+- Text: The StructureWriter shall write the documentation and the imports of a package first, then all other elements in the order of the model file.
 - Rationale: A fixed order keeps the output stable.
 - Parent: REQ-WRT-010
 - Priority: Must
@@ -617,7 +617,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-057
 - Status: Draft
-- History: slice 8 draft, 2026-11-29
+- History: slice 8 draft, 2026-11-29; A-30 proposed 2026-12-15
 
 ### REQ-SWR-054 – Comment text
 - Level: low   Subject: StructureWriter
@@ -700,7 +700,7 @@
 ### REQ-SWR-060 – Derivation usage
 - Level: low   Subject: StructureWriter
 - Group: Derivation form elements
-- Text: The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the definition.
+- Text: The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the bindings.
 - Rationale: Example: `end r1_2 ::> req1_1;`.
 - Parent: REQ-WRT-011
 - Priority: Must
@@ -708,7 +708,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-066
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15
 
 ### REQ-SWR-061 – Derivation import
 - Level: low   Subject: StructureWriter
@@ -726,7 +726,7 @@
 ### REQ-SWR-062 – Order and collisions of derivation elements
 - Level: low   Subject: StructureWriter
 - Group: Derivation form elements
-- Text: The StructureWriter shall write requirement definitions, derivation definitions, part usages and contexts in this order after the state machines, each in source order, and report an error for two with the same SysML name.
+- Text: The StructureWriter shall report an error for two requirement definitions, derivation definitions, part usages or contexts with the same SysML name.
 - Rationale: The writer groups blocks by kind (REQ-SWR-011). Example: the usages `Sys1` and `sys1` both give the SysML name `sys1`, as for the collisions of slices 5 and 6.
 - Parent: REQ-WRT-011
 - Priority: Must
@@ -734,7 +734,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-068
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15
 
 ### REQ-SWR-063 – Part members of a usage context
 - Level: low   Subject: StructureWriter
@@ -761,6 +761,19 @@
 - Verified by: TC-SWR-071
 - Status: Draft
 - History: A-29 proposed 2026-12-15
+
+### REQ-SWR-065 – Order of blocks
+- Level: low   Subject: StructureWriter
+- Group: Layout and problems
+- Text: The StructureWriter shall place its blocks and those of the requirement and behavior writers by the line of their element, states and transitions of a machine included.
+- Rationale: Example: a requirement class between two part classes is written between them. A generated port definition stays before its owner.
+- Parent: REQ-STR-042
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-072, TC-SWR-073
+- Status: Draft
+- History: A-30 proposed 2026-12-15
 
 ## Assumptions
 
@@ -833,6 +846,7 @@ none
 | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
 | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
 | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
+| REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
 
 ### IF-008 – Fragment interface
 - Level: low   Subject: StructureWriter

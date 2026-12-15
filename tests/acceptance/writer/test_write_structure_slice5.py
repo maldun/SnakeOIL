@@ -354,29 +354,29 @@ def test_tc_swr_029_an_interface_with_a_perform_has_a_block() -> None:
 
 
 @pytest.mark.req("REQ-SWR-028")
-def test_tc_swr_030_the_order_of_definitions_is_fixed() -> None:
-    """TC-SWR-030: port definitions, action definition, its usage, then part definitions.
+def test_tc_swr_030_definitions_and_usages_keep_their_order() -> None:
+    """TC-SWR-030: part, action definition, its usage and port definition keep their order.
 
-    Example: the source order is part, usage, action, port definition.
+    Example: the source order is part, action, usage, port definition.
     """
-    # Given a model whose source order is different
+    # Given a model with the four in mixed kinds
     model = StructureModel(
         "m",
         parts=[PartDef("Context", 1, [])],
         port_defs=[PortDefinition("OnOffCmdPort", [], 9)],
-        action_defs=[ActionDef("IlluminateRegion", 5, [])],
-        action_usages=[ActionUsage("illuminate_region", "IlluminateRegion", 3)],
+        action_defs=[ActionDef("IlluminateRegion", 3, [])],
+        action_usages=[ActionUsage("illuminate_region", "IlluminateRegion", 5)],
     )
 
     # When it is written
     text = write(model)
 
-    # Then the order is fixed
+    # Then the order is that of the lines
     marks = [
-        "port def OnOffCmdPort",
+        "part def Context",
         "action def IlluminateRegion",
         "action illuminateRegion : IlluminateRegion;",
-        "part def Context",
+        "port def OnOffCmdPort",
     ]
     positions = [text.index(m) for m in marks]
     assert positions == sorted(positions)

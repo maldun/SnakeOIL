@@ -56,7 +56,7 @@
 ### REQ-WRT-004 – Requirement definitions
 - Level: high   Subject: Writer
 - Group: Writing
-- Text: The Writer shall write the requirements of a model as SysML requirement definitions inside the package, after the parts.
+- Text: The Writer shall write the requirements of a model as SysML requirement definitions inside the package.
 - Rationale: REQ-RQT-001, REQ-RQT-002.
 - Parent: REQ-RQT-002
 - Priority: Must
@@ -64,7 +64,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-004
 - Status: Draft
-- History: –
+- History: –; A-30 proposed 2026-12-15
 
 ### REQ-WRT-005 – Prose warning
 - Level: high   Subject: Writer

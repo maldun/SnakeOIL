@@ -104,7 +104,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-004:Parent:REQ-WRT-004' from 'REQ-RQW-004' to 'REQ-WRT-004';
         dependency 'REQ-RQW-004:Verified by:TC-RQW-004' from 'REQ-RQW-004' to 'TC-RQW-004';
         requirement def <'REQ-RQW-005'> ReqRqw005 {
-            doc /* The RequirementWriter shall write the requirement definitions after the part definitions, in source order, separated by one blank line. */
+            doc /* The RequirementWriter shall return the requirement definitions in source order, one block each. */
             attribute '@Title' = "Position and layout";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
@@ -117,7 +117,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-005";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "–; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-RQW-005:Parent:REQ-WRT-004' from 'REQ-RQW-005' to 'REQ-WRT-004';
         dependency 'REQ-RQW-005:Verified by:TC-RQW-005' from 'REQ-RQW-005' to 'TC-RQW-005';

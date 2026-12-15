@@ -214,10 +214,10 @@ def test_tc_swr_037_transitions_have_one_condition() -> None:
 
 
 @pytest.mark.req("REQ-SWR-034")
-def test_tc_swr_038_state_definitions_come_after_the_parts() -> None:
-    """TC-SWR-038: the order of definitions puts state definitions after the part definitions.
+def test_tc_swr_038_state_definitions_keep_their_place() -> None:
+    """TC-SWR-038: a state definition is written at the place of its line.
 
-    Example: `port def KeyPort` before `part def SnakeGame` before `state def GameFlow`.
+    Example: `state def GameFlow` before `part def SnakeGame` before `port def KeyPort`.
     """
     # Given a model whose source has the machine first, then the part, then the port definition
     model = StructureModel(
@@ -230,11 +230,11 @@ def test_tc_swr_038_state_definitions_come_after_the_parts() -> None:
     # When it is written
     text = write(model)
 
-    # Then the order is fixed
+    # Then the order is that of the lines
     assert (
-        text.index("port def KeyPort")
+        text.index("state def GameFlow")
         < text.index("part def SnakeGame")
-        < text.index("state def GameFlow")
+        < text.index("port def KeyPort")
     )
 
 

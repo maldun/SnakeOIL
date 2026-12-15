@@ -27,7 +27,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| |---|---|---|---|
         //| | 1 | Package and types | Package, imports and type names | REQ-SWR-001, REQ-SWR-002, REQ-SWR-003 |
         //| | 2 | Structure elements | Parts, attributes, ports, unit types | REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020 |
-        //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021 |
+        //| | 3 | Layout and problems | Layout of the text, name warnings | REQ-SWR-011, REQ-SWR-012, REQ-SWR-021, REQ-SWR-065 |
         //| | 4 | Names | Names the SysML text can hold | REQ-SWR-013, REQ-SWR-014, REQ-SWR-015 |
         //| | 5 | Action elements | Action elements written as SysML | REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026, REQ-SWR-027 |
         //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
@@ -858,7 +858,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-052:Parent:REQ-WRT-010' from 'REQ-SWR-052' to 'REQ-WRT-010';
         dependency 'REQ-SWR-052:Verified by:TC-SWR-056' from 'REQ-SWR-052' to 'TC-SWR-056';
         requirement def <'REQ-SWR-053'> ReqSwr053 {
-            doc /* The StructureWriter shall write the package in the order: documentation, imports, the definitions as before, aliases, comments. */
+            doc /* The StructureWriter shall write the documentation and the imports of a package first, then all other elements in the order of the model file. */
             attribute '@Title' = "Order of a package";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -871,7 +871,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-057";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-SWR-053:Parent:REQ-WRT-010' from 'REQ-SWR-053' to 'REQ-WRT-010';
         dependency 'REQ-SWR-053:Verified by:TC-SWR-057' from 'REQ-SWR-053' to 'TC-SWR-057';
@@ -984,7 +984,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-059:Parent:REQ-WRT-011' from 'REQ-SWR-059' to 'REQ-WRT-011';
         dependency 'REQ-SWR-059:Verified by:TC-SWR-065' from 'REQ-SWR-059' to 'TC-SWR-065';
         requirement def <'REQ-SWR-060'> ReqSwr060 {
-            doc /* The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the definition. */
+            doc /* The StructureWriter shall write a derivation usage as `#derivation connection [<name>] : <Definition>` with one `end <end> ::> <declaration>;` line per end in the order of the bindings. */
             attribute '@Title' = "Derivation usage";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -997,7 +997,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-066";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-SWR-060:Parent:REQ-WRT-011' from 'REQ-SWR-060' to 'REQ-WRT-011';
         dependency 'REQ-SWR-060:Verified by:TC-SWR-066' from 'REQ-SWR-060' to 'TC-SWR-066';
@@ -1020,7 +1020,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-061:Parent:REQ-WRT-011' from 'REQ-SWR-061' to 'REQ-WRT-011';
         dependency 'REQ-SWR-061:Verified by:TC-SWR-067' from 'REQ-SWR-061' to 'TC-SWR-067';
         requirement def <'REQ-SWR-062'> ReqSwr062 {
-            doc /* The StructureWriter shall write requirement definitions, derivation definitions, part usages and contexts in this order after the state machines, each in source order, and report an error for two with the same SysML name. */
+            doc /* The StructureWriter shall report an error for two requirement definitions, derivation definitions, part usages or contexts with the same SysML name. */
             attribute '@Title' = "Order and collisions of derivation elements";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -1033,7 +1033,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-068";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-SWR-062:Parent:REQ-WRT-011' from 'REQ-SWR-062' to 'REQ-WRT-011';
         dependency 'REQ-SWR-062:Verified by:TC-SWR-068' from 'REQ-SWR-062' to 'TC-SWR-068';
@@ -1074,6 +1074,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-064:Parent:REQ-STR-041' from 'REQ-SWR-064' to 'REQ-STR-041';
         dependency 'REQ-SWR-064:Verified by:TC-SWR-071' from 'REQ-SWR-064' to 'TC-SWR-071';
+        requirement def <'REQ-SWR-065'> ReqSwr065 {
+            doc /* The StructureWriter shall place its blocks and those of the requirement and behavior writers by the line of their element, states and transitions of a machine included. */
+            attribute '@Title' = "Order of blocks";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Layout and problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: a requirement class between two part classes is written between them. A generated port definition stays before its owner.";
+            attribute 'Parent' = "REQ-STR-042";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-072, TC-SWR-073";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-30 proposed 2026-12-15";
+        }
+        dependency 'REQ-SWR-065:Parent:REQ-STR-042' from 'REQ-SWR-065' to 'REQ-STR-042';
+        dependency 'REQ-SWR-065:Verified by:TC-SWR-072' from 'REQ-SWR-065' to 'TC-SWR-072';
+        dependency 'REQ-SWR-065:Verified by:TC-SWR-073' from 'REQ-SWR-065' to 'TC-SWR-073';
         //| ## Assumptions
         //|
         //| none
@@ -1145,6 +1164,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
         //| | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
         //| | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
+        //| | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
         //|
         requirement def <'IF-008'> If008 {
             doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */

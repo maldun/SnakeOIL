@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Language syntax | Source rules every model follows; frozen between the subgoals | REQ-SYN-001, REQ-SYN-002, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005 |
 | 2 | Language forms | Constraint, state machine, port and unit forms; frozen | REQ-SYN-006, REQ-SYN-007, REQ-SYN-010, REQ-SYN-008, REQ-SYN-011, REQ-SYN-009, REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016 |
-| 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007 |
+| 3 | Structure translation | Parts and attributes become SysML (first MVP slice) | REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007, REQ-STR-042 |
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
@@ -1569,6 +1569,19 @@
 - Status: Draft
 - History: A-29 proposed 2026-12-15
 
+### REQ-STR-042 – Order of the model file
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports.
+- Rationale: Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-013
+- Status: Draft
+- History: A-30 proposed 2026-12-15
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1695,6 +1708,7 @@
 | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
 | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
 | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
+| REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

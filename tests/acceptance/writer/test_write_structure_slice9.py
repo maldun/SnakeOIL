@@ -197,8 +197,8 @@ def test_tc_swr_065_satisfy_declarations() -> None:
 
 
 @pytest.mark.req("REQ-SWR-060")
-def test_tc_swr_066_derivation_usages_follow_the_order_of_the_ends() -> None:
-    """TC-SWR-066: anonymous and named derivation connections with the ends in definition order.
+def test_tc_swr_066_derivation_usages_keep_the_order_of_their_bindings() -> None:
+    """TC-SWR-066: anonymous and named derivation connections with the ends in the order given.
 
     Example: `#derivation connection link : StopDerivation {`.
     """
@@ -223,14 +223,20 @@ def test_tc_swr_066_derivation_usages_follow_the_order_of_the_ends() -> None:
     # When it is written
     text = write(model)
 
-    # Then both heads and, for each, the three end lines in the order of the definition
+    # Then both heads and, for each, the three end lines in the order of its bindings
     ends = (
         "            end stop ::> stopInTime;\n"
         "            end force ::> brakeForce;\n"
         "            end response ::> brakeResponse;\n"
         "        }\n"
     )
-    assert "        #derivation connection : StopDerivation {\n" + ends in text
+    first = (
+        "            end response ::> brakeResponse;\n"
+        "            end stop ::> stopInTime;\n"
+        "            end force ::> brakeForce;\n"
+        "        }\n"
+    )
+    assert "        #derivation connection : StopDerivation {\n" + first in text
     assert "        #derivation connection link : StopDerivation {\n" + ends in text
 
 

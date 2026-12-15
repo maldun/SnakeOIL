@@ -1603,7 +1603,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-103:Parent:REQ-RDR-016' from 'REQ-SRD-103' to 'REQ-RDR-016';
         dependency 'REQ-SRD-103:Verified by:TC-SRD-108' from 'REQ-SRD-103' to 'TC-SRD-108';
         requirement def <'REQ-SRD-104'> ReqSrd104 {
-            doc /* The StructureReader shall read a call of a derivation class in a usage context as a derivation connection with its optional name, its definition and the satisfy declaration bound to each end. */
+            doc /* The StructureReader shall read a call of a derivation class in a usage context as a derivation connection with its optional name, its definition and the satisfy declaration bound to each end, in the order of the keywords. */
             attribute '@Title' = "Derivation usage reading";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1616,7 +1616,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-109";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-SRD-104:Parent:REQ-RDR-016' from 'REQ-SRD-104' to 'REQ-RDR-016';
         dependency 'REQ-SRD-104:Verified by:TC-SRD-109' from 'REQ-SRD-104' to 'TC-SRD-109';

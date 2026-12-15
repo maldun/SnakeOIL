@@ -573,3 +573,10 @@ Approved by: maldun, 2026-11-2
 - Fault in the baseline checks (agent): TC-SWR-069 and 071 declare `count: int`, which a part class rejects too; the form is `attribute[int]`. No trial implementation had been run. Correction staged: `staging/a29/patch_a29_attribute_form.py`, for maldun.
 - Result (own runs, not verification): without the correction 2 failed, 1059 passed; with it, on a scratch copy, 1061 passed. 50 large checks passed (real pilot). ruff and strict mypy on `src` and `tools` clean. The stage ladder was not run.
 - maldun ran the correction (2026-12-15). After it all 10 stages of `stages.yaml` pass on the uncommitted tree. New free check `tests/unit/test_source_order.py` (expected failure, wanted by maldun): the output should keep the order of the model file; no requirement changed.
+
+## Amendment A-30 (proposed 2026-12-15): the output keeps the order of the model file
+- Source: maldun during M-A; decisions in chat: always keep the order, inside elements too. Full text: `amendment-a30-source-order.md`.
+- Edited (Draft only): REQ-SWR-053, 060, 062, REQ-SRD-104, REQ-RQW-005, REQ-WRT-004; new REQ-STR-042, REQ-SWR-065; scenarios; `architecture.sysml`; mirrors. Not edited: REQ-SWR-021, 028, 031, 034 (Approved; proposed texts in the amendment).
+- Staged in `staging/a30/`: patch of TC-SWR-022, 030, 038, 060, 066, TC-SRD-109 and the lamp model of TC-WRT-006; `corpus_comments.sysml`; new TC-SWR-072, 073, TC-TRN-013; TR-A30-001, 002; `install-a30.sh`.
+- Rehearsed on a copy: installed, 11 fast checks fail; with a trial implementation 1064 pass and only `tests/unit/test_source_order.py` fails (its expected-failure mark has to go); the 50 large checks passed with the trial.
+- No code change. Approved by: – (to be filled in by maldun).

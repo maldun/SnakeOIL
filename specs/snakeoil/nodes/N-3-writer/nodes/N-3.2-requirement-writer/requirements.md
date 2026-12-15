@@ -68,7 +68,7 @@
 ### REQ-RQW-005 – Position and layout
 - Level: low   Subject: RequirementWriter
 - Group: Requirement definitions
-- Text: The RequirementWriter shall write the requirement definitions after the part definitions, in source order, separated by one blank line.
+- Text: The RequirementWriter shall return the requirement definitions in source order, one block each.
 - Rationale: Same layout rules as the structure writer (REQ-SWR-011).
 - Parent: REQ-WRT-004
 - Priority: Must
@@ -76,7 +76,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-005
 - Status: Draft
-- History: –
+- History: –; A-30 proposed 2026-12-15
 
 ### REQ-RQW-006 – Comparison and logic
 - Level: low   Subject: RequirementWriter

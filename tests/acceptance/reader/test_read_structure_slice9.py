@@ -324,7 +324,7 @@ def test_tc_srd_108_bad_references_and_declarations_are_errors() -> None:
 
 @pytest.mark.req("REQ-SRD-104")
 def test_tc_srd_109_a_derivation_call_is_a_connection() -> None:
-    """TC-SRD-109: a bare call is anonymous, an assigned call is named; ends in the order of the definition.
+    """TC-SRD-109: a bare call is anonymous, an assigned call is named; ends in the order of the call.
 
     Example: `link = StopDerivation(stop=a, force=b, response=b)`.
     """
@@ -339,16 +339,16 @@ def test_tc_srd_109_a_derivation_call_is_a_connection() -> None:
     # When it is read
     model, diagnostics, source = read(body)
 
-    # Then two derivation usages with the bindings in the order of the definition
+    # Then two derivation usages with the bindings in the order of the call
     assert diagnostics.problems == []
     uses = [m for m in context(model).members if isinstance(m, DerivationUse)]
     assert uses == [
         DerivationUse(
             "StopDerivation",
             [
+                ("response", "brake_response"),
                 ("stop", "stop_in_time"),
                 ("force", "brake_force"),
-                ("response", "brake_response"),
             ],
             line_of(source, "    StopDerivation(response=brake_response"),
             None,

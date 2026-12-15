@@ -1142,7 +1142,7 @@
 ### REQ-SRD-104 – Derivation usage reading
 - Level: low   Subject: StructureReader
 - Group: Derivation form reading
-- Text: The StructureReader shall read a call of a derivation class in a usage context as a derivation connection with its optional name, its definition and the satisfy declaration bound to each end.
+- Text: The StructureReader shall read a call of a derivation class in a usage context as a derivation connection with its optional name, its definition and the satisfy declaration bound to each end, in the order of the keywords.
 - Rationale: Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)`; the same declaration may serve two ends.
 - Parent: REQ-RDR-016
 - Priority: Must
@@ -1150,7 +1150,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-109
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15
 
 ### REQ-SRD-105 – Bad derivation usage
 - Level: low   Subject: StructureReader

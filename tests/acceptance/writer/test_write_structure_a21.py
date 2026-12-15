@@ -27,6 +27,12 @@ package M {
         doc /* Degrees. */
     }
 
+    part def Room {
+        part lamp {
+            doc /* The lamp. */
+        }
+    }
+
     action def Shine {
         doc /*
          * Shines,
@@ -34,12 +40,6 @@ package M {
          */
         action glow {
             doc /* Gives light. */
-        }
-    }
-
-    part def Room {
-        part lamp {
-            doc /* The lamp. */
         }
     }
 

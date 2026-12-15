@@ -210,7 +210,7 @@
 | TC-SWR-019 | REQ-SWR-018 | unit | 1 | a typed port usage and a conjugated one | `port p : T;` and `port p : ~T;` | exact (stage 1) |
 | TC-SWR-020 | REQ-SWR-019 | unit | 1 | a nested part ReflectingSource with one port, nested twice | `part reflectingSource {` with the members one step deeper | exact (stage 1) |
 | TC-SWR-021 | REQ-SWR-020 | unit | 1 | one interface | `interface personToLamp connect person.signalPort to lamp.signalPort;` | exact (stage 1) |
-| TC-SWR-022 | REQ-SWR-021 | unit | 1 | a model with a part first in the source and attribute and port definitions after it | definitions written before the part | exact (stage 1) |
+| TC-SWR-022 | REQ-SWR-021 | unit | 1 | a model with a part first in the source and attribute and port definitions after it | part, attribute and port definition in the order of their lines | exact (stage 1) |
 | TC-SWR-023 | REQ-SWR-008, REQ-SWR-019 | unit | 1 | a nested part Coil of Heater with a declarative port power_on; a nested part whose class name has no underscore | `port def HeaterCoilPowerOnPort` is written and used; the usage is `part coil {` | exact (stage 1) |
 | TC-SWR-024 | REQ-SWR-022 | unit | 1 | an action definition IlluminateRegion with a nested action SendOnOffCmd that has one out parameter on_off_cmd of type OnOffCmd | the text has `action def IlluminateRegion {` and, one step deeper, `action sendOnOffCmd {` with `out onOffCmd : OnOffCmd;` one step deeper again, each closed with `}` | exact (stage 1) |
 | TC-SWR-025 | REQ-SWR-023 | unit | 1 | a nested action with the typed out parameter light of type Light and the untyped in parameter on_off_cmd | the text has `out light : Light;` and `in onOffCmd;` | exact (stage 1) |
@@ -218,7 +218,7 @@
 | TC-SWR-027 | REQ-SWR-025 | unit | 1 | the action definition IlluminateRegion and the usage illuminate_region of it | the text has `action illuminateRegion : IlluminateRegion;` directly after the closing `}` of the definition | exact (stage 1) |
 | TC-SWR-028 | REQ-SWR-026 | unit | 1 | a part with the port on_off_cmd_port, a perform of illuminate_region.SendOnOffCmd with the out binding on_off_cmd = on_off_cmd_port.on_off_cmd, and a perform of illuminate_region.ReflectLight without a binding | the text has `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;` one step deeper and `}`, and `perform illuminateRegion.reflectLight;` | exact (stage 1) |
 | TC-SWR-029 | REQ-SWR-027 | unit | 1 | an interface user_to_flashlight between User.on_off_cmd_port and Flashlight.on_off_cmd_port with the perform of the flow on_off_cmd_flow of illuminate_region | the text has the line `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {` without a semicolon, then `perform illuminateRegion.onOffCmdFlow;` one step deeper, then `}` | exact (stage 1) |
-| TC-SWR-030 | REQ-SWR-028 | unit | 1 | a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort | the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context` | exact (stage 1) |
+| TC-SWR-030 | REQ-SWR-028 | unit | 1 | a model whose lines have the part Context, the action definition IlluminateRegion, its usage and the port definition OnOffCmdPort | the text has them in the order of their lines | exact (stage 1) |
 | TC-SWR-031 | REQ-SWR-029 | unit | 1 | an action with the parameters `my_x` and `myX`, and two action usages `my_use` and `myUse` | one error naming `my_x` and `myX` and one naming `my_use` and `myUse`; no text is presented as valid | exact (stage 1) |
 | TC-SWR-032 | REQ-SWR-029 | unit | 1 | the usages `glow` (of G) and `act9` (of the action definition `act9`) with the attribute definition `glow` | one error naming `glow` twice at the usage line and one for `act9` | exact (stage 1) |
 | TC-SWR-033 | REQ-SWR-012 | unit | 1 | an action with the parameter `start` and a nested action `self` with the parameter `start` | three warnings at the lines of the three members and no error | exact (stage 1) |
@@ -226,7 +226,7 @@
 | TC-SWR-035 | REQ-SWR-031 | unit | 1 | the scenario of states and the entry transition | `entry; then idle;` before the states in source order | exact (stage 1) |
 | TC-SWR-036 | REQ-SWR-032 | unit | 1 | the scenario of entry and exit actions | `entry action resetScore;` and `exit action saveHighscore;` with the body as a comment | exact (stage 1) |
 | TC-SWR-037 | REQ-SWR-033 | unit | 1 | the scenario of transitions with conditions | transition lines with the condition from the trigger and the guard joined with `and` | exact (stage 1) |
-| TC-SWR-038 | REQ-SWR-034 | unit | 1 | the scenario of order of state definitions | state definitions after the part definitions | exact (stage 1) |
+| TC-SWR-038 | REQ-SWR-034 | unit | 1 | the scenario of order of state definitions | state definitions at the place of their lines | exact (stage 1) |
 | TC-SWR-039 | REQ-SWR-035 | unit | 1 | the scenario of names in state machines | one error per collision and one warning for a reserved name | exact (stage 1) |
 | TC-SWR-040 | REQ-SWR-036 | unit | 1 | a machine on the part `gadget` (lower camel case), and one on the part `do` | one error naming the machine and the subject; no text is presented as valid | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
@@ -347,7 +347,7 @@
 | TC-SRD-106 | REQ-SRD-101 | unit | 1 | `@usage class SafetyCase(Part)` with a docstring and members | the context SafetyCase with its documentation and its members in source order | exact (stage 1) |
 | TC-SRD-107 | REQ-SRD-102 | unit | 1 | `vehicle = ref(vehicle)` and `brake_force = satisfy(BrakeForce, by="vehicle.brakes")` | a reference vehicle and a declaration brake_force of BrakeForce with the path vehicle.brakes | exact (stage 1) |
 | TC-SRD-108 | REQ-SRD-103 | unit | 1 | six bad references and declarations | one error naming the member at its line for each | exact (stage 1) |
-| TC-SRD-109 | REQ-SRD-104 | unit | 1 | a bare and an assigned call of a derivation class in a context | two derivation usages, the first without a name, with their bindings in the order of the definition | exact (stage 1) |
+| TC-SRD-109 | REQ-SRD-104 | unit | 1 | a bare and an assigned call of a derivation class in a context | two derivation usages, the first without a name, with their bindings in the order of the call | exact (stage 1) |
 | TC-SRD-110 | REQ-SRD-105 | unit | 1 | five bad derivation usages | one error naming the usage at its line for each | exact (stage 1) |
 | TC-SRD-111 | REQ-SRD-106 | unit | 1 | `x = 3` inside a usage context | one error at its line, none else | exact (stage 1) |
 | TC-SRD-112 | REQ-SRD-107 | unit | 1 | a requirement class, a part class and a usage with the names of earlier elements | one error naming the name and the first line for each | exact (stage 1) |
@@ -382,18 +382,21 @@
 | TC-RQR-037 | REQ-RQR-035 | unit | 1 | `def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int` | one error each, naming the method | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-TRN-012 | REQ-STR-041 | component | 1 | the model of TC-SRD-131 as a file | exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context` | exact (stage 1) |
+| TC-TRN-013 | REQ-STR-042 | component | 1 | a model file with comments between its parts | exit code 0, the comments and parts in file order | exact (stage 1) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
 | TC-SWR-062 | REQ-SWR-056 | unit | 1 | the derivation StopDerivation with three ends | `#derivation connection def StopDerivation {` and three end lines | exact (stage 1) |
 | TC-SWR-063 | REQ-SWR-057 | unit | 1 | the usage vehicle with two nested usages and a usage without nested ones | a body with two part lines, and `part x : Brakes;` | exact (stage 1) |
 | TC-SWR-064 | REQ-SWR-058 | unit | 1 | the context SafetyCase with documentation and a reference | `part safetyCase {`, the doc block, then `ref :>> vehicle;` | exact (stage 1) |
 | TC-SWR-065 | REQ-SWR-059 | unit | 1 | three declarations with paths vehicle, vehicle.brakes and vehicle.controller | three satisfy lines | exact (stage 1) |
-| TC-SWR-066 | REQ-SWR-060 | unit | 1 | an anonymous and a named derivation usage whose bindings are given in another order than the ends | `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the definition | exact (stage 1) |
+| TC-SWR-066 | REQ-SWR-060 | unit | 1 | an anonymous and a named derivation usage whose bindings are given in another order than the ends | `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the bindings | exact (stage 1) |
 | TC-SWR-067 | REQ-SWR-061 | unit | 1 | a model with a derivation and one without | the import line once after the ScalarValues import, and none in the other | exact (stage 1) |
 | TC-SWR-068 | REQ-SWR-062 | unit | 1 | a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1 | the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision | exact (stage 1) |
 | TC-SWR-069 | REQ-SWR-063 | component | 1 | the model of TC-SRD-131, once marked usage and once not | the two texts differ only in `part context {` for `part def Context {` | exact (stage 1) |
 | TC-SWR-070 | REQ-SWR-063 | component | 1 | the model of TC-SRD-132 | the satisfy line, the nested part and the `ref :>>` line in this order | exact (stage 1) |
 | TC-SWR-071 | REQ-SWR-064 | component | 1 | a context with the members `max_safe` and `maxSafe` | one error naming both | exact (stage 1) |
+| TC-SWR-072 | REQ-SWR-065 | component | 1 | a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port | the elements in the order of the file, the port definition before its part | exact (stage 1) |
+| TC-SWR-073 | REQ-SWR-065 | component | 1 | a machine with a state, a transition, a state and a transition | the reference and the entry first, then the four in file order | exact (stage 1) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -1781,7 +1784,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-SWR-021
 - Given: a model whose source has the part Room first and then the attribute definition Request and the port definition RequestPort
 - When: it is written
-- Then: the text has `attribute def Request;` before `port def RequestPort` before `part def Room`
+- Then: the text has `part def Room` before `attribute def Request;` before `port def RequestPort`
 
 ### TC-SWR-023 – Port definitions of nested ports and usage names
 - Verifies: REQ-SWR-008, REQ-SWR-019
@@ -1827,9 +1830,9 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-SWR-030 – Order of action definitions
 - Verifies: REQ-SWR-028
-- Given: a model whose source has the part Context first, then the usage illuminate_region, the action definition IlluminateRegion, and the port definition OnOffCmdPort
+- Given: a model whose source has the part Context first, then the action definition IlluminateRegion, the usage illuminate_region, and the port definition OnOffCmdPort
 - When: it is written
-- Then: the text has `port def OnOffCmdPort` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `part def Context`
+- Then: the text has `part def Context` before `action def IlluminateRegion` before `action illuminateRegion : IlluminateRegion;` before `port def OnOffCmdPort`
 
 ### TC-SWR-031 – Name collisions in actions
 - Verifies: REQ-SWR-029
@@ -1878,7 +1881,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-SWR-034
 - Given: a model whose source has the state machine GameFlow first, then the part SnakeGame, then the port definition KeyPort
 - When: it is written
-- Then: the text has `port def KeyPort` before `part def SnakeGame` before `state def GameFlow`
+- Then: the text has `state def GameFlow` before `part def SnakeGame` before `port def KeyPort`
 
 ### TC-SWR-039 – Names in state machines
 - Verifies: REQ-SWR-035
@@ -2606,7 +2609,7 @@ package Snake {
 ### TC-SWR-060 – Doc blocks of all elements
 - Verifies: REQ-SWR-049
 - Note: amendment A-21 (finding F-3 of the slice 8 verification, IF-002 v7)
-- Given: a hand-made model with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)
+- Given: a hand-made model whose lines have the unit type, the part, the action and the machine, with the documentation of TC-SRD-099 (the action text `Shines,` / `  then stops.`)
 - When: it is written
 - Then: `attribute def Celsius :> Real {` with `doc /* Degrees. */` and `}`; the doc block is the first line in the bodies of `action def Shine` (an asterisk block of two lines), `action glow`, `part lamp`, `state def Flow` (before `ref room : Room;`) and `state off`; `state on;` stays without a body; the whole text is the one in the check, which the real pilot accepted
 
@@ -2686,7 +2689,7 @@ package Snake {
 - Verifies: REQ-SRD-104
 - Given: the derivation StopDerivation and in a context the declarations stop_in_time, brake_force and brake_response, the bare call `StopDerivation(response=brake_response, stop=stop_in_time, force=brake_force)` at line 20 and `link = StopDerivation(stop=stop_in_time, force=brake_force, response=brake_force)` at line 21
 - When: it is read
-- Then: two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the definition (stop, force, response); the second binds response to brake_force; no problem
+- Then: two derivation usages: the first without a name at line 20, the second named link at line 21; both of StopDerivation, with the bindings in the order of the call (the first: response, stop, force); the second binds response to brake_force; no problem
 
 ### TC-SRD-110 – Bad derivation usage
 - Verifies: REQ-SRD-105
@@ -2746,7 +2749,7 @@ package Snake {
 - Verifies: REQ-SWR-060
 - Given: the derivation usage without a name of StopDerivation with the bindings in the order response, stop, force, and the usage link of it with the bindings in the order of the ends
 - When: it is written
-- Then: `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, each with `end stop ::> stopInTime;`, `end force ::> brakeForce;` and `end response ::> brakeResponse;` in this order, and `}`
+- Then: `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the first with the end lines of response, stop and force, the second with those of stop, force and response, and `}`
 
 ### TC-SWR-067 – Derivation import
 - Verifies: REQ-SWR-061
@@ -3300,3 +3303,21 @@ package Snake {
 - Given: the model of TC-SRD-131 as a file
 - When: it is translated
 - Then: exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`
+
+### TC-SWR-072 – Elements keep their order
+- Verifies: REQ-SWR-065
+- Given: a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port
+- When: it is written
+- Then: the elements in the order of the file, the port definition before its part
+
+### TC-SWR-073 – States and transitions keep their order
+- Verifies: REQ-SWR-065
+- Given: a machine with a state, a transition, a state and a transition
+- When: it is written
+- Then: the reference and the entry first, then the four in file order
+
+### TC-TRN-013 – Order of the model file
+- Verifies: REQ-STR-042
+- Given: a model file with comments between its parts
+- When: it is written
+- Then: exit code 0, the comments and parts in file order

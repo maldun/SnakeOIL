@@ -7,8 +7,8 @@
 | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002 |
+| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -791,6 +791,28 @@
 - Kind: unit
 - Text: The expected members and text of a context shall be those of the same class as a part definition, compared completely.
 - Rationale: A list of expected substrings would miss a dropped member, which is the defect of A-29.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A30-001 – A-30 isolation
+- Applies to: TC-SWR-072, TC-SWR-073, TC-TRN-013
+- Requirement: REQ-SWR-065
+- Group: Isolation
+- Kind: setup
+- Text: The checks of A-30 shall run without network and without a container engine, build their models from source strings, and write no file outside a temporary folder.
+- Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-A30-002 – A-30 order compared completely
+- Applies to: TC-SWR-072, TC-SWR-073, TC-TRN-013
+- Requirement: REQ-SWR-065
+- Group: Known answers
+- Kind: unit
+- Text: Each check shall take the expected order from the order of the statements in its source, require every mark exactly once or find its first place, and compare the whole list of places.
+- Rationale: A check of one pair of elements would pass while another kind is still grouped.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
 - Status: Draft

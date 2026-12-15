@@ -43,7 +43,7 @@ def lamp_model() -> StructureModel:
     ends = (("Person", "request_port"), ("Lamp", "request_port"))
     room = PartDef(
         "Room",
-        14,
+        32,
         [
             NestedPart(
                 "Person", 15, [PortUsage("request_port", "RequestPort", False, 16)]
@@ -67,21 +67,21 @@ def lamp_model() -> StructureModel:
         [room],
         [
             AttributeType(
-                "Request", 8, doc=["A request to switch the lamp on or off."]
+                "Request", 12, doc=["A request to switch the lamp on or off."]
             ),
-            AttributeType("Glow", 12, doc=["The light of the lamp."]),
+            AttributeType("Glow", 16, doc=["The light of the lamp."]),
         ],
         [
             PortDefinition(
                 "RequestPort",
-                [PortDecl("request", "out", "Request", 17)],
-                16,
+                [PortDecl("request", "out", "Request", 21)],
+                20,
                 doc=["Sends a request."],
             ),
             PortDefinition(
                 "GlowPort",
-                [PortDecl("glow", "out", "Glow", 21)],
-                20,
+                [PortDecl("glow", "out", "Glow", 27)],
+                26,
                 doc=["Sends light."],
             ),
         ],
@@ -217,10 +217,10 @@ def test_tc_swr_021_an_interface_is_written_with_its_two_ends() -> None:
 
 
 @pytest.mark.req("REQ-SWR-021")
-def test_tc_swr_022_definitions_come_before_the_parts() -> None:
-    """TC-SWR-022: attribute and port definitions are written before the part definitions.
+def test_tc_swr_022_definitions_keep_the_order_of_their_lines() -> None:
+    """TC-SWR-022: part, attribute and port definitions are written in the order of their lines.
 
-    Example: `attribute def Request;`, then `port def RequestPort`, then `part def Room`.
+    Example: `part def Room`, then `attribute def Request;`, then `port def RequestPort`.
     """
     # Given a model with a part and, in the model's lists, the definitions
     model = StructureModel(
@@ -234,11 +234,11 @@ def test_tc_swr_022_definitions_come_before_the_parts() -> None:
     # When it is written
     text = write(model)
 
-    # Then the order in the text is attribute definition, port definition, part
+    # Then the order in the text is part, attribute definition, port definition
     order = [
+        text.index("part def Room"),
         text.index("attribute def Request;"),
         text.index("port def RequestPort"),
-        text.index("part def Room"),
     ]
     assert order == sorted(order)
 

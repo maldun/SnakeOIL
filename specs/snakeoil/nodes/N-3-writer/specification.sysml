@@ -87,7 +87,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         dependency 'REQ-WRT-003:Parent:REQ-REF-005' from 'REQ-WRT-003' to 'REQ-REF-005';
         dependency 'REQ-WRT-003:Verified by:TC-WRT-003' from 'REQ-WRT-003' to 'TC-WRT-003';
         requirement def <'REQ-WRT-004'> ReqWrt004 {
-            doc /* The Writer shall write the requirements of a model as SysML requirement definitions inside the package, after the parts. */
+            doc /* The Writer shall write the requirements of a model as SysML requirement definitions inside the package. */
             attribute '@Title' = "Requirement definitions";
             attribute 'Level' = "high";
             attribute 'Subject' = "Writer"; // joined
@@ -100,7 +100,7 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-WRT-004";
             attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'History' = "–; A-30 proposed 2026-12-15";
         }
         dependency 'REQ-WRT-004:Parent:REQ-RQT-002' from 'REQ-WRT-004' to 'REQ-RQT-002';
         dependency 'REQ-WRT-004:Verified by:TC-WRT-004' from 'REQ-WRT-004' to 'TC-WRT-004';
