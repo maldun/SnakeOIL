@@ -10,7 +10,10 @@
 | A-29 | **Not yet verified.** The new and changed requirements are met for the forms tried, but one high finding (H-1) changes the meaning of a model without any message, and the approval of the amendment is not recorded (G-1). |
 | `144c9a3` | **Verified with findings** (low only). |
 
-Proposed by: Claude Sonnet 5.5, 2026-12-15.   Approved by: – (a person; not filled in by the agent)
+Proposed by: Claude Sonnet 5.5, 2026-12-15.
+
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
 
 ## Findings
 

@@ -549,7 +549,9 @@ Approved by: maldun, 2026-11-2
 ## Record for `stages.yaml` (finding N-2 of `verification-report-g-mvp-3-fixes.md`, written 2026-12-13)
 - What: the steps `unit` (stage 1) and `unit-pilot` (stage 3) were added to `stages.yaml`, commit `2e311a5` (finding H-2). Nothing was removed or loosened.
 - How: staged by the agent as `staging/unit-stage/install-unit-stage.sh`; maldun ran the script and asked for the commit. The new checks of H-1 therefore run in the stages now.
-- Proposed as an amendment of a protected check. Number: – . Approved by: – (to be filled in by maldun; the agent does not record an approval).
+- Proposed as an amendment of a protected check. Number: – . The agent does not record an approval.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
 
 ## W-1 to W-4, W-8 and W-9 of `verification-report-g-mvp-3-fixes-2.md` (2026-12-13)
 - Test first (`tests/unit/test_output_findings.py`): 6 cases red before (a second name of the output, `/dev/stdout` appending to a log, a link loop, a closed standard output with and without `-o`, old content that cannot be put back).
@@ -565,7 +567,8 @@ Approved by: maldun, 2026-11-2
 - Staged in `specs/snakeoil/staging/a29/`: three new check files, the patch of TC-SRD-111, `test-requirements-a29.md` (TR-A29-001, 002), `install-a29.sh`. Written directly by the agent.
 - Run on a scratch copy before any code change: the 8 new checks fail. No throwaway implementation was run, so that they can all pass is not shown yet.
 - No code change. After approval: reader, writer, `contracts/IF-002` (version 9: `UsageContext.members` also holds part class members), `docs/deviations.md` (D-1 goes), the Flashlight ports (local, `third_party/`), check program and diagrams of M-A.
-- Approved by: – (to be filled in by maldun).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
 
 ## A-29 implemented (2026-12-15)
 - Baseline `429726c`, tag `plan-baseline-a29`.
@@ -579,14 +582,18 @@ Approved by: maldun, 2026-11-2
 - Edited (Draft only): REQ-SWR-053, 060, 062, REQ-SRD-104, REQ-RQW-005, REQ-WRT-004; new REQ-STR-042, REQ-SWR-065; scenarios; `architecture.sysml`; mirrors. Not edited: REQ-SWR-021, 028, 031, 034 (Approved; proposed texts in the amendment).
 - Staged in `staging/a30/`: patch of TC-SWR-022, 030, 038, 060, 066, TC-SRD-109 and the lamp model of TC-WRT-006; `corpus_comments.sysml`; new TC-SWR-072, 073, TC-TRN-013; TR-A30-001, 002; `install-a30.sh`.
 - Rehearsed on a copy: installed, 11 fast checks fail; with a trial implementation 1064 pass and only `tests/unit/test_source_order.py` fails (its expected-failure mark has to go); the 50 large checks passed with the trial.
-- No code change. Approved by: – (to be filled in by maldun).
+- No code change at the time of the proposal.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
 
 ## Amendment A-32 (proposed 2026-12-15): names inside a body; findings H-1, M-1, M-2 of `verification-report-a29.md`
 - H-1 (reproduced by this session): a context member captures `satisfy ... by`, exit 0. M-1: a member named like a requirement definition or action usage gives output the pilot rejects.
 - Decision proposed: an error, not a qualified path in the output.
 - Draft: REQ-STR-043, REQ-SWR-066; TC-SWR-074 to 080; `architecture.sysml`, mirrors. 077 to 080 pin behaviour that no check saw (M-2).
 - Staged in `staging/a32/`: tests, TR-A32-001, 002, `install-a32.sh`. Trial on a clone of `plan-baseline-a30`: the 11 new cases pass; without the rule 6 fail; no further check of the tree changes.
-- Order proposed: before the implementation of A-30. No code change. Approved by: – (to be filled in by maldun).
+- Order proposed: before the implementation of A-30. No code change at the time of the proposal.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
 
 ## Licence change (2026-12-15): LGPL-3.0-or-later to MPL-2.0
 - Decided by maldun (sole owner; private repository). Details: `relicense-mpl2.md`.

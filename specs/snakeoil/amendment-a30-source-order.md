@@ -78,4 +78,5 @@ check in the trial.
 - File order is the default output (maldun, 2026-12-15, as there is no performance gain in
   grouping). No option for the grouped form is planned.
 
-Approved by: – (to be filled in by maldun).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15

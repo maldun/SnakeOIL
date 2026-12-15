@@ -46,10 +46,15 @@ overlooks something would look like a passing translator.
 Equal models do not show that a deviation is acceptable (M-A stays), and behaviour is not
 executed. Only forms that have a reference file are covered.
 
-## For you to decide
-1. Who writes the reference files: you, or a fresh agent that is given the model files and
-   the SysML standard but not the writer or its output (proposed, reviewed by you)?
-2. Is the OMG comparison (point 3) wanted as a check, or is the local aid enough?
-3. Should the large check be a merge stage (`stages.yaml`, yours to change)?
+## Decided in chat (maldun, 2026-12-15)
+1. A fresh agent writes the reference files. It is given the model files, the rules of the
+   dialect (names, deviations) and the SysML standard, but neither the translator's source nor
+   any SysML it wrote, and it works outside this repository. maldun reviews the files. It is an
+   AI of the same model family, so a shared misreading is possible.
+2. The comparison with the OMG originals is a project check; it is skipped with a message if
+   they are not fetched.
+3. The large check becomes a merge stage. maldun changes `stages.yaml`; the agent stages the
+   step.
 
-Approved by: – (to be filled in by maldun).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-15
