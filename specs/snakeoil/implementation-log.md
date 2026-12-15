@@ -616,3 +616,6 @@ Approved by: maldun, 2026-11-2
 - Staged in `staging/a31/`. No code change at the time of the proposal.
 - Decided by:
 - Date:
+
+## A-31 implemented (2026-12-15)
+- `tools/model_compare.py`, `tools/Dump.java`; changelog. No change in `src/`. TC-REF-011 to 014 green with the real pilot.
