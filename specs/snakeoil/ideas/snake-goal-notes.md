@@ -22,10 +22,26 @@ sketch to discuss, not a design.
 | computed values (middle of the board) | `calc def` | a plain function with annotations | expressions only, or statements too? |
 | condition on a value inside a value (`head.x`) | feature path | allowed in constraints | only a limit of today's reader |
 
+## Central question of Explore: does the model become a program?
+maldun (2026-12-16): Explore has to find out whether there is a good answer. Named ways:
+explanations, an extension that lets pseudo code describe behavior, or something completely
+different.
+
+| Way | Idea | For | Against (to test in Explore) |
+|---|---|---|---|
+| Explanations (prose) | behavior stays in docstrings and requirement text | nothing new to build; reads well | not checkable; two agents may read it differently |
+| Pseudo code | a method body describes the steps, loosely or in a small subset | exact order and effects, familiar to programmers | loose text is prose again; a strict subset is a programming language |
+| Properties instead of steps (agent's proposal) | state what must hold before and after a step, and always; leave the how to the implementer; check or prove it | the model stays a specification; the same statements test every implementation | writing complete properties is hard; "the head moves one cell" is easy, "all other cells stay" is often forgotten |
+| Something else | examples as part of the model (given, when, then), state tables, or a mix | examples are unambiguous and testable | cover only the cases written |
+
+How to decide: take three rules of the game of different kinds (movement, food placement,
+steering), write each in every way, give each version to a fresh agent, and compare what the
+implementations do under the same tests. Judge also how long each is and how readily maldun
+reads it.
+
 ## Beyond single forms
-- **How much behaviour belongs in a model?** With assignments and calculations the model
-  starts to be a program. A line is needed: what must two implementations agree on, and what
-  is theirs to choose.
+- **The line.** Whatever the way: what must two implementations agree on, and what is theirs
+  to choose.
 - **Input, chance and screen** are the environment of the game. Keys, random food and the
   display could be ports of the game, which would also let a test control the food.
 - **Checking behaviour.** The acceptance scenarios need an interface that every
@@ -37,6 +53,7 @@ sketch to discuss, not a design.
 
 ## Suggested next steps (Explore)
 1. Requirements interview: which of the needs above must be formal, and which may stay prose.
-2. Write the game twice by hand in SysML, once minimal and once complete, and have maldun
-   read both: the language should follow from the SysML wanted.
-3. Only then the Python forms, with strict mypy and ruff tried on each sketch.
+2. The comparison of the ways above, on three rules.
+3. Write the game by hand in SysML in the way chosen and have maldun read it: the language
+   should follow from the SysML wanted.
+4. Only then the Python forms, with strict mypy and ruff tried on each sketch.
