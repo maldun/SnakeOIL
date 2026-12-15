@@ -795,6 +795,8 @@ package SnakeOILArchitecture {
     satisfy reqStr041 by system.writer.structureWriter;
     requirement reqStr042 : Spec_snakeoil::requirements::ReqStr042;
     satisfy reqStr042 by system.writer.structureWriter;
+    requirement reqStr043 : Spec_snakeoil::requirements::ReqStr043;
+    satisfy reqStr043 by system.writer.structureWriter;
     requirement reqRef009 : Spec_snakeoil::requirements::ReqRef009;
     satisfy reqRef009 by system.referenceCheck;
     requirement reqRef010 : Spec_snakeoil::requirements::ReqRef010;
@@ -871,6 +873,8 @@ package SnakeOILArchitecture {
     satisfy reqSwr064Node by system.writer.structureWriter;
     requirement reqSwr065Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr065;
     satisfy reqSwr065Node by system.writer.structureWriter;
+    requirement reqSwr066Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr066;
+    satisfy reqSwr066Node by system.writer.structureWriter;
 
     // slice 3: requirements translation
     requirement reqLib009Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib009;

@@ -43,7 +43,7 @@ package Spec_snakeoil {
         //| | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
-        //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041 |
+        //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
         //|
         //| ## Requirements
         //|
@@ -2285,6 +2285,26 @@ package Spec_snakeoil {
         }
         dependency 'REQ-STR-042:Parent:FR-2' from 'REQ-STR-042' to 'FR-2';
         dependency 'REQ-STR-042:Verified by:TC-TRN-013' from 'REQ-STR-042' to 'TC-TRN-013';
+        requirement def <'REQ-STR-043'> ReqStr043 {
+            doc /* If a member of a part definition or usage context would hide an element that a statement of its body refers to, then the SnakeOILSystem shall report an error naming the member. */
+            attribute '@Title' = "No hidden names";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by=\"lamp\")` was written without a message and meant the member (verification of A-29, H-1).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-32 proposed 2026-12-15";
+        }
+        dependency 'REQ-STR-043:Parent:FR-2' from 'REQ-STR-043' to 'FR-2';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-074' from 'REQ-STR-043' to 'TC-SWR-074';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-075' from 'REQ-STR-043' to 'TC-SWR-075';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-076' from 'REQ-STR-043' to 'TC-SWR-076';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2414,6 +2434,7 @@ package Spec_snakeoil {
         //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
         //| | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
         //| | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
+        //| | REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2442,8 +2463,8 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4383,11 +4404,83 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A29-002:Applies to:TC-SRD-131' from 'TR-A29-002' to 'TC-SRD-131';
         dependency 'TR-A29-002:Applies to:TC-SWR-069' from 'TR-A29-002' to 'TC-SWR-069';
         dependency 'TR-A29-002:Requirement:REQ-SRD-101' from 'TR-A29-002' to 'REQ-SRD-101';
+        requirement def <'TR-A30-001'> TrA30001 {
+            doc /* The checks of A-30 shall run without network and without a container engine, build their models from source strings, and write no file outside a temporary folder. */
+            attribute '@Title' = "A-30 isolation";
+            attribute 'Applies to' = "TC-SWR-072, TC-SWR-073, TC-TRN-013";
+            attribute 'Requirement' = "REQ-SWR-065";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A30-001:Applies to:TC-SWR-072' from 'TR-A30-001' to 'TC-SWR-072';
+        dependency 'TR-A30-001:Applies to:TC-SWR-073' from 'TR-A30-001' to 'TC-SWR-073';
+        dependency 'TR-A30-001:Applies to:TC-TRN-013' from 'TR-A30-001' to 'TC-TRN-013';
+        dependency 'TR-A30-001:Requirement:REQ-SWR-065' from 'TR-A30-001' to 'REQ-SWR-065';
+        requirement def <'TR-A30-002'> TrA30002 {
+            doc /* Each check shall take the expected order from the order of the statements in its source, require every mark exactly once or find its first place, and compare the whole list of places. */
+            attribute '@Title' = "A-30 order compared completely";
+            attribute 'Applies to' = "TC-SWR-072, TC-SWR-073, TC-TRN-013";
+            attribute 'Requirement' = "REQ-SWR-065";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check of one pair of elements would pass while another kind is still grouped.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A30-002:Applies to:TC-SWR-072' from 'TR-A30-002' to 'TC-SWR-072';
+        dependency 'TR-A30-002:Applies to:TC-SWR-073' from 'TR-A30-002' to 'TC-SWR-073';
+        dependency 'TR-A30-002:Applies to:TC-TRN-013' from 'TR-A30-002' to 'TC-TRN-013';
+        dependency 'TR-A30-002:Requirement:REQ-SWR-065' from 'TR-A30-002' to 'REQ-SWR-065';
+        requirement def <'TR-A32-001'> TrA32001 {
+            doc /* The checks of A-32 shall run without network and without a container engine and build their models from source strings. */
+            attribute '@Title' = "A-32 isolation";
+            attribute 'Applies to' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-077, TC-SWR-078, TC-SWR-079, TC-SWR-080";
+            attribute 'Requirement' = "REQ-SWR-066";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A32-001:Applies to:TC-SWR-074' from 'TR-A32-001' to 'TC-SWR-074';
+        dependency 'TR-A32-001:Applies to:TC-SWR-075' from 'TR-A32-001' to 'TC-SWR-075';
+        dependency 'TR-A32-001:Applies to:TC-SWR-076' from 'TR-A32-001' to 'TC-SWR-076';
+        dependency 'TR-A32-001:Applies to:TC-SWR-077' from 'TR-A32-001' to 'TC-SWR-077';
+        dependency 'TR-A32-001:Applies to:TC-SWR-078' from 'TR-A32-001' to 'TC-SWR-078';
+        dependency 'TR-A32-001:Applies to:TC-SWR-079' from 'TR-A32-001' to 'TC-SWR-079';
+        dependency 'TR-A32-001:Applies to:TC-SWR-080' from 'TR-A32-001' to 'TC-SWR-080';
+        dependency 'TR-A32-001:Requirement:REQ-SWR-066' from 'TR-A32-001' to 'REQ-SWR-066';
+        requirement def <'TR-A32-002'> TrA32002 {
+            doc /* Each check shall require exactly the expected problems, one error for a hiding member and none for the counter case. */
+            attribute '@Title' = "A-32 every problem counted";
+            attribute 'Applies to' = "TC-SWR-074, TC-SWR-075, TC-SWR-076";
+            attribute 'Requirement' = "REQ-SWR-066";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A second error for one fault, or an error for a harmless name, must not pass.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A32-002:Applies to:TC-SWR-074' from 'TR-A32-002' to 'TC-SWR-074';
+        dependency 'TR-A32-002:Applies to:TC-SWR-075' from 'TR-A32-002' to 'TC-SWR-075';
+        dependency 'TR-A32-002:Applies to:TC-SWR-076' from 'TR-A32-002' to 'TC-SWR-076';
+        dependency 'TR-A32-002:Requirement:REQ-SWR-066' from 'TR-A32-002' to 'REQ-SWR-066';
     }
     // file: test-spec.md
     package test_spec {
@@ -8273,6 +8366,76 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a machine with a state, a transition, a state and a transition";
             attribute 'c6' = "the reference and the entry first, then the four in file order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-074'> TcSwr074 {
+            // style: row
+            attribute 'c1' = "TC-SWR-074";
+            attribute 'c2' = "REQ-SWR-066";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a context member named like the start of a one-step and of a two-step `by` path";
+            attribute 'c6' = "one error naming the member";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-075'> TcSwr075 {
+            // style: row
+            attribute 'c1' = "TC-SWR-075";
+            attribute 'c2' = "REQ-SWR-066";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a member named like a requirement definition or an action usage used in its body or below, in a context and a part class";
+            attribute 'c6' = "one error naming the member";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-076'> TcSwr076 {
+            // style: row
+            attribute 'c1' = "TC-SWR-076";
+            attribute 'c2' = "REQ-SWR-066";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a `ref` used by a path and a member named like an element not used there";
+            attribute 'c6' = "no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-077'> TcSwr077 {
+            // style: row
+            attribute 'c1' = "TC-SWR-077";
+            attribute 'c2' = "REQ-SWR-064";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a member `start` in a part class and in a context";
+            attribute 'c6' = "one warning each";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-078'> TcSwr078 {
+            // style: row
+            attribute 'c1' = "TC-SWR-078";
+            attribute 'c2' = "REQ-SWR-063";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a context with a `@port` method";
+            attribute 'c6' = "the port definition once, before the context";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-079'> TcSwr079 {
+            // style: row
+            attribute 'c1' = "TC-SWR-079";
+            attribute 'c2' = "REQ-SWR-064";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`max_safe` and `maxSafe` in a nested part of a context";
+            attribute 'c6' = "one error naming both";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-080'> TcSwr080 {
+            // style: row
+            attribute 'c1' = "TC-SWR-080";
+            attribute 'c2' = "REQ-SRD-101";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a context member with `subsets` of a sibling and of an unknown name";
+            attribute 'c6' = "the clause written; an error for the unknown name";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-009'> TcTrn009 {
@@ -13081,9 +13244,72 @@ package Spec_snakeoil {
             attribute 'Given' = "a model file with comments between its parts";
             attribute 'When' = "it is written";
             attribute 'Then' = "exit code 0, the comments and parts in file order";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-STR-042'; }
+        }
+        verification def <'TC-SWR-074#scenario'> TcSwr074Scenario {
+            attribute '@Title' = "A member captures a satisfy path";
+            attribute 'Verifies' = "REQ-SWR-066";
+            attribute 'Given' = "a context member named like the start of a one-step and of a two-step `by` path";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming the member";
+            // derived
+            objective { verify requirement : 'REQ-SWR-066'; }
+        }
+        verification def <'TC-SWR-075#scenario'> TcSwr075Scenario {
+            attribute '@Title' = "A member hides a definition or action usage";
+            attribute 'Verifies' = "REQ-SWR-066";
+            attribute 'Given' = "a member named like a requirement definition or an action usage used in its body or below, in a context and a part class";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming the member";
+            // derived
+            objective { verify requirement : 'REQ-SWR-066'; }
+        }
+        verification def <'TC-SWR-076#scenario'> TcSwr076Scenario {
+            attribute '@Title' = "Harmless names";
+            attribute 'Verifies' = "REQ-SWR-066";
+            attribute 'Given' = "a `ref` used by a path and a member named like an element not used there";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "no problem";
+            // derived
+            objective { verify requirement : 'REQ-SWR-066'; }
+        }
+        verification def <'TC-SWR-077#scenario'> TcSwr077Scenario {
+            attribute '@Title' = "Reserved names in a context";
+            attribute 'Verifies' = "REQ-SWR-064";
+            attribute 'Given' = "a member `start` in a part class and in a context";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one warning each";
+            // derived
+            objective { verify requirement : 'REQ-SWR-064'; }
+        }
+        verification def <'TC-SWR-078#scenario'> TcSwr078Scenario {
+            attribute '@Title' = "Port method in a context";
+            attribute 'Verifies' = "REQ-SWR-063";
+            attribute 'Given' = "a context with a `@port` method";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the port definition once, before the context";
+            // derived
+            objective { verify requirement : 'REQ-SWR-063'; }
+        }
+        verification def <'TC-SWR-079#scenario'> TcSwr079Scenario {
+            attribute '@Title' = "Nested names in a context";
+            attribute 'Verifies' = "REQ-SWR-064";
+            attribute 'Given' = "`max_safe` and `maxSafe` in a nested part of a context";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming both";
+            // derived
+            objective { verify requirement : 'REQ-SWR-064'; }
+        }
+        verification def <'TC-SWR-080#scenario'> TcSwr080Scenario {
+            attribute '@Title' = "Subsets in a context";
+            attribute 'Verifies' = "REQ-SRD-101";
+            attribute 'Given' = "a context member with `subsets` of a sibling and of an unknown name";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "the clause written; an error for the unknown name";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SRD-101'; }
         }
     }
     // file: top-level-spec.md

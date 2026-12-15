@@ -397,6 +397,13 @@
 | TC-SWR-071 | REQ-SWR-064 | component | 1 | a context with the members `max_safe` and `maxSafe` | one error naming both | exact (stage 1) |
 | TC-SWR-072 | REQ-SWR-065 | component | 1 | a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port | the elements in the order of the file, the port definition before its part | exact (stage 1) |
 | TC-SWR-073 | REQ-SWR-065 | component | 1 | a machine with a state, a transition, a state and a transition | the reference and the entry first, then the four in file order | exact (stage 1) |
+| TC-SWR-074 | REQ-SWR-066 | component | 1 | a context member named like the start of a one-step and of a two-step `by` path | one error naming the member | exact (stage 1) |
+| TC-SWR-075 | REQ-SWR-066 | component | 1 | a member named like a requirement definition or an action usage used in its body or below, in a context and a part class | one error naming the member | exact (stage 1) |
+| TC-SWR-076 | REQ-SWR-066 | component | 1 | a `ref` used by a path and a member named like an element not used there | no problem | exact (stage 1) |
+| TC-SWR-077 | REQ-SWR-064 | component | 1 | a member `start` in a part class and in a context | one warning each | exact (stage 1) |
+| TC-SWR-078 | REQ-SWR-063 | component | 1 | a context with a `@port` method | the port definition once, before the context | exact (stage 1) |
+| TC-SWR-079 | REQ-SWR-064 | component | 1 | `max_safe` and `maxSafe` in a nested part of a context | one error naming both | exact (stage 1) |
+| TC-SWR-080 | REQ-SRD-101 | component | 1 | a context member with `subsets` of a sibling and of an unknown name | the clause written; an error for the unknown name | exact (stage 1) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -3321,3 +3328,45 @@ package Snake {
 - Given: a model file with comments between its parts
 - When: it is written
 - Then: exit code 0, the comments and parts in file order
+
+### TC-SWR-074 – A member captures a satisfy path
+- Verifies: REQ-SWR-066
+- Given: a context member named like the start of a one-step and of a two-step `by` path
+- When: it is written
+- Then: one error naming the member
+
+### TC-SWR-075 – A member hides a definition or action usage
+- Verifies: REQ-SWR-066
+- Given: a member named like a requirement definition or an action usage used in its body or below, in a context and a part class
+- When: it is written
+- Then: one error naming the member
+
+### TC-SWR-076 – Harmless names
+- Verifies: REQ-SWR-066
+- Given: a `ref` used by a path and a member named like an element not used there
+- When: it is written
+- Then: no problem
+
+### TC-SWR-077 – Reserved names in a context
+- Verifies: REQ-SWR-064
+- Given: a member `start` in a part class and in a context
+- When: it is written
+- Then: one warning each
+
+### TC-SWR-078 – Port method in a context
+- Verifies: REQ-SWR-063
+- Given: a context with a `@port` method
+- When: it is written
+- Then: the port definition once, before the context
+
+### TC-SWR-079 – Nested names in a context
+- Verifies: REQ-SWR-064
+- Given: `max_safe` and `maxSafe` in a nested part of a context
+- When: it is written
+- Then: one error naming both
+
+### TC-SWR-080 – Subsets in a context
+- Verifies: REQ-SRD-101
+- Given: a context member with `subsets` of a sibling and of an unknown name
+- When: it is written
+- Then: the clause written; an error for the unknown name

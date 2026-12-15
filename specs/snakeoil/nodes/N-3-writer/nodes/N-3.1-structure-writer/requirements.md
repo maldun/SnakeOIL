@@ -15,7 +15,7 @@
 | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
 | 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
 | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-| 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064 |
+| 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064, REQ-SWR-066 |
 | 10 | Interface contracts | What the node hands to others | IF-008 |
 
 ## Requirements
@@ -775,6 +775,19 @@
 - Status: Draft
 - History: A-30 proposed 2026-12-15
 
+### REQ-SWR-066 – Members that hide names
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: If a member of a part definition or usage context has the SysML name of a package element referred to in the same body or in a body inside it, then the StructureWriter shall report an error naming the member and that name.
+- Rationale: Referred to are the types of members, the requirement, derivation definition and path start of a derivation form, and the action usage of a perform. A member that is a `ref` is that element, so it hides nothing. A member named like its own type keeps its earlier error.
+- Parent: REQ-STR-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076
+- Status: Draft
+- History: A-32 proposed 2026-12-15
+
 ## Assumptions
 
 none
@@ -847,6 +860,7 @@ none
 | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
 | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
 | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
+| REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
 
 ### IF-008 – Fragment interface
 - Level: low   Subject: StructureWriter

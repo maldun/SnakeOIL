@@ -580,3 +580,10 @@ Approved by: maldun, 2026-11-2
 - Staged in `staging/a30/`: patch of TC-SWR-022, 030, 038, 060, 066, TC-SRD-109 and the lamp model of TC-WRT-006; `corpus_comments.sysml`; new TC-SWR-072, 073, TC-TRN-013; TR-A30-001, 002; `install-a30.sh`.
 - Rehearsed on a copy: installed, 11 fast checks fail; with a trial implementation 1064 pass and only `tests/unit/test_source_order.py` fails (its expected-failure mark has to go); the 50 large checks passed with the trial.
 - No code change. Approved by: – (to be filled in by maldun).
+
+## Amendment A-32 (proposed 2026-12-15): names inside a body; findings H-1, M-1, M-2 of `verification-report-a29.md`
+- H-1 (reproduced by this session): a context member captures `satisfy ... by`, exit 0. M-1: a member named like a requirement definition or action usage gives output the pilot rejects.
+- Decision proposed: an error, not a qualified path in the output.
+- Draft: REQ-STR-043, REQ-SWR-066; TC-SWR-074 to 080; `architecture.sysml`, mirrors. 077 to 080 pin behaviour that no check saw (M-2).
+- Staged in `staging/a32/`: tests, TR-A32-001, 002, `install-a32.sh`. Trial on a clone of `plan-baseline-a30`: the 11 new cases pass; without the rule 6 fail; no further check of the tree changes.
+- Order proposed: before the implementation of A-30. No code change. Approved by: – (to be filled in by maldun).

@@ -25,7 +25,7 @@
 | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
-| 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041 |
+| 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
 
 ## Requirements
 
@@ -1582,6 +1582,19 @@
 - Status: Draft
 - History: A-30 proposed 2026-12-15
 
+### REQ-STR-043 – No hidden names
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: If a member of a part definition or usage context would hide an element that a statement of its body refers to, then the SnakeOILSystem shall report an error naming the member.
+- Rationale: In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by="lamp")` was written without a message and meant the member (verification of A-29, H-1).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076
+- Status: Draft
+- History: A-32 proposed 2026-12-15
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1709,6 +1722,7 @@
 | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
 | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
 | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
+| REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
