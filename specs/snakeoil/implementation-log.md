@@ -607,3 +607,12 @@ Approved by: maldun, 2026-11-2
 - `writer/structure.py`: `placed_definitions`, `placed_others`, `in_file_order`; `states.py`: states and transitions by line; derivation ends in the order of the call (reader and writer).
 - IF-002 v10 (binding order). `docs/deviations.md` D-9 and D-16, changelog. The mark of `tests/unit/test_source_order.py` is removed.
 - Still open for maldun: REQ-SWR-021, 028, 031, 034 are Approved and still describe the grouping; proposed texts in `amendment-a30-source-order.md`.
+
+## Amendment A-31 (proposed 2026-12-15): check automatically that translations mean the same
+- Text and decisions of maldun (1a, 2a, 3a): `amendment-a31-model-equality.md`. Draft: REQ-REF-011 to 013; TC-REF-011 to 014; TR-A31-001, 002.
+- Reference files: written by a fresh agent in an empty folder (tool calls checked: none outside it). `rules.md`, its input, was written by the implementing session and states several SysML forms of the derivation part literally: for those the reference is not independent.
+- Trial on a clone: the ten translations equal their references without any change to either; planted changes reported; nine OMG ports equal their originals after the rewrites (D-4, D-7, D-11, D-13, D-15, D-16).
+- The checks sit in `tests/acceptance/reference/`, so the existing stage `accept-pilot` runs them; `stages.yaml` needs no step.
+- Staged in `staging/a31/`. No code change at the time of the proposal.
+- Decided by:
+- Date:

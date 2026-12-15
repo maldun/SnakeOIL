@@ -354,6 +354,10 @@
 | TC-SRD-113 | REQ-SRD-108 | unit | 1 | seven classes without a base; two requirement classes and a class inside a function | one error naming the class at its line for each; no error for the other three | exact (stage 1) |
 | TC-TRN-010 | REQ-SRD-108 | component | 1 | a model whose class has no base, translated with -o | exit code 1, nothing written, file, line and class named | exact (stage 1) |
 | TC-REF-010 | REQ-REF-010 | large | 3 | the eight ports from third_party/ (skipped if not fetched) | each ACCEPTED with the declarations of the example; strict mypy and ruff without findings | verdict (stage 3) |
+| TC-REF-011 | REQ-REF-011 | large | 3 | the ten corpus and lamp examples and their reference files | every model equals its reference | exact (stage 3) |
+| TC-REF-012 | REQ-REF-012 | large | 3 | a model and eight copies, each with one change | differences for each copy | exact (stage 3) |
+| TC-REF-013 | REQ-REF-012 | large | 3 | a model, a reordered and a relaid copy | no difference | exact (stage 3) |
+| TC-REF-014 | REQ-REF-013 | large | 3 | each port, its fetched original and the rewrite rules (skipped if not fetched) | no difference | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -3370,3 +3374,27 @@ package Snake {
 - Given: a context member with `subsets` of a sibling and of an unknown name
 - When: it is written
 - Then: the clause written; an error for the unknown name
+
+### TC-REF-011 – Translations equal their references
+- Verifies: REQ-REF-011
+- Given: the ten corpus and lamp examples and their reference files
+- When: the pilot resolves and compares them
+- Then: every model equals its reference
+
+### TC-REF-012 – Planted changes are reported
+- Verifies: REQ-REF-012
+- Given: a model and eight copies, each with one change
+- When: the pilot resolves and compares them
+- Then: differences for each copy
+
+### TC-REF-013 – Order and layout are no difference
+- Verifies: REQ-REF-012
+- Given: a model, a reordered and a relaid copy
+- When: the pilot resolves and compares them
+- Then: no difference
+
+### TC-REF-014 – OMG ports equal their originals
+- Verifies: REQ-REF-013
+- Given: each port, its fetched original and the rewrite rules (skipped if not fetched)
+- When: the pilot resolves and compares them
+- Then: no difference

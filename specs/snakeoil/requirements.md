@@ -15,7 +15,7 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -1595,6 +1595,45 @@
 - Status: Draft
 - History: A-32 proposed 2026-12-15
 
+### REQ-REF-011 – Translations equal their references
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example.
+- Rationale: The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-011
+- Status: Draft
+- History: A-31 proposed 2026-12-15
+
+### REQ-REF-012 – The model comparison reports changes
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: When the model comparison is given two files that differ in a name, type, multiplicity, specialization, direction, connection end, documentation text or number of elements, the SnakeOILSystem shall report the difference.
+- Rationale: A comparison that overlooks something would look like a passing translator. Order of members and layout are no difference.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-012, TC-REF-013
+- Status: Draft
+- History: A-31 proposed 2026-12-15
+
+### REQ-REF-013 – OMG ports equal their originals
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations.
+- Rationale: Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-014
+- Status: Draft
+- History: A-31 proposed 2026-12-15
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1723,6 +1762,9 @@
 | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
 | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
 | REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
+| REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
+| REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013 | Draft |
+| REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

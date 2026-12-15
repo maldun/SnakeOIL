@@ -58,3 +58,20 @@ executed. Only forms that have a reference file are covered.
 
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-15
+
+## Prepared (2026-12-15), added after the signature above
+- Requirements REQ-REF-011 to 013 (in `requirements.md`; this numbering replaces the one above),
+  TC-REF-011 to 014, TR-A31-001 and 002. Staged: `staging/a31/install-a31.sh`; the tool as
+  tried: `staging/a31/trial-tools/`.
+- Reference files: the ten translations equal them; no file was adjusted on either side.
+- OMG: all nine originals equal the ports after the rewrites in `omg_rewrites.toml`. The tenth
+  port (`flashlight_structure`) has no original of its own and is not compared.
+- The checks run in the existing stage `accept-pilot`; `stages.yaml` is not changed.
+
+Limits found while preparing:
+- The dialect guide given to the reference author (`rules.md`, written by the implementing
+  session) names the SysML forms of the derivation part and of several others. There the
+  reference confirms that the translator follows the guide, not that the guide is right.
+- The rewrite file quotes short lines of the OMG examples (EPL-2.0) in the repository.
+- The Flashlight port is compared without its header docstring, which is a note about
+  deviations and has no counterpart in the original.

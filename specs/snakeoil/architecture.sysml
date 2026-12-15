@@ -801,6 +801,12 @@ package SnakeOILArchitecture {
     satisfy reqRef009 by system.referenceCheck;
     requirement reqRef010 : Spec_snakeoil::requirements::ReqRef010;
     satisfy reqRef010 by system.referenceCheck;
+    requirement reqRef011 : Spec_snakeoil::requirements::ReqRef011;
+    satisfy reqRef011 by system.referenceCheck;
+    requirement reqRef012 : Spec_snakeoil::requirements::ReqRef012;
+    satisfy reqRef012 by system.referenceCheck;
+    requirement reqRef013 : Spec_snakeoil::requirements::ReqRef013;
+    satisfy reqRef013 by system.referenceCheck;
     requirement reqLib034Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib034;
     satisfy reqLib034Node by system.languageLib;
     requirement reqLib035Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib035;

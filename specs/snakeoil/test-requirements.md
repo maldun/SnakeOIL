@@ -7,8 +7,8 @@
 | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002 |
+| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -836,5 +836,27 @@
 - Text: Each check shall require exactly the expected problems, one error for a hiding member and none for the counter case.
 - Rationale: A second error for one fault, or an error for a harmless name, must not pass.
 - Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A31-001 – A-31 reference files independent
+- Applies to: TC-REF-011
+- Requirement: REQ-REF-011
+- Group: Known answers
+- Kind: setup
+- Text: A reference file shall be written without sight of the translator or its output and shall not be changed to make a check pass without the decision of maldun.
+- Rationale: A reference taken from the output shows only that nothing changed.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A31-002 – A-31 real pilot, no shared folder
+- Applies to: TC-REF-011, TC-REF-012, TC-REF-013, TC-REF-014
+- Requirement: REQ-REF-012
+- Group: Isolation
+- Kind: setup
+- Text: The checks of A-31 shall resolve their files with the pinned pilot in the development container, mount only the pilot folder and a temporary folder, and write no file elsewhere.
+- Rationale: A recorded transcript would not notice a change of the translator.
+- Credibility aspect: measurement conditions
 - Verified by: inspection
 - Status: Draft

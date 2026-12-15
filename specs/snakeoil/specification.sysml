@@ -33,7 +33,7 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -2305,6 +2305,64 @@ package Spec_snakeoil {
         dependency 'REQ-STR-043:Verified by:TC-SWR-074' from 'REQ-STR-043' to 'TC-SWR-074';
         dependency 'REQ-STR-043:Verified by:TC-SWR-075' from 'REQ-STR-043' to 'TC-SWR-075';
         dependency 'REQ-STR-043:Verified by:TC-SWR-076' from 'REQ-STR-043' to 'TC-SWR-076';
+        requirement def <'REQ-REF-011'> ReqRef011 {
+            doc /* For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example. */
+            attribute '@Title' = "Translations equal their references";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-31 proposed 2026-12-15";
+        }
+        dependency 'REQ-REF-011:Parent:FR-10' from 'REQ-REF-011' to 'FR-10';
+        dependency 'REQ-REF-011:Parent:FR-2' from 'REQ-REF-011' to 'FR-2';
+        dependency 'REQ-REF-011:Verified by:TC-REF-011' from 'REQ-REF-011' to 'TC-REF-011';
+        requirement def <'REQ-REF-012'> ReqRef012 {
+            doc /* When the model comparison is given two files that differ in a name, type, multiplicity, specialization, direction, connection end, documentation text or number of elements, the SnakeOILSystem shall report the difference. */
+            attribute '@Title' = "The model comparison reports changes";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison that overlooks something would look like a passing translator. Order of members and layout are no difference.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-012, TC-REF-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-31 proposed 2026-12-15";
+        }
+        dependency 'REQ-REF-012:Parent:FR-10' from 'REQ-REF-012' to 'FR-10';
+        dependency 'REQ-REF-012:Parent:FR-2' from 'REQ-REF-012' to 'FR-2';
+        dependency 'REQ-REF-012:Verified by:TC-REF-012' from 'REQ-REF-012' to 'TC-REF-012';
+        dependency 'REQ-REF-012:Verified by:TC-REF-013' from 'REQ-REF-012' to 'TC-REF-013';
+        requirement def <'REQ-REF-013'> ReqRef013 {
+            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations. */
+            attribute '@Title' = "OMG ports equal their originals";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-31 proposed 2026-12-15";
+        }
+        dependency 'REQ-REF-013:Parent:FR-10' from 'REQ-REF-013' to 'FR-10';
+        dependency 'REQ-REF-013:Parent:FR-2' from 'REQ-REF-013' to 'FR-2';
+        dependency 'REQ-REF-013:Verified by:TC-REF-014' from 'REQ-REF-013' to 'TC-REF-014';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2435,6 +2493,9 @@ package Spec_snakeoil {
         //| | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
         //| | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
         //| | REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
+        //| | REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
+        //| | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013 | Draft |
+        //| | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2463,8 +2524,8 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4475,12 +4536,45 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A32-002:Applies to:TC-SWR-074' from 'TR-A32-002' to 'TC-SWR-074';
         dependency 'TR-A32-002:Applies to:TC-SWR-075' from 'TR-A32-002' to 'TC-SWR-075';
         dependency 'TR-A32-002:Applies to:TC-SWR-076' from 'TR-A32-002' to 'TC-SWR-076';
         dependency 'TR-A32-002:Requirement:REQ-SWR-066' from 'TR-A32-002' to 'REQ-SWR-066';
+        requirement def <'TR-A31-001'> TrA31001 {
+            doc /* A reference file shall be written without sight of the translator or its output and shall not be changed to make a check pass without the decision of maldun. */
+            attribute '@Title' = "A-31 reference files independent";
+            attribute 'Applies to' = "TC-REF-011";
+            attribute 'Requirement' = "REQ-REF-011";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A reference taken from the output shows only that nothing changed.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-A31-001:Applies to:TC-REF-011' from 'TR-A31-001' to 'TC-REF-011';
+        dependency 'TR-A31-001:Requirement:REQ-REF-011' from 'TR-A31-001' to 'REQ-REF-011';
+        requirement def <'TR-A31-002'> TrA31002 {
+            doc /* The checks of A-31 shall resolve their files with the pinned pilot in the development container, mount only the pilot folder and a temporary folder, and write no file elsewhere. */
+            attribute '@Title' = "A-31 real pilot, no shared folder";
+            attribute 'Applies to' = "TC-REF-011, TC-REF-012, TC-REF-013, TC-REF-014";
+            attribute 'Requirement' = "REQ-REF-012";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A recorded transcript would not notice a change of the translator.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A31-002:Applies to:TC-REF-011' from 'TR-A31-002' to 'TC-REF-011';
+        dependency 'TR-A31-002:Applies to:TC-REF-012' from 'TR-A31-002' to 'TC-REF-012';
+        dependency 'TR-A31-002:Applies to:TC-REF-013' from 'TR-A31-002' to 'TC-REF-013';
+        dependency 'TR-A31-002:Applies to:TC-REF-014' from 'TR-A31-002' to 'TC-REF-014';
+        dependency 'TR-A31-002:Requirement:REQ-REF-012' from 'TR-A31-002' to 'REQ-REF-012';
     }
     // file: test-spec.md
     package test_spec {
@@ -7937,6 +8031,46 @@ package Spec_snakeoil {
             attribute 'c5' = "the eight ports from third_party/ (skipped if not fetched)";
             attribute 'c6' = "each ACCEPTED with the declarations of the example; strict mypy and ruff without findings";
             attribute 'c7' = "verdict (stage 3)";
+        }
+        verification def <'TC-REF-011'> TcRef011 {
+            // style: row
+            attribute 'c1' = "TC-REF-011";
+            attribute 'c2' = "REQ-REF-011";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the ten corpus and lamp examples and their reference files";
+            attribute 'c6' = "every model equals its reference";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-012'> TcRef012 {
+            // style: row
+            attribute 'c1' = "TC-REF-012";
+            attribute 'c2' = "REQ-REF-012";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "a model and eight copies, each with one change";
+            attribute 'c6' = "differences for each copy";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-013'> TcRef013 {
+            // style: row
+            attribute 'c1' = "TC-REF-013";
+            attribute 'c2' = "REQ-REF-012";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "a model, a reordered and a relaid copy";
+            attribute 'c6' = "no difference";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-014'> TcRef014 {
+            // style: row
+            attribute 'c1' = "TC-REF-014";
+            attribute 'c2' = "REQ-REF-013";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "each port, its fetched original and the rewrite rules (skipped if not fetched)";
+            attribute 'c6' = "no difference";
+            attribute 'c7' = "exact (stage 3)";
         }
         verification def <'TC-SRD-114'> TcSrd114 {
             // style: row
@@ -13307,9 +13441,45 @@ package Spec_snakeoil {
             attribute 'Given' = "a context member with `subsets` of a sibling and of an unknown name";
             attribute 'When' = "it is written";
             attribute 'Then' = "the clause written; an error for the unknown name";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-101'; }
+        }
+        verification def <'TC-REF-011#scenario'> TcRef011Scenario {
+            attribute '@Title' = "Translations equal their references";
+            attribute 'Verifies' = "REQ-REF-011";
+            attribute 'Given' = "the ten corpus and lamp examples and their reference files";
+            attribute 'When' = "the pilot resolves and compares them";
+            attribute 'Then' = "every model equals its reference";
+            // derived
+            objective { verify requirement : 'REQ-REF-011'; }
+        }
+        verification def <'TC-REF-012#scenario'> TcRef012Scenario {
+            attribute '@Title' = "Planted changes are reported";
+            attribute 'Verifies' = "REQ-REF-012";
+            attribute 'Given' = "a model and eight copies, each with one change";
+            attribute 'When' = "the pilot resolves and compares them";
+            attribute 'Then' = "differences for each copy";
+            // derived
+            objective { verify requirement : 'REQ-REF-012'; }
+        }
+        verification def <'TC-REF-013#scenario'> TcRef013Scenario {
+            attribute '@Title' = "Order and layout are no difference";
+            attribute 'Verifies' = "REQ-REF-012";
+            attribute 'Given' = "a model, a reordered and a relaid copy";
+            attribute 'When' = "the pilot resolves and compares them";
+            attribute 'Then' = "no difference";
+            // derived
+            objective { verify requirement : 'REQ-REF-012'; }
+        }
+        verification def <'TC-REF-014#scenario'> TcRef014Scenario {
+            attribute '@Title' = "OMG ports equal their originals";
+            attribute 'Verifies' = "REQ-REF-013";
+            attribute 'Given' = "each port, its fetched original and the rewrite rules (skipped if not fetched)";
+            attribute 'When' = "the pilot resolves and compares them";
+            attribute 'Then' = "no difference";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-013'; }
         }
     }
     // file: top-level-spec.md
