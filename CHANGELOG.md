@@ -24,6 +24,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 
 ### Errors instead of silent loss
 A construct that the model has no place for is an error at its line, not left out of the output:
+- a member of a part or usage context that would hide an element used in its body (SysML would take the member);
 - classes without a base class, unknown decorators, class keywords, extra members of requirements, machines and states, methods without their mark;
 - type parameters, a base class named twice, assignment targets that are not plain names;
 - repeated or wrongly annotated `initial` and `subject`, arguments of `@on_entry` and `@on_exit`, extra arguments of `@requirement`;

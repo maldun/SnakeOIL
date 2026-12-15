@@ -8,11 +8,15 @@ Names that the SysML text cannot hold unquoted are quoted (REQ-SWR-013);
 names that become equal are an error (REQ-SWR-015).
 """
 
+from collections.abc import Sequence
+
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionMember,
     AttributeDef,
     AttributeType,
+    ContextMember,
+    DerivationUse,
     Interface,
     Member,
     NestedAction,
@@ -24,6 +28,7 @@ from snakeoil.model import (
     PortDefinition,
     PortUsage,
     RequirementModel,
+    SatisfyDecl,
     SignaturePort,
     StateMachineDef,
     StructureModel,
@@ -44,6 +49,7 @@ from snakeoil.writer.derivations import (
     needs_import,
     part_members,
 )
+from snakeoil.writer.derivations import usage_name as derived_name
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.packages import (
     alias_block,
@@ -228,6 +234,20 @@ def part_definition(part: PartDef) -> list[str]:
     return lines
 
 
+def names_used(member: object) -> set[str]:
+    """The SysML names of the package elements a member refers to."""
+    if isinstance(member, SatisfyDecl):
+        return {derived_name(member.path[0]), member.requirement}
+    if isinstance(member, DerivationUse):
+        return {member.definition}
+    if isinstance(member, Perform):
+        return {action_usage_name(member.usage)}
+    if isinstance(member, Interface):
+        return {action_usage_name(member.perform[0])} if member.perform else set()
+    found = getattr(member, "type", None)
+    return {found} if isinstance(found, str) else set()
+
+
 class _Collisions:
     """Finds names that become equal in the SysML text (REQ-SWR-015)."""
 
@@ -295,10 +315,43 @@ class _Collisions:
             )
         for part in self.model.parts:
             self.members(part.name, part.members, f"part '{part.name}'")
+            self.hidden(part.name, part.members)
         for context in self.model.contexts:
             self.contexts(context)
+            self.hidden(context.name, context.members)
         self.actions()
         self.machines()
+
+    def hidden(self, owner: str, members: Sequence[ContextMember | Member]) -> set[str]:
+        """No member may take a name used in its body or below it (REQ-SWR-066).
+
+        SysML looks a name up in the body first, so the statement would mean the member.
+        Returns the names used in this body and below.
+        """
+        used: set[str] = set()
+        for member in members:
+            used |= names_used(member)
+            if isinstance(member, NestedPart):
+                used |= self.hidden(f"{owner}.{member.name}", member.members)
+        for member in members:
+            if isinstance(
+                member,
+                NestedPart
+                | PartUsage
+                | AttributeDef
+                | PortUsage
+                | PortDecl
+                | SignaturePort
+                | Interface,
+            ):
+                name = member_name(member)
+                if name in used and name != getattr(member, "type", None):
+                    message = f"member '{member.name}' of '{owner}' hides '{name}', which is used inside it: rename the member"
+                    problem = Problem(
+                        self.file, member.line, 1, member.name, "error", message
+                    )
+                    self.diagnostics.report(problem)
+        return used
 
     def contexts(self, context: UsageContext) -> None:
         """The members of a context, and those of its nested parts (REQ-SWR-064)."""

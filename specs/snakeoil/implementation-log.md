@@ -592,3 +592,6 @@ Approved by: maldun, 2026-11-2
 - Decided by maldun (sole owner; private repository). Details: `relicense-mpl2.md`.
 - `LICENSE` is the text from mozilla.org; `COPYING`, `COPYING.LESSER` removed; 61 identifiers, `pyproject.toml`, README, changelog, constraint in the TLS, DEP-9 and HR-003 changed.
 - Example models are MPL-2.0 like the rest. Older commits keep the LGPL.
+
+## A-32 implemented (2026-12-15)
+- `writer/structure.py`: `_Collisions.hidden`, `names_used`. TC-SWR-074 to 080 green; the model of finding H-1 is now an error.
