@@ -595,3 +595,8 @@ Approved by: maldun, 2026-11-2
 
 ## A-32 implemented (2026-12-15)
 - `writer/structure.py`: `_Collisions.hidden`, `names_used`. TC-SWR-074 to 080 green; the model of finding H-1 is now an error.
+
+## A-30 implemented (2026-12-15)
+- `writer/structure.py`: `placed_definitions`, `placed_others`, `in_file_order`; `states.py`: states and transitions by line; derivation ends in the order of the call (reader and writer).
+- IF-002 v10 (binding order). `docs/deviations.md` D-9 and D-16, changelog. The mark of `tests/unit/test_source_order.py` is removed.
+- Still open for maldun: REQ-SWR-021, 028, 031, 034 are Approved and still describe the grouping; proposed texts in `amendment-a30-source-order.md`.

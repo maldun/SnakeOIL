@@ -76,17 +76,11 @@ def _satisfy(declaration: SatisfyDecl, pad: str) -> str:
     return f"{pad}satisfy requirement {name} : {requirement} by {path};"
 
 
-def _derivation_use(
-    use: DerivationUse, ends: dict[str, list[str]], pad: str
-) -> list[str]:
-    """The bindings come in the order of the definition's ends (REQ-SWR-060)."""
-    order = ends.get(use.definition, [])
-    bindings = sorted(
-        use.bindings, key=lambda b: order.index(b[0]) if b[0] in order else len(order)
-    )
+def _derivation_use(use: DerivationUse, pad: str) -> list[str]:
+    """The bindings come in the order of the call (REQ-SWR-060)."""
     name = f" {quote(lower_camel(use.name))}" if use.name else ""
     lines = [f"{pad}#derivation connection{name} : {quote(use.definition)} {{"]
-    for end, declaration in bindings:
+    for end, declaration in use.bindings:
         target = quote(lower_camel(declaration))
         lines.append(f"{pad}{INDENT}end {quote(lower_camel(end))} ::> {target};")
     return [*lines, f"{pad}}}"]
@@ -101,9 +95,7 @@ def part_members(context: UsageContext) -> list[Member]:
     return [m for m in context.members if not isinstance(m, derivation)]
 
 
-def context_block(
-    context: UsageContext, ends: dict[str, list[str]], member_lines: MemberLines
-) -> list[str]:
+def context_block(context: UsageContext, member_lines: MemberLines) -> list[str]:
     pad = INDENT * 2
     lines = [
         f"{INDENT}part {quote(usage_name(context.name))} {{",
@@ -115,7 +107,7 @@ def context_block(
         elif isinstance(member, SatisfyDecl):
             lines.append(_satisfy(member, pad))
         elif isinstance(member, DerivationUse):
-            lines += _derivation_use(member, ends, pad)
+            lines += _derivation_use(member, pad)
         else:
             lines += member_lines(context.name, member)
     return [*lines, f"{INDENT}}}"]
@@ -133,12 +125,3 @@ def _member_entry(owner: str, member: ContextMember) -> tuple[str, str, int] | N
     lowered = isinstance(member, ContextRef | NestedPart)
     name = usage_name(member.name) if lowered else lower_camel(member.name)
     return name, f"{owner}.{member.name}", member.line
-
-
-def derivation_blocks(model: StructureModel) -> list[list[str]]:
-    """The blocks in the order of REQ-SWR-062: requirements, derivations, usages."""
-    return [
-        *(requirement_block(r) for r in model.requirement_defs),
-        *(derivation_block(d) for d in model.derivation_defs),
-        *(usage_lines(u, 1) for u in model.usages),
-    ]

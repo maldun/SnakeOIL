@@ -431,7 +431,7 @@ class DerivationReader:
         if problem is not None:
             self.host.problem(statement, label, f"derivation '{label}': {problem}")
             return None
-        bindings = [(e.name, given[e.name]) for e in definition.ends]
+        bindings = list(given.items())  # the order of the keywords of the call
         return DerivationUse(definition.name, bindings, statement.lineno, target)
 
     # --- the whole file ------------------------------------------------------------------

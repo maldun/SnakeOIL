@@ -17,6 +17,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 - Specialization, abstract definitions, multiplicity, references, subsetting, redefinition.
 - Library imports, public imports, aliases, comments, documentation from docstrings, visibility. The class marks are also read as `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage`.
 - Requirement derivation: derivation definitions, part usages, `satisfy`, derivation connections.
+- The SysML text keeps the order of the model file, after the documentation and the imports.
 - Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
 
 - The SysML text is written in UTF-8, to a file and to standard output, whatever the locale. The package name is taken from the file name read as UTF-8.

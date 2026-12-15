@@ -89,8 +89,11 @@ def state_machine_block(machine: StateMachineDef) -> list[str]:
     initial = next((s for s in machine.states if s.initial), None)
     if initial is not None:
         lines.append(f"{pad}entry; then {_name(initial.name)};")
-    for state in machine.states:
-        lines += _state(state, pad)
-    lines += [_transition(t, reference, pad) for t in machine.transitions]
+    members: list[StateDef | TransitionDef] = [*machine.states, *machine.transitions]
+    for member in sorted(members, key=lambda m: m.line):
+        if isinstance(member, TransitionDef):
+            lines.append(_transition(member, reference, pad))
+        else:
+            lines += _state(member, pad)
     lines.append(f"{INDENT}}}")
     return lines

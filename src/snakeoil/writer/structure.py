@@ -2,17 +2,21 @@
 """The structure writer: a structure model as SysML v2 text (N-3, N-3.1).
 
 Layout (REQ-SWR-011): four-space indent, LF line ends, one blank line between
-definitions, the text ends with one LF. Unit types come first, then attribute and port definitions
-(REQ-SWR-021), then each part preceded by its generated port definitions.
+definitions, the text ends with one LF. After the documentation and the imports the
+elements keep the order of the model file (REQ-SWR-065); a generated port definition
+stands directly before its owner.
 Names that the SysML text cannot hold unquoted are quoted (REQ-SWR-013);
 names that become equal are an error (REQ-SWR-015).
 """
 
 from collections.abc import Sequence
+from typing import Protocol
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
+    ActionDef,
     ActionMember,
+    ActionUsage,
     AttributeDef,
     AttributeType,
     ContextMember,
@@ -37,6 +41,7 @@ from snakeoil.model import (
 )
 from snakeoil.writer.actions import (
     action_block,
+    action_usage_line,
     action_usage_name,
     interface_perform_line,
     perform_lines,
@@ -45,9 +50,11 @@ from snakeoil.writer.derivations import (
     IMPORT_LINE,
     context_block,
     context_names,
-    derivation_blocks,
+    derivation_block,
     needs_import,
     part_members,
+    requirement_block,
+    usage_lines,
 )
 from snakeoil.writer.derivations import usage_name as derived_name
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
@@ -212,14 +219,6 @@ def part_usage(name: str, usage: PartUsage) -> str:
     if usage.redefines is not None:
         text += f" redefines {quote(lower_camel(usage.redefines))}"
     return text
-
-
-def action_blocks(model: StructureModel) -> list[list[str]]:
-    """Each action definition with its usages, in source order (REQ-SWR-028)."""
-    return [
-        action_block(d, [u for u in model.action_usages if u.type == d.name])
-        for d in model.action_defs
-    ]
 
 
 def part_definition(part: PartDef) -> list[str]:
@@ -523,19 +522,96 @@ def check_reserved_machine(
         diagnostics.check_name(transition.name, file, transition.line, 1)
 
 
+Placed = tuple[int, object, list[str]]  # line of the element, the element, its block
+
+
+class _Lined(Protocol):
+    @property
+    def line(self) -> int: ...
+
+
 def context_blocks(
-    model: StructureModel, diagnostics: Diagnostics, file: str
+    context: UsageContext, diagnostics: Diagnostics, file: str
 ) -> list[list[str]]:
-    """The usage contexts, each after the port definitions its ports need."""
-    ends = {d.name: [e.name for e in d.ends] for d in model.derivation_defs}
-    blocks: list[list[str]] = []
+    """A usage context, after the port definitions its ports need."""
+    members = part_members(context)
+    check_reserved(members, diagnostics, file)
+    ports = [port_definition(o, m) for o, m in generated_ports(context.name, members)]
+    return [*ports, context_block(context, member_lines)]
+
+
+def _place(element: _Lined, *blocks: list[str]) -> list[Placed]:
+    return [(element.line, element, block) for block in blocks]
+
+
+def placed_definitions(
+    model: StructureModel, diagnostics: Diagnostics, file: str
+) -> list[Placed]:
+    """The blocks of the structure and behavior elements, not yet in order."""
+    placed: list[Placed] = []
+    for unit in model.unit_types:
+        placed += _place(unit, unit_type(unit))
+    for attribute in model.attribute_types:
+        placed += _place(attribute, attribute_definition(attribute))
+    for declared in model.port_defs:
+        placed += _place(declared, declared_port_definition(declared))
+    for definition in model.action_defs:
+        check_reserved_actions(definition.members, diagnostics, file)
+        placed += _place(definition, action_block(definition))
+    for action in model.action_usages:
+        placed += _place(action, [action_usage_line(action)])
+    for part in model.parts:
+        check_reserved(part.members, diagnostics, file)
+        ports = generated_ports(part.name, part.members)
+        generated = [port_definition(o, m) for o, m in ports]
+        placed += _place(part, *generated, part_definition(part))
+    for machine in model.state_machines:
+        check_reserved_machine(machine, diagnostics, file)
+        placed += _place(machine, state_machine_block(machine))
+    return placed
+
+
+def placed_others(
+    model: StructureModel,
+    requirements: RequirementModel | None,
+    diagnostics: Diagnostics,
+    file: str,
+) -> list[Placed]:
+    """The blocks of the requirements, derivation forms, aliases and comments."""
+    placed: list[Placed] = []
+    for declaration in model.requirement_defs:
+        placed += _place(declaration, requirement_block(declaration))
+    for derivation in model.derivation_defs:
+        placed += _place(derivation, derivation_block(derivation))
+    for usage in model.usages:
+        placed += _place(usage, usage_lines(usage, 1))
     for context in model.contexts:
-        members = part_members(context)
-        check_reserved(members, diagnostics, file)
-        blocks += [
-            port_definition(o, m) for o, m in generated_ports(context.name, members)
-        ]
-        blocks.append(context_block(context, ends, member_lines))
+        placed += _place(context, *context_blocks(context, diagnostics, file))
+    if requirements is not None:
+        written = requirement_blocks(requirements, diagnostics, file)
+        for requirement, block in zip(requirements.requirements, written, strict=True):
+            placed += _place(requirement, block)
+    for alias in model.aliases:
+        placed += _place(alias, alias_block(alias))
+    for comment in model.comments:
+        placed += _place(comment, comment_decl_block(comment))
+    return placed
+
+
+def in_file_order(placed: list[Placed]) -> list[list[str]]:
+    """The blocks by line (REQ-SWR-065).
+
+    An action usage that directly follows its definition, or another usage of it, stays
+    in that block, without a blank line (REQ-SWR-025).
+    """
+    blocks: list[list[str]] = []
+    action = None  # the action definition whose block is the last one
+    for _, element, block in sorted(placed, key=lambda item: item[0]):
+        if isinstance(element, ActionUsage) and element.type == action:
+            blocks[-1] += block
+            continue
+        action = element.name if isinstance(element, ActionDef) else None
+        blocks.append(list(block))
     return blocks
 
 
@@ -552,27 +628,9 @@ def write_structure(
     """
     file = file or f"{model.module}.pyio"
     _Collisions(model, diagnostics, file).find()
-    blocks: list[list[str]] = [unit_type(unit) for unit in model.unit_types]
-    blocks += [attribute_definition(a) for a in model.attribute_types]
-    blocks += [declared_port_definition(d) for d in model.port_defs]
-    blocks += action_blocks(model)
-    for definition in model.action_defs:
-        check_reserved_actions(definition.members, diagnostics, file)
-    for part in model.parts:
-        check_reserved(part.members, diagnostics, file)
-        blocks += [
-            port_definition(o, m) for o, m in generated_ports(part.name, part.members)
-        ]
-        blocks.append(part_definition(part))
-    for machine in model.state_machines:
-        check_reserved_machine(machine, diagnostics, file)
-        blocks.append(state_machine_block(machine))
-    blocks += derivation_blocks(model)
-    blocks += context_blocks(model, diagnostics, file)
-    if requirements is not None:
-        blocks += requirement_blocks(requirements, diagnostics, file)
-    blocks += [alias_block(a) for a in model.aliases]
-    blocks += [comment_decl_block(c) for c in model.comments]
+    placed = placed_definitions(model, diagnostics, file)
+    placed += placed_others(model, requirements, diagnostics, file)
+    blocks = in_file_order(placed)
     package = quote(upper_camel(model.module))
     lines = [f"package {package} {{", *doc_block(model.doc, INDENT)]
     lines.append(f"{INDENT}private import ScalarValues::*;")

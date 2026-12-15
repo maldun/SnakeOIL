@@ -66,17 +66,18 @@ def _nested(action: NestedAction, depth: int) -> list[str]:
     return [f"{pad}action {name} {{", *inner, f"{pad}}}"]
 
 
-def action_block(definition: ActionDef, usages: list[ActionUsage]) -> list[str]:
-    """The definition, directly followed by the lines of its usages."""
+def action_block(definition: ActionDef) -> list[str]:
     inner = [
         *doc_block(definition.doc, INDENT * 2),
         *(line for m in definition.members for line in _member(m, 2)),
     ]
     lines = [f"{INDENT}action def {quote(definition.name)} {{", *inner, f"{INDENT}}}"]
-    for usage in usages:
-        name = quote(action_usage_name(usage.name))
-        lines.append(f"{INDENT}action {name} : {quote(usage.type)};")
     return lines
+
+
+def action_usage_line(usage: ActionUsage) -> str:
+    name = quote(action_usage_name(usage.name))
+    return f"{INDENT}action {name} : {quote(usage.type)};"
 
 
 def perform_lines(perform: Perform, pad: str) -> list[str]:
