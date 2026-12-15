@@ -74,6 +74,11 @@ behaviour to compare: their bodies are not translated (written as `// ...`).
 
 Both commands passed on 2026-12-13.
 
+Emacs shortcut for steps 1 and 2: `M-x load-file` on `tools/emacs/snakeoil-mode.el`, open the
+model, then `C-c C-v` runs both checks (`M-g n` jumps to a finding). The mode is derived from
+`python-mode` and adds only the file ending and the check command. It does not show how an
+editor without it treats `.pyio` files.
+
 - [ ] Highlighting and checks behave like Python, and what differs is documented.
 
 ## M-C  Trust in the pilot verdict (VAL-001)
