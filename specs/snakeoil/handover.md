@@ -1,6 +1,62 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-13, end of day: fixes verified, manual review started)
+## Start here (2026-12-16: A-34 baseline committed, fix not implemented)
+
+**State.** Branch `goal/mvp`; the commit of this handover is the newest. No CI. **14 fast checks
+fail on purpose**, and the pilot checks of TC-REF-017 too: they wait for A-34. Everything else
+passed before the baseline (1079 fast). All 10 stages last passed at `ad5f46a`.
+
+**Next step: implement A-34** (`amendment-a34-hidden-names-and-comparison.md`)
+- The tried change is in `staging/a34/trial/`: from the repository root
+  `git apply specs/snakeoil/staging/a34/trial/trial.patch` and
+  `cp specs/snakeoil/staging/a34/trial/hiding.py src/snakeoil/writer/`.
+- On a clone, with the patch: the 17 new cases, 1093 fast and 33 large acceptance checks pass;
+  all examples and OMG ports translate. The other large checks and the stage ladder were not
+  run with it.
+- Then: run all checks and stages, CHANGELOG, log entry, commit. Then have it verified.
+- maldun was asked whether to implement it, and asked for this handover first; ask again.
+
+**Since the section below (2026-12-15 and 16)**
+- A-29 (members of a usage context), A-30 (output keeps the order of the model file), A-31
+  (translations compared with reference models, `tools/model_compare.py`), A-32 (hidden
+  names), A-33 (`examples/snake_game.pyio`) implemented. Licence now MPL-2.0 (`LICENSE`).
+- `verification-report-a30-a32.md`: proposes A-32 and A-31 **Not verified** (H-1 to H-3, the
+  reason for A-34), A-30 and the licence verified with findings. The verdict is maldun's.
+  A-33, its correction and A-34 are not verified.
+- Goal **G-SNAKE** proposed (`goals/G-SNAKE/goal.md`): the Snake game and the language
+  extensions belong there. Explore notes `ideas/snake-goal-notes.md`; central question: does a
+  model that describes behavior become a program?
+- Throwaway prototype `prototype/snake/` (played and accepted by maldun), with
+  `DECISIONS.md`: what the model leaves open. `python3 specs/snakeoil/prototype/snake/play.py`.
+
+**Waiting for maldun**
+- Signatures (empty `Decided by:`): the A-31, A-33 and A-34 entries of `implementation-log.md`,
+  `verification-report-a30-a32.md`. Headings of signed amendments still say `proposed`.
+- REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping that A-30 removed; new
+  texts in `amendment-a30-source-order.md`.
+- The requirements and test requirements since A-29 are Draft.
+- G-SNAKE: agree the goal (`M-x requirement-agree-goal`); `goal_check` reports GL1 while G-MVP
+  is open.
+- Review of `tests/helpers/references/` (`rules.md` was written by the implementer, so for
+  several SysML forms the references are not independent).
+- From before: M-A table in `manual-tests.md` is empty; the verdicts and records listed in the
+  section below, as far as they are still open.
+
+**Open for the agent after A-34**
+- Verification report: M-1 (mutants that survive in A-30 and the type names of A-32), M-2 (no
+  reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6.
+- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale,
+  also on the licence.
+
+**Careful**
+- `third_party/` (OMG ports, originals, pilot, `manual-tests/`) exists on maldun's machine only
+  and is never committed. The OMG checks skip without it, and `accept-pilot` fails on a skip.
+- Protected paths are changed only by maldun running a staged install script (`bash ...`;
+  a `.py` patch with `python3`). After an install run
+  `model_sync.py --spec-dir specs/snakeoil --write`.
+- `rules.md`, the reference files and `omg_rewrites.toml` are inside `tests/helpers/`.
+
+## Earlier start (2026-12-13, end of day: fixes verified, manual review started; superseded)
 
 **State.** Branch `goal/mvp`, code at `144c9a3`, pushed; the commit of this handover comes on top. No CI. All 10 stages of `stages.yaml` pass locally (last run on the tree of `144c9a3`, before its commit). The check of the goal as a whole still stands at **Not verified** (`verification-report-g-mvp-3.md`: B-1, B-2, H-3, H-4 open); the verdict is maldun's.
 
