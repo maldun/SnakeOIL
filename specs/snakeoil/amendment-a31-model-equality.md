@@ -1,0 +1,55 @@
+# Amendment A-31 (proposed 2026-12-15): check automatically that translations mean the same
+
+Draft for maldun, to follow A-30. Nothing else is changed by this file.
+
+## Why
+maldun: when the translator evolves, we should be able to check automatically that the
+approach still works, on the syntax tree and not by reading text.
+
+Today the committed expected files (`tests/helpers/golden/`) are compared as text, and they
+were made from the writer's own output: they show that the output did not change and that the
+pilot accepts it, not that it means what was intended. The model comparison of M-A does that
+job, but it is a local, unverified aid (`third_party/manual-tests/`).
+
+## Proposal
+1. **Comparison tool** (committed, `tools/`): the pinned pilot resolves two SysML files; their
+   resolved models are compared. Layout does not count; order counts only for connection
+   ends, flow ends and parameters. Result: equal, or the list of differing elements.
+2. **Reference pairs** (committed): for each `examples/corpus_*.pyio` and the Flashlight
+   look-alike, a SysML file written by hand from the intended meaning. A large check requires
+   the model of the translation to equal the model of the reference, with no list of
+   exceptions.
+3. **OMG comparison** (local): the fetched originals, each adjusted by an explicit, committed
+   list of rewrites (one per deviation: names, capitals, a definition plus a usage), then
+   compared in the same way. Skipped with a message if the originals are not fetched.
+
+## Proposed requirements
+- **REQ-REF-011**: For each reference pair, the resolved model of the translation shall equal
+  the resolved model of the reference file.
+- **REQ-REF-012**: When the comparison is given two models that differ in a name, a type, a
+  multiplicity, a specialization, a direction, a connection end or a documentation text, it
+  shall report the difference.
+
+REQ-REF-012 is checked with one planted change of each kind. Without it, a comparison that
+overlooks something would look like a passing translator.
+
+## Rules that keep it honest
+- A reference file is never copied or generated from the translator's output, and its author
+  should not be whoever changes the writer. A difference is resolved by deciding which side is
+  wrong, not by copying the output into the reference.
+- A rewrite rule names its deviation in `docs/deviations.md`.
+- Renamed or reworded OMG files are not committed as our own: they stay derived works under
+  EPL-2.0. Committing adapted originals in their own EPL-2.0 folder is possible, but reverses
+  the earlier "never committed" choice and is not part of this proposal.
+
+## Limits
+Equal models do not show that a deviation is acceptable (M-A stays), and behaviour is not
+executed. Only forms that have a reference file are covered.
+
+## For you to decide
+1. Who writes the reference files: you, or a fresh agent that is given the model files and
+   the SysML standard but not the writer or its output (proposed, reviewed by you)?
+2. Is the OMG comparison (point 3) wanted as a check, or is the local aid enough?
+3. Should the large check be a merge stage (`stages.yaml`, yours to change)?
+
+Approved by: – (to be filled in by maldun).
