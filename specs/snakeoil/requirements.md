@@ -15,7 +15,7 @@
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013 |
+| 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -1634,6 +1634,19 @@
 - Status: Draft
 - History: A-31 proposed 2026-12-15
 
+### REQ-REF-014 – Snake game example
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over.
+- Rationale: AC-1 of the top-level specification; an agent can only build what the model states.
+- Parent: FR-11, FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-015, TC-REF-016
+- Status: Draft
+- History: A-33 proposed 2026-12-15
+
 ## Assumptions
 
 ### ASM-001 – Toolchain on the owner's machine
@@ -1765,6 +1778,7 @@
 | REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
 | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013 | Draft |
 | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
+| REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

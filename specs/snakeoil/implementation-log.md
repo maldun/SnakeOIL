@@ -619,3 +619,11 @@ Approved by: maldun, 2026-11-2
 
 ## A-31 implemented (2026-12-15)
 - `tools/model_compare.py`, `tools/Dump.java`; changelog. No change in `src/`. TC-REF-011 to 014 green with the real pilot.
+
+## Amendment A-33 (proposed 2026-12-15): a Snake example that describes the whole game
+- Source: maldun in chat (no growth; an agent could not build the game). Text: `amendment-a33-snake-game.md`.
+- Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyio`; `snake.pyio` unchanged.
+- Staged in `staging/a33/` with the tried model in `trial/`. The trial translates, is accepted by the pilot, and passes strict mypy and ruff.
+- No code change.
+- Decided by:
+- Date:

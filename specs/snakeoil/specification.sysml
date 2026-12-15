@@ -33,7 +33,7 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -2363,6 +2363,26 @@ package Spec_snakeoil {
         dependency 'REQ-REF-013:Parent:FR-10' from 'REQ-REF-013' to 'FR-10';
         dependency 'REQ-REF-013:Parent:FR-2' from 'REQ-REF-013' to 'FR-2';
         dependency 'REQ-REF-013:Verified by:TC-REF-014' from 'REQ-REF-013' to 'TC-REF-014';
+        requirement def <'REQ-REF-014'> ReqRef014 {
+            doc /* The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over. */
+            attribute '@Title' = "Snake game example";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "AC-1 of the top-level specification; an agent can only build what the model states.";
+            attribute 'Parent' = "FR-11, FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-015, TC-REF-016";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-33 proposed 2026-12-15";
+        }
+        dependency 'REQ-REF-014:Parent:FR-11' from 'REQ-REF-014' to 'FR-11';
+        dependency 'REQ-REF-014:Parent:FR-3' from 'REQ-REF-014' to 'FR-3';
+        dependency 'REQ-REF-014:Verified by:TC-REF-015' from 'REQ-REF-014' to 'TC-REF-015';
+        dependency 'REQ-REF-014:Verified by:TC-REF-016' from 'REQ-REF-014' to 'TC-REF-016';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2496,6 +2516,7 @@ package Spec_snakeoil {
         //| | REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
         //| | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013 | Draft |
         //| | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
+        //| | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2524,7 +2545,7 @@ package Spec_snakeoil {
         //| | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002 |
+        //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001 |
         //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
@@ -4568,13 +4589,29 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A31-002:Applies to:TC-REF-011' from 'TR-A31-002' to 'TC-REF-011';
         dependency 'TR-A31-002:Applies to:TC-REF-012' from 'TR-A31-002' to 'TC-REF-012';
         dependency 'TR-A31-002:Applies to:TC-REF-013' from 'TR-A31-002' to 'TC-REF-013';
         dependency 'TR-A31-002:Applies to:TC-REF-014' from 'TR-A31-002' to 'TC-REF-014';
         dependency 'TR-A31-002:Requirement:REQ-REF-012' from 'TR-A31-002' to 'REQ-REF-012';
+        requirement def <'TR-A33-001'> TrA33001 {
+            doc /* The checks of A-33 shall translate the example into a temporary folder and write no file elsewhere. */
+            attribute '@Title' = "A-33 isolation";
+            attribute 'Applies to' = "TC-REF-015, TC-REF-016";
+            attribute 'Requirement' = "REQ-REF-014";
+            attribute 'Group' = "Isolation";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check must not change the example tree.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A33-001:Applies to:TC-REF-015' from 'TR-A33-001' to 'TC-REF-015';
+        dependency 'TR-A33-001:Applies to:TC-REF-016' from 'TR-A33-001' to 'TC-REF-016';
+        dependency 'TR-A33-001:Requirement:REQ-REF-014' from 'TR-A33-001' to 'REQ-REF-014';
     }
     // file: test-spec.md
     package test_spec {
@@ -8070,6 +8107,26 @@ package Spec_snakeoil {
             attribute 'c4' = "3";
             attribute 'c5' = "each port, its fetched original and the rewrite rules (skipped if not fetched)";
             attribute 'c6' = "no difference";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-015'> TcRef015 {
+            // style: row
+            attribute 'c1' = "TC-REF-015";
+            attribute 'c2' = "REQ-REF-014";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "translate `examples/snake_game.pyio`";
+            attribute 'c6' = "exit 0, the declarations of the game, a warning that the prose is not verified";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-REF-016'> TcRef016 {
+            // style: row
+            attribute 'c1' = "TC-REF-016";
+            attribute 'c2' = "REQ-REF-014";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the translated Snake game checked by the pilot";
+            attribute 'c6' = "ACCEPTED";
             attribute 'c7' = "exact (stage 3)";
         }
         verification def <'TC-SRD-114'> TcSrd114 {
@@ -13477,9 +13534,27 @@ package Spec_snakeoil {
             attribute 'Given' = "each port, its fetched original and the rewrite rules (skipped if not fetched)";
             attribute 'When' = "the pilot resolves and compares them";
             attribute 'Then' = "no difference";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-013'; }
+        }
+        verification def <'TC-REF-015#scenario'> TcRef015Scenario {
+            attribute '@Title' = "The Snake game declares the game";
+            attribute 'Verifies' = "REQ-REF-014";
+            attribute 'Given' = "`examples/snake_game.pyio`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit 0; board, snake, food, key input, tick, the states, the growth transition and the requirements REQ-SNAKE-001 to 006 are declared; the prose of REQ-SNAKE-001 is warned about";
+            // derived
+            objective { verify requirement : 'REQ-REF-014'; }
+        }
+        verification def <'TC-REF-016#scenario'> TcRef016Scenario {
+            attribute '@Title' = "The pilot accepts the Snake game";
+            attribute 'Verifies' = "REQ-REF-014";
+            attribute 'Given' = "the translation of `examples/snake_game.pyio`";
+            attribute 'When' = "the pilot checks it";
+            attribute 'Then' = "ACCEPTED";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-014'; }
         }
     }
     // file: top-level-spec.md

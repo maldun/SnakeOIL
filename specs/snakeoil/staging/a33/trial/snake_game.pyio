@@ -1,0 +1,237 @@
+# SPDX-License-Identifier: MPL-2.0
+"""The Snake game, described so that it can be built: an original example model of SnakeOIL.
+
+The player steers a snake over a rectangular board of square cells. The snake moves one
+cell per tick, grows by one cell for each food it eats, and the game is over when it runs
+into the border of the board or into itself.
+
+Coordinates: x counts the columns from 0 at the left, y the rows from 0 at the top.
+"""
+
+from snakeoil import (
+    Action,
+    In,
+    Many,
+    Out,
+    Param,
+    Part,
+    State,
+    StateMachine,
+    always,
+    attribute,
+    flow,
+    implies,
+    on_entry,
+    on_exit,
+    requirement,
+    transition,
+)
+
+
+class Segment(Part):
+    """One cell of the body."""
+
+    x: attribute[int]
+    y: attribute[int]
+
+
+class Board(Part):
+    """The playing field. Its border is a wall."""
+
+    width: attribute[int] = 20
+    height: attribute[int] = 15
+
+
+class Snake(Part):
+    """The snake: a chain of cells, the head first, each next to the one before it."""
+
+    head_x: attribute[int]
+    head_y: attribute[int]
+    body: Many[Segment]
+    length: attribute[int] = 3
+    direction: attribute[str] = "right"
+    requested_direction: attribute[str] = "right"
+
+
+class Food(Part):
+    """The one piece of food on the board."""
+
+    x: attribute[int]
+    y: attribute[int]
+
+
+class SnakeGame(Part):
+    """The whole game."""
+
+    board: Board
+    snake: Snake
+    food: Food
+    key_in: attribute[str]
+    tick_ms: attribute[int] = 150
+    score: attribute[int] = 0
+    highscore: attribute[int] = 0
+    ate: attribute[bool] = False
+    wall_hit: attribute[bool] = False
+    self_hit: attribute[bool] = False
+
+
+class Tick(Action):
+    """One step of the running game, done every tick_ms milliseconds in this order."""
+
+    class Turn(Action):
+        """Take the requested direction over, unless it is the opposite of the current one."""
+
+        turned: Param[Out, bool]
+
+    class Move(Action):
+        """Put a new head one cell further in the current direction.
+
+        The old head becomes the first cell of the body.
+        """
+
+        turned: Param[In, bool]
+        moved: Param[Out, bool]
+
+    class Eat(Action):
+        """If the head is on the food: ate is true, length and score grow by one.
+
+        New food appears at once on a random cell that the snake does not cover.
+        Otherwise ate is false.
+        """
+
+        moved: Param[In, bool]
+        eaten: Param[Out, bool]
+
+    class Trim(Action):
+        """Shorten the body until the snake has exactly `length` cells, head included."""
+
+        eaten: Param[In, bool]
+        trimmed: Param[Out, bool]
+
+    class Collide(Action):
+        """Set wall_hit if the head is off the board, self_hit if it is on the body."""
+
+        trimmed: Param[In, bool]
+
+    class Draw(Action):
+        """Show board, snake, food, score and highscore."""
+
+        ready: In
+
+    turn_then_move = flow(Turn.turned, Move.turned)
+    move_then_eat = flow(Move.moved, Eat.moved)
+    eat_then_trim = flow(Eat.eaten, Trim.eaten)
+    trim_then_collide = flow(Trim.trimmed, Collide.trimmed)
+
+
+tick = Tick()
+
+
+class GameFlow(StateMachine):
+    """Idle until space is pressed, running until a collision, over until space again."""
+
+    subject = SnakeGame
+
+    class Idle(State):
+        """Show the board, the highscore and the text "press space"."""
+
+        initial = True
+
+    class Running(State):
+        """Do one Tick every tick_ms milliseconds."""
+
+        @on_entry
+        @staticmethod
+        def new_round(g: SnakeGame) -> None: ...
+
+        @on_exit
+        @staticmethod
+        def save_highscore(g: SnakeGame) -> None: ...
+
+    class Over(State):
+        """Show the final score and the text "game over"."""
+
+    @transition(Idle, Running)
+    @staticmethod
+    def begin(g: SnakeGame) -> bool:
+        return g.key_in == "space"
+
+    @transition(Running, Running)
+    @staticmethod
+    def grow(g: SnakeGame) -> bool:
+        return g.ate
+
+    @transition(Running, Over)
+    @staticmethod
+    def crash(g: SnakeGame) -> bool:
+        return g.wall_hit or g.self_hit
+
+    @transition(Over, Idle)
+    @staticmethod
+    def again(g: SnakeGame) -> bool:
+        return g.key_in == "space"
+
+
+@requirement(id="REQ-SNAKE-001")
+class WallEndsTheGame:
+    """The game ends on hitting a wall: a head outside the board sets wall_hit."""
+
+    subject = SnakeGame
+
+    @staticmethod
+    def constraint(g: SnakeGame) -> bool:
+        return implies(
+            g.snake.head_x < 0
+            or g.snake.head_x >= g.board.width
+            or g.snake.head_y < 0
+            or g.snake.head_y >= g.board.height,
+            g.wall_hit,
+        )
+
+
+@requirement(id="REQ-SNAKE-002")
+class LengthFollowsScore:
+    """The snake starts with 3 cells and grows by exactly one cell per food eaten."""
+
+    subject = SnakeGame
+
+    @staticmethod
+    def constraint(g: SnakeGame) -> bool:
+        return always(g.snake.length == 3 + g.score)
+
+
+@requirement(id="REQ-SNAKE-003")
+class NewRound:
+    """On entering Running the snake has length 3, its head is in the middle of the board
+    (width // 2, height // 2), the body lies to the left of it, both directions are
+    "right", score is 0, ate, wall_hit and self_hit are false, and food is on a free cell.
+    The highscore is kept.
+    """
+
+    subject = SnakeGame
+
+
+@requirement(id="REQ-SNAKE-004")
+class Steering:
+    """The keys "up", "down", "left" and "right" set requested_direction; other keys do
+    not. Of several keys within one tick the last counts. The request is applied at the
+    next tick, unless it is the opposite of the current direction.
+    """
+
+    subject = SnakeGame
+
+
+@requirement(id="REQ-SNAKE-005")
+class Highscore:
+    """On leaving Running the highscore becomes the score if the score is higher. It is
+    kept while the program runs and is not stored on disk.
+    """
+
+    subject = SnakeGame
+
+
+@requirement(id="REQ-SNAKE-006")
+class FullBoard:
+    """If the snake covers every cell, no food is placed and the game is over."""
+
+    subject = SnakeGame

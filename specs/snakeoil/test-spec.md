@@ -358,6 +358,8 @@
 | TC-REF-012 | REQ-REF-012 | large | 3 | a model and eight copies, each with one change | differences for each copy | exact (stage 3) |
 | TC-REF-013 | REQ-REF-012 | large | 3 | a model, a reordered and a relaid copy | no difference | exact (stage 3) |
 | TC-REF-014 | REQ-REF-013 | large | 3 | each port, its fetched original and the rewrite rules (skipped if not fetched) | no difference | exact (stage 3) |
+| TC-REF-015 | REQ-REF-014 | component | 1 | translate `examples/snake_game.pyio` | exit 0, the declarations of the game, a warning that the prose is not verified | exact (stage 1) |
+| TC-REF-016 | REQ-REF-014 | large | 3 | the translated Snake game checked by the pilot | ACCEPTED | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -3398,3 +3400,15 @@ package Snake {
 - Given: each port, its fetched original and the rewrite rules (skipped if not fetched)
 - When: the pilot resolves and compares them
 - Then: no difference
+
+### TC-REF-015 – The Snake game declares the game
+- Verifies: REQ-REF-014
+- Given: `examples/snake_game.pyio`
+- When: it is translated
+- Then: exit 0; board, snake, food, key input, tick, the states, the growth transition and the requirements REQ-SNAKE-001 to 006 are declared; the prose of REQ-SNAKE-001 is warned about
+
+### TC-REF-016 – The pilot accepts the Snake game
+- Verifies: REQ-REF-014
+- Given: the translation of `examples/snake_game.pyio`
+- When: the pilot checks it
+- Then: ACCEPTED
