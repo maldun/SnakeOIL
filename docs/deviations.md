@@ -4,7 +4,7 @@ Needed for OC-2 (every example construct is either expressible or on this list).
 
 | ID | Example text | What the language does instead | Why |
 |---|---|---|---|
-| D-1 | `part context { ... }` at package level (a usage with its own members) | `class Context(Part)` is written as a part definition (`part def Context`) | a top-level class is always a part definition; the usage form exists only nested inside a part |
+| D-1 | (removed by A-29: `@usage class Context(Part)` is written `part context { ... }`, as in the original) | | |
 | D-2 | camel-case names (`onOffCmdPort`) | snake-case names (`on_off_cmd_port`), written back in camel case; an underscore between two digits stays (`r1_1`) (REQ-SWR-014) | style rules of the host language (ruff, mypy) |
 | D-3 | (replaced by D-7, D-8 and D-9 in slice 5) | | |
 | D-4 | spaces in names (`package 'Flashlight Example'`) | the package name comes from the file name (`flashlight_structure` gives `FlashlightStructure`) | a Python module name has no spaces |

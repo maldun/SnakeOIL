@@ -1,13 +1,19 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 """Derivation forms as SysML text: requirement and derivation definitions, usages, contexts.
 
-(N-3.1, slice 9, REQ-SWR-055 to REQ-SWR-062.)
+(N-3.1, slice 9 and A-29, REQ-SWR-055 to REQ-SWR-064.)
 """
 
+from collections.abc import Callable
+
 from snakeoil.model import (
+    ContextMember,
     ContextRef,
     DerivationDef,
     DerivationUse,
+    Member,
+    NestedPart,
+    Perform,
     RequirementDecl,
     SatisfyDecl,
     StructureModel,
@@ -86,7 +92,18 @@ def _derivation_use(
     return [*lines, f"{pad}}}"]
 
 
-def context_block(context: UsageContext, ends: dict[str, list[str]]) -> list[str]:
+MemberLines = Callable[[str, Member], list[str]]
+
+
+def part_members(context: UsageContext) -> list[Member]:
+    """The members of a context that a part class can have too."""
+    derivation = ContextRef | SatisfyDecl | DerivationUse
+    return [m for m in context.members if not isinstance(m, derivation)]
+
+
+def context_block(
+    context: UsageContext, ends: dict[str, list[str]], member_lines: MemberLines
+) -> list[str]:
     pad = INDENT * 2
     lines = [
         f"{INDENT}part {quote(usage_name(context.name))} {{",
@@ -97,17 +114,31 @@ def context_block(context: UsageContext, ends: dict[str, list[str]]) -> list[str
             lines.append(f"{pad}ref :>> {quote(usage_name(member.name))};")
         elif isinstance(member, SatisfyDecl):
             lines.append(_satisfy(member, pad))
-        else:
+        elif isinstance(member, DerivationUse):
             lines += _derivation_use(member, ends, pad)
+        else:
+            lines += member_lines(context.name, member)
     return [*lines, f"{INDENT}}}"]
 
 
+def context_names(context: UsageContext) -> list[tuple[str, str, int]]:
+    """(SysML name, written name, line) of the named members of a context (REQ-SWR-064)."""
+    found = [_member_entry(context.name, m) for m in context.members]
+    return [entry for entry in found if entry is not None]
+
+
+def _member_entry(owner: str, member: ContextMember) -> tuple[str, str, int] | None:
+    if isinstance(member, Perform) or member.name is None:
+        return None
+    lowered = isinstance(member, ContextRef | NestedPart)
+    name = usage_name(member.name) if lowered else lower_camel(member.name)
+    return name, f"{owner}.{member.name}", member.line
+
+
 def derivation_blocks(model: StructureModel) -> list[list[str]]:
-    """The blocks in the order of REQ-SWR-062: requirements, derivations, usages, contexts."""
-    ends = {d.name: [e.name for e in d.ends] for d in model.derivation_defs}
+    """The blocks in the order of REQ-SWR-062: requirements, derivations, usages."""
     return [
         *(requirement_block(r) for r in model.requirement_defs),
         *(derivation_block(d) for d in model.derivation_defs),
         *(usage_lines(u, 1) for u in model.usages),
-        *(context_block(c, ends) for c in model.contexts),
     ]

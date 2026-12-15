@@ -566,3 +566,10 @@ Approved by: maldun, 2026-11-2
 - Run on a scratch copy before any code change: the 8 new checks fail. No throwaway implementation was run, so that they can all pass is not shown yet.
 - No code change. After approval: reader, writer, `contracts/IF-002` (version 9: `UsageContext.members` also holds part class members), `docs/deviations.md` (D-1 goes), the Flashlight ports (local, `third_party/`), check program and diagrams of M-A.
 - Approved by: – (to be filled in by maldun).
+
+## A-29 implemented (2026-12-15)
+- Baseline `429726c`, tag `plan-baseline-a29`.
+- Code: `model.py` (context members include part class members), `reader/derivations.py` and `reader/structure.py` (other statements of a context are read by the part member code; `subsets`/`redefines` marks are checked after the contexts), `writer/derivations.py` and `writer/structure.py` (members written and name-checked as those of a part). `contracts/IF-002` version 9. `docs/deviations.md`: D-1 removed. Local, not committed (`third_party/`): both Flashlight ports are marked `@usage`, check program and diagrams of M-A updated.
+- Fault in the baseline checks (agent): TC-SWR-069 and 071 declare `count: int`, which a part class rejects too; the form is `attribute[int]`. No trial implementation had been run. Correction staged: `staging/a29/patch_a29_attribute_form.py`, for maldun.
+- Result (own runs, not verification): without the correction 2 failed, 1059 passed; with it, on a scratch copy, 1061 passed. 50 large checks passed (real pilot). ruff and strict mypy on `src` and `tools` clean. The stage ladder was not run.
+- maldun ran the correction (2026-12-15). After it all 10 stages of `stages.yaml` pass on the uncommitted tree. New free check `tests/unit/test_source_order.py` (expected failure, wanted by maldun): the output should keep the order of the model file; no requirement changed.

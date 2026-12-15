@@ -6,6 +6,8 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 
 import ast
 import math
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -199,8 +201,8 @@ class _Reader:
                 model.attribute_types.append(self.attribute_definition(node))
             elif kind == "portdef":
                 model.port_defs.append(self.port_definition(node))
-        self.resolve_marks(model)
         self.read_derivations(tree, model, derived)
+        self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
             part_names
             | attribute_names
@@ -597,15 +599,22 @@ class _Reader:
     def members(self, node: ast.ClassDef, top: bool = False) -> list[Member]:
         """The members of a part class in source order, nested parts included."""
         members: list[Member] = []
+        with self.marks_of(members, node.name if top else None):
+            for statement in node.body:
+                member = self.nested_or_member(statement, node, members)
+                if member is not None:
+                    members.append(member)
+        return members
+
+    @contextmanager
+    def marks_of(
+        self, members: list[Member], owner: str | None = None
+    ) -> Iterator[None]:
+        """Keep the marks read inside for the check against these members."""
         outer, self.marks = self.marks, []
-        for statement in node.body:
-            member = self.nested_or_member(statement, node, members)
-            if member is not None:
-                members.append(member)
-        owner = node.name if top else None
+        yield
         self.pending += [_Pending(owner, members, mark) for mark in self.marks]
         self.marks = outer
-        return members
 
     def nested_or_member(
         self, statement: ast.stmt, owner: ast.ClassDef, before: list[Member]

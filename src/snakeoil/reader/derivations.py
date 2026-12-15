@@ -2,11 +2,13 @@
 """Derivation forms of a model: requirement and derivation definitions, part usages, contexts.
 
 `class R(Requirement)`, `class D(Derivation)`, `x = T(a=A())` and a class marked `@usage`
-with `ref`, `satisfy` and derivation calls (N-2.1, slice 9, REQ-SRD-095 to REQ-SRD-107).
+with `ref`, `satisfy`, derivation calls and part class members (N-2.1, slice 9, A-29,
+REQ-SRD-095 to REQ-SRD-107, REQ-SRD-126).
 Nothing is evaluated: the reader looks at the syntax only.
 """
 
 import ast
+from contextlib import AbstractContextManager
 from typing import Protocol
 
 from snakeoil.model import (
@@ -15,6 +17,8 @@ from snakeoil.model import (
     DerivationDef,
     DerivationEnd,
     DerivationUse,
+    Member,
+    Perform,
     RequirementDecl,
     SatisfyDecl,
     StructureModel,
@@ -31,6 +35,14 @@ class Host(Protocol):
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
     ) -> None: ...
+
+    def nested_or_member(
+        self, statement: ast.stmt, owner: ast.ClassDef, before: list[Member]
+    ) -> Member | None:
+        """A statement of a part class body, read as a member."""
+
+    def marks_of(self, members: list[Member]) -> AbstractContextManager[None]:
+        """Collect the `subsets` and `redefines` marks of one list of members."""
 
 
 def _is_filler(statement: ast.stmt) -> bool:
@@ -249,25 +261,59 @@ class DerivationReader:
     # --- contexts ------------------------------------------------------------------------
 
     def context(self, node: ast.ClassDef, doc: list[str]) -> UsageContext:
-        """A class marked `@usage`: references, satisfy declarations, derivation calls."""
+        """A class marked `@usage`: derivation forms and part class members (REQ-SRD-101)."""
         members: list[ContextMember] = []
+        parts: list[Member] = []
         names: set[str] = set()
-        for statement in node.body:
-            if _is_filler(statement):
-                continue
-            member = self.member(statement, members, names)
-            if member is not None:
-                members.append(member)
+        with self.host.marks_of(parts):
+            for statement in node.body:
+                if _is_filler(statement):
+                    continue
+                if self.is_derivation_form(statement):
+                    found = self.member(statement, members, names)
+                else:
+                    found = self.part_member(statement, node, parts, names)
+                if found is not None:
+                    members.append(found)
         return UsageContext(node.name, node.lineno, members, doc)
+
+    def is_derivation_form(self, statement: ast.stmt) -> bool:
+        """`ref`, `satisfy` or a derivation call; also a bare call of an unknown name."""
+        target, call = _call_of(statement)
+        function = _func_name(call) if call is not None else ""
+        if function in self.derivations:
+            return True
+        if target is None:
+            return bool(function) and function not in ("connect", "perform")
+        return function in ("ref", "satisfy")
+
+    def part_member(
+        self,
+        statement: ast.stmt,
+        owner: ast.ClassDef,
+        parts: list[Member],
+        names: set[str],
+    ) -> Member | None:
+        """A member as in a part class, with its name free in the context (REQ-SRD-126)."""
+        found = self.host.nested_or_member(statement, owner, parts)
+        if found is None:
+            return None
+        if not isinstance(found, Perform):  # a perform is named after its action
+            if found.name in names:
+                message = f"the name '{found.name}' is used twice in this context"
+                self.host.problem(statement, found.name, message)
+                return None
+            names.add(found.name)
+        parts.append(found)
+        return found
 
     def member(
         self, statement: ast.stmt, members: list[ContextMember], names: set[str]
     ) -> ContextMember | None:
+        """A derivation form; `is_derivation_form` has seen the call."""
         target, call = _call_of(statement)
-        function = _func_name(call) if call is not None else ""
-        if call is None or not function:
-            self.unreadable(statement)
-            return None
+        assert call is not None
+        function = _func_name(call)
         found: ContextMember | None
         if function == "ref" and target is not None:
             found = self.reference(statement, target, call)
@@ -275,15 +321,12 @@ class DerivationReader:
             found = self.satisfaction(statement, target, call)
         elif function in self.derivations:
             found = self.derive(statement, target, call, members)
-        elif target is None:
+        else:
             self.host.problem(
                 statement,
                 function,
                 f"'{function}' is no derivation definition of the model",
             )
-            return None
-        else:
-            self.unreadable(statement)
             return None
         return self.unique(statement, found, names)
 
@@ -300,11 +343,6 @@ class DerivationReader:
             return None
         names.add(name)
         return found
-
-    def unreadable(self, statement: ast.stmt) -> None:
-        """A statement of a context the reader does not know (REQ-SRD-106)."""
-        message = "this statement is not part of the model and is ignored"
-        self.host.problem(statement, source_name(statement), message, "warning")
 
     def reference(
         self, statement: ast.stmt, target: str, call: ast.Call

@@ -28,6 +28,7 @@ from snakeoil.model import (
     StateMachineDef,
     StructureModel,
     UnitType,
+    UsageContext,
 )
 from snakeoil.writer.actions import (
     action_block,
@@ -35,7 +36,14 @@ from snakeoil.writer.actions import (
     interface_perform_line,
     perform_lines,
 )
-from snakeoil.writer.derivations import IMPORT_LINE, derivation_blocks, needs_import
+from snakeoil.writer.derivations import (
+    IMPORT_LINE,
+    context_block,
+    context_names,
+    derivation_blocks,
+    needs_import,
+    part_members,
+)
 from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.packages import (
     alias_block,
@@ -248,6 +256,10 @@ class _Collisions:
             (port_definition_name(owner, m), f"{owner}.{m.name}", m.line)
             for p in self.model.parts
             for owner, m in generated_ports(p.name, p.members)
+        ] + [
+            (port_definition_name(owner, m), f"{owner}.{m.name}", m.line)
+            for c in self.model.contexts
+            for owner, m in generated_ports(c.name, part_members(c))
         ]
         self.within(
             [(u.name, u.name, u.line) for u in self.model.unit_types]
@@ -283,8 +295,15 @@ class _Collisions:
             )
         for part in self.model.parts:
             self.members(part.name, part.members, f"part '{part.name}'")
+        for context in self.model.contexts:
+            self.contexts(context)
         self.actions()
         self.machines()
+
+    def contexts(self, context: UsageContext) -> None:
+        """The members of a context, and those of its nested parts (REQ-SWR-064)."""
+        self.within(context_names(context), f"part usage '{context.name}'")
+        self.inside(context.name, part_members(context))
 
     def derivation_names(self) -> list[tuple[str, str, int]]:
         """Names of requirement definitions, derivations, usages and contexts (REQ-SWR-062)."""
@@ -363,6 +382,10 @@ class _Collisions:
             ],
             where,
         )
+        self.inside(owner, members)
+
+    def inside(self, owner: str, members: list[Member]) -> None:
+        """The checks below the member names: types, nested parts and port features."""
         for member in members:
             self.named_like_type(owner, member)
             if isinstance(member, NestedPart):
@@ -447,6 +470,22 @@ def check_reserved_machine(
         diagnostics.check_name(transition.name, file, transition.line, 1)
 
 
+def context_blocks(
+    model: StructureModel, diagnostics: Diagnostics, file: str
+) -> list[list[str]]:
+    """The usage contexts, each after the port definitions its ports need."""
+    ends = {d.name: [e.name for e in d.ends] for d in model.derivation_defs}
+    blocks: list[list[str]] = []
+    for context in model.contexts:
+        members = part_members(context)
+        check_reserved(members, diagnostics, file)
+        blocks += [
+            port_definition(o, m) for o, m in generated_ports(context.name, members)
+        ]
+        blocks.append(context_block(context, ends, member_lines))
+    return blocks
+
+
 def write_structure(
     model: StructureModel,
     diagnostics: Diagnostics,
@@ -476,6 +515,7 @@ def write_structure(
         check_reserved_machine(machine, diagnostics, file)
         blocks.append(state_machine_block(machine))
     blocks += derivation_blocks(model)
+    blocks += context_blocks(model, diagnostics, file)
     if requirements is not None:
         blocks += requirement_blocks(requirements, diagnostics, file)
     blocks += [alias_block(a) for a in model.aliases]

@@ -20,7 +20,7 @@ plants one change and fails if that goes unnoticed. Needs `third_party/` and the
 
 | n | Differences found | Deviation |
 |---|---|---|
-| 1 | `context` is a part definition; `illuminateRegion` is a definition plus a usage; the port file's header as `doc` (`Context` and `IlluminateRegion` were mapped to the original spelling) | D-1, D-7 |
+| 1 | `illuminateRegion` is a definition plus a usage; the port file's header as `doc` (`IlluminateRegion` was mapped to the original spelling); `context` is a part usage as in the original since A-29 | D-7 |
 | 2, 3, 5, 6, 7, 9 | none | – |
 | 4 | the documentation `Document1` has no name | D-15 |
 | 8 | the two anonymous redefinitions are named `cyl` and typed `: Cylinder` | D-11 |

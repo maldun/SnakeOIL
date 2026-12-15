@@ -358,12 +358,12 @@ class DerivationUse:
     name: str | None = None
 
 
-ContextMember = ContextRef | SatisfyDecl | DerivationUse
+ContextMember = ContextRef | SatisfyDecl | DerivationUse | Member
 
 
 @dataclass
 class UsageContext:
-    """A part usage without a type: a class marked `@usage` (IF-002 v8)."""
+    """A part usage without a type: a class marked `@usage` (IF-002 v9)."""
 
     name: str
     line: int

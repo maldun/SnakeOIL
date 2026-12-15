@@ -13,7 +13,7 @@ from snakeoil.writer import write_structure
 HEADER = (
     "from snakeoil import (\n"
     "    Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef,\n"
-    "    Requirement, connect, flow, perform, ref, satisfy, usage,\n"
+    "    Requirement, attribute, connect, flow, perform, ref, satisfy, usage,\n"
     ")\n\n\n"
     "class Cmd(Attribute): ...\n\n\n"
     "class CmdPort(PortDef):\n"
@@ -35,7 +35,7 @@ BODY = (
     "    class Device(Part):\n"
     "        cmd_port: Conjugate[CmdPort]\n\n"
     "    lamp: Lamp\n"
-    "    count: int\n"
+    "    count: attribute[int]\n"
     "    link = connect(User.cmd_port, Device.cmd_port, perform=run.cmd_flow)\n"
 )
 
@@ -102,7 +102,7 @@ def test_tc_swr_071_colliding_members_of_a_context_are_an_error() -> None:
     Example: `max_safe` and `maxSafe`.
     """
     # Given a context with two names that become one
-    body = "@usage\nclass Context(Part):\n    max_safe: int\n    maxSafe: int\n"
+    body = "@usage\nclass Context(Part):\n    max_safe: attribute[int]\n    maxSafe: attribute[int]\n"
 
     # When it is written
     _, problems = write(body)
