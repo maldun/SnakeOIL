@@ -627,3 +627,6 @@ Approved by: maldun, 2026-11-2
 - No code change.
 - Decided by:
 - Date:
+
+## A-33 implemented (2026-12-15)
+- `examples/snake_game.pyio`, changelog. No change in `src/`. TC-REF-015, 016 green.

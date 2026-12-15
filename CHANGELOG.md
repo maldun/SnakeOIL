@@ -19,6 +19,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 - Requirement derivation: derivation definitions, part usages, `satisfy`, derivation connections.
 - The SysML text keeps the order of the model file, after the documentation and the imports.
 - `python tools/model_compare.py a.sysml b.sysml`: do two SysML files mean the same? The pilot resolves both and the models are compared.
+- Example `snake_game.pyio`: the whole Snake game with board, growth, the order of one step and its rules as requirements.
 - Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
 
 - The SysML text is written in UTF-8, to a file and to standard output, whatever the locale. The package name is taken from the file name read as UTF-8.
