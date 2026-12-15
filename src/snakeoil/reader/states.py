@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The state machine part of the structure reader: machines, states, actions, transitions (N-2.1).
 
 REQ-SRD-047 to REQ-SRD-056. Syntax only, nothing is executed. A guard is read with the

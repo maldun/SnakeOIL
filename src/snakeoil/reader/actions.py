@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The action part of the structure reader: action classes, parameters, flows, usages (N-2.1).
 
 REQ-SRD-029 to REQ-SRD-033 and REQ-SRD-038 to REQ-SRD-041. Syntax only, nothing is executed.

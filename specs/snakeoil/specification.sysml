@@ -13475,7 +13475,7 @@ package Spec_snakeoil {
         //| |---|---|---|
         //| | The language is a dialect of Python | Project owner, `input/Concept.md:5-7` | It is the product's purpose |
         //| | Output is SysML v2 textual notation | Project owner, `input/Concept.md:5`, OMG SysML v2 standard | Standard format of the target |
-        //| | The product is licensed LGPL-3.0-or-later | Project owner (changed from GPL v3 in Explore), `COPYING.LESSER` plus `COPYING` (GPL v3 text) | License of the repository |
+        //| | The product is licensed MPL-2.0 | Project owner (2026-12-15; before LGPL-3.0-or-later, before that GPL v3), `LICENSE` | License of the repository |
         //| | Demonstrators are implemented in Python, C and Rust | Project owner, `input/Concept.md:32-35` | Proof that the method is language independent |
         //| | Public OMG example models are the syntax test corpus | Project owner, `input/Concept.md:27` | Independent external reference |
         //|
@@ -13485,7 +13485,7 @@ package Spec_snakeoil {
         //| ### 3.5 Quality, security and sharing (Explore decisions)
         //| - Quality model: ISO/IEC 25010:2023; context of use and characteristics to be walked in `quality.md` (draft pending the gate).
         //| - Security: untrusted material agents read: model files, OMG example files, web content (treated as data); no credentials, no external effects; approval by the owner.
-        //| - Sharing: public open source, LGPL-3.0-or-later (needs the GPL v3 text alongside); AI use is disclosed in the repository; license of the OMG example models must be checked before copying them in (OQ-1).
+        //| - Sharing: public open source, MPL-2.0 (changed 2026-12-15 by maldun); AI use is disclosed in the repository; license of the OMG example models must be checked before copying them in (OQ-1).
         //| - Maintained or frozen: maintained (runbook later).
         //| - Path to product: undecided; shortcuts register to be started in Plan.
         //| - Scale and first split: decomposed (decomposition) once the high-level spec exists; first cuts suggested by the pipeline stages (read model, translate, check) and by the demonstrators.
@@ -13584,7 +13584,7 @@ package Spec_snakeoil {
         //| | DEP-6 | tool | Java 21 JDK (compiler for the checker) | Java 21 (container image `eclipse-temurin:21-jdk`; host has only a runtime) | Run the pilot's jar and compile the small checker; Maven is only needed to build the pilot from source (round 03) | Another JDK 21: low effort | HR-002 |
         //| | DEP-7 | data | OMG example models (SysML-v2-Release repository, EPL-2.0) | release tag fixed at setup | Test corpus for FR-10; fetched, never committed | Pin a tag; license obliges the fetch script | HR-002 |
         //| | DEP-8 | tool | podman | 5.7.1 (host) | Development container | Docker is also installed; the recipe is a plain Containerfile | HR-004 |
-        //| | DEP-9 | licence | LGPL-3.0-or-later for our code; EPL-2.0 for fetched examples | n/a (license texts in COPYING, COPYING.LESSER) | Owner decision | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
+        //| | DEP-9 | licence | MPL-2.0 for our code; EPL-2.0 for fetched examples | n/a (license text in LICENSE) | Owner decision (2026-12-15, before: LGPL-3.0-or-later) | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
         //|
         //| ## 3. High-level requirements
         //|
@@ -13613,12 +13613,12 @@ package Spec_snakeoil {
         dependency 'HR-002:Parent:FR-10' from 'HR-002' to 'FR-10';
         dependency 'HR-002:Parent:NFR-5' from 'HR-002' to 'NFR-5';
         requirement def <'HR-003'> Hr003 {
-            doc /* All source files of the product shall carry the identifier LGPL-3.0-or-later; fetched third-party examples shall not be stored in the repository. */
+            doc /* All source files of the product shall carry the identifier MPL-2.0; fetched third-party examples shall not be stored in the repository. */
             attribute '@Title' = "Public license";
             attribute 'Kind' = "constraint";
             attribute 'Parent' = "FR-1";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Owner decision; EPL-2.0 of the examples (see research.md).";
+            attribute 'Rationale' = "Owner decision (changed to MPL-2.0 on 2026-12-15, see relicense-mpl2.md); EPL-2.0 of the examples (see research.md).";
             attribute 'Depends on' = "DEP-9";
             attribute 'Status' = "Draft";
         }

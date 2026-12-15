@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Library members of SysML that a model imports (REQ-LIB-030).
 
 One module per SysML library package: `isq` is `ISQ`, `scalar_values` is `ScalarValues`. A name

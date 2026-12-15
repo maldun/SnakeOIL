@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Finding F-5 of verification-report-a24-a25.md: the keyword error names the keyword."""
 
 import pytest

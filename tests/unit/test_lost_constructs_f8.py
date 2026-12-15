@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings F-A1 and F-A2 of verification-report-a26.md: one error each, and the
 annotation rule of REQ-SRD-122 for entry and exit actions (TC-SRD-125, TC-SRD-127)."""
 

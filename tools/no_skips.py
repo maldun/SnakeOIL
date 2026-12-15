@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Run pytest and fail when any check was skipped.
 
 A large check that is skipped (no `third_party/`, no container engine) proves

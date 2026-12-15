@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Entry point: python -m snakeoil translate MODEL.pyio [-o OUT.sysml]."""
 
 import io

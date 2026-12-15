@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The structure reader: parts, attributes, ports and unit types (N-2.1).
 
 A model is read from its syntax tree only, never executed (REQ-SRD-001).

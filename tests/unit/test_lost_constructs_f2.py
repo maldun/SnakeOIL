@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings F-2 of verification-report-a24-a25.md: constructs still dropped silently."""
 
 import pytest

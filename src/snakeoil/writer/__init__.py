@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Writing a structure model as SysML text (N-3)."""
 
 from snakeoil.writer.structure import write_structure

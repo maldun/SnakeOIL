@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The `trigger=` lambda drops nothing silently (log "A-26, part 13"), and three checks
 that the mutants of parts 11 and 12 showed to be missing."""
 

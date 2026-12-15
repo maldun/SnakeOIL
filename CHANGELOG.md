@@ -6,6 +6,8 @@ Versions follow Semantic Versioning.
 
 First compiler: models written in the Python dialect (`.pyio`) translate into SysML v2 text.
 
+Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
+
 ### Added
 - `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
 - Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.

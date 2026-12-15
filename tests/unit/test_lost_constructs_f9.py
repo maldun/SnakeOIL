@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings F-A2, F-A4 (b), (d) and F-A5 of verification-report-a26.md: exact errors
 (line and name) for the signature rules of REQ-SRD-122 and the cases that mutants survived."""
 

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The state machine part of the structure writer (N-3.1, REQ-SWR-030 to REQ-SWR-034).
 
 A state definition with a reference to its subject, the entry transition, states with

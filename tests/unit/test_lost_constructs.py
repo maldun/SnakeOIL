@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Edge cases of amendment A-24: a lost construct gives one error, never two."""
 
 import pytest

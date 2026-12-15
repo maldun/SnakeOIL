@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Derivation forms as SysML text: requirement and derivation definitions, usages, contexts.
 
 (N-3.1, slice 9 and A-29, REQ-SWR-055 to REQ-SWR-064.)

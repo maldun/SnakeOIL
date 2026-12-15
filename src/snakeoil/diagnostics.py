@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Problems with place and name (N-4, IF-004, REQ-DIA-001 to REQ-DIA-007)."""
 
 from dataclasses import dataclass

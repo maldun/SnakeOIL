@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: MPL-2.0
 // Runs the OMG pilot implementation on SysML files (adopted from prototype round 03).
 // Usage: java -cp <classes>:<pilot jar> Check <library dir> <file>...
 import org.omg.sysml.interactive.*;

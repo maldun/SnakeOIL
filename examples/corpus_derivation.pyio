@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Requirement derivation: an original example model of SnakeOIL (the forms of the OMG RequirementDerivationExample).
 
 A requirement on a vehicle is derived into two requirements on its parts, and each is satisfied.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Names in the SysML text: camel case and quoting (REQ-SWR-007, SWR-013, SWR-014)."""
 
 import re

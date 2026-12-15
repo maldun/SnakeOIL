@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Finding M-2 of verification-report-g-mvp-3.md: an integer beyond the pilot's range gave
 exit 0 and a file the pilot rejects."""
 

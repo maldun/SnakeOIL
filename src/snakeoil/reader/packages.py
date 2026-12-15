@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Package forms of a model: imports, aliases, comments, documentation (N-2.1, slice 8).
 
 Imports of `snakeoil.lib` become imports of the SysML library; `Name = Target` is an alias;

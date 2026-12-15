@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings V-4 and V-5 of verification-report-a26-a27.md: classes inside functions stay
 silent, and positional-only parameters and lambda defaults are reported for what they are."""
 

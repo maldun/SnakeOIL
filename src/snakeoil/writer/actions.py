@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The action part of the structure writer (N-3.1, REQ-SWR-022 to REQ-SWR-028).
 
 Action definitions with nested actions, parameters and succession flows; action usages;

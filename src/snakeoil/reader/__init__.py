@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Reading a model file into a structure model (N-2)."""
 
 from snakeoil.reader.requirements import read_requirements

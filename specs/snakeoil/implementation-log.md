@@ -587,3 +587,8 @@ Approved by: maldun, 2026-11-2
 - Draft: REQ-STR-043, REQ-SWR-066; TC-SWR-074 to 080; `architecture.sysml`, mirrors. 077 to 080 pin behaviour that no check saw (M-2).
 - Staged in `staging/a32/`: tests, TR-A32-001, 002, `install-a32.sh`. Trial on a clone of `plan-baseline-a30`: the 11 new cases pass; without the rule 6 fail; no further check of the tree changes.
 - Order proposed: before the implementation of A-30. No code change. Approved by: – (to be filled in by maldun).
+
+## Licence change (2026-12-15): LGPL-3.0-or-later to MPL-2.0
+- Decided by maldun (sole owner; private repository). Details: `relicense-mpl2.md`.
+- `LICENSE` is the text from mozilla.org; `COPYING`, `COPYING.LESSER` removed; 61 identifiers, `pyproject.toml`, README, changelog, constraint in the TLS, DEP-9 and HR-003 changed.
+- Example models are MPL-2.0 like the rest. Older commits keep the LGPL.

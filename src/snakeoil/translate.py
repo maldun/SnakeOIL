@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The translate command: model file in, SysML v2 text out (REQ-TRN-001 to 003).
 
     python -m snakeoil translate MODEL.pyio [-o OUT.sysml]

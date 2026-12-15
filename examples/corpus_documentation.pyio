@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Documentation: an original example model of SnakeOIL (the forms of OMG training lesson 01, Documentation Example)."""
 
 from snakeoil import Part, doc

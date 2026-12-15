@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings N-1, N-3, N-4 and N-6 of verification-report-g-mvp-3-fixes.md and W-1 to W-4,
 W-8 and W-9 of verification-report-g-mvp-3-fixes-2.md."""
 

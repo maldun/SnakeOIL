@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The requirement writer: requirements as SysML requirement definitions (N-3.2).
 
 Expressions get parentheses only where the meaning needs them. Binding strength,

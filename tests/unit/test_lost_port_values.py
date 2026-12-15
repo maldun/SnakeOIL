@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Finding M-1 of verification-report-g-mvp-3.md: a default of a parameter of a `@port`
 method and the value of a member typed by a port definition were dropped silently."""
 

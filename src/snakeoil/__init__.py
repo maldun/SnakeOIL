@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """SnakeOIL: a Python dialect that compiles into SysML v2."""
 
 from snakeoil.vocabulary import (

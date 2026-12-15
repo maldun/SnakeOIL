@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Names for problems found in the syntax tree: what the author wrote, not the tree's class."""
 
 import ast

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Package forms as SysML text: documentation, imports, aliases, comments (N-3.1, slice 8)."""
 
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """A person switches a lamp that lights a wall, with the actions behind it: an original example.
 
 It uses the same action constructs as the Flashlight example of OMG (an action with

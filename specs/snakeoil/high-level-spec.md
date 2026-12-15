@@ -36,7 +36,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | DEP-6 | tool | Java 21 JDK (compiler for the checker) | Java 21 (container image `eclipse-temurin:21-jdk`; host has only a runtime) | Run the pilot's jar and compile the small checker; Maven is only needed to build the pilot from source (round 03) | Another JDK 21: low effort | HR-002 |
 | DEP-7 | data | OMG example models (SysML-v2-Release repository, EPL-2.0) | release tag fixed at setup | Test corpus for FR-10; fetched, never committed | Pin a tag; license obliges the fetch script | HR-002 |
 | DEP-8 | tool | podman | 5.7.1 (host) | Development container | Docker is also installed; the recipe is a plain Containerfile | HR-004 |
-| DEP-9 | licence | LGPL-3.0-or-later for our code; EPL-2.0 for fetched examples | n/a (license texts in COPYING, COPYING.LESSER) | Owner decision | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
+| DEP-9 | licence | MPL-2.0 for our code; EPL-2.0 for fetched examples | n/a (license text in LICENSE) | Owner decision (2026-12-15, before: LGPL-3.0-or-later) | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
 
 ## 3. High-level requirements
 
@@ -59,8 +59,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 ### HR-003 – Public license
 - Kind: constraint
 - Parent: FR-1
-- Text: All source files of the product shall carry the identifier LGPL-3.0-or-later; fetched third-party examples shall not be stored in the repository.
-- Rationale: Owner decision; EPL-2.0 of the examples (see research.md).
+- Text: All source files of the product shall carry the identifier MPL-2.0; fetched third-party examples shall not be stored in the repository.
+- Rationale: Owner decision (changed to MPL-2.0 on 2026-12-15, see relicense-mpl2.md); EPL-2.0 of the examples (see research.md).
 - Depends on: DEP-9
 - Status: Draft
 

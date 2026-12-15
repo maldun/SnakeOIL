@@ -1,4 +1,4 @@
-"""Errors of the reference check (SPDX-License-Identifier: LGPL-3.0-or-later)."""
+"""Errors of the reference check (SPDX-License-Identifier: MPL-2.0)."""
 
 
 class PilotUnavailable(Exception):

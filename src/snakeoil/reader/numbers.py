@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The numbers the OMG pilot can read."""
 
 MAX_INTEGER = (

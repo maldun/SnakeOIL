@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Findings V-1 and V-3 of verification-report-a26-a27.md: exact problems (count, line and
 name) for TC-SRD-127 to 130 and TC-RQR-037, and one error for a repeated base of a part."""
 

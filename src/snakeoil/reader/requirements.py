@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The requirement reader: requirement classes and their constraints (N-2.2).
 
 A requirement is a class decorated with `requirement(id=...)`. Its constraint is

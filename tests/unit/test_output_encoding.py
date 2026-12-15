@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Finding H-1 of verification-report-g-mvp-3.md: the output was written in the encoding
 of the locale. It is UTF-8 everywhere, and a failed write leaves the output file alone."""
 

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """The structure writer: a structure model as SysML v2 text (N-3, N-3.1).
 
 Layout (REQ-SWR-011): four-space indent, LF line ends, one blank line between

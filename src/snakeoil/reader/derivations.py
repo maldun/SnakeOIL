@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: MPL-2.0
 """Derivation forms of a model: requirement and derivation definitions, part usages, contexts.
 
 `class R(Requirement)`, `class D(Derivation)`, `x = T(a=A())` and a class marked `@usage`
