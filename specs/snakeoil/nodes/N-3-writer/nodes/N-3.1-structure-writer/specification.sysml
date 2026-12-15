@@ -33,7 +33,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
         //| | 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
         //| | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-        //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+        //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064 |
         //| | 10 | Interface contracts | What the node hands to others | IF-008 |
         //|
         //| ## Requirements
@@ -1037,6 +1037,43 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-062:Parent:REQ-WRT-011' from 'REQ-SWR-062' to 'REQ-WRT-011';
         dependency 'REQ-SWR-062:Verified by:TC-SWR-068' from 'REQ-SWR-062' to 'TC-SWR-068';
+        requirement def <'REQ-SWR-063'> ReqSwr063 {
+            doc /* The StructureWriter shall write the part class members of a usage context with the text they have in a part definition, in source order together with its other members. */
+            attribute '@Title' = "Part members of a usage context";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part context { part user { ... } interface userToFlashlight connect ... }`.";
+            attribute 'Parent' = "REQ-STR-041";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-069, TC-SWR-070";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-29 proposed 2026-12-15";
+        }
+        dependency 'REQ-SWR-063:Parent:REQ-STR-041' from 'REQ-SWR-063' to 'REQ-STR-041';
+        dependency 'REQ-SWR-063:Verified by:TC-SWR-069' from 'REQ-SWR-063' to 'TC-SWR-069';
+        dependency 'REQ-SWR-063:Verified by:TC-SWR-070' from 'REQ-SWR-063' to 'TC-SWR-070';
+        requirement def <'REQ-SWR-064'> ReqSwr064 {
+            doc /* The StructureWriter shall check the names of the members of a usage context for collisions and reserved words as it checks the members of a part definition. */
+            attribute '@Title' = "Name checks in a usage context";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: the members `max_safe` and `maxSafe` of one context are one error.";
+            attribute 'Parent' = "REQ-STR-041";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-071";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-29 proposed 2026-12-15";
+        }
+        dependency 'REQ-SWR-064:Parent:REQ-STR-041' from 'REQ-SWR-064' to 'REQ-STR-041';
+        dependency 'REQ-SWR-064:Verified by:TC-SWR-071' from 'REQ-SWR-064' to 'TC-SWR-071';
         //| ## Assumptions
         //|
         //| none
@@ -1106,6 +1143,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
         //| | REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
         //| | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
+        //| | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
+        //| | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
         //|
         requirement def <'IF-008'> If008 {
             doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */

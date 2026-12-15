@@ -349,7 +349,7 @@
 | TC-SRD-108 | REQ-SRD-103 | unit | 1 | six bad references and declarations | one error naming the member at its line for each | exact (stage 1) |
 | TC-SRD-109 | REQ-SRD-104 | unit | 1 | a bare and an assigned call of a derivation class in a context | two derivation usages, the first without a name, with their bindings in the order of the definition | exact (stage 1) |
 | TC-SRD-110 | REQ-SRD-105 | unit | 1 | five bad derivation usages | one error naming the usage at its line for each | exact (stage 1) |
-| TC-SRD-111 | REQ-SRD-106 | unit | 1 | `x = 3` inside a usage context | one warning at its line and the rest of the context | exact (stage 1) |
+| TC-SRD-111 | REQ-SRD-106 | unit | 1 | `x = 3` inside a usage context | one error at its line, none else | exact (stage 1) |
 | TC-SRD-112 | REQ-SRD-107 | unit | 1 | a requirement class, a part class and a usage with the names of earlier elements | one error naming the name and the first line for each | exact (stage 1) |
 | TC-SRD-113 | REQ-SRD-108 | unit | 1 | seven classes without a base; two requirement classes and a class inside a function | one error naming the class at its line for each; no error for the other three | exact (stage 1) |
 | TC-TRN-010 | REQ-SRD-108 | component | 1 | a model whose class has no base, translated with -o | exit code 1, nothing written, file, line and class named | exact (stage 1) |
@@ -371,6 +371,9 @@
 | TC-SRD-128 | REQ-SRD-123 | unit | 1 | a machine with a second `subject` | one error naming the machine | exact (stage 1) |
 | TC-SRD-129 | REQ-SRD-124 | unit | 1 | `@on_entry(1)` and `@on_exit(x=2)` | one error each, naming the method | exact (stage 1) |
 | TC-SRD-130 | REQ-SRD-125 | unit | 1 | guards and entry and exit actions with a default, an extra, a keyword-only or a positional-only parameter, a wrong parameter annotation, a wrong return annotation | one error each, naming the method, at its line | exact (stage 1) |
+| TC-SRD-131 | REQ-SRD-101 | unit | 1 | a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not | the context members equal the members of the part class; no problem | exact (stage 1) |
+| TC-SRD-132 | REQ-SRD-101 | unit | 1 | a context with a satisfy, a nested part and a reference in this order | three members in source order; no problem | exact (stage 1) |
+| TC-SRD-133 | REQ-SRD-126 | unit | 1 | a nested part and a satisfy of one name, and a typed member beside a reference of its name | one error each, naming the name | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
@@ -378,6 +381,7 @@
 | TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` | one error naming the argument `note` | exact (stage 1) |
 | TC-RQR-037 | REQ-RQR-035 | unit | 1 | `def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int` | one error each, naming the method | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
+| TC-TRN-012 | REQ-STR-041 | component | 1 | the model of TC-SRD-131 as a file | exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context` | exact (stage 1) |
 | TC-WRT-011 | REQ-WRT-011 | component | 1 | the structure model of the derivation original (built by hand as a stand-in for the reader) | the text equals the golden text of TC-TRN-009 byte for byte | exact (stage 1) |
 | TC-SWR-061 | REQ-SWR-055 | unit | 1 | the requirement definitions StopInTime (with documentation) and BrakeForce | a body with `doc` for the first, `requirement def BrakeForce;` for the second | exact (stage 1) |
 | TC-SWR-062 | REQ-SWR-056 | unit | 1 | the derivation StopDerivation with three ends | `#derivation connection def StopDerivation {` and three end lines | exact (stage 1) |
@@ -387,6 +391,9 @@
 | TC-SWR-066 | REQ-SWR-060 | unit | 1 | an anonymous and a named derivation usage whose bindings are given in another order than the ends | `#derivation connection : StopDerivation {` and `#derivation connection link : StopDerivation {`, the end lines in the order of the definition | exact (stage 1) |
 | TC-SWR-067 | REQ-SWR-061 | unit | 1 | a model with a derivation and one without | the import line once after the ScalarValues import, and none in the other | exact (stage 1) |
 | TC-SWR-068 | REQ-SWR-062 | unit | 1 | a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1 | the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision | exact (stage 1) |
+| TC-SWR-069 | REQ-SWR-063 | component | 1 | the model of TC-SRD-131, once marked usage and once not | the two texts differ only in `part context {` for `part def Context {` | exact (stage 1) |
+| TC-SWR-070 | REQ-SWR-063 | component | 1 | the model of TC-SRD-132 | the satisfy line, the nested part and the `ref :>>` line in this order | exact (stage 1) |
+| TC-SWR-071 | REQ-SWR-064 | component | 1 | a context with the members `max_safe` and `maxSafe` | one error naming both | exact (stage 1) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -2687,11 +2694,11 @@ package Snake {
 - When: it is read
 - Then: one error at the line of each of the five calls naming the usage; none is in the model
 
-### TC-SRD-111 – Unreadable context content
+### TC-SRD-111 – Unsupported context content
 - Verifies: REQ-SRD-106
-- Given: a usage context with the declaration brake_force at line 16, `x = 3` at line 17 and the declaration brake_response at line 18
+- Given: a usage context with the declaration brake_force, then `x = 3`, then the declaration brake_response
 - When: it is read
-- Then: one warning at line 17; the context has the two declarations; no error
+- Then: exactly one problem, an error at the line of `x = 3`
 
 ### TC-SRD-112 – Taken names of derivation elements
 - Verifies: REQ-SRD-107
@@ -3251,3 +3258,45 @@ package Snake {
 - Given: guards and entry and exit actions with a default value, an extra parameter, a keyword-only parameter, a positional-only parameter, a parameter annotated `int` or `'Lamp'`, and a return annotation `int`; beside them the plain forms with and without annotation and `-> None` for an action
 - When: it is read
 - Then: one error each for the wrong ones, naming the method at its line; none for the plain forms
+
+### TC-SRD-131 – Part members of a context
+- Verifies: REQ-SRD-101
+- Given: a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not
+- When: it is read
+- Then: the context members equal the members of the part class; no problem
+
+### TC-SRD-132 – Mixed members keep their order
+- Verifies: REQ-SRD-101
+- Given: a context with a satisfy, a nested part and a reference in this order
+- When: it is read
+- Then: three members in source order; no problem
+
+### TC-SRD-133 – Taken names in a context
+- Verifies: REQ-SRD-126
+- Given: a nested part and a satisfy of one name, and a typed member beside a reference of its name
+- When: it is read
+- Then: one error each, naming the name
+
+### TC-SWR-069 – A context is written like a part definition
+- Verifies: REQ-SWR-063
+- Given: the model of TC-SRD-131, once marked usage and once not
+- When: it is translated
+- Then: the two texts differ only in `part context {` for `part def Context {`
+
+### TC-SWR-070 – Mixed members are written in order
+- Verifies: REQ-SWR-063
+- Given: the model of TC-SRD-132
+- When: it is translated
+- Then: the satisfy line, the nested part and the `ref :>>` line in this order
+
+### TC-SWR-071 – Colliding members of a context
+- Verifies: REQ-SWR-064
+- Given: a context with the members `max_safe` and `maxSafe`
+- When: it is translated
+- Then: one error naming both
+
+### TC-TRN-012 – A context is translated
+- Verifies: REQ-STR-041
+- Given: the model of TC-SRD-131 as a file
+- When: it is translated
+- Then: exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`

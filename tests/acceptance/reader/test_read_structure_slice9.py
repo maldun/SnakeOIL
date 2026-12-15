@@ -398,8 +398,8 @@ def test_tc_srd_110_bad_derivation_usages_are_errors() -> None:
 
 
 @pytest.mark.req("REQ-SRD-106")
-def test_tc_srd_111_unreadable_context_content_is_a_warning() -> None:
-    """TC-SRD-111: a statement the reader cannot read is a warning, the rest stays.
+def test_tc_srd_111_unsupported_context_content_is_an_error() -> None:
+    """TC-SRD-111: a statement the reader cannot read is an error.
 
     Example: `x = 3` between two declarations.
     """
@@ -414,10 +414,10 @@ def test_tc_srd_111_unreadable_context_content_is_a_warning() -> None:
     # When it is read
     model, diagnostics, source = read(body)
 
-    # Then one warning at that line, no error, and both declarations
-    assert errors(diagnostics) == []
-    (warning,) = [p for p in diagnostics.problems if p.kind == "warning"]
-    assert warning.line == line_of(source, "    x = 3")
+    # Then one error at that line, no other problem, and both declarations
+    (error,) = diagnostics.problems
+    assert error.kind == "error"
+    assert error.line == line_of(source, "    x = 3")
     assert [m.name for m in context(model).members if isinstance(m, SatisfyDecl)] == [
         "brake_force",
         "brake_response",

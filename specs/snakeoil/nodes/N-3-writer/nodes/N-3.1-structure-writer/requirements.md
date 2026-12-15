@@ -15,7 +15,7 @@
 | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
 | 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
 | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-| 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062 |
+| 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064 |
 | 10 | Interface contracts | What the node hands to others | IF-008 |
 
 ## Requirements
@@ -736,6 +736,32 @@
 - Status: Draft
 - History: slice 9 draft, 2026-12-01
 
+### REQ-SWR-063 – Part members of a usage context
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall write the part class members of a usage context with the text they have in a part definition, in source order together with its other members.
+- Rationale: Example: `part context { part user { ... } interface userToFlashlight connect ... }`.
+- Parent: REQ-STR-041
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-069, TC-SWR-070
+- Status: Draft
+- History: A-29 proposed 2026-12-15
+
+### REQ-SWR-064 – Name checks in a usage context
+- Level: low   Subject: StructureWriter
+- Group: Derivation form elements
+- Text: The StructureWriter shall check the names of the members of a usage context for collisions and reserved words as it checks the members of a part definition.
+- Rationale: Example: the members `max_safe` and `maxSafe` of one context are one error.
+- Parent: REQ-STR-041
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-071
+- Status: Draft
+- History: A-29 proposed 2026-12-15
+
 ## Assumptions
 
 none
@@ -805,6 +831,8 @@ none
 | REQ-SWR-060 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-066 | Draft |
 | REQ-SWR-061 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-067 | Draft |
 | REQ-SWR-062 | low | REQ-WRT-011 | StructureWriter | – | – | TC-SWR-068 | Draft |
+| REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
+| REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
 
 ### IF-008 – Fragment interface
 - Level: low   Subject: StructureWriter

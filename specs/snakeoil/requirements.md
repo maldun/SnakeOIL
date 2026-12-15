@@ -25,7 +25,7 @@
 | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
-| 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 |
+| 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041 |
 
 ## Requirements
 
@@ -1425,18 +1425,18 @@
 - Status: Draft
 - History: slice 9 draft, 2026-12-01
 
-### REQ-SYN-041 – Usage context with reference and satisfy
+### REQ-SYN-041 – Usage context with part members, reference and satisfy
 - Level: top   Subject: SnakeOILSystem
 - Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are references and satisfy declarations.
-- Rationale: Example: `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system.sub1; }` is a class with `system = ref(system)` and `req1_1 = satisfy(Req1_1, by="system.sub1")`.
+- Text: The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls.
+- Rationale: Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by="system.sub1")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).
 - Parent: FR-10, HR-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111
+- Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132
 - Status: Draft
-- History: slice 9 draft, 2026-12-01
+- History: slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15
 
 ### REQ-SYN-042 – Derivation usage
 - Level: top   Subject: SnakeOILSystem
@@ -1555,6 +1555,19 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
+
+### REQ-STR-041 – Members of a usage context
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage.
+- Rationale: Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-069, TC-TRN-012
+- Status: Draft
+- History: A-29 proposed 2026-12-15
 
 ## Assumptions
 
@@ -1681,6 +1694,7 @@
 | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
 | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
 | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
+| REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

@@ -791,6 +791,8 @@ package SnakeOILArchitecture {
     satisfy reqStr039 by system.writer.structureWriter;
     requirement reqStr040 : Spec_snakeoil::requirements::ReqStr040;
     satisfy reqStr040 by system.writer.structureWriter;
+    requirement reqStr041 : Spec_snakeoil::requirements::ReqStr041;
+    satisfy reqStr041 by system.writer.structureWriter;
     requirement reqRef009 : Spec_snakeoil::requirements::ReqRef009;
     satisfy reqRef009 by system.referenceCheck;
     requirement reqRef010 : Spec_snakeoil::requirements::ReqRef010;
@@ -827,6 +829,8 @@ package SnakeOILArchitecture {
     satisfy reqSrd105Node by system.reader.structureReader;
     requirement reqSrd106Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd106;
     satisfy reqSrd106Node by system.reader.structureReader;
+    requirement reqSrd126Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd126;
+    satisfy reqSrd126Node by system.reader.structureReader;
     requirement reqSrd107Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd107;
     satisfy reqSrd107Node by system.reader.structureReader;
     requirement reqSrd108Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd108;
@@ -859,6 +863,10 @@ package SnakeOILArchitecture {
     satisfy reqSwr061Node by system.writer.structureWriter;
     requirement reqSwr062Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr062;
     satisfy reqSwr062Node by system.writer.structureWriter;
+    requirement reqSwr063Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr063;
+    satisfy reqSwr063Node by system.writer.structureWriter;
+    requirement reqSwr064Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr064;
+    satisfy reqSwr064Node by system.writer.structureWriter;
 
     // slice 3: requirements translation
     requirement reqLib009Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib009;

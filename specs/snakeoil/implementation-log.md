@@ -557,3 +557,12 @@ Approved by: maldun, 2026-11-2
 - W-1: a closed standard output no longer ends with a traceback; a translation into a file exits 0, one to standard output 2.
 - W-8, W-9: a check for a file name that is not UTF-8; the check of a non-regular output uses a named pipe instead of `/dev/null`. The other surviving mutants of W-8 concerned the temporary file, which is gone, or remain (the syntax-error path, the unprintable node).
 - Not done: W-6 (a very long number in `@requirement` arguments or an action body still gives a traceback) and W-7 (file name and path errors older than `b52a01d`).
+
+## Amendment A-29 (proposed 2026-12-15): members of a usage context
+- Source: M-A, review by maldun: the translation has `part def Context` where the OMG Flashlight has `part context` (D-1). maldun prefers a decorator and asked for this draft (in chat). The number A-28 is left out: `staging/a28/` holds the lint step for `tools/`.
+- Finding (agent): `@usage` reads `ref`, `satisfy` and derivation calls only. Nested parts, performs, members and `connect` give a warning "not part of the model", the exit code is 0 and `part context { }` is written empty. It conforms to REQ-SRD-106; the gap is in the requirements.
+- Requirements (Draft): changed REQ-SYN-041, REQ-SRD-101, REQ-SRD-106 (warning becomes error, as in a part class); new REQ-STR-041, REQ-SRD-126, REQ-SWR-063, REQ-SWR-064. Scenarios: TC-SRD-131 to 133, TC-SWR-069 to 071, TC-TRN-012; TC-SRD-111 changed. `architecture.sysml`: `satisfy` links; mirrors regenerated.
+- Staged in `specs/snakeoil/staging/a29/`: three new check files, the patch of TC-SRD-111, `test-requirements-a29.md` (TR-A29-001, 002), `install-a29.sh`. Written directly by the agent.
+- Run on a scratch copy before any code change: the 8 new checks fail. No throwaway implementation was run, so that they can all pass is not shown yet.
+- No code change. After approval: reader, writer, `contracts/IF-002` (version 9: `UsageContext.members` also holds part class members), `docs/deviations.md` (D-1 goes), the Flashlight ports (local, `third_party/`), check program and diagrams of M-A.
+- Approved by: – (to be filled in by maldun).

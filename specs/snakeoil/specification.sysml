@@ -43,7 +43,7 @@ package Spec_snakeoil {
         //| | 16 | Package forms (corpus) | Import, visibility, alias, documentation and comment forms (corpus, slice 8) | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 |
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
-        //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 |
+        //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041 |
         //|
         //| ## Requirements
         //|
@@ -2052,20 +2052,20 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-040:Verified by:TC-SRD-104' from 'REQ-SYN-040' to 'TC-SRD-104';
         dependency 'REQ-SYN-040:Verified by:TC-SRD-105' from 'REQ-SYN-040' to 'TC-SRD-105';
         requirement def <'REQ-SYN-041'> ReqSyn041 {
-            doc /* The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are references and satisfy declarations. */
-            attribute '@Title' = "Usage context with reference and satisfy";
+            doc /* The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls. */
+            attribute '@Title' = "Usage context with part members, reference and satisfy";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Derivation forms (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part satisfactionContext { ref :>> system; satisfy requirement req1 : Req1 by system.sub1; }` is a class with `system = ref(system)` and `req1_1 = satisfy(Req1_1, by=\"system.sub1\")`.";
+            attribute 'Rationale' = "Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by=\"system.sub1\")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).";
             attribute 'Parent' = "FR-10, HR-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111";
+            attribute 'Verified by' = "TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15";
         }
         dependency 'REQ-SYN-041:Parent:FR-10' from 'REQ-SYN-041' to 'FR-10';
         dependency 'REQ-SYN-041:Parent:HR-001' from 'REQ-SYN-041' to 'HR-001';
@@ -2073,6 +2073,8 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-041:Verified by:TC-SRD-107' from 'REQ-SYN-041' to 'TC-SRD-107';
         dependency 'REQ-SYN-041:Verified by:TC-SRD-108' from 'REQ-SYN-041' to 'TC-SRD-108';
         dependency 'REQ-SYN-041:Verified by:TC-SRD-111' from 'REQ-SYN-041' to 'TC-SRD-111';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-131' from 'REQ-SYN-041' to 'TC-SRD-131';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-132' from 'REQ-SYN-041' to 'TC-SRD-132';
         requirement def <'REQ-SYN-042'> ReqSyn042 {
             doc /* The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations. */
             attribute '@Title' = "Derivation usage";
@@ -2246,6 +2248,25 @@ package Spec_snakeoil {
         dependency 'REQ-REF-010:Parent:FR-10' from 'REQ-REF-010' to 'FR-10';
         dependency 'REQ-REF-010:Parent:FR-2' from 'REQ-REF-010' to 'FR-2';
         dependency 'REQ-REF-010:Verified by:TC-REF-010' from 'REQ-REF-010' to 'TC-REF-010';
+        requirement def <'REQ-STR-041'> ReqStr041 {
+            doc /* The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage. */
+            attribute '@Title' = "Members of a usage context";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-069, TC-TRN-012";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-29 proposed 2026-12-15";
+        }
+        dependency 'REQ-STR-041:Parent:FR-10' from 'REQ-STR-041' to 'FR-10';
+        dependency 'REQ-STR-041:Verified by:TC-SWR-069' from 'REQ-STR-041' to 'TC-SWR-069';
+        dependency 'REQ-STR-041:Verified by:TC-TRN-012' from 'REQ-STR-041' to 'TC-TRN-012';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2373,6 +2394,7 @@ package Spec_snakeoil {
         //| | REQ-STR-040 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-067, TC-TRN-009 | Draft |
         //| | REQ-REF-009 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-009 | Draft |
         //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
+        //| | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -7724,7 +7746,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "`x = 3` inside a usage context";
-            attribute 'c6' = "one warning at its line and the rest of the context";
+            attribute 'c6' = "one error at its line, none else";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SRD-112'> TcSrd112 {
@@ -7937,6 +7959,36 @@ package Spec_snakeoil {
             attribute 'c6' = "one error each, naming the method, at its line";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-SRD-131'> TcSrd131 {
+            // style: row
+            attribute 'c1' = "TC-SRD-131";
+            attribute 'c2' = "REQ-SRD-101";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not";
+            attribute 'c6' = "the context members equal the members of the part class; no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-132'> TcSrd132 {
+            // style: row
+            attribute 'c1' = "TC-SRD-132";
+            attribute 'c2' = "REQ-SRD-101";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a context with a satisfy, a nested part and a reference in this order";
+            attribute 'c6' = "three members in source order; no problem";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-133'> TcSrd133 {
+            // style: row
+            attribute 'c1' = "TC-SRD-133";
+            attribute 'c2' = "REQ-SRD-126";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a nested part and a satisfy of one name, and a typed member beside a reference of its name";
+            attribute 'c6' = "one error each, naming the name";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-RQR-032'> TcRqr032 {
             // style: row
             attribute 'c1' = "TC-RQR-032";
@@ -8005,6 +8057,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition`";
             attribute 'c6' = "exit code 1, nothing written, one error for each of the three with file and line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-012'> TcTrn012 {
+            // style: row
+            attribute 'c1' = "TC-TRN-012";
+            attribute 'c2' = "REQ-STR-041";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the model of TC-SRD-131 as a file";
+            attribute 'c6' = "exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-WRT-011'> TcWrt011 {
@@ -8095,6 +8157,36 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1";
             attribute 'c6' = "the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-069'> TcSwr069 {
+            // style: row
+            attribute 'c1' = "TC-SWR-069";
+            attribute 'c2' = "REQ-SWR-063";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the model of TC-SRD-131, once marked usage and once not";
+            attribute 'c6' = "the two texts differ only in `part context {` for `part def Context {`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-070'> TcSwr070 {
+            // style: row
+            attribute 'c1' = "TC-SWR-070";
+            attribute 'c2' = "REQ-SWR-063";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the model of TC-SRD-132";
+            attribute 'c6' = "the satisfy line, the nested part and the `ref :>>` line in this order";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-071'> TcSwr071 {
+            // style: row
+            attribute 'c1' = "TC-SWR-071";
+            attribute 'c2' = "REQ-SWR-064";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a context with the members `max_safe` and `maxSafe`";
+            attribute 'c6' = "one error naming both";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-TRN-009'> TcTrn009 {
@@ -11982,11 +12074,11 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-SRD-105'; }
         }
         verification def <'TC-SRD-111#scenario'> TcSrd111Scenario {
-            attribute '@Title' = "Unreadable context content";
+            attribute '@Title' = "Unsupported context content";
             attribute 'Verifies' = "REQ-SRD-106";
-            attribute 'Given' = "a usage context with the declaration brake_force at line 16, `x = 3` at line 17 and the declaration brake_response at line 18";
+            attribute 'Given' = "a usage context with the declaration brake_force, then `x = 3`, then the declaration brake_response";
             attribute 'When' = "it is read";
-            attribute 'Then' = "one warning at line 17; the context has the two declarations; no error";
+            attribute 'Then' = "exactly one problem, an error at the line of `x = 3`";
             // derived
             objective { verify requirement : 'REQ-SRD-106'; }
         }
@@ -12813,9 +12905,72 @@ package Spec_snakeoil {
             attribute 'Given' = "guards and entry and exit actions with a default value, an extra parameter, a keyword-only parameter, a positional-only parameter, a parameter annotated `int` or `'Lamp'`, and a return annotation `int`; beside them the plain forms with and without annotation and `-> None` for an action";
             attribute 'When' = "it is read";
             attribute 'Then' = "one error each for the wrong ones, naming the method at its line; none for the plain forms";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-125'; }
+        }
+        verification def <'TC-SRD-131#scenario'> TcSrd131Scenario {
+            attribute '@Title' = "Part members of a context";
+            attribute 'Verifies' = "REQ-SRD-101";
+            attribute 'Given' = "a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "the context members equal the members of the part class; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-101'; }
+        }
+        verification def <'TC-SRD-132#scenario'> TcSrd132Scenario {
+            attribute '@Title' = "Mixed members keep their order";
+            attribute 'Verifies' = "REQ-SRD-101";
+            attribute 'Given' = "a context with a satisfy, a nested part and a reference in this order";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "three members in source order; no problem";
+            // derived
+            objective { verify requirement : 'REQ-SRD-101'; }
+        }
+        verification def <'TC-SRD-133#scenario'> TcSrd133Scenario {
+            attribute '@Title' = "Taken names in a context";
+            attribute 'Verifies' = "REQ-SRD-126";
+            attribute 'Given' = "a nested part and a satisfy of one name, and a typed member beside a reference of its name";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error each, naming the name";
+            // derived
+            objective { verify requirement : 'REQ-SRD-126'; }
+        }
+        verification def <'TC-SWR-069#scenario'> TcSwr069Scenario {
+            attribute '@Title' = "A context is written like a part definition";
+            attribute 'Verifies' = "REQ-SWR-063";
+            attribute 'Given' = "the model of TC-SRD-131, once marked usage and once not";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the two texts differ only in `part context {` for `part def Context {`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-063'; }
+        }
+        verification def <'TC-SWR-070#scenario'> TcSwr070Scenario {
+            attribute '@Title' = "Mixed members are written in order";
+            attribute 'Verifies' = "REQ-SWR-063";
+            attribute 'Given' = "the model of TC-SRD-132";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the satisfy line, the nested part and the `ref :>>` line in this order";
+            // derived
+            objective { verify requirement : 'REQ-SWR-063'; }
+        }
+        verification def <'TC-SWR-071#scenario'> TcSwr071Scenario {
+            attribute '@Title' = "Colliding members of a context";
+            attribute 'Verifies' = "REQ-SWR-064";
+            attribute 'Given' = "a context with the members `max_safe` and `maxSafe`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming both";
+            // derived
+            objective { verify requirement : 'REQ-SWR-064'; }
+        }
+        verification def <'TC-TRN-012#scenario'> TcTrn012Scenario {
+            attribute '@Title' = "A context is translated";
+            attribute 'Verifies' = "REQ-STR-041";
+            attribute 'Given' = "the model of TC-SRD-131 as a file";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context`";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-STR-041'; }
         }
     }
     // file: top-level-spec.md

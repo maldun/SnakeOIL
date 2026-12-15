@@ -34,7 +34,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 7 | Package form reading | Package forms read from the syntax tree (slice 8) | REQ-SRD-071, REQ-SRD-073, REQ-SRD-075, REQ-SRD-076, REQ-SRD-078, REQ-SRD-080, REQ-SRD-081, REQ-SRD-082, REQ-SRD-083, REQ-SRD-084, REQ-SRD-086 |
         //| | 8 | Package form problems | Problems found while reading package forms (slice 8) | REQ-SRD-072, REQ-SRD-074, REQ-SRD-077, REQ-SRD-079, REQ-SRD-085, REQ-SRD-087, REQ-SRD-088, REQ-SRD-089, REQ-SRD-090, REQ-SRD-091, REQ-SRD-092, REQ-SRD-093, REQ-SRD-094 |
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
-        //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107 |
+        //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
         //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
         //|
         //| ## Requirements
@@ -1547,23 +1547,25 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-100:Parent:REQ-RDR-016' from 'REQ-SRD-100' to 'REQ-RDR-016';
         dependency 'REQ-SRD-100:Verified by:TC-SRD-105' from 'REQ-SRD-100' to 'TC-SRD-105';
         requirement def <'REQ-SRD-101'> ReqSrd101 {
-            doc /* The StructureReader shall read a class marked usage and derived from Part as a part usage without a type, with its documentation and its members in source order. */
+            doc /* The StructureReader shall read a class marked usage and derived from Part as a part usage without a type, with its documentation and with its members in source order, reading each part class member as it reads that member of a part class. */
             attribute '@Title' = "Usage context reading";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `@usage class SatisfactionContext(Part)` is the context satisfactionContext. `@usage` needs a class derived from Part alone and takes no arguments, else an error (F-3).";
+            attribute 'Rationale' = "Example: `@usage class Context(Part)` is the context `context` with its nested parts, ports, performs and connections. `@usage` needs a class derived from Part alone and takes no arguments, else an error (F-3).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-106";
+            attribute 'Verified by' = "TC-SRD-106, TC-SRD-131, TC-SRD-132";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01; A-29 proposed 2026-12-15";
         }
         dependency 'REQ-SRD-101:Parent:REQ-RDR-016' from 'REQ-SRD-101' to 'REQ-RDR-016';
         dependency 'REQ-SRD-101:Verified by:TC-SRD-106' from 'REQ-SRD-101' to 'TC-SRD-106';
+        dependency 'REQ-SRD-101:Verified by:TC-SRD-131' from 'REQ-SRD-101' to 'TC-SRD-131';
+        dependency 'REQ-SRD-101:Verified by:TC-SRD-132' from 'REQ-SRD-101' to 'TC-SRD-132';
         requirement def <'REQ-SRD-102'> ReqSrd102 {
             doc /* The StructureReader shall read `<name> = ref(<usage>)` as a reference to a module-level usage and `<name> = satisfy(<Requirement>, by="<path>")` as a satisfy declaration with its requirement definition and its path. */
             attribute '@Title' = "Reference and satisfy reading";
@@ -1637,20 +1639,20 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-105:Parent:REQ-RDR-016' from 'REQ-SRD-105' to 'REQ-RDR-016';
         dependency 'REQ-SRD-105:Verified by:TC-SRD-110' from 'REQ-SRD-105' to 'TC-SRD-110';
         requirement def <'REQ-SRD-106'> ReqSrd106 {
-            doc /* If a usage context holds a statement the StructureReader cannot read, then it shall report a warning naming the line and keep the rest of the context. */
-            attribute '@Title' = "Unreadable context content";
+            doc /* If a usage context holds a statement that is neither a derivation form nor read in a part class, then the StructureReader shall report an error naming the statement's line. */
+            attribute '@Title' = "Unsupported context content";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Derivation form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "As the late string of slice 8: the model is still translated, the author sees what was dropped.";
+            attribute 'Rationale' = "Example: `x = 3`. It was a warning, and the model was written without the dropped content and with exit code 0; a part class reports the same statement as an error (A-29).";
             attribute 'Parent' = "REQ-RDR-016";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-111";
             attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15";
         }
         dependency 'REQ-SRD-106:Parent:REQ-RDR-016' from 'REQ-SRD-106' to 'REQ-RDR-016';
         dependency 'REQ-SRD-106:Verified by:TC-SRD-111' from 'REQ-SRD-106' to 'TC-SRD-111';
@@ -1799,6 +1801,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-121:Parent:REQ-RDR-006' from 'REQ-SRD-121' to 'REQ-RDR-006';
         dependency 'REQ-SRD-121:Verified by:TC-SRD-126' from 'REQ-SRD-121' to 'TC-SRD-126';
+        requirement def <'REQ-SRD-126'> ReqSrd126 {
+            doc /* If a part class member and a reference or satisfy declaration of a usage context have the same name, then the StructureReader shall report an error naming it. */
+            attribute '@Title' = "Names in a usage context";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Derivation form problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: the member `vehicle: Vehicle` beside `vehicle = ref(vehicle)`.";
+            attribute 'Parent' = "REQ-RDR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-133";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-29 proposed 2026-12-15";
+        }
+        dependency 'REQ-SRD-126:Parent:REQ-RDR-016' from 'REQ-SRD-126' to 'REQ-RDR-016';
+        dependency 'REQ-SRD-126:Verified by:TC-SRD-133' from 'REQ-SRD-126' to 'TC-SRD-133';
         //| ## Assumptions
         //|
         //| none
@@ -1912,5 +1932,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-109 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-114 | Draft |
         //| | REQ-SRD-110 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-115 | Draft |
         //| | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
+        //| | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
     }
 }
