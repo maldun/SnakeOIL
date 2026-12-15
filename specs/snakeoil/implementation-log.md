@@ -630,3 +630,7 @@ Approved by: maldun, 2026-11-2
 
 ## A-33 implemented (2026-12-15)
 - `examples/snake_game.pyio`, changelog. No change in `src/`. TC-REF-015, 016 green.
+
+## A-33, correction (2026-12-16): growing reset the round
+- Fault of the implementing session: `grow` goes from Running to Running, so it left and entered the state, which ran `save_highscore` and `new_round`. Pilot and checks only confirm form and declarations.
+- `examples/snake_game.pyio`: `new_round` on leaving Idle, `save_highscore` on entering Over; prose in plain words instead of Python names. The protected check is unchanged.

@@ -76,7 +76,7 @@ class SnakeGame(Part):
 
 
 class Tick(Action):
-    """One step of the running game, done every tick_ms milliseconds in this order."""
+    """One step of the running game, done once per tick interval, in this order."""
 
     class Turn(Action):
         """Take the requested direction over, unless it is the opposite of the current one."""
@@ -93,23 +93,23 @@ class Tick(Action):
         moved: Param[Out, bool]
 
     class Eat(Action):
-        """If the head is on the food: ate is true, length and score grow by one.
+        """If the head is on the food: the ate flag is true, length and score grow by one.
 
         New food appears at once on a random cell that the snake does not cover.
-        Otherwise ate is false.
+        Otherwise the ate flag is false.
         """
 
         moved: Param[In, bool]
         eaten: Param[Out, bool]
 
     class Trim(Action):
-        """Shorten the body until the snake has exactly `length` cells, head included."""
+        """Shorten the body until the snake has exactly as many cells as its length, head included."""
 
         eaten: Param[In, bool]
         trimmed: Param[Out, bool]
 
     class Collide(Action):
-        """Set wall_hit if the head is off the board, self_hit if it is on the body."""
+        """Set the wall hit flag if the head is off the board, the self hit flag if it is on the body."""
 
         trimmed: Param[In, bool]
 
@@ -137,19 +137,19 @@ class GameFlow(StateMachine):
 
         initial = True
 
-    class Running(State):
-        """Do one Tick every tick_ms milliseconds."""
-
-        @on_entry
+        @on_exit
         @staticmethod
         def new_round(g: SnakeGame) -> None: ...
 
-        @on_exit
-        @staticmethod
-        def save_highscore(g: SnakeGame) -> None: ...
+    class Running(State):
+        """Do one Tick per tick interval. The interval in milliseconds is the tick time."""
 
     class Over(State):
         """Show the final score and the text "game over"."""
+
+        @on_entry
+        @staticmethod
+        def save_highscore(g: SnakeGame) -> None: ...
 
     @transition(Idle, Running)
     @staticmethod
@@ -174,7 +174,7 @@ class GameFlow(StateMachine):
 
 @requirement(id="REQ-SNAKE-001")
 class WallEndsTheGame:
-    """The game ends on hitting a wall: a head outside the board sets wall_hit."""
+    """The game ends on hitting a wall: a head outside the board sets the wall hit flag."""
 
     subject = SnakeGame
 
@@ -202,9 +202,10 @@ class LengthFollowsScore:
 
 @requirement(id="REQ-SNAKE-003")
 class NewRound:
-    """On entering Running the snake has length 3, its head is in the middle of the board
+    """On leaving Idle the snake has length 3, its head is in the middle of the board
     (width // 2, height // 2), the body lies to the left of it, both directions are
-    "right", score is 0, ate, wall_hit and self_hit are false, and food is on a free cell.
+    "right", the score is 0, the flags ate, wall hit and self hit are false, and food is on a
+    free cell.
     The highscore is kept.
     """
 
@@ -213,8 +214,8 @@ class NewRound:
 
 @requirement(id="REQ-SNAKE-004")
 class Steering:
-    """The keys "up", "down", "left" and "right" set requested_direction; other keys do
-    not. Of several keys within one tick the last counts. The request is applied at the
+    """The keys "up", "down", "left" and "right" set the requested direction; other keys
+    do not. Of several keys within one tick the last counts. The request is applied at the
     next tick, unless it is the opposite of the current direction.
     """
 
@@ -223,7 +224,7 @@ class Steering:
 
 @requirement(id="REQ-SNAKE-005")
 class Highscore:
-    """On leaving Running the highscore becomes the score if the score is higher. It is
+    """On entering Over the highscore becomes the score if the score is higher. It is
     kept while the program runs and is not stored on disk.
     """
 
