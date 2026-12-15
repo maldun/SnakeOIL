@@ -634,3 +634,8 @@ Approved by: maldun, 2026-11-2
 ## A-33, correction (2026-12-16): growing reset the round
 - Fault of the implementing session: `grow` goes from Running to Running, so it left and entered the state, which ran `save_highscore` and `new_round`. Pilot and checks only confirm form and declarations.
 - `examples/snake_game.pyio`: `new_round` on leaving Idle, `save_highscore` on entering Over; prose in plain words instead of Python names. The protected check is unchanged.
+
+## 2026-12-16: the Snake game and the language extensions go to G-SNAKE
+- maldun in chat: move the Snake example and the language extensions into the Snake goal, as an opportunity to think about extending the language.
+- New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyio` stay and are listed in the goal.
+- `goal_check` GL1: G-MVP is still open beside it.
