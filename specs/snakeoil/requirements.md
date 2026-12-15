@@ -1585,15 +1585,15 @@
 ### REQ-STR-043 – No hidden names
 - Level: top   Subject: SnakeOILSystem
 - Group: Derivation translation (corpus)
-- Text: If a member of a part definition or usage context would hide an element that a statement of its body refers to, then the SnakeOILSystem shall report an error naming the member.
+- Text: If a name that the SysML text declares in a body would hide an element that a statement in that body, or in a body inside it, refers to, then the SnakeOILSystem shall report an error naming the member.
 - Rationale: In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by="lamp")` was written without a message and meant the member (verification of A-29, H-1).
 - Parent: FR-2
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085
 - Status: Draft
-- History: A-32 proposed 2026-12-15
+- History: A-32 proposed 2026-12-15; A-34 proposed 2026-12-16
 
 ### REQ-REF-011 – Translations equal their references
 - Level: top   Subject: SnakeOILSystem
@@ -1611,15 +1611,15 @@
 ### REQ-REF-012 – The model comparison reports changes
 - Level: top   Subject: SnakeOILSystem
 - Group: Reference check
-- Text: When the model comparison is given two files that differ in a name, type, multiplicity, specialization, direction, connection end, documentation text or number of elements, the SnakeOILSystem shall report the difference.
-- Rationale: A comparison that overlooks something would look like a passing translator. Order of members and layout are no difference.
+- Text: When the model comparison is given two files that differ in a name, type, multiplicity, specialization, direction, connection end, order of parameters, annotation target, string value, paragraph of a documentation text or number of elements, the SnakeOILSystem shall report the difference.
+- Rationale: A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference.
 - Parent: FR-10, FR-2
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-REF-012, TC-REF-013
+- Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018
 - Status: Draft
-- History: A-31 proposed 2026-12-15
+- History: A-31 proposed 2026-12-15; A-34 proposed 2026-12-16
 
 ### REQ-REF-013 – OMG ports equal their originals
 - Level: top   Subject: SnakeOILSystem
@@ -1774,9 +1774,9 @@
 | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
 | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
 | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
-| REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
+| REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085 | Draft |
 | REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
-| REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013 | Draft |
+| REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018 | Draft |
 | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
 | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
 

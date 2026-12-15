@@ -1094,25 +1094,30 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-065:Verified by:TC-SWR-072' from 'REQ-SWR-065' to 'TC-SWR-072';
         dependency 'REQ-SWR-065:Verified by:TC-SWR-073' from 'REQ-SWR-065' to 'TC-SWR-073';
         requirement def <'REQ-SWR-066'> ReqSwr066 {
-            doc /* If a member of a part definition or usage context has the SysML name of a package element referred to in the same body or in a body inside it, then the StructureWriter shall report an error naming the member and that name. */
+            doc /* If a member of a part definition, usage context, attribute definition, port definition, action or part usage, an inherited member or a perform parameter has the name, as written in the SysML text, of an element referred to in the same body or in a body inside it, then the StructureWriter shall report an error naming the member and that name. */
             attribute '@Title' = "Members that hide names";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Referred to are the types of members, the requirement, derivation definition and path start of a derivation form, and the action usage of a perform. A member that is a `ref` is that element, so it hides nothing. A member named like its own type keeps its earlier error.";
+            attribute 'Rationale' = "Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform and the port of a perform binding. Satisfy and named derivation members hide too. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
             attribute 'Parent' = "REQ-STR-043";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-32 proposed 2026-12-15";
+            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16";
         }
         dependency 'REQ-SWR-066:Parent:REQ-STR-043' from 'REQ-SWR-066' to 'REQ-STR-043';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-074' from 'REQ-SWR-066' to 'TC-SWR-074';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-075' from 'REQ-SWR-066' to 'TC-SWR-075';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-076' from 'REQ-SWR-066' to 'TC-SWR-076';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-081' from 'REQ-SWR-066' to 'TC-SWR-081';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-082' from 'REQ-SWR-066' to 'TC-SWR-082';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-083' from 'REQ-SWR-066' to 'TC-SWR-083';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-084' from 'REQ-SWR-066' to 'TC-SWR-084';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-085' from 'REQ-SWR-066' to 'TC-SWR-085';
         //| ## Assumptions
         //|
         //| none
@@ -1185,7 +1190,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
         //| | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
         //| | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
-        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076 | Draft |
+        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085 | Draft |
         //|
         requirement def <'IF-008'> If008 {
             doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */

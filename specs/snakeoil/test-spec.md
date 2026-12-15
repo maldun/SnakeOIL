@@ -360,6 +360,8 @@
 | TC-REF-014 | REQ-REF-013 | large | 3 | each port, its fetched original and the rewrite rules (skipped if not fetched) | no difference | exact (stage 3) |
 | TC-REF-015 | REQ-REF-014 | component | 1 | translate `examples/snake_game.pyio` | exit 0, the declarations of the game, a warning that the prose is not verified | exact (stage 1) |
 | TC-REF-016 | REQ-REF-014 | large | 3 | the translated Snake game checked by the pilot | ACCEPTED | exact (stage 3) |
+| TC-REF-017 | REQ-REF-012 | large | 3 | pairs of files that differ in where an element stands, a value or the number of elements | differences for each | exact (stage 3) |
+| TC-REF-018 | REQ-REF-012 | large | 3 | a paragraph wrapped at another place | no difference | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -410,6 +412,11 @@
 | TC-SWR-078 | REQ-SWR-063 | component | 1 | a context with a `@port` method | the port definition once, before the context | exact (stage 1) |
 | TC-SWR-079 | REQ-SWR-064 | component | 1 | `max_safe` and `maxSafe` in a nested part of a context | one error naming both | exact (stage 1) |
 | TC-SWR-080 | REQ-SRD-101 | component | 1 | a context member with `subsets` of a sibling and of an unknown name | the clause written; an error for the unknown name | exact (stage 1) |
+| TC-SWR-081 | REQ-SWR-066 | component | 1 | a satisfy member named like its path or a requirement, a derivation member named like its definition | one error each | exact (stage 1) |
+| TC-SWR-082 | REQ-SWR-066 | component | 1 | members named Real, ISQ, like a generated port definition, and an inherited member named like a type | one error each | exact (stage 1) |
+| TC-SWR-083 | REQ-SWR-066 | component | 1 | such members in a port definition, attribute definition, action, nested part and part usage | one error each | exact (stage 1) |
+| TC-SWR-084 | REQ-SWR-066 | component | 1 | a perform that binds a parameter to a port of the same name | one error | exact (stage 1) |
+| TC-SWR-085 | REQ-SWR-066 | component | 1 | a member `float` beside a float attribute | no error | exact (stage 1) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -3412,3 +3419,45 @@ package Snake {
 - Given: the translation of `examples/snake_game.pyio`
 - When: the pilot checks it
 - Then: ACCEPTED
+
+### TC-SWR-081 – Satisfy and derivation members hide nothing
+- Verifies: REQ-SWR-066
+- Given: a satisfy member named like its path or a requirement, a derivation member named like its definition
+- When: it is written
+- Then: one error each
+
+### TC-SWR-082 – Written and inherited names
+- Verifies: REQ-SWR-066
+- Given: members named Real, ISQ, like a generated port definition, and an inherited member named like a type
+- When: it is written
+- Then: one error each
+
+### TC-SWR-083 – Every body
+- Verifies: REQ-SWR-066
+- Given: such members in a port definition, attribute definition, action, nested part and part usage
+- When: it is written
+- Then: one error each
+
+### TC-SWR-084 – Perform parameter and port
+- Verifies: REQ-SWR-066
+- Given: a perform that binds a parameter to a port of the same name
+- When: it is written
+- Then: one error
+
+### TC-SWR-085 – Names not written hide nothing
+- Verifies: REQ-SWR-066
+- Given: a member `float` beside a float attribute
+- When: it is written
+- Then: no error
+
+### TC-REF-017 – Changed place or value
+- Verifies: REQ-REF-012
+- Given: pairs of files that differ in where an element stands, a value or the number of elements
+- When: it is compared
+- Then: differences for each
+
+### TC-REF-018 – Wrapping is no difference
+- Verifies: REQ-REF-012
+- Given: a paragraph wrapped at another place
+- When: it is compared
+- Then: no difference

@@ -7,8 +7,8 @@
 | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001 |
+| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -868,6 +868,28 @@
 - Kind: setup
 - Text: The checks of A-33 shall translate the example into a temporary folder and write no file elsewhere.
 - Rationale: A check must not change the example tree.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-A34-001 – A-34 one error per hidden name
+- Applies to: TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085
+- Requirement: REQ-SWR-066
+- Group: Known answers
+- Kind: unit
+- Text: Each check shall require exactly one error naming the member for a hiding name, and no error for the counter case.
+- Rationale: A second error for one fault, or an error for a harmless name, must not pass.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A34-002 – A-34 real pilot, no shared folder
+- Applies to: TC-REF-017, TC-REF-018
+- Requirement: REQ-REF-012
+- Group: Isolation
+- Kind: setup
+- Text: The checks of A-34 shall resolve their files with the pinned pilot in the development container and write only into a temporary folder.
+- Rationale: A recorded transcript would not notice a change of the comparison.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
 - Status: Draft

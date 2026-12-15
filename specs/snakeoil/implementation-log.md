@@ -639,3 +639,11 @@ Approved by: maldun, 2026-11-2
 - maldun in chat: move the Snake example and the language extensions into the Snake goal, as an opportunity to think about extending the language.
 - New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyio` stay and are listed in the goal.
 - `goal_check` GL1: G-MVP is still open beside it.
+
+## Amendment A-34 (proposed 2026-12-16): findings H-1 to H-3 of `verification-report-a30-a32.md`
+- Proposed verdicts of the verifier: A-32 and A-31 not verified, A-30 and the licence change verified with findings. maldun decides.
+- H-1 and the first case of H-3 reproduced by this session. Text: `amendment-a34-hidden-names-and-comparison.md`.
+- Staged in `staging/a34/` with the tried change in `trial/`. Trial: 17 new cases pass, 1093 fast and 33 large acceptance checks pass.
+- No code change.
+- Decided by:
+- Date:
