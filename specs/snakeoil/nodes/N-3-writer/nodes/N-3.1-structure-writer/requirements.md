@@ -779,27 +779,27 @@
 - Level: low   Subject: StructureWriter
 - Group: Derivation form elements
 - Text: If the name of a member in the SysML text equals that of an element referred to in its body or below it, then the StructureWriter shall report an error naming the member.
-- Rationale: Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.
+- Rationale: Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. The package holds the definitions, the aliases, and the names the writer imports or uses: ScalarValues with a scalar type, the root of an import or an alias target (ISQ), RequirementDerivation, derivation, original and derive with a derivation form. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.
 - Parent: REQ-STR-043
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-089
 - Status: Draft
-- History: A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19
+- History: A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20
 
 ### REQ-SWR-067 – Names of library features
 - Level: low   Subject: StructureWriter
 - Group: Derivation form elements
-- Text: If the path of a satisfy or the usage of a perform starts with the name of a library feature that a part inherits, then the StructureWriter shall report an error naming it.
-- Rationale: Inside a part, `start` or `done` means the inherited feature, not the usage of the model, and the pilot accepts the other meaning (verification of A-34, H-1). The names (start, done, self, subparts, ...) are listed in `writer/library_features.py` for the pinned pilot release; `parts` and `items` are not among them.
+- Text: If a name in the model means a feature of the library in the place where the writer uses it, then the StructureWriter shall report an error naming it.
+- Rationale: A part, action, port definition or requirement inherits features such as `start` or `done`; the pilot reads such a name as the feature, not as the usage or definition of the model, and accepts or rejects the output (verification of A-34, H-1, and of A-35, H-1, H-2, M-3). Places: the path of a satisfy, a `ref`, the usage of a perform or of an interface, the port of a perform binding, the type of a member of a part, a port definition, an action and an attribute definition, the subject and its type in a requirement. Each place has its own set in `writer/library_features.py`, written by `tools/probe_library_features.py` for the pinned pilot release from the library files; a large check repeats the probe. `parts` and `items` stay free in a satisfy path.
 - Parent: REQ-STR-043
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-087
+- Verified by: TC-SWR-087, TC-SWR-088, TC-SWR-090
 - Status: Draft
-- History: A-35 proposed 2026-12-19
+- History: A-35 proposed 2026-12-19; A-36 proposed 2026-12-20
 
 ## Assumptions
 
@@ -873,8 +873,8 @@ none
 | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
 | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
 | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
-| REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086 | Draft |
-| REQ-SWR-067 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-087 | Draft |
+| REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-089 | Draft |
+| REQ-SWR-067 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-087, TC-SWR-088, TC-SWR-090 | Draft |
 
 ### IF-008 – Fragment interface
 - Level: low   Subject: StructureWriter

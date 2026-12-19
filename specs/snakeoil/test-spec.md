@@ -364,6 +364,8 @@
 | TC-REF-018 | REQ-REF-012 | large | 3 | a paragraph wrapped at another place | no difference | exact (stage 3) |
 | TC-REF-019 | REQ-REF-012 | large | 3 | the documentation texts of two unnamed actions of a succession swapped, multiplicity bounds swapped, layout lines of a string | a difference each | exact (stage 3) |
 | TC-REF-020 | REQ-REF-012 | large | 3 | `[0..*]` and `[*]`, `[1]` and `[1..1]`, the asterisk and the indent of a comment line | no difference | exact (stage 3) |
+| TC-REF-021 | REQ-REF-012 | large | 3 | unnamed actions with swapped types, swapped parameters, texts that collide in a short hash, a chain of repeated actions in another order | a difference each | exact (stage 3) |
+| TC-REF-022 | REQ-REF-012 | large | 3 | the layout of a text and `[1]` against `[1..1]` or `[*]` against `[0..*]` inside an unnamed action; unnamed members in another order | no difference | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -421,6 +423,9 @@
 | TC-SWR-085 | REQ-SWR-066 | component | 1 | a member `float` beside a float attribute | no error | exact (stage 1) |
 | TC-SWR-086 | REQ-SWR-066 | component | 1 | a package definition named like a library type in use, a transition named like its subject, an end named like its requirement | one error each; none where the name is not used | exact (stage 1) |
 | TC-SWR-087 | REQ-SWR-067 | component | 1 | a satisfy path or a perform that starts with `start`, `done`, `self`, `subparts` | one error each; none for `parts`, `items` | exact (stage 1) |
+| TC-SWR-088 | REQ-SWR-067 | component | 1 | a name that means a library feature in each place (perform, ref, interface, binding, member types, subject), and a name that means the model there | one error each; none for the second | exact (stage 1) |
+| TC-SWR-089 | REQ-SWR-066 | component | 1 | a definition named ScalarValues, RequirementDerivation, derivation, original, derive, an alias named Real, ISQ beside an alias or a public import | one error each; none where the package is not used | exact (stage 1) |
+| TC-SWR-090 | REQ-SWR-067 | large | 3 | every feature name of the kernel and systems libraries, probed with the pinned pilot for each place | the sets of the module equal the probe | exact (stage 3) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -3466,6 +3471,24 @@ package Snake {
 - When: it is written
 - Then: one error naming the usage for the first group; no error for the second
 
+### TC-SWR-088 – Library features in every place
+- Verifies: REQ-SWR-067
+- Given: for each place of the writer a name that means a feature of the library there (`start`, `self`, `result`, `parts`), and a name that means the model there (`result` in a perform, `actors` as the type of a member, `start` as a subject)
+- When: it is written
+- Then: one error naming the first; no error for the second; `that` is an error for a ref and none for a perform
+
+### TC-SWR-089 – Names of packages
+- Verifies: REQ-SWR-066
+- Given: a definition named ScalarValues beside a scalar type; RequirementDerivation, derivation, original or derive beside a derivation; an alias named Real; ISQ beside an alias to an ISQ type or a public import; the same names in a model that does not use the package
+- When: it is written
+- Then: one error each for the first; none for the second
+
+### TC-SWR-090 – The table equals the pilot
+- Verifies: REQ-SWR-067
+- Given: the feature names of the kernel and systems libraries of the pinned release, and one probe model for each name and each place
+- When: the pilot resolves them
+- Then: the names it reads as a feature of the library are the names of the module, place by place
+
 ### TC-REF-017 – Changed place or value
 - Verifies: REQ-REF-012
 - Given: pairs of files that differ in where an element stands, a value or the number of elements
@@ -3487,5 +3510,17 @@ package Snake {
 ### TC-REF-020 – The same meaning in another form
 - Verifies: REQ-REF-012
 - Given: `[0..*]` and `[*]`; `[1]` and `[1..1]`; a comment line with and without asterisk or indent
+- When: they are compared
+- Then: no difference
+
+### TC-REF-021 – Unnamed elements that differ
+- Verifies: REQ-REF-012
+- Given: `action : A; then action : B;` and the swapped types; unnamed actions with their parameters swapped; the texts `Aa` and `BB` (equal in a 32 bit hash) swapped; a chain `1 then 2 then 1 then 3 then 1` and `1 then 3 then 1 then 2 then 1`
+- When: they are compared
+- Then: a difference each
+
+### TC-REF-022 – The same meaning inside an unnamed element
+- Verifies: REQ-REF-012
+- Given: the text of an unnamed action wrapped, with asterisks or trailing blanks; `[1]` and `[1..1]` or `[*]` and `[0..*]` in a part of an unnamed action; unlike unnamed members in another order
 - When: they are compared
 - Then: no difference

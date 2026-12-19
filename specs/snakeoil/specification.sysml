@@ -2286,7 +2286,7 @@ package Spec_snakeoil {
         dependency 'REQ-STR-042:Parent:FR-2' from 'REQ-STR-042' to 'FR-2';
         dependency 'REQ-STR-042:Verified by:TC-TRN-013' from 'REQ-STR-042' to 'TC-TRN-013';
         requirement def <'REQ-STR-043'> ReqStr043 {
-            doc /* If a name declared in a body would hide an element that a statement in that body or below it refers to, then the SnakeOILSystem shall report an error naming the member. */
+            doc /* If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the SnakeOILSystem shall report an error naming it. */
             attribute '@Title' = "No hidden names";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -2297,9 +2297,9 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19";
+            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20";
         }
         dependency 'REQ-STR-043:Parent:FR-2' from 'REQ-STR-043' to 'FR-2';
         dependency 'REQ-STR-043:Verified by:TC-SWR-074' from 'REQ-STR-043' to 'TC-SWR-074';
@@ -2312,6 +2312,9 @@ package Spec_snakeoil {
         dependency 'REQ-STR-043:Verified by:TC-SWR-085' from 'REQ-STR-043' to 'TC-SWR-085';
         dependency 'REQ-STR-043:Verified by:TC-SWR-086' from 'REQ-STR-043' to 'TC-SWR-086';
         dependency 'REQ-STR-043:Verified by:TC-SWR-087' from 'REQ-STR-043' to 'TC-SWR-087';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-088' from 'REQ-STR-043' to 'TC-SWR-088';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-089' from 'REQ-STR-043' to 'TC-SWR-089';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-090' from 'REQ-STR-043' to 'TC-SWR-090';
         requirement def <'REQ-REF-011'> ReqRef011 {
             doc /* For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example. */
             attribute '@Title' = "Translations equal their references";
@@ -2338,14 +2341,14 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Reference check";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`; the element a succession without ends points to is one (A-35).";
+            attribute 'Rationale' = "A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`, also inside an element without a name. The type, the parameters and the place of such an element among alike ones are a difference, as is the element a succession without ends points to (A-35, A-36).";
             attribute 'Parent' = "FR-10, FR-2";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020";
+            attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19";
+            attribute 'History' = "A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20";
         }
         dependency 'REQ-REF-012:Parent:FR-10' from 'REQ-REF-012' to 'FR-10';
         dependency 'REQ-REF-012:Parent:FR-2' from 'REQ-REF-012' to 'FR-2';
@@ -2355,6 +2358,8 @@ package Spec_snakeoil {
         dependency 'REQ-REF-012:Verified by:TC-REF-018' from 'REQ-REF-012' to 'TC-REF-018';
         dependency 'REQ-REF-012:Verified by:TC-REF-019' from 'REQ-REF-012' to 'TC-REF-019';
         dependency 'REQ-REF-012:Verified by:TC-REF-020' from 'REQ-REF-012' to 'TC-REF-020';
+        dependency 'REQ-REF-012:Verified by:TC-REF-021' from 'REQ-REF-012' to 'TC-REF-021';
+        dependency 'REQ-REF-012:Verified by:TC-REF-022' from 'REQ-REF-012' to 'TC-REF-022';
         requirement def <'REQ-REF-013'> ReqRef013 {
             doc /* Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations. */
             attribute '@Title' = "OMG ports equal their originals";
@@ -2523,9 +2528,9 @@ package Spec_snakeoil {
         //| | REQ-REF-010 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-010 | Approved |
         //| | REQ-STR-041 | top | FR-10 | SnakeOILSystem | – | – | TC-SWR-069, TC-TRN-012 | Draft |
         //| | REQ-STR-042 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-013 | Draft |
-        //| | REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085 | Draft |
+        //| | REQ-STR-043 | top | FR-2 | SnakeOILSystem | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090 | Draft |
         //| | REQ-REF-011 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-011 | Draft |
-        //| | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018 | Draft |
+        //| | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022 | Draft |
         //| | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
         //| | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
         //|
@@ -8215,6 +8220,26 @@ package Spec_snakeoil {
             attribute 'c6' = "no difference";
             attribute 'c7' = "exact (stage 3)";
         }
+        verification def <'TC-REF-021'> TcRef021 {
+            // style: row
+            attribute 'c1' = "TC-REF-021";
+            attribute 'c2' = "REQ-REF-012";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "unnamed actions with swapped types, swapped parameters, texts that collide in a short hash, a chain of repeated actions in another order";
+            attribute 'c6' = "a difference each";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-022'> TcRef022 {
+            // style: row
+            attribute 'c1' = "TC-REF-022";
+            attribute 'c2' = "REQ-REF-012";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "the layout of a text and `[1]` against `[1..1]` or `[*]` against `[0..*]` inside an unnamed action; unnamed members in another order";
+            attribute 'c6' = "no difference";
+            attribute 'c7' = "exact (stage 3)";
+        }
         verification def <'TC-SRD-114'> TcSrd114 {
             // style: row
             attribute 'c1' = "TC-SRD-114";
@@ -8784,6 +8809,36 @@ package Spec_snakeoil {
             attribute 'c5' = "a satisfy path or a perform that starts with `start`, `done`, `self`, `subparts`";
             attribute 'c6' = "one error each; none for `parts`, `items`";
             attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-088'> TcSwr088 {
+            // style: row
+            attribute 'c1' = "TC-SWR-088";
+            attribute 'c2' = "REQ-SWR-067";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a name that means a library feature in each place (perform, ref, interface, binding, member types, subject), and a name that means the model there";
+            attribute 'c6' = "one error each; none for the second";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-089'> TcSwr089 {
+            // style: row
+            attribute 'c1' = "TC-SWR-089";
+            attribute 'c2' = "REQ-SWR-066";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a definition named ScalarValues, RequirementDerivation, derivation, original, derive, an alias named Real, ISQ beside an alias or a public import";
+            attribute 'c6' = "one error each; none where the package is not used";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SWR-090'> TcSwr090 {
+            // style: row
+            attribute 'c1' = "TC-SWR-090";
+            attribute 'c2' = "REQ-SWR-067";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "every feature name of the kernel and systems libraries, probed with the pinned pilot for each place";
+            attribute 'c6' = "the sets of the module equal the probe";
+            attribute 'c7' = "exact (stage 3)";
         }
         verification def <'TC-TRN-009'> TcTrn009 {
             // style: row
@@ -13774,6 +13829,33 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-SWR-067'; }
         }
+        verification def <'TC-SWR-088#scenario'> TcSwr088Scenario {
+            attribute '@Title' = "Library features in every place";
+            attribute 'Verifies' = "REQ-SWR-067";
+            attribute 'Given' = "for each place of the writer a name that means a feature of the library there (`start`, `self`, `result`, `parts`), and a name that means the model there (`result` in a perform, `actors` as the type of a member, `start` as a subject)";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming the first; no error for the second; `that` is an error for a ref and none for a perform";
+            // derived
+            objective { verify requirement : 'REQ-SWR-067'; }
+        }
+        verification def <'TC-SWR-089#scenario'> TcSwr089Scenario {
+            attribute '@Title' = "Names of packages";
+            attribute 'Verifies' = "REQ-SWR-066";
+            attribute 'Given' = "a definition named ScalarValues beside a scalar type; RequirementDerivation, derivation, original or derive beside a derivation; an alias named Real; ISQ beside an alias to an ISQ type or a public import; the same names in a model that does not use the package";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error each for the first; none for the second";
+            // derived
+            objective { verify requirement : 'REQ-SWR-066'; }
+        }
+        verification def <'TC-SWR-090#scenario'> TcSwr090Scenario {
+            attribute '@Title' = "The table equals the pilot";
+            attribute 'Verifies' = "REQ-SWR-067";
+            attribute 'Given' = "the feature names of the kernel and systems libraries of the pinned release, and one probe model for each name and each place";
+            attribute 'When' = "the pilot resolves them";
+            attribute 'Then' = "the names it reads as a feature of the library are the names of the module, place by place";
+            // derived
+            objective { verify requirement : 'REQ-SWR-067'; }
+        }
         verification def <'TC-REF-017#scenario'> TcRef017Scenario {
             attribute '@Title' = "Changed place or value";
             attribute 'Verifies' = "REQ-REF-012";
@@ -13805,6 +13887,24 @@ package Spec_snakeoil {
             attribute '@Title' = "The same meaning in another form";
             attribute 'Verifies' = "REQ-REF-012";
             attribute 'Given' = "`[0..*]` and `[*]`; `[1]` and `[1..1]`; a comment line with and without asterisk or indent";
+            attribute 'When' = "they are compared";
+            attribute 'Then' = "no difference";
+            // derived
+            objective { verify requirement : 'REQ-REF-012'; }
+        }
+        verification def <'TC-REF-021#scenario'> TcRef021Scenario {
+            attribute '@Title' = "Unnamed elements that differ";
+            attribute 'Verifies' = "REQ-REF-012";
+            attribute 'Given' = "`action : A; then action : B;` and the swapped types; unnamed actions with their parameters swapped; the texts `Aa` and `BB` (equal in a 32 bit hash) swapped; a chain `1 then 2 then 1 then 3 then 1` and `1 then 3 then 1 then 2 then 1`";
+            attribute 'When' = "they are compared";
+            attribute 'Then' = "a difference each";
+            // derived
+            objective { verify requirement : 'REQ-REF-012'; }
+        }
+        verification def <'TC-REF-022#scenario'> TcRef022Scenario {
+            attribute '@Title' = "The same meaning inside an unnamed element";
+            attribute 'Verifies' = "REQ-REF-012";
+            attribute 'Given' = "the text of an unnamed action wrapped, with asterisks or trailing blanks; `[1]` and `[1..1]` or `[*]` and `[0..*]` in a part of an unnamed action; unlike unnamed members in another order";
             attribute 'When' = "they are compared";
             attribute 'Then' = "no difference";
             // blank-after: 0

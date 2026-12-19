@@ -1,23 +1,19 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-19: A-34 implemented and verified once, A-35 fixes its findings)
+## Start here (2026-12-20: A-35 verified once, A-36 fixes its findings)
 
-**State.** Branch `goal/mvp`. A-34 is in (`79eeb09`), the fresh verifier wrote `verification-report-a34.md` (proposal: *verified with findings*; REQ-STR-043 as worded not verified). The fixes are amendment **A-35** (log entry "Amendment A-35", unsigned): hidden names in the package, a state machine and a derivation definition, library features (`writer/library_features.py`, new REQ-SWR-067), a comparison that sees unnamed targets and multiplicity bounds. Own runs: see the A-35 commit. **A-35 is not verified by a second session.** No CI.
+**State.** Branch `goal/mvp`. A-35 (`cfad8e3`) was verified by a fresh session: `verification-report-a35.md`, proposal *verified with findings*. The fixes are amendment **A-36** (log entry "Amendment A-36", unsigned): `writer/library_features.py` is now written by `tools/probe_library_features.py` from the pinned pilot, one set for each place of the writer (satisfy, ref, perform, interface, binding, member types, requirement subject); package names and aliases; the comparison names unnamed elements by their full content and place (`Dump.java`). Own runs: see the A-36 commit. **A-36 is not verified by a second session.** No CI.
 
 **Waiting for maldun**
-- `bash specs/snakeoil/staging/a35/install-a35.sh` (protected `test-requirements.md` and one acceptance file). Until it is run, `trace_check` has four errors (TC-SWR-086, 087, TC-REF-019, 020 have no test requirement).
-- Signatures (empty `Decided by:`): A-31, A-33, A-34 and A-35 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
-- Decide: is `library_features.py` (90 names, probed with the pilot of 2026-09.1, not proved complete) an acceptable form, or should the writer ask the pilot?
+- `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`, and one acceptance file for A-35). Until both are run, `trace_check` has nine errors (TC-SWR-086 to 090, TC-REF-019 to 022 have no test requirement). After them run `model_sync.py --write`.
+- Signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
+- Decide: the table is generated and compared with the pilot by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 - G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
 
 **Open for the agent**
-- Verify A-35 with a fresh session (brief: copy `verification-brief-a34.md`; ask in particular for library names the probe missed, and for false errors).
-- From the A-34 report, not fixed: M-4 (the checks were written next to the code), L-6 (TC-SWR-083 nested case passes at the baseline; the new unit case "two levels" covers inheritance), G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
+- Verify A-36 with a fresh session (brief: copy `verification-brief-a35.md`; ask for places of the writer where a name is used that the probe has no set for, for false errors, and for unnamed elements the comparison still takes for equal; run the mutants of the A-35 report again).
+- Not fixed from the A-35 report: L-3 (dead rules of `hiding.py`), L-4, L-5, L-6, and the A-34 list: G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
 - `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale (also on the licence).
-
-**Careful**
-- `third_party/` exists on maldun's machine only and is never committed. Protected paths are changed only by maldun running a staged install script. After an install run `model_sync.py --spec-dir specs/snakeoil --write`.
-- Probes of the library names: one file per name, resolved with `tools/Dump.java` through host `java` and the pilot jar (a batch stops at the first file that does not resolve; use a copy of `Dump.java` that writes `ERROR` and goes on).
 
 ## Earlier start (2026-12-16: A-34 baseline committed, fix not implemented; superseded)
 

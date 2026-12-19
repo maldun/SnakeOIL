@@ -23,6 +23,7 @@ from snakeoil.model import (
     RequirementDef,
     RequirementModel,
 )
+from snakeoil.writer.library_features import PLACES
 from snakeoil.writer.names import literal, lower_camel, quote
 
 INDENT = "    "
@@ -166,5 +167,24 @@ def requirement_blocks(
             diagnostics.report(
                 Problem(file, requirement.line, 1, requirement.id, "warning", message)
             )
+        report_captured(requirement, diagnostics, file)
         blocks.append(requirement_block(requirement))
     return blocks
+
+
+def report_captured(
+    requirement: RequirementDef, diagnostics: Diagnostics, file: str
+) -> None:
+    """The subject and its type may not be named like a feature a requirement inherits."""
+    found = [
+        ("subject_name", lower_camel(requirement.parameter), requirement.parameter),
+        ("subject_type", requirement.subject, requirement.subject),
+    ]
+    for place, name, written in found:
+        if name in PLACES[place]:
+            message = (
+                f"'{written}' is used in requirement '{requirement.id}', where it means "
+                f"the feature '{name}' of the library, not your element: rename it"
+            )
+            problem = Problem(file, requirement.line, 1, written, "error", message)
+            diagnostics.report(problem)

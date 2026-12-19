@@ -9,6 +9,13 @@ import java.nio.file.*;
 import java.util.*;
 
 public class Dump {
+    static final Map<Element, String> keys = new IdentityHashMap<>();
+    static final Map<Element, String> digests = new IdentityHashMap<>();
+
+    static String content(Element e) {
+        return digests.computeIfAbsent(e, x -> digest(dump(x, "", true)));
+    }
+
     static String name(Element e) {
         if (e == null) return "?";
         if (e instanceof Feature && !((Feature) e).getChainingFeature().isEmpty()) {
@@ -23,20 +30,51 @@ public class Dump {
             + (e.getName() == null ? "" : " " + e.getName()) + " " + signature(e) + ">";
     }
 
-    // What an unnamed element is, without its references: its class, values and contents.
-    // It names the element, so that two unnamed elements of one owner are told apart.
+    // A reference inside a signature: the qualified name, or only the class of an unnamed
+    // element (its content is its own signature; this keeps references from looping).
+    static String shortName(Element e) {
+        if (e instanceof Feature && !((Feature) e).getChainingFeature().isEmpty()) return name(e);
+        String q = e.getQualifiedName();
+        return q != null ? q : "<" + e.eClass().getName() + ">";
+    }
+
+    // What an unnamed element is: its dump with the references short, hashed (SHA-256), and
+    // its place among the unnamed members of its owner that look the same. Two unnamed
+    // elements of one owner get the same name only if they are the same, in the same order.
     static String signature(Element e) {
-        StringBuilder text = new StringBuilder(e.eClass().getName());
-        for (EAttribute a : e.eClass().getEAllAttributes()) {
-            if (a.isDerived() || a.isTransient() || a.getName().equals("elementId")
-                    || a.getName().equals("aliasIds") || !e.eIsSet(a)) continue;
-            text.append(' ').append(a.getName()).append('=').append(e.eGet(a));
+        String key = keys.get(e);
+        if (key == null) {
+            key = content(e);
+            Element owner = e.getOwner();
+            int place = 0;
+            search:
+            if (owner != null)
+                for (EObject x : owner.eContents()) {
+                    List<EObject> candidates = x.eClass() == e.eClass() ? List.of(x)
+                        : x.eContents();
+                    for (EObject c : candidates) {
+                        if (c == e) break search;
+                        if (c instanceof Element && c.eClass() == e.eClass()
+                                && ((Element) c).getQualifiedName() == null
+                                && content((Element) c).equals(key)) place++;
+                    }
+                }
+            key = key + "#" + place;
+            keys.put(e, key);
         }
-        List<String> inner = new ArrayList<>();
-        for (EObject c : e.eContents())
-            if (c instanceof Element) inner.add(signature((Element) c));
-        Collections.sort(inner);
-        return Integer.toHexString((text + "{" + String.join(",", inner) + "}").hashCode());
+        return key;
+    }
+
+    static String digest(String text) {
+        try {
+            byte[] sum = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (int i = 0; i < 16; i++) hex.append(String.format("%02x", sum[i]));
+            return hex.toString();
+        } catch (java.security.NoSuchAlgorithmException x) {
+            throw new IllegalStateException(x);
+        }
     }
 
     // The bound of a multiplicity as a number or `*`, or null if it is an expression.
@@ -82,7 +120,9 @@ public class Dump {
         return value.replace("\\", "\\\\").replace("\r", "\\r").replace("\n", "\\n");
     }
 
-    static String dump(Element e, String indent) {
+    static String dump(Element e, String indent) { return dump(e, indent, false); }
+
+    static String dump(Element e, String indent, boolean inKey) {
         if (e instanceof MultiplicityRange) {
             String simple = range(e);
             if (simple != null) return indent + simple + "\n";
@@ -102,14 +142,16 @@ public class Dump {
             for (Object o : all)
                 if (o instanceof Element && ((Element) o).eContainer() != e
                         && o != e.eContainer())
-                    head.append(' ').append(r.getName()).append("->").append(name((Element) o));
+                    head.append(' ').append(r.getName()).append("->").append(inKey ? shortName((Element) o) : name((Element) o));
         }
         if (e instanceof Connector) {
             // a succession without ends takes them from the members around it
             Connector c = (Connector) e;
             if (c.getSourceFeature() != null)
-                head.append(" source->").append(name(c.getSourceFeature()));
-            for (Feature t : c.getTargetFeature()) head.append(" target->").append(name(t));
+                head.append(" source->").append(inKey ? shortName(c.getSourceFeature())
+                    : name(c.getSourceFeature()));
+            for (Feature t : c.getTargetFeature())
+                head.append(" target->").append(inKey ? shortName(t) : name(t));
         }
         List<String> children = new ArrayList<>();
         // connection ends, flow ends and parameters are positional: number them
@@ -117,7 +159,7 @@ public class Dump {
         boolean behavior = e instanceof Behavior || e instanceof Step;
         for (EObject c : e.eContents()) {
             if (!(c instanceof Element)) continue;
-            String child = dump((Element) c, indent + "  ");
+            String child = dump((Element) c, indent + "  ", inKey);
             boolean directed = behavior && c instanceof FeatureMembership
                 && ((FeatureMembership) c).getOwnedMemberFeature().getDirection() != null;
             int k = e instanceof MultiplicityRange ? ++bounds
@@ -134,6 +176,8 @@ public class Dump {
         for (int i = 1; i < a.length; i += 2) {
             SysMLInteractive s = SysMLInteractive.createInstance();
             s.loadLibrary(a[0]);
+            keys.clear();
+            digests.clear();
             SysMLInteractiveResult r = s.process(Files.readString(Path.of(a[i])));
             if (r.hasErrors()) throw new IllegalStateException(a[i] + ": " + r.formatIssues());
             Files.writeString(Path.of(a[i + 1]), dump((Element) r.getRootElement(), ""));

@@ -1100,14 +1100,14 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
+            attribute 'Rationale' = "Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. The package holds the definitions, the aliases, and the names the writer imports or uses: ScalarValues with a scalar type, the root of an import or an alias target (ISQ), RequirementDerivation, derivation, original and derive with a derivation form. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
             attribute 'Parent' = "REQ-STR-043";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-089";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19";
+            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20";
         }
         dependency 'REQ-SWR-066:Parent:REQ-STR-043' from 'REQ-SWR-066' to 'REQ-STR-043';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-074' from 'REQ-SWR-066' to 'TC-SWR-074';
@@ -1119,24 +1119,27 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-066:Verified by:TC-SWR-084' from 'REQ-SWR-066' to 'TC-SWR-084';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-085' from 'REQ-SWR-066' to 'TC-SWR-085';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-086' from 'REQ-SWR-066' to 'TC-SWR-086';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-089' from 'REQ-SWR-066' to 'TC-SWR-089';
         requirement def <'REQ-SWR-067'> ReqSwr067 {
-            doc /* If the path of a satisfy or the usage of a perform starts with the name of a library feature that a part inherits, then the StructureWriter shall report an error naming it. */
+            doc /* If a name in the model means a feature of the library in the place where the writer uses it, then the StructureWriter shall report an error naming it. */
             attribute '@Title' = "Names of library features";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Inside a part, `start` or `done` means the inherited feature, not the usage of the model, and the pilot accepts the other meaning (verification of A-34, H-1). The names (start, done, self, subparts, ...) are listed in `writer/library_features.py` for the pinned pilot release; `parts` and `items` are not among them.";
+            attribute 'Rationale' = "A part, action, port definition or requirement inherits features such as `start` or `done`; the pilot reads such a name as the feature, not as the usage or definition of the model, and accepts or rejects the output (verification of A-34, H-1, and of A-35, H-1, H-2, M-3). Places: the path of a satisfy, a `ref`, the usage of a perform or of an interface, the port of a perform binding, the type of a member of a part, a port definition, an action and an attribute definition, the subject and its type in a requirement. Each place has its own set in `writer/library_features.py`, written by `tools/probe_library_features.py` for the pinned pilot release from the library files; a large check repeats the probe. `parts` and `items` stay free in a satisfy path.";
             attribute 'Parent' = "REQ-STR-043";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-087";
+            attribute 'Verified by' = "TC-SWR-087, TC-SWR-088, TC-SWR-090";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-35 proposed 2026-12-19";
+            attribute 'History' = "A-35 proposed 2026-12-19; A-36 proposed 2026-12-20";
         }
         dependency 'REQ-SWR-067:Parent:REQ-STR-043' from 'REQ-SWR-067' to 'REQ-STR-043';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-087' from 'REQ-SWR-067' to 'TC-SWR-087';
+        dependency 'REQ-SWR-067:Verified by:TC-SWR-088' from 'REQ-SWR-067' to 'TC-SWR-088';
+        dependency 'REQ-SWR-067:Verified by:TC-SWR-090' from 'REQ-SWR-067' to 'TC-SWR-090';
         //| ## Assumptions
         //|
         //| none
@@ -1209,8 +1212,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
         //| | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
         //| | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
-        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086 | Draft |
-        //| | REQ-SWR-067 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-087 | Draft |
+        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-089 | Draft |
+        //| | REQ-SWR-067 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-087, TC-SWR-088, TC-SWR-090 | Draft |
         //|
         requirement def <'IF-008'> If008 {
             doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */
