@@ -7,6 +7,7 @@ of connection ends and parameters does.
 Usage: python tools/model_compare.py <expected.sysml> <actual.sysml>
 """
 
+import difflib
 import re
 import shutil
 import sys
@@ -47,11 +48,23 @@ def elements(dump: str) -> Counter[str]:
 
 
 def differences(expected: str, actual: str) -> list[str]:
-    """`- element` for what only the expected model has, `+ element` for the actual."""
+    """`- element` for what only the expected model has, `+ element` for the actual.
+
+    The dumps are canonical trees: equal models give equal texts. Where only the place of
+    an element differs, under an element without a name, the lines of the trees are shown.
+    """
+    if expected == actual:
+        return []
     one, other = elements(expected), elements(actual)
-    return sorted(f"- {n}x {e}" for e, n in (one - other).items()) + sorted(
+    found = sorted(f"- {n}x {e}" for e, n in (one - other).items()) + sorted(
         f"+ {n}x {e}" for e, n in (other - one).items()
     )
+    if found:
+        return found
+    lines = difflib.unified_diff(
+        expected.splitlines(), actual.splitlines(), lineterm="", n=2
+    )
+    return [f"moved: {line}" for line in list(lines)[2:]]
 
 
 class ModelRunner(ContainerRunner):

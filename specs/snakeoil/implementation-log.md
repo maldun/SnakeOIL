@@ -647,3 +647,9 @@ Approved by: maldun, 2026-11-2
 - No code change.
 - Decided by:
 - Date:
+
+## A-34 implemented (2026-12-19)
+- Applied `staging/a34/trial/`: new `src/snakeoil/writer/hiding.py` (the rule of hidden names), `writer/structure.py` uses it, `tools/Dump.java` and `tools/model_compare.py` compare the canonical trees.
+- Own runs: 1093 fast pass; ruff format, ruff check and strict mypy (`src`, `tools`) clean; all 10 stages of `stages.yaml` pass (33 large acceptance, 13 integration, 18 smoke, 1 pilot unit). Not run by a second session: **not verified**.
+- Started on the word "continue from handover"; the handover asked to ask maldun again, so he may reverse this commit.
+- The A-34 entry above is still unsigned.

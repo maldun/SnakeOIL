@@ -23,11 +23,25 @@ public class Dump {
             + (e.getName() == null ? "" : " " + e.getName()) + ">";
     }
 
-    // the body of a comment keeps the asterisks of its layout; they are not part of its words
+    // Values are compared as they are. Of a comment body only the layout is dropped: the
+    // asterisks and indents, and where a paragraph is wrapped; paragraphs stay apart.
     static String text(String attribute, String value) {
-        if (attribute.equals("body"))
-            value = value.replaceAll("(?m)^[ \\t]*\\*(?!/)[ \\t]?", " ");
-        return value.replaceAll("\\s+", " ").trim();
+        if (attribute.equals("body")) {
+            List<String> paragraphs = new ArrayList<>();
+            StringBuilder paragraph = new StringBuilder();
+            for (String line : (value + "\n\n").split("\n", -1)) {
+                String words = line.replaceFirst("^[ \\t]*(\\*(?!/))?[ \\t]?", "").stripTrailing();
+                if (words.isEmpty()) {
+                    if (paragraph.length() > 0) paragraphs.add(paragraph.toString());
+                    paragraph.setLength(0);
+                } else {
+                    if (paragraph.length() > 0) paragraph.append(' ');
+                    paragraph.append(words);
+                }
+            }
+            value = String.join("\n\n", paragraphs);
+        }
+        return value.replace("\\", "\\\\").replace("\r", "\\r").replace("\n", "\\n");
     }
 
     static String dump(Element e, String indent) {
@@ -51,11 +65,14 @@ public class Dump {
         List<String> children = new ArrayList<>();
         // connection ends, flow ends and parameters are positional: number them
         int ends = 0, parameters = 0;
+        boolean behavior = e instanceof Behavior || e instanceof Step;
         for (EObject c : e.eContents()) {
             if (!(c instanceof Element)) continue;
             String child = dump((Element) c, indent + "  ");
+            boolean directed = behavior && c instanceof FeatureMembership
+                && ((FeatureMembership) c).getOwnedMemberFeature().getDirection() != null;
             int k = c instanceof EndFeatureMembership ? ++ends
-                : c instanceof ParameterMembership ? ++parameters : 0;
+                : c instanceof ParameterMembership || directed ? ++parameters : 0;
             if (k > 0) child = child.replaceFirst("\n", " position=" + k + "\n");
             children.add(child);
         }
