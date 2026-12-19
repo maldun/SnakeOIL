@@ -69,3 +69,89 @@ Open points of this reading: whether one transition or an action is one step; wh
 1. Requirements interview and a top-level spec entry with outcomes that name no technology, for example: "Given a state machine with a state that can never be reached, when it is checked, then the person is told which one."
 2. Throwaway spike, about a day: the lamp, a hand-written TLA+ module, a small app, ten traces through TLC. Questions to answer: how much of the TLA+ reading was guesswork, which decisions the model did not make, and whether trace validation is practical.
 3. Then decide on the goal, its split (Q2, Q3, Z3) and the language forms for properties.
+
+## A provable subset, with safe and unsafe parts (added 2026-12-19)
+Written by the agent from the discussion with maldun. maldun's proposal: safe and unsafe environments for code, as in Rust. The rest is the agent's proposal, nothing decided. It answers part of the G-SNAKE question "pseudo code or properties" (`snake-goal-notes.md`): both, separated by a visible line.
+
+### What is checkable today (read from the code, 2026-12-19)
+- **Constraints of requirements** (IF-006): constants, attribute paths checked against the subject, comparisons, `+ - * /`, unary minus, `and`/`or`/`not`, `implies`. No quantifiers, no calls: this maps one to one to an SMT solver. FR-6 (consistency) can start on this.
+- **Guards and triggers of transitions** use the same expressions. With the states, the initial state and the source and target of each transition, a checker finds unreachable states, states without a way out, guards that are never true and overlapping guards. This covers the state graph part of FR-7.
+- **Not checkable:**
+  - `always(p)`: a flag in the internal model, only a comment in the SysML output (REQ-RQT-005).
+  - Entry and exit actions: kept as unparsed text, written as a comment. Transitions have no effects, so nothing says how attribute values change.
+  - Requirements without a constraint: prose only.
+  - `satisfy` and derivations: traceability only.
+  - Attributes: no ranges, only a base type and a default.
+- **In the examples:**
+  - Thermostat: 3 of 3 requirements have a constraint; T-002 is an `always`.
+  - Snake: 2 of 6 have a constraint; REQ-SNAKE-002 is an `always`, so it cannot be proved without effects.
+
+### The subset, in layers
+| Layer | Allowed | Check | Answer |
+|---|---|---|---|
+| 0: constraints | today's expressions, with linear arithmetic only (`*`, `/` with a constant or a constant attribute on one side), strings only compared with literals (read as enumerations), `float` read as a real number | consistency, satisfiability, redundancy, defaults against constraints (SMT) | proved or counterexample, always |
+| 1: effects | transition and entry and exit bodies of assignments to attribute paths with layer 0 expressions; `if`/`else`; calls of other actions without recursion (inlined); `choose(...)` for input and chance; ranges on attributes; constant attributes | `always(p)` as an inductive invariant: it holds at the start and every step keeps it | proved, counterexample, or "not inductive" with the step that fails (a helper invariant is then needed); complete if every attribute has a range |
+| 2: time | safety beyond `always` (e.g. "after A, B before C") via helper flags; liveness ("a state is always left again") only for finite models | bounded model checking, TLA+/TLC or nuXmv | as layer 1; liveness needs fairness assumptions |
+
+Not in the subset: loops, recursion, collections without a fixed bound, string operations, input and output, calls into Python.
+
+Limits to state with every result:
+- A proof holds for the formalized requirement. A person still checks that the formula says what the prose means.
+- The proof is about the model, not about a program built from it (Q3).
+- `float` read as real numbers ignores rounding.
+
+### Safe and unsafe (maldun's proposal)
+The idea taken from Rust: by default the compiler checks everything. Code it cannot check stands in a marked `unsafe` region and promises a contract, and the rest of the program may rely on that contract. Here the checker takes the compiler's place:
+
+| | Safe (default) | Unsafe (marked) |
+|---|---|---|
+| What a body may hold | layer 0 and 1 only; anything else is an error with file and line | any Python, e.g. loops over the snake body |
+| Translation | parsed, written as SysML actions and assignments | written as today: action and body as text, with a mark |
+| Checker | reads the body | does not look inside; uses the contract instead |
+| Contract | not needed | **writes**: the attributes it may change (all others stay); **ensures**: what holds afterwards, as a layer 0 expression; optional **requires** |
+| Without a contract | – | the checker assumes any value for every attribute the body writes, so little can be proved; it warns |
+
+Rules:
+1. **Each result names what it relied on.** Example: "REQ-SNAKE-002 proved, assuming the contract of `place_food`." This plays the part of the trusted base in Rattle's threat model: one false contract voids every proof that uses it.
+2. **Unsafe contracts are checked at run time**, not proved. Tests of an implementation (Q3) check each contract on every call: what is not proved is at least tested.
+3. **Unsafe is visible in the output.** A summary per model counts its unsafe regions and contracts, so a reviewer sees where the proofs stop.
+
+Possible Python form, a sketch to discuss and not a design. It must stay valid Python that passes mypy and ruff (FR-1); `unsafe` is not a Python keyword, so it fits as a decorator:
+
+```python
+@transition(Running, Running, on=Tick)
+def eat(g: SnakeGame) -> None:                      # safe: parsed and checked
+    if g.ate:
+        g.score = g.score + 1
+        g.snake.length = g.snake.length + 1
+
+@unsafe(writes=[SnakeGame.food_x, SnakeGame.food_y],
+        ensures=lambda g: 0 <= g.food_x < g.board.width
+                          and 0 <= g.food_y < g.board.height)
+def place_food(g: SnakeGame) -> None:               # unsafe: any Python, not read
+    free = [c for c in g.board.cells() if c not in g.snake.body]
+    ...
+```
+
+Possible SysML form: a metadata definition `Unsafe` in a small library package, written as `#Unsafe action def ...`, with the contract as constraints of the action. Whether the pilot accepts constraints in this place is still to check.
+
+### The Snake model under this split
+| Requirement | Safe or unsafe | Layer | Note |
+|---|---|---|---|
+| 001 wall hit | safe | 0/1 | a constraint today; with effects, an invariant |
+| 002 length = 3 + score | safe | 1 | inductive once eating sets both values |
+| 003 new round | mixed | 1 | values are safe; "body to the left" and "food on a free cell" use the body, so they are unsafe with a contract |
+| 004 steering | safe | 1 | the requested direction is an attribute; "the last key counts" is an overwrite |
+| 005 highscore | safe | 1 | entry action of Over with `if` |
+| 006 full board | safe if the board size is constant | 1 | `length == width * height` is linear only then |
+
+The body itself (a list of cells) stays unsafe. The safe part only sees length, head and a flag "a free cell exists", which the contract of the moving step keeps true. Bounded arrays would make the body provable on small boards; that is worth it only if body properties matter.
+
+### Open decisions for maldun (subset and unsafe)
+7. Is a body outside the subset an error (Rust-like, recommended) or a warning, as long as it is not marked unsafe?
+8. Unit of unsafe: a whole action or method (recommended to start, simpler contracts), or a block inside a body, e.g. `with unsafe(...)`?
+9. Is an unsafe region without a contract allowed? Recommended: allowed with a warning, so models can grow step by step.
+10. Name: `unsafe` as in Rust, or a word that says what it means here (`unchecked`, `opaque`)? In Rust it is about memory, here about what the checker can read.
+11. Ranges on attributes: required for layer 1 (complete answers), or optional (proofs by induction may need helper invariants)?
+12. Integer `/`: in Python it gives a real number; what it means in KerML is still to check. The two must agree before any Z3 translation.
+13. How this relates to decisions 2 and 5: if properties live in the model, layers 0 to 2 decide which TLA+ or Z3 forms the tool generates.
