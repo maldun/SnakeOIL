@@ -883,6 +883,8 @@ package SnakeOILArchitecture {
     satisfy reqSwr065Node by system.writer.structureWriter;
     requirement reqSwr066Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr066;
     satisfy reqSwr066Node by system.writer.structureWriter;
+    requirement reqSwr067Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer::requirements::ReqSwr067;
+    satisfy reqSwr067Node by system.writer.structureWriter;
 
     // slice 3: requirements translation
     requirement reqLib009Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib009;

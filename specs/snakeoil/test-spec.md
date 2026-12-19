@@ -362,6 +362,8 @@
 | TC-REF-016 | REQ-REF-014 | large | 3 | the translated Snake game checked by the pilot | ACCEPTED | exact (stage 3) |
 | TC-REF-017 | REQ-REF-012 | large | 3 | pairs of files that differ in where an element stands, a value or the number of elements | differences for each | exact (stage 3) |
 | TC-REF-018 | REQ-REF-012 | large | 3 | a paragraph wrapped at another place | no difference | exact (stage 3) |
+| TC-REF-019 | REQ-REF-012 | large | 3 | the documentation texts of two unnamed actions of a succession swapped, multiplicity bounds swapped, layout lines of a string | a difference each | exact (stage 3) |
+| TC-REF-020 | REQ-REF-012 | large | 3 | `[0..*]` and `[*]`, `[1]` and `[1..1]`, the asterisk and the indent of a comment line | no difference | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -417,6 +419,8 @@
 | TC-SWR-083 | REQ-SWR-066 | component | 1 | such members in a port definition, attribute definition, action, nested part and part usage | one error each | exact (stage 1) |
 | TC-SWR-084 | REQ-SWR-066 | component | 1 | a perform that binds a parameter to a port of the same name | one error | exact (stage 1) |
 | TC-SWR-085 | REQ-SWR-066 | component | 1 | a member `float` beside a float attribute | no error | exact (stage 1) |
+| TC-SWR-086 | REQ-SWR-066 | component | 1 | a package definition named like a library type in use, a transition named like its subject, an end named like its requirement | one error each; none where the name is not used | exact (stage 1) |
+| TC-SWR-087 | REQ-SWR-067 | component | 1 | a satisfy path or a perform that starts with `start`, `done`, `self`, `subparts` | one error each; none for `parts`, `items` | exact (stage 1) |
 | TC-TRN-009 | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040 | component | 1 | translate the derivation original | exit 0 and the golden text of the scenario | exact (stage 1) |
 | TC-REF-009 | REQ-REF-009 | smoke | 3 | the translated derivation original checked by the real pilot | ACCEPTED | verdict (stage 3) |
 | SMOKE-TRN-007 | REQ-REF-009, REQ-WRT-011 | smoke | 3 | the translated derivation original and a variant with a named derivation checked by the real pilot | ACCEPTED each | verdict (stage 3) |
@@ -3420,7 +3424,7 @@ package Snake {
 - When: the pilot checks it
 - Then: ACCEPTED
 
-### TC-SWR-081 – Satisfy and derivation members hide nothing
+### TC-SWR-081 – Satisfy and derivation members may not hide
 - Verifies: REQ-SWR-066
 - Given: a satisfy member named like its path or a requirement, a derivation member named like its definition
 - When: it is written
@@ -3450,6 +3454,18 @@ package Snake {
 - When: it is written
 - Then: no error
 
+### TC-SWR-086 – Package, state machine and derivation definition
+- Verifies: REQ-SWR-066
+- Given: a definition named Real, Integer, Boolean, String or ISQ beside a use of that library type; a transition named like the subject type; an end named like its requirement
+- When: it is written
+- Then: one error each; no error where the library type is not used
+
+### TC-SWR-087 – Features of the library
+- Verifies: REQ-SWR-067
+- Given: a usage named start, done, self, subparts, timeSlices or localClock used as the start of a satisfy path or of a perform; the same with parts, items, ports
+- When: it is written
+- Then: one error naming the usage for the first group; no error for the second
+
 ### TC-REF-017 – Changed place or value
 - Verifies: REQ-REF-012
 - Given: pairs of files that differ in where an element stands, a value or the number of elements
@@ -3460,4 +3476,16 @@ package Snake {
 - Verifies: REQ-REF-012
 - Given: a paragraph wrapped at another place
 - When: it is compared
+- Then: no difference
+
+### TC-REF-019 – Differences the first comparison overlooked
+- Verifies: REQ-REF-012
+- Given: two unnamed actions of a succession with their documentation swapped; multiplicity bounds `1..2` and `2..1`; a string with layout lines and one without
+- When: they are compared
+- Then: a difference each
+
+### TC-REF-020 – The same meaning in another form
+- Verifies: REQ-REF-012
+- Given: `[0..*]` and `[*]`; `[1]` and `[1..1]`; a comment line with and without asterisk or indent
+- When: they are compared
 - Then: no difference

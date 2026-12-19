@@ -16,6 +16,7 @@ from snakeoil.model import (
     AttributeDef,
     ContextMember,
     ContextRef,
+    DerivationDef,
     DerivationUse,
     Interface,
     Member,
@@ -28,9 +29,11 @@ from snakeoil.model import (
     PortUsage,
     SatisfyDecl,
     SignaturePort,
+    StateMachineDef,
     StructureModel,
     UsageDecl,
 )
+from snakeoil.writer.library_features import LIBRARY_FEATURES
 
 Spell = Callable[[str], str]
 
@@ -43,6 +46,7 @@ class Entry:
     written: str
     line: int
     own_type: str | None = None
+    origin: str | None = None  # the general part an inherited member comes from
 
 
 @dataclass
@@ -52,6 +56,7 @@ class Scope:
     used: set[str] = field(default_factory=set)
     inner: list["Scope"] = field(default_factory=list)
     inherited: list[Entry] = field(default_factory=list)
+    captured: list[Entry] = field(default_factory=list)  # names a library feature takes
     local: bool = (
         False  # what it looks up is its own concern, not that of the outer body
     )
@@ -66,6 +71,7 @@ class Spelling:
     usage: Spell  # a usage named after a class
     action: Spell
     port_definition: Callable[[str, PortDecl | SignaturePort], str]
+    library: Callable[[str], str | None]  # the library name a type is written with
 
 
 class Scopes:
@@ -73,10 +79,11 @@ class Scopes:
         self.model = model
         self.spell = spell
         self.parts = {p.name: p for p in model.parts}
+        self.library_used: set[str] = set()  # library names the model writes
 
     def all(self) -> list[Scope]:
         model = self.model
-        return [
+        scopes = [
             *(self.part(p) for p in model.parts),
             *(
                 self.body(c.name, c.name, c.members, f"context '{c.name}'")
@@ -92,7 +99,62 @@ class Scopes:
             ),
             *(self.action(d.name, d.members) for d in model.action_defs),
             *(self.usage(u) for u in model.usages),
+            *(self.machine(m) for m in model.state_machines),
+            *(self.derivation(d) for d in model.derivation_defs),
         ]
+        for unit in model.unit_types:
+            self.library(unit.base)
+        return [*scopes, self.package()]
+
+    def library(self, type_name: str) -> str:
+        """The first name of a type in the text; a library name is noted."""
+        root = self.spell.library(type_name)
+        if root is not None:
+            self.library_used.add(root)
+        return self.spell.type_name(type_name).split("::")[0]
+
+    def package(self) -> Scope:
+        """The package: a definition may not take the name of a library type in use."""
+        model = self.model
+        scope = Scope("the package", used=self.library_used)
+        named: list[tuple[str, int]] = [
+            *((x.name, x.line) for x in model.unit_types),
+            *((x.name, x.line) for x in model.parts),
+            *((x.name, x.line) for x in model.attribute_types),
+            *((x.name, x.line) for x in model.port_defs),
+            *((x.name, x.line) for x in model.action_defs),
+            *((x.name, x.line) for x in model.state_machines),
+            *((x.name, x.line) for x in model.requirement_defs),
+            *((x.name, x.line) for x in model.derivation_defs),
+        ]
+        for name, line in named:
+            scope.entries.append(Entry(self.spell.type_name(name), name, line))
+        return scope
+
+    def machine(self, machine: StateMachineDef) -> Scope:
+        """States, entry and exit actions and transitions beside the subject type."""
+        scope = Scope(f"state machine '{machine.name}'", used={machine.subject})
+        for state in machine.states:
+            name = self.spell.action(state.name)
+            scope.entries.append(Entry(name, state.name, state.line))
+            for action in state.actions:
+                scope.entries.append(
+                    Entry(self.spell.action(action.name), action.name, state.line)
+                )
+        for transition in machine.transitions:
+            scope.entries.append(
+                Entry(transition.name, transition.name, transition.line)
+            )
+        return scope
+
+    def derivation(self, definition: DerivationDef) -> Scope:
+        """The ends of a derivation definition beside the requirements they name."""
+        scope = Scope(f"derivation definition '{definition.name}'")
+        for end in definition.ends:
+            scope.used.add(end.type)
+            name = self.spell.member(end.name)
+            scope.entries.append(Entry(name, end.name, end.line))
+        return scope
 
     def part(self, part: PartDef) -> Scope:
         scope = self.body(part.name, part.name, part.members, f"part '{part.name}'")
@@ -108,8 +170,7 @@ class Scopes:
             seen.add(name)
             body = self.body(general.name, general.name, general.members, "")
             found += [
-                Entry(e.name, f"{e.written}' (inherited from '{name}", e.line)
-                for e in body.entries
+                Entry(e.name, e.written, e.line, origin=name) for e in body.entries
             ]
             found += self.inherited(general, seen)
         return found
@@ -146,12 +207,16 @@ class Scopes:
             return
         if isinstance(member, Perform):
             scope.used.add(self.spell.action(member.usage))
+            self.captured(scope, self.spell.action(member.usage), member.usage, member)
             for binding in member.bindings:
                 self.binding(
                     scope, self.spell.member(binding.name), binding.port, member
                 )
             return
         scope.used |= self.looked_up(port_owner, member)
+        if isinstance(member, SatisfyDecl):
+            first = member.path[0]
+            self.captured(scope, self.spell.usage(first), first, member)
         if member.name is None:  # an anonymous derivation connection
             return
         own_type = None
@@ -161,6 +226,13 @@ class Scopes:
             self.spell.member(member.name), member.name, member.line, own_type
         )
         scope.entries.append(entry)
+
+    def captured(
+        self, scope: Scope, name: str, written: str, member: ContextMember | Member
+    ) -> None:
+        """A statement that starts with a name which a part inherits from the library."""
+        if name in LIBRARY_FEATURES:
+            scope.captured.append(Entry(name, written, member.line))
 
     def looked_up(self, port_owner: str, member: ContextMember | Member) -> set[str]:
         """The names the statement of a member refers to."""
@@ -174,7 +246,7 @@ class Scopes:
         if isinstance(member, PortDecl | SignaturePort):
             return {spell.port_definition(port_owner, member)}
         if isinstance(member, AttributeDef | PartUsage | PortUsage):
-            return {spell.type_name(member.type).split("::")[0]}
+            return {self.library(member.type)}
         return set()
 
     def binding(self, scope: Scope, name: str, port: str, perform: Perform) -> None:
@@ -191,7 +263,7 @@ class Scopes:
         """An attribute or port definition."""
         scope = Scope(f"{kind} '{owner}'")
         for member in members:
-            scope.used.add(self.spell.type_name(member.type).split("::")[0])
+            scope.used.add(self.library(member.type))
             name = self.spell.member(member.name)
             scope.entries.append(Entry(name, member.name, member.line))
         return scope
@@ -207,7 +279,7 @@ class Scopes:
                 scope.entries.append(Entry(name, member.name, member.line))
             else:
                 if isinstance(member, ActionParam) and member.type:
-                    scope.used.add(self.spell.type_name(member.type).split("::")[0])
+                    scope.used.add(self.library(member.type))
                 name = self.spell.member(member.name)
                 scope.entries.append(Entry(name, member.name, member.line))
         return scope
@@ -228,14 +300,23 @@ def report_hidden(
     """One error for each member that hides a name (REQ-STR-043)."""
 
     def check(scope: Scope) -> set[str]:
+        for entry in scope.captured:
+            message = (
+                f"'{entry.written}' is used in {scope.label}, where it means the "
+                f"feature '{entry.name}' that every part inherits from the library: "
+                "rename it"
+            )
+            problem = Problem(file, entry.line, 1, entry.written, "error", message)
+            diagnostics.report(problem)
         used = set(scope.used)
         for inner in scope.inner:
             used |= check(inner)
         for entry in [*scope.entries, *scope.inherited]:
             if entry.name in used and entry.name != entry.own_type:
+                where = f" (inherited from '{entry.origin}')" if entry.origin else ""
                 message = (
-                    f"member '{entry.written}' of {scope.label} hides '{entry.name}', "
-                    "which is used inside it: rename the member"
+                    f"member '{entry.written}'{where} of {scope.label} hides "
+                    f"'{entry.name}', which is used inside it: rename the member"
                 )
                 problem = Problem(file, entry.line, 1, entry.written, "error", message)
                 diagnostics.report(problem)

@@ -18,8 +18,8 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 - Library imports, public imports, aliases, comments, documentation from docstrings, visibility. The class marks are also read as `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage`.
 - Requirement derivation: derivation definitions, part usages, `satisfy`, derivation connections.
 - The SysML text keeps the order of the model file, after the documentation and the imports.
-- Names that hide an element used in a body are an error in every body (A-34): written names, inherited members, `satisfy` and derivation members, `perform` bindings. A member that was accepted before may need a new name.
-- `python tools/model_compare.py a.sysml b.sysml`: do two SysML files mean the same? The pilot resolves both and the compared trees keep the place of documentation and comments, the order of parameters and of the ends of unnamed connections, and the paragraphs of a text.
+- Names that hide an element used in a body are an error in every body (A-34, A-35): written names, inherited members, `satisfy` and derivation members, `perform` bindings, definitions of the package named like a library type in use (`Real`, `ISQ`), transitions of a state machine and ends of a derivation definition. A usage named like a feature that a part inherits from the library (`start`, `done`, `self`, ...) is an error where a `satisfy` path or a `perform` starts with it. A member that was accepted before may need a new name.
+- `python tools/model_compare.py a.sysml b.sysml`: do two SysML files mean the same? The pilot resolves both and the compared trees keep the place of documentation and comments, the order of parameters, of multiplicity bounds and of the ends of unnamed connections, the targets of a succession without ends and the paragraphs of a text; `[1]` and `[1..1]` are the same.
 - Example `snake_game.pyio`: the whole Snake game with board, growth, the order of one step and its rules as requirements.
 - Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
 

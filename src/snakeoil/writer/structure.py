@@ -480,12 +480,21 @@ class _Lined(Protocol):
     def line(self) -> int: ...
 
 
+def library_name(name: str) -> str | None:
+    """The library name a type is written with: `Real`, or `ISQ` in `ISQ::Torque`."""
+    written = sysml_type(name)
+    if name in SCALAR_TYPES:
+        return written
+    return written.split("::")[0] if "::" in written else None
+
+
 _SPELLING = Spelling(
     type_name=sysml_type,
     member=lower_camel,
     usage=derived_name,
     action=action_usage_name,
     port_definition=port_definition_name,
+    library=library_name,
 )
 
 

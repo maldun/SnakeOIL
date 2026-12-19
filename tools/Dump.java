@@ -20,7 +20,45 @@ public class Dump {
         if (q != null) return q;
         Element owner = e.getOwner();
         return (owner == null ? "" : name(owner) + "::") + "<" + e.eClass().getName()
-            + (e.getName() == null ? "" : " " + e.getName()) + ">";
+            + (e.getName() == null ? "" : " " + e.getName()) + " " + signature(e) + ">";
+    }
+
+    // What an unnamed element is, without its references: its class, values and contents.
+    // It names the element, so that two unnamed elements of one owner are told apart.
+    static String signature(Element e) {
+        StringBuilder text = new StringBuilder(e.eClass().getName());
+        for (EAttribute a : e.eClass().getEAllAttributes()) {
+            if (a.isDerived() || a.isTransient() || a.getName().equals("elementId")
+                    || a.getName().equals("aliasIds") || !e.eIsSet(a)) continue;
+            text.append(' ').append(a.getName()).append('=').append(e.eGet(a));
+        }
+        List<String> inner = new ArrayList<>();
+        for (EObject c : e.eContents())
+            if (c instanceof Element) inner.add(signature((Element) c));
+        Collections.sort(inner);
+        return Integer.toHexString((text + "{" + String.join(",", inner) + "}").hashCode());
+    }
+
+    // The bound of a multiplicity as a number or `*`, or null if it is an expression.
+    static String bound(EObject membership) {
+        for (EObject c : membership.eContents()) {
+            if (c instanceof LiteralInteger) return String.valueOf(((LiteralInteger) c).getValue());
+            if (c instanceof LiteralInfinity) return "*";
+        }
+        return null;
+    }
+
+    // `[1]` is `[1..1]` and `[*]` is `[0..*]`; the bounds stay in their order.
+    static String range(Element e) {
+        List<String> bounds = new ArrayList<>();
+        for (EObject m : e.eContents()) {
+            String b = bound(m);
+            if (b == null) return null;
+            bounds.add(b);
+        }
+        if (bounds.size() == 1) bounds.add(0, bounds.get(0).equals("*") ? "0" : bounds.get(0));
+        return bounds.size() == 2 ? "MultiplicityRange lower=" + bounds.get(0)
+            + " upper=" + bounds.get(1) : null;
     }
 
     // Values are compared as they are. Of a comment body only the layout is dropped: the
@@ -45,6 +83,10 @@ public class Dump {
     }
 
     static String dump(Element e, String indent) {
+        if (e instanceof MultiplicityRange) {
+            String simple = range(e);
+            if (simple != null) return indent + simple + "\n";
+        }
         StringBuilder head = new StringBuilder(e.eClass().getName());
         for (EAttribute a : e.eClass().getEAllAttributes()) {
             if (a.isDerived() || a.isTransient() || a.getName().equals("elementId")
@@ -62,16 +104,24 @@ public class Dump {
                         && o != e.eContainer())
                     head.append(' ').append(r.getName()).append("->").append(name((Element) o));
         }
+        if (e instanceof Connector) {
+            // a succession without ends takes them from the members around it
+            Connector c = (Connector) e;
+            if (c.getSourceFeature() != null)
+                head.append(" source->").append(name(c.getSourceFeature()));
+            for (Feature t : c.getTargetFeature()) head.append(" target->").append(name(t));
+        }
         List<String> children = new ArrayList<>();
         // connection ends, flow ends and parameters are positional: number them
-        int ends = 0, parameters = 0;
+        int ends = 0, parameters = 0, bounds = 0;
         boolean behavior = e instanceof Behavior || e instanceof Step;
         for (EObject c : e.eContents()) {
             if (!(c instanceof Element)) continue;
             String child = dump((Element) c, indent + "  ");
             boolean directed = behavior && c instanceof FeatureMembership
                 && ((FeatureMembership) c).getOwnedMemberFeature().getDirection() != null;
-            int k = c instanceof EndFeatureMembership ? ++ends
+            int k = e instanceof MultiplicityRange ? ++bounds
+                : c instanceof EndFeatureMembership ? ++ends
                 : c instanceof ParameterMembership || directed ? ++parameters : 0;
             if (k > 0) child = child.replaceFirst("\n", " position=" + k + "\n");
             children.add(child);

@@ -33,7 +33,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 6 | Action layout and problems | Order and name collisions for actions | REQ-SWR-028, REQ-SWR-029 |
         //| | 7 | Structure form elements | Structure forms written as SysML (slice 7) | REQ-SWR-037, REQ-SWR-038, REQ-SWR-039, REQ-SWR-040, REQ-SWR-041, REQ-SWR-042, REQ-SWR-043 |
         //| | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
-        //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064, REQ-SWR-066 |
+        //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064, REQ-SWR-066, REQ-SWR-067 |
         //| | 10 | Interface contracts | What the node hands to others | IF-008 |
         //|
         //| ## Requirements
@@ -1094,20 +1094,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-065:Verified by:TC-SWR-072' from 'REQ-SWR-065' to 'TC-SWR-072';
         dependency 'REQ-SWR-065:Verified by:TC-SWR-073' from 'REQ-SWR-065' to 'TC-SWR-073';
         requirement def <'REQ-SWR-066'> ReqSwr066 {
-            doc /* If a member of a part definition, usage context, attribute definition, port definition, action or part usage, an inherited member or a perform parameter has the name, as written in the SysML text, of an element referred to in the same body or in a body inside it, then the StructureWriter shall report an error naming the member and that name. */
+            doc /* If the name of a member in the SysML text equals that of an element referred to in its body or below it, then the StructureWriter shall report an error naming the member. */
             attribute '@Title' = "Members that hide names";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform and the port of a perform binding. Satisfy and named derivation members hide too. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
+            attribute 'Rationale' = "Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
             attribute 'Parent' = "REQ-STR-043";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086";
             attribute 'Status' = "Draft";
-            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16";
+            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19";
         }
         dependency 'REQ-SWR-066:Parent:REQ-STR-043' from 'REQ-SWR-066' to 'REQ-STR-043';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-074' from 'REQ-SWR-066' to 'TC-SWR-074';
@@ -1118,6 +1118,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-066:Verified by:TC-SWR-083' from 'REQ-SWR-066' to 'TC-SWR-083';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-084' from 'REQ-SWR-066' to 'TC-SWR-084';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-085' from 'REQ-SWR-066' to 'TC-SWR-085';
+        dependency 'REQ-SWR-066:Verified by:TC-SWR-086' from 'REQ-SWR-066' to 'TC-SWR-086';
+        requirement def <'REQ-SWR-067'> ReqSwr067 {
+            doc /* If the path of a satisfy or the usage of a perform starts with the name of a library feature that a part inherits, then the StructureWriter shall report an error naming it. */
+            attribute '@Title' = "Names of library features";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Derivation form elements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Inside a part, `start` or `done` means the inherited feature, not the usage of the model, and the pilot accepts the other meaning (verification of A-34, H-1). The names (start, done, self, subparts, ...) are listed in `writer/library_features.py` for the pinned pilot release; `parts` and `items` are not among them.";
+            attribute 'Parent' = "REQ-STR-043";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-087";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-35 proposed 2026-12-19";
+        }
+        dependency 'REQ-SWR-067:Parent:REQ-STR-043' from 'REQ-SWR-067' to 'REQ-STR-043';
+        dependency 'REQ-SWR-067:Verified by:TC-SWR-087' from 'REQ-SWR-067' to 'TC-SWR-087';
         //| ## Assumptions
         //|
         //| none
@@ -1190,7 +1209,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-063 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-069, TC-SWR-070 | Draft |
         //| | REQ-SWR-064 | low | REQ-STR-041 | StructureWriter | – | – | TC-SWR-071 | Draft |
         //| | REQ-SWR-065 | low | REQ-STR-042 | StructureWriter | – | – | TC-SWR-072, TC-SWR-073 | Draft |
-        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085 | Draft |
+        //| | REQ-SWR-066 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086 | Draft |
+        //| | REQ-SWR-067 | low | REQ-STR-043 | StructureWriter | – | – | TC-SWR-087 | Draft |
         //|
         requirement def <'IF-008'> If008 {
             doc /* The StructureWriter shall place each block of text lines it receives from the requirement writer and the behavior writer into the package, unchanged and as one contiguous piece. */
