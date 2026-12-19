@@ -4,6 +4,22 @@
 
 **State.** Branch `goal/mvp`. A-35 (`cfad8e3`) was verified by a fresh session: `verification-report-a35.md`, proposal *verified with findings*. The fixes are amendment **A-36** (log entry "Amendment A-36", unsigned): `writer/library_features.py` is now written by `tools/probe_library_features.py` from the pinned pilot, one set for each place of the writer (satisfy, ref, perform, interface, binding, member types, requirement subject); package names and aliases; the comparison names unnamed elements by their full content and place (`Dump.java`). Own runs: see the A-36 commit. **A-36 is not verified by a second session.** No CI.
 
+**Evidence at `96e153e` (own runs, not verification).** 1190 fast checks pass; ruff format and check and strict mypy (`src`, `tools`) clean; `model_sync` clean; `trace_check` 9 errors (the nine TCs that wait for the install scripts below); the 14 examples and 10 OMG ports give the same output as at `cfad8e3`. Large: the probe check, the comparison files and `tests/acceptance/reference` passed (38, 10 min). Stages (`python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml`): format, unit, accept, integrate, lint, types, accept-pilot (33), integrate-pilot (13) and smoke (18) passed; the last stage, unit-pilot, includes the 6 minute probe check and had not reported when this was written: run it again (`-m large tests/unit`) before relying on it. The tree was clean, but this is not a CI run.
+
+**Where things are**
+- `src/snakeoil/writer/hiding.py`: the scopes and `captured(scope, place, ...)`; `writer/requirements.py` `report_captured` (subject name and type); `writer/library_features.py` is generated, do not edit by hand.
+- `tools/probe_library_features.py --write` regenerates the sets from the pinned pilot (about 6 minutes, needs podman and `snakeoil-dev`); `--check` compares them (large test `tests/unit/test_library_features.py`). Run `--write` when `tools/pins.toml` moves to another pilot release, then `ruff format`.
+- `tools/Dump.java`: `signature()` (SHA-256 of the dump with short references, plus the place among alike unnamed siblings), `dump(e, indent, inKey)`.
+- New tests: `tests/unit/test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` (large).
+- Staging: `specs/snakeoil/staging/a35/` and `a36/` (install scripts, idempotent; A-35 first).
+- Reports: `verification-report-a35.md` (the findings), brief `verification-brief-a35.md`.
+
+**Pitfalls learned**
+- The Check JVM overflows its stack over hundreds of files: the tool runs `java -Xss512m` with chunks of 400.
+- `pgrep -f` or `pkill -f` with a pattern that is in your own command line kills your shell (exit 144). Find the PID with `ps -eo pid,args | grep "[p]attern"`.
+- A probe of the pilot must switch the hiding rules off (`mock.patch` of `report_hidden` and `report_captured`), or the writer refuses the probe.
+- Scratch probes are in `/tmp/claude-1000/s/271222264139/scratchpad/v35` and `v36`; not durable.
+
 **Waiting for maldun**
 - `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`, and one acceptance file for A-35). Until both are run, `trace_check` has nine errors (TC-SWR-086 to 090, TC-REF-019 to 022 have no test requirement). After them run `model_sync.py --write`.
 - Signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
