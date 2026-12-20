@@ -576,6 +576,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-LIB-030";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
@@ -595,6 +596,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-LIB-031";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
@@ -613,6 +615,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-LIB-032";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
@@ -651,6 +654,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-LIB-034";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";

@@ -179,6 +179,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022
 - Status: Approved
 - History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
@@ -215,6 +216,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the contract suite passes against the stand-in and against the real provider
+- Frozen: G-MVP
 - Verified by: TC-IFC-005
 - Status: Approved
 - History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request

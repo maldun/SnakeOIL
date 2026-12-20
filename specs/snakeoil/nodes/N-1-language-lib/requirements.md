@@ -404,6 +404,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-LIB-030
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -417,6 +418,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-LIB-031
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -430,6 +432,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-LIB-032
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -456,6 +459,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-LIB-034
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20

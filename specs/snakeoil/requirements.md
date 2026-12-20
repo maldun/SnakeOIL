@@ -1187,6 +1187,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-071, TC-SRD-072
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1200,6 +1201,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-073, TC-SRD-074
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1213,6 +1215,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-075, TC-SRD-077
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1226,6 +1229,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-076, TC-SRD-077
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1239,6 +1243,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-078, TC-SRD-079
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1252,6 +1257,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-080, TC-SRD-081
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1265,6 +1271,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-082, TC-SRD-083, TC-SRD-085
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1278,6 +1285,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-084, TC-SRD-085
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -1395,6 +1403,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-100, TC-SRD-101
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1408,6 +1417,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-102, TC-SRD-103
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1421,6 +1431,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-104, TC-SRD-105
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1434,6 +1445,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
@@ -1447,6 +1459,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-109, TC-SRD-110
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1551,6 +1564,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-010
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
@@ -1604,6 +1618,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-011
 - Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved
@@ -1618,6 +1633,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022
 - Status: Approved
 - History: A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
@@ -1631,6 +1647,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-014
 - Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved
@@ -1645,6 +1662,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-REF-015, TC-REF-016
 - Whole-node: needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved

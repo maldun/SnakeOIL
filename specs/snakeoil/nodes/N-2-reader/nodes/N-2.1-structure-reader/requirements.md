@@ -719,6 +719,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-071
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -732,6 +733,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-072
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -745,6 +747,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-073, TC-SRD-093
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): `as` on the from form, several aliases; Approved in batch in Emacs on 2026-12-20
@@ -758,6 +761,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-074
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -771,6 +775,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-075
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -784,6 +789,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-076
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -797,6 +803,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-077, TC-SRD-089
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20
@@ -810,6 +817,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-078, TC-SRD-094
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): alias of an alias stated; Approved in batch in Emacs on 2026-12-20
@@ -823,6 +831,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-079, TC-SRD-088, TC-SRD-098
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): names of comments and imports taken, dotted target; Approved in batch in Emacs on 2026-12-20
@@ -836,6 +845,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-080, TC-SRD-099
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20
@@ -849,6 +859,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-081
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -862,6 +873,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-082
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -875,6 +887,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-083
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -888,6 +901,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-084
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -901,6 +915,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-085
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -914,6 +929,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-086
 - Status: Approved
 - History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
@@ -927,6 +943,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-087
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -940,6 +957,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-088
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -953,6 +971,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-095
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -966,6 +985,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-096
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -979,6 +999,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-091
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -992,6 +1013,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-090
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -1005,6 +1027,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-097
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -1018,6 +1041,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-092
 - Status: Approved
 - History: A-20 (proposed 2026-11-30, findings of the slice 8 verification), draft; Approved in batch in Emacs on 2026-12-20
@@ -1031,6 +1055,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-100
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1044,6 +1069,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-101
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-4), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1057,6 +1083,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-102
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-3), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1070,6 +1097,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-103
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1083,6 +1111,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-104
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-2), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1096,6 +1125,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-105
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-1), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1109,6 +1139,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-106, TC-SRD-131, TC-SRD-132
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-3), fixed 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
@@ -1122,6 +1153,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-107
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1135,6 +1167,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-108
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1148,6 +1181,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-109
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
@@ -1161,6 +1195,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-110
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; slice 9 verification (F-2, F-5), fixed 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1174,6 +1209,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-111
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
@@ -1187,6 +1223,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-112
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
@@ -1291,6 +1328,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-SRD-133
 - Status: Approved
 - History: A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20

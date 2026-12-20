@@ -132,6 +132,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SWR-039";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)";
@@ -151,6 +152,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SWR-040";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05";

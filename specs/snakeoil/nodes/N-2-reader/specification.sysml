@@ -358,6 +358,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-RDR-015";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
@@ -383,6 +384,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-RDR-016";
             attribute 'Status' = "Approved";
             attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
