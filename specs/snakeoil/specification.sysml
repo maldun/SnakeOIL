@@ -33,7 +33,7 @@ package Spec_snakeoil {
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005 |
-        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014 |
+        //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
@@ -1019,6 +1019,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-005";
+            attribute 'Whole-node' = "the licence belongs to the repository and its files in `src/`, `examples/` and `tools/`, which no one node owns; checked on the whole tree (decomp_check, 2026-12-20)";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-45 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
         }
@@ -2438,6 +2439,49 @@ package Spec_snakeoil {
         dependency 'REQ-REF-014:Parent:FR-3' from 'REQ-REF-014' to 'FR-3';
         dependency 'REQ-REF-014:Verified by:TC-REF-015' from 'REQ-REF-014' to 'TC-REF-015';
         dependency 'REQ-REF-014:Verified by:TC-REF-016' from 'REQ-REF-014' to 'TC-REF-016';
+        requirement def <'REQ-REF-015'> ReqRef015 {
+            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall find that the graph of the translation of the port and the graph of the original differ in exactly the subtrees that the edits of the listed deviations allow, and shall report any other difference and any edit that matched another number of places than listed. */
+            attribute '@Title' = "OMG ports have the structure of their originals";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text rewrites of REQ-REF-013 already contain the form the translator writes. The graphs have no names, so renamed and unnamed elements need no rewrite, and a person sees the few elements that differ (A-48, B-2).";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-023";
+            attribute 'Whole-node' = "needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-48 proposed 2026-12-20";
+        }
+        dependency 'REQ-REF-015:Parent:FR-10' from 'REQ-REF-015' to 'FR-10';
+        dependency 'REQ-REF-015:Parent:FR-2' from 'REQ-REF-015' to 'FR-2';
+        dependency 'REQ-REF-015:Verified by:TC-REF-023' from 'REQ-REF-015' to 'TC-REF-023';
+        requirement def <'REQ-REF-016'> ReqRef016 {
+            doc /* When the graph comparison is given two models that differ in an element kind, an attribute, an owner, a target of a reference, the position of an end, or an element count, the SnakeOILSystem shall report the difference; when they differ only in names or in the order of members, it shall report none. */
+            attribute '@Title' = "The graph comparison reports changes of structure only";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison that overlooks a change would look like a passing translator, and one that reports names would need a rewrite for each deviation of the names.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-024, TC-REF-025";
+            attribute 'Whole-node' = "needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-48 proposed 2026-12-20";
+        }
+        dependency 'REQ-REF-016:Parent:FR-10' from 'REQ-REF-016' to 'FR-10';
+        dependency 'REQ-REF-016:Parent:FR-2' from 'REQ-REF-016' to 'FR-2';
+        dependency 'REQ-REF-016:Verified by:TC-REF-024' from 'REQ-REF-016' to 'TC-REF-024';
+        dependency 'REQ-REF-016:Verified by:TC-REF-025' from 'REQ-REF-016' to 'TC-REF-025';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2574,6 +2618,8 @@ package Spec_snakeoil {
         //| | REQ-REF-012 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022 | Draft |
         //| | REQ-REF-013 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-014 | Draft |
         //| | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
+        //| | REQ-REF-015 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-023 | Draft |
+        //| | REQ-REF-016 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-024, TC-REF-025 | Draft |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -2603,7 +2649,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4780,10 +4826,27 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A45-001:Applies to:TC-REP-005' from 'TR-A45-001' to 'TC-REP-005';
         dependency 'TR-A45-001:Requirement:REQ-REP-005' from 'TR-A45-001' to 'REQ-REP-005';
+        requirement def <'TR-A48-001'> TrA48001 {
+            doc /* The differences allowed for each port shall be written in `tests/helpers/omg_patterns.toml` from `docs/deviations.md`, not taken from a run of the tool; the check shall be shown to fail when any one of them is left out, and to report a change of kind, attribute, owner, typing target, order of the ends of a connection, a removed member, an added member and a conjugated port, and to report none when only the names or the order of two members change. */
+            attribute '@Title' = "A-48 the graph comparison can fail and has independent expectations";
+            attribute 'Applies to' = "TC-REF-023, TC-REF-024, TC-REF-025";
+            attribute 'Requirement' = "REQ-REF-015";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison whose expected differences come from its own output, or one that cannot fail, passes whatever the models say.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A48-001:Applies to:TC-REF-023' from 'TR-A48-001' to 'TC-REF-023';
+        dependency 'TR-A48-001:Applies to:TC-REF-024' from 'TR-A48-001' to 'TC-REF-024';
+        dependency 'TR-A48-001:Applies to:TC-REF-025' from 'TR-A48-001' to 'TC-REF-025';
+        dependency 'TR-A48-001:Requirement:REQ-REF-015' from 'TR-A48-001' to 'REQ-REF-015';
     }
     // file: test-spec.md
     package test_spec {
@@ -8359,6 +8422,36 @@ package Spec_snakeoil {
             attribute 'c4' = "3";
             attribute 'c5' = "the layout of a text and `[1]` against `[1..1]` or `[*]` against `[0..*]` inside an unnamed action; unnamed members in another order";
             attribute 'c6' = "no difference";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-023'> TcRef023 {
+            // style: row
+            attribute 'c1' = "TC-REF-023";
+            attribute 'c2' = "REQ-REF-015";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "each port, its fetched original and the edits of `tests/helpers/omg_patterns.toml` (skipped if not fetched); and each port with one edit left out";
+            attribute 'c6' = "no difference outside the edits, every edit matched its count; not equal with an edit left out";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-024'> TcRef024 {
+            // style: row
+            attribute 'c1' = "TC-REF-024";
+            attribute 'c2' = "REQ-REF-016";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "a model and eight copies, each with one change of kind, attribute, owner, typing target, order of the ends of a connection, a removed member, an added member, a conjugated port";
+            attribute 'c6' = "a difference for each copy";
+            attribute 'c7' = "exact (stage 3)";
+        }
+        verification def <'TC-REF-025'> TcRef025 {
+            // style: row
+            attribute 'c1' = "TC-REF-025";
+            attribute 'c2' = "REQ-REF-016";
+            attribute 'c3' = "large";
+            attribute 'c4' = "3";
+            attribute 'c5' = "a model, a copy with every name changed and a copy with two definitions swapped";
+            attribute 'c6' = "no difference; the changed names are listed";
             attribute 'c7' = "exact (stage 3)";
         }
         verification def <'TC-SRD-114'> TcSrd114 {
@@ -14049,9 +14142,38 @@ package Spec_snakeoil {
             attribute 'Given' = "the text of an unnamed action wrapped, with asterisks or trailing blanks; `[1]` and `[1..1]` or `[*]` and `[0..*]` in a part of an unnamed action; unlike unnamed members in another order";
             attribute 'When' = "they are compared";
             attribute 'Then' = "no difference";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-012'; }
+        }
+        verification def <'TC-REF-023#scenario'> TcRef023Scenario {
+            attribute '@Title' = "Ports have the structure of their originals";
+            attribute 'Verifies' = "REQ-REF-015";
+            attribute 'Given' = "each of the nine ports with an original, the fetched original, and the edits of the listed deviations";
+            attribute 'When' = "the pilot resolves the original and the translation and their graphs are compared with the edits";
+            attribute 'Then' = "there is no difference outside the edits and each edit matched its number of places";
+            attribute 'And' = "with any one edit left out the result is not equal";
+            // derived
+            objective { verify requirement : 'REQ-REF-015'; }
+        }
+        verification def <'TC-REF-024#scenario'> TcRef024Scenario {
+            attribute '@Title' = "Planted changes of structure are reported";
+            attribute 'Verifies' = "REQ-REF-016";
+            attribute 'Given' = "a model and eight copies, each with one change: a kind, an attribute, an owner, a typing target, the order of the ends of a connection, a removed member, an added member, a conjugated port made plain";
+            attribute 'When' = "the pilot resolves them and the graphs are compared with the model";
+            attribute 'Then' = "a difference for each copy";
+            // derived
+            objective { verify requirement : 'REQ-REF-016'; }
+        }
+        verification def <'TC-REF-025#scenario'> TcRef025Scenario {
+            attribute '@Title' = "Names and order are no difference";
+            attribute 'Verifies' = "REQ-REF-016";
+            attribute 'Given' = "a model, a copy with every name changed, and a copy with two definitions in the other order";
+            attribute 'When' = "the pilot resolves them and the graphs are compared with the model";
+            attribute 'Then' = "no difference for either copy";
+            attribute 'And' = "the names that differ between matching elements are listed";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REF-016'; }
         }
     }
     // file: top-level-spec.md

@@ -112,6 +112,8 @@
 | REQ-REF-012 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
 | REQ-REF-013 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
 | REQ-REF-014 | CORE, SNAKE | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-015 | CORE, CORPUS | A-48: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-016 | CORE, CORPUS | A-48: shared by two subgoals (GL5); changed only by joint amendment |
 | REQ-CHK-012 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
 | IF-005 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
 | REQ-SRD-071 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |

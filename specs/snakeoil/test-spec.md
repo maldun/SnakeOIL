@@ -366,6 +366,9 @@
 | TC-REF-020 | REQ-REF-012 | large | 3 | `[0..*]` and `[*]`, `[1]` and `[1..1]`, the asterisk and the indent of a comment line | no difference | exact (stage 3) |
 | TC-REF-021 | REQ-REF-012 | large | 3 | unnamed actions with swapped types, swapped parameters, texts that collide in a short hash, a chain of repeated actions in another order | a difference each | exact (stage 3) |
 | TC-REF-022 | REQ-REF-012 | large | 3 | the layout of a text and `[1]` against `[1..1]` or `[*]` against `[0..*]` inside an unnamed action; unnamed members in another order | no difference | exact (stage 3) |
+| TC-REF-023 | REQ-REF-015 | large | 3 | each port, its fetched original and the edits of `tests/helpers/omg_patterns.toml` (skipped if not fetched); and each port with one edit left out | no difference outside the edits, every edit matched its count; not equal with an edit left out | exact (stage 3) |
+| TC-REF-024 | REQ-REF-016 | large | 3 | a model and eight copies, each with one change of kind, attribute, owner, typing target, order of the ends of a connection, a removed member, an added member, a conjugated port | a difference for each copy | exact (stage 3) |
+| TC-REF-025 | REQ-REF-016 | large | 3 | a model, a copy with every name changed and a copy with two definitions swapped | no difference; the changed names are listed | exact (stage 3) |
 | TC-SRD-114 | REQ-SRD-109 | unit | 1 | `@final` on a part, nested part, unit type, attribute definition, port definition, action, nested action, requirement definition, derivation definition and usage context; `@typing.private` and `@on_entry` on a part; counter cases: a part marked `abstract` and `private`, an attribute definition marked `public`, a usage context | for each of the twelve one error at the line of the decorator, naming class and decorator; no problem for the counter cases | exact (stage 1) |
 | TC-SRD-115 | REQ-SRD-110 | unit | 1 | `metaclass=type` on a part, unit type, attribute definition, port definition, requirement definition, derivation definition and usage context; and on an action | one error each at the line of the class, naming class and `metaclass`; for the action exactly one error too | exact (stage 1) |
 | TC-SRD-116 | REQ-SRD-111 | unit | 1 | a port method marked `@final` and `@port` | one error at the line of `@final` naming the method and `final` | exact (stage 1) |
@@ -3533,3 +3536,23 @@ package Snake {
 - Given: the text of an unnamed action wrapped, with asterisks or trailing blanks; `[1]` and `[1..1]` or `[*]` and `[0..*]` in a part of an unnamed action; unlike unnamed members in another order
 - When: they are compared
 - Then: no difference
+
+### TC-REF-023 – Ports have the structure of their originals
+- Verifies: REQ-REF-015
+- Given: each of the nine ports with an original, the fetched original, and the edits of the listed deviations
+- When: the pilot resolves the original and the translation and their graphs are compared with the edits
+- Then: there is no difference outside the edits and each edit matched its number of places
+- And: with any one edit left out the result is not equal
+
+### TC-REF-024 – Planted changes of structure are reported
+- Verifies: REQ-REF-016
+- Given: a model and eight copies, each with one change: a kind, an attribute, an owner, a typing target, the order of the ends of a connection, a removed member, an added member, a conjugated port made plain
+- When: the pilot resolves them and the graphs are compared with the model
+- Then: a difference for each copy
+
+### TC-REF-025 – Names and order are no difference
+- Verifies: REQ-REF-016
+- Given: a model, a copy with every name changed, and a copy with two definitions in the other order
+- When: the pilot resolves them and the graphs are compared with the model
+- Then: no difference for either copy
+- And: the names that differ between matching elements are listed
