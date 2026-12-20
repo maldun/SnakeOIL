@@ -13,6 +13,7 @@ from snakeoil.model import (
     ActionUsage,
     NestedAction,
     Perform,
+    StateMachineDef,
 )
 from snakeoil.support.names import lower_camel, quote
 from snakeoil.writer.packages import doc_block
@@ -97,3 +98,8 @@ def perform_lines(perform: Perform, pad: str) -> list[str]:
 def interface_perform_line(perform: tuple[str, str], pad: str) -> str:
     usage = quote(action_usage_name(perform[0]))
     return f"{pad}perform {usage}.{quote(lower_camel(perform[1]))};"
+
+
+def subject_name(machine: StateMachineDef) -> str:
+    """The reference to the subject: the camel-cased class name, `snakeGame` (A-16)."""
+    return action_usage_name(machine.subject)

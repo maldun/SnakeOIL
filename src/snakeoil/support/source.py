@@ -71,3 +71,8 @@ def doc_lines(text: str | None) -> list[str]:
     if text is None or not text.strip():
         return []
     return inspect.cleandoc(text).splitlines()
+
+
+def has_machine_base(node: ast.ClassDef) -> bool:
+    """True for a class that derives from `StateMachine`."""
+    return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)

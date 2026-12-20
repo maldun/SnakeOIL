@@ -39,10 +39,6 @@ class Host(Protocol):
     ) -> None: ...
 
 
-def has_machine_base(node: ast.ClassDef) -> bool:
-    return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)
-
-
 def _only_base(node: ast.ClassDef, base: str, keywords: bool = False) -> bool:
     """One base `base`; with `keywords` a class keyword is not looked at."""
     return (

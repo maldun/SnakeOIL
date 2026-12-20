@@ -6,10 +6,11 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 
 import ast
 import math
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
@@ -25,6 +26,7 @@ from snakeoil.model import (
     PortDefinition,
     PortUsage,
     SignaturePort,
+    StateMachineDef,
     StructureModel,
     UnitType,
 )
@@ -35,11 +37,11 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
-from snakeoil.reader.states import StateReader, has_machine_base
 from snakeoil.support.numbers import MAX_INTEGER, PILOT_INTEGERS, outside_pilot_range
 from snakeoil.support.source import (
     decorator_text,
     doc_lines,
+    has_machine_base,
     keyword_note,
     module_name,
     source_name,
@@ -107,11 +109,24 @@ def _literal(node: ast.expr | None) -> tuple[bool, int | float | str | bool | No
     return False, None
 
 
+class MachineReader(Protocol):
+    """What the structure reader needs of the state reader (N-2.3): one class to one machine."""
+
+    def machine(self, node: ast.ClassDef) -> StateMachineDef | None: ...
+
+
+MachineFactory = Callable[["_Reader", dict[str, PartDef]], MachineReader]
+"""Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
+
+
 class _Reader:
     """Reads one model file; problems go to the diagnostics."""
 
-    def __init__(self, file: str, diagnostics: Diagnostics) -> None:
+    def __init__(
+        self, file: str, diagnostics: Diagnostics, machines: MachineFactory
+    ) -> None:
         self.file = file
+        self.machines = machines
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
@@ -278,7 +293,7 @@ class _Reader:
 
     def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
         """Read the state machines after the parts: their guards read the subject's features."""
-        reader = StateReader(self, {p.name: p for p in model.parts})
+        reader = self.machines(self, {p.name: p for p in model.parts})
         for node in nodes:
             machine = reader.machine(node)
             if machine is not None:
@@ -1147,7 +1162,9 @@ def _is_docstring(statement: ast.stmt) -> bool:
     )
 
 
-def read_source(source: str, file: str, diagnostics: Diagnostics) -> StructureModel:
+def read_source(
+    source: str, file: str, diagnostics: Diagnostics, *, machines: MachineFactory
+) -> StructureModel:
     """Read model source text into a structure model.
 
     A source that is not valid Python gives an error at the first syntax error
@@ -1161,9 +1178,13 @@ def read_source(source: str, file: str, diagnostics: Diagnostics) -> StructureMo
         )
         diagnostics.report(problem)
         return StructureModel(module=module_name(file))
-    return _Reader(file, diagnostics).read(tree)
+    return _Reader(file, diagnostics, machines).read(tree)
 
 
-def read_model(path: Path, diagnostics: Diagnostics) -> StructureModel:
+def read_model(
+    path: Path, diagnostics: Diagnostics, *, machines: MachineFactory
+) -> StructureModel:
     """Read a model file into a structure model."""
-    return read_source(path.read_text(encoding="utf-8-sig"), str(path), diagnostics)
+    return read_source(
+        path.read_text(encoding="utf-8-sig"), str(path), diagnostics, machines=machines
+    )

@@ -15,15 +15,10 @@ from snakeoil.model import (
 )
 from snakeoil.support.names import quote
 from snakeoil.support.rendering import render
-from snakeoil.writer.actions import action_usage_name
+from snakeoil.writer.actions import action_usage_name, subject_name
 from snakeoil.writer.packages import doc_block
 
 INDENT = "    "
-
-
-def subject_name(machine: StateMachineDef) -> str:
-    """The reference to the subject: the camel-cased class name, `snakeGame` (A-16)."""
-    return action_usage_name(machine.subject)
 
 
 def _name(name: str) -> str:

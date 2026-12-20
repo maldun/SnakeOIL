@@ -9,6 +9,8 @@ Names that the SysML text cannot hold unquoted are quoted (REQ-SWR-013);
 names that become equal are an error (REQ-SWR-015).
 """
 
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Protocol
 
 from snakeoil.diagnostics import Diagnostics, Problem
@@ -42,6 +44,7 @@ from snakeoil.writer.actions import (
     action_usage_name,
     interface_perform_line,
     perform_lines,
+    subject_name,
 )
 from snakeoil.writer.derivations import (
     IMPORT_LINE,
@@ -63,8 +66,6 @@ from snakeoil.writer.packages import (
     name_of,
     visibility_prefix,
 )
-from snakeoil.writer.requirements import requirement_blocks
-from snakeoil.writer.states import state_machine_block, subject_name
 
 SCALAR_TYPES = {"int": "Integer", "float": "Real", "bool": "Boolean", "str": "String"}
 INDENT = "    "
@@ -512,8 +513,16 @@ def _place(element: _Lined, *blocks: list[str]) -> list[Placed]:
     return [(element.line, element, block) for block in blocks]
 
 
+@dataclass(frozen=True)
+class Fragments:
+    """The writers of N-3.2 and N-3.3 that the document writer places; N-3 wires them in."""
+
+    requirement_blocks: Callable[[RequirementModel, Diagnostics, str], list[list[str]]]
+    state_machine_block: Callable[[StateMachineDef], list[str]]
+
+
 def placed_definitions(
-    model: StructureModel, diagnostics: Diagnostics, file: str
+    model: StructureModel, fragments: Fragments, diagnostics: Diagnostics, file: str
 ) -> list[Placed]:
     """The blocks of the structure and behavior elements, not yet in order."""
     placed: list[Placed] = []
@@ -535,12 +544,13 @@ def placed_definitions(
         placed += _place(part, *generated, part_definition(part))
     for machine in model.state_machines:
         check_reserved_machine(machine, diagnostics, file)
-        placed += _place(machine, state_machine_block(machine))
+        placed += _place(machine, fragments.state_machine_block(machine))
     return placed
 
 
 def placed_others(
     model: StructureModel,
+    fragments: Fragments,
     requirements: RequirementModel | None,
     diagnostics: Diagnostics,
     file: str,
@@ -556,7 +566,7 @@ def placed_others(
     for context in model.contexts:
         placed += _place(context, *context_blocks(context, diagnostics, file))
     if requirements is not None:
-        written = requirement_blocks(requirements, diagnostics, file)
+        written = fragments.requirement_blocks(requirements, diagnostics, file)
         for requirement, block in zip(requirements.requirements, written, strict=True):
             placed += _place(requirement, block)
     for alias in model.aliases:
@@ -588,6 +598,8 @@ def write_structure(
     diagnostics: Diagnostics,
     requirements: RequirementModel | None = None,
     file: str | None = None,
+    *,
+    fragments: Fragments,
 ) -> str:
     """Write the model as SysML v2 text (requirements are written after the parts).
 
@@ -597,8 +609,8 @@ def write_structure(
     file = file or f"{model.module}.pyio"
     _Collisions(model, diagnostics, file).find()
     report_hidden(model, _SPELLING, diagnostics, file)
-    placed = placed_definitions(model, diagnostics, file)
-    placed += placed_others(model, requirements, diagnostics, file)
+    placed = placed_definitions(model, fragments, diagnostics, file)
+    placed += placed_others(model, fragments, requirements, diagnostics, file)
     blocks = in_file_order(placed)
     package = quote(upper_camel(model.module))
     lines = [f"package {package} {{", *doc_block(model.doc, INDENT)]
