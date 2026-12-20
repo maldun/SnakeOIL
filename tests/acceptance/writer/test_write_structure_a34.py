@@ -154,6 +154,7 @@ def test_tc_swr_084_a_parameter_may_not_hide_the_port_it_is_bound_to() -> None:
 
     Example: `perform(a.B, mp=mp.m)`.
     """
+    # Given: a part with a port `mp` and a perform that binds the parameter `mp` to it
     body = (
         "class Msg(Attribute): ...\n\n\n"
         "class MPort(PortDef):\n    m: Port[Out, Msg]\n\n\n"
@@ -161,6 +162,8 @@ def test_tc_swr_084_a_parameter_may_not_hide_the_port_it_is_bound_to() -> None:
         "a = A()\n\n\n"
         "class Room(Part):\n    mp: MPort\n    perform(a.B, mp=mp.m)  # noqa: F821\n"
     )
+
+    # When: it is written / Then: one error names the member
     one_error(body, "mp")
 
 

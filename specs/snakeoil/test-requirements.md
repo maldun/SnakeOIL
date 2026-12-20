@@ -7,8 +7,8 @@
 | 2 | Pilot transcripts | – | TR-CHK-001, TR-CHK-002 |
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
-| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001 |
+| 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -873,7 +873,7 @@
 - Status: Draft
 
 ### TR-A34-001 – A-34 one error per hidden name
-- Applies to: TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085
+- Applies to: TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086
 - Requirement: REQ-SWR-066
 - Group: Known answers
 - Kind: unit
@@ -884,12 +884,56 @@
 - Status: Draft
 
 ### TR-A34-002 – A-34 real pilot, no shared folder
-- Applies to: TC-REF-017, TC-REF-018
+- Applies to: TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020
 - Requirement: REQ-REF-012
 - Group: Isolation
 - Kind: setup
 - Text: The checks of A-34 shall resolve their files with the pinned pilot in the development container and write only into a temporary folder.
 - Rationale: A recorded transcript would not notice a change of the comparison.
 - Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Draft
+
+### TR-A35-001 – A-35 the library features come from the pinned pilot
+- Applies to: TC-SWR-087
+- Requirement: REQ-SWR-067
+- Group: Known answers
+- Kind: unit
+- Text: The check shall use names written out in the test, a library feature and names the pilot resolves to the package, and require an error for the first and none for the second.
+- Rationale: A table of library names that is too short misses a name; one that is too long rejects a harmless name.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A36-001 – A-36 each place has its own names, apart from the table
+- Applies to: TC-SWR-088, TC-SWR-089
+- Requirement: REQ-SWR-067
+- Group: Known answers
+- Kind: unit
+- Text: The check shall use names written out in the test, one that means a library feature and one that means the model in each place, and require an error for the first and none for the second.
+- Rationale: A check that takes its names from the table cannot find a wrong or a missing name (verification of A-35, M-4).
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A36-002 – A-36 the table equals the pilot
+- Applies to: TC-SWR-090
+- Requirement: REQ-SWR-067
+- Group: Isolation
+- Kind: setup
+- Text: The check shall probe every feature name of the kernel and systems libraries of the pinned pilot release in every place, in the development container and a temporary folder, and require the sets of the module to equal the names the pilot reads as a library feature.
+- Rationale: A table that is too short misses a name and one that is too long rejects a harmless name; the probe is the independent reference.
+- Credibility aspect: reference accuracy
+- Verified by: inspection
+- Status: Draft
+
+### TR-A36-003 – A-36 unnamed elements are told apart
+- Applies to: TC-REF-021, TC-REF-022
+- Requirement: REQ-REF-012
+- Group: Isolation
+- Kind: setup
+- Text: The check shall compare pairs of files with the pinned pilot in the development container, one pair for each kind of unnamed element that differs and for each form that means the same, and require a difference for the first and none for the second.
+- Rationale: The comparison named unnamed elements by a content hash without their references, parameter order or place (verification of A-35, M-1, M-2).
+- Credibility aspect: reference accuracy
 - Verified by: inspection
 - Status: Draft
