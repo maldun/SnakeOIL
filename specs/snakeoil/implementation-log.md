@@ -726,5 +726,5 @@ Approved by: maldun, 2026-11-2
 - Change (goal and requirement files, no protected file, staged): `staging/a42/freeze.py`, run by `staging/a42/install-a42.sh`. In four slices, each can be run alone: `syn` (REQ-SYN-030 to 042, 13), `ref` (REQ-REF-010 to 014, REQ-CHK-012, IF-005, 7), `srd` (REQ-SRD-071 to 107 and 126, 38), `nodes` (REQ-LIB-030, 031, 032, 034, REQ-RDR-015, 016, REQ-SWR-035, 036, 8). Each requirement gets the line `- Frozen: G-MVP` (before `Verified by`), the Frozen table gets one row each (reason: shared by two subgoals, changed only by joint amendment), the model mirror is regenerated. Status lines and texts are unchanged.
 - Dry run in a copy: GL5 132 -> 106 (syn) -> 92 (ref) -> 0 (all); `spec-form` no errors; `trace_check` 0 errors; mirror in sync; second run changes nothing. GL1, GL4, GL10, GL11 stay (GL1: G-MVP and G-SNAKE are both open; GL4: G-MVP.CORPUS has not agreed to the split).
 - What freezing means: a change of one of the 66 needs a joint amendment of the subgoals that share it.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
