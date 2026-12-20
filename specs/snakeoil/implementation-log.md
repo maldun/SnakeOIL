@@ -823,5 +823,5 @@ Approved by: maldun, 2026-11-2
   1. **(recommended) The batch was your deliberate approval** of the 315 items as they stood in `22ce812`; this entry is its record, `review-log.md` stays as it is (its rows are written by `req_review.py` with a fingerprint of each item; I do not write them by hand).
   2. The batch stands, and in addition a sample is re-reviewed in groups of at most 10 with `req_review.py` (say how many per node); findings go to Phase 2 as amendments.
   If you sign without a remark, 1 is taken.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
