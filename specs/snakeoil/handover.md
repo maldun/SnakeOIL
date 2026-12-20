@@ -40,7 +40,7 @@
 3. (done) Heading states of A-29 to A-40 are `approved` in `implementation-log.md`; `spec-form` has no errors (only the 12 status-line warnings of old `staging/aNN/test-requirements-aNN.md` files).
 4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
 5. (done) A-38 (`04ef6e5`), A-39 (`d66ffe1`) and A-40 (`ec6d6ea`) are installed, committed and signed (`84b445e`). `node-borders` is a stage-1 step now; it needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
-6. Decide: the table `writer/library_features.py` is generated and compared with the pilot only by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
+6. (decided 2026-12-20) The generated table `writer/library_features.py` stays compared with the pilot by the large check TC-SWR-090 (about 6 minutes) only; the writer does not ask the pilot at run time. Revisit if the table drifts after a pilot update.
 7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
 8. The verdict of `verification-report-a36.md` is signed; the goal tables (`goals/*/goal.md`) do not record the Verify phase yet.
 9. Run the renderer prompt in the requirement-mode project, if you want the tree drawn in Emacs.
