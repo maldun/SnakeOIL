@@ -1,0 +1,10 @@
+### TR-A52-001 – A-52 the supply chain checks have outside expectations and can fail
+- Applies to: TC-ENV-009, TC-ENV-010, TC-CHK-013, TC-CHK-014, TC-REP-006
+- Requirement: REQ-ENV-009
+- Group: Known answers
+- Kind: unit
+- Text: The hashes and the digest shall come from outside the code under test (the file hashes of each package from PyPI, the hashes of the downloads from a download of the pinned release, the digest from the registry), not from a run of the check; each check shall be shown to fail on a planted change: a lock entry without a hash, a base image named by its tag, a downloaded archive with other content, a bill that does not match its sources.
+- Rationale: A hash taken from the file that it is meant to protect protects nothing, and a check that cannot fail passes whatever the files say.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

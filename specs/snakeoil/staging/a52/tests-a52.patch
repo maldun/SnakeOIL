@@ -1,0 +1,51 @@
+diff -ruN a/tests/acceptance/devenv/test_container_files.py b/tests/acceptance/devenv/test_container_files.py
+--- a/tests/acceptance/devenv/test_container_files.py	2026-12-21 00:16:10.248147791 +0100
++++ b/tests/acceptance/devenv/test_container_files.py	2026-12-21 00:16:10.240351261 +0100
+@@ -30,18 +30,20 @@
+ 
+ @pytest.mark.req("REQ-ENV-002")
+ def test_tc_env_002_lock_file_pins_every_tool() -> None:
+-    """TC-ENV-002: every lock line is name==version; the tools are listed.
++    """TC-ENV-002: every requirement line is name==version; the tools are listed.
+ 
+-    Example: `pytest==9.2.0`.
++    Example: `pytest==9.2.0` (since A-52 followed by its `--hash` lines).
+     """
+     # Given the lock file and the container recipe
+     lock = (ROOT / "requirements-dev.lock").read_text().splitlines()
+     lines = [x for x in lock if x.strip() and not x.startswith("#")]
++    # And the hash lines that A-52 adds below each requirement are not requirements
++    lines = [x for x in lines if not x.lstrip().startswith("--hash=")]
+ 
+     # When both are read
+-    # Then every line is name==version
++    # Then every line is name==version (a trailing backslash continues it)
+     assert lines
+-    assert all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][^\s]*", x) for x in lines)
++    assert all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][^\s]*( \\)?", x) for x in lines)
+     # And pytest, ruff and mypy are listed
+     names = {x.split("==")[0].lower() for x in lines}
+     assert {"pytest", "ruff", "mypy"} <= names
+diff -ruN a/tests/acceptance/devenv/test_reproducibility_a23.py b/tests/acceptance/devenv/test_reproducibility_a23.py
+--- a/tests/acceptance/devenv/test_reproducibility_a23.py	2026-12-21 00:16:10.249401769 +0100
++++ b/tests/acceptance/devenv/test_reproducibility_a23.py	2026-12-21 00:16:10.221840406 +0100
+@@ -37,14 +37,16 @@
+ def test_tc_rep_004_the_container_recipe() -> None:
+     """TC-REP-004: Python 3.12, Java 21 JDK and the pinned tools.
+ 
+-    Example: every lock line is `name==version`.
++    Example: every requirement line is `name==version` (hash lines since A-52).
+     """
+     # Given the recipe and the lock / When they are read
+     recipe = (ROOT / "containers" / "Containerfile").read_text()
+     lock = [
+-        line.strip()
++        line.strip().removesuffix(" \\")
+         for line in (ROOT / "requirements-dev.lock").read_text().splitlines()
+-        if line.strip() and not line.startswith("#")
++        if line.strip()
++        and not line.startswith("#")
++        and not line.lstrip().startswith("--hash=")
+     ]
+ 
+     # Then the recipe names both and installs from the lock
