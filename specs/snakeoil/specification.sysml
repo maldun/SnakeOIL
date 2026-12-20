@@ -4802,7 +4802,7 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Test specification: SnakeOIL slice 1 (N-5 reference-check, N-6 dev-environment)
         //|
-        //| **Status:** Approved   Slice 1 of G-MVP.CORE. Later slices extend this file.
+        //| **Status:** Draft   Slice 1 of G-MVP.CORE. Later slices extend this file.
         //|
         //| ## Test cases
         //| | Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |
