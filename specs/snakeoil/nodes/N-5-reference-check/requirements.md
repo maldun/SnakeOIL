@@ -26,8 +26,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-002 – Verdict
 - Level: high   Subject: ReferenceCheck
@@ -40,8 +40,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-003 – Pilot messages
 - Level: high   Subject: ReferenceCheck
@@ -54,8 +54,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-004 – Exit code
 - Level: high   Subject: ReferenceCheck
@@ -68,8 +68,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-005 – Missing file
 - Level: high   Subject: ReferenceCheck
@@ -82,8 +82,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-006 – Download
 - Level: high   Subject: ReferenceCheck
@@ -96,8 +96,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-007 – Pinned release
 - Level: high   Subject: ReferenceCheck
@@ -110,8 +110,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-008 – No network
 - Level: high   Subject: ReferenceCheck
@@ -124,8 +124,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-009 – Corpus verdicts
 - Level: high   Subject: ReferenceCheck
@@ -138,8 +138,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-010 – Corpus summary
 - Level: high   Subject: ReferenceCheck
@@ -152,8 +152,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-CHK-011 – Pinned pilot release
 - Level: high   Subject: ReferenceCheck
@@ -166,8 +166,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 
 ## Assumptions
@@ -175,7 +175,8 @@
 ### ASM-003 – Pilot release available
 - Text: The pinned pilot release stays downloadable from its GitHub release page.
 - Rationale: Round 03 used release 2026-09.1; if it vanishes the pin must change (DEP-5).
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ## Traceability
 | Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |

@@ -28,8 +28,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-002 – Attribute annotation
 - Level: high   Subject: LanguageLib
@@ -41,8 +41,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-003 – Port declaration
 - Level: high   Subject: LanguageLib
@@ -54,8 +54,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-004 – Direction markers
 - Level: high   Subject: LanguageLib
@@ -67,8 +67,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-005 – Signature port decorator
 - Level: high   Subject: LanguageLib
@@ -80,8 +80,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-006 – Standard library only
 - Level: high   Subject: LanguageLib
@@ -93,8 +93,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-007 – Library type check
 - Level: high   Subject: LanguageLib
@@ -106,8 +106,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-008 – Model type check
 - Level: high   Subject: LanguageLib
@@ -119,8 +119,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-009 – Requirement decorator
 - Level: high   Subject: LanguageLib
@@ -132,8 +132,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-010 – Implication function
 - Level: high   Subject: LanguageLib
@@ -145,8 +145,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-011 – Always function
 - Level: high   Subject: LanguageLib
@@ -158,8 +158,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-012 – Requirements example type check
 - Level: high   Subject: LanguageLib
@@ -171,8 +171,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-012
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-013 – Attribute base class
 - Level: high   Subject: LanguageLib
@@ -184,8 +184,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-013
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-014 – Port definition base class
 - Level: high   Subject: LanguageLib
@@ -197,8 +197,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-014
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-015 – Conjugate marker
 - Level: high   Subject: LanguageLib
@@ -210,8 +210,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-015
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-016 – Connect function
 - Level: high   Subject: LanguageLib
@@ -223,8 +223,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-016
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-017 – Port model type check
 - Level: high   Subject: LanguageLib
@@ -236,8 +236,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-017
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-018 – Action base class
 - Level: high   Subject: LanguageLib
@@ -249,8 +249,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-018
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-019 – Parameter annotation
 - Level: high   Subject: LanguageLib
@@ -262,8 +262,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-019
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-020 – Flow and perform functions
 - Level: high   Subject: LanguageLib
@@ -275,8 +275,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-020
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-021 – Action model type check
 - Level: high   Subject: LanguageLib
@@ -288,8 +288,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-021
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-022 – State machine base classes
 - Level: high   Subject: LanguageLib
@@ -340,8 +340,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-025
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-026 – Abstract decorator
 - Level: high   Subject: LanguageLib
@@ -353,8 +353,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-026
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-027 – Subsets and redefines markers
 - Level: high   Subject: LanguageLib
@@ -366,8 +366,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-027
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-028 – Structure forms pass the strict type check
 - Level: high   Subject: LanguageLib
@@ -379,8 +379,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-028
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-029 – Corpus structure examples pass the checks
 - Level: high   Subject: LanguageLib
@@ -392,8 +392,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-029
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-030 – Library modules
 - Level: high   Subject: LanguageLib
@@ -405,8 +405,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-030
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-031 – Visibility decorators
 - Level: high   Subject: LanguageLib
@@ -418,8 +418,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-031
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-032 – Comment, doc and public_import
 - Level: high   Subject: LanguageLib
@@ -431,8 +431,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-032
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-033 – Corpus package example passes the checks
 - Level: high   Subject: LanguageLib
@@ -444,8 +444,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-033
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-034 – Derivation vocabulary
 - Level: high   Subject: LanguageLib
@@ -457,8 +457,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-034
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-LIB-035 – Corpus derivation example passes the checks
 - Level: high   Subject: LanguageLib
@@ -470,8 +470,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-035
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

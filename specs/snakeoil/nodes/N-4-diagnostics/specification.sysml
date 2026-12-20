@@ -43,8 +43,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-001:Parent:REQ-DGN-001' from 'REQ-DIA-001' to 'REQ-DGN-001';
         dependency 'REQ-DIA-001:Verified by:TC-DIA-001' from 'REQ-DIA-001' to 'TC-DIA-001';
@@ -61,8 +61,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-002:Parent:REQ-DGN-005' from 'REQ-DIA-002' to 'REQ-DGN-005';
         dependency 'REQ-DIA-002:Verified by:TC-DIA-002' from 'REQ-DIA-002' to 'TC-DIA-002';
@@ -79,8 +79,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-003:Parent:REQ-DGN-001' from 'REQ-DIA-003' to 'REQ-DGN-001';
         dependency 'REQ-DIA-003:Verified by:TC-DIA-003' from 'REQ-DIA-003' to 'TC-DIA-003';
@@ -97,8 +97,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-004:Parent:REQ-REP-001' from 'REQ-DIA-004' to 'REQ-REP-001';
         dependency 'REQ-DIA-004:Verified by:TC-DIA-004' from 'REQ-DIA-004' to 'TC-DIA-004';
@@ -115,8 +115,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-005:Parent:REQ-DGN-005' from 'REQ-DIA-005' to 'REQ-DGN-005';
         dependency 'REQ-DIA-005:Verified by:TC-DIA-005' from 'REQ-DIA-005' to 'TC-DIA-005';
@@ -133,8 +133,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DIA-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-006:Parent:REQ-DGN-004' from 'REQ-DIA-006' to 'REQ-DGN-004';
         dependency 'REQ-DIA-006:Verified by:TC-DIA-006' from 'REQ-DIA-006' to 'TC-DIA-006';
@@ -152,8 +152,8 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Provisional' = "VAL-003 – further inherited names that clash in later models";
             attribute 'Verified by' = "TC-DIA-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-DIA-007:Parent:REQ-DGN-004' from 'REQ-DIA-007' to 'REQ-DGN-004';
         dependency 'REQ-DIA-007:Verified by:TC-DIA-007' from 'REQ-DIA-007' to 'TC-DIA-007';

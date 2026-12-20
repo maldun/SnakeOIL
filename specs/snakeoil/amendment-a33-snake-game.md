@@ -32,5 +32,5 @@ The translation warns that each prose is not verified. Whether an agent can buil
 from this model without questions (FR-9) is not shown by this amendment; the next step is to
 ask a fresh agent which decisions it would have to guess.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

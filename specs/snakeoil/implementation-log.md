@@ -614,8 +614,8 @@ Approved by: maldun, 2026-11-2
 - Trial on a clone: the ten translations equal their references without any change to either; planted changes reported; nine OMG ports equal their originals after the rewrites (D-4, D-7, D-11, D-13, D-15, D-16).
 - The checks sit in `tests/acceptance/reference/`, so the existing stage `accept-pilot` runs them; `stages.yaml` needs no step.
 - Staged in `staging/a31/`. No code change at the time of the proposal.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## A-31 implemented (2026-12-15)
 - `tools/model_compare.py`, `tools/Dump.java`; changelog. No change in `src/`. TC-REF-011 to 014 green with the real pilot.
@@ -625,8 +625,8 @@ Approved by: maldun, 2026-11-2
 - Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyio`; `snake.pyio` unchanged.
 - Staged in `staging/a33/` with the tried model in `trial/`. The trial translates, is accepted by the pilot, and passes strict mypy and ruff.
 - No code change.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## A-33 implemented (2026-12-15)
 - `examples/snake_game.pyio`, changelog. No change in `src/`. TC-REF-015, 016 green.
@@ -645,8 +645,8 @@ Approved by: maldun, 2026-11-2
 - H-1 and the first case of H-3 reproduced by this session. Text: `amendment-a34-hidden-names-and-comparison.md`.
 - Staged in `staging/a34/` with the tried change in `trial/`. Trial: 17 new cases pass, 1093 fast and 33 large acceptance checks pass.
 - No code change.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## A-34 implemented (2026-12-19)
 - Applied `staging/a34/trial/`: new `src/snakeoil/writer/hiding.py` (the rule of hidden names), `writer/structure.py` uses it, `tools/Dump.java` and `tools/model_compare.py` compare the canonical trees.
@@ -666,8 +666,8 @@ Approved by: maldun, 2026-11-2
 - Needs maldun: `bash specs/snakeoil/staging/a35/install-a35.sh` (protected `test-requirements.md`: TC-SWR-086, 087, TC-REF-019, 020 get their test requirements, new TR-A35-001; and Given/When/Then comments in TC-SWR-084 of the protected acceptance file, finding L-3). Until then `trace_check` has four errors.
 - Behaviour that changes: a model with a package definition `Real`, `Integer`, `Boolean`, `String` or `ISQ` beside a use of that type, a transition named like its subject type, an end named like its requirement, or a usage named `start`, `done`, `self`, ... used at the start of a satisfy path or a perform is an error now (the pilot rejected the first three, and the last took another meaning).
 - Evidence (own runs, not verification): 1129 fast checks pass; 3 large unit checks (2 of the comparison, 1 older) and all 10 stages of `stages.yaml` pass; ruff format, ruff check and strict mypy (`src`, `tools`) clean; all examples and ports translate; `model_sync` clean; `trace_check` only the four errors that wait for `install-a35.sh`. Not verified by a second session.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## Amendment A-36 (proposed 2026-12-20): the findings of `verification-report-a35.md`
 - Verdict proposal of the verifier: A-35 *verified with findings*. maldun decides.
@@ -681,5 +681,5 @@ Approved by: maldun, 2026-11-2
 - Needs maldun: `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`: TR-A36-001 to 003 for TC-SWR-088 to 090 and TC-REF-021, 022; TR-A35-001 no longer says the check takes its names from the table). Dry run in a copy of the repository: both scripts run twice, then `trace_check` has 0 errors and `model_sync` is clean. Until then `trace_check` has nine errors.
 - Behaviour that changes: a `perform` or a `ref`, an interface, a port of a binding, a type or a requirement subject named like a library feature in that place is an error (the pilot rejected or misread them); `result`, `constraints`, `actors`, `that` and 15 other names are no longer an error for a `perform`. A package definition `ScalarValues` with a scalar type, `RequirementDerivation`, `derivation`, `original` or `derive` with a derivation, an alias named `Real`, or `ISQ` beside an alias or public import of an ISQ type is an error.
 - Evidence (own runs, not verification): 1190 fast checks pass; large: the probe check (TC-SWR-090), the two comparison files and `tests/acceptance/reference` pass (38 in 10 min); the 14 examples and 10 OMG ports give the same output as at `cfad8e3` (byte for byte, no new error); ruff format, ruff check and strict mypy (`src`, `tools`) clean; `model_sync` clean; `test_doc_check` no error in the new tests (14 older). Not verified by a second session.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

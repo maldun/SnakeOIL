@@ -22,8 +22,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-002 – Problem kinds
 - Level: high   Subject: Diagnostics
@@ -35,8 +35,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-003 – Message format
 - Level: high   Subject: Diagnostics
@@ -48,8 +48,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-004 – Reporting order
 - Level: high   Subject: Diagnostics
@@ -61,8 +61,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-005 – Error flag
 - Level: high   Subject: Diagnostics
@@ -74,8 +74,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-006 – Reserved name warning
 - Level: high   Subject: Diagnostics
@@ -87,8 +87,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DIA-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-DIA-007 – Reserved name list
 - Level: high   Subject: Diagnostics
@@ -101,8 +101,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Provisional: VAL-003 – further inherited names that clash in later models
 - Verified by: TC-DIA-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### IF-004 – Problem record interface
 - Level: high   Subject: Diagnostics

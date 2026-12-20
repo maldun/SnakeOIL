@@ -23,8 +23,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-002 – Subject
 - Level: low   Subject: RequirementWriter
@@ -36,8 +36,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-003 – Constraint block
 - Level: low   Subject: RequirementWriter
@@ -49,8 +49,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-004 – Always marker
 - Level: low   Subject: RequirementWriter
@@ -62,8 +62,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-005 – Position and layout
 - Level: low   Subject: RequirementWriter
@@ -75,8 +75,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-005
-- Status: Draft
-- History: –; A-30 proposed 2026-12-15
+- Status: Approved
+- History: –; A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-006 – Comparison and logic
 - Level: low   Subject: RequirementWriter
@@ -88,8 +88,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-007 – Arithmetic and negation
 - Level: low   Subject: RequirementWriter
@@ -101,8 +101,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-008 – Literals
 - Level: low   Subject: RequirementWriter
@@ -114,8 +114,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-009 – Implication
 - Level: low   Subject: RequirementWriter
@@ -127,8 +127,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-010 – Parentheses
 - Level: low   Subject: RequirementWriter
@@ -140,8 +140,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-010
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-011 – Attribute paths
 - Level: low   Subject: RequirementWriter
@@ -153,8 +153,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-011
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-012 – Prose as documentation
 - Level: low   Subject: RequirementWriter
@@ -166,8 +166,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-012
-- Status: Draft
-- History: A-05, 2026-11-19: rationale and check changed; line handling moved to REQ-RQW-014, the comment end to REQ-RQW-015
+- Status: Approved
+- History: A-05, 2026-11-19: rationale and check changed; line handling moved to REQ-RQW-014, the comment end to REQ-RQW-015; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-013 – Prose warning
 - Level: low   Subject: RequirementWriter
@@ -179,8 +179,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-013
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-014 – Prose lines
 - Level: low   Subject: RequirementWriter
@@ -192,8 +192,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-014
-- Status: Draft
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+- Status: Approved
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RQW-015 – Comment marks in prose
 - Level: low   Subject: RequirementWriter
@@ -205,8 +205,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-015
-- Status: Draft
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19
+- Status: Approved
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

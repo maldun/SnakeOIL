@@ -47,8 +47,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-001:Parent:REQ-REF-001' from 'REQ-CHK-001' to 'REQ-REF-001';
         dependency 'REQ-CHK-001:Verified by:TC-CHK-001' from 'REQ-CHK-001' to 'TC-CHK-001';
@@ -66,8 +66,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-002:Parent:REQ-REF-001' from 'REQ-CHK-002' to 'REQ-REF-001';
         dependency 'REQ-CHK-002:Verified by:TC-CHK-002' from 'REQ-CHK-002' to 'TC-CHK-002';
@@ -85,8 +85,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-003:Parent:REQ-REF-001' from 'REQ-CHK-003' to 'REQ-REF-001';
         dependency 'REQ-CHK-003:Verified by:TC-CHK-003' from 'REQ-CHK-003' to 'TC-CHK-003';
@@ -104,8 +104,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-004:Parent:REQ-REF-001' from 'REQ-CHK-004' to 'REQ-REF-001';
         dependency 'REQ-CHK-004:Verified by:TC-CHK-004' from 'REQ-CHK-004' to 'TC-CHK-004';
@@ -123,8 +123,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-005:Parent:REQ-REF-001' from 'REQ-CHK-005' to 'REQ-REF-001';
         dependency 'REQ-CHK-005:Verified by:TC-CHK-005' from 'REQ-CHK-005' to 'TC-CHK-005';
@@ -142,8 +142,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-006:Parent:REQ-REF-002' from 'REQ-CHK-006' to 'REQ-REF-002';
         dependency 'REQ-CHK-006:Verified by:TC-CHK-006' from 'REQ-CHK-006' to 'TC-CHK-006';
@@ -161,8 +161,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-007:Parent:REQ-REF-002' from 'REQ-CHK-007' to 'REQ-REF-002';
         dependency 'REQ-CHK-007:Verified by:TC-CHK-007' from 'REQ-CHK-007' to 'TC-CHK-007';
@@ -180,8 +180,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-008";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-008:Parent:REQ-REF-002' from 'REQ-CHK-008' to 'REQ-REF-002';
         dependency 'REQ-CHK-008:Verified by:TC-CHK-008' from 'REQ-CHK-008' to 'TC-CHK-008';
@@ -199,8 +199,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-009:Parent:REQ-REF-003' from 'REQ-CHK-009' to 'REQ-REF-003';
         dependency 'REQ-CHK-009:Verified by:TC-CHK-009' from 'REQ-CHK-009' to 'TC-CHK-009';
@@ -218,8 +218,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-010:Parent:REQ-REF-003' from 'REQ-CHK-010' to 'REQ-REF-003';
         dependency 'REQ-CHK-010:Verified by:TC-CHK-010' from 'REQ-CHK-010' to 'TC-CHK-010';
@@ -237,8 +237,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
             // blank-after: 2
         }
         dependency 'REQ-CHK-011:Parent:REQ-REF-001' from 'REQ-CHK-011' to 'REQ-REF-001';
@@ -250,7 +250,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute '@Title' = "Pilot release available";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Round 03 used release 2026-09.1; if it vanishes the pin must change (DEP-5).";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         //| ## Traceability
         //| | Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |

@@ -23,8 +23,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-002 – Same output
 - Level: high   Subject: Writer
@@ -36,8 +36,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-003 – Accepted by the pilot
 - Level: high   Subject: Writer
@@ -50,8 +50,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-003
 - Whole-node: the pilot judges the whole text; decided at integration step 3 of N-3
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-004 – Requirement definitions
 - Level: high   Subject: Writer
@@ -63,8 +63,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-004
-- Status: Draft
-- History: –; A-30 proposed 2026-12-15
+- Status: Approved
+- History: –; A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-005 – Prose warning
 - Level: high   Subject: Writer
@@ -76,8 +76,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-006 – Port, attribute and nesting forms in SysML
 - Level: high   Subject: Writer
@@ -89,8 +89,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-006
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-007 – Action forms in SysML
 - Level: high   Subject: Writer
@@ -102,8 +102,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-007
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-008 – State machine forms in SysML
 - Level: high   Subject: Writer
@@ -128,8 +128,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-009
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-010 – Package forms in SysML
 - Level: high   Subject: Writer
@@ -141,8 +141,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-010
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-WRT-011 – Derivation forms in SysML
 - Level: high   Subject: Writer
@@ -154,8 +154,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-WRT-011
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

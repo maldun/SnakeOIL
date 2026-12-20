@@ -29,5 +29,5 @@ The other findings stay open: statements on one line (L-1), mutants that survive
 the check of member types (M-1), no reference for state machines and constraints (M-2), partial
 independence of the references (M-3), the record gaps G-1 to G-4, L-3 to L-6.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

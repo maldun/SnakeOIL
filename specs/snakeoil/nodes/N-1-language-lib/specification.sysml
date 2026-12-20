@@ -49,8 +49,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-001:Parent:REQ-STR-004' from 'REQ-LIB-001' to 'REQ-STR-004';
         dependency 'REQ-LIB-001:Verified by:TC-LIB-001' from 'REQ-LIB-001' to 'TC-LIB-001';
@@ -67,8 +67,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-002:Parent:REQ-STR-006' from 'REQ-LIB-002' to 'REQ-STR-006';
         dependency 'REQ-LIB-002:Verified by:TC-LIB-002' from 'REQ-LIB-002' to 'TC-LIB-002';
@@ -85,8 +85,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-003:Parent:REQ-SYN-007' from 'REQ-LIB-003' to 'REQ-SYN-007';
         dependency 'REQ-LIB-003:Verified by:TC-LIB-003' from 'REQ-LIB-003' to 'TC-LIB-003';
@@ -103,8 +103,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-004:Parent:REQ-SYN-007' from 'REQ-LIB-004' to 'REQ-SYN-007';
         dependency 'REQ-LIB-004:Verified by:TC-LIB-004' from 'REQ-LIB-004' to 'TC-LIB-004';
@@ -121,8 +121,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-005:Parent:REQ-SYN-010' from 'REQ-LIB-005' to 'REQ-SYN-010';
         dependency 'REQ-LIB-005:Verified by:TC-LIB-005' from 'REQ-LIB-005' to 'TC-LIB-005';
@@ -139,8 +139,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-006:Parent:REQ-REP-002' from 'REQ-LIB-006' to 'REQ-REP-002';
         dependency 'REQ-LIB-006:Verified by:TC-LIB-006' from 'REQ-LIB-006' to 'TC-LIB-006';
@@ -157,8 +157,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-007:Parent:REQ-SYN-003' from 'REQ-LIB-007' to 'REQ-SYN-003';
         dependency 'REQ-LIB-007:Verified by:TC-LIB-007' from 'REQ-LIB-007' to 'TC-LIB-007';
@@ -175,8 +175,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-008";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-008:Parent:REQ-SYN-003' from 'REQ-LIB-008' to 'REQ-SYN-003';
         dependency 'REQ-LIB-008:Verified by:TC-LIB-008' from 'REQ-LIB-008' to 'TC-LIB-008';
@@ -193,8 +193,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-009:Parent:REQ-RQT-001' from 'REQ-LIB-009' to 'REQ-RQT-001';
         dependency 'REQ-LIB-009:Verified by:TC-LIB-009' from 'REQ-LIB-009' to 'TC-LIB-009';
@@ -211,8 +211,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-010:Parent:REQ-SYN-008' from 'REQ-LIB-010' to 'REQ-SYN-008';
         dependency 'REQ-LIB-010:Verified by:TC-LIB-010' from 'REQ-LIB-010' to 'TC-LIB-010';
@@ -229,8 +229,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-011:Parent:REQ-SYN-011' from 'REQ-LIB-011' to 'REQ-SYN-011';
         dependency 'REQ-LIB-011:Verified by:TC-LIB-011' from 'REQ-LIB-011' to 'TC-LIB-011';
@@ -247,8 +247,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-012";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-012:Parent:REQ-SYN-003' from 'REQ-LIB-012' to 'REQ-SYN-003';
         dependency 'REQ-LIB-012:Verified by:TC-LIB-012' from 'REQ-LIB-012' to 'TC-LIB-012';
@@ -265,8 +265,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-013";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-013:Parent:REQ-SYN-012' from 'REQ-LIB-013' to 'REQ-SYN-012';
         dependency 'REQ-LIB-013:Verified by:TC-LIB-013' from 'REQ-LIB-013' to 'TC-LIB-013';
@@ -283,8 +283,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-014";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-014:Parent:REQ-SYN-013' from 'REQ-LIB-014' to 'REQ-SYN-013';
         dependency 'REQ-LIB-014:Verified by:TC-LIB-014' from 'REQ-LIB-014' to 'TC-LIB-014';
@@ -301,8 +301,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-015";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-015:Parent:REQ-SYN-014' from 'REQ-LIB-015' to 'REQ-SYN-014';
         dependency 'REQ-LIB-015:Verified by:TC-LIB-015' from 'REQ-LIB-015' to 'TC-LIB-015';
@@ -319,8 +319,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-016";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-016:Parent:REQ-SYN-016' from 'REQ-LIB-016' to 'REQ-SYN-016';
         dependency 'REQ-LIB-016:Verified by:TC-LIB-016' from 'REQ-LIB-016' to 'TC-LIB-016';
@@ -337,8 +337,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-017";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 4 draft, 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-017:Parent:REQ-SYN-003' from 'REQ-LIB-017' to 'REQ-SYN-003';
         dependency 'REQ-LIB-017:Verified by:TC-LIB-017' from 'REQ-LIB-017' to 'TC-LIB-017';
@@ -355,8 +355,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-018";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 5 draft, 2026-11-25";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-018:Parent:REQ-SYN-017' from 'REQ-LIB-018' to 'REQ-SYN-017';
         dependency 'REQ-LIB-018:Verified by:TC-LIB-018' from 'REQ-LIB-018' to 'TC-LIB-018';
@@ -373,8 +373,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-019";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 5 draft, 2026-11-25";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-019:Parent:REQ-SYN-019' from 'REQ-LIB-019' to 'REQ-SYN-019';
         dependency 'REQ-LIB-019:Verified by:TC-LIB-019' from 'REQ-LIB-019' to 'TC-LIB-019';
@@ -391,8 +391,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-020";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 5 draft, 2026-11-25";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-020:Parent:REQ-SYN-020' from 'REQ-LIB-020' to 'REQ-SYN-020';
         dependency 'REQ-LIB-020:Parent:REQ-SYN-021' from 'REQ-LIB-020' to 'REQ-SYN-021';
@@ -411,8 +411,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-021";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 5 draft, 2026-11-25";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-021:Parent:REQ-SYN-003' from 'REQ-LIB-021' to 'REQ-SYN-003';
         dependency 'REQ-LIB-021:Verified by:TC-LIB-021' from 'REQ-LIB-021' to 'TC-LIB-021';
@@ -485,8 +485,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-025";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 7 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-025:Parent:REQ-SYN-024' from 'REQ-LIB-025' to 'REQ-SYN-024';
         dependency 'REQ-LIB-025:Parent:REQ-SYN-027' from 'REQ-LIB-025' to 'REQ-SYN-027';
@@ -504,8 +504,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-026";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 7 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-026:Parent:REQ-SYN-025' from 'REQ-LIB-026' to 'REQ-SYN-025';
         dependency 'REQ-LIB-026:Verified by:TC-LIB-026' from 'REQ-LIB-026' to 'TC-LIB-026';
@@ -522,8 +522,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-027";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 7 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-027:Parent:REQ-SYN-028' from 'REQ-LIB-027' to 'REQ-SYN-028';
         dependency 'REQ-LIB-027:Parent:REQ-SYN-029' from 'REQ-LIB-027' to 'REQ-SYN-029';
@@ -541,8 +541,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-028";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 7 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-028:Parent:REQ-SYN-003' from 'REQ-LIB-028' to 'REQ-SYN-003';
         dependency 'REQ-LIB-028:Verified by:TC-LIB-028' from 'REQ-LIB-028' to 'TC-LIB-028';
@@ -559,8 +559,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-029";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 7 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-029:Parent:REQ-SYN-003' from 'REQ-LIB-029' to 'REQ-SYN-003';
         dependency 'REQ-LIB-029:Verified by:TC-LIB-029' from 'REQ-LIB-029' to 'TC-LIB-029';
@@ -577,8 +577,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-030";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-030:Parent:REQ-SYN-030' from 'REQ-LIB-030' to 'REQ-SYN-030';
         dependency 'REQ-LIB-030:Parent:REQ-SYN-031' from 'REQ-LIB-030' to 'REQ-SYN-031';
@@ -596,8 +596,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-031";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-031:Parent:REQ-SYN-033' from 'REQ-LIB-031' to 'REQ-SYN-033';
         dependency 'REQ-LIB-031:Verified by:TC-LIB-031' from 'REQ-LIB-031' to 'TC-LIB-031';
@@ -614,8 +614,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-032";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-032:Parent:REQ-SYN-032' from 'REQ-LIB-032' to 'REQ-SYN-032';
         dependency 'REQ-LIB-032:Parent:REQ-SYN-036' from 'REQ-LIB-032' to 'REQ-SYN-036';
@@ -634,8 +634,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-033";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 8 draft, 2026-11-29";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-033:Parent:REQ-SYN-003' from 'REQ-LIB-033' to 'REQ-SYN-003';
         dependency 'REQ-LIB-033:Verified by:TC-LIB-033' from 'REQ-LIB-033' to 'TC-LIB-033';
@@ -652,8 +652,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-034";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-034:Parent:REQ-SYN-038' from 'REQ-LIB-034' to 'REQ-SYN-038';
         dependency 'REQ-LIB-034:Parent:REQ-SYN-039' from 'REQ-LIB-034' to 'REQ-SYN-039';
@@ -674,8 +674,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-035";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "slice 9 draft, 2026-12-01";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-LIB-035:Parent:REQ-SYN-003' from 'REQ-LIB-035' to 'REQ-SYN-003';
         dependency 'REQ-LIB-035:Verified by:TC-LIB-035' from 'REQ-LIB-035' to 'TC-LIB-035';

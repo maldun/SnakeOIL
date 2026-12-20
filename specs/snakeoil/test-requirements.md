@@ -375,7 +375,7 @@
 - Rationale: The line numbers are the contract of IF-002 v3; reading them from the reader's own output would prove nothing. Locating the snippet in the source is an independent count that does not break when the sources change.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL5-005 – Exact action text credibility
 - Applies to: TC-SWR-024, TC-SWR-025, TC-SWR-026, TC-SWR-027, TC-SWR-028, TC-SWR-029, TC-SWR-030, TC-SWR-031, TC-SWR-032, TC-SWR-033
@@ -386,7 +386,7 @@
 - Rationale: The text is the product; any difference matters (same as TR-SL2-003). The golden text of the whole look-alike is covered by TR-SL5-001.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL5-006 – Slice 5 isolation credibility
 - Applies to: TC-LIB-018, TC-SRD-030, TC-SRD-031, TC-SRD-032, TC-SRD-033, TC-SRD-034, TC-SRD-035, TC-SRD-036, TC-SRD-037, TC-SRD-038, TC-SRD-039, TC-SRD-040, TC-SRD-041, TC-SRD-042, TC-SRD-043, TC-SRD-044, TC-SRD-045, TC-SRD-046, TC-SWR-024, TC-SWR-025, TC-SWR-026, TC-SWR-027, TC-SWR-028, TC-SWR-029, TC-SWR-030, TC-SWR-031, TC-SWR-032, TC-SWR-033
@@ -397,7 +397,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL6-001 – Snake model is a faithful stand-in credibility
 - Applies to: TC-LIB-024, TC-RDR-013, TC-WRT-008, TC-TRN-006, SMOKE-TRN-004, TC-REF-006
@@ -408,7 +408,7 @@
 - Rationale: The Snake model is the acceptance example of G-MVP.SNAKE (OC-1, OC-2); it must stand for the whole state machine vocabulary, so that a pass means all forms work. Its golden text is accepted by the real pilot (PRT-12, release 2026-09.1).
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL6-002 – Located state machine sources credibility
 - Applies to: TC-SRD-047, TC-SRD-048, TC-SRD-049, TC-SRD-050, TC-SRD-051, TC-SRD-052, TC-SRD-053, TC-SRD-054, TC-SRD-055, TC-SRD-056, TC-SRD-057, TC-SRD-058, TC-RDR-013
@@ -419,7 +419,7 @@
 - Rationale: The line numbers are the contract of IF-002 v4; reading them from the reader's own output would prove nothing (same as TR-SL5-004).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL6-003 – Exact state text credibility
 - Applies to: TC-SWR-034, TC-SWR-035, TC-SWR-036, TC-SWR-037, TC-SWR-038, TC-SWR-039, TC-BEH-001, TC-BEH-002, TC-BEH-003, TC-BEH-004, TC-BEH-005, TC-BEH-006, TC-SWR-040
@@ -430,7 +430,7 @@
 - Rationale: The text is the product; any difference matters (same as TR-SL2-003 and TR-SL5-005). The golden text of the whole Snake model is covered by TR-SL6-001.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL6-004 – State machine type check credibility
 - Applies to: TC-LIB-023, TC-LIB-024
@@ -441,7 +441,7 @@
 - Rationale: Models must pass the checkers people use (FR-1, OC-2). The forms to watch are a lambda trigger that reads a feature of the subject (`g.key_in`), a guard function whose parameter has no annotation, and the class attributes `subject` and `initial`; the spike of T-29 settles them.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL6-005 – Slice 6 isolation credibility
 - Applies to: TC-LIB-022, TC-SRD-047, TC-SRD-048, TC-SRD-049, TC-SRD-050, TC-SRD-051, TC-SRD-052, TC-SRD-053, TC-SRD-054, TC-SRD-055, TC-SRD-056, TC-SRD-057, TC-SRD-058, TC-SWR-040, TC-SWR-034, TC-SWR-035, TC-SWR-036, TC-SWR-037, TC-SWR-038, TC-SWR-039
@@ -452,7 +452,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL7-001 – Corpus examples are faithful stand-ins credibility
 - Applies to: TC-LIB-029, TC-RDR-014, TC-WRT-009, TC-TRN-007, SMOKE-TRN-005, TC-REF-007
@@ -463,7 +463,7 @@
 - Rationale: The examples are the acceptance examples of slice 7 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden texts are the target forms accepted by the real pilot (PRT-13 to PRT-17, release 2026-09.1).
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the examples against the OMG files in `third_party/omg-examples/` at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL7-002 – Located structure form sources credibility
 - Applies to: TC-SRD-059, TC-SRD-060, TC-SRD-061, TC-SRD-062, TC-SRD-063, TC-SRD-064, TC-SRD-065, TC-SRD-066, TC-SRD-067, TC-SRD-068, TC-SRD-069, TC-SRD-070, TC-RDR-014
@@ -474,7 +474,7 @@
 - Rationale: The line numbers are the contract of IF-002 v5; reading them from the reader's own output would prove nothing (same as TR-SL5-004 and TR-SL6-002).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL7-003 – Exact structure form text credibility
 - Applies to: TC-SWR-041, TC-SWR-042, TC-SWR-043, TC-SWR-044, TC-SWR-045, TC-SWR-046, TC-SWR-047, TC-TRN-007
@@ -485,7 +485,7 @@
 - Rationale: The text is the product; any difference matters (same as TR-SL2-003, TR-SL5-005 and TR-SL6-003). The golden texts of the whole examples are covered by TR-SL7-001.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL7-004 – Structure form type check credibility
 - Applies to: TC-LIB-025, TC-LIB-026, TC-LIB-027, TC-LIB-028, TC-LIB-029
@@ -496,7 +496,7 @@
 - Rationale: Models must pass the checkers people use (FR-1, OC-2). The forms to watch are the literal bounds of Many, the string argument of subsets, the argument `Vehicle.eng` of redefines, a redefinition with a more special type and several part bases; the spike of 2026-11-28 settled the first two, T-34 settles the rest.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL7-005 – Slice 7 isolation credibility
 - Applies to: TC-LIB-025, TC-LIB-026, TC-LIB-027, TC-SRD-059, TC-SRD-060, TC-SRD-061, TC-SRD-062, TC-SRD-063, TC-SRD-064, TC-SRD-065, TC-SRD-066, TC-SRD-067, TC-SRD-068, TC-SRD-069, TC-SRD-070, TC-SWR-041, TC-SWR-042, TC-SWR-043, TC-SWR-044, TC-SWR-045, TC-SWR-046, TC-SWR-047
@@ -507,7 +507,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-001 – Package examples are faithful stand-ins credibility
 - Applies to: TC-LIB-033, TC-RDR-015, TC-WRT-010, TC-TRN-008, SMOKE-TRN-006, TC-REF-008
@@ -518,7 +518,7 @@
 - Rationale: The examples are the acceptance examples of slice 8 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden texts are accepted by the real pilot (spike of 2026-11-29, release 2026-09.1). The library names of the stubs `snakeoil.lib.isq` and `scalar_values` exist in the pilot's library, so that the stubs do not invent names.
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the examples against the OMG files in `third_party/omg-examples/` at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-002 – Located package form sources credibility
 - Applies to: TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-RDR-015, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SRD-099
@@ -529,7 +529,7 @@
 - Rationale: The line numbers are the contract of IF-002 v6; reading them from the reader's own output would prove nothing (same as TR-SL7-002).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-003 – Exact package form text credibility
 - Applies to: TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-TRN-008, TC-WRT-010, TC-SWR-058, TC-SWR-059, TC-SWR-060
@@ -540,7 +540,7 @@
 - Rationale: The text is the product; any difference matters (same as TR-SL7-003). The golden texts of the whole examples are covered by TR-SL8-001.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-004 – Package form type check credibility
 - Applies to: TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033
@@ -551,7 +551,7 @@
 - Rationale: Models must pass the checkers people use (FR-1, OC-2). The forms to watch are the module alias `isq.TorqueValue` as a type, an alias assignment as a type, `public_import` and a `comment` call as a statement; the spike of 2026-11-29 settled them for a stub, T-39 settles them for the package.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-005 – Slice 8 isolation credibility
 - Applies to: TC-LIB-030, TC-LIB-031, TC-LIB-032, TC-LIB-033, TC-SRD-071, TC-SRD-072, TC-SRD-073, TC-SRD-074, TC-SRD-075, TC-SRD-076, TC-SRD-077, TC-SRD-078, TC-SRD-079, TC-SRD-080, TC-SRD-081, TC-SRD-082, TC-SRD-083, TC-SRD-084, TC-SRD-085, TC-SWR-048, TC-SWR-049, TC-SWR-050, TC-SWR-051, TC-SWR-052, TC-SWR-053, TC-SWR-054, TC-SWR-055, TC-SWR-056, TC-SWR-057, TC-SRD-086, TC-SRD-087, TC-SRD-088, TC-SRD-089, TC-SRD-090, TC-SRD-091, TC-SRD-092, TC-SRD-093, TC-SRD-094, TC-SRD-095, TC-SRD-096, TC-SRD-097, TC-SRD-098, TC-SWR-058, TC-SWR-059, TC-SRD-099, TC-SWR-060
@@ -562,7 +562,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-006 – Golden files changed by the documentation amendment credibility
 - Applies to: TC-TRN-007, TC-TRN-008, TC-WRT-009, TC-WRT-010
@@ -573,7 +573,7 @@
 - Rationale: The change of the goldens is a consequence of the decision of maldun of 2026-11-29 (docstrings are documentation); it must not hide any other change of the expected output. Checked by a diff of the old and the new golden file with the `doc` blocks removed.
 - Credibility aspect: reference accuracy
 - Verified by: diff of each changed golden file at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL8-007 – Golden files changed by amendment A-21 credibility
 - Applies to: TC-TRN-001, TC-SWR-011, TC-IFC-002, TC-RQT-002, TC-WRT-004, TC-TRN-005, TC-WRT-007, TC-TRN-006, TC-WRT-008
@@ -584,7 +584,7 @@
 - Rationale: The four goldens (thermostat, thermostat_structure, lamp_actions, snake) change because maldun decided on 2026-11-30 that the docstrings of all elements are documentation; the change must not hide any other change of the expected output (as TR-SL8-006).
 - Credibility aspect: reference accuracy
 - Verified by: diff of each changed golden file at the plan gate (printed by install-a21.sh)
-- Status: Draft
+- Status: Approved
 
 ### TR-SL9-001 – Derivation example is a faithful stand-in credibility
 - Applies to: TC-LIB-035, TC-RDR-016, TC-WRT-011, TC-TRN-009, SMOKE-TRN-007, TC-REF-009
@@ -595,7 +595,7 @@
 - Rationale: The example is the acceptance example of slice 9 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden text and the target of the OMG file are accepted by the real pilot (spike of 2026-12-01, release 2026-09.1). The names are the original's own, the structure is the OMG one.
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against `RequirementDerivationExample.sysml` in `third_party/omg-examples/` at the plan gate
-- Status: Draft
+- Status: Approved
 
 ### TR-SL9-002 – Located derivation form sources credibility
 - Applies to: TC-SRD-100, TC-SRD-101, TC-SRD-102, TC-SRD-103, TC-SRD-104, TC-SRD-105, TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-109, TC-SRD-110, TC-SRD-111, TC-SRD-112, TC-RDR-016
@@ -606,7 +606,7 @@
 - Rationale: The line numbers are the contract of IF-002 v8; reading them from the reader's own output would prove nothing (same as TR-SL8-002).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL9-003 – Exact derivation form text credibility
 - Applies to: TC-SWR-061, TC-SWR-062, TC-SWR-063, TC-SWR-064, TC-SWR-065, TC-SWR-066, TC-SWR-067, TC-SWR-068, TC-TRN-009, TC-WRT-011
@@ -617,7 +617,7 @@
 - Rationale: The text is the product; any difference matters (same as TR-SL8-003). The golden text of the whole example is covered by TR-SL9-001.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-SL9-004 – Derivation form type check credibility
 - Applies to: TC-LIB-034, TC-LIB-035
@@ -628,7 +628,7 @@
 - Rationale: Models must pass the checkers people use (FR-1, OC-2). The forms to watch are a class body that reads a module-level name (`vehicle = ref(vehicle)`), a call statement for the anonymous derivation, and `Original[R]` and `Derived[R]` as annotations; the spike of 2026-12-01 settled them for a stand-in vocabulary, T-44 settles them for the package.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-SL9-005 – Slice 9 isolation credibility
 - Applies to: TC-LIB-034, TC-SRD-100, TC-SRD-101, TC-SRD-102, TC-SRD-103, TC-SRD-104, TC-SRD-105, TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-109, TC-SRD-110, TC-SRD-111, TC-SRD-112, TC-SWR-061, TC-SWR-062, TC-SWR-063, TC-SWR-064, TC-SWR-065, TC-SWR-066, TC-SWR-067, TC-SWR-068
@@ -639,7 +639,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003). The real pilot is used only by the checks of stage 3 and 4.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A22-001 – OMG ports reference data credibility
 - Applies to: TC-REF-010
@@ -782,7 +782,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A29-002 – A-29 known answers from the part definition
 - Applies to: TC-SRD-131, TC-SWR-069
@@ -793,7 +793,7 @@
 - Rationale: A list of expected substrings would miss a dropped member, which is the defect of A-29.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A30-001 – A-30 isolation
 - Applies to: TC-SWR-072, TC-SWR-073, TC-TRN-013
@@ -804,7 +804,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A30-002 – A-30 order compared completely
 - Applies to: TC-SWR-072, TC-SWR-073, TC-TRN-013
@@ -815,7 +815,7 @@
 - Rationale: A check of one pair of elements would pass while another kind is still grouped.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A32-001 – A-32 isolation
 - Applies to: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-077, TC-SWR-078, TC-SWR-079, TC-SWR-080
@@ -826,7 +826,7 @@
 - Rationale: Stage 1 checks stay fast and independent (TR-GEN-001, TR-GEN-003).
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A32-002 – A-32 every problem counted
 - Applies to: TC-SWR-074, TC-SWR-075, TC-SWR-076
@@ -837,7 +837,7 @@
 - Rationale: A second error for one fault, or an error for a harmless name, must not pass.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A31-001 – A-31 reference files independent
 - Applies to: TC-REF-011
@@ -848,7 +848,7 @@
 - Rationale: A reference taken from the output shows only that nothing changed.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A31-002 – A-31 real pilot, no shared folder
 - Applies to: TC-REF-011, TC-REF-012, TC-REF-013, TC-REF-014
@@ -859,7 +859,7 @@
 - Rationale: A recorded transcript would not notice a change of the translator.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A33-001 – A-33 isolation
 - Applies to: TC-REF-015, TC-REF-016
@@ -870,7 +870,7 @@
 - Rationale: A check must not change the example tree.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A34-001 – A-34 one error per hidden name
 - Applies to: TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086
@@ -881,7 +881,7 @@
 - Rationale: A second error for one fault, or an error for a harmless name, must not pass.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A34-002 – A-34 real pilot, no shared folder
 - Applies to: TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020
@@ -892,7 +892,7 @@
 - Rationale: A recorded transcript would not notice a change of the comparison.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A35-001 – A-35 the library features come from the pinned pilot
 - Applies to: TC-SWR-087
@@ -903,7 +903,7 @@
 - Rationale: A table of library names that is too short misses a name; one that is too long rejects a harmless name.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A36-001 – A-36 each place has its own names, apart from the table
 - Applies to: TC-SWR-088, TC-SWR-089
@@ -914,7 +914,7 @@
 - Rationale: A check that takes its names from the table cannot find a wrong or a missing name (verification of A-35, M-4).
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A36-002 – A-36 the table equals the pilot
 - Applies to: TC-SWR-090
@@ -925,7 +925,7 @@
 - Rationale: A table that is too short misses a name and one that is too long rejects a harmless name; the probe is the independent reference.
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-A36-003 – A-36 unnamed elements are told apart
 - Applies to: TC-REF-021, TC-REF-022
@@ -936,4 +936,4 @@
 - Rationale: The comparison named unnamed elements by a content hash without their references, parameter order or place (verification of A-35, M-1, M-2).
 - Credibility aspect: reference accuracy
 - Verified by: inspection
-- Status: Draft
+- Status: Approved

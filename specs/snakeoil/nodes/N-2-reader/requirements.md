@@ -24,8 +24,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-002 – Structure model
 - Level: high   Subject: Reader
@@ -37,8 +37,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-003 – Invalid Python
 - Level: high   Subject: Reader
@@ -50,8 +50,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-004 – Missing annotation
 - Level: high   Subject: Reader
@@ -63,8 +63,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-005 – Undefined type
 - Level: high   Subject: Reader
@@ -76,8 +76,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-006 – Unsupported construct
 - Level: high   Subject: Reader
@@ -89,8 +89,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### IF-002 – Structure model interface
 - Level: high   Subject: Reader
@@ -116,8 +116,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-008 – Constraint expressions
 - Level: high   Subject: Reader
@@ -129,8 +129,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-009 – Requirement problems
 - Level: high   Subject: Reader
@@ -142,8 +142,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-009
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-010 – Problem names
 - Level: high   Subject: Reader
@@ -156,8 +156,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-010
 - Whole-node: holds for all readers of the node; decided at integration step 1 of N-2
-- Status: Draft
-- History: A-07 (amendments verification F-4), 2026-11-19
+- Status: Approved
+- History: A-07 (amendments verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### IF-006 – Requirement model interface
 - Level: high   Subject: Reader
@@ -183,8 +183,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-011
-- Status: Draft
-- History: slice 4 draft, 2026-11-19
+- Status: Approved
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-012 – Action forms in the model
 - Level: high   Subject: Reader
@@ -196,8 +196,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-012
-- Status: Draft
-- History: slice 5 draft, 2026-11-25
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-013 – State machine forms in the model
 - Level: high   Subject: Reader
@@ -222,8 +222,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-014
-- Status: Draft
-- History: slice 7 draft, 2026-11-29
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-015 – Package forms in the model
 - Level: high   Subject: Reader
@@ -235,8 +235,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-015
-- Status: Draft
-- History: slice 8 draft, 2026-11-29
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
 
 ### REQ-RDR-016 – Derivation forms in the model
 - Level: high   Subject: Reader
@@ -248,8 +248,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-016
-- Status: Draft
-- History: slice 9 draft, 2026-12-01
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

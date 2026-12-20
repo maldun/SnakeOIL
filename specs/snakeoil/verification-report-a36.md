@@ -92,5 +92,5 @@ Probes and scripts: `/tmp/claude-1000/s/213902045373/scratchpad/v36/` (`probes/h
 
 Proposed by: Claude Sonnet 5.5
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

@@ -164,5 +164,5 @@ Probes, mutation scripts and outputs: `/tmp/claude-1000/s/271222264139/scratchpa
 
 Proposed by: Claude Sonnet 5.5
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

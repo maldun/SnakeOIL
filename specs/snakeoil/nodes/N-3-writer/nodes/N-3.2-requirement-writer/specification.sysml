@@ -44,8 +44,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-001";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-001:Parent:REQ-WRT-004' from 'REQ-RQW-001' to 'REQ-WRT-004';
         dependency 'REQ-RQW-001:Verified by:TC-RQW-001' from 'REQ-RQW-001' to 'TC-RQW-001';
@@ -62,8 +62,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-002";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-002:Parent:REQ-WRT-004' from 'REQ-RQW-002' to 'REQ-WRT-004';
         dependency 'REQ-RQW-002:Verified by:TC-RQW-002' from 'REQ-RQW-002' to 'TC-RQW-002';
@@ -80,8 +80,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-003";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-003:Parent:REQ-WRT-004' from 'REQ-RQW-003' to 'REQ-WRT-004';
         dependency 'REQ-RQW-003:Verified by:TC-RQW-003' from 'REQ-RQW-003' to 'TC-RQW-003';
@@ -98,8 +98,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-004";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-004:Parent:REQ-WRT-004' from 'REQ-RQW-004' to 'REQ-WRT-004';
         dependency 'REQ-RQW-004:Verified by:TC-RQW-004' from 'REQ-RQW-004' to 'TC-RQW-004';
@@ -116,8 +116,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–; A-30 proposed 2026-12-15";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "–; A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-005:Parent:REQ-WRT-004' from 'REQ-RQW-005' to 'REQ-WRT-004';
         dependency 'REQ-RQW-005:Verified by:TC-RQW-005' from 'REQ-RQW-005' to 'TC-RQW-005';
@@ -134,8 +134,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-006:Parent:REQ-WRT-004' from 'REQ-RQW-006' to 'REQ-WRT-004';
         dependency 'REQ-RQW-006:Verified by:TC-RQW-006' from 'REQ-RQW-006' to 'TC-RQW-006';
@@ -152,8 +152,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-007:Parent:REQ-WRT-004' from 'REQ-RQW-007' to 'REQ-WRT-004';
         dependency 'REQ-RQW-007:Verified by:TC-RQW-007' from 'REQ-RQW-007' to 'TC-RQW-007';
@@ -170,8 +170,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-008";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-008:Parent:REQ-WRT-004' from 'REQ-RQW-008' to 'REQ-WRT-004';
         dependency 'REQ-RQW-008:Verified by:TC-RQW-008' from 'REQ-RQW-008' to 'TC-RQW-008';
@@ -188,8 +188,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-009:Parent:REQ-WRT-004' from 'REQ-RQW-009' to 'REQ-WRT-004';
         dependency 'REQ-RQW-009:Verified by:TC-RQW-009' from 'REQ-RQW-009' to 'TC-RQW-009';
@@ -206,8 +206,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-010:Parent:REQ-WRT-004' from 'REQ-RQW-010' to 'REQ-WRT-004';
         dependency 'REQ-RQW-010:Verified by:TC-RQW-010' from 'REQ-RQW-010' to 'TC-RQW-010';
@@ -224,8 +224,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-011:Parent:REQ-WRT-004' from 'REQ-RQW-011' to 'REQ-WRT-004';
         dependency 'REQ-RQW-011:Verified by:TC-RQW-011' from 'REQ-RQW-011' to 'TC-RQW-011';
@@ -242,8 +242,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-012";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-05, 2026-11-19: rationale and check changed; line handling moved to REQ-RQW-014, the comment end to REQ-RQW-015";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-05, 2026-11-19: rationale and check changed; line handling moved to REQ-RQW-014, the comment end to REQ-RQW-015; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-012:Parent:REQ-WRT-004' from 'REQ-RQW-012' to 'REQ-WRT-004';
         dependency 'REQ-RQW-012:Verified by:TC-RQW-012' from 'REQ-RQW-012' to 'TC-RQW-012';
@@ -260,8 +260,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-013";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "–";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-013:Parent:REQ-WRT-005' from 'REQ-RQW-013' to 'REQ-WRT-005';
         dependency 'REQ-RQW-013:Verified by:TC-RQW-013' from 'REQ-RQW-013' to 'TC-RQW-013';
@@ -278,8 +278,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-014";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-014:Parent:REQ-WRT-004' from 'REQ-RQW-014' to 'REQ-WRT-004';
         dependency 'REQ-RQW-014:Verified by:TC-RQW-014' from 'REQ-RQW-014' to 'TC-RQW-014';
@@ -296,8 +296,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-015";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-RQW-015:Parent:REQ-WRT-004' from 'REQ-RQW-015' to 'REQ-WRT-004';
         dependency 'REQ-RQW-015:Verified by:TC-RQW-015' from 'REQ-RQW-015' to 'TC-RQW-015';

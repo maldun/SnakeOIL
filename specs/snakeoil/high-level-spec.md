@@ -46,7 +46,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The translator shall be implemented in Python 3.12 and shall read model files through the standard library syntax tree without executing them.
 - Rationale: Owner decisions DR-1, DR-2, DR-5; no execution of model code keeps translation safe and deterministic.
 - Depends on: DEP-1, DEP-4
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-002 – Reference check against the pilot implementation
 - Kind: dependency
@@ -54,7 +55,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The reference-check part shall run the OMG pilot implementation on translated models and on the fetched OMG examples and report acceptance per file.
 - Rationale: The pilot implementation is the only independent judge of syntax correctness (FR-10); the owner asked for Java and Maven to be set up for it.
 - Depends on: DEP-5, DEP-6, DEP-7
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-003 – Public license
 - Kind: constraint
@@ -62,7 +64,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: All source files of the product shall carry the identifier MPL-2.0; fetched third-party examples shall not be stored in the repository.
 - Rationale: Owner decision (changed to MPL-2.0 on 2026-12-15, see relicense-mpl2.md); EPL-2.0 of the examples (see research.md).
 - Depends on: DEP-9
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-004 – Reproducible development environment
 - Kind: technology
@@ -70,7 +73,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The project shall provide a container recipe and a virtual-environment recipe that install the pinned tools and run the test, style and type checks with one command each.
 - Rationale: Owner request; translation results must be identical on different machines (NFR-2), and the environment works offline once built (NFR-7).
 - Depends on: DEP-2, DEP-3, DEP-4, DEP-6, DEP-8
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 

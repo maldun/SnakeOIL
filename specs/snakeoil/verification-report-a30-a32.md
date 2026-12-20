@@ -123,5 +123,5 @@ Do users name a `satisfy` member after the part it concerns (H-1)? Do they give 
 
 Probes and mutants: `/tmp/claude-1000/s/138105119158/scratchpad/v30/` (not durable).
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
