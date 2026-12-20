@@ -140,7 +140,7 @@ files, are covered.
 My estimate, not measured: a tool of a few hundred lines (the spike has about 170) and its
 unit tests (a known graph, a rename, an extra node, a swapped target); the patterns for D-4,
 D-7, D-11, D-13, D-15, D-16 and the import of `ScalarValues`; three large checks that need
-the pilot's dumps (the existing port check takes 53 s for the nine ports). No change to the
+the pilot's dumps (measured: the 18 large cases take 176 s in a copy, 53 s of that for the existing port check alone). No change to the
 translator.
 
 ## Decisions taken with the signature (2026-12-20)
@@ -152,3 +152,12 @@ installed; after that it is an amendment.
 3. Where: `tools/model_graph.py`, `tests/helpers/omg_patterns.toml`, checks in `tests/acceptance/reference/`; `stages.yaml` unchanged.
 4. Place of the graph code: `tools/` now, a node of the product when a second use appears.
 5. Dependency: standard library; Graphviz `dot` only for the review pictures.
+
+## Prepared (2026-12-20), added after the signature above
+- Tool: `tools/model_graph.py` (about 300 lines; the spike had 170) with `tests/unit/test_model_graph.py` (9 fast checks); ruff, strict mypy clean. Graphs by colour refinement over ownership and reference edges, then an exact search for the match ("not decided" if the search is too long); the names of matched elements that differ are listed (`Result.renames`). A chain of features is compared by its parts. Edits `delete` and `inline`, each with a count.
+- Staged in `staging/a48/`: `install-a48.sh`, `tests/acceptance/reference/test_model_graph_a48.py` (18 large cases: TC-REF-023 for the nine ports, the same with each edit left out, TC-REF-024 eight planted changes, TC-REF-025 renames and order), `tests/helpers/omg_patterns.toml` (D-16 import of `ScalarValues` in seven ports, the documentation of the Flashlight port (A-18), D-7 inline, D-11 typing; two ports need none), `test-requirements-a48.txt`.
+- Dry run in a copy: the script runs twice, the second changes nothing; the 18 large cases pass; `format`, `lint`, `types`, `unit`, `accept`, `integrate`, `node-borders` pass; `trace_check` 0 errors, `model_sync` clean, `decomp_check` 0 errors, `goal_check` unchanged (GL1, GL10, GL11 ×4). The only names that differ between matching elements of the nine pairs are package names (D-4).
+- What the large checks found while I built them (all fixed in the tool before this note): names leaked into the label of a reference to a chain of features (renamed copies were different); the original of the review dumps was the rewritten one, not the fetched one.
+- Added to the script because the checks of the workflow asked for it: the two requirements are frozen like REQ-REF-011 to 014 (`Frozen: G-MVP`, rows in the Frozen table of `goals/G-MVP/goal.md`; GL5), they carry a `Whole-node` reason, and `decomposition.yaml` (protected) lets step 6 of N-0 decide them.
+- Found on the way, outside A-48: `decomp_check` reported an error for REQ-REP-005 of A-45 (a whole-node requirement of N-0 that no step decides); I missed it in the A-45 dry run. The `Whole-node` line of REQ-REP-005 is added in `requirements.md` (commit with this note); the step that decides it (step 1 of N-0, environment) is in the same `decomposition.yaml` patch of `install-a48.sh`. Until it is installed, `decomp_check` shows that one error.
+- Needs maldun: `bash specs/snakeoil/staging/a48/install-a48.sh`; then approve REQ-REF-015, REQ-REF-016 and read each edit of `tests/helpers/omg_patterns.toml` against its D-number (decision 2); then the heading patch.
