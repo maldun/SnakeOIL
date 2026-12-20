@@ -1039,8 +1039,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)";
             attribute 'Verified by' = "TC-REP-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-52 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-REP-006:Parent:HR-004' from 'REQ-REP-006' to 'HR-004';
         dependency 'REQ-REP-006:Verified by:TC-REP-006' from 'REQ-REP-006' to 'TC-REP-006';

@@ -302,8 +302,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-014";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-52 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-CHK-014:Parent:REQ-REF-002' from 'REQ-CHK-014' to 'REQ-REF-002';
         dependency 'REQ-CHK-014:Verified by:TC-CHK-014' from 'REQ-CHK-014' to 'TC-CHK-014';

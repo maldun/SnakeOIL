@@ -189,8 +189,8 @@ package Spec_snakeoil_nodes_N_6_dev_environment {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-ENV-009";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-52 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-ENV-009:Parent:REQ-REP-004' from 'REQ-ENV-009' to 'REQ-REP-004';
         dependency 'REQ-ENV-009:Verified by:TC-ENV-009' from 'REQ-ENV-009' to 'TC-ENV-009';
@@ -207,8 +207,8 @@ package Spec_snakeoil_nodes_N_6_dev_environment {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-ENV-010";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-52 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-ENV-010:Parent:REQ-REP-004' from 'REQ-ENV-010' to 'REQ-REP-004';
         dependency 'REQ-ENV-010:Verified by:TC-ENV-010' from 'REQ-ENV-010' to 'TC-ENV-010';
