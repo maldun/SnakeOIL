@@ -14,6 +14,7 @@ import zlib
 from pathlib import Path
 from typing import Protocol, TextIO
 
+from snakeoil.refcheck.checksum import verify_sha256
 from snakeoil.refcheck.errors import DownloadError
 from snakeoil.refcheck.pins import read_pins
 
@@ -56,12 +57,16 @@ def extract_without_top_folder(archive: Path, target: Path) -> None:
 
 def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
     """Download the examples of the pinned release; return the exit code."""
-    tag = read_pins(root).examples_tag
+    pins = read_pins(root)
+    tag = pins.examples_tag
     target = root / "third_party" / "omg-examples" / tag
     with tempfile.TemporaryDirectory() as scratch:
         archive = Path(scratch) / "release.tar.gz"
         try:
             downloader.download(RELEASE_URL.format(tag=tag), archive)
+            verify_sha256(
+                archive, pins.examples_sha256, "the examples archive", decompress=True
+            )
         except DownloadError as problem:
             print(f"fetch failed, existing files unchanged: {problem}", file=out)
             return FAILED

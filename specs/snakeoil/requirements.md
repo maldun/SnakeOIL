@@ -14,7 +14,7 @@
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005 |
+| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -728,6 +728,20 @@
 - Whole-node: the licence belongs to the repository and its files in `src/`, `examples/` and `tools/`, which no one node owns; checked on the whole tree (decomp_check, 2026-12-20)
 - Status: Approved
 - History: A-45 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
+
+### REQ-REP-006 – Bill of materials
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall carry the file `sbom.cdx.json`, a CycloneDX bill of materials written by `tools/make_sbom.py`, that lists each package of the lock file with its version and hashes, the two downloads of the OMG release with their hashes and the base image of the container recipe.
+- Rationale: HR-004; release_check S5 (report 4, M-7). A bill that is written by hand is stale after the next change of the lock file.
+- Parent: HR-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)
+- Verified by: TC-REP-006
+- Status: Draft
+- History: A-52 proposed 2026-12-21
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
@@ -1775,6 +1789,7 @@
 | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
 | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
 | REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
+| REQ-REP-006 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-006 | Draft |
 | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
 | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
 | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |

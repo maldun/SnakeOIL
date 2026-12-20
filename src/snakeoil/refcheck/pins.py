@@ -13,6 +13,8 @@ class Pins:
     pilot_tag: str
     examples_tag: str
     kernel_zip: str = ""
+    kernel_sha256: str = ""
+    examples_sha256: str = ""
 
 
 def read_pins(root: Path) -> Pins:
@@ -22,4 +24,6 @@ def read_pins(root: Path) -> Pins:
         pilot_tag=data["pilot_tag"],
         examples_tag=data["examples_tag"],
         kernel_zip=data.get("kernel_zip", ""),
+        kernel_sha256=data.get("kernel_sha256", ""),
+        examples_sha256=data.get("examples_sha256", ""),
     )

@@ -2,7 +2,8 @@
 # Ubuntu 24.04 (noble) is pinned on purpose: its system Python is 3.12; the plain
 # 21-jdk tag moved to a newer Ubuntu with Python 3.14.
 # The JDK is needed to compile and run the checker around the OMG pilot implementation.
-FROM docker.io/library/eclipse-temurin:21-jdk-noble
+# The base image is fixed by digest (REQ-ENV-010): the image the checks ran with, 2026-11-11.
+FROM docker.io/library/eclipse-temurin:21-jdk-noble@sha256:06c1f157dacf6b68198bd9a4186dd4c34ef24e65d7bbbe2a0cf8e62571ad38c9
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3.12 python3.12-venv \
@@ -11,7 +12,7 @@ RUN apt-get update \
 # Tools at the versions fixed in the lock file.
 COPY requirements-dev.lock /tmp/requirements-dev.lock
 RUN python3.12 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements-dev.lock
+    && /opt/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/requirements-dev.lock
 
 ENV PATH="/opt/venv/bin:${PATH}" DEV_MODE=local
 WORKDIR /work

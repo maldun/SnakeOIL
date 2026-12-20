@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 from typing import Protocol
 
+from snakeoil.refcheck.checksum import verify_sha256
 from snakeoil.refcheck.errors import DownloadError, PilotUnavailable
 from snakeoil.refcheck.fetch import Downloader, UrlDownloader
 from snakeoil.refcheck.pins import read_pins
@@ -55,7 +56,8 @@ class ContainerRunner:
         pilot = self.root / "third_party" / "pilot" / tag
         if (pilot / "sysml").is_dir():
             return pilot
-        archive_name = read_pins(self.root).kernel_zip
+        pins = read_pins(self.root)
+        archive_name = pins.kernel_zip
         if not archive_name:
             raise PilotUnavailable("kernel_zip is missing in tools/pins.toml")
         with tempfile.TemporaryDirectory() as scratch:
@@ -63,6 +65,7 @@ class ContainerRunner:
             try:
                 url = KERNEL_URL.format(tag=tag, zip=archive_name)
                 self.downloader.download(url, archive)
+                verify_sha256(archive, pins.kernel_sha256, "the pilot archive")
             except DownloadError as problem:
                 raise PilotUnavailable(f"pilot download failed: {problem}") from problem
             pilot.mkdir(parents=True, exist_ok=True)

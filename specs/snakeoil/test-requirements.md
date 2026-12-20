@@ -8,7 +8,7 @@
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -956,6 +956,17 @@
 - Kind: unit
 - Text: The differences allowed for each port shall be written in `tests/helpers/omg_patterns.toml` from `docs/deviations.md`, not taken from a run of the tool; the check shall be shown to fail when any one of them is left out, and to report a change of kind, attribute, owner, typing target, order of the ends of a connection, a removed member, an added member and a conjugated port, and to report none when only the names or the order of two members change.
 - Rationale: A comparison whose expected differences come from its own output, or one that cannot fail, passes whatever the models say.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-A52-001 – A-52 the supply chain checks have outside expectations and can fail
+- Applies to: TC-ENV-009, TC-ENV-010, TC-CHK-013, TC-CHK-014, TC-REP-006
+- Requirement: REQ-ENV-009
+- Group: Known answers
+- Kind: unit
+- Text: The hashes and the digest shall come from outside the code under test (the file hashes of each package from PyPI, the hashes of the downloads from a download of the pinned release, the digest from the registry), not from a run of the check; each check shall be shown to fail on a planted change: a lock entry without a hash, a base image named by its tag, a downloaded archive with other content, a bill that does not match its sources.
+- Rationale: A hash taken from the file that it is meant to protect protects nothing, and a check that cannot fail passes whatever the files say.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
 - Status: Draft

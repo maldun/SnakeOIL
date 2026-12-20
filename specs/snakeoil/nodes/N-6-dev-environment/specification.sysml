@@ -25,7 +25,7 @@ package Spec_snakeoil_nodes_N_6_dev_environment {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Container | Image with the toolchain | REQ-ENV-001, REQ-ENV-002, REQ-ENV-003 |
+        //| | 1 | Container | Image with the toolchain | REQ-ENV-001, REQ-ENV-002, REQ-ENV-003, REQ-ENV-009, REQ-ENV-010 |
         //| | 2 | Virtual environment | Translator-only setup without Java | REQ-ENV-004 |
         //| | 3 | Check commands | One command per check | REQ-ENV-005, REQ-ENV-006, REQ-ENV-007 |
         //| | 4 | Environment problems | What the developer sees when something is missing | REQ-ENV-008 |
@@ -176,6 +176,42 @@ package Spec_snakeoil_nodes_N_6_dev_environment {
         }
         dependency 'REQ-ENV-008:Parent:REQ-REP-004' from 'REQ-ENV-008' to 'REQ-REP-004';
         dependency 'REQ-ENV-008:Verified by:TC-ENV-008' from 'REQ-ENV-008' to 'TC-ENV-008';
+        requirement def <'REQ-ENV-009'> ReqEnv009 {
+            doc /* The DevEnvironment shall list in the lock file every package that the tools need, each with the SHA-256 hashes of its files, and shall install from the lock file with hash checking switched on. */
+            attribute '@Title' = "Hashes in the lock file";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "DevEnvironment"; // joined
+            attribute 'Group' = "Container";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-1 of report 4: a lock file without hashes is not a lock, the installed tools differ with the day. HR-004, DEP-2 to DEP-4.";
+            attribute 'Parent' = "REQ-REP-004";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-ENV-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-52 proposed 2026-12-21";
+        }
+        dependency 'REQ-ENV-009:Parent:REQ-REP-004' from 'REQ-ENV-009' to 'REQ-REP-004';
+        dependency 'REQ-ENV-009:Verified by:TC-ENV-009' from 'REQ-ENV-009' to 'TC-ENV-009';
+        requirement def <'REQ-ENV-010'> ReqEnv010 {
+            doc /* The DevEnvironment shall build the image from a base image that the container recipe names with its SHA-256 digest. */
+            attribute '@Title' = "Base image by digest";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "DevEnvironment"; // joined
+            attribute 'Group' = "Container";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-1 of report 4: a tag moves (the tag of the Temurin image did between 2026-11-11 and 2026-12-21); all checks ran against one image.";
+            attribute 'Parent' = "REQ-REP-004";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-ENV-010";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-52 proposed 2026-12-21";
+        }
+        dependency 'REQ-ENV-010:Parent:REQ-REP-004' from 'REQ-ENV-010' to 'REQ-REP-004';
+        dependency 'REQ-ENV-010:Verified by:TC-ENV-010' from 'REQ-ENV-010' to 'TC-ENV-010';
         //| ## Assumptions
         //|
         requirement def <'ASM-002'> Asm002 {
@@ -197,5 +233,7 @@ package Spec_snakeoil_nodes_N_6_dev_environment {
         //| | REQ-ENV-006 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-006 | Draft |
         //| | REQ-ENV-007 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-007 | Draft |
         //| | REQ-ENV-008 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-008 | Draft |
+        //| | REQ-ENV-009 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-009 | Draft |
+        //| | REQ-ENV-010 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-010 | Draft |
     }
 }

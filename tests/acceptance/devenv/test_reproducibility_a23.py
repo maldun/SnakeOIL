@@ -37,14 +37,16 @@ def test_tc_rep_003_one_command_per_check(command: str, expected: str) -> None:
 def test_tc_rep_004_the_container_recipe() -> None:
     """TC-REP-004: Python 3.12, Java 21 JDK and the pinned tools.
 
-    Example: every lock line is `name==version`.
+    Example: every requirement line is `name==version` (hash lines since A-52).
     """
     # Given the recipe and the lock / When they are read
     recipe = (ROOT / "containers" / "Containerfile").read_text()
     lock = [
-        line.strip()
+        line.strip().removesuffix(" \\")
         for line in (ROOT / "requirements-dev.lock").read_text().splitlines()
-        if line.strip() and not line.startswith("#")
+        if line.strip()
+        and not line.startswith("#")
+        and not line.lstrip().startswith("--hash=")
     ]
 
     # Then the recipe names both and installs from the lock

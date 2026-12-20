@@ -26,9 +26,9 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
-        //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
+        //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
         //| | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
-        //| | 4 | Environment | Pinned release and library | REQ-CHK-011 |
+        //| | 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013 |
         //| | 5 | Interface contracts | What the node hands to others | IF-005 |
         //|
         //| ## Requirements
@@ -269,6 +269,44 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         dependency 'REQ-CHK-012:Verified by:TC-REF-020' from 'REQ-CHK-012' to 'TC-REF-020';
         dependency 'REQ-CHK-012:Verified by:TC-REF-021' from 'REQ-CHK-012' to 'TC-REF-021';
         dependency 'REQ-CHK-012:Verified by:TC-REF-022' from 'REQ-CHK-012' to 'TC-REF-022';
+        requirement def <'REQ-CHK-013'> ReqChk013 {
+            doc /* When the pilot archive is downloaded, the ReferenceCheck shall compare its SHA-256 with the value in the pin file and, if they differ, report both values and unpack nothing. */
+            attribute '@Title' = "The pilot archive is checked";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Environment";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-1 of report 4: the pilot zip (126 MB) was downloaded by tag with no checksum and unpacked. ASM-003.";
+            attribute 'Parent' = "REQ-REF-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-CHK-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-52 proposed 2026-12-21";
+        }
+        dependency 'REQ-CHK-013:Parent:REQ-REF-001' from 'REQ-CHK-013' to 'REQ-REF-001';
+        dependency 'REQ-CHK-013:Verified by:TC-CHK-013' from 'REQ-CHK-013' to 'TC-CHK-013';
+        requirement def <'REQ-CHK-014'> ReqChk014 {
+            doc /* When the examples archive is downloaded, the ReferenceCheck shall compare the SHA-256 of its uncompressed tar with the value in the pin file and, if they differ, report both values and write nothing into `third_party/`. */
+            attribute '@Title' = "The examples archive is checked";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Fetch the examples";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-1 of report 4. The tar and not the `.tar.gz` is hashed: the compression of a tag archive is GitHub's choice and has changed before.";
+            attribute 'Parent' = "REQ-REF-002";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-CHK-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-52 proposed 2026-12-21";
+        }
+        dependency 'REQ-CHK-014:Parent:REQ-REF-002' from 'REQ-CHK-014' to 'REQ-REF-002';
+        dependency 'REQ-CHK-014:Verified by:TC-CHK-014' from 'REQ-CHK-014' to 'TC-CHK-014';
         //| ## Assumptions
         //|
         requirement def <'ASM-003'> Asm003 {
@@ -293,6 +331,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | REQ-CHK-009 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-009 | Draft |
         //| | REQ-CHK-010 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-010 | Draft |
         //| | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
+        //| | REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
+        //| | REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
         //|
         requirement def <'IF-005'> If005 {
             doc /* The ReferenceCheck shall provide the result of a check as a report with the verdict accepted or rejected and each pilot message with its severity, text, line and column. */

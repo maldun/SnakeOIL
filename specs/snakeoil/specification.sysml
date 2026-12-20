@@ -32,7 +32,7 @@ package Spec_snakeoil {
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005 |
+        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -1025,6 +1025,25 @@ package Spec_snakeoil {
         }
         dependency 'REQ-REP-005:Parent:HR-003' from 'REQ-REP-005' to 'HR-003';
         dependency 'REQ-REP-005:Verified by:TC-REP-005' from 'REQ-REP-005' to 'TC-REP-005';
+        requirement def <'REQ-REP-006'> ReqRep006 {
+            doc /* The SnakeOILSystem shall carry the file `sbom.cdx.json`, a CycloneDX bill of materials written by `tools/make_sbom.py`, that lists each package of the lock file with its version and hashes, the two downloads of the OMG release with their hashes and the base image of the container recipe. */
+            attribute '@Title' = "Bill of materials";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reproducibility and environment";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "HR-004; release_check S5 (report 4, M-7). A bill that is written by hand is stale after the next change of the lock file.";
+            attribute 'Parent' = "HR-004";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)";
+            attribute 'Verified by' = "TC-REP-006";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-52 proposed 2026-12-21";
+        }
+        dependency 'REQ-REP-006:Parent:HR-004' from 'REQ-REP-006' to 'HR-004';
+        dependency 'REQ-REP-006:Verified by:TC-REP-006' from 'REQ-REP-006' to 'TC-REP-006';
         requirement def <'REQ-REF-001'> ReqRef001 {
             doc /* When a SysML file is checked, the SnakeOILSystem shall run the OMG pilot implementation on the file and report accepted or rejected with the pilot's messages. */
             attribute '@Title' = "Run the pilot";
@@ -2547,6 +2566,7 @@ package Spec_snakeoil {
         //| | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
         //| | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
         //| | REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
+        //| | REQ-REP-006 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-006 | Draft |
         //| | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
         //| | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
         //| | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |
@@ -2649,7 +2669,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4841,12 +4861,31 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A48-001:Applies to:TC-REF-023' from 'TR-A48-001' to 'TC-REF-023';
         dependency 'TR-A48-001:Applies to:TC-REF-024' from 'TR-A48-001' to 'TC-REF-024';
         dependency 'TR-A48-001:Applies to:TC-REF-025' from 'TR-A48-001' to 'TC-REF-025';
         dependency 'TR-A48-001:Requirement:REQ-REF-015' from 'TR-A48-001' to 'REQ-REF-015';
+        requirement def <'TR-A52-001'> TrA52001 {
+            doc /* The hashes and the digest shall come from outside the code under test (the file hashes of each package from PyPI, the hashes of the downloads from a download of the pinned release, the digest from the registry), not from a run of the check; each check shall be shown to fail on a planted change: a lock entry without a hash, a base image named by its tag, a downloaded archive with other content, a bill that does not match its sources. */
+            attribute '@Title' = "A-52 the supply chain checks have outside expectations and can fail";
+            attribute 'Applies to' = "TC-ENV-009, TC-ENV-010, TC-CHK-013, TC-CHK-014, TC-REP-006";
+            attribute 'Requirement' = "REQ-ENV-009";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A hash taken from the file that it is meant to protect protects nothing, and a check that cannot fail passes whatever the files say.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A52-001:Applies to:TC-ENV-009' from 'TR-A52-001' to 'TC-ENV-009';
+        dependency 'TR-A52-001:Applies to:TC-ENV-010' from 'TR-A52-001' to 'TC-ENV-010';
+        dependency 'TR-A52-001:Applies to:TC-CHK-013' from 'TR-A52-001' to 'TC-CHK-013';
+        dependency 'TR-A52-001:Applies to:TC-CHK-014' from 'TR-A52-001' to 'TC-CHK-014';
+        dependency 'TR-A52-001:Applies to:TC-REP-006' from 'TR-A52-001' to 'TC-REP-006';
+        dependency 'TR-A52-001:Requirement:REQ-ENV-009' from 'TR-A52-001' to 'REQ-ENV-009';
     }
     // file: test-spec.md
     package test_spec {
@@ -4957,6 +4996,28 @@ package Spec_snakeoil {
             attribute 'Limit / tolerance' = "message contains 'no container engine' (stage 1)";
             // derived
             objective { verify requirement : 'REQ-ENV-008'; }
+        }
+        verification def <'TC-ENV-009'> TcEnv009 {
+            // style: row
+            attribute 'Test ID' = "TC-ENV-009";
+            attribute 'Verifies' = "REQ-ENV-009";
+            attribute 'Level' = "unit";
+            attribute 'Setup / inputs' = "requirements-dev.lock and Containerfile";
+            attribute 'Expected result' = "every package has hashes, pip is told to require them; a lock entry without a hash or with a malformed one is reported";
+            attribute 'Limit / tolerance' = "exact (stage 0)";
+            // derived
+            objective { verify requirement : 'REQ-ENV-009'; }
+        }
+        verification def <'TC-ENV-010'> TcEnv010 {
+            // style: row
+            attribute 'Test ID' = "TC-ENV-010";
+            attribute 'Verifies' = "REQ-ENV-010";
+            attribute 'Level' = "unit";
+            attribute 'Setup / inputs' = "Containerfile";
+            attribute 'Expected result' = "one FROM line with `@sha256:` and 64 hex digits; a line with a tag only is not accepted";
+            attribute 'Limit / tolerance' = "exact (stage 0)";
+            // derived
+            objective { verify requirement : 'REQ-ENV-010'; }
         }
         verification def <'TC-CHK-001'> TcChk001 {
             // style: row
@@ -5078,6 +5139,28 @@ package Spec_snakeoil {
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-CHK-011'; }
+        }
+        verification def <'TC-CHK-013'> TcChk013 {
+            // style: row
+            attribute 'Test ID' = "TC-CHK-013";
+            attribute 'Verifies' = "REQ-CHK-013";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "pin file with `kernel_sha256`, a downloader that serves the right or another zip";
+            attribute 'Expected result' = "the other zip: PilotUnavailable naming both hashes and nothing unpacked; the right one unpacked; the committed pin file has a SHA-256";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-CHK-013'; }
+        }
+        verification def <'TC-CHK-014'> TcChk014 {
+            // style: row
+            attribute 'Test ID' = "TC-CHK-014";
+            attribute 'Verifies' = "REQ-CHK-014";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "pin file with `examples_sha256`, a downloader that serves the tar compressed two ways, and another tar";
+            attribute 'Expected result' = "both compressions are unpacked; the other tar: exit 2, both hashes named, `third_party/omg-examples` absent; the committed pin file has a SHA-256";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-CHK-014'; }
         }
         verification def <'SMOKE-ENV-001'> SmokeEnv001 {
             // style: row
@@ -9354,6 +9437,16 @@ package Spec_snakeoil {
             attribute 'c6' = "every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it";
             attribute 'c7' = "exact (stage 0)";
         }
+        verification def <'TC-REP-006'> TcRep006 {
+            // style: row
+            attribute 'c1' = "TC-REP-006";
+            attribute 'c2' = "REQ-REP-006";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "0";
+            attribute 'c5' = "`sbom.cdx.json`, `tools/make_sbom.py`, the lock file, the pin file and the recipe";
+            attribute 'c6' = "the file equals what the program makes from the sources; every lock package is a component with version and hashes; the downloads and the image are listed; a changed lock file changes the components";
+            attribute 'c7' = "exact (stage 0)";
+        }
         verification def <'TC-REF-001'> TcRef001 {
             // style: row
             attribute 'c1' = "TC-REF-001";
@@ -13352,8 +13445,64 @@ package Spec_snakeoil {
             attribute 'Then' = "every file names `SPDX-License-Identifier: MPL-2.0`";
             attribute 'And' = "a scan of one file with the line, one with `LGPL-3.0-or-later` and one without any reports the last two";
             attribute 'And#2' = "`LICENSE` is the MPL-2.0 text, `pyproject.toml` and the README name MPL-2.0, and no `COPYING` file is left"; // repeat
+            // blank-after: 2
             // derived
             objective { verify requirement : 'REQ-REP-005'; }
+        }
+        verification def <'TC-ENV-009#scenario'> TcEnv009Scenario {
+            attribute '@Title' = "Every package of the lock file has hashes";
+            attribute 'Verifies' = "REQ-ENV-009";
+            attribute 'Given' = "the lock file `requirements-dev.lock` and the Containerfile";
+            attribute 'When' = "both are read";
+            attribute 'Then' = "every requirement is `name==version` followed by `--hash=sha256:` lines with 64 hex digits; pytest, ruff and mypy are listed";
+            attribute 'And' = "the Containerfile installs from the lock file with `--require-hashes`";
+            attribute 'And#2' = "a lock entry without a hash and one with another hash algorithm are reported"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-ENV-009'; }
+        }
+        verification def <'TC-ENV-010#scenario'> TcEnv010Scenario {
+            attribute '@Title' = "The base image is fixed by digest";
+            attribute 'Verifies' = "REQ-ENV-010";
+            attribute 'Given' = "the Containerfile";
+            attribute 'When' = "its `FROM` lines are read";
+            attribute 'Then' = "there is one, it names `temurin:21-jdk-noble` and ends in `@sha256:` and 64 hex digits";
+            attribute 'And' = "a name with a tag only does not match";
+            // derived
+            objective { verify requirement : 'REQ-ENV-010'; }
+        }
+        verification def <'TC-CHK-013#scenario'> TcChk013Scenario {
+            attribute '@Title' = "The pilot archive is checked";
+            attribute 'Verifies' = "REQ-CHK-013";
+            attribute 'Given' = "a pin file with the SHA-256 of an archive, and a downloader that serves that archive or another one";
+            attribute 'When' = "the runner prepares the pilot";
+            attribute 'Then' = "the other archive is refused (PilotUnavailable) with both hashes in the message and nothing unpacked";
+            attribute 'And' = "the right archive is unpacked";
+            attribute 'And#2' = "the committed `tools/pins.toml` has a SHA-256 for the pilot archive"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-CHK-013'; }
+        }
+        verification def <'TC-CHK-014#scenario'> TcChk014Scenario {
+            attribute '@Title' = "The examples archive is checked";
+            attribute 'Verifies' = "REQ-CHK-014";
+            attribute 'Given' = "a pin file with the SHA-256 of a tar, and a downloader that serves that tar compressed at level 1, at level 9, or another tar";
+            attribute 'When' = "the examples are fetched";
+            attribute 'Then' = "both compressions are unpacked and the exit code is 0";
+            attribute 'And' = "the other tar gives exit code 2, a message with both hashes, and no `third_party/omg-examples` folder";
+            attribute 'And#2' = "the committed `tools/pins.toml` has a SHA-256 for the examples"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-CHK-014'; }
+        }
+        verification def <'TC-REP-006#scenario'> TcRep006Scenario {
+            attribute '@Title' = "The bill of materials matches its sources";
+            attribute 'Verifies' = "REQ-REP-006";
+            attribute 'Given' = "`sbom.cdx.json`, `tools/make_sbom.py`, the lock file, `tools/pins.toml` and the Containerfile";
+            attribute 'When' = "the bill is made again from the sources";
+            attribute 'Then' = "it equals the committed file";
+            attribute 'And' = "every package of the lock file is a component with its version and hashes; the two OMG downloads and the base image are listed";
+            attribute 'And#2' = "a changed version in the lock file changes the components"; // repeat
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REP-006'; }
         }
         verification def <'TC-REF-001#scenario'> TcRef001Scenario {
             attribute '@Title' = "A file is checked and the verdict reported";

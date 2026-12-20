@@ -8,9 +8,9 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
-| 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
+| 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
 | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
-| 4 | Environment | Pinned release and library | REQ-CHK-011 |
+| 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013 |
 | 5 | Interface contracts | What the node hands to others | IF-005 |
 
 ## Requirements
@@ -184,6 +184,34 @@
 - Status: Approved
 - History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
 
+### REQ-CHK-013 – The pilot archive is checked
+- Level: high   Subject: ReferenceCheck
+- Group: Environment
+- Text: When the pilot archive is downloaded, the ReferenceCheck shall compare its SHA-256 with the value in the pin file and, if they differ, report both values and unpack nothing.
+- Rationale: M-1 of report 4: the pilot zip (126 MB) was downloaded by tag with no checksum and unpacked. ASM-003.
+- Parent: REQ-REF-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-CHK-013
+- Status: Draft
+- History: A-52 proposed 2026-12-21
+
+### REQ-CHK-014 – The examples archive is checked
+- Level: high   Subject: ReferenceCheck
+- Group: Fetch the examples
+- Text: When the examples archive is downloaded, the ReferenceCheck shall compare the SHA-256 of its uncompressed tar with the value in the pin file and, if they differ, report both values and write nothing into `third_party/`.
+- Rationale: M-1 of report 4. The tar and not the `.tar.gz` is hashed: the compression of a tag archive is GitHub's choice and has changed before.
+- Parent: REQ-REF-002
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-CHK-014
+- Status: Draft
+- History: A-52 proposed 2026-12-21
+
 ## Assumptions
 
 ### ASM-003 – Pilot release available
@@ -206,6 +234,8 @@
 | REQ-CHK-009 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-009 | Draft |
 | REQ-CHK-010 | high | REQ-REF-003 | ReferenceCheck | – | – | TC-CHK-010 | Draft |
 | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
+| REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
+| REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
 
 ### IF-005 – Check report interface
 - Level: high   Subject: ReferenceCheck

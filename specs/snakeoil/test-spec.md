@@ -13,6 +13,8 @@
 | TC-ENV-006 | REQ-ENV-006 | component | local mode with fake `ruff` (exit 0, then exit 1) | exit code follows the tool | 0 only if clean (stage 1) |
 | TC-ENV-007 | REQ-ENV-007 | component | local mode with fake `mypy` (exit 0, then exit 1) | exit code follows the tool | 0 only if clean (stage 1) |
 | TC-ENV-008 | REQ-ENV-008 | component | container mode with neither podman nor docker on PATH | message and non-zero exit | message contains 'no container engine' (stage 1) |
+| TC-ENV-009 | REQ-ENV-009 | unit | requirements-dev.lock and Containerfile | every package has hashes, pip is told to require them; a lock entry without a hash or with a malformed one is reported | exact (stage 0) |
+| TC-ENV-010 | REQ-ENV-010 | unit | Containerfile | one FROM line with `@sha256:` and 64 hex digits; a line with a tag only is not accepted | exact (stage 0) |
 | TC-CHK-001 | REQ-CHK-001 | component | fake pilot runner; file `a.sysml` | runner called once with that file | exact (stage 1) |
 | TC-CHK-002 | REQ-CHK-002 | component | recorded real transcripts: clean, with warning only, with errors | verdicts accepted, accepted, rejected | exact (stage 1) |
 | TC-CHK-003 | REQ-CHK-003 | component | transcript `rejected_broken` | each message listed with severity, line and column | all 5 messages (stage 1) |
@@ -24,6 +26,8 @@
 | TC-CHK-009 | REQ-CHK-009 | component | list file with three paths; fake runner: accepted, rejected, accepted | one verdict per file | exact (stage 1) |
 | TC-CHK-010 | REQ-CHK-010 | component | same as TC-CHK-009 | last line reports the counts | exact (stage 1) |
 | TC-CHK-011 | REQ-CHK-011 | component | pin file with `pilot_tag` T1 | runner receives tag T1 | exact (stage 1) |
+| TC-CHK-013 | REQ-CHK-013 | component | pin file with `kernel_sha256`, a downloader that serves the right or another zip | the other zip: PilotUnavailable naming both hashes and nothing unpacked; the right one unpacked; the committed pin file has a SHA-256 | exact (stage 1) |
+| TC-CHK-014 | REQ-CHK-014 | component | pin file with `examples_sha256`, a downloader that serves the tar compressed two ways, and another tar | both compressions are unpacked; the other tar: exit 2, both hashes named, `third_party/omg-examples` absent; the committed pin file has a SHA-256 | exact (stage 1) |
 | SMOKE-ENV-001 | REQ-ENV-001 | smoke | real engine on the owner's machine | image builds; python3.12 and javac 21 inside | exit 0 (stage 3) |
 | SMOKE-CHK-001 | REQ-CHK-001 | smoke | real pilot, pinned release, Flashlight example fetched | ACCEPTED | verdict (stage 3) |
 | SMOKE-CHK-002 | REQ-CHK-002 | smoke | real pilot, deliberately broken file | REJECTED with a line and column | verdict (stage 3) |
@@ -459,6 +463,7 @@
 | TC-REP-003 | REQ-REP-003 | component | 1 | One command per check: DEV_MODE=local | exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src` | exact (stage 1) |
 | TC-REP-004 | REQ-REP-004 | unit | 0 | The container recipe: `containers/Containerfile` and `requirements-dev.lock` | the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them | exact (stage 0) |
 | TC-REP-005 | REQ-REP-005 | unit | 0 | the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README, and three small files made by the check | every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it | exact (stage 0) |
+| TC-REP-006 | REQ-REP-006 | unit | 0 | `sbom.cdx.json`, `tools/make_sbom.py`, the lock file, the pin file and the recipe | the file equals what the program makes from the sources; every lock package is a component with version and hashes; the downloads and the image are listed; a changed lock file changes the components | exact (stage 0) |
 | TC-REF-001 | REQ-REF-001 | component | 1 | A file is checked and the verdict reported: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken` | the runner gets the file; `ACCEPTED` and exit code 0; `REJECTED`, all 5 messages and exit code 1 | exact (stage 1) |
 | TC-REF-002 | REQ-REF-002 | component | 1 | The examples are fetched into an untracked folder: a temporary root with the pin file and a fake downloader | the example lies under `third_party/omg-examples/<tag>/`; the repository's `.gitignore` excludes `/third_party/` | exact (stage 1) |
 | TC-REF-003 | REQ-REF-003 | component | 1 | The corpus run reports each file: a list of two existing files and a fake runner answering accepted, then rejected | one verdict line per file with its name, the last line `1 accepted, 1 rejected`, exit code 1 | exact (stage 1) |
@@ -3005,6 +3010,45 @@ package Snake {
 - And: a scan of one file with the line, one with `LGPL-3.0-or-later` and one without any reports the last two
 - And: `LICENSE` is the MPL-2.0 text, `pyproject.toml` and the README name MPL-2.0, and no `COPYING` file is left
 
+
+### TC-ENV-009 – Every package of the lock file has hashes
+- Verifies: REQ-ENV-009
+- Given: the lock file `requirements-dev.lock` and the Containerfile
+- When: both are read
+- Then: every requirement is `name==version` followed by `--hash=sha256:` lines with 64 hex digits; pytest, ruff and mypy are listed
+- And: the Containerfile installs from the lock file with `--require-hashes`
+- And: a lock entry without a hash and one with another hash algorithm are reported
+
+### TC-ENV-010 – The base image is fixed by digest
+- Verifies: REQ-ENV-010
+- Given: the Containerfile
+- When: its `FROM` lines are read
+- Then: there is one, it names `temurin:21-jdk-noble` and ends in `@sha256:` and 64 hex digits
+- And: a name with a tag only does not match
+
+### TC-CHK-013 – The pilot archive is checked
+- Verifies: REQ-CHK-013
+- Given: a pin file with the SHA-256 of an archive, and a downloader that serves that archive or another one
+- When: the runner prepares the pilot
+- Then: the other archive is refused (PilotUnavailable) with both hashes in the message and nothing unpacked
+- And: the right archive is unpacked
+- And: the committed `tools/pins.toml` has a SHA-256 for the pilot archive
+
+### TC-CHK-014 – The examples archive is checked
+- Verifies: REQ-CHK-014
+- Given: a pin file with the SHA-256 of a tar, and a downloader that serves that tar compressed at level 1, at level 9, or another tar
+- When: the examples are fetched
+- Then: both compressions are unpacked and the exit code is 0
+- And: the other tar gives exit code 2, a message with both hashes, and no `third_party/omg-examples` folder
+- And: the committed `tools/pins.toml` has a SHA-256 for the examples
+
+### TC-REP-006 – The bill of materials matches its sources
+- Verifies: REQ-REP-006
+- Given: `sbom.cdx.json`, `tools/make_sbom.py`, the lock file, `tools/pins.toml` and the Containerfile
+- When: the bill is made again from the sources
+- Then: it equals the committed file
+- And: every package of the lock file is a component with its version and hashes; the two OMG downloads and the base image are listed
+- And: a changed version in the lock file changes the components
 ### TC-REF-001 – A file is checked and the verdict reported
 - Verifies: REQ-REF-001
 - Given: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken`

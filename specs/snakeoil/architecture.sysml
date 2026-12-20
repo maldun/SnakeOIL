@@ -233,6 +233,8 @@ package SnakeOILArchitecture {
     satisfy reqRep004 by system.devEnvironment;
     requirement reqRep005 : Spec_snakeoil::requirements::ReqRep005;
     satisfy reqRep005 by system;
+    requirement reqRep006 : Spec_snakeoil::requirements::ReqRep006;
+    satisfy reqRep006 by system;
     requirement reqRef001 : Spec_snakeoil::requirements::ReqRef001;
     satisfy reqRef001 by system.referenceCheck;
     requirement reqRef002 : Spec_snakeoil::requirements::ReqRef002;
@@ -269,6 +271,10 @@ package SnakeOILArchitecture {
     satisfy reqChk011Node by system.referenceCheck;
     requirement reqChk012Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk012;
     satisfy reqChk012Node by system.referenceCheck;
+    requirement reqChk013Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk013;
+    satisfy reqChk013Node by system.referenceCheck;
+    requirement reqChk014Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk014;
+    satisfy reqChk014Node by system.referenceCheck;
     requirement reqEnv001Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv001;
     satisfy reqEnv001Node by system.devEnvironment;
     requirement reqEnv002Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv002;
@@ -285,6 +291,10 @@ package SnakeOILArchitecture {
     satisfy reqEnv007Node by system.devEnvironment;
     requirement reqEnv008Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv008;
     satisfy reqEnv008Node by system.devEnvironment;
+    requirement reqEnv009Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv009;
+    satisfy reqEnv009Node by system.devEnvironment;
+    requirement reqEnv010Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv010;
+    satisfy reqEnv010Node by system.devEnvironment;
 
     // slice 2: language library, diagnostics, reader and writer
     requirement reqLib001Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib001;
