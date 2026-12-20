@@ -206,3 +206,27 @@ def test_tc_ref_023_a_definition_is_folded_into_its_usage() -> None:
     # Then they differ without the edit and are the same with it
     assert not plain.equal
     assert folded.equal
+
+
+def connection(first: str, second: str) -> str:
+    """A package whose connection has an end that is a chain of two elements."""
+    return (
+        "Namespace\n  OwningMembership\n    Package declaredName=P\n"
+        f"      OwningMembership\n        PartDefinition declaredName={first}\n"
+        f"          FeatureMembership\n            PortUsage declaredName={second}\n"
+        "      OwningMembership\n        ConnectionUsage\n"
+        f"          EndFeatureMembership position=1\n            ReferenceUsage chain->chain(P::{first}.P::{first}::{second})\n"
+    )
+
+
+def test_tc_ref_025_the_parts_of_a_chain_are_elements_and_not_names() -> None:
+    """TC-REF-025: a reference to a chain of features is compared by its parts.
+
+    Example: `chain(P::A.P::A::p)` and `chain(P::B.P::B::q)` are the same.
+    """
+    # Given two models whose connection ends name a chain of two elements with other names
+    # When they are compared
+    same = graph.compare(connection("A", "p"), connection("B", "q"))
+
+    # Then they are the same
+    assert same.equal

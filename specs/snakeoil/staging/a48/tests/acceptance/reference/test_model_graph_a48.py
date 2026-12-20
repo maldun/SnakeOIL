@@ -53,17 +53,17 @@ BASE = """package P {
 # one change each: a kind, an attribute, an owner, a typing target, the order of the ends of
 # a connection, a removed member, an added member, a conjugated port against a plain one
 CHANGES = {
-    "kind": ("part def Hub", "item def Hub"),
-    "attribute": ("part s : Sensor;", "part s : Sensor[2];"),
-    "owner": (
-        "    attribute def Mass :> Real;\n    port def",
-        "    port def",
-    ),
-    "typing": ("attribute weight : Mass;", "attribute weight : Temp;"),
-    "end": ("connect s.outp to h.inp;", "connect h.inp to s.outp;"),
-    "removed": ("        part h : Hub;\n        connect s.outp to h.inp;\n", ""),
-    "added": ("part def Hub {", "part def Spare; part def Hub {"),
-    "conjugate": ("port inp : ~DataPort;", "port inp : DataPort;"),
+    "kind": [("part def Hub", "item def Hub")],
+    "attribute": [("part s : Sensor;", "part s : Sensor[2];")],
+    "owner": [
+        ("    attribute def Mass :> Real;\n", ""),
+        ("part def Sensor {", "part def Sensor { attribute def Mass :> Real;"),
+    ],
+    "typing": [("attribute weight : Mass;", "attribute weight : Temp;")],
+    "end": [("connect s.outp to h.inp;", "connect h.inp to s.outp;")],
+    "removed": [("        part h : Hub;\n        connect s.outp to h.inp;\n", "")],
+    "added": [("part def Hub {", "part def Spare; part def Hub {")],
+    "conjugate": [("port inp : ~DataPort;", "port inp : DataPort;")],
 }
 
 
@@ -146,10 +146,13 @@ def test_tc_ref_024_a_planted_change_is_reported(tmp_path: Path) -> None:
     # Given a model and eight copies with one change each
     files = [tmp_path / "base.sysml"]
     files[0].write_text(BASE, "utf-8")
-    for key, (old, new) in CHANGES.items():
-        assert BASE.count(old) == 1, key
+    for key, replacements in CHANGES.items():
+        text = BASE
+        for old, new in replacements:
+            assert text.count(old) == 1, key
+            text = text.replace(old, new)
         copy = tmp_path / f"{key}.sysml"
-        copy.write_text(BASE.replace(old, new), "utf-8")
+        copy.write_text(text, "utf-8")
         files.append(copy)
 
     # When the pilot resolves them and the graphs are compared with the model

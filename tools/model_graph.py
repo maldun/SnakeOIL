@@ -143,6 +143,20 @@ def _generic(key: str, root_name: str) -> str:
     )
 
 
+def _resolve(key: str, by_name: dict[str, int], root_name: str) -> list[int | str]:
+    """What a reference points at: elements of the model (a chain gives one for each part) or a label."""
+    if key in by_name:
+        return [by_name[key]]
+    if key.startswith("chain(") and key.endswith(")"):
+        parts = [by_name.get(part) for part in key[6:-1].split(".")]
+        if all(part is not None for part in parts):
+            return [part for part in parts if part is not None]
+        return ["chain of elements the pilot makes up"]
+    if root_name and key.startswith(root_name + "::"):
+        return [_generic(key, root_name)]
+    return [key]
+
+
 def build(dump: str) -> Graph:
     """The graph of a dumped model: memberships are folded into the label of the edge."""
     nodes, parent = _parse(dump)
@@ -183,17 +197,25 @@ def build(dump: str) -> Graph:
     outside: dict[str, int] = {}
     for node in sorted(keep):
         for label, target in nodes[node][2]:
-            key = target.replace("'", "")
-            found = by_name.get(key)
-            if found is None:
-                if root_name and key.startswith(root_name + "::"):
-                    key = _generic(key, root_name)
-                if key not in outside:
-                    outside[key] = max(nodes, default=0) + 1 + len(outside)
-                    graph.labels[outside[key]] = f"outside {key}"
-                    graph.kinds[outside[key]] = "outside"
-                found = outside[key]
-            graph.edges.append((node, f"ref:{label}", found))
+            steps = _resolve(target.replace("'", ""), by_name, root_name)
+            for index, step in enumerate(steps):
+                found = (
+                    step
+                    if isinstance(step, int)
+                    else outside.setdefault(
+                        step, max(nodes, default=0) + 1 + len(outside)
+                    )
+                )
+                if not isinstance(step, int) and found not in graph.labels:
+                    graph.labels[found] = f"outside {step}"
+                    graph.kinds[found] = "outside"
+                graph.edges.append(
+                    (
+                        node,
+                        f"ref:{label}" + (f".{index}" if len(steps) > 1 else ""),
+                        found,
+                    )
+                )
     return graph
 
 
