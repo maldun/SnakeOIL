@@ -29,15 +29,15 @@
 - Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
 
 **Done today (2026-12-20)** (commits in `git log`, newest first)
-- A-37 installed and committed (`7199ec7`): REQ-WRT-012 to 014 and REQ-CHK-012 refine REQ-STR-041 to 043 and REQ-REF-012; REQ-SWR-063 to 067 re-parented; REQ-REF-011, 013, 014 whole-node (`decomposition.yaml` step 6 decides them). `decomp-check`: 0 errors, 14 warnings.
+- A-37 installed and committed (`7199ec7`), signed (`3c6c246`): REQ-WRT-012 to 014 and REQ-CHK-012 refine REQ-STR-041 to 043 and REQ-REF-012; REQ-SWR-063 to 067 re-parented; REQ-REF-011, 013, 014 whole-node (`decomposition.yaml` step 6 decides them). `decomp-check`: 0 errors, 14 warnings.
 - `architecture.sysml` rewritten (`81bb9b9`, `bb146a1`): part tree = node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for boundary ports. Picture of the tree: `architecture-tree.png`, drawn by `architecture-tree.py` (`9c30e37`); the requirement-mode renderer shows no nesting yet (prompt: `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`).
 - All 315 Draft requirements and test requirements Approved, signatures A-31, A-33 to A-36 and the reports A-30 to A-36 (`22ce812`); A-35/A-36 test requirements installed (`6e18fe7`); slice proposals moved to `specs/snakeoil/history/` (`cc84e0a`); L-1 of the A-36 report closed (`f68bd34`).
 
 **Waiting for maldun**
-1. Commit what is left in the tree: your approval of the N-5 document status (`Status: Approved` in `nodes/N-5-reference-check/requirements.md`) and the model mirror regenerated after you approved REQ-WRT-012 to 014 and REQ-CHK-012 (`nodes/N-3-writer/specification.sysml`, `nodes/N-5-reference-check/specification.sysml`). `7199ec7` has the mirror of those four as Draft.
-2. Signature of A-37: `Decided by:` and `Date:` are empty in `amendment-a37-parent-links.md` and in the A-37 entry of `implementation-log.md` (line 692).
+1. (done, `24946a7`) N-5 document approval and the model mirror after the A-37 approvals.
+2. (done, `3c6c246`) A-37 signed in `amendment-a37-parent-links.md` and in the log entry.
 3. Heading state: A-29 to A-36 in `implementation-log.md` are signed, the headings say `proposed`; `spec-form` reports 8 errors. The state word is yours to change.
-4. Question in the A-37 text: does the model comparison belong to N-5 (REQ-CHK-012 now) or N-6?
+4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
 5. `decomposition.yaml` (protected): the 11 leaves have no `code:` paths (K1 warnings, so the node borders and imports are not checked by `node_boundary_check`); IF-001, IF-003, IF-005 cross the system border without a `trust:` decision (3 warnings).
 6. Decide: the table `writer/library_features.py` is generated and compared with the pilot only by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
