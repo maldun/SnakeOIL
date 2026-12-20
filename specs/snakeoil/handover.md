@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-20: A-36 verified, A-37 and the architecture model done)
+## Start here (2026-12-20: A-36 verified, A-37 to A-40 and the architecture model done)
 
 **State.** Branch `goal/mvp`; the A-35/A-36 test requirements are installed (`6e18fe7`). A-36 (`96e153e`) was verified by a fresh session: `verification-report-a36.md` (commit `c833236`), proposal **verified**, no High or Medium finding, no regression. maldun decides the verdict. No CI.
 
@@ -29,6 +29,7 @@
 - Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
 
 **Done today (2026-12-20)** (commits in `git log`, newest first)
+- Node borders closed: A-38 (code map, trust decisions), A-39 (shared helpers in `src/snakeoil/support/`), the refactoring `57455cb` (N-2 and N-3 wire their children), A-40 (`node-borders` step). `node_boundary_check`: 0 errors (was 10); `decomp_check`: 0 errors, 1 warning (N-3.1 leaf exception). All signed (`84b445e`); 1191 fast checks pass; the pilot stages were not run after the refactoring.
 - A-37 installed and committed (`7199ec7`), signed (`3c6c246`): REQ-WRT-012 to 014 and REQ-CHK-012 refine REQ-STR-041 to 043 and REQ-REF-012; REQ-SWR-063 to 067 re-parented; REQ-REF-011, 013, 014 whole-node (`decomposition.yaml` step 6 decides them). `decomp-check`: 0 errors, 14 warnings.
 - `architecture.sysml` rewritten (`81bb9b9`, `bb146a1`): part tree = node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for boundary ports. Picture of the tree: `architecture-tree.png`, drawn by `architecture-tree.py` (`9c30e37`); the requirement-mode renderer shows no nesting yet (prompt: `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`).
 - All 315 Draft requirements and test requirements Approved, signatures A-31, A-33 to A-36 and the reports A-30 to A-36 (`22ce812`); A-35/A-36 test requirements installed (`6e18fe7`); slice proposals moved to `specs/snakeoil/history/` (`cc84e0a`); L-1 of the A-36 report closed (`f68bd34`).
@@ -38,7 +39,7 @@
 2. (done, `3c6c246`) A-37 signed in `amendment-a37-parent-links.md` and in the log entry.
 3. Heading state: A-29 to A-36 in `implementation-log.md` are signed, the headings say `proposed`; `spec-form` reports 8 errors. The state word is yours to change.
 4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
-5. `decomposition.yaml` (protected): A-38 (`04ef6e5`) and A-39 (`d66ffe1`) are installed and committed; **sign both log entries**. The three B2 errors left were closed in the code by a refactoring (parents wire their children, see the entry "Refactoring 2026-12-20" in the log; no amendment): `node_boundary_check` has 0 errors. **A-40** is staged (`staging/a40/`): `node-borders` as a stage-1 step of `stages.yaml`; run `staging/a40/install-a40.sh`, commit, sign the entry. The step needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
+5. (done) A-38 (`04ef6e5`), A-39 (`d66ffe1`) and A-40 (`ec6d6ea`) are installed, committed and signed (`84b445e`). `node-borders` is a stage-1 step now; it needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
 6. Decide: the table `writer/library_features.py` is generated and compared with the pilot only by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
 8. The verdict of `verification-report-a36.md` is signed; the goal tables (`goals/*/goal.md`) do not record the Verify phase yet.
