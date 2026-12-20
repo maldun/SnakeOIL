@@ -1,6 +1,6 @@
 ## SnakeOIL: first compiler, an OMG example, six further examples and the Snake model translate (v0.1.0 proposed)
 
-**Draft, not ready to merge.** Updated 2026-12-20 by the agent (tree at `2367428`; the stage runs below were made at `e945edb`, and repeated by the verifier of report 4 at `c71080b`). The gates in "Before this can merge" are open.
+**Draft, not ready to merge.** Updated 2026-12-21 by the agent (the stage run below was made at `9de6caf` after A-45 to A-48; earlier runs at `e945edb`, and by the verifier of report 4 at `c71080b`). The gates in "Before this can merge" are open.
 
 **Goal:** G-MVP (iteration; supervised)   **Branch:** goal/mvp → main
 **Accepted by:** – (supervised; the person who merges)
@@ -18,7 +18,7 @@
 - `tools/model_compare.py`: do two SysML files mean the same, resolved by the pilot.
 - Architecture as a model: `specs/snakeoil/architecture.sysml` (part tree = node tree, ports and connections per interface), `decomposition.yaml` with the code map, the shared code in `src/snakeoil/support/`; the parents N-2 and N-3 wire their children, so the node borders of the code are closed (`node_boundary_check`: 0 errors; step `node-borders` in `stages.yaml`).
 - Examples in `examples/` (original). Deviations from the OMG forms: `docs/deviations.md`.
-- Size against `main`: 622 files (report 4), about 91,000 lines added, 2,000 removed (at `d4c183a`; the line count is not re-measured).
+- Size against `main` (`git diff --shortstat main..goal/mvp`, 2026-12-21): 659 files changed, 94,463 lines added, 1,976 removed.
 
 ### Requirements implemented
 Slices 1 to 9 (T-01 to T-51) and the amendments A-01 to A-42. Per feature and task: `prototype/status.md` (last updated at T-47); details: `implementation-log.md`. All 463 requirement blocks are Approved, and so are the test requirements (batch approval 2026-12-20, `22ce812`).
@@ -35,7 +35,7 @@ None recorded (no FB-xx).
 ### Checks (local runs in a clean clone at `e945edb`, 2026-12-20; no CI exists)
 | Check | Result |
 |---|---|
-| All 11 steps of `stages.yaml` | pass: unit 455, acceptance 715, integration 21 (1191 fast checks), large 33 + 13 + 18 + 6, `node-borders` 0 errors |
+| All 11 steps of `stages.yaml` | pass (clone at `9de6caf`, 2026-12-20): unit 464, acceptance 718, integration 21 (1203 fast checks), large 51 + 13 + 18 + 6, `node-borders` 0 errors |
 | `ruff`, `ruff format`, strict `mypy` | clean |
 | `trace_check.py` | 0 errors, 36 warnings (missing `@pytest.mark.req` markers) |
 | `model_sync.py` | no findings |
@@ -60,13 +60,13 @@ The clone of the stage run used the repository's `.venv` and `third_party/` (so 
 ### Before this can merge (all for maldun)
 1. (done) B-1: A-46 records the changed protected checks (signed `4116c21`, 2026-12-20).
 2. (done) B-2: maldun's review of the OMG ports (`manual-tests.md` table, A-49 signed 2026-12-20).
-3. (done) The verification of the whole goal after A-42: `verification-report-g-mvp-4.md`, signed. Left for you: its Medium findings (M-1 to M-9), above all M-3 (log the batch approval of 2026-12-20), M-4 (decide the CORPUS and subgoal records) and M-8 (the OMG ports exist only in untracked `third_party/`).
+3. (done) The verification of the whole goal after A-42: `verification-report-g-mvp-4.md`, signed. Done since: M-3 (A-51), M-4 (A-50, except item d), M-8 (backup of `third_party/`), M-7 and M-9 in part (this note). Left for you: the rest of the Medium findings (M-1, M-2, M-5, M-6) and, for M-8, a copy of `third_party/` on another disk (the OMG ports exist only in untracked `third_party/`).
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
 5. (done) `test_doc_check`: A-43 is installed (`e366ec9`) and signed (`28ac5e3`); 0 errors.
 6. Validation criteria: the goal files name VAL-001 (corpus) and VAL-002 (Snake) as exit criteria, but `test-spec.md` defines VAL-001 as the reference check and has no VAL-002 (not re-checked on 2026-12-20).
 7. Prototype tests PRT-18 and PRT-19 into `prototype-tests.yaml`; open rows of `decisions-needed.md` (not re-checked).
 8. Merge gate: `merge_gate.py` counts only CI runs. Either set up CI or record that local runs are accepted for this merge.
-9. Push: 65 commits of `goal/mvp` are not on `origin/goal/mvp` (2026-12-20).
+9. Push: 119 commits of `goal/mvp` are not on `origin/goal/mvp` (2026-12-21).
 
 ### Subgoal branches
 `goal/mvp.core` is contained in `goal/mvp`: nothing to merge. `goal/mvp.snake` and `goal/mvp.corpus` do not exist; their work is on `goal/mvp`.
@@ -75,7 +75,7 @@ The clone of the stage run used the repository's `.venv` and `third_party/` (so 
 See the known issues in `release-notes-v0.1.0.md`. Also open: lower findings of the slice reports and of the reports A-24 to A-36 (list in `handover.md`), the stale `deployment/current-state.md`.
 
 ### History
-Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it. 382 commits ahead of `main` (2026-12-20).
+Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it. 436 commits ahead of `main` (2026-12-21).
 
 ### Conflict resolutions after rebase
 None: `main` has no commit that `goal/mvp` lacks (fast-forward).
