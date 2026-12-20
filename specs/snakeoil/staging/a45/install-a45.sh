@@ -4,7 +4,8 @@
 #  2. test-spec.md: TC-REP-005 (table row and section).
 #  3. test-requirements.md: TR-A45-001 (protected).
 #  4. tests/acceptance/devenv/test_licence_a45.py (protected): red until the files carry the line.
-#  5. model_sync --write.
+#  5. architecture.sysml: satisfy link of REQ-REP-005 by the system.
+#  6. model_sync --write.
 # Run from the repository root:  bash specs/snakeoil/staging/a45/install-a45.sh
 # Safe to run twice.
 set -euo pipefail
@@ -90,6 +91,19 @@ if [ -f "$DEST" ] && ! cmp -s "$S/tests/test_licence_a45.py" "$DEST"; then
   echo "$DEST exists and differs; nothing changed there" >&2; exit 1
 fi
 cp "$S/tests/test_licence_a45.py" "$DEST"
+python3 - <<'PY'
+P = "specs/snakeoil/architecture.sysml"
+t = open(P, encoding="utf-8").read()
+if "reqRep005" in t:
+    print("architecture.sysml already has reqRep005")
+else:
+    a = "    satisfy reqRep004 by system.devEnvironment;\n"
+    if t.count(a) != 1:
+        raise SystemExit("anchor of reqRep004 not found; architecture.sysml unchanged")
+    t = t.replace(a, a + "    requirement reqRep005 : Spec_snakeoil::requirements::ReqRep005;\n    satisfy reqRep005 by system;\n")
+    open(P, "w", encoding="utf-8").write(t)
+    print("patched architecture.sysml")
+PY
 echo "--- model_sync --write"
 python3 "$SK/dev-workflow/scripts/model_sync.py" --spec-dir specs/snakeoil --write | tail -3
 echo "installed; the new check fails until the files named in the log entry carry the identifier"

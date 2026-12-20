@@ -14,7 +14,7 @@
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
+| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -714,6 +714,19 @@
 - Verified by: TC-REP-004
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
+
+### REQ-REP-005 – Licence of the files
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall carry the licence MPL-2.0: the file `LICENSE` holds its text, `pyproject.toml` and the README name it, and every Python, example, tool and Java file of `src/`, `examples/` and `tools/` names it in its first lines with the identifier `SPDX-License-Identifier: MPL-2.0`.
+- Rationale: HR-003, DEP-9; the licence was changed from LGPL-3.0-or-later to MPL-2.0 on 2026-12-15 (`relicense-mpl2.md`), and nothing checked that every file followed.
+- Parent: HR-003
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-REP-005
+- Status: Draft
+- History: A-45 proposed 2026-12-20
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
@@ -1730,6 +1743,7 @@
 | REQ-REP-002 | top | NFR-7 | SnakeOILSystem | – | – | TC-REP-002 | Draft |
 | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
 | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
+| REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
 | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
 | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
 | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |

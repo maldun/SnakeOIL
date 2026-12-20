@@ -455,6 +455,7 @@
 | TC-REP-002 | REQ-REP-002 | component | 1 | Translation needs no network: `examples/thermostat.pyio` and a process in which creating a socket raises | exit code 0 and the text equals that of a normal run | exact (stage 1) |
 | TC-REP-003 | REQ-REP-003 | component | 1 | One command per check: DEV_MODE=local | exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src` | exact (stage 1) |
 | TC-REP-004 | REQ-REP-004 | unit | 0 | The container recipe: `containers/Containerfile` and `requirements-dev.lock` | the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them | exact (stage 0) |
+| TC-REP-005 | REQ-REP-005 | unit | 0 | the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README, and three small files made by the check | every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it | exact (stage 0) |
 | TC-REF-001 | REQ-REF-001 | component | 1 | A file is checked and the verdict reported: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken` | the runner gets the file; `ACCEPTED` and exit code 0; `REJECTED`, all 5 messages and exit code 1 | exact (stage 1) |
 | TC-REF-002 | REQ-REF-002 | component | 1 | The examples are fetched into an untracked folder: a temporary root with the pin file and a fake downloader | the example lies under `third_party/omg-examples/<tag>/`; the repository's `.gitignore` excludes `/third_party/` | exact (stage 1) |
 | TC-REF-003 | REQ-REF-003 | component | 1 | The corpus run reports each file: a list of two existing files and a fake runner answering accepted, then rejected | one verdict line per file with its name, the last line `1 accepted, 1 rejected`, exit code 1 | exact (stage 1) |
@@ -2992,6 +2993,14 @@ package Snake {
 - When: they are read
 - Then: the recipe names Python 3.12 and a Java 21 JDK and installs from the lock
 - And: every line of the lock is `name==version` and pytest, ruff and mypy are among them
+
+### TC-REP-005 – The licence of the files
+- Verifies: REQ-REP-005
+- Given: the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README
+- When: the first lines of each file are read
+- Then: every file names `SPDX-License-Identifier: MPL-2.0`
+- And: a scan of one file with the line, one with `LGPL-3.0-or-later` and one without any reports the last two
+- And: `LICENSE` is the MPL-2.0 text, `pyproject.toml` and the README name MPL-2.0, and no `COPYING` file is left
 
 ### TC-REF-001 – A file is checked and the verdict reported
 - Verifies: REQ-REF-001

@@ -8,7 +8,7 @@
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -937,3 +937,14 @@
 - Credibility aspect: reference accuracy
 - Verified by: inspection
 - Status: Approved
+
+### TR-A45-001 – A-45 the licence checks can fail
+- Applies to: TC-REP-005
+- Requirement: REQ-REP-005
+- Group: Known answers
+- Kind: unit
+- Text: The check shall write out the identifier line, the first line of the licence text and the licence name of the project in the check itself, not read them from the files it checks, and it shall be shown to report a file without the line and a file with another identifier.
+- Rationale: A scan that takes its expectation from the files, or one that never reports, passes whatever the files say.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

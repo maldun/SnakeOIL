@@ -32,7 +32,7 @@ package Spec_snakeoil {
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004 |
+        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -1006,6 +1006,24 @@ package Spec_snakeoil {
         }
         dependency 'REQ-REP-004:Parent:HR-004' from 'REQ-REP-004' to 'HR-004';
         dependency 'REQ-REP-004:Verified by:TC-REP-004' from 'REQ-REP-004' to 'TC-REP-004';
+        requirement def <'REQ-REP-005'> ReqRep005 {
+            doc /* The SnakeOILSystem shall carry the licence MPL-2.0: the file `LICENSE` holds its text, `pyproject.toml` and the README name it, and every Python, example, tool and Java file of `src/`, `examples/` and `tools/` names it in its first lines with the identifier `SPDX-License-Identifier: MPL-2.0`. */
+            attribute '@Title' = "Licence of the files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reproducibility and environment";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "HR-003, DEP-9; the licence was changed from LGPL-3.0-or-later to MPL-2.0 on 2026-12-15 (`relicense-mpl2.md`), and nothing checked that every file followed.";
+            attribute 'Parent' = "HR-003";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Verified by' = "TC-REP-005";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-45 proposed 2026-12-20";
+        }
+        dependency 'REQ-REP-005:Parent:HR-003' from 'REQ-REP-005' to 'HR-003';
+        dependency 'REQ-REP-005:Verified by:TC-REP-005' from 'REQ-REP-005' to 'TC-REP-005';
         requirement def <'REQ-REF-001'> ReqRef001 {
             doc /* When a SysML file is checked, the SnakeOILSystem shall run the OMG pilot implementation on the file and report accepted or rejected with the pilot's messages. */
             attribute '@Title' = "Run the pilot";
@@ -2484,6 +2502,7 @@ package Spec_snakeoil {
         //| | REQ-REP-002 | top | NFR-7 | SnakeOILSystem | – | – | TC-REP-002 | Draft |
         //| | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
         //| | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
+        //| | REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
         //| | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
         //| | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
         //| | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |
@@ -2584,7 +2603,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4745,11 +4764,26 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "inspection";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A36-003:Applies to:TC-REF-021' from 'TR-A36-003' to 'TC-REF-021';
         dependency 'TR-A36-003:Applies to:TC-REF-022' from 'TR-A36-003' to 'TC-REF-022';
         dependency 'TR-A36-003:Requirement:REQ-REF-012' from 'TR-A36-003' to 'REQ-REF-012';
+        requirement def <'TR-A45-001'> TrA45001 {
+            doc /* The check shall write out the identifier line, the first line of the licence text and the licence name of the project in the check itself, not read them from the files it checks, and it shall be shown to report a file without the line and a file with another identifier. */
+            attribute '@Title' = "A-45 the licence checks can fail";
+            attribute 'Applies to' = "TC-REP-005";
+            attribute 'Requirement' = "REQ-REP-005";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A scan that takes its expectation from the files, or one that never reports, passes whatever the files say.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A45-001:Applies to:TC-REP-005' from 'TR-A45-001' to 'TC-REP-005';
+        dependency 'TR-A45-001:Requirement:REQ-REP-005' from 'TR-A45-001' to 'REQ-REP-005';
     }
     // file: test-spec.md
     package test_spec {
@@ -9217,6 +9251,16 @@ package Spec_snakeoil {
             attribute 'c6' = "the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them";
             attribute 'c7' = "exact (stage 0)";
         }
+        verification def <'TC-REP-005'> TcRep005 {
+            // style: row
+            attribute 'c1' = "TC-REP-005";
+            attribute 'c2' = "REQ-REP-005";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "0";
+            attribute 'c5' = "the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README, and three small files made by the check";
+            attribute 'c6' = "every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it";
+            attribute 'c7' = "exact (stage 0)";
+        }
         verification def <'TC-REF-001'> TcRef001 {
             // style: row
             attribute 'c1' = "TC-REF-001";
@@ -13206,6 +13250,17 @@ package Spec_snakeoil {
             attribute 'And' = "every line of the lock is `name==version` and pytest, ruff and mypy are among them";
             // derived
             objective { verify requirement : 'REQ-REP-004'; }
+        }
+        verification def <'TC-REP-005#scenario'> TcRep005Scenario {
+            attribute '@Title' = "The licence of the files";
+            attribute 'Verifies' = "REQ-REP-005";
+            attribute 'Given' = "the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README";
+            attribute 'When' = "the first lines of each file are read";
+            attribute 'Then' = "every file names `SPDX-License-Identifier: MPL-2.0`";
+            attribute 'And' = "a scan of one file with the line, one with `LGPL-3.0-or-later` and one without any reports the last two";
+            attribute 'And#2' = "`LICENSE` is the MPL-2.0 text, `pyproject.toml` and the README name MPL-2.0, and no `COPYING` file is left"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-REP-005'; }
         }
         verification def <'TC-REF-001#scenario'> TcRef001Scenario {
             attribute '@Title' = "A file is checked and the verdict reported";
