@@ -156,9 +156,13 @@ def test_tc_swr_079_nested_members_of_a_context_are_name_checked() -> None:
 
     Example: `max_safe` and `maxSafe` in a nested part.
     """
+    # Given a context with a nested part whose two members get one SysML name
     body = CONTEXT + (
         "    class Inner(Part):\n        max_safe: Lamp\n        maxSafe: Lamp\n"
     )
+
+    # When it is written
+    # Then there is one error that names both members
     one_error(body, "max_safe", "maxSafe")
 
 

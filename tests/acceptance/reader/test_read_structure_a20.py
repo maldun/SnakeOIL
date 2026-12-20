@@ -90,7 +90,11 @@ def test_tc_srd_087_an_unknown_library_member_is_an_error() -> None:
 
 @pytest.mark.req("REQ-SRD-087")
 def test_tc_srd_087_known_library_members_are_no_problem() -> None:
-    """TC-SRD-087 (counter case): every member of the two stubs is accepted."""
+    """TC-SRD-087 (counter case): every member of the two stubs is accepted.
+
+    Example: `from snakeoil.lib.scalar_values import Boolean, Real, String` and `isq.TorqueValue`
+    as a type give no problem; the imports are TorqueValue, Integer, Boolean, Real, String.
+    """
     # Given imports of each member of isq and scalar_values, and isq.TorqueValue as a type
     model, diagnostics, _ = read(
         "from snakeoil.lib.scalar_values import Boolean, Real, String\n\n\n"
@@ -154,6 +158,9 @@ def test_tc_srd_089_visibility_on_a_nested_part_or_twice_is_an_error() -> None:
     """TC-SRD-089: `@private` on a nested part class and `@private @public` on one class.
 
     A nested part class is a part usage, no definition; one class has one visibility.
+
+    Example: `@private` on the nested `Wheel` and `@private @public` on `Both` give two errors,
+    one naming `Wheel` and one naming `Both`.
     """
     # Given a nested part class marked private, and a part class marked private and public
     model, diagnostics, source = read(
@@ -268,6 +275,9 @@ def test_tc_srd_092_unsupported_library_import_forms_are_errors(
 
     The forms are `from snakeoil.lib.<module> import <name>`, `from snakeoil.lib import <module>
     [as <alias>]` and `import snakeoil.lib.<module> as <alias>`.
+
+    Example: `import snakeoil.lib.isq` (no alias) is one error naming `snakeoil.lib.isq`, and
+    nothing is imported.
     """
     # Given one unsupported import form
     model, diagnostics, source = read(
@@ -351,7 +361,11 @@ def test_tc_srd_095_a_string_that_is_no_docstring_is_a_warning() -> None:
 
 @pytest.mark.req("REQ-SRD-090")
 def test_tc_srd_096_a_second_doc_of_one_alias_is_a_warning() -> None:
-    """TC-SRD-096: a second `doc(..., about=X)` replaces the first and gives a warning."""
+    """TC-SRD-096: a second `doc(..., about=X)` replaces the first and gives a warning.
+
+    Example: `doc("first", about=Car)` and `doc("second", about=Car)` give one warning naming
+    `Car`, and the alias has the text `second`.
+    """
     # Given two doc statements about the alias Car
     model, diagnostics, source = read(
         "class A(Part): ...\n\n\n"
@@ -401,6 +415,8 @@ def test_tc_srd_098_a_dotted_alias_target_is_an_error() -> None:
     """TC-SRD-098: `x = isq.TorqueValue.x` names no definition and no library member.
 
     Before A-20 it vanished without a message.
+
+    Example: `Bad = isq.TorqueValue.x` is one error naming `Bad`, and the model has no alias.
     """
     # Given an alias whose target has two dots
     model, diagnostics, source = read("Bad = isq.TorqueValue.x\n")
