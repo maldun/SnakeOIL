@@ -27,7 +27,8 @@ def _without_line(files: list[Path]) -> list[str]:
     return [
         str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
         for path in files
-        if LINE not in "\n".join(path.read_text(encoding="utf-8").splitlines()[:HEAD_LINES])
+        if LINE
+        not in "\n".join(path.read_text(encoding="utf-8").splitlines()[:HEAD_LINES])
     ]
 
 
@@ -55,7 +56,9 @@ def test_tc_rep_005_the_scan_reports_a_file_without_the_line(tmp_path: Path) -> 
     good = tmp_path / "good.py"
     good.write_text(f"# {LINE}\nx = 1\n", encoding="utf-8")
     other = tmp_path / "other.py"
-    other.write_text("# SPDX-License-Identifier: LGPL-3.0-or-later\nx = 1\n", encoding="utf-8")
+    other.write_text(
+        "# SPDX-License-Identifier: LGPL-3.0-or-later\nx = 1\n", encoding="utf-8"
+    )
     none = tmp_path / "none.py"
     none.write_text("x = 1\n", encoding="utf-8")
 
