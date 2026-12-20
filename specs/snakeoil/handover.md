@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-20: A-36 verified once, proposal *verified*)
 
-**State.** Branch `goal/mvp`. A-36 (`96e153e`) was verified by a fresh session: `verification-report-a36.md` (commit `c833236`), proposal **verified**, no High or Medium finding, no regression. maldun decides the verdict. No CI.
+**State.** Branch `goal/mvp`; the A-35/A-36 test requirements are installed (`6e18fe7`). A-36 (`96e153e`) was verified by a fresh session: `verification-report-a36.md` (commit `c833236`), proposal **verified**, no High or Medium finding, no regression. maldun decides the verdict. No CI.
 
 **Evidence of the verification (clean clone at `b8f1c65`, not CI).** Protected diff `cfad8e3..HEAD` empty; 1190 fast checks, ruff and strict mypy clean; all 10 stages pass (accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 with the probe check TC-SWR-090); 14 examples byte-identical to `cfad8e3`; every A-35 reproduction I could rebuild is fixed; new probes (state machines, `connect`/`flow` ends, derivation ends) found no hidden names and no false errors. Install dry run in a copy: both scripts idempotent, then `trace_check` 0 errors and `model_sync` clean.
 
@@ -18,7 +18,7 @@
 - `tools/probe_library_features.py --write` regenerates the sets from the pinned pilot (about 6 minutes, needs podman and `snakeoil-dev`); `--check` compares them (large test `tests/unit/test_library_features.py`). Run `--write` when `tools/pins.toml` moves to another pilot release, then `ruff format`.
 - `tools/Dump.java`: `signature()`, `dump(e, indent, inKey)`.
 - Tests: `tests/unit/test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` (large).
-- Staging: `specs/snakeoil/staging/a35/` and `a36/` (install scripts, idempotent; A-35 first).
+- Staging: `specs/snakeoil/staging/a35/` and `a36/` (install scripts, idempotent; A-35 first), already installed; `staging/install-a35-a36.sh` runs both plus the follow-up checks.
 - Reports: `verification-report-a35.md`, `verification-report-a36.md`; the brief `verification-brief-a35.md` is stale (A-35 commits, a scratchpad that is gone).
 
 **Pitfalls learned**
@@ -29,7 +29,7 @@
 - Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
 
 **Waiting for maldun**
-- `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`, and 3 lines in `tests/acceptance/writer/test_write_structure_a34.py`). Until both are run, `trace_check` has nine errors (TC-SWR-086 to 090, TC-REF-019 to 022). After them run `model_sync.py --write`.
+- Done: both install scripts ran (`staging/install-a35-a36.sh`, one line; commit `6e18fe7`): TR-A35-001 and TR-A36-001 to 003 are in `test-requirements.md`, the model is synced, `trace_check` has 0 errors (32 older warnings), 1191 fast checks pass. All of them are Draft.
 - The verdict on `verification-report-a36.md`, and signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`, `verification-report-a36.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
 - Decide: the table is generated and compared with the pilot by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 - G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
