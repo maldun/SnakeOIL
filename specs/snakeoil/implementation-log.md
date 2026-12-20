@@ -735,3 +735,12 @@ Approved by: maldun, 2026-11-2
 - Dry run in a copy: `test_doc_check` 0 errors (15 warnings), ruff clean, 715 fast acceptance checks and 1191 fast checks pass, a second run changes nothing.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-45 (proposed 2026-12-20, drafted 2026-12-20): the licence of the files is checked
+- Source: maldun asked for tests after the change to MPL-2.0 (`33b9f48`, `relicense-mpl2.md`). Nothing checked the licence: HR-003 says all source files carry the identifier, and report 4 (`verification-report-g-mvp-4.md`, M-7) found the release material incomplete. Measured on `c71080b`: 11 files of `src/` and `tools/` have no identifier line (`src/snakeoil/model.py`, nine files of `src/snakeoil/refcheck/`, `tools/pins.toml`).
+- New requirement REQ-REP-005 (top, group 8, parent HR-003) and TC-REP-005; test requirement TR-A45-001 (the expected line and licence name are written in the check, and the scan is shown to report a file without the line and one with another identifier). Scope of the files: `.py`, `.pyio`, `.toml`, `.java`, `.el` in `src/`, `examples/` and `tools/`; the protected tests and `tests/unit` are not in it (decision of maldun: consistency check, no headers in the tests). The group name "Reproducibility and environment" is the nearest existing one; say if the requirement belongs elsewhere.
+- Staged: `staging/a45/install-a45.sh` (requirements.md and test-spec.md rows and blocks with status Draft, protected `test-requirements.md`, protected `tests/acceptance/devenv/test_licence_a45.py`, `model_sync --write`). Run: `bash specs/snakeoil/staging/a45/install-a45.sh`.
+- Dry run in a copy of the repository: the script runs twice and the second run changes nothing; `trace_check` 0 errors, `model_sync` no findings; the new check fails on `c71080b` with exactly the 11 files (2 other cases pass); after one header line in each of the 11 files: 3 new checks pass, 1194 fast checks pass, ruff and strict mypy clean. The headers are not added yet: they follow the install (test first), as an unprotected `fix` commit.
+- Needs maldun: the decision below, the install, then approval of REQ-REP-005 and TC-REP-005 (status Draft after the install).
+- Decided by:
+- Date:
