@@ -761,5 +761,5 @@ Approved by: maldun, 2026-11-2
 - The truncated line: `Approved by: maldun, 2026-11-2` ends the record of the stage setup (the decisions block before A-18, `implementation-log.md`, around line 286). The year and the month are readable, the day is cut off. The line is not edited (it is a sign-off line); this entry states that you read it as your approval of that record in November 2026, and the date stays as it stands.
 - What this does not cover: the amendments A-20 to A-45 changed protected files with their own signed entries (the verifier mapped them one by one); the older changes that are only additions to baselined files are not changes of a check.
 - Your decision (sign below): the six changes stay as they are and are approved with this entry, or tell me which one to revert.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
