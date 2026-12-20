@@ -267,5 +267,5 @@ Severity: Medium M, Low L, Info I. "S-n" are supply-chain / spec items, numbered
 - The `gitleaks` binary was downloaded from GitHub for this run without verifying its checksum; semgrep rules came from the registry unversioned; pyright installed a Node runtime on first run.
 - Full coverage of the six frozen-requirement sets against "does one subgoal still have to change one": only a judgement from the records (Q4).
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
