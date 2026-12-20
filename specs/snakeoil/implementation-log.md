@@ -795,3 +795,33 @@ Approved by: maldun, 2026-11-2
 - Decisions taken with the signature (recommendations of the file): A, keep the three subgoals and describe the delivery; state words as in decision 2; the line-of-work names stay with a note; the Agreement names become `Mal'Dun Finsterschreck`; `Accepted by` is signed by you at the merge into `main`, all four together.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-51 (proposed 2026-12-20, drafted 2026-12-20): retroactive record of the batch approval of 2026-12-20 (M-3)
+- Source: `verification-report-g-mvp-4.md`, M-3: 315 items were approved at once on 2026-12-20 (`22ce812`, commit message "Approved in batch in Emacs"); `review-log.md` has no entry for that day, while earlier approvals are logged per item with person and date. The report cannot tell from the repository whether the items were read. This entry is the record. It changes no requirement, check or file except this log.
+- What `22ce812` changed in the status of items (checked with `git show 22ce812`; `Status: Draft` to `Approved`, the `History:` line gained "Approved in batch in Emacs on 2026-12-20"):
+
+| Where | Items |
+|---|---|
+| `requirements.md` (top level) | 62 |
+| `nodes/N-1-language-lib/requirements.md` | 32 |
+| `nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md` | 50 |
+| `nodes/N-2-reader/nodes/N-2.2-requirement-reader/requirements.md` | 28 |
+| `nodes/N-2-reader/requirements.md` | 15 |
+| `nodes/N-3-writer/nodes/N-3.1-structure-writer/requirements.md` | 31 |
+| `nodes/N-3-writer/nodes/N-3.2-requirement-writer/requirements.md` | 15 |
+| `nodes/N-3-writer/requirements.md` | 10 |
+| `nodes/N-4-diagnostics/requirements.md` | 7 |
+| `nodes/N-5-reference-check/requirements.md` | 12 |
+| `nodes/N-6-dev-environment/requirements.md` | 9 |
+| `test-requirements.md` | 40 |
+| `high-level-spec.md` | 4 |
+| Sum | 315 (271 requirements, 40 test requirements, 4 high-level items) |
+
+- Before: all 315 were `Draft`, the requirements from the slices 7 and 8 (drafted 2026-11-29) and the later amendments; after: `Approved`. The same commit also signed A-31, A-33 to A-36 and the reports A-30 to A-36; those have their own `Decided by:` lines and are not part of the batch.
+- What I cannot show: that each item was read. The group verdicts of at most 10 items with a logged verdict (P23), which the earlier approvals have (`review-log.md`, 2026-11-16 to 2026-12-05), were not made for these 315.
+- Your decision (sign below), one of:
+  1. **(recommended) The batch was your deliberate approval** of the 315 items as they stood in `22ce812`; this entry is its record, `review-log.md` stays as it is (its rows are written by `req_review.py` with a fingerprint of each item; I do not write them by hand).
+  2. The batch stands, and in addition a sample is re-reviewed in groups of at most 10 with `req_review.py` (say how many per node); findings go to Phase 2 as amendments.
+  If you sign without a remark, 1 is taken.
+- Decided by:
+- Date:
