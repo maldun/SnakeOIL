@@ -683,3 +683,11 @@ Approved by: maldun, 2026-11-2
 - Evidence (own runs, not verification): 1190 fast checks pass; large: the probe check (TC-SWR-090), the two comparison files and `tests/acceptance/reference` pass (38 in 10 min); the 14 examples and 10 OMG ports give the same output as at `cfad8e3` (byte for byte, no new error); ruff format, ruff check and strict mypy (`src`, `tools`) clean; `model_sync` clean; `test_doc_check` no error in the new tests (14 older). Not verified by a second session.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-37 (proposed 2026-12-20): parent links of the requirement tree
+- Source: `decomp-check` after the rewrite of `architecture.sysml`: 12 requirement errors (REQ-REF-011 to 014, REQ-STR-041 to 043 not refined in a child nor whole-node; REQ-SWR-063 to 067 without a parent one level up). Text: `amendment-a37-parent-links.md`.
+- New, Draft: REQ-WRT-012 to 014 (N-3), REQ-CHK-012 (N-5). Changed: `Parent:` of REQ-SWR-063 to 067; `Whole-node:` of REQ-REF-011, 013, 014; four `satisfy` links in `architecture.sysml`.
+- Staged: `staging/a37/install-a37.sh` (`decides` of step 6 in `decomposition.yaml`, mirror, checks). Dry run in a copy: `decomp-check` 0 errors, `trace_check` 0 errors, `sysml_check` 0 errors.
+- No code, test or check changed.
+- Decided by:
+- Date:

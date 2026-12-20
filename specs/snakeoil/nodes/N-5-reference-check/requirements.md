@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
 | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
-| 3 | Check the corpus | Run the pilot on many files | REQ-CHK-009, REQ-CHK-010 |
+| 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
 | 4 | Environment | Pinned release and library | REQ-CHK-011 |
 | 5 | Interface contracts | What the node hands to others | IF-005 |
 
@@ -169,6 +169,19 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-12-20
 
+
+### REQ-CHK-012 – The model comparison reports changes
+- Level: high   Subject: ReferenceCheck
+- Group: Check the corpus
+- Text: When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the ReferenceCheck shall report the difference.
+- Rationale: Refines REQ-REF-012 at the level of the ReferenceCheck (A-37). The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`; the type, the parameters and the place of an element without a name among alike ones are (A-35, A-36).
+- Parent: REQ-REF-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022
+- Status: Approved
+- History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

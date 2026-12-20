@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011 |
+| 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011, REQ-WRT-012, REQ-WRT-013, REQ-WRT-014 |
 | 2 | Interface contracts | What the node hands to others | IF-003 |
 
 
@@ -156,6 +156,45 @@
 - Verified by: TC-WRT-011
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-WRT-012 – Members of a usage context
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage.
+- Rationale: Refines REQ-STR-041 at the level of the Writer (A-37); the check of its name rules is REQ-WRT-014.
+- Parent: REQ-STR-041
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-069, TC-TRN-012
+- Status: Approved
+- History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
+### REQ-WRT-013 – Order of the model file
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: The Writer shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports.
+- Rationale: Refines REQ-STR-042 at the level of the Writer (A-37).
+- Parent: REQ-STR-042
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-013
+- Status: Approved
+- History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
+### REQ-WRT-014 – No hidden names
+- Level: high   Subject: Writer
+- Group: Writing
+- Text: If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the Writer shall report an error naming it.
+- Rationale: Refines REQ-STR-043 at the level of the Writer (A-37); the rule is written once in the structure writer (REQ-SWR-066, REQ-SWR-067).
+- Parent: REQ-STR-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090
+- Status: Approved
+- History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
 
 ## Assumptions
 

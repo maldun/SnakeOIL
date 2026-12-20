@@ -1605,6 +1605,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-REF-011
+- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved
 - History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
@@ -1631,6 +1632,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-REF-014
+- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved
 - History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
@@ -1644,6 +1646,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-REF-015, TC-REF-016
+- Whole-node: needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)
 - Status: Approved
 - History: A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 

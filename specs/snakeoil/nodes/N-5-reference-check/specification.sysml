@@ -27,7 +27,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| |---|---|---|---|
         //| | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
         //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008 |
-        //| | 3 | Check the corpus | Run the pilot on many files | REQ-CHK-009, REQ-CHK-010 |
+        //| | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
         //| | 4 | Environment | Pinned release and library | REQ-CHK-011 |
         //| | 5 | Interface contracts | What the node hands to others | IF-005 |
         //|
@@ -243,6 +243,31 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         }
         dependency 'REQ-CHK-011:Parent:REQ-REF-001' from 'REQ-CHK-011' to 'REQ-REF-001';
         dependency 'REQ-CHK-011:Verified by:TC-CHK-011' from 'REQ-CHK-011' to 'TC-CHK-011';
+        requirement def <'REQ-CHK-012'> ReqChk012 {
+            doc /* When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the ReferenceCheck shall report the difference. */
+            attribute '@Title' = "The model comparison reports changes";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Check the corpus";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Refines REQ-REF-012 at the level of the ReferenceCheck (A-37). The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`; the type, the parameters and the place of an element without a name among alike ones are (A-35, A-36).";
+            attribute 'Parent' = "REQ-REF-012";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-37 proposed 2026-12-20";
+        }
+        dependency 'REQ-CHK-012:Parent:REQ-REF-012' from 'REQ-CHK-012' to 'REQ-REF-012';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-012' from 'REQ-CHK-012' to 'TC-REF-012';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-013' from 'REQ-CHK-012' to 'TC-REF-013';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-017' from 'REQ-CHK-012' to 'TC-REF-017';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-018' from 'REQ-CHK-012' to 'TC-REF-018';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-019' from 'REQ-CHK-012' to 'TC-REF-019';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-020' from 'REQ-CHK-012' to 'TC-REF-020';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-021' from 'REQ-CHK-012' to 'TC-REF-021';
+        dependency 'REQ-CHK-012:Verified by:TC-REF-022' from 'REQ-CHK-012' to 'TC-REF-022';
         //| ## Assumptions
         //|
         requirement def <'ASM-003'> Asm003 {

@@ -741,7 +741,7 @@
 - Group: Derivation form elements
 - Text: The StructureWriter shall write the part class members of a usage context with the text they have in a part definition, in source order together with its other members.
 - Rationale: Example: `part context { part user { ... } interface userToFlashlight connect ... }`.
-- Parent: REQ-STR-041
+- Parent: REQ-WRT-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
@@ -754,7 +754,7 @@
 - Group: Derivation form elements
 - Text: The StructureWriter shall check the names of the members of a usage context for collisions and reserved words as it checks the members of a part definition.
 - Rationale: Example: the members `max_safe` and `maxSafe` of one context are one error.
-- Parent: REQ-STR-041
+- Parent: REQ-WRT-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
@@ -767,7 +767,7 @@
 - Group: Layout and problems
 - Text: The StructureWriter shall place its blocks and those of the requirement and behavior writers by the line of their element, states and transitions of a machine included.
 - Rationale: Example: a requirement class between two part classes is written between them. A generated port definition stays before its owner.
-- Parent: REQ-STR-042
+- Parent: REQ-WRT-013
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
@@ -780,7 +780,7 @@
 - Group: Derivation form elements
 - Text: If the name of a member in the SysML text equals that of an element referred to in its body or below it, then the StructureWriter shall report an error naming the member.
 - Rationale: Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. The package holds the definitions, the aliases, and the names the writer imports or uses: ScalarValues with a scalar type, the root of an import or an alias target (ISQ), RequirementDerivation, derivation, original and derive with a derivation form. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.
-- Parent: REQ-STR-043
+- Parent: REQ-WRT-014
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
@@ -793,7 +793,7 @@
 - Group: Derivation form elements
 - Text: If a name in the model means a feature of the library in the place where the writer uses it, then the StructureWriter shall report an error naming it.
 - Rationale: A part, action, port definition or requirement inherits features such as `start` or `done`; the pilot reads such a name as the feature, not as the usage or definition of the model, and accepts or rejects the output (verification of A-34, H-1, and of A-35, H-1, H-2, M-3). Places: the path of a satisfy, a `ref`, the usage of a perform or of an interface, the port of a perform binding, the type of a member of a part, a port definition, an action and an attribute definition, the subject and its type in a requirement. Each place has its own set in `writer/library_features.py`, written by `tools/probe_library_features.py` for the pinned pilot release from the library files; a large check repeats the probe. `parts` and `items` stay free in a satisfy path.
-- Parent: REQ-STR-043
+- Parent: REQ-WRT-014
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values

@@ -25,7 +25,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| ## Groups
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
-        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011 |
+        //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011, REQ-WRT-012, REQ-WRT-013, REQ-WRT-014 |
         //| | 2 | Interface contracts | What the node hands to others | IF-003 |
         //|
         //|
@@ -264,6 +264,73 @@ package Spec_snakeoil_nodes_N_3_writer {
         dependency 'REQ-WRT-011:Parent:REQ-STR-040' from 'REQ-WRT-011' to 'REQ-STR-040';
         dependency 'REQ-WRT-011:Parent:REQ-REF-009' from 'REQ-WRT-011' to 'REQ-REF-009';
         dependency 'REQ-WRT-011:Verified by:TC-WRT-011' from 'REQ-WRT-011' to 'TC-WRT-011';
+        requirement def <'REQ-WRT-012'> ReqWrt012 {
+            doc /* The Writer shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage. */
+            attribute '@Title' = "Members of a usage context";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Refines REQ-STR-041 at the level of the Writer (A-37); the check of its name rules is REQ-WRT-014.";
+            attribute 'Parent' = "REQ-STR-041";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-069, TC-TRN-012";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-37 proposed 2026-12-20";
+        }
+        dependency 'REQ-WRT-012:Parent:REQ-STR-041' from 'REQ-WRT-012' to 'REQ-STR-041';
+        dependency 'REQ-WRT-012:Verified by:TC-SWR-069' from 'REQ-WRT-012' to 'TC-SWR-069';
+        dependency 'REQ-WRT-012:Verified by:TC-TRN-012' from 'REQ-WRT-012' to 'TC-TRN-012';
+        requirement def <'REQ-WRT-013'> ReqWrt013 {
+            doc /* The Writer shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports. */
+            attribute '@Title' = "Order of the model file";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Refines REQ-STR-042 at the level of the Writer (A-37).";
+            attribute 'Parent' = "REQ-STR-042";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-013";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-37 proposed 2026-12-20";
+        }
+        dependency 'REQ-WRT-013:Parent:REQ-STR-042' from 'REQ-WRT-013' to 'REQ-STR-042';
+        dependency 'REQ-WRT-013:Verified by:TC-TRN-013' from 'REQ-WRT-013' to 'TC-TRN-013';
+        requirement def <'REQ-WRT-014'> ReqWrt014 {
+            doc /* If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the Writer shall report an error naming it. */
+            attribute '@Title' = "No hidden names";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Refines REQ-STR-043 at the level of the Writer (A-37); the rule is written once in the structure writer (REQ-SWR-066, REQ-SWR-067).";
+            attribute 'Parent' = "REQ-STR-043";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-37 proposed 2026-12-20";
+        }
+        dependency 'REQ-WRT-014:Parent:REQ-STR-043' from 'REQ-WRT-014' to 'REQ-STR-043';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-074' from 'REQ-WRT-014' to 'TC-SWR-074';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-075' from 'REQ-WRT-014' to 'TC-SWR-075';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-076' from 'REQ-WRT-014' to 'TC-SWR-076';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-081' from 'REQ-WRT-014' to 'TC-SWR-081';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-082' from 'REQ-WRT-014' to 'TC-SWR-082';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-083' from 'REQ-WRT-014' to 'TC-SWR-083';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-084' from 'REQ-WRT-014' to 'TC-SWR-084';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-085' from 'REQ-WRT-014' to 'TC-SWR-085';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-086' from 'REQ-WRT-014' to 'TC-SWR-086';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-087' from 'REQ-WRT-014' to 'TC-SWR-087';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-088' from 'REQ-WRT-014' to 'TC-SWR-088';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-089' from 'REQ-WRT-014' to 'TC-SWR-089';
+        dependency 'REQ-WRT-014:Verified by:TC-SWR-090' from 'REQ-WRT-014' to 'TC-SWR-090';
         //| ## Assumptions
         //|
         //| none

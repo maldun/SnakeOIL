@@ -265,6 +265,8 @@ package SnakeOILArchitecture {
     satisfy reqChk010Node by system.referenceCheck;
     requirement reqChk011Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk011;
     satisfy reqChk011Node by system.referenceCheck;
+    requirement reqChk012Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk012;
+    satisfy reqChk012Node by system.referenceCheck;
     requirement reqEnv001Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv001;
     satisfy reqEnv001Node by system.devEnvironment;
     requirement reqEnv002Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv002;
@@ -884,6 +886,12 @@ package SnakeOILArchitecture {
     satisfy reqRdr016Node by system.reader;
     requirement reqWrt011Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt011;
     satisfy reqWrt011Node by system.writer;
+    requirement reqWrt012Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt012;
+    satisfy reqWrt012Node by system.writer;
+    requirement reqWrt013Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt013;
+    satisfy reqWrt013Node by system.writer;
+    requirement reqWrt014Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt014;
+    satisfy reqWrt014Node by system.writer;
     requirement reqSrd095Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd095;
     satisfy reqSrd095Node by system.reader.structureReader;
     requirement reqSrd096Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd096;

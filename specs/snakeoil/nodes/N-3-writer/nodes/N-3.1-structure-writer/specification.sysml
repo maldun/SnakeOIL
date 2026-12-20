@@ -1045,7 +1045,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Example: `part context { part user { ... } interface userToFlashlight connect ... }`.";
-            attribute 'Parent' = "REQ-STR-041";
+            attribute 'Parent' = "REQ-WRT-012";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
@@ -1053,7 +1053,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Status' = "Approved";
             attribute 'History' = "A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
-        dependency 'REQ-SWR-063:Parent:REQ-STR-041' from 'REQ-SWR-063' to 'REQ-STR-041';
+        dependency 'REQ-SWR-063:Parent:REQ-WRT-012' from 'REQ-SWR-063' to 'REQ-WRT-012';
         dependency 'REQ-SWR-063:Verified by:TC-SWR-069' from 'REQ-SWR-063' to 'TC-SWR-069';
         dependency 'REQ-SWR-063:Verified by:TC-SWR-070' from 'REQ-SWR-063' to 'TC-SWR-070';
         requirement def <'REQ-SWR-064'> ReqSwr064 {
@@ -1064,7 +1064,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Example: the members `max_safe` and `maxSafe` of one context are one error.";
-            attribute 'Parent' = "REQ-STR-041";
+            attribute 'Parent' = "REQ-WRT-012";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
@@ -1072,7 +1072,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Status' = "Approved";
             attribute 'History' = "A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
-        dependency 'REQ-SWR-064:Parent:REQ-STR-041' from 'REQ-SWR-064' to 'REQ-STR-041';
+        dependency 'REQ-SWR-064:Parent:REQ-WRT-012' from 'REQ-SWR-064' to 'REQ-WRT-012';
         dependency 'REQ-SWR-064:Verified by:TC-SWR-071' from 'REQ-SWR-064' to 'TC-SWR-071';
         requirement def <'REQ-SWR-065'> ReqSwr065 {
             doc /* The StructureWriter shall place its blocks and those of the requirement and behavior writers by the line of their element, states and transitions of a machine included. */
@@ -1082,7 +1082,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Layout and problems";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Example: a requirement class between two part classes is written between them. A generated port definition stays before its owner.";
-            attribute 'Parent' = "REQ-STR-042";
+            attribute 'Parent' = "REQ-WRT-013";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
@@ -1090,7 +1090,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Status' = "Approved";
             attribute 'History' = "A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
-        dependency 'REQ-SWR-065:Parent:REQ-STR-042' from 'REQ-SWR-065' to 'REQ-STR-042';
+        dependency 'REQ-SWR-065:Parent:REQ-WRT-013' from 'REQ-SWR-065' to 'REQ-WRT-013';
         dependency 'REQ-SWR-065:Verified by:TC-SWR-072' from 'REQ-SWR-065' to 'TC-SWR-072';
         dependency 'REQ-SWR-065:Verified by:TC-SWR-073' from 'REQ-SWR-065' to 'TC-SWR-073';
         requirement def <'REQ-SWR-066'> ReqSwr066 {
@@ -1101,7 +1101,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Bodies are part definitions, usage contexts, attribute and port definitions, actions, part usages, state machines, derivation definitions and the package, with the members they inherit and the parameters of a perform. Referred to are the types of members as written (Integer, Real, ISQ), generated port definitions, the requirement, derivation definition and path start of a derivation form, the action usage of a perform, the port of a perform binding and the subject type of a state machine. Satisfy and named derivation members hide too. The package holds the definitions, the aliases, and the names the writer imports or uses: ScalarValues with a scalar type, the root of an import or an alias target (ISQ), RequirementDerivation, derivation, original and derive with a derivation form. A member that is a `ref` is that element. A member named like its own type keeps its earlier error.";
-            attribute 'Parent' = "REQ-STR-043";
+            attribute 'Parent' = "REQ-WRT-014";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
@@ -1109,7 +1109,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Status' = "Approved";
             attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
-        dependency 'REQ-SWR-066:Parent:REQ-STR-043' from 'REQ-SWR-066' to 'REQ-STR-043';
+        dependency 'REQ-SWR-066:Parent:REQ-WRT-014' from 'REQ-SWR-066' to 'REQ-WRT-014';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-074' from 'REQ-SWR-066' to 'TC-SWR-074';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-075' from 'REQ-SWR-066' to 'TC-SWR-075';
         dependency 'REQ-SWR-066:Verified by:TC-SWR-076' from 'REQ-SWR-066' to 'TC-SWR-076';
@@ -1128,7 +1128,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Group' = "Derivation form elements";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "A part, action, port definition or requirement inherits features such as `start` or `done`; the pilot reads such a name as the feature, not as the usage or definition of the model, and accepts or rejects the output (verification of A-34, H-1, and of A-35, H-1, H-2, M-3). Places: the path of a satisfy, a `ref`, the usage of a perform or of an interface, the port of a perform binding, the type of a member of a part, a port definition, an action and an attribute definition, the subject and its type in a requirement. Each place has its own set in `writer/library_features.py`, written by `tools/probe_library_features.py` for the pinned pilot release from the library files; a large check repeats the probe. `parts` and `items` stay free in a satisfy path.";
-            attribute 'Parent' = "REQ-STR-043";
+            attribute 'Parent' = "REQ-WRT-014";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
@@ -1136,7 +1136,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Status' = "Approved";
             attribute 'History' = "A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
-        dependency 'REQ-SWR-067:Parent:REQ-STR-043' from 'REQ-SWR-067' to 'REQ-STR-043';
+        dependency 'REQ-SWR-067:Parent:REQ-WRT-014' from 'REQ-SWR-067' to 'REQ-WRT-014';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-087' from 'REQ-SWR-067' to 'TC-SWR-087';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-088' from 'REQ-SWR-067' to 'TC-SWR-088';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-090' from 'REQ-SWR-067' to 'TC-SWR-090';

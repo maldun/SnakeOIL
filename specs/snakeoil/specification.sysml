@@ -2328,6 +2328,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-011";
+            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
@@ -2373,6 +2374,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-014";
+            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
@@ -2392,6 +2394,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-015, TC-REF-016";
+            attribute 'Whole-node' = "needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
         }
