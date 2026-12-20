@@ -1019,8 +1019,8 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-005";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-45 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-45 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
         }
         dependency 'REQ-REP-005:Parent:HR-003' from 'REQ-REP-005' to 'HR-003';
         dependency 'REQ-REP-005:Verified by:TC-REP-005' from 'REQ-REP-005' to 'TC-REP-005';
@@ -4802,7 +4802,7 @@ package Spec_snakeoil {
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Test specification: SnakeOIL slice 1 (N-5 reference-check, N-6 dev-environment)
         //|
-        //| **Status:** Draft   Slice 1 of G-MVP.CORE. Later slices extend this file.
+        //| **Status:** Approved   Slice 1 of G-MVP.CORE. Later slices extend this file.
         //|
         //| ## Test cases
         //| | Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |

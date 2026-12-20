@@ -725,8 +725,8 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-005
-- Status: Draft
-- History: A-45 proposed 2026-12-20
+- Status: Approved
+- History: A-45 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
