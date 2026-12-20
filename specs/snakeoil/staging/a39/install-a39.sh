@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Amendment A-39: the code map and the trust decisions of decomposition.yaml (protected).
+# Amendment A-39: record of the shared helpers moved to src/snakeoil/support (decomposition.yaml, protected).
 #  decomposition-a39.patch: the shared helpers moved to src/snakeoil/support (committed before): `shared:` gets
 #  src/snakeoil/support, and source, numbers, names, keywords leave the `code:` lists of N-2.1 and N-3.1.
 # node_boundary_check will report 3 B2 errors: the direction of the calls (see log A-39).
