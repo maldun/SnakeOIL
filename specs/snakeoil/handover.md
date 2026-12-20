@@ -37,7 +37,7 @@
 **Waiting for maldun**
 1. (done, `24946a7`) N-5 document approval and the model mirror after the A-37 approvals.
 2. (done, `3c6c246`) A-37 signed in `amendment-a37-parent-links.md` and in the log entry.
-3. (done) Heading states of A-29 to A-40 are `approved` in `implementation-log.md`; `spec-form` has no errors (only the 12 status-line warnings of old `staging/aNN/test-requirements-aNN.md` files).
+3. (done) Heading states of A-29 to A-44 are `approved` in `implementation-log.md`; `spec-form` has no findings. The 12 old fragments `test-requirements-aNN` (A-22 to A-36) moved from `staging/aNN/` to `history/` as `.txt` (they are data of the install scripts, which read them there; as `.md` files `spec-form` warned about their `Status: Draft` lines).
 4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
 5. (done) A-38 (`04ef6e5`), A-39 (`d66ffe1`) and A-40 (`ec6d6ea`) are installed, committed and signed (`84b445e`). `node-borders` is a stage-1 step now; it needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
 6. (decided 2026-12-20) The generated table `writer/library_features.py` stays compared with the pilot by the large check TC-SWR-090 (about 6 minutes) only; the writer does not ask the pilot at run time. Revisit if the table drifts after a pilot update.

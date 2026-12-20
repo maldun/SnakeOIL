@@ -28,7 +28,7 @@ while IFS= read -r f; do
     [ ! -e "$t" ] || cmp -s "$f" "$t" || { echo "$t exists and differs; nothing changed" >&2; exit 1; }
 done < <(find "$S/tests" -name '*.py' | sort)
 
-python3 - "$TR" "$S/test-requirements-a23.md" <<'PY'
+python3 - "$TR" "specs/snakeoil/history/test-requirements-a23.txt" <<'PY'
 import re, sys
 tr_path, block_path = sys.argv[1:3]
 text = open(tr_path, encoding="utf-8").read()

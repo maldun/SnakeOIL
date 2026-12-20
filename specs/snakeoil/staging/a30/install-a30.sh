@@ -23,7 +23,7 @@ cmp -s "$G" "$S/golden/corpus_comments.sysml" \
     || { echo "$G changed since the proposal; nothing changed" >&2; exit 1; }
 python3 "$S/patch_a30_checks.py" --check
 
-python3 - "$TR" "$S/test-requirements-a30.md" <<'PY'
+python3 - "$TR" "specs/snakeoil/history/test-requirements-a30.txt" <<'PY'
 import re, sys
 tr_path, block_path = sys.argv[1:3]
 text = open(tr_path, encoding="utf-8").read()

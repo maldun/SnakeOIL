@@ -39,7 +39,7 @@ None recorded (no FB-xx).
 | `ruff`, `ruff format`, strict `mypy` | clean |
 | `trace_check.py` | 0 errors, 36 warnings (missing `@pytest.mark.req` markers) |
 | `model_sync.py` | no findings |
-| `spec-form` | 0 errors, 12 warnings (status lines of old `staging/aNN` files) |
+| `spec-form` | no findings |
 | `goal_check.py` | 1 error (GL1: G-MVP and G-SNAKE are both open), 5 warnings (GL10, GL11 ×4); with `--parent-ref goal/mvp.core`: see above |
 | `decomp_check.py --require-files` | 0 errors, 10 warnings |
 | `node_boundary_check.py` | 0 errors, 0 warnings |
