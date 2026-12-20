@@ -786,5 +786,5 @@ Approved by: maldun, 2026-11-2
 - The deviations that are still proposals in `manual-tests.md`: D-4, D-5, D-7 to D-9, D-13 to D-16. maldun confirmed D-7 and the patterns file (D-16, A-18, D-7, D-11) in the session. For D-4, D-5, D-8, D-9, D-13, D-14 and D-15 the review found no structural difference; their status in `docs/deviations.md` changes only when maldun says so; I will not change it with this entry.
 - Effect: B-2 is closed in the records (handover, verification matrix, merge request). The Verify rows of G-MVP and G-MVP.CORE stay `in progress`: the state word is maldun's. `third_party/` is not committed; the backup of 2026-12-20 does not contain the `7-graph-*` files.
 - Your decision (sign below): B-2 is closed with the review as entered, or tell me which row to reopen.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

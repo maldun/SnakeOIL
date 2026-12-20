@@ -33,19 +33,19 @@ Question per example: **is it the same structure, and is every difference on the
 
 | n | Example | Same? | Differences not on the list |
 |---|---|---|---|
-| 1 | Flashlight (actions and states of the flashlight) | | |
-| 2 | Package Example | | |
-| 3 | Comment Example | | |
-| 4 | Documentation Example | | |
-| 5 | Part Definition Example | | |
-| 6 | Generalization Example | | |
-| 7 | Subsetting Example | | |
-| 8 | Redefinition Example | | |
-| 9 | RequirementDerivationExample | | |
+| 1 | Flashlight (actions and states of the flashlight) | |with accepted deviations |
+| 2 | Package Example |X | |
+| 3 | Comment Example |X | |
+| 4 | Documentation Example |X| |
+| 5 | Part Definition Example  |X| |
+| 6 | Generalization Example |X| |
+| 7 | Subsetting Example |X |  |
+| 8 | Redefinition Example |X| |
+| 9 | RequirementDerivationExample |X| |
 
 Deviations still marked as proposals, to confirm or reject: D-4, D-5, D-7 to D-9, D-13 to D-16.
 
-- [ ] The ports and translations express the same structure as the OMG files.
+- [X] The ports and translations express the same structure as the OMG files.
 
 ## Behaviour (aid, no own test)
 The pilot does not execute actions or state machines. Flows, performs and connection order of
@@ -79,7 +79,7 @@ model, then `C-c C-v` runs both checks (`M-g n` jumps to a finding). The mode is
 `python-mode` and adds only the file ending and the check command. It does not show how an
 editor without it treats `.pyio` files.
 
-- [ ] Highlighting and checks behave like Python, and what differs is documented.
+- [X] Highlighting and checks behave like Python, and what differs is documented.
 
 ## M-C  Trust in the pilot verdict (VAL-001)
     .venv/bin/python -m snakeoil.refcheck check third_party/manual-tests/own-files/*.sysml
