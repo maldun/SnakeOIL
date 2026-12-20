@@ -1,10 +1,10 @@
 # SnakeOIL v0.1.0 (draft, not released; date set at the tag)
 
 ## New
-See `CHANGELOG.md`, section 0.1.0.
+See `CHANGELOG.md`, section 0.1.0 (up to A-36). Since then: the architecture as a SysML model with the node tree (`architecture.sysml`, `decomposition.yaml` with its code map), the shared code in `src/snakeoil/support/`, the parents N-2 and N-3 wiring their children, the stage-1 step `node-borders`, and the 66 shared requirements frozen between the subgoals (A-37 to A-42). No change of behaviour of the translator.
 
 ## Changed / Fixed
-First release. It is not verified as a whole yet: `verification-report-g-mvp-3.md` proposes *Not verified*.
+First release. The goal is not verified as a whole yet: the last whole-goal report `verification-report-g-mvp-3.md` proposes *Not verified* (2026-12-13); its findings were fixed and verified in the reports A-24 to A-36 (A-36: proposal verified, no High or Medium finding). A fresh verification of the whole goal is to be done before the merge.
 
 ## Resolved feedback
 None recorded.
@@ -17,6 +17,7 @@ None recorded.
 None recorded.
 
 ## Known issues
+Carried over from 2026-12-13; the amendments A-24 to A-36 fixed a part of the translator items below, so strike them only after a check against `verification-report-a36.md`.
 - Not covered: actions with bodies, `do`, accept triggers, composite and parallel states in state machines, formal checks.
 - The translator writes a file (exit code 0) for: a requirement id equal to a part definition name, the same method name for an entry and an exit action, a wrongly typed default, a non-boolean constraint (the reference tooling only warns), a guard that returns a string (no warning).
 - Statements in the body of a `@port` method are not read. A repeated mark (`@private @private`) is read once, without a message.
