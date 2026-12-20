@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-20: A-36 verified once, proposal *verified*)
+## Start here (2026-12-20: A-36 verified, A-37 and the architecture model done)
 
 **State.** Branch `goal/mvp`; the A-35/A-36 test requirements are installed (`6e18fe7`). A-36 (`96e153e`) was verified by a fresh session: `verification-report-a36.md` (commit `c833236`), proposal **verified**, no High or Medium finding, no regression. maldun decides the verdict. No CI.
 
@@ -28,18 +28,28 @@
 - A clone for `run_stages.py` needs `third_party/` and a `.venv` link, and `PYTHONPATH=<clone>/src`.
 - Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
 
+**Done today (2026-12-20)** (commits in `git log`, newest first)
+- A-37 installed and committed (`7199ec7`): REQ-WRT-012 to 014 and REQ-CHK-012 refine REQ-STR-041 to 043 and REQ-REF-012; REQ-SWR-063 to 067 re-parented; REQ-REF-011, 013, 014 whole-node (`decomposition.yaml` step 6 decides them). `decomp-check`: 0 errors, 14 warnings.
+- `architecture.sysml` rewritten (`81bb9b9`, `bb146a1`): part tree = node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for boundary ports. Picture of the tree: `architecture-tree.png`, drawn by `architecture-tree.py` (`9c30e37`); the requirement-mode renderer shows no nesting yet (prompt: `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`).
+- All 315 Draft requirements and test requirements Approved, signatures A-31, A-33 to A-36 and the reports A-30 to A-36 (`22ce812`); A-35/A-36 test requirements installed (`6e18fe7`); slice proposals moved to `specs/snakeoil/history/` (`cc84e0a`); L-1 of the A-36 report closed (`f68bd34`).
+
 **Waiting for maldun**
-- Done: both install scripts ran (`staging/install-a35-a36.sh`, one line; commit `6e18fe7`): TR-A35-001 and TR-A36-001 to 003 are in `test-requirements.md`, the model is synced, `trace_check` has 0 errors (32 older warnings), 1191 fast checks pass. All of them are Draft.
-- Done 2026-12-20 (commit `22ce812`): all 315 Draft requirements and test requirements are Approved, and the A-31, A-33 to A-36 log entries, the A-33/A-34 amendments and the reports A-30 to A-36 are signed. Model mirror regenerated. Still open from that: the heading state of A-29 to A-36 says `proposed` while the entries are signed (`spec-form` reports 8 errors; the state word is maldun's to change), and the verdict on `verification-report-a36.md` (proposal *verified*) is signed but not yet recorded in the goal.
-- Architecture: `architecture.sysml` was rewritten (`81bb9b9`, `bb146a1`) so the part tree is the node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for the boundary ports; `decomp-check` has no M1 to M7 finding. Amendment **A-37** (`7199ec7`, log entry unsigned) closed the 12 requirement errors: REQ-WRT-012 to 014 and REQ-CHK-012 (all four Approved) refine REQ-STR-041 to 043 and REQ-REF-012, REQ-SWR-063 to 067 are re-parented, REQ-REF-011, 013, 014 are whole-node (`decomposition.yaml` step 6 decides them); `decomp-check` now has 0 errors and 14 warnings (the K1 `code:` paths, which need `decomposition.yaml`, protected; three border interfaces without a trust decision). Open question in `amendment-a37-parent-links.md`: does the model comparison belong to N-5 (as now) or N-6? `specs/snakeoil/architecture-tree.png` (and `.py`, untracked) draws the nested picture; the requirement-mode renderer shows no nesting yet: prompt in `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`.
-- The four slice proposal files and the `.bak` of `test-requirements.md` moved to `specs/snakeoil/history/` (`cc84e0a`).
-- Decide: the table is generated and compared with the pilot by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
-- G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
+1. Commit what is left in the tree: your approval of the N-5 document status (`Status: Approved` in `nodes/N-5-reference-check/requirements.md`) and the model mirror regenerated after you approved REQ-WRT-012 to 014 and REQ-CHK-012 (`nodes/N-3-writer/specification.sysml`, `nodes/N-5-reference-check/specification.sysml`). `7199ec7` has the mirror of those four as Draft.
+2. Signature of A-37: `Decided by:` and `Date:` are empty in `amendment-a37-parent-links.md` and in the A-37 entry of `implementation-log.md` (line 692).
+3. Heading state: A-29 to A-36 in `implementation-log.md` are signed, the headings say `proposed`; `spec-form` reports 8 errors. The state word is yours to change.
+4. Question in the A-37 text: does the model comparison belong to N-5 (REQ-CHK-012 now) or N-6?
+5. `decomposition.yaml` (protected): the 11 leaves have no `code:` paths (K1 warnings, so the node borders and imports are not checked by `node_boundary_check`); IF-001, IF-003, IF-005 cross the system border without a `trust:` decision (3 warnings).
+6. Decide: the table `writer/library_features.py` is generated and compared with the pilot only by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
+7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
+8. The verdict of `verification-report-a36.md` is signed; the goal tables (`goals/*/goal.md`) do not record the Verify phase yet.
+9. Run the renderer prompt in the requirement-mode project, if you want the tree drawn in Emacs.
 
 **Open for the agent**
-- Nothing from the A-36 report (L-1 closed; L-2, L-3 are notes).
+- Nothing is in progress. Candidates, if maldun wants them:
+  - `@pytest.mark.req` markers for REQ-RQR-034, REQ-SYN-012 to 042 and the four new requirements (36 `trace_check` warnings; markers in `tests/unit` are possible, in `tests/acceptance` the file is protected).
+  - The not-run parts of the A-36 verification: the A-35 mutant sets, `Dump.java` and table mutants, `bandit`, `semgrep`, `vulture`, `pip-audit`, `gitleaks`, `pyright`, `ty`, the licence check.
 - Not fixed from the A-35 report: L-3 (dead rules of `hiding.py`), L-4, L-5, L-6, and the A-34 list: G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
-- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale (also on the licence).
+- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale (also on the licence); the brief `verification-brief-a35.md` too.
 
 ## Earlier start (2026-12-20: A-35 verified once, A-36 fixes its findings; superseded)
 
