@@ -30,7 +30,9 @@
 
 **Waiting for maldun**
 - Done: both install scripts ran (`staging/install-a35-a36.sh`, one line; commit `6e18fe7`): TR-A35-001 and TR-A36-001 to 003 are in `test-requirements.md`, the model is synced, `trace_check` has 0 errors (32 older warnings), 1191 fast checks pass. All of them are Draft.
-- The verdict on `verification-report-a36.md`, and signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`, `verification-report-a36.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
+- Done 2026-12-20 (commit `22ce812`): all 315 Draft requirements and test requirements are Approved, and the A-31, A-33 to A-36 log entries, the A-33/A-34 amendments and the reports A-30 to A-36 are signed. Model mirror regenerated. Still open from that: the heading state of A-29 to A-36 says `proposed` while the entries are signed (`spec-form` reports 8 errors; the state word is maldun's to change), and the verdict on `verification-report-a36.md` (proposal *verified*) is signed but not yet recorded in the goal.
+- Architecture: `architecture.sysml` was rewritten (`81bb9b9`, `bb146a1`) so the part tree is the node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for the boundary ports; `decomp-check` has no M1 to M7 finding. Still red there: 12 requirement errors (REQ-REF-011 to 014, REQ-STR-041 to 043 not refined in a child nor `Whole-node`; REQ-SWR-063 to 067 without a parent one level up: a Phase 2 amendment) and the K1 warnings (no leaf names its `code:`; `decomposition.yaml` is protected). `specs/snakeoil/architecture-tree.png` (and `.py`, untracked) draws the nested picture; the requirement-mode renderer shows no nesting yet: prompt in `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`.
+- The four slice proposal files and the `.bak` of `test-requirements.md` moved to `specs/snakeoil/history/` (`cc84e0a`).
 - Decide: the table is generated and compared with the pilot by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 - G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
 
@@ -77,7 +79,7 @@ passed before the baseline (1079 fast). All 10 stages last passed at `ad5f46a`.
   `verification-report-a30-a32.md`. Headings of signed amendments still say `proposed`.
 - REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping that A-30 removed; new
   texts in `amendment-a30-source-order.md`.
-- The requirements and test requirements since A-29 are Draft.
+- (done 2026-12-20: all Approved, see the top section)
 - G-SNAKE: agree the goal (`M-x requirement-agree-goal`); `goal_check` reports GL1 while G-MVP
   is open.
 - Review of `tests/helpers/references/` (`rules.md` was written by the implementer, so for
