@@ -47,6 +47,8 @@
 
 **Evidence after the refactoring (2026-12-20).** All 11 steps pass in a clean clone at `e945edb` (not CI, the clone had a `.venv` link and `third_party/`, so the run counts as dirty): `node-borders` 0 errors; accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 (with TC-SWR-090); 1191 fast checks.
 
+**Staged, waiting for maldun (2026-12-20).** A-43 (`staging/a43/`): docstrings and comments of six protected acceptance tests, 6 `test_doc_check` errors. Run `staging/a43/install-a43.sh`, commit, sign the log entry. A-42 is signed (`bef3a69`). The merge request and the release notes are brought up to date (`7490524`); `deployment/current-state.md` is still stale.
+
 **Open for the agent**
 - Nothing is in progress. Candidates, if maldun wants them:
   - `@pytest.mark.req` markers for REQ-RQR-034, REQ-SYN-012 to 042 and the four new requirements (36 `trace_check` warnings; markers in `tests/unit` are possible, in `tests/acceptance` the file is protected).

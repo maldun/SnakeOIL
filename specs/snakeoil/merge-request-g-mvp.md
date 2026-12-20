@@ -62,7 +62,7 @@ The clone used the repository's `.venv` and `third_party/` (so the runs count as
 2. B-2: a review of the OMG ports by a SysML-literate person (`manual-tests.md` table).
 3. A verification of the whole goal after A-42 in a fresh session, and a verdict on it.
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
-5. `test_doc_check`: 6 errors in two protected acceptance tests (`Example:` lines missing); they need your approval to change.
+5. `test_doc_check`: 6 errors in two protected acceptance tests; the patch is staged as A-43 (`staging/a43/`, docstrings and comments only); install it and sign the entry.
 6. Validation criteria: the goal files name VAL-001 (corpus) and VAL-002 (Snake) as exit criteria, but `test-spec.md` defines VAL-001 as the reference check and has no VAL-002 (not re-checked on 2026-12-20).
 7. Prototype tests PRT-18 and PRT-19 into `prototype-tests.yaml`; open rows of `decisions-needed.md` (not re-checked).
 8. Merge gate: `merge_gate.py` counts only CI runs. Either set up CI or record that local runs are accepted for this merge.
