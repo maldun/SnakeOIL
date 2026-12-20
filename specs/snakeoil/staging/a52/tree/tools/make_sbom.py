@@ -40,7 +40,9 @@ def lock_components(text: str) -> list[dict[str, object]]:
     """The packages of the lock file, with the hashes of their files."""
     found = []
     for name, version, rest in re.findall(
-        r"^([A-Za-z0-9_.-]+)==(\S+) \\\n((?:    --hash=\S+(?: \\)?\n?)+)", text, re.M
+        r"^([A-Za-z0-9_.-]+)==(\S+) \\\n((?:    --hash=\S+(?: \\)?\n?)+)",
+        text,
+        re.MULTILINE,
     ):
         key = name.lower().replace("_", "-")
         found.append(
@@ -116,7 +118,7 @@ def build(root: Path = ROOT) -> dict[str, object]:
     pins = tomllib.loads((root / "tools/pins.toml").read_text("utf-8"))
     containerfile = (root / "containers/Containerfile").read_text("utf-8")
     image = re.search(
-        r"^FROM \S+?:([^@\s]+)(?:@sha256:([0-9a-f]{64}))?", containerfile, re.M
+        r"^FROM \S+?:([^@\s]+)(?:@sha256:([0-9a-f]{64}))?", containerfile, re.MULTILINE
     )
     components = lock_components((root / "requirements-dev.lock").read_text("utf-8"))
     components += pinned_components(

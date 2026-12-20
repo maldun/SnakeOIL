@@ -54,10 +54,14 @@ def test_tc_env_009_every_package_of_the_lock_has_hashes() -> None:
     # Then every package has at least one hash and no loose line is left
     assert lock_problems(lock) == []
     # And pytest, ruff and mypy are listed
-    names = {m.split("==")[0].lower() for m in re.findall(r"^\S+==", lock, re.M)}
+    names = {
+        m.split("==")[0].lower() for m in re.findall(r"^\S+==", lock, re.MULTILINE)
+    }
     assert {"pytest", "ruff", "mypy"} <= names
     # And the recipe installs from the lock with hash checking switched on
-    assert re.search(r"pip install[^\n]*--require-hashes[^\n]*requirements-dev\.lock", recipe)
+    assert re.search(
+        r"pip install[^\n]*--require-hashes[^\n]*requirements-dev\.lock", recipe
+    )
     # And the check reports a package without a hash and a malformed hash
     planted = lock.replace("--hash=sha256:", "--hash=md5:", 1)
     assert lock_problems(planted) != []
@@ -74,7 +78,7 @@ def test_tc_env_010_the_base_image_is_fixed_by_digest() -> None:
     recipe = (ROOT / "containers" / "Containerfile").read_text()
 
     # When its FROM lines are read
-    froms = re.findall(r"^FROM (\S+)", recipe, re.M)
+    froms = re.findall(r"^FROM (\S+)", recipe, re.MULTILINE)
 
     # Then there is one and it carries a digest of 64 hex digits
     assert len(froms) == 1
@@ -103,7 +107,7 @@ def test_tc_rep_006_the_bill_of_materials_matches_its_sources() -> None:
     # And every package of the lock file is a component with its version and hashes
     lock = (ROOT / "requirements-dev.lock").read_text()
     by_name = {c["name"]: c for c in committed["components"]}
-    for name, version in re.findall(r"^(\S+)==(\S+) \\$", lock, re.M):
+    for name, version in re.findall(r"^(\S+)==(\S+) \\$", lock, re.MULTILINE):
         assert by_name[name.lower()]["version"] == version
         assert by_name[name.lower()]["hashes"]
     # And the two OMG downloads and the base image are listed
@@ -114,5 +118,5 @@ def test_tc_rep_006_the_bill_of_materials_matches_its_sources() -> None:
     # And a changed lock file makes the bill differ
     changed = lock.replace("pytest==9.2.0", "pytest==9.2.1", 1)
     other = tool.lock_components(changed)
-    assert [c for c in other if c["name"] == "pytest"][0]["version"] == "9.2.1"
+    assert next(c for c in other if c["name"] == "pytest")["version"] == "9.2.1"
     assert other != tool.lock_components(lock)
