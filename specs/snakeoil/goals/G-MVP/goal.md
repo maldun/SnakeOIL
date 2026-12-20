@@ -174,7 +174,7 @@
 | Explore | done | top-level-spec.md approved 2026-11-16 |
 | Plan | in progress | |
 | Implement | open | |
-| Verify | open | |
+| Verify | in progress | recorded in G-MVP.CORE; the goal as a whole is verified once, after the Plan, Implement and corpus work of its subgoals is done |
 | Commit | open | |
 | Deploy | open | |
 | Validate | open | |

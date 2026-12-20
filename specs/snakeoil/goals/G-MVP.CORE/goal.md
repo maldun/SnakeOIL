@@ -73,7 +73,7 @@ see G-MVP
 | Explore | empty | scope given by G-MVP |
 | Plan | in progress | slices 1 to 3 planned and approved; slice 4 (Flashlight: OC-1, OC-2) is being planned; the six further examples moved to G-MVP.CORPUS |
 | Implement | in progress | slices 1 to 3 (T-01 to T-18) and amendments A-01 to A-07 done, see specs/snakeoil/implementation-log.md; the corpus slice (OC-1, OC-2) is open |
-| Verify | in progress | slices 1 to 3 and the amendments verified independently with findings, fixed or decided (specs/snakeoil/verification-report-*.md); the goal as a whole after the corpus slice |
+| Verify | in progress | independent verification so far: slices 1 to 9 (`verification-report-slice1.md` to `slice9.md`), the goal in three rounds with fixes (`verification-report-g-mvp.md`, `-2`, `-3`, `-3-fixes`, `-3-fixes-2`), and the amendments A-04 to A-36 (`verification-report-a*.md`; the reports A-30 to A-36 are signed, the last one `verification-report-a36.md`: proposal verified, no High or Medium finding, 2026-12-20). Not yet done: the goal as a whole after A-37 to A-42 (parent links, code map, shared helpers, node borders, frozen requirements) and before the Commit phase; fresh session, one check command (`run_stages.py`) in CI once it exists |
 | Commit | in progress | slices 1 to 3 merged into goal/mvp by the owner, fast-forward to ff2ffc1 (2026-11-19); the goal's own Commit after the corpus slice |
 | Deploy | empty | nothing users can reach alone (reason to confirm) |
 | Validate | open | |
