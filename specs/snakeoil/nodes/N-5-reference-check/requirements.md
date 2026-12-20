@@ -209,8 +209,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-014
-- Status: Draft
-- History: A-52 proposed 2026-12-21
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ## Assumptions
 

@@ -128,8 +128,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-009
-- Status: Draft
-- History: A-52 proposed 2026-12-21
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-ENV-010 – Base image by digest
 - Level: high   Subject: DevEnvironment
@@ -141,8 +141,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-010
-- Status: Draft
-- History: A-52 proposed 2026-12-21
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ## Assumptions
 

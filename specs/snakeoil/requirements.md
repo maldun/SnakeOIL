@@ -740,8 +740,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)
 - Verified by: TC-REP-006
-- Status: Draft
-- History: A-52 proposed 2026-12-21
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
