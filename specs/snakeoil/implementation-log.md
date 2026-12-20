@@ -788,3 +788,10 @@ Approved by: maldun, 2026-11-2
 - Your decision (sign below): B-2 is closed with the review as entered, or tell me which row to reopen.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-50 (proposed 2026-12-20, drafted 2026-12-20): the goal records of G-MVP describe the work as it was done (M-4)
+- Source: `verification-report-g-mvp-4.md`, M-4; maldun asked what the `Accepted by` rows need (2026-12-20). Text and the five decisions: `amendment-a50-goal-records.md`.
+- Draft only: no goal file changed. After your signature I stage `staging/a50/` (a script that edits the four goal files: Status and Phases of CORPUS, SNAKE, CORE and G-MVP, the Commit rows, the Agreement table) and a dry run; you run it.
+- Decisions taken with the signature (recommendations of the file): A, keep the three subgoals and describe the delivery; state words as in decision 2; the line-of-work names stay with a note; the Agreement names become `Mal'Dun Finsterschreck`; `Accepted by` is signed by you at the merge into `main`, all four together.
+- Decided by:
+- Date:
