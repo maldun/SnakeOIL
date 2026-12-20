@@ -744,3 +744,22 @@ Approved by: maldun, 2026-11-2
 - Needs maldun: the decision below, the install, then approval of REQ-REP-005 and TC-REP-005 (status Draft after the install).
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-46 (proposed 2026-12-20, drafted 2026-12-20): retroactive approval of changed protected checks (closes B-1)
+- Source: `verification-report-g-mvp-4.md` (Q3, L-9; B-1 since the reports 1 to 3): changes of checks that were protected at the time have no approval record. This entry is that record. It changes no file; it records what each change was, what the verifier found, and your decision. The verifier compared each against the text of the check: no tolerance loosened, no `skip` or `xfail` added to an acceptance check, no check removed.
+- The changes (protected files only; each commit is checked with `git show <commit> -- <file>`):
+
+| # | Commit, date | File | Change | Why (log entry) |
+|---|---|---|---|---|
+| 1 | `536ae2d`, 2026-11-29 | `tests/acceptance/reader/test_read_structure_slice7.py` | the model in the source text of TC-SRD-066: `parts: Many[Part]` became `parts: Many[Engine]` (1 line) | slice 7 corrections: a part class is not a type of a `Many` in the corpus examples |
+| 2 | `b025adf`, 2026-11-29 | `tests/acceptance/contract/test_if_002_slice4.py`; `.../test_read_structure_slice7.py` | the field list of `AttributeType` is `["name", "line", "members"]` (IF-002 v5 has `members`); one more line in the model of TC-SRD-066 (`c: Many[Wheel, Literal[2]]`) | same commit title: the IF-002 check for the version 5 of the interface |
+| 3 | `8da283b`, 2026-12-01 | `tests/helpers/golden/corpus_derivation.sysml` | expected text: empty part definitions are written with a body (`part def Vehicle { }`), 6 lines added, 3 removed | T-48: the golden of the derivation example was corrected, installed by `fix-golden.sh` (deviation D-14) |
+| 4 | `48e95b3`, 2026-12-01 | `tests/acceptance/contract/test_if_002_slice8.py` | one line: the last four fields of `StructureModel` became the four before the last four, `[-4:]` to `[-8:-4]`, because slice 9 appends four fields (IF-002 v8) | slice 9 installed red; T-44 |
+| 5 | `48e95b3`, 2026-12-01 | `specs/snakeoil/staging/slice9/fix-vocabulary-test.sh`, `tests/acceptance/vocabulary/test_vocabulary_slice9.py` (5 lines) | the script re-installs the slice 9 vocabulary test with one parenthesised import instead of two `from snakeoil import` lines (ruff I001) | a defect of the installed check, found in T-44 |
+| 6 | `651a3a7`, 2026-12-15 | `tests/acceptance/writer/test_write_structure_a29.py` | `count: int` became `count: attribute[int]`, and `attribute` joined the import line of the model source (the same in one more test model: `max_safe: attribute[int]`); a new strict `xfail` check of the order of the model file was added in the same commit (`tests/unit`, an addition, since replaced by A-30) | A-29 (`attribute[T]` is the only form): the correction was staged for you in the A-29 entry; the commit is a `feat` commit with no separate approval line |
+
+- The truncated line: `Approved by: maldun, 2026-11-2` ends the record of the stage setup (the decisions block before A-18, `implementation-log.md`, around line 286). The year and the month are readable, the day is cut off. The line is not edited (it is a sign-off line); this entry states that you read it as your approval of that record in November 2026, and the date stays as it stands.
+- What this does not cover: the amendments A-20 to A-45 changed protected files with their own signed entries (the verifier mapped them one by one); the older changes that are only additions to baselined files are not changes of a check.
+- Your decision (sign below): the six changes stay as they are and are approved with this entry, or tell me which one to revert.
+- Decided by:
+- Date:
