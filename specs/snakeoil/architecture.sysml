@@ -1,9 +1,14 @@
-// Architecture of SnakeOIL (written by people; the mirror files hold the requirement definitions).
-// Slice 1 is complete (N-5, N-6); the translator parts are placed, their behavior follows with slice 2.
+// Architecture of SnakeOIL: the part tree is the node tree of decomposition.yaml (rule 7 of the
+// decomposition skill). N-0 is the system; N-1 to N-6 are its parts; N-2 and N-3 hold their children.
+// Every interface IF-nnn is one port def <'IF-nnn.port'>: the provider has the port, each consumer the
+// conjugate, and a connection in the closest common parent links them. A boundary interface of an
+// inner node is a port of that node, bound to the port of the child that realizes it.
+// Checked by decomp_check.py (M1 to M7); node, code and module map: decomposition.yaml, A-23, F-15.
 package SnakeOILArchitecture {
     private import ScalarValues::*;
 
     package Items {
+        item def ModelVocabulary { doc /* the names a model may import: Part, Port, Requirement, ... (IF-001) */ }
         item def ModelSource { doc /* a model file of the language */ }
         item def StructureModel { doc /* parts, attributes, ports, unit types (IF-002) */ }
         item def RequirementModel { doc /* requirements with formal part and prose (IF-006) */ }
@@ -11,73 +16,136 @@ package SnakeOILArchitecture {
         item def SysMLText { doc /* SysML v2 textual notation (IF-003) */ }
         item def ProblemRecord { doc /* file, line, name, kind (IF-004) */ attribute kind : String; }
         item def CheckReport { doc /* verdict and pilot messages (IF-005) */ attribute accepted : Boolean; }
+        item def Fragment { doc /* text of one member of the document, written into the sink (IF-008) */ }
     }
     private import Items::*;
 
-    port def StructurePort { out item structure : StructureModel; }
-    port def RequirementPort { out item requirements : RequirementModel; }
-    port def BehaviorPort { out item behavior : BehaviorModel; }
-    port def TextPort { out item text : SysMLText; }
-    port def ProblemPort { out item problem : ProblemRecord; }
+    // The ports are written from the side of the provider; a consumer has the conjugate.
+    port def <'IF-001.port'> ModelVocabularyPort { out item vocabulary : ModelVocabulary; }
+    port def <'IF-002.port'> StructureModelPort { out item structure : StructureModel; }
+    port def <'IF-003.port'> SysMLTextPort { out item text : SysMLText; }
+    port def <'IF-004.port'> ProblemRecordPort { in item problem : ProblemRecord; }
+    port def <'IF-005.port'> CheckReportPort { out item report : CheckReport; }
+    port def <'IF-006.port'> RequirementModelPort { out item requirements : RequirementModel; }
+    port def <'IF-007.port'> BehaviorModelPort { out item behavior : BehaviorModel; }
+    port def <'IF-008.port'> FragmentSinkPort { in item fragment : Fragment; }
 
-    // Modules of the code and their parts (A-23, F-15):
-    //   LanguageLib       vocabulary.py, lib/
-    //   StructureReader   reader/structure.py, source.py, actions.py, packages.py, derivations.py
-    //   RequirementReader reader/requirements.py
-    //   BehaviorReader    reader/states.py
-    //   StructureWriter   writer/structure.py, actions.py, packages.py, derivations.py, names.py, keywords.py
-    //   RequirementWriter writer/requirements.py
-    //   BehaviorWriter    writer/states.py (name collisions of state machines are found in writer/structure.py)
-    //   Diagnostics       diagnostics.py;  ReferenceCheck  refcheck/;  translate.py joins reader and writer
-    part def LanguageLib { doc /* names a model may import (IF-001) */ }
-    part def StructureReader; part def RequirementReader; part def BehaviorReader;
+    // N-1: code: vocabulary.py, lib/
+    part def LanguageLibrary {
+        doc /* names a model may import (IF-001) */
+        port modelVocabulary : ModelVocabularyPort;
+    }
+
+    // N-2.1, N-2.2, N-2.3: reader/structure.py, source.py, actions.py, packages.py, derivations.py;
+    // reader/requirements.py; reader/states.py
+    part def StructureReader {
+        port vocabularyIn : ~ModelVocabularyPort;
+        port problemOut : ~ProblemRecordPort;
+        port structureOut : StructureModelPort;
+    }
+    part def RequirementReader {
+        port vocabularyIn : ~ModelVocabularyPort;
+        port problemOut : ~ProblemRecordPort;
+        port requirementOut : RequirementModelPort;
+    }
+    part def BehaviorReader {
+        port vocabularyIn : ~ModelVocabularyPort;
+        port problemOut : ~ProblemRecordPort;
+        port behaviorOut : BehaviorModelPort;
+    }
+    // N-2: the boundary ports are bound to the ports of the children that realize them.
     part def Reader {
-        out port structureOut : StructurePort;
-        out port requirementOut : RequirementPort;
-        out port behaviorOut : BehaviorPort;
-        out port problemOut : ProblemPort;
+        port vocabularyIn : ~ModelVocabularyPort;
+        port problemOut : ~ProblemRecordPort;
+        port structureOut : StructureModelPort;
+        port requirementOut : RequirementModelPort;
+        port behaviorOut : BehaviorModelPort;
         part structureReader : StructureReader;
         part requirementReader : RequirementReader;
         part behaviorReader : BehaviorReader;
+        bind vocabularyIn = structureReader.vocabularyIn;
+        bind vocabularyIn = requirementReader.vocabularyIn;
+        bind vocabularyIn = behaviorReader.vocabularyIn;
+        bind problemOut = structureReader.problemOut;
+        bind problemOut = requirementReader.problemOut;
+        bind problemOut = behaviorReader.problemOut;
+        bind structureOut = structureReader.structureOut;
+        bind requirementOut = requirementReader.requirementOut;
+        bind behaviorOut = behaviorReader.behaviorOut;
     }
-    part def StructureWriter; part def RequirementWriter; part def BehaviorWriter;
+
+    // N-3.1, N-3.2, N-3.3: writer/structure.py, actions.py, packages.py, derivations.py, names.py, keywords.py,
+    // hiding.py, library_features.py; writer/requirements.py; writer/states.py
+    part def StructureWriter {
+        port structureIn : ~StructureModelPort;
+        port problemOut : ~ProblemRecordPort;
+        port textOut : SysMLTextPort;
+        port fragmentSink : FragmentSinkPort;
+    }
+    part def RequirementWriter {
+        port requirementIn : ~RequirementModelPort;
+        port problemOut : ~ProblemRecordPort;
+        port fragmentOut : ~FragmentSinkPort;
+    }
+    part def BehaviorWriter {
+        port behaviorIn : ~BehaviorModelPort;
+        port problemOut : ~ProblemRecordPort;
+        port fragmentOut : ~FragmentSinkPort;
+    }
+    // N-3: the boundary ports are bound to the ports of the children that realize them (IF-008 stays inside).
     part def Writer {
-        in port structureIn : ~StructurePort;
-        in port requirementIn : ~RequirementPort;
-        in port behaviorIn : ~BehaviorPort;
-        out port textOut : TextPort;
-        out port problemOut : ProblemPort;
+        port structureIn : ~StructureModelPort;
+        port requirementIn : ~RequirementModelPort;
+        port behaviorIn : ~BehaviorModelPort;
+        port problemOut : ~ProblemRecordPort;
+        port textOut : SysMLTextPort;
         part structureWriter : StructureWriter;
         part requirementWriter : RequirementWriter;
         part behaviorWriter : BehaviorWriter;
+        bind structureIn = structureWriter.structureIn;
+        bind requirementIn = requirementWriter.requirementIn;
+        bind behaviorIn = behaviorWriter.behaviorIn;
+        bind problemOut = structureWriter.problemOut;
+        bind problemOut = requirementWriter.problemOut;
+        bind problemOut = behaviorWriter.problemOut;
+        bind textOut = structureWriter.textOut;
+        connect structureWriter.fragmentSink to requirementWriter.fragmentOut;
+        connect structureWriter.fragmentSink to behaviorWriter.fragmentOut;
     }
-    part def Diagnostics { in port problemIn : ~ProblemPort; }
+
+    // N-4: diagnostics.py
+    part def Diagnostics {
+        port problemIn : ProblemRecordPort;
+    }
+    // N-5: refcheck/ (runs the OMG pilot implementation)
     part def ReferenceCheck {
         doc /* runs the OMG pilot implementation (N-5) */
-        in port textIn : ~TextPort;
+        port textIn : ~SysMLTextPort;
+        port reportOut : CheckReportPort;
     }
+    // N-6: container and venv recipes, ./dev
     part def DevEnvironment { doc /* container and venv recipes, ./dev (N-6) */ }
 
-    part def Translator {
-        part languageLib : LanguageLib;
+    // N-0: the system; translate.py joins reader and writer. The connections sit here, in the closest
+    // common parent of the two nodes; IF-001 (author) and IF-003 (agent), IF-005 (author) also leave the system.
+    part def SnakeOILSystem {
+        part languageLibrary : LanguageLibrary;
         part reader : Reader;
         part writer : Writer;
         part diagnostics : Diagnostics;
         part referenceCheck : ReferenceCheck;
         part devEnvironment : DevEnvironment;
 
-        // information flows between the parts (the contracts are IF-001 .. IF-008)
-        // the reader reads the member lists of the library modules `snakeoil.lib` (A-23, F-15)
-        dependency libraryMembers from reader to languageLib;
-        flow of StructureModel from reader.structureOut.structure to writer.structureIn.structure;
-        flow of RequirementModel from reader.requirementOut.requirements to writer.requirementIn.requirements;
-        flow of BehaviorModel from reader.behaviorOut.behavior to writer.behaviorIn.behavior;
-        flow of ProblemRecord from reader.problemOut.problem to diagnostics.problemIn.problem;
-        flow of ProblemRecord from writer.problemOut.problem to diagnostics.problemIn.problem;
-        flow of SysMLText from writer.textOut.text to referenceCheck.textIn.text;
+        connect languageLibrary.modelVocabulary to reader.vocabularyIn;
+        connect reader.structureOut to writer.structureIn;
+        connect reader.requirementOut to writer.requirementIn;
+        connect reader.behaviorOut to writer.behaviorIn;
+        connect writer.textOut to referenceCheck.textIn;
+        connect diagnostics.problemIn to reader.problemOut;
+        connect diagnostics.problemIn to writer.problemOut;
     }
 
-    part system : Translator;
+    part system : SnakeOILSystem;
 
     // ---------------------------------------------------------------
     // What realizes which requirement (written links)
@@ -217,21 +285,21 @@ package SnakeOILArchitecture {
 
     // slice 2: language library, diagnostics, reader and writer
     requirement reqLib001Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib001;
-    satisfy reqLib001Node by system.languageLib;
+    satisfy reqLib001Node by system.languageLibrary;
     requirement reqLib002Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib002;
-    satisfy reqLib002Node by system.languageLib;
+    satisfy reqLib002Node by system.languageLibrary;
     requirement reqLib003Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib003;
-    satisfy reqLib003Node by system.languageLib;
+    satisfy reqLib003Node by system.languageLibrary;
     requirement reqLib004Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib004;
-    satisfy reqLib004Node by system.languageLib;
+    satisfy reqLib004Node by system.languageLibrary;
     requirement reqLib005Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib005;
-    satisfy reqLib005Node by system.languageLib;
+    satisfy reqLib005Node by system.languageLibrary;
     requirement reqLib006Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib006;
-    satisfy reqLib006Node by system.languageLib;
+    satisfy reqLib006Node by system.languageLibrary;
     requirement reqLib007Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib007;
-    satisfy reqLib007Node by system.languageLib;
+    satisfy reqLib007Node by system.languageLibrary;
     requirement reqLib008Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib008;
-    satisfy reqLib008Node by system.languageLib;
+    satisfy reqLib008Node by system.languageLibrary;
     requirement reqDia001Node : Spec_snakeoil_nodes_N_4_diagnostics::requirements::ReqDia001;
     satisfy reqDia001Node by system.diagnostics;
     requirement reqDia002Node : Spec_snakeoil_nodes_N_4_diagnostics::requirements::ReqDia002;
@@ -321,7 +389,7 @@ package SnakeOILArchitecture {
 
     // interface requirements IF-001, 003, 005, 007, 008 (A-23)
     requirement if001 : Spec_snakeoil_nodes_N_1_language_lib::requirements::If001;
-    satisfy if001 by system.languageLib;
+    satisfy if001 by system.languageLibrary;
     requirement if003 : Spec_snakeoil_nodes_N_3_writer::requirements::If003;
     satisfy if003 by system.writer;
     requirement if005 : Spec_snakeoil_nodes_N_5_reference_check::requirements::If005;
@@ -388,23 +456,23 @@ package SnakeOILArchitecture {
     requirement reqStr020 : Spec_snakeoil::requirements::ReqStr020;
     satisfy reqStr020 by system.writer.structureWriter;
     requirement reqLib013Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib013;
-    satisfy reqLib013Node by system.languageLib;
+    satisfy reqLib013Node by system.languageLibrary;
     requirement reqLib014Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib014;
-    satisfy reqLib014Node by system.languageLib;
+    satisfy reqLib014Node by system.languageLibrary;
     requirement reqLib015Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib015;
-    satisfy reqLib015Node by system.languageLib;
+    satisfy reqLib015Node by system.languageLibrary;
     requirement reqLib016Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib016;
-    satisfy reqLib016Node by system.languageLib;
+    satisfy reqLib016Node by system.languageLibrary;
     requirement reqLib017Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib017;
-    satisfy reqLib017Node by system.languageLib;
+    satisfy reqLib017Node by system.languageLibrary;
     requirement reqLib018Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib018;
-    satisfy reqLib018Node by system.languageLib;
+    satisfy reqLib018Node by system.languageLibrary;
     requirement reqLib019Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib019;
-    satisfy reqLib019Node by system.languageLib;
+    satisfy reqLib019Node by system.languageLibrary;
     requirement reqLib020Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib020;
-    satisfy reqLib020Node by system.languageLib;
+    satisfy reqLib020Node by system.languageLibrary;
     requirement reqLib021Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib021;
-    satisfy reqLib021Node by system.languageLib;
+    satisfy reqLib021Node by system.languageLibrary;
     requirement reqSrd014Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd014;
     satisfy reqSrd014Node by system.reader.structureReader;
     requirement reqSrd015Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd015;
@@ -500,11 +568,11 @@ package SnakeOILArchitecture {
 
     // slice 6: state machines (Snake)
     requirement reqLib022Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib022;
-    satisfy reqLib022Node by system.languageLib;
+    satisfy reqLib022Node by system.languageLibrary;
     requirement reqLib023Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib023;
-    satisfy reqLib023Node by system.languageLib;
+    satisfy reqLib023Node by system.languageLibrary;
     requirement reqLib024Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib024;
-    satisfy reqLib024Node by system.languageLib;
+    satisfy reqLib024Node by system.languageLibrary;
     requirement reqRdr013Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr013;
     satisfy reqRdr013Node by system.reader;
     requirement reqWrt008Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt008;
@@ -602,15 +670,15 @@ package SnakeOILArchitecture {
     requirement reqRef007 : Spec_snakeoil::requirements::ReqRef007;
     satisfy reqRef007 by system.referenceCheck;
     requirement reqLib025Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib025;
-    satisfy reqLib025Node by system.languageLib;
+    satisfy reqLib025Node by system.languageLibrary;
     requirement reqLib026Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib026;
-    satisfy reqLib026Node by system.languageLib;
+    satisfy reqLib026Node by system.languageLibrary;
     requirement reqLib027Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib027;
-    satisfy reqLib027Node by system.languageLib;
+    satisfy reqLib027Node by system.languageLibrary;
     requirement reqLib028Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib028;
-    satisfy reqLib028Node by system.languageLib;
+    satisfy reqLib028Node by system.languageLibrary;
     requirement reqLib029Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib029;
-    satisfy reqLib029Node by system.languageLib;
+    satisfy reqLib029Node by system.languageLibrary;
     requirement reqRdr014Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr014;
     satisfy reqRdr014Node by system.reader;
     requirement reqWrt009Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt009;
@@ -688,13 +756,13 @@ package SnakeOILArchitecture {
     requirement reqRef008 : Spec_snakeoil::requirements::ReqRef008;
     satisfy reqRef008 by system.referenceCheck;
     requirement reqLib030Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib030;
-    satisfy reqLib030Node by system.languageLib;
+    satisfy reqLib030Node by system.languageLibrary;
     requirement reqLib031Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib031;
-    satisfy reqLib031Node by system.languageLib;
+    satisfy reqLib031Node by system.languageLibrary;
     requirement reqLib032Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib032;
-    satisfy reqLib032Node by system.languageLib;
+    satisfy reqLib032Node by system.languageLibrary;
     requirement reqLib033Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib033;
-    satisfy reqLib033Node by system.languageLib;
+    satisfy reqLib033Node by system.languageLibrary;
     requirement reqRdr015Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr015;
     satisfy reqRdr015Node by system.reader;
     requirement reqWrt010Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt010;
@@ -810,9 +878,9 @@ package SnakeOILArchitecture {
     requirement reqRef014 : Spec_snakeoil::requirements::ReqRef014;
     satisfy reqRef014 by system.referenceCheck;
     requirement reqLib034Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib034;
-    satisfy reqLib034Node by system.languageLib;
+    satisfy reqLib034Node by system.languageLibrary;
     requirement reqLib035Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib035;
-    satisfy reqLib035Node by system.languageLib;
+    satisfy reqLib035Node by system.languageLibrary;
     requirement reqRdr016Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr016;
     satisfy reqRdr016Node by system.reader;
     requirement reqWrt011Node : Spec_snakeoil_nodes_N_3_writer::requirements::ReqWrt011;
@@ -888,13 +956,13 @@ package SnakeOILArchitecture {
 
     // slice 3: requirements translation
     requirement reqLib009Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib009;
-    satisfy reqLib009Node by system.languageLib;
+    satisfy reqLib009Node by system.languageLibrary;
     requirement reqLib010Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib010;
-    satisfy reqLib010Node by system.languageLib;
+    satisfy reqLib010Node by system.languageLibrary;
     requirement reqLib011Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib011;
-    satisfy reqLib011Node by system.languageLib;
+    satisfy reqLib011Node by system.languageLibrary;
     requirement reqLib012Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib012;
-    satisfy reqLib012Node by system.languageLib;
+    satisfy reqLib012Node by system.languageLibrary;
     requirement reqRdr007Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr007;
     satisfy reqRdr007Node by system.reader;
     requirement reqRdr008Node : Spec_snakeoil_nodes_N_2_reader::requirements::ReqRdr008;
