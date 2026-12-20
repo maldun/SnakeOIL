@@ -1,35 +1,46 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-20: A-35 verified once, A-36 fixes its findings)
+## Start here (2026-12-20: A-36 verified once, proposal *verified*)
 
-**State.** Branch `goal/mvp`. A-35 (`cfad8e3`) was verified by a fresh session: `verification-report-a35.md`, proposal *verified with findings*. The fixes are amendment **A-36** (log entry "Amendment A-36", unsigned): `writer/library_features.py` is now written by `tools/probe_library_features.py` from the pinned pilot, one set for each place of the writer (satisfy, ref, perform, interface, binding, member types, requirement subject); package names and aliases; the comparison names unnamed elements by their full content and place (`Dump.java`). Own runs: see the A-36 commit. **A-36 is not verified by a second session.** No CI.
+**State.** Branch `goal/mvp`. A-36 (`96e153e`) was verified by a fresh session: `verification-report-a36.md` (commit `c833236`), proposal **verified**, no High or Medium finding, no regression. maldun decides the verdict. No CI.
 
-**Evidence at `96e153e` (own runs, not verification).** 1190 fast checks pass; ruff format and check and strict mypy (`src`, `tools`) clean; `model_sync` clean; `trace_check` 9 errors (the nine TCs that wait for the install scripts below); the 14 examples and 10 OMG ports give the same output as at `cfad8e3`. Large: the probe check, the comparison files and `tests/acceptance/reference` passed (38, 10 min). All 10 stages pass (`python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml`): accept-pilot 33 (2 min 47 s), integrate-pilot 13 (54 s), smoke 18 (1 min 18 s), unit-pilot (4 min 21 s, includes the probe check of the table). The tree was clean, but this is not a CI run.
+**Evidence of the verification (clean clone at `b8f1c65`, not CI).** Protected diff `cfad8e3..HEAD` empty; 1190 fast checks, ruff and strict mypy clean; all 10 stages pass (accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 with the probe check TC-SWR-090); 14 examples byte-identical to `cfad8e3`; every A-35 reproduction I could rebuild is fixed; new probes (state machines, `connect`/`flow` ends, derivation ends) found no hidden names and no false errors. Install dry run in a copy: both scripts idempotent, then `trace_check` 0 errors and `model_sync` clean.
+
+**Low findings of the report (Phase 3, if wanted)**
+- L-1: two real mutants of `writer/hiding.py` survive the fast suite: line 157 (derivation end kind `original`/`derive`) and line 305 (`type_port` against `type_attribute`). Add a test for each.
+- L-2: one Java stack trace from `tools/model_compare.py` while the stage ladder ran in parallel; not reproduced in 3 re-runs. Look again if CI shows it.
+- L-3: only the large check TC-SWR-090 compares `writer/library_features.py` with the pilot (see the decision below).
+- Not run by the verifier: the A-35 mutant sets, `Dump.java` and table mutants, the security and static tools (`bandit`, `semgrep`, `vulture`, `pip-audit`, `gitleaks`, `pyright`, `ty`, licences).
 
 **Where things are**
-- `src/snakeoil/writer/hiding.py`: the scopes and `captured(scope, place, ...)`; `writer/requirements.py` `report_captured` (subject name and type); `writer/library_features.py` is generated, do not edit by hand.
+- `src/snakeoil/writer/hiding.py`: the scopes and `captured(scope, place, ...)`; `writer/requirements.py` `report_captured`; `writer/library_features.py` is generated, do not edit by hand.
 - `tools/probe_library_features.py --write` regenerates the sets from the pinned pilot (about 6 minutes, needs podman and `snakeoil-dev`); `--check` compares them (large test `tests/unit/test_library_features.py`). Run `--write` when `tools/pins.toml` moves to another pilot release, then `ruff format`.
-- `tools/Dump.java`: `signature()` (SHA-256 of the dump with short references, plus the place among alike unnamed siblings), `dump(e, indent, inKey)`.
-- New tests: `tests/unit/test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` (large).
+- `tools/Dump.java`: `signature()`, `dump(e, indent, inKey)`.
+- Tests: `tests/unit/test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` (large).
 - Staging: `specs/snakeoil/staging/a35/` and `a36/` (install scripts, idempotent; A-35 first).
-- Reports: `verification-report-a35.md` (the findings), brief `verification-brief-a35.md`.
+- Reports: `verification-report-a35.md`, `verification-report-a36.md`; the brief `verification-brief-a35.md` is stale (A-35 commits, a scratchpad that is gone).
 
 **Pitfalls learned**
 - The Check JVM overflows its stack over hundreds of files: the tool runs `java -Xss512m` with chunks of 400.
 - `pgrep -f` or `pkill -f` with a pattern that is in your own command line kills your shell (exit 144). Find the PID with `ps -eo pid,args | grep "[p]attern"`.
 - A probe of the pilot must switch the hiding rules off (`mock.patch` of `report_hidden` and `report_captured`), or the writer refuses the probe.
-- Scratch probes are in `/tmp/claude-1000/s/271222264139/scratchpad/v35` and `v36`; not durable.
+- A clone for `run_stages.py` needs `third_party/` and a `.venv` link, and `PYTHONPATH=<clone>/src`.
+- Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
 
 **Waiting for maldun**
-- `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`, and one acceptance file for A-35). Until both are run, `trace_check` has nine errors (TC-SWR-086 to 090, TC-REF-019 to 022 have no test requirement). After them run `model_sync.py --write`.
-- Signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
+- `bash specs/snakeoil/staging/a35/install-a35.sh`, then `bash specs/snakeoil/staging/a36/install-a36.sh` (protected `test-requirements.md`, and 3 lines in `tests/acceptance/writer/test_write_structure_a34.py`). Until both are run, `trace_check` has nine errors (TC-SWR-086 to 090, TC-REF-019 to 022). After them run `model_sync.py --write`.
+- The verdict on `verification-report-a36.md`, and signatures (empty `Decided by:`): A-31, A-33, A-34, A-35 and A-36 entries of `implementation-log.md`, `verification-report-a30-a32.md`, `verification-report-a34.md`, `verification-report-a35.md`, `verification-report-a36.md`. All requirements since A-29 are Draft; REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping A-30 removed (new texts in `amendment-a30-source-order.md`).
 - Decide: the table is generated and compared with the pilot by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 - G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
 
 **Open for the agent**
-- Verify A-36 with a fresh session (brief: copy `verification-brief-a35.md`; ask for places of the writer where a name is used that the probe has no set for, for false errors, and for unnamed elements the comparison still takes for equal; run the mutants of the A-35 report again).
+- L-1 of the A-36 report (two tests), if maldun wants it.
 - Not fixed from the A-35 report: L-3 (dead rules of `hiding.py`), L-4, L-5, L-6, and the A-34 list: G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
 - `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale (also on the licence).
+
+## Earlier start (2026-12-20: A-35 verified once, A-36 fixes its findings; superseded)
+
+A-36 (`96e153e`) fixed the findings of `verification-report-a35.md`: `writer/library_features.py` written from the pinned pilot, one set for each place of the writer; package names and aliases; the comparison names unnamed elements by their full content and place. Verified in the section above.
 
 ## Earlier start (2026-12-16: A-34 baseline committed, fix not implemented; superseded)
 
