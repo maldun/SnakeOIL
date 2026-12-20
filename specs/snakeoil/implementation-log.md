@@ -733,5 +733,5 @@ Approved by: maldun, 2026-11-2
 - Source: `test_doc_check` found 6 errors in protected tests: no `Example:` line in TC-SRD-087, 089, 092, 096, 098 (`tests/acceptance/reader/test_read_structure_a20.py`) and no Given/When/Then comments in TC-SWR-079 (`tests/acceptance/writer/test_write_structure_a32.py`). The 7 findings in `tests/unit` were fixed directly (`03900f2`).
 - Change (protected files, staged): `staging/a43/tests-docs-a43.patch`, installed by `staging/a43/install-a43.sh`. 22 lines added, 2 removed, all in docstrings and comments. The syntax trees of both files without docstrings are identical before and after.
 - Dry run in a copy: `test_doc_check` 0 errors (15 warnings), ruff clean, 715 fast acceptance checks and 1191 fast checks pass, a second run changes nothing.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
