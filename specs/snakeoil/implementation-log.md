@@ -689,5 +689,5 @@ Approved by: maldun, 2026-11-2
 - New, Draft: REQ-WRT-012 to 014 (N-3), REQ-CHK-012 (N-5). Changed: `Parent:` of REQ-SWR-063 to 067; `Whole-node:` of REQ-REF-011, 013, 014; four `satisfy` links in `architecture.sysml`.
 - Staged: `staging/a37/install-a37.sh` (`decides` of step 6 in `decomposition.yaml`, mirror, checks). Dry run in a copy: `decomp-check` 0 errors, `trace_check` 0 errors, `sysml_check` 0 errors.
 - No code, test or check changed.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20

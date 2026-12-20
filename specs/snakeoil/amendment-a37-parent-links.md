@@ -27,5 +27,5 @@ Install `decomposition.yaml`, regenerate the mirror and run the checks with one 
 ## Open question
 REQ-REF-012 and REQ-CHK-012 describe the model comparison. If you see the comparison tool (`tools/model_compare.py`) as part of the development environment (N-6) and not of the reference check (N-5), REQ-CHK-012 belongs to N-6.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
