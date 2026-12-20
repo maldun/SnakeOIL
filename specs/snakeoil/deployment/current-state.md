@@ -10,7 +10,7 @@ Not a release: no tag. Refreshed after every green task merge.
 - **Verification:** the whole goal, fourth time: `verification-report-g-mvp-4.md` (tree `c71080b`, signed by maldun): **verified with accepted deviations**, on the conditions B-1 and B-2 (both maldun's). 0 Blocker, 0 High, 9 Medium, 11 Low. The verifier repeated all 11 stages in a clean clone with a venv from the lock file (1191 fast checks, 33 + 13 + 18 + 6 large) and found the translation of all 14 examples and 10 OMG ports byte-identical before and after the refactoring. History of the slice reports: `handover.md`.
 
 ## Known gaps
-- Open for a person: protected checks changed without an approval record (B-1); no SysML-literate review of the OMG ports (B-2); the goal acceptances; the Medium findings of report 4 (lock file without hashes and downloads without checksums, evidence of REQ-REF-012 in unprotected tests, batch approval without log entry, goal records of CORPUS, code standard, behaviour without a requirement, release material, ports only in untracked `third_party/`).
+- Open for a person: B-1 is closed (A-46); no SysML-literate review of the OMG ports (B-2); the goal acceptances; the Medium findings of report 4 (lock file without hashes and downloads without checksums, evidence of REQ-REF-012 in unprotected tests, batch approval without log entry, goal records of CORPUS, code standard, behaviour without a requirement, release material, ports only in untracked `third_party/`).
 - `goal_check`: one error (GL1, G-MVP and G-SNAKE are both open). All requirements and test requirements are Approved.
 - No CI, so `merge_gate.py` cannot pass.
 - Carried over from 2026-12-13 and not checked again (the amendments A-24 to A-36 fixed a part of the translator items):

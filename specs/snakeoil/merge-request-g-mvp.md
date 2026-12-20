@@ -58,7 +58,7 @@ The clone of the stage run used the repository's `.venv` and `third_party/` (so 
 | OC-6 identical, fast, offline | same model written twice gives identical text (TC-WRT-002); UTF-8 in every locale | no run on two machines recorded |
 
 ### Before this can merge (all for maldun)
-1. B-1: one retroactive approval record for the changed protected checks (and the truncated approval line before A-18), or revert them.
+1. (done) B-1: A-46 records the changed protected checks (signed `4116c21`, 2026-12-20).
 2. B-2: a review of the OMG ports by a SysML-literate person (`manual-tests.md` table).
 3. (done) The verification of the whole goal after A-42: `verification-report-g-mvp-4.md`, signed. Left for you: its Medium findings (M-1 to M-9), above all M-3 (log the batch approval of 2026-12-20), M-4 (decide the CORPUS and subgoal records) and M-8 (the OMG ports exist only in untracked `third_party/`).
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
