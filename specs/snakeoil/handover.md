@@ -49,6 +49,8 @@
 
 **Staged, waiting for maldun (2026-12-20).** A-43 (docstrings and comments of six protected acceptance tests) is installed (`e366ec9`) and signed (`28ac5e3`); A-42 is signed (`bef3a69`). The headings of A-42 and A-43 still say `proposed`: `staging/a44/install-a44.sh` changes them (2 headings, then `spec-form` has no errors); commit afterwards. The merge request and the release notes are brought up to date (`7490524`); `deployment/current-state.md` is still stale.
 
+**Verification brief for the whole goal (2026-12-20):** `verification-brief-g-mvp-4.md`, for a fresh session; it writes only `verification-report-g-mvp-4.md`. Start it with: `Read specs/snakeoil/verification-brief-g-mvp-4.md and follow it.`
+
 **Open for the agent**
 - Nothing is in progress. Candidates, if maldun wants them:
   - `@pytest.mark.req` markers for REQ-RQR-034, REQ-SYN-012 to 042 and the four new requirements (36 `trace_check` warnings; markers in `tests/unit` are possible, in `tests/acceptance` the file is protected).
