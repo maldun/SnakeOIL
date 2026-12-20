@@ -6,11 +6,12 @@
 
 **Evidence of the verification (clean clone at `b8f1c65`, not CI).** Protected diff `cfad8e3..HEAD` empty; 1190 fast checks, ruff and strict mypy clean; all 10 stages pass (accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 with the probe check TC-SWR-090); 14 examples byte-identical to `cfad8e3`; every A-35 reproduction I could rebuild is fixed; new probes (state machines, `connect`/`flow` ends, derivation ends) found no hidden names and no false errors. Install dry run in a copy: both scripts idempotent, then `trace_check` 0 errors and `model_sync` clean.
 
-**Low findings of the report (Phase 3, if wanted)**
-- L-1: two real mutants of `writer/hiding.py` survive the fast suite: line 157 (derivation end kind `original`/`derive`) and line 305 (`type_port` against `type_attribute`). Add a test for each.
+**Low findings of the report**
+- L-1: **closed** (`f68bd34`). Two mutants of `writer/hiding.py` survived: line 305 (`type_port` against `type_attribute`) is now killed by `test_a_port_definition_and_an_attribute_definition_ask_their_own_set`; line 157 (derivation end kind) is equivalent, because the reader requires one `Original` and at least one `Derived` end. 1191 fast checks pass now.
 - L-2: one Java stack trace from `tools/model_compare.py` while the stage ladder ran in parallel; not reproduced in 3 re-runs. Look again if CI shows it.
 - L-3: only the large check TC-SWR-090 compares `writer/library_features.py` with the pilot (see the decision below).
 - Not run by the verifier: the A-35 mutant sets, `Dump.java` and table mutants, the security and static tools (`bandit`, `semgrep`, `vulture`, `pip-audit`, `gitleaks`, `pyright`, `ty`, licences).
+- Pitfall: a mutant that changes one character and is undone within the same second leaves a stale `.pyc`; delete `__pycache__` between mutants.
 
 **Where things are**
 - `src/snakeoil/writer/hiding.py`: the scopes and `captured(scope, place, ...)`; `writer/requirements.py` `report_captured`; `writer/library_features.py` is generated, do not edit by hand.
@@ -34,7 +35,7 @@
 - G-SNAKE: agree the goal; review of `tests/helpers/references/`; the owner items of the sections below.
 
 **Open for the agent**
-- L-1 of the A-36 report (two tests), if maldun wants it.
+- Nothing from the A-36 report (L-1 closed; L-2, L-3 are notes).
 - Not fixed from the A-35 report: L-3 (dead rules of `hiding.py`), L-4, L-5, L-6, and the A-34 list: G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
 - `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale (also on the licence).
 

@@ -49,10 +49,10 @@ This is a sample, not a proof: the table is exact for the places the probe cover
 ## Findings
 
 ### Low
-**L-1. Two real mutants of `hiding.py` survive the fast suite.** (Scratchpad `v36/mutate.py`, seed 7, 30 mutants of `writer/hiding.py`, each against the 1190 fast checks: 24 killed, 6 survived. Four of the six are a message, a docstring or `return set()` against `return ()`: equivalent.)
-- `hiding.py:157`: `"original" if end.kind == "original" else "derive"` with `==` changed to `!=`. No test has a derivation whose ends are of one kind and a definition named like the other kind.
-- `hiding.py:305`: `place = "type_port" if kind == "port definition" else "type_attribute"` with `==` changed to `!=`. No fast test uses a type named like a feature of `TYPE_PORT` and not of `TYPE_ATTRIBUTE` in a port or an attribute definition. (The large table check compares the sets, not this choice.)
-Route: Phase 3, a test for each.
+**L-1. Two mutants of `hiding.py` survive the fast suite.** (Scratchpad `v36/mutate.py`, seed 7, 30 mutants of `writer/hiding.py`, each against the 1190 fast checks: 24 killed, 6 survived. Four of the six are a message, a docstring or `return set()` against `return ()`: equivalent.)
+- `hiding.py:157`: `"original" if end.kind == "original" else "derive"` with `==` changed to `!=`. **Equivalent** (found after the report was first written): the reader requires exactly one `Original` end and at least one `Derived` end (`reader/derivations.py:181-183`), so both names are always added and no valid model tells the mutant from the original. No test possible.
+- `hiding.py:305`: `place = "type_port" if kind == "port definition" else "type_attribute"` with `==` changed to `!=`. **Fixed after the report** by `test_a_port_definition_and_an_attribute_definition_ask_their_own_set` in `tests/unit/test_hidden_names_a35_findings.py` (commit `f68bd34`): `incomingTransfers` is an error as the type of a port member and free as the type of an attribute member. With the mutant applied the test fails; 1191 fast checks pass.
+Route: closed (one test added, one mutant equivalent).
 
 **L-2. One Java stack trace from `tools/model_compare.py`, not reproduced.** I ran a pair of models with nested unnamed actions while the stage ladder ran in another process; the tool ended with a `jdk.compiler` stack trace instead of a verdict. Three re-runs of the same pair (alone) gave the verdict `DIFFERENT` and exit code 1, with no stack trace. Possibly a clash between two runs that share a work folder or the checker build. I did not investigate. Route: note; look at it if a CI run shows it.
 
@@ -73,7 +73,7 @@ Clone `/tmp/claude-1000/s/213902045373/scratchpad/v36/repo` (at `b8f1c65`, `thir
 | `test_doc_check` after the install | 13 errors, all in older tests; none in `test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` |
 | `req_lint` for REQ-SWR-066, 067, REQ-STR-043, REQ-REF-012 | no finding |
 | 14 examples, translated at `cfad8e3` and HEAD | byte-identical |
-| mutants of `hiding.py` | 30 sampled, 24 killed, 6 survived (L-1) |
+| mutants of `hiding.py` | 30 sampled, 24 killed, 6 survived (L-1: 5 equivalent, 1 killed by a test added after the report) |
 
 ## What I could not check
 - CI (none): the stage ladder ran in my clone with a dirty tree (`.venv` link, `third_party/`); `merge_gate.py` ignores it. Not evidence for the merge.
