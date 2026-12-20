@@ -796,7 +796,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
-## Amendment A-51 (proposed 2026-12-20, drafted 2026-12-20): retroactive record of the batch approval of 2026-12-20 (M-3)
+## Amendment A-51 (approved 2026-12-20, drafted 2026-12-20): retroactive record of the batch approval of 2026-12-20 (M-3)
 - Source: `verification-report-g-mvp-4.md`, M-3: 315 items were approved at once on 2026-12-20 (`22ce812`, commit message "Approved in batch in Emacs"); `review-log.md` has no entry for that day, while earlier approvals are logged per item with person and date. The report cannot tell from the repository whether the items were read. This entry is the record. It changes no requirement, check or file except this log.
 - What `22ce812` changed in the status of items (checked with `git show 22ce812`; `Status: Draft` to `Approved`, the `History:` line gained "Approved in batch in Emacs on 2026-12-20"):
 
