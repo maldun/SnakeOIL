@@ -31,8 +31,8 @@ package SnakeOILArchitecture {
     port def <'IF-008.port'> FragmentSinkPort { in item fragment : Fragment; }
 
     // N-1: code: vocabulary.py, lib/
+    // names a model may import (IF-001)
     part def LanguageLibrary {
-        doc /* names a model may import (IF-001) */
         port modelVocabulary : ModelVocabularyPort;
     }
 
@@ -119,7 +119,6 @@ package SnakeOILArchitecture {
     }
     // N-5: refcheck/ (runs the OMG pilot implementation)
     part def ReferenceCheck {
-        doc /* runs the OMG pilot implementation (N-5) */
         port textIn : ~SysMLTextPort;
         port reportOut : CheckReportPort;
     }
