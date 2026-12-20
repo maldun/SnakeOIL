@@ -41,9 +41,11 @@
 4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
 5. (done) A-38 (`04ef6e5`), A-39 (`d66ffe1`) and A-40 (`ec6d6ea`) are installed, committed and signed (`84b445e`). `node-borders` is a stage-1 step now; it needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
 6. (decided 2026-12-20) The generated table `writer/library_features.py` stays compared with the pilot by the large check TC-SWR-090 (about 6 minutes) only; the writer does not ask the pilot at run time. Revisit if the table drifts after a pilot update.
-7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
+7. G-SNAKE is **Agreed** (`eb7589c`), but the MVP comes first (maldun, 2026-12-20): no work on G-SNAKE yet. Notes for later, all in `goals/G-SNAKE/goal.md`: OC-2 is the same model, scenarios and a **fixed seed** giving the same states and result, written so that a second implementation can be checked (Python first). Follow-up goals, only noted: (a) **termination proof** as a subgoal, a showcase of behavioural proof in both directions (the claim fails with a counterexample, a looping snake; a counter that ends the game after W*H steps without food closes the hole; then a variant proof holds); it needs the full-board transition to `over`; (b) **second implementation in Rust**, Rattle (an Anthropic research preview of 2026-12-17, x86-64 Linux, not maintained) at a later point, to check reproducibility. Still open from this item for the MVP: the review of `tests/helpers/references/` and the owner items of the sections below.
 8. The verdict of `verification-report-a36.md` is signed; the goal tables (`goals/*/goal.md`) do not record the Verify phase yet.
 9. Run the renderer prompt in the requirement-mode project, if you want the tree drawn in Emacs.
+
+**Evidence after the refactoring (2026-12-20).** All 11 steps pass in a clean clone at `e945edb` (not CI, the clone had a `.venv` link and `third_party/`, so the run counts as dirty): `node-borders` 0 errors; accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 (with TC-SWR-090); 1191 fast checks.
 
 **Open for the agent**
 - Nothing is in progress. Candidates, if maldun wants them:
