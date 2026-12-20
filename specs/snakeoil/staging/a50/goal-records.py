@@ -26,7 +26,7 @@ def subgoal_rows(plan_text):
         (f"| Plan | {plan_text[0]} | {plan_text[1]} |", f"| Plan | done | {NOTE} |"),
         ("| Implement | open | |", f"| Implement | done | {NOTE} |"),
         ("| Verify | open | |", f"| Verify | done | {NOTE} |"),
-        ("| Commit | open | |", "| Commit | in progress | merged with G-MVP into main; no branch `goal/mvp.%s` was made, the work is on `goal/mvp` (A-50) |"),
+        ("| Commit | open | |", "| Commit | in progress | to be merged with G-MVP into main; no branch `goal/mvp.%s` was made, the work is on `goal/mvp` (A-50) |"),
     ]
 
 
