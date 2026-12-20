@@ -8,7 +8,7 @@
 - Accepted by: –
 - Line of work: goal/mvp.corpus
 - Subgoals: –
-- Status: Proposed
+- Status: Agreed
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -52,9 +52,9 @@ see G-MVP
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | empty | scope given by G-MVP |
-| Plan | open | starts after G-MVP.CORE |
-| Implement | open | |
-| Verify | open | |
-| Commit | open | |
+| Plan | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Implement | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Verify | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Commit | in progress | to be merged with G-MVP into main; no branch `goal/mvp.corpus` was made, the work is on `goal/mvp` (A-50) |
 | Deploy | empty | nothing users can reach alone (reason to confirm) |
 | Validate | open | |

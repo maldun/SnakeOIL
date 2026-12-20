@@ -166,18 +166,18 @@
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-MVP.CORE | Stefan Reiterer | 2026-11-16 |
-| G-MVP.SNAKE | Stefan Reiterer | 2026-11-16 |
-| G-MVP.CORPUS | [x] Mal'Dun Finsterschreck | 2026-12-20 |
+| G-MVP.CORE | Mal'Dun Finsterschreck | 2026-11-16 |
+| G-MVP.SNAKE | Mal'Dun Finsterschreck | 2026-11-16 |
+| G-MVP.CORPUS | Mal'Dun Finsterschreck | 2026-12-20 |
 
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | top-level-spec.md approved 2026-11-16 |
-| Plan | in progress | G-MVP.CORE: done (slices 1 to 9, amendments A-01 to A-42); G-MVP.SNAKE: in progress (the Snake example came with A-33); G-MVP.CORPUS: starts after G-MVP.CORE, split agreed 2026-12-20 |
-| Implement | in progress | G-MVP.CORE: done (T-01 to T-51, amendments A-01 to A-42); G-MVP.SNAKE and G-MVP.CORPUS: open |
+| Plan | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (slices 1 to 9, amendments A-01 to A-50); the Snake example came with A-33; the three subgoals were worked in one line, `goal/mvp` (A-50) |
+| Implement | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (T-01 to T-51 and the amendments); the six further examples and the Snake model translate (A-50) |
 | Verify | done | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
-| Commit | open | nothing is merged into main: goal/mvp is 368 commits ahead of main; the merge follows the verification of the whole goal |
+| Commit | in progress | nothing is merged into main yet; `merge-request-g-mvp.md` and `release-notes-v0.1.0.md` are drafted; `Accepted by` of the four goals is signed by maldun at the merge (A-50) |
 | Deploy | open | |
 | Validate | open | |
 
