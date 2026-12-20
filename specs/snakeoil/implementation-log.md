@@ -560,7 +560,7 @@ Approved by: maldun, 2026-11-2
 - W-8, W-9: a check for a file name that is not UTF-8; the check of a non-regular output uses a named pipe instead of `/dev/null`. The other surviving mutants of W-8 concerned the temporary file, which is gone, or remain (the syntax-error path, the unprintable node).
 - Not done: W-6 (a very long number in `@requirement` arguments or an action body still gives a traceback) and W-7 (file name and path errors older than `b52a01d`).
 
-## Amendment A-29 (proposed 2026-12-15): members of a usage context
+## Amendment A-29 (approved 2026-12-15, drafted 2026-12-15): members of a usage context
 - Source: M-A, review by maldun: the translation has `part def Context` where the OMG Flashlight has `part context` (D-1). maldun prefers a decorator and asked for this draft (in chat). The number A-28 is left out: `staging/a28/` holds the lint step for `tools/`.
 - Finding (agent): `@usage` reads `ref`, `satisfy` and derivation calls only. Nested parts, performs, members and `connect` give a warning "not part of the model", the exit code is 0 and `part context { }` is written empty. It conforms to REQ-SRD-106; the gap is in the requirements.
 - Requirements (Draft): changed REQ-SYN-041, REQ-SRD-101, REQ-SRD-106 (warning becomes error, as in a part class); new REQ-STR-041, REQ-SRD-126, REQ-SWR-063, REQ-SWR-064. Scenarios: TC-SRD-131 to 133, TC-SWR-069 to 071, TC-TRN-012; TC-SRD-111 changed. `architecture.sysml`: `satisfy` links; mirrors regenerated.
@@ -577,7 +577,7 @@ Approved by: maldun, 2026-11-2
 - Result (own runs, not verification): without the correction 2 failed, 1059 passed; with it, on a scratch copy, 1061 passed. 50 large checks passed (real pilot). ruff and strict mypy on `src` and `tools` clean. The stage ladder was not run.
 - maldun ran the correction (2026-12-15). After it all 10 stages of `stages.yaml` pass on the uncommitted tree. New free check `tests/unit/test_source_order.py` (expected failure, wanted by maldun): the output should keep the order of the model file; no requirement changed.
 
-## Amendment A-30 (proposed 2026-12-15): the output keeps the order of the model file
+## Amendment A-30 (approved 2026-12-15, drafted 2026-12-15): the output keeps the order of the model file
 - Source: maldun during M-A; decisions in chat: always keep the order, inside elements too. Full text: `amendment-a30-source-order.md`.
 - Edited (Draft only): REQ-SWR-053, 060, 062, REQ-SRD-104, REQ-RQW-005, REQ-WRT-004; new REQ-STR-042, REQ-SWR-065; scenarios; `architecture.sysml`; mirrors. Not edited: REQ-SWR-021, 028, 031, 034 (Approved; proposed texts in the amendment).
 - Staged in `staging/a30/`: patch of TC-SWR-022, 030, 038, 060, 066, TC-SRD-109 and the lamp model of TC-WRT-006; `corpus_comments.sysml`; new TC-SWR-072, 073, TC-TRN-013; TR-A30-001, 002; `install-a30.sh`.
@@ -586,7 +586,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-15
 
-## Amendment A-32 (proposed 2026-12-15): names inside a body; findings H-1, M-1, M-2 of `verification-report-a29.md`
+## Amendment A-32 (approved 2026-12-15, drafted 2026-12-15): names inside a body; findings H-1, M-1, M-2 of `verification-report-a29.md`
 - H-1 (reproduced by this session): a context member captures `satisfy ... by`, exit 0. M-1: a member named like a requirement definition or action usage gives output the pilot rejects.
 - Decision proposed: an error, not a qualified path in the output.
 - Draft: REQ-STR-043, REQ-SWR-066; TC-SWR-074 to 080; `architecture.sysml`, mirrors. 077 to 080 pin behaviour that no check saw (M-2).
@@ -608,7 +608,7 @@ Approved by: maldun, 2026-11-2
 - IF-002 v10 (binding order). `docs/deviations.md` D-9 and D-16, changelog. The mark of `tests/unit/test_source_order.py` is removed.
 - Still open for maldun: REQ-SWR-021, 028, 031, 034 are Approved and still describe the grouping; proposed texts in `amendment-a30-source-order.md`.
 
-## Amendment A-31 (proposed 2026-12-15): check automatically that translations mean the same
+## Amendment A-31 (approved 2026-12-20, drafted 2026-12-15): check automatically that translations mean the same
 - Text and decisions of maldun (1a, 2a, 3a): `amendment-a31-model-equality.md`. Draft: REQ-REF-011 to 013; TC-REF-011 to 014; TR-A31-001, 002.
 - Reference files: written by a fresh agent in an empty folder (tool calls checked: none outside it). `rules.md`, its input, was written by the implementing session and states several SysML forms of the derivation part literally: for those the reference is not independent.
 - Trial on a clone: the ten translations equal their references without any change to either; planted changes reported; nine OMG ports equal their originals after the rewrites (D-4, D-7, D-11, D-13, D-15, D-16).
@@ -620,7 +620,7 @@ Approved by: maldun, 2026-11-2
 ## A-31 implemented (2026-12-15)
 - `tools/model_compare.py`, `tools/Dump.java`; changelog. No change in `src/`. TC-REF-011 to 014 green with the real pilot.
 
-## Amendment A-33 (proposed 2026-12-15): a Snake example that describes the whole game
+## Amendment A-33 (approved 2026-12-20, drafted 2026-12-15): a Snake example that describes the whole game
 - Source: maldun in chat (no growth; an agent could not build the game). Text: `amendment-a33-snake-game.md`.
 - Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyio`; `snake.pyio` unchanged.
 - Staged in `staging/a33/` with the tried model in `trial/`. The trial translates, is accepted by the pilot, and passes strict mypy and ruff.
@@ -640,7 +640,7 @@ Approved by: maldun, 2026-11-2
 - New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyio` stay and are listed in the goal.
 - `goal_check` GL1: G-MVP is still open beside it.
 
-## Amendment A-34 (proposed 2026-12-16): findings H-1 to H-3 of `verification-report-a30-a32.md`
+## Amendment A-34 (approved 2026-12-20, drafted 2026-12-16): findings H-1 to H-3 of `verification-report-a30-a32.md`
 - Proposed verdicts of the verifier: A-32 and A-31 not verified, A-30 and the licence change verified with findings. maldun decides.
 - H-1 and the first case of H-3 reproduced by this session. Text: `amendment-a34-hidden-names-and-comparison.md`.
 - Staged in `staging/a34/` with the tried change in `trial/`. Trial: 17 new cases pass, 1093 fast and 33 large acceptance checks pass.
@@ -654,7 +654,7 @@ Approved by: maldun, 2026-11-2
 - Started on the word "continue from handover"; the handover asked to ask maldun again, so he may reverse this commit.
 - The A-34 entry above is still unsigned.
 
-## Amendment A-35 (proposed 2026-12-19): the findings of `verification-report-a34.md`
+## Amendment A-35 (approved 2026-12-20, drafted 2026-12-19): the findings of `verification-report-a34.md`
 - Verdict proposal of the verifier: A-34 *verified with findings*; REQ-STR-043 as worded not verified (H-2). maldun decides.
 - Fixed test first (red unit tests, then code): `tests/unit/test_hidden_names_a34_findings.py` (36 cases), `tests/unit/test_model_compare_a34_findings.py` (large, real pilot).
   - H-1 (library features): `writer/library_features.py`, 90 names. They were found by resolving a probe model with the pinned pilot (2026-09.1) for every feature name of the kernel and systems libraries along Part, Item, Object, Occurrence and Requirement. A `satisfy` path or a `perform` that starts with one is an error (new REQ-SWR-067, TC-SWR-087). Not found: `parts`, `items`, `ports`, `things` (the pilot resolves them to the package). The set is not proved complete (names outside those files are not probed) and belongs to the pilot release.
@@ -669,7 +669,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
-## Amendment A-36 (proposed 2026-12-20): the findings of `verification-report-a35.md`
+## Amendment A-36 (approved 2026-12-20, drafted 2026-12-20): the findings of `verification-report-a35.md`
 - Verdict proposal of the verifier: A-35 *verified with findings*. maldun decides.
 - Fixed test first (the new unit tests fail on `cfad8e3`: 26 of 39 cases red; the comparison cases fail with the old `Dump.java`): `tests/unit/test_hidden_names_a35_findings.py`, `tests/unit/test_library_features.py`, `tests/unit/test_model_compare_a35_findings.py` (large).
   - M-3 and H-1/H-2 (names that mean a library feature): the one set of 90 names was wrong for most places. `tools/probe_library_features.py` writes `writer/library_features.py` from the pinned pilot, with one set for each place of the writer: satisfy (91), ref (72), perform (71), interface (71), binding (79), type of a member of a part (71), of a port definition (62), of an action (429), of an attribute definition (1), subject name (64) and subject type (86) of a requirement. A name is an error only where the pilot reads it as the feature: `result`, `constraints`, `actors`, `that` and 15 more are free in a `perform` (M-3) and `that` hides in a `ref` (H-1). The new places are H-1 (`ref`), `perform=` of an interface, the port of a binding, types of members, subjects of requirements (H-2). New TC-SWR-088; REQ-SWR-067 reworded to "a name that means a library feature in the place where the writer uses it".
@@ -684,7 +684,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
-## Amendment A-37 (proposed 2026-12-20): parent links of the requirement tree
+## Amendment A-37 (approved 2026-12-20, drafted 2026-12-20): parent links of the requirement tree
 - Source: `decomp-check` after the rewrite of `architecture.sysml`: 12 requirement errors (REQ-REF-011 to 014, REQ-STR-041 to 043 not refined in a child nor whole-node; REQ-SWR-063 to 067 without a parent one level up). Text: `amendment-a37-parent-links.md`.
 - New, Draft: REQ-WRT-012 to 014 (N-3), REQ-CHK-012 (N-5). Changed: `Parent:` of REQ-SWR-063 to 067; `Whole-node:` of REQ-REF-011, 013, 014; four `satisfy` links in `architecture.sysml`.
 - Staged: `staging/a37/install-a37.sh` (`decides` of step 6 in `decomposition.yaml`, mirror, checks). Dry run in a copy: `decomp-check` 0 errors, `trace_check` 0 errors, `sysml_check` 0 errors.
@@ -692,7 +692,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
-## Amendment A-38 (proposed 2026-12-20): code map and trust decisions of `decomposition.yaml`
+## Amendment A-38 (approved 2026-12-20, drafted 2026-12-20): code map and trust decisions of `decomposition.yaml`
 - Source: `decomp-check` after A-37: 11 K1 warnings (no leaf names its `code:`) and 3 border interfaces without a `trust:` decision (IF-001, IF-003, IF-005).
 - Change (protected file, staged): `staging/a38/decomposition-a38.patch`, installed by `staging/a38/install-a38.sh`. `code:` for N-0 (`translate.py`, `__main__.py`), N-1 (`vocabulary.py`, `lib`, `__init__.py`), N-2 and N-3 (their packages), every leaf (its files), N-4 (`diagnostics.py`), N-5 (`refcheck`), N-6 (`containers`, `dev`); `shared:` `model.py` (imports nothing of the product); `trust: internal` for IF-001, IF-003, IF-005 (they carry the vocabulary, the SysML text and the report out; no untrusted input enters through them; the model file that the author gives the reader is not an interface of the record).
 - Dry run in a copy: `decomp_check` 0 errors, 1 warning (the leaf exception of N-3.1).
@@ -700,7 +700,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
-## Amendment A-39 (proposed 2026-12-20): shared helpers moved to `support`, code map follows
+## Amendment A-39 (approved 2026-12-20, drafted 2026-12-20): shared helpers moved to `support`, code map follows
 - Source: `node_boundary_check` after A-38 found 10 B2 errors; 7 of them were helpers that sibling nodes use together.
 - Code change (committed, not protected, no behavior change; 1191 fast checks, ruff, strict mypy unchanged): new package `src/snakeoil/support/`: `source.py` (was `reader/source.py`, plus `doc_lines` from `reader/packages.py`), `numbers.py` (was `reader/numbers.py`), `expressions.py` (`Expressions`, `Stop`, `unsupported`, the operator tables of `reader/requirements.py`), `names.py` and `keywords.py` (were `writer/`), `rendering.py` (`render`, `level`, `wrap`, `break_marks`, `prose_lines` of `writer/requirements.py`). Two unit tests changed their import paths (`test_output_findings.py`, `test_verification_findings_slice3.py`). No protected test names a moved path.
 - Record change (protected file, staged): `staging/a39/decomposition-a39.patch`, installed by `staging/a39/install-a39.sh`: `shared:` gets `src/snakeoil/support`; the four moved files leave the `code:` lists of N-2.1 and N-3.1.
@@ -714,7 +714,7 @@ Approved by: maldun, 2026-11-2
 - Result: `node_boundary_check` 0 errors, 0 warnings (before: 10); `decomp_check` 0 errors, 1 warning (the N-3.1 leaf exception, which could now go: N-3.1 has IF-002, IF-003, IF-004, IF-008 as before; the exception text says why); ruff, strict mypy and 1191 fast checks as before. Large and pilot checks were not run for this change.
 - Open for maldun: `node-borders` is not in `stages.yaml` (protected); with 0 errors it could be a stage-1 step now.
 
-## Amendment A-40 (proposed 2026-12-20): stage-1 step `node-borders` in `stages.yaml`
+## Amendment A-40 (approved 2026-12-20, drafted 2026-12-20): stage-1 step `node-borders` in `stages.yaml`
 - Source: after the refactoring above `node_boundary_check` has 0 errors; no stage runs it, so the borders could open again unseen (`verify-phase` check 4 asks for it).
 - Change (protected file, staged): `staging/a40/stages-a40.patch`, installed by `staging/a40/install-a40.sh`: one step `node-borders` (stage 1, `needs: []`) that runs `node_boundary_check.py --record specs/snakeoil/decomposition.yaml --root .`. It uses the system `python3` (the project venv has no PyYAML) and the skills folder (`SKILLS_DIR`, default `~/.claude/skills`); a clean clone without the skills folder or PyYAML fails this step, so the step is a local check until CI exists (no CI today).
 - Dry run in a copy: patch applies and is idempotent, `stages.yaml` loads, the step exits 0 with 0 errors; with `writer/structure.py` importing `writer.states` the step exits 1 with a B2 error.
