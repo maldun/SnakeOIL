@@ -725,6 +725,7 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-005
+- Whole-node: the licence belongs to the repository and its files in `src/`, `examples/` and `tools/`, which no one node owns; checked on the whole tree (decomp_check, 2026-12-20)
 - Status: Approved
 - History: A-45 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 

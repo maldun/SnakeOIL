@@ -21,8 +21,8 @@ from snakeoil.translate import main as translate
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
-import model_graph  # noqa: E402
-from model_compare import ModelRunner  # noqa: E402
+import model_graph
+from model_compare import ModelRunner
 
 pytestmark = [
     pytest.mark.large,
@@ -76,7 +76,9 @@ def port_and_original(name: str, folder: Path) -> tuple[Path, Path]:
     """The fetched original and the translation of the port, as they are."""
     port = ROOT / "third_party/omg-ports" / f"{name}.pyio"
     tag = read_pins(ROOT).examples_tag
-    original = ROOT / "third_party/omg-examples" / tag / "sysml/src" / RULES[name]["original"]
+    original = (
+        ROOT / "third_party/omg-examples" / tag / "sysml/src" / RULES[name]["original"]
+    )
     if not port.is_file() or not original.is_file():
         pytest.skip(f"not compared: the port or the original of {name} is not fetched")
     translated = folder / "port.sysml"
@@ -90,7 +92,10 @@ def port_and_original(name: str, folder: Path) -> tuple[Path, Path]:
 def is_package_name_of_d4(rename: str) -> bool:
     """`Part Definition Example -> PartDefinitionExample`, or the Flashlight (D-4)."""
     old, new = rename.split(" -> ")
-    return old.replace(" ", "") == new or (old, new) == ("Flashlight Example", "Flashlight")
+    return old.replace(" ", "") == new or (old, new) == (
+        "Flashlight Example",
+        "Flashlight",
+    )
 
 
 @pytest.mark.req("REQ-REF-015")
@@ -119,7 +124,9 @@ def test_tc_ref_023_the_graphs_differ_only_where_a_deviation_says(
 
 @pytest.mark.req("REQ-REF-015")
 @pytest.mark.parametrize("name", [n for n in PATTERNS if PATTERNS[n]["edits"]])
-def test_tc_ref_023_without_a_listed_edit_the_check_fails(name: str, tmp_path: Path) -> None:
+def test_tc_ref_023_without_a_listed_edit_the_check_fails(
+    name: str, tmp_path: Path
+) -> None:
     """TC-REF-023: the check needs each edit.
 
     Example: without the edit for the import of `ScalarValues`, a port is not equal.
@@ -134,7 +141,9 @@ def test_tc_ref_023_without_a_listed_edit_the_check_fails(name: str, tmp_path: P
     for left_out in range(len(edits)):
         rest = edits[:left_out] + edits[left_out + 1 :]
         result = model_graph.compare(expected, actual, rest)
-        assert not result.equal, f"{name}: still equal without {edits[left_out]['deviation']}"
+        assert not result.equal, (
+            f"{name}: still equal without {edits[left_out]['deviation']}"
+        )
 
 
 @pytest.mark.req("REQ-REF-016")
@@ -185,7 +194,11 @@ def test_tc_ref_025_names_and_order_are_no_difference(tmp_path: Path) -> None:
         "    attribute def Mass :> Real;\n    attribute def Temp :> Real;\n",
     )
     assert renamed != BASE and swapped != BASE
-    files = [tmp_path / "base.sysml", tmp_path / "renamed.sysml", tmp_path / "swapped.sysml"]
+    files = [
+        tmp_path / "base.sysml",
+        tmp_path / "renamed.sysml",
+        tmp_path / "swapped.sysml",
+    ]
     for file, text in zip(files, (BASE, renamed, swapped), strict=True):
         file.write_text(text, "utf-8")
 

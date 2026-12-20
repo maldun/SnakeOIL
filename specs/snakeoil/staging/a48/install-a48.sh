@@ -7,7 +7,9 @@
 #  5. architecture.sysml: satisfy links of the two requirements by the reference check.
 #  6. goals/G-MVP/goal.md: the two requirements in the Frozen table (shared by CORE and CORPUS, GL5);
 #     the blocks carry `- Frozen: G-MVP`.
-#  7. model_sync --write.
+#  7. decomposition.yaml (protected): step 6 of N-0 decides REQ-REF-015 and 016, step 1 decides REQ-REP-005
+#     (decomp_check: a whole-node requirement of N-0 must be decided by a step).
+#  8. model_sync --write.
 # `tools/model_graph.py` and `tests/unit/test_model_graph.py` are committed already.
 # Run from the repository root:  bash specs/snakeoil/staging/a48/install-a48.sh
 # Safe to run twice.
@@ -50,6 +52,7 @@ if "### REQ-REF-015" not in req:
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-REF-023
+- Whole-node: needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)
 - Status: Draft
 - History: A-48 proposed 2026-12-20
 
@@ -64,6 +67,7 @@ if "### REQ-REF-015" not in req:
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-REF-024, TC-REF-025
+- Whole-node: needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0
 - Status: Draft
 - History: A-48 proposed 2026-12-20
 
@@ -125,6 +129,15 @@ else:
     block = load(S + "/test-requirements-a48.txt").strip("\n")
     save(SP + "test-requirements.md", tr.rstrip("\n") + "\n\n" + block + "\n")
     print("patched test-requirements.md")
+
+dec = load(SP + "decomposition.yaml")
+if "REQ-REF-015" in dec:
+    print("decomposition.yaml already lists REQ-REF-015")
+else:
+    dec = once(dec, "REQ-REF-013, REQ-REF-014]", "REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016]", "step 6 of N-0")
+    dec = once(dec, "      test: tests/integration/N-0/step_01\n", "      test: tests/integration/N-0/step_01\n      decides: [REQ-REP-005]\n", "step 1 of N-0")
+    save(SP + "decomposition.yaml", dec)
+    print("patched decomposition.yaml")
 
 goal = load(SP + "goals/G-MVP/goal.md")
 if "| REQ-REF-015 |" in goal:
