@@ -697,16 +697,16 @@ Approved by: maldun, 2026-11-2
 - Change (protected file, staged): `staging/a38/decomposition-a38.patch`, installed by `staging/a38/install-a38.sh`. `code:` for N-0 (`translate.py`, `__main__.py`), N-1 (`vocabulary.py`, `lib`, `__init__.py`), N-2 and N-3 (their packages), every leaf (its files), N-4 (`diagnostics.py`), N-5 (`refcheck`), N-6 (`containers`, `dev`); `shared:` `model.py` (imports nothing of the product); `trust: internal` for IF-001, IF-003, IF-005 (they carry the vocabulary, the SysML text and the report out; no untrusted input enters through them; the model file that the author gives the reader is not an interface of the record).
 - Dry run in a copy: `decomp_check` 0 errors, 1 warning (the leaf exception of N-3.1).
 - **Finding, not an error of the patch:** with the code map declared, `node_boundary_check` reports 10 B2 errors: the siblings import each other's code. N-2.2 imports N-2.1 (`reader/numbers.py`, `source.py`), N-2.3 imports N-2.1 and N-2.2, N-2.1 imports N-2.3 (`reader/structure.py:46`); N-3.1 imports N-3.2 and N-3.3 (`writer/structure.py:66,67`, `packages.py:6`), N-3.3 imports N-3.2. The record says N-3.2 and N-3.3 consume IF-008 from N-3.1, so the imports run the other way. `node-borders` is not in `stages.yaml`, so no stage fails. Choices (maldun): move the helper modules into `shared:` (tried: it adds B4 errors because they sit in the reader package), move them out of the node packages, or change the record (interfaces between the siblings). Not decided.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## Amendment A-39 (proposed 2026-12-20): shared helpers moved to `support`, code map follows
 - Source: `node_boundary_check` after A-38 found 10 B2 errors; 7 of them were helpers that sibling nodes use together.
 - Code change (committed, not protected, no behavior change; 1191 fast checks, ruff, strict mypy unchanged): new package `src/snakeoil/support/`: `source.py` (was `reader/source.py`, plus `doc_lines` from `reader/packages.py`), `numbers.py` (was `reader/numbers.py`), `expressions.py` (`Expressions`, `Stop`, `unsupported`, the operator tables of `reader/requirements.py`), `names.py` and `keywords.py` (were `writer/`), `rendering.py` (`render`, `level`, `wrap`, `break_marks`, `prose_lines` of `writer/requirements.py`). Two unit tests changed their import paths (`test_output_findings.py`, `test_verification_findings_slice3.py`). No protected test names a moved path.
 - Record change (protected file, staged): `staging/a39/decomposition-a39.patch`, installed by `staging/a39/install-a39.sh`: `shared:` gets `src/snakeoil/support`; the four moved files leave the `code:` lists of N-2.1 and N-3.1.
 - Dry run: `decomp_check` 0 errors, 1 warning (the leaf exception of N-3.1); `node_boundary_check` 3 B2 errors left, which no helper move fixes: `reader/structure.py:38` (N-2.1 builds `StateReader` of N-2.3), `writer/structure.py:66` and `:67` (N-3.1 calls `requirement_blocks` of N-3.2 and `state_machine_block` of N-3.3). The record has the data flow the other way (N-3.2 and N-3.3 consume IF-008 from N-3.1). Choices (maldun): invert the calls (the parent N-3 wires the writers and hands each the fragment sink, signature changes), add interfaces for these calls to the record, or accept the three. Not decided.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
 
 ## Refactoring 2026-12-20: the node borders of the code are closed (no amendment, no protected file)
 - Source: the 3 B2 errors of `node_boundary_check` left after A-38 and A-39. I first meant to draft A-40 with three interfaces for them. The code showed a cycle (N-3.1 calls N-3.2 and N-3.3, N-3.3 imports N-3.1), and the three interfaces would each have needed a mock and a contract suite in protected paths, so the cycle would have been written into the record. The calls are inverted instead; the record stays as A-38 and A-39 left it.
@@ -718,5 +718,5 @@ Approved by: maldun, 2026-11-2
 - Source: after the refactoring above `node_boundary_check` has 0 errors; no stage runs it, so the borders could open again unseen (`verify-phase` check 4 asks for it).
 - Change (protected file, staged): `staging/a40/stages-a40.patch`, installed by `staging/a40/install-a40.sh`: one step `node-borders` (stage 1, `needs: []`) that runs `node_boundary_check.py --record specs/snakeoil/decomposition.yaml --root .`. It uses the system `python3` (the project venv has no PyYAML) and the skills folder (`SKILLS_DIR`, default `~/.claude/skills`); a clean clone without the skills folder or PyYAML fails this step, so the step is a local check until CI exists (no CI today).
 - Dry run in a copy: patch applies and is idempotent, `stages.yaml` loads, the step exits 0 with 0 errors; with `writer/structure.py` importing `writer.states` the step exits 1 with a B2 error.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-20
