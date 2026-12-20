@@ -38,7 +38,7 @@
 2. (done, `3c6c246`) A-37 signed in `amendment-a37-parent-links.md` and in the log entry.
 3. Heading state: A-29 to A-36 in `implementation-log.md` are signed, the headings say `proposed`; `spec-form` reports 8 errors. The state word is yours to change.
 4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
-5. `decomposition.yaml` (protected): the 11 leaves have no `code:` paths (K1 warnings, so the node borders and imports are not checked by `node_boundary_check`); IF-001, IF-003, IF-005 cross the system border without a `trust:` decision (3 warnings).
+5. `decomposition.yaml` (protected): amendment **A-38** is staged (`staging/a38/`): the `code:` map and `trust: internal` for IF-001, IF-003, IF-005. Run `staging/a38/install-a38.sh`, then sign the log entry. With the code map `node_boundary_check` reports 10 B2 errors (siblings of N-2 and N-3 import each other's code; the record says the opposite direction for IF-008); `node-borders` is not in `stages.yaml`. Decide how the code follows the cut (see the A-38 entry).
 6. Decide: the table `writer/library_features.py` is generated and compared with the pilot only by a large check (about 6 minutes, TC-SWR-090). Is that enough, or should the writer ask the pilot at run time?
 7. G-SNAKE: agree the goal (`M-x requirement-agree-goal`; it is Proposed, `goal_check` reports GL1 while G-MVP is open); review of `tests/helpers/references/`; the owner items of the sections below.
 8. The verdict of `verification-report-a36.md` is signed; the goal tables (`goals/*/goal.md`) do not record the Verify phase yet.

@@ -691,3 +691,11 @@ Approved by: maldun, 2026-11-2
 - No code, test or check changed.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-38 (proposed 2026-12-20): code map and trust decisions of `decomposition.yaml`
+- Source: `decomp-check` after A-37: 11 K1 warnings (no leaf names its `code:`) and 3 border interfaces without a `trust:` decision (IF-001, IF-003, IF-005).
+- Change (protected file, staged): `staging/a38/decomposition-a38.patch`, installed by `staging/a38/install-a38.sh`. `code:` for N-0 (`translate.py`, `__main__.py`), N-1 (`vocabulary.py`, `lib`, `__init__.py`), N-2 and N-3 (their packages), every leaf (its files), N-4 (`diagnostics.py`), N-5 (`refcheck`), N-6 (`containers`, `dev`); `shared:` `model.py` (imports nothing of the product); `trust: internal` for IF-001, IF-003, IF-005 (they carry the vocabulary, the SysML text and the report out; no untrusted input enters through them; the model file that the author gives the reader is not an interface of the record).
+- Dry run in a copy: `decomp_check` 0 errors, 1 warning (the leaf exception of N-3.1).
+- **Finding, not an error of the patch:** with the code map declared, `node_boundary_check` reports 10 B2 errors: the siblings import each other's code. N-2.2 imports N-2.1 (`reader/numbers.py`, `source.py`), N-2.3 imports N-2.1 and N-2.2, N-2.1 imports N-2.3 (`reader/structure.py:46`); N-3.1 imports N-3.2 and N-3.3 (`writer/structure.py:66,67`, `packages.py:6`), N-3.3 imports N-3.2. The record says N-3.2 and N-3.3 consume IF-008 from N-3.1, so the imports run the other way. `node-borders` is not in `stages.yaml`, so no stage fails. Choices (maldun): move the helper modules into `shared:` (tried: it adds B4 errors because they sit in the reader package), move them out of the node packages, or change the record (interfaces between the siblings). Not decided.
+- Decided by:
+- Date:

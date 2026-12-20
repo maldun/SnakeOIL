@@ -1,0 +1,170 @@
+diff --git a/specs/snakeoil/decomposition.yaml b/specs/snakeoil/decomposition.yaml
+index 0bd2163..90d8267 100644
+--- a/specs/snakeoil/decomposition.yaml
++++ b/specs/snakeoil/decomposition.yaml
+@@ -3,6 +3,8 @@
+ # Integration order chosen by the owner for MVP speed (reasons on the steps).
+ decomposition:
+   system: snakeoil
++  shared:
++  - src/snakeoil/model.py
+   levels:
+   - top
+   - high
+@@ -17,6 +19,9 @@ decomposition:
+     name: SnakeOIL
+     level: top
+     subject: SnakeOILSystem
++    code:
++    - src/snakeoil/translate.py
++    - src/snakeoil/__main__.py
+     folder: specs/snakeoil
+     status: Draft
+     children:
+@@ -30,6 +35,10 @@ decomposition:
+     name: language-lib
+     level: high
+     subject: LanguageLibrary
++    code:
++    - src/snakeoil/vocabulary.py
++    - src/snakeoil/lib
++    - src/snakeoil/__init__.py
+     folder: specs/snakeoil/nodes/N-1-language-lib
+     status: Planned
+     children: []
+@@ -41,6 +50,8 @@ decomposition:
+     name: reader
+     level: high
+     subject: Reader
++    code:
++    - src/snakeoil/reader
+     folder: specs/snakeoil/nodes/N-2-reader
+     status: Planned
+     test_stage: 1
+@@ -80,6 +91,13 @@ decomposition:
+     name: structure-reader
+     level: low
+     subject: StructureReader
++    code:
++    - src/snakeoil/reader/structure.py
++    - src/snakeoil/reader/source.py
++    - src/snakeoil/reader/actions.py
++    - src/snakeoil/reader/packages.py
++    - src/snakeoil/reader/derivations.py
++    - src/snakeoil/reader/numbers.py
+     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
+     status: Planned
+     children: []
+@@ -89,6 +107,8 @@ decomposition:
+     name: requirement-reader
+     level: low
+     subject: RequirementReader
++    code:
++    - src/snakeoil/reader/requirements.py
+     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader
+     status: Planned
+     children: []
+@@ -98,6 +118,8 @@ decomposition:
+     name: behavior-reader
+     level: low
+     subject: BehaviorReader
++    code:
++    - src/snakeoil/reader/states.py
+     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.3-behavior-reader
+     status: Planned
+     children: []
+@@ -107,6 +129,8 @@ decomposition:
+     name: writer
+     level: high
+     subject: Writer
++    code:
++    - src/snakeoil/writer
+     folder: specs/snakeoil/nodes/N-3-writer
+     status: Planned
+     test_stage: 1
+@@ -140,6 +164,15 @@ decomposition:
+     name: structure-writer
+     level: low
+     subject: StructureWriter
++    code:
++    - src/snakeoil/writer/structure.py
++    - src/snakeoil/writer/actions.py
++    - src/snakeoil/writer/packages.py
++    - src/snakeoil/writer/derivations.py
++    - src/snakeoil/writer/names.py
++    - src/snakeoil/writer/keywords.py
++    - src/snakeoil/writer/hiding.py
++    - src/snakeoil/writer/library_features.py
+     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.1-structure-writer
+     status: Planned
+     children: []
+@@ -151,6 +184,8 @@ decomposition:
+     name: requirement-writer
+     level: low
+     subject: RequirementWriter
++    code:
++    - src/snakeoil/writer/requirements.py
+     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.2-requirement-writer
+     status: Planned
+     children: []
+@@ -160,6 +195,8 @@ decomposition:
+     name: behavior-writer
+     level: low
+     subject: BehaviorWriter
++    code:
++    - src/snakeoil/writer/states.py
+     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.3-behavior-writer
+     status: Planned
+     children: []
+@@ -169,6 +206,8 @@ decomposition:
+     name: diagnostics
+     level: high
+     subject: Diagnostics
++    code:
++    - src/snakeoil/diagnostics.py
+     folder: specs/snakeoil/nodes/N-4-diagnostics
+     status: Planned
+     children: []
+@@ -179,6 +218,8 @@ decomposition:
+     name: reference-check
+     level: high
+     subject: ReferenceCheck
++    code:
++    - src/snakeoil/refcheck
+     folder: specs/snakeoil/nodes/N-5-reference-check
+     status: Planned
+     children: []
+@@ -190,6 +231,9 @@ decomposition:
+     name: dev-environment
+     level: high
+     subject: DevEnvironment
++    code:
++    - containers
++    - dev
+     folder: specs/snakeoil/nodes/N-6-dev-environment
+     status: Planned
+     children: []
+@@ -204,6 +248,7 @@ decomposition:
+     - N-2
+     - actor:author
+     decided_by: N-0
++    trust: internal
+     version: v1
+     mock:
+       complexity: 1
+@@ -240,6 +285,7 @@ decomposition:
+     - N-5
+     - actor:agent
+     decided_by: N-0
++    trust: internal
+     version: v1
+     mock:
+       complexity: 1
+@@ -274,6 +320,7 @@ decomposition:
+     consumers:
+     - actor:author
+     decided_by: N-0
++    trust: internal
+     version: v1
+     mock:
+       complexity: 1
