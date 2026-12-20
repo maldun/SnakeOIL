@@ -273,3 +273,26 @@ def test_the_name_of_a_package_nobody_uses_stays_allowed(
     Example: a class `original` in a model without a derivation.
     """
     assert errors_of(source, tmp_path) == []
+
+
+@pytest.mark.req("REQ-SWR-067")
+def test_a_port_definition_and_an_attribute_definition_ask_their_own_set(
+    tmp_path: Path,
+) -> None:
+    """The type of a port member and of an attribute member use different sets.
+
+    Example: a type `incomingTransfers` is an error in a port definition and free in an
+    attribute definition (the pilot reads it as a feature only in the first).
+    """
+    # Given a type named like a feature that only a port member reads as a feature
+    name = "incomingTransfers"
+    port = f"class {name}(Attribute): ...\n\n\nclass MP(PortDef):\n    m: Port[Out, {name}]\n"
+    attribute = f"class {name}(Attribute): ...\n\n\nclass V(Attribute):\n    x: attribute[{name}]\n"
+
+    # When both models are translated
+    in_port = hides(port, tmp_path, name)
+    in_attribute = errors_of(attribute, tmp_path)
+
+    # Then only the port definition is an error
+    assert in_port
+    assert in_attribute == []
