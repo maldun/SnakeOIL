@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The structure model: what the reader hands to the writer (IF-002).
 
 Data only. The contract is described in contracts/IF-002-structure-model.md.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Checking one file with the pilot (REQ-CHK-001 to REQ-CHK-005)."""
 
 from collections.abc import Sequence

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The pin file with the pilot and example releases (REQ-CHK-007, REQ-CHK-011)."""
 
 import tomllib

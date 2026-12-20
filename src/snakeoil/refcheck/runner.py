@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Running the pilot implementation in the development container (REQ-CHK-001).
 
 The pilot is the self-contained kernel jar of the pinned release (no Maven

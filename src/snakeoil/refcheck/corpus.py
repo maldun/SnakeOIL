@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Checking a list of files (REQ-CHK-009, REQ-CHK-010)."""
 
 from pathlib import Path

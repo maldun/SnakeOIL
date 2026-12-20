@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Command line of the reference check (N-5)."""
 
 import sys

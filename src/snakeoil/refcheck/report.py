@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Reading the pilot's transcript (REQ-CHK-002, REQ-CHK-003)."""
 
 import re

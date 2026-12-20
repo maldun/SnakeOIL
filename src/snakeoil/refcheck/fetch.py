@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Fetching the OMG example models (REQ-CHK-006, REQ-CHK-007, REQ-CHK-008).
 
 The examples are EPL-2.0 and are never committed: they land in the untracked
