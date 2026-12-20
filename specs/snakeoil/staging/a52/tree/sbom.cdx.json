@@ -1394,6 +1394,11 @@
       "name": "eclipse-temurin",
       "version": "21-jdk-noble",
       "scope": "optional",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ],
       "properties": [
         {
           "name": "snakeoil:use",

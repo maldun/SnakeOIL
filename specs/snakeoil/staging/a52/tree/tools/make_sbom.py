@@ -2,7 +2,8 @@
 """Write the bill of materials `sbom.cdx.json` (CycloneDX 1.5) from the lock file and the pins.
 
 Run from the repository root: `python3 tools/make_sbom.py` (add `--check` to compare only).
-The licences of the development tools were read from their package metadata on 2026-12-21.
+The licences of the development tools were read from their package metadata on 2026-12-21;
+the image is OpenJDK (Eclipse Temurin) on Ubuntu, the licence given is that of the JDK.
 """
 
 from __future__ import annotations
@@ -105,6 +106,7 @@ def pinned_components(
         "name": "eclipse-temurin",
         "version": image[0],
         "scope": "optional",
+        "licenses": _licence("GPL-2.0-only WITH Classpath-exception-2.0"),
         "properties": [{"name": "snakeoil:use", "value": "development image"}],
     }
     if image[1]:
