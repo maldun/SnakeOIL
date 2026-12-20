@@ -5,6 +5,7 @@ decomposition:
   system: snakeoil
   shared:
   - src/snakeoil/model.py
+  - src/snakeoil/support
   levels:
   - top
   - high
@@ -93,11 +94,9 @@ decomposition:
     subject: StructureReader
     code:
     - src/snakeoil/reader/structure.py
-    - src/snakeoil/reader/source.py
     - src/snakeoil/reader/actions.py
     - src/snakeoil/reader/packages.py
     - src/snakeoil/reader/derivations.py
-    - src/snakeoil/reader/numbers.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
     status: Planned
     children: []
@@ -169,8 +168,6 @@ decomposition:
     - src/snakeoil/writer/actions.py
     - src/snakeoil/writer/packages.py
     - src/snakeoil/writer/derivations.py
-    - src/snakeoil/writer/names.py
-    - src/snakeoil/writer/keywords.py
     - src/snakeoil/writer/hiding.py
     - src/snakeoil/writer/library_features.py
     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.1-structure-writer
