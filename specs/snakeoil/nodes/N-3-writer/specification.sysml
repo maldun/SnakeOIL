@@ -277,8 +277,8 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-069, TC-TRN-012";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-37 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-WRT-012:Parent:REQ-STR-041' from 'REQ-WRT-012' to 'REQ-STR-041';
         dependency 'REQ-WRT-012:Verified by:TC-SWR-069' from 'REQ-WRT-012' to 'TC-SWR-069';
@@ -296,8 +296,8 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-013";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-37 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-WRT-013:Parent:REQ-STR-042' from 'REQ-WRT-013' to 'REQ-STR-042';
         dependency 'REQ-WRT-013:Verified by:TC-TRN-013' from 'REQ-WRT-013' to 'TC-TRN-013';
@@ -314,8 +314,8 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-37 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-WRT-014:Parent:REQ-STR-043' from 'REQ-WRT-014' to 'REQ-STR-043';
         dependency 'REQ-WRT-014:Verified by:TC-SWR-074' from 'REQ-WRT-014' to 'TC-SWR-074';

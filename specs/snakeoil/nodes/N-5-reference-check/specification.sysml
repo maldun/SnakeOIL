@@ -18,7 +18,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         private import Spec_snakeoil_nodes_N_6_dev_environment::**;
         //| # Requirements: Reference check N-5 (node)
         //|
-        //| **Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+        //| **Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Approved   **Plan baseline:** plan-baseline
         //|
         //| <!-- Low-level requirements of node N-5. Refines the system-level requirements of specs/snakeoil/requirements.md. Draft of 2026-11-16. -->
         //|
@@ -256,8 +256,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-37 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
         }
         dependency 'REQ-CHK-012:Parent:REQ-REF-012' from 'REQ-CHK-012' to 'REQ-REF-012';
         dependency 'REQ-CHK-012:Verified by:TC-REF-012' from 'REQ-CHK-012' to 'TC-REF-012';

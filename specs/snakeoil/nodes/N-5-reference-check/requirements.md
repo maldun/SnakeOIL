@@ -1,6 +1,6 @@
 # Requirements: Reference check N-5 (node)
 
-**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Draft   **Plan baseline:** plan-baseline
+**Top-level spec:** specs/snakeoil/top-level-spec.md   **High-level spec:** specs/snakeoil/high-level-spec.md   **Status:** Approved   **Plan baseline:** plan-baseline
 
 <!-- Low-level requirements of node N-5. Refines the system-level requirements of specs/snakeoil/requirements.md. Draft of 2026-11-16. -->
 
