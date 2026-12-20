@@ -1,0 +1,10 @@
+### TR-A48-001 – A-48 the graph comparison can fail and has independent expectations
+- Applies to: TC-REF-023, TC-REF-024, TC-REF-025
+- Requirement: REQ-REF-015
+- Group: Known answers
+- Kind: unit
+- Text: The differences allowed for each port shall be written in `tests/helpers/omg_patterns.toml` from `docs/deviations.md`, not taken from a run of the tool; the check shall be shown to fail when any one of them is left out, and to report a change of kind, attribute, owner, typing target, order of the ends of a connection, a removed member, an added member and a conjugated port, and to report none when only the names or the order of two members change.
+- Rationale: A comparison whose expected differences come from its own output, or one that cannot fail, passes whatever the models say.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

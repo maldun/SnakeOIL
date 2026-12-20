@@ -1,0 +1,58 @@
+# The accepted differences between the graph of an OMG original and the graph of the
+# translation of its port (REQ-REF-015, amendment A-48). Names do not count in the graph, so the
+# package name (D-4), the case of names (D-2) and a name the dialect needs (D-15, D-11) are no
+# differences. What is left is listed here, one edit of a graph for each, with the number of
+# places it has to match: a difference that is not listed fails the check, and so does a listed
+# one that matched another number of places. Each edit names its deviation in docs/deviations.md
+# (or, for the documentation of a module, the amendment that decided it).
+#
+# op = "delete": remove the nodes of kind `kind` (and what they own) on `side`, where `owner`
+#      is the kind of the owner, `owner_child` the kind of a member of the owner and
+#      `reference` the name of what the node refers to.
+# op = "inline": a definition used by exactly one typing moves its members into the usage that
+#      has the typing, and the typing goes (D-7).
+# `original` is the OMG file, `translated` the translation of the port.
+
+[flashlight]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+    { deviation = "A-18 (REQ-SYN-035)", op = "delete", side = "translated", kind = "Documentation", owner = "Package" },
+    { deviation = "D-7", op = "inline", side = "translated", kind = "ActionDefinition" },
+]
+
+[package_example]
+edits = []
+
+[comment_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+]
+
+[documentation_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+]
+
+[part_definition_example]
+edits = []
+
+[generalization_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+]
+
+[subsetting_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+]
+
+[redefinition_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+    { deviation = "D-11", op = "delete", side = "translated", kind = "FeatureTyping", owner = "PartUsage", owner_child = "Redefinition", reference = "Cylinder", count = 2 },
+]
+
+[requirement_derivation_example]
+edits = [
+    { deviation = "D-16", op = "delete", side = "translated", kind = "NamespaceImport", reference = "ScalarValues" },
+]
