@@ -1,6 +1,31 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-20: the whole goal verified a fourth time, report signed; B-1 and B-2 closed)
+## Start here (end of the session of 2026-12-21)
+
+**State.** Branch `goal/mvp`, 447 commits ahead of `main`, 130 not pushed to `origin/goal/mvp`; no CI. The whole goal is **verified with accepted deviations** (`verification-report-g-mvp-4.md`, signed); both of its conditions are closed in the records (B-1 by A-46, B-2 by A-49). The Verify rows of G-MVP and G-MVP.CORE are `done` (`77aefdc`). Last green run of all 11 stages: clean clone at `cab714f` (1209 fast checks, accept-pilot 51, integrate-pilot 13, smoke 18, unit-pilot 6; local and dirty, so not CI evidence).
+
+**What this session did (amendments, all signed by maldun, installed, headings approved).**
+- A-45 licence check (REQ-REP-005), A-47 its `ruff format`.
+- A-46 retroactive approval of six changed protected checks (B-1).
+- A-48 graph comparison of translations and OMG originals (`tools/model_graph.py --port <name>`, REQ-REF-015/016, 18 large checks).
+- A-49 maldun's SysML review of the nine OMG ports (B-2); the `X` of row 7 in `manual-tests.md` stands in the wrong column (maldun: same structure).
+- A-50 goal records describe the work (M-4 a to c); A-51 record of the batch approval of 2026-12-20 (M-3).
+- A-52 hashes for lock file, downloads and base image, bill of materials `sbom.cdx.json`, REQ-ENV-009/010, REQ-CHK-013/014, REQ-REP-006 (M-1, part of M-7). `CITATION.cff` and `docs/ai-use.md` (M-7). Backup of `third_party/` (M-8) at `~/prog/Skills/SnakeOIL-third_party-backup-2026-12-20` (same disk). M-9: merge request, release notes and current state refreshed.
+
+**Open, in the order I would take it (all maldun's to decide or sign).**
+1. **REQ-CHK-013 is still `Draft`** (`nodes/N-5-reference-check/requirements.md`); the other four requirements of A-52 are approved. M-1 is closed in the records once it is approved and committed (`model_sync --write` afterwards, commit the three `specification.sysml` files too).
+2. Medium findings still open: M-2 (evidence of REQ-REF-012 in unprotected unit tests), M-5 (code standard: constants 56, `complexipy` 15, pyright 2, ty 3), M-6 (behaviour without a requirement), M-7 rest (`quality.md`, `threat-model.md`, CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0`), M-4 (d) (VAL-001/VAL-002 against `test-spec.md`, Phase 7). Not done in A-52: `pip-audit` on the hashed lock.
+3. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
+4. `Accepted by` of the four goals, signed together at the merge: CORE, SNAKE, CORPUS, then G-MVP. No script touches those lines.
+5. A copy of `third_party/` on another disk (the OMG ports exist only there, untracked).
+
+**Careful with.**
+- Commit by path, never `git commit -am`: the repository tracks the Emacs autosave file `specs/snakeoil/#requirements.md#` (modified while `requirements.md` is open), and lock files `.#requirements.md` are untracked. `specs/mia/` is untracked and not part of this project's work.
+- After approving requirements in Emacs: run `python3 ~/.claude/skills/dev-workflow/scripts/model_sync.py --spec-dir specs/snakeoil --write` from the repository root (`--spec-dir .` gives a wrong package name) and commit the regenerated `specification.sysml` files with the approvals.
+- Protected paths change only through staged scripts (`staging/aNN/`) that maldun runs; each amendment has a heading patch (`install-aNN-headings.sh`) to run before its main install.
+- Two Gwenview windows from my session may still be open; close them if you like.
+
+## Earlier state (2026-12-20: the whole goal verified a fourth time, report signed; B-1 and B-2 closed)
 
 **State.** Branch `goal/mvp`. The whole goal was verified a fourth time by a fresh session: `verification-report-g-mvp-4.md` (tree `c71080b`, commit `0b7aba0`, signed `1b9b116`): **verified with accepted deviations**, on two conditions that only maldun can close, B-1 (retroactive approval of the changed protected checks, now also `651a3a7`) and B-2 (SysML review of the OMG ports); both are closed in the records (A-46, A-49, signed). 0 Blocker, 0 High, 9 Medium, 11 Low, 4 Info. The Verify rows of G-MVP and G-MVP.CORE name it (`2367428`) and stay `in progress`: the state word is maldun's to change now that both conditions are closed. No CI. Next for maldun: the Medium findings M-1 (A-52, once REQ-CHK-013 is approved), M-3 (closed by A-51), M-4 (closed by A-50 except item d), M-7 (partly: A-52), M-9 (refreshed 2026-12-21), M-8 (done: backup of `third_party/`; a copy on another disk is still yours), M-1, M-2, M-5, M-6, M-7 (go to Phase 2 or 3 when you decide) and the goal acceptances.
 
