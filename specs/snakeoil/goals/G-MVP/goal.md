@@ -176,7 +176,7 @@
 | Explore | done | top-level-spec.md approved 2026-11-16 |
 | Plan | in progress | G-MVP.CORE: done (slices 1 to 9, amendments A-01 to A-42); G-MVP.SNAKE: in progress (the Snake example came with A-33); G-MVP.CORPUS: starts after G-MVP.CORE, split agreed 2026-12-20 |
 | Implement | in progress | G-MVP.CORE: done (T-01 to T-51, amendments A-01 to A-42); G-MVP.SNAKE and G-MVP.CORPUS: open |
-| Verify | in progress | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 (signed 2026-12-20); B-2 is open. State `done` when B-2 is closed |
+| Verify | done | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
 | Commit | open | nothing is merged into main: goal/mvp is 368 commits ahead of main; the merge follows the verification of the whole goal |
 | Deploy | open | |
 | Validate | open | |
