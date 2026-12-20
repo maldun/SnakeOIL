@@ -774,6 +774,6 @@ Approved by: maldun, 2026-11-2
 ## Amendment A-48 (proposed 2026-12-20, drafted 2026-12-20): compare translations and OMG originals as graphs
 - Source: maldun, reviewing the Flashlight for B-2: a graph comparison of the SysML models would be a clearer automatic check, and could later help to integrate subsystems. Text and the open decisions: `amendment-a48-graph-comparison.md`. The existing check TC-REF-014 (rewrites of the originals) stays; the graph comparison would be a second step.
 - Draft only: REQ-REF-015, REQ-REF-016, TC-REF-023 to 025, TR-A48-001 are proposed in the file, not yet in `requirements.md`, `test-spec.md` or `test-requirements.md`. Spike (not committed): the nine dump pairs of the review folder give the differences of the table of `manual-tests.md`.
-- Needs maldun: the five decisions at the end of the file (scope, who writes the patterns, where, place of the code, dependency), then the signature below; after it I stage the tests and the install script.
+- Needs maldun: the five decisions at the end of the file (scope, who writes the patterns, where the checks and patterns go, place of the graph code, dependency), then the signature below; after it I stage the tests and the install script.
 - Decided by:
 - Date:

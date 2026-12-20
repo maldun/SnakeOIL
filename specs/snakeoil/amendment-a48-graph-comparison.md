@@ -116,7 +116,7 @@ promised:
   without caring about names or layout. A formal check needs a graph to work on in any case.
 - **Changes between versions.** The same comparison between two versions of a model tells which
   subtree changed, and so which requirement's check to re-run.
-Because of this, decision 3 below asks where the code lives. A tool in `tools/` is
+Because of this, decision 4 below asks where the code lives. A tool in `tools/` is
 enough for this amendment; a module in the product (`src/snakeoil/`) belongs to a node and
 needs an interface, so I would do that only when a second use exists.
 
