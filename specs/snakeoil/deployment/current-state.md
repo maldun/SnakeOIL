@@ -2,15 +2,15 @@
 
 Not a release: no tag. Refreshed after every green task merge.
 
-- **Commit:** `goal/mvp` at `d4a5914` (2026-12-20); the last change of `src/` and `tools/` is `57455cb` (2026-12-20). Not merged into `main` (378 commits ahead); 61 commits are not pushed to `origin/goal/mvp`.
+- **Commit:** `goal/mvp` at `2367428` (2026-12-20); the last change of `src/` and `tools/` is `57455cb` (2026-12-20); the commits since then change documents only. Not merged into `main` (382 commits ahead); 65 commits are not pushed to `origin/goal/mvp`.
 - **Stages passed** (local run in a clean clone at `e945edb`, 2026-12-20; no CI): all 11 of `stages.yaml`, the pilot steps and `node-borders` included: unit 455, acceptance 715, integration 21 (1191 fast checks), large 33 + 13 + 18 + 6. `src/` and `tools/` are unchanged since that run; the fast suite passes again at `d4a5914` (1191).
 - **Real run on it** (2026-12-20): all 14 files of `examples/` translate with exit code 0; the real pilot (release 2026-09.1) says ACCEPTED for `examples/thermostat.pyio` (two prose warnings) and for `examples/snake_game.pyio` (ten warnings: requirements without a constraint).
 - **Built:** slices 1 to 9 (T-01 to T-51) and the amendments A-01 to A-43 (`implementation-log.md`), among them the Snake game model, the check for hidden names with a table of the pilot library, `tools/model_compare.py`, the architecture model with its node tree and the shared code in `src/snakeoil/support/`.
 - **How to reach it:** check out the commit and follow "Try it"; there is no server and no artifact.
-- **Verification:** the last whole-goal report, `verification-report-g-mvp-3.md` (verified `856526a`), proposes **Not verified**. Its findings were fixed and verified amendment by amendment (`verification-report-a24-a25.md` to `verification-report-a36.md`; A-36: proposal verified, no High or Medium finding). A-37 to A-43 and the whole goal are not verified by a second session yet: the brief is `verification-brief-g-mvp-4.md`. The verdicts are maldun's. History of the slice reports: `handover.md`.
+- **Verification:** the whole goal, fourth time: `verification-report-g-mvp-4.md` (tree `c71080b`, signed by maldun): **verified with accepted deviations**, on the conditions B-1 and B-2 (both maldun's). 0 Blocker, 0 High, 9 Medium, 11 Low. The verifier repeated all 11 stages in a clean clone with a venv from the lock file (1191 fast checks, 33 + 13 + 18 + 6 large) and found the translation of all 14 examples and 10 OMG ports byte-identical before and after the refactoring. History of the slice reports: `handover.md`.
 
 ## Known gaps
-- Open for a person: protected checks changed without an approval record (B-1); no SysML-literate review of the OMG ports (B-2); the goal acceptances.
+- Open for a person: protected checks changed without an approval record (B-1); no SysML-literate review of the OMG ports (B-2); the goal acceptances; the Medium findings of report 4 (lock file without hashes and downloads without checksums, evidence of REQ-REF-012 in unprotected tests, batch approval without log entry, goal records of CORPUS, code standard, behaviour without a requirement, release material, ports only in untracked `third_party/`).
 - `goal_check`: one error (GL1, G-MVP and G-SNAKE are both open). All requirements and test requirements are Approved.
 - No CI, so `merge_gate.py` cannot pass.
 - Carried over from 2026-12-13 and not checked again (the amendments A-24 to A-36 fixed a part of the translator items):

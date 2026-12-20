@@ -1,13 +1,13 @@
 ## SnakeOIL: first compiler, an OMG example, six further examples and the Snake model translate (v0.1.0 proposed)
 
-**Draft, not ready to merge.** Updated 2026-12-20 by the agent (tree at `d4c183a`; the check runs below were made at `e945edb`). The gates in "Before this can merge" are open.
+**Draft, not ready to merge.** Updated 2026-12-20 by the agent (tree at `2367428`; the stage runs below were made at `e945edb`, and repeated by the verifier of report 4 at `c71080b`). The gates in "Before this can merge" are open.
 
 **Goal:** G-MVP (iteration; supervised)   **Branch:** goal/mvp → main
 **Accepted by:** – (supervised; the person who merges)
 **TLS:** specs/snakeoil/top-level-spec.md   **HLS:** specs/snakeoil/high-level-spec.md
 **Goal records:** specs/snakeoil/goals/G-MVP*/goal.md
 **Plan:** specs/snakeoil/plan.md
-**Verification report:** no report covers the goal as a whole in its present state. The last whole-goal report is `verification-report-g-mvp-3.md` (proposal **Not verified**, it verified `856526a` on 2026-12-13). Since then the findings were fixed and verified in `verification-report-a24-a25.md` to `verification-report-a36.md` (verdict proposals "verified with findings"; the reports A-30 to A-36 are signed, the last one, A-36, has no High or Medium finding). A fresh verification of the whole goal after A-42 is still to be done.
+**Verification report:** `verification-report-g-mvp-4.md` (fresh session, 2026-12-20, tree `c71080b`, signed by maldun): **verified with accepted deviations**, on two conditions that are maldun's: B-1 and B-2 are closed. 0 Blocker, 0 High, 9 Medium (supply chain, evidence, records), 11 Low, 4 Info. Earlier: `verification-report-g-mvp-3.md` (Not verified, `856526a`, 2026-12-13); its findings were fixed and verified in `verification-report-a24-a25.md` to `verification-report-a36.md`.
 **Implementation log:** specs/snakeoil/implementation-log.md
 
 ### What changes
@@ -18,7 +18,7 @@
 - `tools/model_compare.py`: do two SysML files mean the same, resolved by the pilot.
 - Architecture as a model: `specs/snakeoil/architecture.sysml` (part tree = node tree, ports and connections per interface), `decomposition.yaml` with the code map, the shared code in `src/snakeoil/support/`; the parents N-2 and N-3 wire their children, so the node borders of the code are closed (`node_boundary_check`: 0 errors; step `node-borders` in `stages.yaml`).
 - Examples in `examples/` (original). Deviations from the OMG forms: `docs/deviations.md`.
-- Size against `main`: 617 files, about 91,000 lines added, 2,000 removed.
+- Size against `main`: 622 files (report 4), about 91,000 lines added, 2,000 removed (at `d4c183a`; the line count is not re-measured).
 
 ### Requirements implemented
 Slices 1 to 9 (T-01 to T-51) and the amendments A-01 to A-42. Per feature and task: `prototype/status.md` (last updated at T-47); details: `implementation-log.md`. All 463 requirement blocks are Approved, and so are the test requirements (batch approval 2026-12-20, `22ce812`).
@@ -43,9 +43,9 @@ None recorded (no FB-xx).
 | `goal_check.py` | 1 error (GL1: G-MVP and G-SNAKE are both open), 5 warnings (GL10, GL11 ×4); with `--parent-ref goal/mvp.core`: see above |
 | `decomp_check.py --require-files` | 0 errors, 10 warnings |
 | `node_boundary_check.py` | 0 errors, 0 warnings |
-| `test_doc_check.py --tests-dir tests` | **6 errors** in protected acceptance tests (5 in `test_read_structure_a20.py`, 1 in `test_write_structure_a32.py`: no `Example:` line), 15 warnings; `tests/unit` has none (fixed 2026-12-20) |
+| `test_doc_check.py --tests-dir tests` | 0 errors, 15 warnings (A-43 installed, `e366ec9`) |
 
-The clone used the repository's `.venv` and `third_party/` (so the runs count as dirty for `merge_gate.py`). Not run: a fresh virtual environment from the lock file, `gitleaks`, licence and bill of materials, `bandit`, `semgrep`, `vulture`, `pip-audit`, `pyright`, `ty`, CI.
+The clone of the stage run used the repository's `.venv` and `third_party/` (so that run counts as dirty for `merge_gate.py`). The verifier of report 4 used a venv from the lock file (`third_party/` copied) and ran the tools that were open: `gitleaks`, `pip-audit`, `bandit` and `semgrep` find nothing harmful; `pyright` 2 errors, `ty` 3 diagnostics, `complexipy` 15 functions above 12, `constants_check` 56 errors, `release_check` 3 errors (M-5, M-7 of the report). Not run: CI.
 
 ### Outcome criteria of G-MVP (agent's reading, for the acceptance)
 | OC | Evidence | Open |
@@ -60,13 +60,13 @@ The clone used the repository's `.venv` and `third_party/` (so the runs count as
 ### Before this can merge (all for maldun)
 1. B-1: one retroactive approval record for the changed protected checks (and the truncated approval line before A-18), or revert them.
 2. B-2: a review of the OMG ports by a SysML-literate person (`manual-tests.md` table).
-3. A verification of the whole goal after A-42 in a fresh session, and a verdict on it.
+3. (done) The verification of the whole goal after A-42: `verification-report-g-mvp-4.md`, signed. Left for you: its Medium findings (M-1 to M-9), above all M-3 (log the batch approval of 2026-12-20), M-4 (decide the CORPUS and subgoal records) and M-8 (the OMG ports exist only in untracked `third_party/`).
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
-5. `test_doc_check`: 6 errors in two protected acceptance tests; the patch is staged as A-43 (`staging/a43/`, docstrings and comments only); install it and sign the entry.
+5. (done) `test_doc_check`: A-43 is installed (`e366ec9`) and signed (`28ac5e3`); 0 errors.
 6. Validation criteria: the goal files name VAL-001 (corpus) and VAL-002 (Snake) as exit criteria, but `test-spec.md` defines VAL-001 as the reference check and has no VAL-002 (not re-checked on 2026-12-20).
 7. Prototype tests PRT-18 and PRT-19 into `prototype-tests.yaml`; open rows of `decisions-needed.md` (not re-checked).
 8. Merge gate: `merge_gate.py` counts only CI runs. Either set up CI or record that local runs are accepted for this merge.
-9. Push: 51 commits of `goal/mvp` are not on `origin/goal/mvp`.
+9. Push: 65 commits of `goal/mvp` are not on `origin/goal/mvp` (2026-12-20).
 
 ### Subgoal branches
 `goal/mvp.core` is contained in `goal/mvp`: nothing to merge. `goal/mvp.snake` and `goal/mvp.corpus` do not exist; their work is on `goal/mvp`.
@@ -75,7 +75,7 @@ The clone used the repository's `.venv` and `third_party/` (so the runs count as
 See the known issues in `release-notes-v0.1.0.md`. Also open: lower findings of the slice reports and of the reports A-24 to A-36 (list in `handover.md`), the stale `deployment/current-state.md`.
 
 ### History
-Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it. 368 commits ahead of `main`.
+Not rewritten, and it should stay so: the `plan-baseline-*` tags point into it. 382 commits ahead of `main` (2026-12-20).
 
 ### Conflict resolutions after rebase
 None: `main` has no commit that `goal/mvp` lacks (fast-forward).
