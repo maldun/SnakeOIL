@@ -1,0 +1,11 @@
+--- a/specs/snakeoil/implementation-log.md
++++ b/specs/snakeoil/implementation-log.md
+@@ -745,7 +745,7 @@
+ - Decided by: Mal'Dun Finsterschreck
+ - Date: 2026-12-20
+ 
+-## Amendment A-46 (proposed 2026-12-20, drafted 2026-12-20): retroactive approval of changed protected checks (closes B-1)
++## Amendment A-46 (approved 2026-12-20, drafted 2026-12-20): retroactive approval of changed protected checks (closes B-1)
+ - Source: `verification-report-g-mvp-4.md` (Q3, L-9; B-1 since the reports 1 to 3): changes of checks that were protected at the time have no approval record. This entry is that record. It changes no file; it records what each change was, what the verifier found, and your decision. The verifier found in them no loosened tolerance and no `skip` or `xfail` added to an acceptance check; I re-read the diffs of rows 1 to 6 for this entry (rows 1 and 2 have no explanation in the log, only the commit title, so check those two first).
+ - The changes (protected files only; each commit is checked with `git show <commit> -- <file>`):
+ 
