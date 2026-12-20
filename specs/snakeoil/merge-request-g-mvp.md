@@ -50,7 +50,7 @@ The clone of the stage run used the repository's `.venv` and `third_party/` (so 
 ### Outcome criteria of G-MVP (agent's reading, for the acceptance)
 | OC | Evidence | Open |
 |---|---|---|
-| OC-1 OMG examples translate | ports and corpus examples translate; the real pilot accepts them | a SysML-literate reviewer confirms the same structure (B-2) |
+| OC-1 OMG examples translate | ports and corpus examples translate; the real pilot accepts them | (done) maldun reviewed the nine ports with the graph comparison: same structure, Flashlight with accepted deviations (A-49) |
 | OC-2 ordinary editor and style check | strict mypy on the examples (slice 9 verification); deviation list | deviations still proposals as listed in `docs/deviations.md` (not re-checked on 2026-12-20); editor highlighting is a person's check |
 | OC-3 formal and prose requirement | slice 3 checks | – |
 | OC-4 Snake model | SMOKE-TRN-004 accepted by the pilot; the model is developed further in G-SNAKE | – |
@@ -59,7 +59,7 @@ The clone of the stage run used the repository's `.venv` and `third_party/` (so 
 
 ### Before this can merge (all for maldun)
 1. (done) B-1: A-46 records the changed protected checks (signed `4116c21`, 2026-12-20).
-2. B-2: a review of the OMG ports by a SysML-literate person (`manual-tests.md` table).
+2. (done) B-2: maldun's review of the OMG ports (`manual-tests.md` table, A-49 signed 2026-12-20).
 3. (done) The verification of the whole goal after A-42: `verification-report-g-mvp-4.md`, signed. Left for you: its Medium findings (M-1 to M-9), above all M-3 (log the batch approval of 2026-12-20), M-4 (decide the CORPUS and subgoal records) and M-8 (the OMG ports exist only in untracked `third_party/`).
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
 5. (done) `test_doc_check`: A-43 is installed (`e366ec9`) and signed (`28ac5e3`); 0 errors.
