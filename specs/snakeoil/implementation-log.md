@@ -763,3 +763,10 @@ Approved by: maldun, 2026-11-2
 - Your decision (sign below): the six changes stay as they are and are approved with this entry, or tell me which one to revert.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
+
+## Amendment A-47 (proposed 2026-12-20, drafted 2026-12-20): `ruff format` of the A-45 check
+- Source: the stage run in a clean clone at `8d843fd` failed the step `format` (`ruff format --check src tools tests`): the protected check `tests/acceptance/devenv/test_licence_a45.py` of A-45 was not formatted (two long lines). My dry run of A-45 did not run the formatter on `tests`; the other 10 steps passed.
+- Change (protected file, staged): `staging/a47/format-a47.patch`, installed by `staging/a47/install-a47.sh`. Two lines are wrapped, nothing else; the syntax tree of the file is identical before and after. The copy in `staging/a45/tests/` is the formatted one now, so a replay of A-45 gives the same file.
+- Dry run in a copy of the repository: `ruff format --check src tools tests` 233 files formatted, the 3 checks of the file pass, `ruff check` clean, a second run changes nothing.
+- Decided by:
+- Date:
