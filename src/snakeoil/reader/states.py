@@ -17,10 +17,10 @@ from snakeoil.model import (
     StateMachineDef,
     TransitionDef,
 )
-from snakeoil.reader.packages import doc_lines
-from snakeoil.reader.requirements import _Expressions, _Stop
-from snakeoil.reader.source import (
+from snakeoil.support.expressions import Expressions, Stop
+from snakeoil.support.source import (
     decorator_text,
+    doc_lines,
     keyword_note,
     source_name,
     written_name,
@@ -419,7 +419,7 @@ class StateReader:
         try:
             guard = self.guard(function, subject)
             trigger = self.trigger(function, decorator, subject)
-        except _Stop as stop:
+        except Stop as stop:
             message = f"transition '{function.name}': {stop.message} ({stop.name})"
             self.host.problem(function, function.name, message)
             return None
@@ -454,11 +454,11 @@ class StateReader:
             or arguments.kwarg
             or arguments.kwonlyargs
         ):
-            raise _Stop(
+            raise Stop(
                 function, function.name, "exactly one parameter (the subject) is needed"
             )
         if arguments.posonlyargs:
-            raise _Stop(
+            raise Stop(
                 function,
                 function.name,
                 "the guard must take the subject as a plain parameter, not positional-only",
@@ -469,14 +469,14 @@ class StateReader:
             or not isinstance(body[0], ast.Return)
             or body[0].value is None
         ):
-            raise _Stop(
+            raise Stop(
                 function,
                 function.name,
                 "unsupported statement in a guard: only one return is allowed",
             )
         self.check_function_form(function, subject, "guard")
         parameter = arguments.args[0].arg
-        return _Expressions(parameter, subject, self.parts).tree(body[0].value)
+        return Expressions(parameter, subject, self.parts).tree(body[0].value)
 
     def check_function_form(
         self, function: ast.FunctionDef, subject: PartDef, what: str
@@ -484,14 +484,14 @@ class StateReader:
         """A guard has no default, takes the subject and returns bool (or no annotation)."""
         arguments = function.args
         if arguments.defaults:
-            raise _Stop(
+            raise Stop(
                 function, function.name, f"the {what} parameter has a default value"
             )
         annotation = arguments.args[0].annotation
         if annotation is not None and not (
             isinstance(annotation, ast.Name) and annotation.id == subject.name
         ):
-            raise _Stop(
+            raise Stop(
                 arguments.args[0],
                 function.name,
                 f"the {what} parameter must be annotated '{subject.name}' (the subject)",
@@ -500,7 +500,7 @@ class StateReader:
         if returns is not None and not (
             isinstance(returns, ast.Name) and returns.id == "bool"
         ):
-            raise _Stop(function, function.name, f"the {what} must return bool")
+            raise Stop(function, function.name, f"the {what} must return bool")
 
     def trigger(
         self, function: ast.FunctionDef, decorator: ast.expr, subject: PartDef
@@ -512,10 +512,8 @@ class StateReader:
                 return None  # the default of the library: no trigger
             if not isinstance(lam, ast.Lambda):
                 one = "the trigger must be a lambda with one parameter"
-                raise _Stop(function, function.name, one)
+                raise Stop(function, function.name, one)
             if message := _trigger_fault(lam.args):
-                raise _Stop(function, function.name, message)
-            return _Expressions(lam.args.args[0].arg, subject, self.parts).tree(
-                lam.body
-            )
+                raise Stop(function, function.name, message)
+            return Expressions(lam.args.args[0].arg, subject, self.parts).tree(lam.body)
         return None

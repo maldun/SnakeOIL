@@ -17,8 +17,7 @@ from snakeoil.model import (
     Perform,
     PerformBinding,
 )
-from snakeoil.reader.packages import doc_lines
-from snakeoil.reader.source import keyword_note, source_name
+from snakeoil.support.source import doc_lines, keyword_note, source_name
 
 
 class Host(Protocol):

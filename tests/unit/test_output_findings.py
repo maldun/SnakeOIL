@@ -14,7 +14,7 @@ import pytest
 
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.reader import read_requirements, read_source
-from snakeoil.reader.source import module_name
+from snakeoil.support.source import module_name
 from snakeoil.translate import main
 
 SRC = Path(__file__).resolve().parents[2] / "src"

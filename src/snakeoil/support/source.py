@@ -2,6 +2,7 @@
 """Names for problems found in the syntax tree: what the author wrote, not the tree's class."""
 
 import ast
+import inspect
 import os
 from pathlib import Path
 
@@ -63,3 +64,10 @@ def written_name(node: ast.expr) -> str | None:
     ):
         return target.attr
     return target.id if isinstance(target, ast.Name) else None
+
+
+def doc_lines(text: str | None) -> list[str]:
+    """The lines of a docstring as the reader gives them: cleaned, none for blank text."""
+    if text is None or not text.strip():
+        return []
+    return inspect.cleandoc(text).splitlines()

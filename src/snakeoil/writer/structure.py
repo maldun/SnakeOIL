@@ -35,6 +35,7 @@ from snakeoil.model import (
     UnitType,
     UsageContext,
 )
+from snakeoil.support.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.actions import (
     action_block,
     action_usage_line,
@@ -54,7 +55,6 @@ from snakeoil.writer.derivations import (
 )
 from snakeoil.writer.derivations import usage_name as derived_name
 from snakeoil.writer.hiding import Spelling, report_hidden
-from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
 from snakeoil.writer.packages import (
     alias_block,
     comment_decl_block,

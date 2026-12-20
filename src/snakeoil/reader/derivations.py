@@ -25,8 +25,7 @@ from snakeoil.model import (
     UsageContext,
     UsageDecl,
 )
-from snakeoil.reader.packages import doc_lines
-from snakeoil.reader.source import source_name
+from snakeoil.support.source import doc_lines, source_name
 
 
 class Host(Protocol):

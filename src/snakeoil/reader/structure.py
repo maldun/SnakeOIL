@@ -34,16 +34,17 @@ from snakeoil.reader.actions import (
     only_action_base,
 )
 from snakeoil.reader.derivations import DerivationReader
-from snakeoil.reader.numbers import MAX_INTEGER, PILOT_INTEGERS, outside_pilot_range
-from snakeoil.reader.packages import PackageReader, doc_lines
-from snakeoil.reader.source import (
+from snakeoil.reader.packages import PackageReader
+from snakeoil.reader.states import StateReader, has_machine_base
+from snakeoil.support.numbers import MAX_INTEGER, PILOT_INTEGERS, outside_pilot_range
+from snakeoil.support.source import (
     decorator_text,
+    doc_lines,
     keyword_note,
     module_name,
     source_name,
     written_name,
 )
-from snakeoil.reader.states import StateReader, has_machine_base
 
 SCALARS = ("int", "float", "bool", "str")
 ALLOWED_MODULES = ("snakeoil", "typing", "__future__")  # imports that are no warning

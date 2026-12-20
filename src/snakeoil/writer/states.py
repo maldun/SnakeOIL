@@ -13,10 +13,10 @@ from snakeoil.model import (
     StateMachineDef,
     TransitionDef,
 )
+from snakeoil.support.names import quote
+from snakeoil.support.rendering import render
 from snakeoil.writer.actions import action_usage_name
-from snakeoil.writer.names import quote
 from snakeoil.writer.packages import doc_block
-from snakeoil.writer.requirements import render
 
 INDENT = "    "
 

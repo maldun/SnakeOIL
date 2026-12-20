@@ -129,7 +129,7 @@ def test_verification_f1_no_comment_mark_survives_in_prose(
 
     Example: every place where a slash meets an asterisk gets a space.
     """
-    from snakeoil.writer.requirements import break_marks
+    from snakeoil.support.rendering import break_marks
 
     assert break_marks(prose) == written
     assert "/*" not in break_marks(prose) and "*/" not in break_marks(prose)

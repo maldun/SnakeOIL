@@ -2,8 +2,8 @@
 """Package forms as SysML text: documentation, imports, aliases, comments (N-3.1, slice 8)."""
 
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl
-from snakeoil.writer.names import quote
-from snakeoil.writer.requirements import break_marks, prose_lines
+from snakeoil.support.names import quote
+from snakeoil.support.rendering import break_marks, prose_lines
 
 INDENT = "    "
 

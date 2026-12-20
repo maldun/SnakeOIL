@@ -3,7 +3,7 @@
 
 import re
 
-from snakeoil.writer.keywords import SYSML_KEYWORDS
+from snakeoil.support.keywords import SYSML_KEYWORDS
 
 PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 # Underscores between two letters or digits; `_joined` decides what becomes of them.

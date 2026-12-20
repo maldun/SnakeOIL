@@ -14,7 +14,7 @@ from snakeoil.model import (
     NestedAction,
     Perform,
 )
-from snakeoil.writer.names import lower_camel, quote
+from snakeoil.support.names import lower_camel, quote
 from snakeoil.writer.packages import doc_block
 
 INDENT = "    "

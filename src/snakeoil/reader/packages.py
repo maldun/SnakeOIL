@@ -7,24 +7,17 @@ Nothing is evaluated: the reader looks at the syntax only.
 """
 
 import ast
-import inspect
 from typing import Protocol
 
 from snakeoil.lib import LIBRARY_PACKAGES, library_members
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl, StructureModel
+from snakeoil.support.source import doc_lines
 
 
 class Report(Protocol):
     def __call__(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
     ) -> None: ...
-
-
-def doc_lines(text: str | None) -> list[str]:
-    """The lines of a docstring as the reader gives them: cleaned, none for blank text."""
-    if text is None or not text.strip():
-        return []
-    return inspect.cleandoc(text).splitlines()
 
 
 def _call_name(node: ast.expr) -> str:
