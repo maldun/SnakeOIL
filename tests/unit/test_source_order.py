@@ -39,8 +39,18 @@ MARKS = [
 
 
 def test_the_translation_keeps_the_order_of_the_model_file() -> None:
+    """REQ-STR-042: comments, definitions and the alias come out in the order of the file.
+
+    Example: a model with comment `first`, `Engine`, comment `second`, the alias `Motor`, `Mass`,
+    comment `third` and `Wheel` is written in exactly that order.
+    """
+    # Given a model file that mixes comments, definitions and an alias
     diagnostics = Diagnostics()
+
+    # When it is read and written
     text = write_structure(read_source(SOURCE, "m.pyio", diagnostics), diagnostics)
+
+    # Then no problem is reported and the elements stand in the order of the file
     assert diagnostics.problems == []
     places = [text.index(mark) for mark in MARKS]
     assert places == sorted(places)

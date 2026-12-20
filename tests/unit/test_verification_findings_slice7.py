@@ -238,7 +238,11 @@ def test_f4_part_form_of_a_non_part_is_an_error(form: str) -> None:
 
 @pytest.mark.req("REQ-SRD-064")
 def test_f4_mixed_base_message() -> None:
-    """F-4 (h): a part class with a base that is no part class names the class."""
+    """F-4 (h): a part class with a base that is no part class names the class.
+
+    Example: `class A(B, int): ...` with `B` a part class gives the one error
+    "unsupported: 'A' has a base that is no part class".
+    """
     # Given class A(B, int) with B a part class
     # When it is read
     _, errors, source = read(PART_B + "class A(B, int): ...\n")
@@ -272,7 +276,11 @@ def test_f4_targets_are_written_in_lower_camel_case() -> None:
 
 @pytest.mark.req("REQ-SRD-059")
 def test_f4_attribute_member_collision_is_an_error() -> None:
-    """F-4 (e): `my_x` and `myX` in an attribute definition both become `myX`: an error."""
+    """F-4 (e): `my_x` and `myX` in an attribute definition both become `myX`: an error.
+
+    Example: an attribute definition with `my_x` and `myX` gives one error whose message
+    says "both become 'myX'".
+    """
     # Given two members with the same lower camel case name
     _, errors = written(
         "class L(Attribute):\n    my_x: attribute[int]\n    myX: attribute[int]\n"
@@ -285,7 +293,10 @@ def test_f4_attribute_member_collision_is_an_error() -> None:
 
 @pytest.mark.req("REQ-SWR-041")
 def test_f4_upper_bound_zero_is_written() -> None:
-    """F-4 (f): `Many[B, Literal[0]]` is `[0]`, not the default."""
+    """F-4 (f): `Many[B, Literal[0]]` is `[0]`, not the default.
+
+    Example: `x: Many[B, Literal[0]]` is written `part x : B[0];`.
+    """
     # Given the bound 0
     text, errors = written(PART_B + "class A(Part):\n    x: Many[B, Literal[0]]\n")
 

@@ -43,7 +43,7 @@ None recorded (no FB-xx).
 | `goal_check.py` | 1 error (GL1: G-MVP and G-SNAKE are both open), 5 warnings (GL10, GL11 ×4); with `--parent-ref goal/mvp.core`: see above |
 | `decomp_check.py --require-files` | 0 errors, 10 warnings |
 | `node_boundary_check.py` | 0 errors, 0 warnings |
-| `test_doc_check.py --tests-dir tests` | **13 errors**, 15 warnings (7 in `tests/unit`, 6 in protected acceptance tests: tests without an `Example:` line) |
+| `test_doc_check.py --tests-dir tests` | **6 errors** in protected acceptance tests (5 in `test_read_structure_a20.py`, 1 in `test_write_structure_a32.py`: no `Example:` line), 15 warnings; `tests/unit` has none (fixed 2026-12-20) |
 
 The clone used the repository's `.venv` and `third_party/` (so the runs count as dirty for `merge_gate.py`). Not run: a fresh virtual environment from the lock file, `gitleaks`, licence and bill of materials, `bandit`, `semgrep`, `vulture`, `pip-audit`, `pyright`, `ty`, CI.
 
@@ -62,7 +62,7 @@ The clone used the repository's `.venv` and `third_party/` (so the runs count as
 2. B-2: a review of the OMG ports by a SysML-literate person (`manual-tests.md` table).
 3. A verification of the whole goal after A-42 in a fresh session, and a verdict on it.
 4. Goal acceptance (`Accepted by`) of G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS, and of G-MVP; GL1 ends with the merge.
-5. `test_doc_check`: 13 errors (the 7 in `tests/unit` are mine to fix; the 6 in protected acceptance tests need your approval).
+5. `test_doc_check`: 6 errors in two protected acceptance tests (`Example:` lines missing); they need your approval to change.
 6. Validation criteria: the goal files name VAL-001 (corpus) and VAL-002 (Snake) as exit criteria, but `test-spec.md` defines VAL-001 as the reference check and has no VAL-002 (not re-checked on 2026-12-20).
 7. Prototype tests PRT-18 and PRT-19 into `prototype-tests.yaml`; open rows of `decisions-needed.md` (not re-checked).
 8. Merge gate: `merge_gate.py` counts only CI runs. Either set up CI or record that local runs are accepted for this merge.

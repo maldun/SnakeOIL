@@ -35,7 +35,10 @@ def test_the_from_form_of_a_module_gives_the_qualified_name() -> None:
 
 @pytest.mark.req("REQ-SRD-072")
 def test_an_unknown_module_in_the_from_form_is_reported() -> None:
-    """REQ-SRD-072: `from snakeoil.lib import mass` names the module in the error."""
+    """REQ-SRD-072: `from snakeoil.lib import mass` names the module in the error.
+
+    Example: `from snakeoil.lib import mass` gives one error, and its message contains `mass`.
+    """
     # Given a from import of a module that has no table entry
     _, diagnostics = read("from snakeoil.lib import mass\n")
 
@@ -47,7 +50,11 @@ def test_an_unknown_module_in_the_from_form_is_reported() -> None:
 
 @pytest.mark.req("REQ-SRD-078")
 def test_an_alias_of_an_imported_name_is_qualified() -> None:
-    """REQ-SRD-078: `Torque = TorqueValue` after a from import targets `ISQ::TorqueValue`."""
+    """REQ-SRD-078: `Torque = TorqueValue` after a from import targets `ISQ::TorqueValue`.
+
+    Example: after `from snakeoil.lib.isq import TorqueValue`, the alias `Torque = TorqueValue`
+    has the target `ISQ::TorqueValue`.
+    """
     # Given an alias of an imported library name
     model, diagnostics = read(
         "from snakeoil.lib.isq import TorqueValue\n\nTorque = TorqueValue\n"
