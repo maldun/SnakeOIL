@@ -172,10 +172,10 @@
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | top-level-spec.md approved 2026-11-16 |
-| Plan | in progress | |
-| Implement | open | |
+| Plan | in progress | G-MVP.CORE: done (slices 1 to 9, amendments A-01 to A-42); G-MVP.SNAKE: in progress (the Snake example came with A-33); G-MVP.CORPUS: starts after G-MVP.CORE, split agreed 2026-12-20 |
+| Implement | in progress | G-MVP.CORE: done (T-01 to T-51, amendments A-01 to A-42); G-MVP.SNAKE and G-MVP.CORPUS: open |
 | Verify | in progress | recorded in G-MVP.CORE; the goal as a whole is verified once, after the Plan, Implement and corpus work of its subgoals is done |
-| Commit | open | |
+| Commit | open | nothing is merged into main: goal/mvp is 368 commits ahead of main; the merge follows the verification of the whole goal |
 | Deploy | open | |
 | Validate | open | |
 
