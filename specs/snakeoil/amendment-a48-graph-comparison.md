@@ -143,5 +143,12 @@ D-7, D-11, D-13, D-15, D-16 and the import of `ScalarValues`; three large checks
 the pilot's dumps (the existing port check takes 53 s for the nine ports). No change to the
 translator.
 
-- Decided by:
-- Date:
+## Decisions taken with the signature (2026-12-20)
+maldun signed the entry in `implementation-log.md` without naming other options, so the
+recommendations above hold. Any of them can be changed by telling me before the tests are
+installed; after that it is an amendment.
+1. Scope: (b), a second step beside TC-REF-014; the text rewrites stay.
+2. Patterns: written by the agent, each read by maldun against its D-number before approval.
+3. Where: `tools/model_graph.py`, `tests/helpers/omg_patterns.toml`, checks in `tests/acceptance/reference/`; `stages.yaml` unchanged.
+4. Place of the graph code: `tools/` now, a node of the product when a second use appears.
+5. Dependency: standard library; Graphviz `dot` only for the review pictures.
