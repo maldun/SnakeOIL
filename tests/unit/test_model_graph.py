@@ -230,3 +230,31 @@ def test_tc_ref_025_the_parts_of_a_chain_are_elements_and_not_names() -> None:
 
     # Then they are the same
     assert same.equal
+
+
+def test_tc_ref_023_the_result_names_what_each_edit_removed() -> None:
+    """TC-REF-023: the review sees each accepted difference with its deviation.
+
+    Example: `D-0: delete AttributeUsage on the translated side`.
+    """
+    # Given a copy with one more member and an edit for exactly that
+    more = model(
+        extra="          FeatureMembership\n            AttributeUsage declaredName=extra\n"
+    )
+    edit = {
+        "deviation": "D-0",
+        "op": "delete",
+        "side": "translated",
+        "kind": "AttributeUsage",
+        "owner": "PartUsage",
+    }
+
+    # When they are compared with the edit
+    result = graph.compare(model(), more, [edit])
+
+    # Then the result lists the removed element with its deviation
+    assert result.equal
+    assert len(result.accepted) == 1
+    assert result.accepted[0].startswith(
+        "D-0: delete AttributeUsage on the translated side"
+    )

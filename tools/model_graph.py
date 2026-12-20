@@ -14,6 +14,7 @@ Usage: python tools/model_graph.py <expected.sysml> <actual.sysml> [--dot <prefi
 import hashlib
 import re
 import sys
+import tomllib
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -311,7 +312,12 @@ def isomorphic(one: Graph, other: Graph) -> tuple[bool | None, dict[int, int]]:
 # ---- accepted deviations: edits of a graph, each with a count
 
 
-def apply_edits(graph: Graph, side: str, edits: list[dict[str, object]]) -> list[str]:
+def apply_edits(
+    graph: Graph,
+    side: str,
+    edits: list[dict[str, object]],
+    applied: list[str] | None = None,
+) -> list[str]:
     """Apply the edits of `side`; return a message for each edit that did not match its count."""
     problems: list[str] = []
     for edit in edits:
@@ -329,9 +335,11 @@ def apply_edits(graph: Graph, side: str, edits: list[dict[str, object]]) -> list
             doomed: set[int] = set()
             for node in hits:
                 doomed |= graph.below(node)
+                _note(applied, edit, side, graph.path(node))
             graph.drop(doomed)
         elif edit["op"] == "inline":
             found = _inline(graph, str(edit["kind"]))
+            _note(applied, edit, side, f"{found} definition(s) folded into their usage")
             if found != wanted:
                 problems.append(
                     f"{label}: matched {found} on the {side} side, expected {wanted}"
@@ -339,6 +347,15 @@ def apply_edits(graph: Graph, side: str, edits: list[dict[str, object]]) -> list
         else:
             problems.append(f"{label}: unknown operation {edit['op']!r}")
     return problems
+
+
+def _note(
+    applied: list[str] | None, edit: dict[str, object], side: str, where: str
+) -> None:
+    if applied is not None:
+        applied.append(
+            f"{edit['deviation']}: {edit['op']} {edit['kind']} on the {side} side: {where}"
+        )
 
 
 def _select(graph: Graph, edit: dict[str, object]) -> list[int]:
@@ -412,6 +429,7 @@ class Result:
     renames: list[str] = field(
         default_factory=list
     )  # names that differ between matched elements
+    accepted: list[str] = field(default_factory=list)  # what each edit removed
 
 
 def compare(
@@ -419,8 +437,9 @@ def compare(
 ) -> Result:
     """Compare two dumped models; `edits` lists accepted deviations of either side."""
     one, other = build(expected), build(actual)
-    problems = apply_edits(one, "original", edits or []) + apply_edits(
-        other, "translated", edits or []
+    accepted: list[str] = []
+    problems = apply_edits(one, "original", edits or [], accepted) + apply_edits(
+        other, "translated", edits or [], accepted
     )
     ha, hb = colours(one), colours(other)
     if Counter(ha[-1].values()) == Counter(hb[-1].values()):
@@ -431,6 +450,8 @@ def compare(
                 True,
                 ["the match is not unique and the search ended: not decided"],
                 problems,
+                [],
+                accepted,
             )
         if answer:
             renames = sorted(
@@ -442,8 +463,10 @@ def compare(
                     and one.names[a] != other.names[b]
                 }
             )
-            return Result(not problems, False, [], problems, renames)
-    return Result(False, False, _differences(one, ha, other, hb), problems)
+            return Result(not problems, False, [], problems, renames, accepted)
+    return Result(
+        False, False, _differences(one, ha, other, hb), problems, [], accepted
+    )
 
 
 def _differences(
@@ -485,16 +508,33 @@ def dot(graph: Graph, bad: set[int], title: str) -> str:
 
 
 def main(arguments: list[str]) -> int:
-    paths = [a for a in arguments if not a.startswith("--")]
+    """Compare two dumps; with `--port <name>` apply the accepted edits of that OMG port."""
+    port = arguments[arguments.index("--port") + 1] if "--port" in arguments else None
+    paths = [a for a in arguments if not a.startswith("--") and a != port]
     if len(paths) != 2:
         print(
-            "usage: model_graph.py <expected.model> <actual.model>  (dumps of Dump.java)",
+            "usage: model_graph.py <expected.model> <actual.model> [--port <name>]"
+            "  (dumps of Dump.java; the edits are read from tests/helpers/omg_patterns.toml)",
             file=sys.stderr,
         )
         return 2
+    edits: list[dict[str, object]] = []
+    if port:
+        patterns = tomllib.loads(
+            (
+                Path(__file__).resolve().parents[1] / "tests/helpers/omg_patterns.toml"
+            ).read_text("utf-8")
+        )
+        edits = patterns[port]["edits"]
     result = compare(
-        Path(paths[0]).read_text("utf-8"), Path(paths[1]).read_text("utf-8")
+        Path(paths[0]).read_text("utf-8"), Path(paths[1]).read_text("utf-8"), edits
     )
+    for line in result.accepted:
+        print("accepted   ", line)
+    for line in result.renames:
+        print("renamed    ", line)
+    for line in result.unmatched_edits:
+        print("EDIT FAILED", line)
     print("\n".join(result.differences) if result.differences else "same structure")
     return 0 if result.equal else 1
 
