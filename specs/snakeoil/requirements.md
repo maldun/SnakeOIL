@@ -1694,8 +1694,8 @@
 - Frozen: G-MVP
 - Verified by: TC-REF-023
 - Whole-node: needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)
-- Status: Draft
-- History: A-48 proposed 2026-12-20
+- Status: Approved
+- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 
 ### REQ-REF-016 – The graph comparison reports changes of structure only
 - Level: top   Subject: SnakeOILSystem
@@ -1709,8 +1709,8 @@
 - Frozen: G-MVP
 - Verified by: TC-REF-024, TC-REF-025
 - Whole-node: needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0
-- Status: Draft
-- History: A-48 proposed 2026-12-20
+- Status: Approved
+- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 
 ## Assumptions
 

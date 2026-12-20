@@ -2454,8 +2454,8 @@ package Spec_snakeoil {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-023";
             attribute 'Whole-node' = "needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-48 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
         }
         dependency 'REQ-REF-015:Parent:FR-10' from 'REQ-REF-015' to 'FR-10';
         dependency 'REQ-REF-015:Parent:FR-2' from 'REQ-REF-015' to 'FR-2';
@@ -2475,8 +2475,8 @@ package Spec_snakeoil {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-024, TC-REF-025";
             attribute 'Whole-node' = "needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-48 proposed 2026-12-20";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
         }
         dependency 'REQ-REF-016:Parent:FR-10' from 'REQ-REF-016' to 'FR-10';
         dependency 'REQ-REF-016:Parent:FR-2' from 'REQ-REF-016' to 'FR-2';
