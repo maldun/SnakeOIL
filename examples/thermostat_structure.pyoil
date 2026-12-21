@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Room thermostat, structure only: an original example model of SnakeOIL."""
+
+from snakeoil import In, Out, Part, Port, attribute, port
+
+
+class Celsius(float):
+    """Temperature in degrees Celsius."""
+
+
+class TemperatureSensor(Part):
+    """Measures the room temperature."""
+
+    reading: Port[Out, Celsius]
+
+
+class Heater(Part):
+    """Heats the room when switched on."""
+
+    power_on: Port[In, bool]
+
+    @port
+    def status(self, setpoint: Celsius) -> Celsius:
+        raise NotImplementedError
+
+
+class Thermostat(Part):
+    """Keeps the room at the target temperature."""
+
+    sensor: TemperatureSensor
+    heater: Heater
+    target: attribute[Celsius]
+    hysteresis: attribute[float] = 0.5

@@ -4,7 +4,7 @@
 **Top-level spec:** specs/snakeoil/top-level-spec.md   **Owner:** Stefan Reiterer   **Date:** 2026-11-16
 
 ## 1. Big parts and technology
-SnakeOIL is a translator from a Python-like model language (`.pyio` files) to SysML v2 textual notation. Models import a small **language library** (classes, decorators and helper functions such as `Part`, `Port`, `Requirement`, `StateMachine`, `implies`, `always`), so ordinary Python tools see valid Python. The **translator** reads a model file with the standard library's syntax tree (it never executes the model), builds an internal model, and writes SysML v2 text. **Diagnostics** report problems with file, line and name. A separate **reference check** step runs the OMG pilot implementation on the output and on fetched OMG examples. Everything runs in a **development container** (Python 3.12, Java 21, Maven) so the toolchain is reproducible; a plain virtual environment works for the translator alone. Refined view: `architecture.sysml`.
+SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to SysML v2 textual notation. Models import a small **language library** (classes, decorators and helper functions such as `Part`, `Port`, `Requirement`, `StateMachine`, `implies`, `always`), so ordinary Python tools see valid Python. The **translator** reads a model file with the standard library's syntax tree (it never executes the model), builds an internal model, and writes SysML v2 text. **Diagnostics** report problems with file, line and name. A separate **reference check** step runs the OMG pilot implementation on the output and on fetched OMG examples. Everything runs in a **development container** (Python 3.12, Java 21, Maven) so the toolchain is reproducible; a plain virtual environment works for the translator alone. Refined view: `architecture.sysml`.
 
 | Part (node) | Purpose | Technology | New / existing | Decided in |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 | DEP-6 | tool | Java 21 JDK (compiler for the checker) | Java 21 (container image `eclipse-temurin:21-jdk`; host has only a runtime) | Run the pilot's jar and compile the small checker; Maven is only needed to build the pilot from source (round 03) | Another JDK 21: low effort | HR-002 |
 | DEP-7 | data | OMG example models (SysML-v2-Release repository, EPL-2.0) | release tag fixed at setup | Test corpus for FR-10; fetched, never committed | Pin a tag; license obliges the fetch script | HR-002 |
 | DEP-8 | tool | podman | 5.7.1 (host) | Development container | Docker is also installed; the recipe is a plain Containerfile | HR-004 |
-| DEP-9 | licence | LGPL-3.0-or-later for our code; EPL-2.0 for fetched examples | n/a (license texts in COPYING, COPYING.LESSER) | Owner decision | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
+| DEP-9 | licence | MPL-2.0 for our code; EPL-2.0 for fetched examples | n/a (license text in LICENSE) | Owner decision (2026-12-15, before: LGPL-3.0-or-later) | Relicensing needs consent of all contributors (sole owner today) | HR-003 |
 
 ## 3. High-level requirements
 
@@ -46,7 +46,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The translator shall be implemented in Python 3.12 and shall read model files through the standard library syntax tree without executing them.
 - Rationale: Owner decisions DR-1, DR-2, DR-5; no execution of model code keeps translation safe and deterministic.
 - Depends on: DEP-1, DEP-4
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-002 – Reference check against the pilot implementation
 - Kind: dependency
@@ -54,15 +55,17 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The reference-check part shall run the OMG pilot implementation on translated models and on the fetched OMG examples and report acceptance per file.
 - Rationale: The pilot implementation is the only independent judge of syntax correctness (FR-10); the owner asked for Java and Maven to be set up for it.
 - Depends on: DEP-5, DEP-6, DEP-7
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-003 – Public license
 - Kind: constraint
 - Parent: FR-1
-- Text: All source files of the product shall carry the identifier LGPL-3.0-or-later; fetched third-party examples shall not be stored in the repository.
-- Rationale: Owner decision; EPL-2.0 of the examples (see research.md).
+- Text: All source files of the product shall carry the identifier MPL-2.0; fetched third-party examples shall not be stored in the repository.
+- Rationale: Owner decision (changed to MPL-2.0 on 2026-12-15, see relicense-mpl2.md); EPL-2.0 of the examples (see research.md).
 - Depends on: DEP-9
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### HR-004 – Reproducible development environment
 - Kind: technology
@@ -70,7 +73,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyio` files) to Sy
 - Text: The project shall provide a container recipe and a virtual-environment recipe that install the pinned tools and run the test, style and type checks with one command each.
 - Rationale: Owner request; translation results must be identical on different machines (NFR-2), and the environment works offline once built (NFR-7).
 - Depends on: DEP-2, DEP-3, DEP-4, DEP-6, DEP-8
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 

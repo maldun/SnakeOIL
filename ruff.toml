@@ -1,0 +1,21 @@
+# Ruff configuration of SnakeOIL (A-54, code standard of the workflow).
+# Protected: a failed check is fixed in the code, never by loosening this file.
+line-length = 88
+src = ["src", "tests"]
+
+[lint]
+extend-select = [
+    "C901",  # complexity limit 8 (below)
+    "S",     # flake8-bandit: security checks
+]
+ignore = [
+    # `assert` narrows a type for mypy in the readers; the reader never runs a model.
+    "S101",
+]
+
+[lint.mccabe]
+max-complexity = 8
+
+[lint.per-file-ignores]
+# Tests: fixed arguments to subprocess, temporary folders, asserts.
+"tests/**" = ["S"]

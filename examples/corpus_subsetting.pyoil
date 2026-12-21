@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Subsetting: an original example model of SnakeOIL (the forms of OMG training lesson 04).
+
+A collection of parts and members that subset it, one of them with a multiplicity.
+"""
+
+from typing import Literal
+
+from snakeoil import Many, Part, abstract, subsets
+
+
+@abstract
+class VehiclePart(Part):
+    """Any part of a vehicle."""
+
+
+class Engine(VehiclePart):
+    """Drives the vehicle."""
+
+
+class Transmission(VehiclePart):
+    """Moves the power to the wheels."""
+
+
+class Wheel(VehiclePart):
+    """Touches the road."""
+
+
+class Vehicle(Part):
+    """A vehicle with its parts."""
+
+    parts: Many[VehiclePart]
+    eng: Engine = subsets("parts")
+    trans: Transmission = subsets("parts")
+    wheels: Many[Wheel, Literal[4]] = subsets("parts")

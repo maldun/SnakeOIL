@@ -5,7 +5,7 @@
 - Statement: The Snake game model (parts, a wall-collision requirement with formal part, states with guards) is written in the language and translates into SysML v2 text accepted by the reference tooling.
 - Exit criterion: OC-1 and OC-2 hold (VAL-002 proposed).
 - Supervision: supervised
-- Accepted by: –
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.snake
 - Subgoals: –
 - Status: Agreed
@@ -68,9 +68,9 @@ see G-MVP
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | empty | scope given by G-MVP |
-| Plan | in progress | |
-| Implement | open | |
-| Verify | open | |
-| Commit | open | |
+| Plan | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Implement | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Verify | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
+| Commit | in progress | to be merged with G-MVP into main; no branch `goal/mvp.snake` was made, the work is on `goal/mvp` (A-50) |
 | Deploy | empty | nothing users can reach alone (reason to confirm) |
 | Validate | open | |

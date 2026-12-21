@@ -79,7 +79,7 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
 |---|---|---|
 | The language is a dialect of Python | Project owner, `input/Concept.md:5-7` | It is the product's purpose |
 | Output is SysML v2 textual notation | Project owner, `input/Concept.md:5`, OMG SysML v2 standard | Standard format of the target |
-| The product is licensed LGPL-3.0-or-later | Project owner (changed from GPL v3 in Explore), `COPYING.LESSER` plus `COPYING` (GPL v3 text) | License of the repository |
+| The product is licensed MPL-2.0 | Project owner (2026-12-15; before LGPL-3.0-or-later, before that GPL v3), `LICENSE` | License of the repository |
 | Demonstrators are implemented in Python, C and Rust | Project owner, `input/Concept.md:32-35` | Proof that the method is language independent |
 | Public OMG example models are the syntax test corpus | Project owner, `input/Concept.md:27` | Independent external reference |
 
@@ -89,7 +89,7 @@ Used by Python programmers and coding agents on developer machines (Linux in thi
 ### 3.5 Quality, security and sharing (Explore decisions)
 - Quality model: ISO/IEC 25010:2023; context of use and characteristics to be walked in `quality.md` (draft pending the gate).
 - Security: untrusted material agents read: model files, OMG example files, web content (treated as data); no credentials, no external effects; approval by the owner.
-- Sharing: public open source, LGPL-3.0-or-later (needs the GPL v3 text alongside); AI use is disclosed in the repository; license of the OMG example models must be checked before copying them in (OQ-1).
+- Sharing: public open source, MPL-2.0 (changed 2026-12-15 by maldun); AI use is disclosed in the repository; license of the OMG example models must be checked before copying them in (OQ-1).
 - Maintained or frozen: maintained (runbook later).
 - Path to product: undecided; shortcuts register to be started in Plan.
 - Scale and first split: decomposed (decomposition) once the high-level spec exists; first cuts suggested by the pipeline stages (read model, translate, check) and by the demonstrators.

@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Generalization: an original example model of SnakeOIL (the forms of OMG training lesson 03).
+
+An abstract part, parts that specialize it, and a part with two general types.
+"""
+
+from snakeoil import Part, Ref, abstract
+
+
+@abstract
+class Vehicle(Part):
+    """Any vehicle."""
+
+
+class Engine(Part):
+    """Drives a vehicle."""
+
+
+class Person(Part):
+    """Sits in a vehicle."""
+
+
+class HumanDrivenVehicle(Vehicle):
+    """A vehicle with a driver."""
+
+    driver: Ref[Person]
+
+
+class PoweredVehicle(Vehicle):
+    """A vehicle with an engine."""
+
+    eng: Engine
+
+
+class HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle):
+    """Both."""

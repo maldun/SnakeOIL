@@ -1,0 +1,215 @@
+diff --git a/src/snakeoil/writer/structure.py b/src/snakeoil/writer/structure.py
+index a56bb04..069619f 100644
+--- a/src/snakeoil/writer/structure.py
++++ b/src/snakeoil/writer/structure.py
+@@ -9,7 +9,6 @@ Names that the SysML text cannot hold unquoted are quoted (REQ-SWR-013);
+ names that become equal are an error (REQ-SWR-015).
+ """
+ 
+-from collections.abc import Sequence
+ from typing import Protocol
+ 
+ from snakeoil.diagnostics import Diagnostics, Problem
+@@ -19,8 +18,6 @@ from snakeoil.model import (
+     ActionUsage,
+     AttributeDef,
+     AttributeType,
+-    ContextMember,
+-    DerivationUse,
+     Interface,
+     Member,
+     NestedAction,
+@@ -32,7 +29,6 @@ from snakeoil.model import (
+     PortDefinition,
+     PortUsage,
+     RequirementModel,
+-    SatisfyDecl,
+     SignaturePort,
+     StateMachineDef,
+     StructureModel,
+@@ -57,6 +53,7 @@ from snakeoil.writer.derivations import (
+     usage_lines,
+ )
+ from snakeoil.writer.derivations import usage_name as derived_name
++from snakeoil.writer.hiding import Spelling, report_hidden
+ from snakeoil.writer.names import literal, lower_camel, quote, upper_camel
+ from snakeoil.writer.packages import (
+     alias_block,
+@@ -233,20 +230,6 @@ def part_definition(part: PartDef) -> list[str]:
+     return lines
+ 
+ 
+-def names_used(member: object) -> set[str]:
+-    """The SysML names of the package elements a member refers to."""
+-    if isinstance(member, SatisfyDecl):
+-        return {derived_name(member.path[0]), member.requirement}
+-    if isinstance(member, DerivationUse):
+-        return {member.definition}
+-    if isinstance(member, Perform):
+-        return {action_usage_name(member.usage)}
+-    if isinstance(member, Interface):
+-        return {action_usage_name(member.perform[0])} if member.perform else set()
+-    found = getattr(member, "type", None)
+-    return {found} if isinstance(found, str) else set()
+-
+-
+ class _Collisions:
+     """Finds names that become equal in the SysML text (REQ-SWR-015)."""
+ 
+@@ -314,44 +297,11 @@ class _Collisions:
+             )
+         for part in self.model.parts:
+             self.members(part.name, part.members, f"part '{part.name}'")
+-            self.hidden(part.name, part.members)
+         for context in self.model.contexts:
+             self.contexts(context)
+-            self.hidden(context.name, context.members)
+         self.actions()
+         self.machines()
+ 
+-    def hidden(self, owner: str, members: Sequence[ContextMember | Member]) -> set[str]:
+-        """No member may take a name used in its body or below it (REQ-SWR-066).
+-
+-        SysML looks a name up in the body first, so the statement would mean the member.
+-        Returns the names used in this body and below.
+-        """
+-        used: set[str] = set()
+-        for member in members:
+-            used |= names_used(member)
+-            if isinstance(member, NestedPart):
+-                used |= self.hidden(f"{owner}.{member.name}", member.members)
+-        for member in members:
+-            if isinstance(
+-                member,
+-                NestedPart
+-                | PartUsage
+-                | AttributeDef
+-                | PortUsage
+-                | PortDecl
+-                | SignaturePort
+-                | Interface,
+-            ):
+-                name = member_name(member)
+-                if name in used and name != getattr(member, "type", None):
+-                    message = f"member '{member.name}' of '{owner}' hides '{name}', which is used inside it: rename the member"
+-                    problem = Problem(
+-                        self.file, member.line, 1, member.name, "error", message
+-                    )
+-                    self.diagnostics.report(problem)
+-        return used
+-
+     def contexts(self, context: UsageContext) -> None:
+         """The members of a context, and those of its nested parts (REQ-SWR-064)."""
+         self.within(context_names(context), f"part usage '{context.name}'")
+@@ -530,6 +480,15 @@ class _Lined(Protocol):
+     def line(self) -> int: ...
+ 
+ 
++_SPELLING = Spelling(
++    type_name=sysml_type,
++    member=lower_camel,
++    usage=derived_name,
++    action=action_usage_name,
++    port_definition=port_definition_name,
++)
++
++
+ def context_blocks(
+     context: UsageContext, diagnostics: Diagnostics, file: str
+ ) -> list[list[str]]:
+@@ -628,6 +587,7 @@ def write_structure(
+     """
+     file = file or f"{model.module}.pyoil"
+     _Collisions(model, diagnostics, file).find()
++    report_hidden(model, _SPELLING, diagnostics, file)
+     placed = placed_definitions(model, diagnostics, file)
+     placed += placed_others(model, requirements, diagnostics, file)
+     blocks = in_file_order(placed)
+diff --git a/tools/Dump.java b/tools/Dump.java
+index 0b46b3a..48bd3f7 100644
+--- a/tools/Dump.java
++++ b/tools/Dump.java
+@@ -23,11 +23,25 @@ public class Dump {
+             + (e.getName() == null ? "" : " " + e.getName()) + ">";
+     }
+ 
+-    // the body of a comment keeps the asterisks of its layout; they are not part of its words
++    // Values are compared as they are. Of a comment body only the layout is dropped: the
++    // asterisks and indents, and where a paragraph is wrapped; paragraphs stay apart.
+     static String text(String attribute, String value) {
+-        if (attribute.equals("body"))
+-            value = value.replaceAll("(?m)^[ \\t]*\\*(?!/)[ \\t]?", " ");
+-        return value.replaceAll("\\s+", " ").trim();
++        if (attribute.equals("body")) {
++            List<String> paragraphs = new ArrayList<>();
++            StringBuilder paragraph = new StringBuilder();
++            for (String line : (value + "\n\n").split("\n", -1)) {
++                String words = line.replaceFirst("^[ \\t]*(\\*(?!/))?[ \\t]?", "").stripTrailing();
++                if (words.isEmpty()) {
++                    if (paragraph.length() > 0) paragraphs.add(paragraph.toString());
++                    paragraph.setLength(0);
++                } else {
++                    if (paragraph.length() > 0) paragraph.append(' ');
++                    paragraph.append(words);
++                }
++            }
++            value = String.join("\n\n", paragraphs);
++        }
++        return value.replace("\\", "\\\\").replace("\r", "\\r").replace("\n", "\\n");
+     }
+ 
+     static String dump(Element e, String indent) {
+@@ -51,11 +65,14 @@ public class Dump {
+         List<String> children = new ArrayList<>();
+         // connection ends, flow ends and parameters are positional: number them
+         int ends = 0, parameters = 0;
++        boolean behavior = e instanceof Behavior || e instanceof Step;
+         for (EObject c : e.eContents()) {
+             if (!(c instanceof Element)) continue;
+             String child = dump((Element) c, indent + "  ");
++            boolean directed = behavior && c instanceof FeatureMembership
++                && ((FeatureMembership) c).getOwnedMemberFeature().getDirection() != null;
+             int k = c instanceof EndFeatureMembership ? ++ends
+-                : c instanceof ParameterMembership ? ++parameters : 0;
++                : c instanceof ParameterMembership || directed ? ++parameters : 0;
+             if (k > 0) child = child.replaceFirst("\n", " position=" + k + "\n");
+             children.add(child);
+         }
+diff --git a/tools/model_compare.py b/tools/model_compare.py
+index 7f9b3a4..3f72e6a 100644
+--- a/tools/model_compare.py
++++ b/tools/model_compare.py
+@@ -7,6 +7,7 @@ of connection ends and parameters does.
+ Usage: python tools/model_compare.py <expected.sysml> <actual.sysml>
+ """
+ 
++import difflib
+ import re
+ import shutil
+ import sys
+@@ -47,11 +48,23 @@ def elements(dump: str) -> Counter[str]:
+ 
+ 
+ def differences(expected: str, actual: str) -> list[str]:
+-    """`- element` for what only the expected model has, `+ element` for the actual."""
++    """`- element` for what only the expected model has, `+ element` for the actual.
++
++    The dumps are canonical trees: equal models give equal texts. Where only the place of
++    an element differs, under an element without a name, the lines of the trees are shown.
++    """
++    if expected == actual:
++        return []
+     one, other = elements(expected), elements(actual)
+-    return sorted(f"- {n}x {e}" for e, n in (one - other).items()) + sorted(
++    found = sorted(f"- {n}x {e}" for e, n in (one - other).items()) + sorted(
+         f"+ {n}x {e}" for e, n in (other - one).items()
+     )
++    if found:
++        return found
++    lines = difflib.unified_diff(
++        expected.splitlines(), actual.splitlines(), lineterm="", n=2
++    )
++    return [f"moved: {line}" for line in list(lines)[2:]]
+ 
+ 
+ class ModelRunner(ContainerRunner):

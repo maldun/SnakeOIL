@@ -1,0 +1,10 @@
+### TR-A57-001 – A-57 the conversion into the style of the originals has outside expectations and can fail
+- Applies to: TC-CHK-017
+- Requirement: REQ-CHK-017
+- Group: Known answers
+- Kind: unit
+- Text: The expected names shall come from the OMG originals (their camel case names) and from the rules of the withdrawn conversion of the writer, not from a run of `tools/model_names.py`; the check shall be shown to fail on a planted change: a conversion that lowers the first letter of a type, that removes the underscore between two digits, or that keeps the leading underscore of `_SnakeGame`.
+- Rationale: A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

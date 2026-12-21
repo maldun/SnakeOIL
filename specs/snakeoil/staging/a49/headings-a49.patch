@@ -1,0 +1,11 @@
+--- a/specs/snakeoil/implementation-log.md
++++ b/specs/snakeoil/implementation-log.md
+@@ -778,7 +778,7 @@
+ - Decided by: Mal'Dun Finsterschreck
+ - Date: 2026-12-20
+ 
+-## Amendment A-49 (proposed 2026-12-20, drafted 2026-12-20): the SysML review of the OMG ports is done (closes B-2)
++## Amendment A-49 (approved 2026-12-20, drafted 2026-12-20): the SysML review of the OMG ports is done (closes B-2)
+ - Source: `manual-tests.md` M-A (OC-1, TR-A22-001), blocker B-2 of the verification reports. maldun did the review on 2026-12-20, with the graph comparison of A-48 (`tools/model_graph.py --port <name>`: each accepted deviation listed, the renamed elements listed, then "same structure"), with the pictures of the Flashlight pair (`review/1-flashlight/7-graph-*.png`, deviations in brackets) and the diagrams in `third_party/manual-tests/diagrams/`.
+ - Result entered by maldun in the table of M-A: examples 2 to 9 have the same structure as the OMG files; example 1 (Flashlight) has the same structure with accepted deviations; no difference outside `docs/deviations.md`. The box "The ports and translations express the same structure as the OMG files" is ticked. In the table the entry of row 1 stands in the last column and the `X` of row 7 stands in the last column too; maldun says the `X` of row 7 is misplaced and means "same structure" (2026-12-20, said in the session). The cells were not moved.
+ - What the graph comparison showed for the nine pairs (`TC-REF-023`, also run by the stage `accept-pilot`): equal after these accepted edits, no other difference: D-16 import of `ScalarValues` (seven ports), A-18 documentation of the Flashlight port header, D-7 definition folded into its usage (Flashlight), D-11 typing of the two redefinitions (example 8). Names differing between matched elements: package names only (D-4). In the Flashlight diagrams the `^` marks (inherited features of the typed usage) are D-7; the 8 `^` marks in `1-original-tree.svg` and the 5 in `1-original-interconnection.svg` were not looked at.

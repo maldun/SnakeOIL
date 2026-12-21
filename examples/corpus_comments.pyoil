@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Comments: an original example model of SnakeOIL (the forms of OMG training lesson 01, Comment Example)."""
+
+from snakeoil import Part, comment
+from snakeoil.lib import isq
+
+Comment1 = comment("This is a named comment.")
+
+
+class Automobile(Part): ...
+
+
+comment("This is an unnamed comment about an element.", about=Automobile)
+
+Car = Automobile
+comment("This is a comment annotating its alias.", about=Car)
+Torque = isq.TorqueValue

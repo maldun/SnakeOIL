@@ -14,7 +14,7 @@ Does the agreed syntax (constraint as function, state machine as class with deco
 | FR-3, FR-4, FR-5 | Parts, requirement with formal part and prose, states with guards | partly: present in the pair |
 
 ## What was built
-`thermostat.pyio` (parts, one requirement, one state machine with three states) and `thermostat.sysml` (hand-written expected output). Original design by the owner's route B decision; not derived from any OMG model. No tooling ran besides `ast.parse`.
+`thermostat.pyoil` (parts, one requirement, one state machine with three states) and `thermostat.sysml` (hand-written expected output). Original design by the owner's route B decision; not derived from any OMG model. No tooling ran besides `ast.parse`.
 
 ## Findings
 - The agreed conventions fit a second model without change.
@@ -39,7 +39,7 @@ None measured.
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Thermostat pair | `thermostat.pyio`, `thermostat.sysml` | adapt | proposed as the shipped original example; re-derived through Plan |
+| Thermostat pair | `thermostat.pyoil`, `thermostat.sysml` | adapt | proposed as the shipped original example; re-derived through Plan |
 
 Decided by: Stefan Reiterer, 2026-11-16.
 

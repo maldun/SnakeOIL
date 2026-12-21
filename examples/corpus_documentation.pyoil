@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Documentation: an original example model of SnakeOIL (the forms of OMG training lesson 01, Documentation Example)."""
+
+from snakeoil import Part, doc
+from snakeoil.lib import isq
+
+
+class Automobile(Part):
+    """This is the documentation of Automobile."""
+
+
+Car = Automobile
+doc("This is the documentation of the alias.", about=Car)
+Torque = isq.TorqueValue

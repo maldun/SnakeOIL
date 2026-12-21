@@ -1,0 +1,10 @@
+### TR-A45-001 – A-45 the licence checks can fail
+- Applies to: TC-REP-005
+- Requirement: REQ-REP-005
+- Group: Known answers
+- Kind: unit
+- Text: The check shall write out the identifier line, the first line of the licence text and the licence name of the project in the check itself, not read them from the files it checks, and it shall be shown to report a file without the line and a file with another identifier.
+- Rationale: A scan that takes its expectation from the files, or one that never reports, passes whatever the files say.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

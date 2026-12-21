@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MPL-2.0
+"""The Snake game, structure and states: an original example model of SnakeOIL.
+
+It uses every state machine construct of the language: a machine with a subject, an
+initial state, entry and exit actions, and transitions with a guard on the subject.
+"""
+
+from snakeoil import (
+    Part,
+    State,
+    StateMachine,
+    attribute,
+    on_entry,
+    on_exit,
+    transition,
+)
+
+
+class SnakeGame(Part):
+    """The game: knows the last key pressed and whether the snake has hit something."""
+
+    key_in: attribute[str]
+    wall_hit: attribute[bool]
+    self_hit: attribute[bool]
+
+
+class GameFlow(StateMachine):
+    """Idle until space is pressed, running until the snake hits a wall or itself."""
+
+    subject = SnakeGame
+
+    class Idle(State):
+        initial = True
+
+    class Running(State):
+        @on_entry
+        @staticmethod
+        def reset_score(g: SnakeGame) -> None: ...
+
+        @on_exit
+        @staticmethod
+        def save_highscore(g: SnakeGame) -> None: ...
+
+    class Over(State): ...
+
+    @transition(Idle, Running)
+    @staticmethod
+    def begin(g: SnakeGame) -> bool:
+        return g.key_in == "space"
+
+    @transition(Running, Over)
+    @staticmethod
+    def crash(g: SnakeGame) -> bool:
+        return g.wall_hit or g.self_hit

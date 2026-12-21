@@ -1,0 +1,39 @@
+ prototype_tests:
+    hardware: {HW-owner: "Linux 6.18, Python 3.12, podman 5.7.1 rootless"}
+    tests:
+      PRT-09:
+        covers: [REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021,
+  REQ-SYN-022, REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020,
+  REQ-WRT-007, REQ-SWR-022, REQ-SWR-023, REQ-SWR-024, REQ-SWR-025, REQ-SWR-026,
+  REQ-SWR-027, REQ-SWR-028, REQ-REF-004]
+        what: "the real pilot accepts the SysML target form of the whole Flashlight 
+  example with the action as definition plus usage (action def with nested actions, 
+  untyped parameter, succession flows, action usage, performs with bindings, perform 
+  in an interface)"
+        command: ".venv/bin/python -m snakeoil.refcheck check 
+  specs/snakeoil/prototype/runs/prt-09-flashlight-def-usage.sysml"
+      PRT-12:
+        covers: [REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-WRT-008, REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033, REQ-REF-006]
+        what: "the real pilot accepts the SysML target form of the Snake state machine with a ref to the subject and guards on its features (A-16); a state definition nested in the part is rejected (spike 2026-11-28, run accepted 2026-11-28)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml"
+      PRT-13:
+        covers: [REQ-SYN-023, REQ-SYN-024, REQ-STR-021, REQ-STR-022, REQ-WRT-009, REQ-REF-007]
+        what: "the real pilot accepts the SysML target form of OMG training 02 (attribute definition with members, attribute typed by it, ref part) as slice 7 will write it (spike 2026-11-29, accepted)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-13-part-defs.sysml"
+      PRT-14:
+        covers: [REQ-SYN-025, REQ-SYN-026, REQ-STR-023, REQ-STR-024, REQ-WRT-009, REQ-REF-007]
+        what: "the real pilot accepts the target form of OMG training 03 (abstract part def, specialization with :> and two general types)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-14-generalization.sysml"
+      PRT-15:
+        covers: [REQ-SYN-027, REQ-SYN-028, REQ-STR-025, REQ-STR-026, REQ-WRT-009, REQ-REF-007]
+        what: "the real pilot accepts the target form of OMG training 04 (multiplicity [*] and [4], subsets)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-15-subsetting.sysml"
+      PRT-16:
+        covers: [REQ-SYN-029, REQ-SYN-027, REQ-STR-027, REQ-STR-025, REQ-WRT-009, REQ-REF-007]
+        what: "the real pilot accepts the target form of OMG training 05 (redefines, range [4..6], the anonymous redefinition written with a name: deviation OC-1)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-16-redefinition.sysml"
+      PRT-17:
+        covers: [REQ-SYN-029, REQ-STR-027, REQ-WRT-009]
+        what: "the real pilot accepts a redefinition with the same name as the redefined member (`part cyl : Cylinder[4] redefines cyl;`), the form of the Python member `cyl = redefines(Engine.cyl)`"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-17-redefinition-same-name.sysml"
+    waivers: {}

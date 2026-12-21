@@ -80,3 +80,25 @@ def test_smoke_chk_002_real_pilot_rejects_broken_file(tmp_path: Path) -> None:
     # And a message with line and column names the undefined type
     assert "Undefined" in out.getvalue()
     assert "line 2" in out.getvalue()
+
+
+@pytest.mark.req("REQ-CHK-001")
+def test_smoke_chk_003_file_directly_in_tmp_is_checked() -> None:
+    """SMOKE-CHK-003: a file directly in /tmp is checked, not refused.
+
+    Example: podman refuses SELinux relabeling of /tmp itself, so the file
+    is copied to a fresh temporary folder first (amendment A-02).
+    """
+    # Given a file with an undefined type directly in /tmp
+    broken = Path("/tmp") / "snakeoil_smoke_broken.sysml"
+    broken.write_text("package B { part p : Missing; }\n")
+    out = io.StringIO()
+    try:
+        # When check is run on it
+        code = main(["check", str(broken)], root=ROOT, stdout=out)
+    finally:
+        broken.unlink(missing_ok=True)
+
+    # Then the verdict is REJECTED with exit code 1, not a pilot failure
+    assert "REJECTED" in out.getvalue()
+    assert code == 1

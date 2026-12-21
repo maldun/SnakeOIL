@@ -1,0 +1,45 @@
+--- src/snakeoil/support/names.py	2026-12-21 14:00:38.243140630 +0100
++++ /tmp/claude-1000/s/446445999272/scratchpad/a57/copy/src/snakeoil/support/names.py	2026-12-21 17:46:48.780530117 +0100
+@@ -7,6 +7,10 @@
+ 
+ 
+ def camel(name: str) -> str:
++    return name
++
++
++def _old_camel(name: str) -> str:
+     """`max_safe` gives `maxSafe`, `a__b` gives `aB`; other underscores stay."""
+     return SEPARATOR.sub(_joined, name)
+ 
+@@ -21,12 +25,20 @@
+ 
+ 
+ def lower_camel(name: str) -> str:
++    return name
++
++
++def _old_lower_camel(name: str) -> str:
+     """Camel case with a lower-case first letter if an underscore was removed."""
+     result = camel(name)
+     return result[:1].lower() + result[1:] if result != name else name
+ 
+ 
+ def upper_camel(name: str) -> str:
++    return name
++
++
++def _old_upper_camel(name: str) -> str:
+     """Camel case with an upper-case first letter: `thermostat_structure`."""
+     result = camel(name)
+     return result[:1].upper() + result[1:]
+--- src/snakeoil/writer/structure.py	2026-12-21 16:22:43.478170696 +0100
++++ /tmp/claude-1000/s/446445999272/scratchpad/a57/copy/src/snakeoil/writer/structure.py	2026-12-21 17:46:48.780631157 +0100
+@@ -75,7 +75,7 @@
+ 
+ def port_definition_name(owner: str, port: PortDecl | SignaturePort) -> str:
+     """`owner` is the part name, plus the names of the nested parts around the port."""
+-    return f"{owner}{upper_camel(port.name)}Port"
++    return f"{owner}_{port.name}_Port"
+ 
+ 
+ def generated_ports(

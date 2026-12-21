@@ -5,9 +5,9 @@
 - Statement: A programmer can write a model in the Python-like language and get SysML v2 text that the reference tooling accepts, shown on one official OMG example and on the Snake game model.
 - Exit criterion: VAL-001 (Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample)), VAL-002 (Snake model), both referring to OC-1 to OC-6 (proposed; five more = training lessons 01-10 chosen in step 1b and the Requirements examples).
 - Supervision: supervised
-- Accepted by: –
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp
-- Subgoals: G-MVP.CORE, G-MVP.SNAKE
+- Subgoals: G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS
 - Status: Agreed
 
 ## Outcome criteria
@@ -32,6 +32,7 @@
 | CORE (OMG example) and SNAKE (own model) | split | Owner's decision: different risk (syntax mapping vs behavior) | 2026-11-16 |
 | 13 top-level items in scope | keep as two subgoals | Each subgoal stays below about 8 items | 2026-11-16 |
 | Order: SNAKE after CORE's first slice | decided | SNAKE uses a stand-in translator core until CORE merges its first slice | 2026-11-16 |
+| Corpus slice: seven OMG examples at once | split: CORE keeps Flashlight; the six further examples (training lessons 01 to 05, RequirementDerivationExample) become G-MVP.CORPUS | Owner decision 2026-11-19: start with one example; the integration of the others is its own subgoal (they need many more language constructs: specialization, subsetting, redefinition, packages, derivation) | 2026-11-19 |
 
 ## Scope
 | Item | In/Out | Reason |
@@ -45,7 +46,7 @@
 | FR-7 | out | G-CHECK |
 | FR-8 | out | G-REVERSE, owner: later |
 | FR-9 | out | G-SNAKE (agent implements); here only the model |
-| FR-10 | partly | Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample); all others later |
+| FR-10 | partly | Flashlight (G-MVP.CORE) plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample, G-MVP.CORPUS); all others later |
 | FR-11 | partly | Snake model only; compiler and sketch app later |
 | FR-12 | out | Needs agent-built products |
 | FR-13 | in | |
@@ -78,21 +79,109 @@
 | REQ-SYN-009 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
 | REQ-SYN-010 | CORE, SNAKE | as above |
 | REQ-SYN-011 | CORE, SNAKE | Owner decision 2026-11-16: the whole syntax mapping is frozen; changed only by joint amendment |
+| REQ-CHK-001 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-002 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-003 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-004 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-005 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-006 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-007 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-008 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-009 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-010 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-CHK-011 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-001 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-002 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-003 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-REF-004 | CORE, CORPUS | Owner decision 2026-11-19: the reference check and the corpus run are used by both; changed only by joint amendment |
+| REQ-SYN-030 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-031 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-032 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-033 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-034 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-035 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-036 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-037 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-038 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-039 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-040 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-041 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SYN-042 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-010 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-011 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-012 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-013 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-014 | CORE, SNAKE | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-015 | CORE, CORPUS | A-48: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-REF-016 | CORE, CORPUS | A-48: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-CHK-012 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-CHK-013 | CORE, CORPUS | A-52: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-CHK-014 | CORE, CORPUS | A-52: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-CHK-015 | CORE, CORPUS | A-62: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-CHK-017 | CORE, CORPUS | A-62: shared by two subgoals (GL5); changed only by joint amendment |
+| IF-005 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-071 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-072 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-073 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-074 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-075 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-076 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-077 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-078 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-079 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-080 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-081 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-082 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-083 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-084 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-085 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-086 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-087 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-088 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-089 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-090 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-091 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-092 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-093 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-094 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-095 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-096 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-097 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-098 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-099 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-100 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-101 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-102 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-103 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-104 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-105 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-106 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-107 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SRD-126 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-LIB-030 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-LIB-031 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-LIB-032 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-LIB-034 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-RDR-015 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-RDR-016 | CORE, CORPUS | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SWR-035 | CORE, SNAKE | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
+| REQ-SWR-036 | CORE, SNAKE | Owner decision 2026-12-20: shared by two subgoals (GL5); changed only by joint amendment |
 
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-MVP.CORE | Stefan Reiterer | 2026-11-16 |
-| G-MVP.SNAKE | Stefan Reiterer | 2026-11-16 |
+| G-MVP.CORE | Mal'Dun Finsterschreck | 2026-11-16 |
+| G-MVP.SNAKE | Mal'Dun Finsterschreck | 2026-11-16 |
+| G-MVP.CORPUS | Mal'Dun Finsterschreck | 2026-12-20 |
 
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | top-level-spec.md approved 2026-11-16 |
-| Plan | in progress | |
-| Implement | open | |
-| Verify | open | |
-| Commit | open | |
+| Plan | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (slices 1 to 9, amendments A-01 to A-50); the Snake example came with A-33; the three subgoals were worked in one line, `goal/mvp` (A-50) |
+| Implement | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (T-01 to T-51 and the amendments); the six further examples and the Snake model translate (A-50) |
+| Verify | done | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
+| Commit | in progress | nothing is merged into main yet; `merge-request-g-mvp.md` and `release-notes-v0.1.0.md` are drafted; `Accepted by` of the four goals is signed by maldun at the merge (A-50) |
 | Deploy | open | |
 | Validate | open | |
 

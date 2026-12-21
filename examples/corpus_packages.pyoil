@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Packages: an original example model of SnakeOIL (the forms of OMG training lesson 01, Package Example)."""
+
+from snakeoil import Part, private, public_import
+from snakeoil.lib import isq
+from snakeoil.lib.isq import TorqueValue
+
+public_import(TorqueValue)
+
+
+@private
+class Automobile(Part): ...
+
+
+Car = Automobile
+Torque = isq.TorqueValue

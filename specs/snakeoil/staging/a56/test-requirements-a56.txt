@@ -1,0 +1,10 @@
+### TR-A56-001 – A-56 the code standard check has its expectations from the standard and can fail
+- Applies to: TC-REP-007
+- Requirement: REQ-REP-007
+- Group: Known answers
+- Kind: unit
+- Text: The gates, the limit 8 and the rules shall come from the standard of the workflow (`CLAUDE.md`, `language-standards.md`), not from a run of the tools; the check shall be shown to fail on a ladder whose complexity limit is raised, on a ladder without the step `ty`, and on a file of `src` or `tools` with `type: ignore`.
+- Rationale: A check that reads its expectations from the file it guards passes whatever the file says.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

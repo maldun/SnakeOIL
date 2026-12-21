@@ -10,7 +10,7 @@ def make_fake_tool(folder: Path, name: str, exit_code: int) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     tool = folder / name
     calls = folder / f"{name}.calls"
-    tool.write_text(f'#!/usr/bin/env bash\necho "$@" >> "{calls}"\nexit {exit_code}\n')
+    tool.write_text(f'#!/bin/sh\necho "$@" >> "{calls}"\nexit {exit_code}\n')
     tool.chmod(tool.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     return tool
 

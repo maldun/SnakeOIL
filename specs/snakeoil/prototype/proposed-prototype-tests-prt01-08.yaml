@@ -1,0 +1,60 @@
+# PROPOSED reconstruction of PRT-01..08 for specs/snakeoil/prototype-tests.yaml (protected; maldun decides and pastes).
+# The original declaration was never installed and its staging copy is lost. Sources: the run log prototype/runs/2026-11-19-prototype-tests.md,
+# the plan amendment of 2026-11-19 (100 of 108 covered, 8 waivers proposed) and the requirement list of today. Covers are by topic, not the original.
+# Check: req_prototype_tests.py reports only the 8 waived items as uncovered. PRT-07 and PRT-06 commands are weak (see notes) - decide.
+prototype_tests:
+  hardware: {HW-owner: "Linux 6.18, Python 3.12, podman 5.7.1 rootless"}
+  tests:
+    PRT-01:
+      covers: [REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005, REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-011, REQ-REF-001, REQ-REF-002, ASM-002, ASM-003]
+      what: "the real pilot runs in the container: the OMG Flashlight example is ACCEPTED, a broken file is REJECTED with place and message, and the pinned release is fetched"
+      command: ".venv/bin/python -m snakeoil.refcheck fetch && .venv/bin/python -m snakeoil.refcheck check \"third_party/omg-examples/2026-09.1/sysml/src/examples/Flashlight Example/Flashlight Example.sysml\""
+    PRT-02:
+      covers: [REQ-TRN-001, REQ-TRN-002, REQ-REP-001, REQ-REP-003, REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-STR-001, REQ-STR-002, REQ-STR-003, REQ-STR-004, REQ-STR-005, REQ-STR-006, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005, REQ-REF-005, REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SWR-001, REQ-SWR-002, REQ-SWR-003, REQ-SWR-004, REQ-SWR-005, REQ-SWR-006, REQ-SWR-007, REQ-SWR-008, REQ-SWR-009, REQ-SWR-010, REQ-SWR-011, REQ-SWR-012, REQ-SWR-013, REQ-SWR-014, REQ-SWR-015, REQ-RQW-001, REQ-RQW-002, REQ-RQW-003, REQ-RQW-004, REQ-RQW-005, REQ-RQW-006, REQ-RQW-007, REQ-RQW-008, REQ-RQW-009, REQ-RQW-010, REQ-RQW-011, REQ-RQW-012, REQ-RQW-013, REQ-RQW-014, REQ-RQW-015, REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006, REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013, REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029, REQ-SYN-003, REQ-SYN-004, REQ-SYN-005, REQ-SYN-007, REQ-SYN-008, REQ-SYN-009, REQ-SYN-010, REQ-SYN-011]
+      what: "translate of examples/thermostat.pyoil gives the same text twice and the real pilot accepts it"
+      command: "PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat.pyoil -o /tmp/prt02.sysml && .venv/bin/python -m snakeoil.refcheck check /tmp/prt02.sysml"
+    PRT-03:
+      covers: [REQ-ENV-001, REQ-ENV-002, REQ-ENV-005, REQ-ENV-006, REQ-ENV-007, REQ-REP-004]
+      what: "the test, style and type commands run in the development environment"
+      command: "./dev test && ./dev lint && ./dev types"
+    PRT-04:
+      covers: [REQ-RDR-001, REQ-SYN-001, REQ-SYN-002]
+      what: "the reader never executes model code (marker-file tests of the reader acceptance suite)"
+      command: ".venv/bin/python -m pytest -q tests/acceptance/reader tests/unit"
+    PRT-05:
+      covers: [REQ-SYN-006, REQ-REF-006, REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006]
+      what: "the pilot accepts the SysML target form of the Snake state machine (output form only)"
+      command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/rounds/01/snake_expected.sysml"
+    PRT-06:
+      covers: [REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010, REQ-TRN-002, REQ-TRN-003, REQ-DIA-001, REQ-DIA-002, REQ-DIA-003, REQ-DIA-004, REQ-DIA-005, REQ-DIA-006, REQ-DIA-007, IF-004]
+      what: "a model with an unsupported construct and an undefined type gives both messages with file, line, column and name in one run, exit code 1, no output file"
+      command: "manual: translate a model with an unsupported construct (line 4) and an undefined type (line 5); see prototype/runs/2026-11-19-prototype-tests.md"
+    PRT-07:
+      covers: [REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015, REQ-WRT-006, REQ-REF-004, REQ-RDR-011, REQ-SYN-012, REQ-SYN-013, REQ-SYN-014, REQ-SYN-015, REQ-SYN-016, REQ-SWR-016, REQ-SWR-017, REQ-SWR-018, REQ-SWR-019, REQ-SWR-020, REQ-SWR-021, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028]
+      what: "the pilot accepts the SysML target form of the Flashlight structure half (attribute and port definitions, conjugated ports, nested parts, interface)"
+      command: ".venv/bin/python -m snakeoil.refcheck check tests/helpers/golden/lamp_structure.sysml"
+    PRT-08:
+      covers: [REQ-LIB-001, REQ-LIB-002, REQ-LIB-003, REQ-LIB-004, REQ-LIB-005, REQ-LIB-006, REQ-LIB-007, REQ-LIB-008, REQ-LIB-009, REQ-LIB-010, REQ-LIB-011, REQ-LIB-012, REQ-LIB-013, REQ-LIB-014, REQ-LIB-015, REQ-LIB-016, REQ-LIB-017, REQ-SYN-003]
+      what: "the Python forms of the structure half pass strict mypy and ruff"
+      command: "cp examples/lamp_structure.pyoil $TMP/lamp_structure.py && .venv/bin/mypy --strict $TMP/lamp_structure.py && .venv/bin/ruff check --config pyproject.toml $TMP/lamp_structure.py"
+    PRT-10:
+      covers: [REQ-LIB-018, REQ-LIB-019, REQ-LIB-020, REQ-LIB-021, REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022]
+      what: "the Python forms of the actions (Action, Param, bare In/Out, flow, perform with port bindings, connect(perform=)) pass strict mypy and ruff; spike of T-24 (mypy accepts, ruff needs noqa F821 on bindings, D-8)"
+      command: "cp examples/lamp_actions.pyoil $TMP/lamp_actions.py && .venv/bin/mypy --strict $TMP/lamp_actions.py && .venv/bin/ruff check --config pyproject.toml $TMP/lamp_actions.py"
+    PRT-11:
+      covers: [REQ-RDR-012, REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035, REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041, REQ-SWR-029]
+      what: "the reader and writer turn the action look-alike into the golden SysML text with no problem"
+      command: "PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_actions.pyoil | cmp - tests/helpers/golden/lamp_actions.sysml"
+    PRT-12:
+      covers: [REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006, REQ-WRT-008, REQ-SWR-030, REQ-SWR-031, REQ-SWR-032, REQ-SWR-033, REQ-REF-006]
+      what: "the real pilot accepts the SysML target form of the Snake state machine with a ref to the subject and guards on its features (A-16); a state definition nested in the part is rejected (spike 2026-11-28, run accepted 2026-11-28)"
+      command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml"
+  waivers:  # proposed by the agent in the amendment of 2026-11-19; decided_by must be filled in by a person
+    ASM-001: {reason: "precedent: read on 2026-11-16 from the owner's machine; validation re-checks it", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-CHK-009: {reason: "no prototype: the corpus run waits for the corpus goal (G-MVP.CORPUS)", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-CHK-010: {reason: "no prototype: the corpus run waits for the corpus goal (G-MVP.CORPUS)", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-REF-003: {reason: "no prototype: the corpus run waits for the corpus goal (G-MVP.CORPUS)", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-ENV-003: {reason: "trivial: a bind mount of the project folder, exercised by every container run", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-ENV-004: {reason: "trivial: the venv recipe is exercised by ./dev venv", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-ENV-008: {reason: "trivial: message when no container engine is found, covered by the acceptance test", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}
+    REQ-REP-002: {reason: "precedent: the pilot is cached and the translator needs no network; SMOKE checks run offline after the first fetch", decided_by: "TO BE CONFIRMED (maldun)", decided: TO-BE-CONFIRMED}

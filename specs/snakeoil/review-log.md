@@ -111,3 +111,485 @@
 | TR-CHK-002 | test requirement | 43dbbc0c25cf | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
 | TR-CHK-003 | test requirement | 1d4c7c0dad28 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
 | TR-CHK-004 | test requirement | 1d947e2b2b97 | Stefan Reiterer | 2026-11-16 | approved | slice 1 checks N-5, 2026-11-16 |
+| SMOKE-CHK-003 | check | ec7d414c5c36 | Stefan Reiterer | 2026-11-16 | approved | amendment A-02 approved 2026-11-16 |
+| TR-GEN-002 | test requirement | 4e8027c4ea37 | Stefan Reiterer | 2026-11-16 | approved | A-02: SMOKE-CHK-003 added to Applies to |
+| REQ-LIB-001 | requirement | 3d481ce3f229 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-002 | requirement | e889a3b1d1cb | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-003 | requirement | a7a73f56ad92 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-004 | requirement | 36e69c9dbc44 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-005 | requirement | a09eb81f6535 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-006 | requirement | 7d27e63d2a6c | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-007 | requirement | cdf814eb4ca9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-LIB-008 | requirement | 88235b5a10a8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-001 | requirement | 9befad780695 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-002 | requirement | ec1260b30936 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-003 | requirement | 298097c4663e | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-004 | requirement | 5c40afa663c6 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-005 | requirement | ab24e5e9bff9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-006 | requirement | f6e81eb80036 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-DIA-007 | requirement | 11a51911d114 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-001 | requirement | ebb8da34c095 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-002 | requirement | c8ba332eb590 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-TRN-003 | requirement | f8d2d9e432ff | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-001 | requirement | a62679e5b188 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-002 | requirement | de4b09476983 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-003 | requirement | 4a45d6abda2e | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-004 | requirement | 8033600005c7 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-005 | requirement | eac6326fa7df | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-RDR-006 | requirement | 43da51b99c4d | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-001 | requirement | 593afe0196b9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-002 | requirement | 6128bc0a3891 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-WRT-003 | requirement | 835cf3679c44 | Stefan Reiterer | 2026-11-16 | approved | slice 2 batch 1, 2026-11-16; DIA-007 provisional (VAL-003) |
+| REQ-SRD-001 | requirement | 83f410d9cbf1 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-002 | requirement | cf36d00dd186 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-003 | requirement | 0cda23e21206 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-004 | requirement | 01154cb48e72 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-005 | requirement | 7596f6162f64 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-006 | requirement | 61eea05f0939 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-007 | requirement | 91d8ab7eb6b7 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-008 | requirement | 15588642bb53 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-009 | requirement | 134b9d818678 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-010 | requirement | 6cd0a62b0042 | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-011 | requirement | 371ac3b3646c | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SRD-012 | requirement | 2674dcbb5c9d | Stefan Reiterer | 2026-11-16 | approved | slice 2 reader batch, 2026-11-16; SRD-003 literals only; SRD-012 allows pass |
+| REQ-SWR-001 | requirement | dd2935ae2ad6 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-002 | requirement | e077f3f5d24f | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-003 | requirement | 49703adf7992 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-004 | requirement | 33ea3a422082 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-005 | requirement | f6f399b539d2 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-006 | requirement | e360cc86728b | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-007 | requirement | d85879540a35 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-008 | requirement | 11392f6684c0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-009 | requirement | af42859a195b | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-010 | requirement | 7e75b3981800 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-011 | requirement | cded783ba568 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| REQ-SWR-012 | requirement | a892d169afc8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 writer batch, 2026-11-16; SWR-006 literal rules |
+| IF-002 | requirement | a4c9eb71da3c | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| IF-004 | requirement | 5b94f2b442d0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-IFC-002 | check | dfd7d982acaf | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-IFC-004 | check | 39287ac9d60c | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-001 | check | 5e5e426a53e0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-002 | check | 16e460bcaf34 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-003 | check | 0a4914640ee8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-004 | check | d073854b6955 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-005 | check | 68f0654d71f0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-006 | check | 5a413977e7ef | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-007 | check | 6bafd584a7a5 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-LIB-008 | check | 27ef796321fe | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-001 | check | ee4255548295 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-002 | check | e02c20208ee8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-003 | check | 2b91920feb04 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-004 | check | 16b8e6e7202f | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-005 | check | a73d8be2604e | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-006 | check | f61f93445089 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-DIA-007 | check | 13470b630b75 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-001 | check | efbe9723f6f2 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-002 | check | 431c8cab8aad | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-003 | check | e372df012128 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-004 | check | 011cdfeee62b | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-005 | check | 22ae623cb6ce | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-RDR-006 | check | dd5ab066ac37 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-001 | check | 765cfdf952da | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-001 | check | 1e48511e2b34 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-002 | check | 42d2c5b087ed | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-002 | check | c285b5850df8 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-003 | check | ba6b1bd9dc3f | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-003 | check | 8f8ca74f94b1 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-004 | check | 089f9a13e4f0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-004 | check | 21aa35f60ac6 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-005 | check | 6f28563c94ad | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-005 | check | 2c42bd65374a | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-006 | check | 4ae2846e1592 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-006 | check | 11150b3940eb | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-007 | check | 691e6f739e26 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-007 | check | 4510062d1909 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-008 | check | 63f9c30861de | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-008 | check | be4a035953c1 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-009 | check | 69202105446e | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-009 | check | f42ce5d9e858 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-010 | check | eae03f3a1b70 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-010 | check | 8a406694ec8a | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-011 | check | aa31376e4c10 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-011 | check | 2c0ed1e288b3 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SRD-012 | check | 9dedd20eb9d9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-SWR-012 | check | f7f89782ad84 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-WRT-001 | check | 616665a69b34 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-WRT-002 | check | f380aa1ea7fb | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-WRT-003 | check | 63818c5431e0 | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-TRN-001 | check | f4c8d21752bd | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-TRN-002 | check | 3e8c2060d71f | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TC-TRN-003 | check | 247f8b7a41bd | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| SMOKE-TRN-001 | check | 69b5c06b773c | Stefan Reiterer | 2026-11-16 | approved | slice 2 scenarios and interfaces, 2026-11-16; interfaces not frozen |
+| TR-SL2-001 | test requirement | f94591567dc9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-002 | test requirement | d37701eec50c | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-003 | test requirement | b0cdb4992972 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-004 | test requirement | 0558906679d9 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-005 | test requirement | e8e6979082cf | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-006 | test requirement | f271a9fd2c98 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-007 | test requirement | c21f27d300dd | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| TR-SL2-008 | test requirement | 24b77bf63c14 | Stefan Reiterer | 2026-11-16 | approved | slice 2 test requirements, 2026-11-16 |
+| REQ-SWR-013 | requirement | bf3cbcd15136 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SWR-014 | requirement | 126ef2ce6a96 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SWR-015 | requirement | eeb6029b986c | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SRD-013 | requirement | f4384b7c124b | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| REQ-SRD-009 | requirement | 1e3c0ef5dce5 | Stefan Reiterer | 2026-11-16 | approved | A-03 names (F-5, F-6); SRD-009 column 14 (F-12), 2026-11-16 |
+| TC-SWR-013 | check | 45274be08f0f | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TC-SWR-014 | check | ecaf595e8302 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TC-SWR-015 | check | fd6624ac967b | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TC-SWR-016 | check | 335b76491bb0 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TC-SRD-013 | check | f36939381266 | Stefan Reiterer | 2026-11-16 | approved | A-03 checks, TC-SWR-013 split into 013 and 016; 2026-11-16 |
+| TR-SL2-009 | test requirement | f3b169389878 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |
+| TR-SL2-010 | test requirement | 0f1e0df3ed08 | Stefan Reiterer | 2026-11-16 | approved | A-03 test requirements, 2026-11-16 |
+| REQ-LIB-009 | requirement | 4032edb1a06d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-010 | requirement | 7beed20c138d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-011 | requirement | 4364a6efae14 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-LIB-012 | requirement | f554267230f5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-007 | requirement | 131b2dc939f4 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-008 | requirement | 1577ea0087c2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RDR-009 | requirement | 166d40c76901 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| IF-006 | requirement | 69b64aa60db5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-WRT-004 | requirement | 8735855fc67c | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-WRT-005 | requirement | 96406224cdfa | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-001 | requirement | 66b2c9dbf163 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-002 | requirement | e7e6dc21c5cc | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-003 | requirement | a0384ba28c93 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-004 | requirement | 1df3289a3ae3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-005 | requirement | db1a386035d1 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-006 | requirement | 2252761ec129 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-007 | requirement | 36b05f7589fb | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-008 | requirement | b88acd26c560 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-009 | requirement | b974edb0c232 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-010 | requirement | e71917a0d9b2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-011 | requirement | 3d0965514c06 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-012 | requirement | ec2773d6e0fa | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-013 | requirement | 252358b1b9e5 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-014 | requirement | def5ed9819a3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-015 | requirement | 04028d8160df | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQR-016 | requirement | 6d23b52bdb87 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-001 | requirement | af6fdf4b231f | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-002 | requirement | e9ad99a6e798 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-003 | requirement | ed63e0e0ba1b | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-004 | requirement | 1cfa405101d3 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-005 | requirement | dec8edb02341 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-006 | requirement | 74a346499f2d | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-007 | requirement | caa621aad201 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-008 | requirement | 66f3a17674ca | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-009 | requirement | fb2100335c18 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-010 | requirement | 0ae2d4d8ba50 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-011 | requirement | 9143474b5ab2 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-012 | requirement | 444c666ebc4e | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| REQ-RQW-013 | requirement | 7e0e2d8604e4 | Stefan Reiterer | 2026-11-16 | approved | slice 3 requirements, 2026-11-16; RQR-004 docstring, RQR-007 chain, RQW-009/010 minimal parentheses; IF-006 not frozen |
+| TC-IFC-006 | check | db9033210632 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-001 | check | af47b0505d1c | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-002 | check | e61e9faede41 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-003 | check | d7283fd86e8b | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-004 | check | 5f462bfa37f9 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-005 | check | 983932faf7de | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-006 | check | 7def301e3432 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-007 | check | 49f4fa31852f | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-008 | check | c7c82f16d772 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-009 | check | 894e66097301 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-010 | check | c5c7b6792765 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-011 | check | 45656ded49e1 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-012 | check | a056c992e321 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-013 | check | 0d9015e46264 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-014 | check | 326ea0f8dbbc | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-015 | check | c2a37c48677b | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQR-016 | check | 10ed07ce5bdd | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RDR-007 | check | dd09ebc13c34 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RDR-008 | check | df8f1c289e25 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RDR-009 | check | e8de8f32c8ed | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQT-001 | check | 7eb6f8947cb0 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQT-002 | check | 349f7add95a2 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQT-003 | check | d8a2201ea767 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQT-004 | check | 3fd403c4270b | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQT-005 | check | 1defe1cbcbd5 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-SYN-004 | check | 03b32aa3586e | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-SYN-005 | check | 6146d2269dcf | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-SYN-008 | check | 9e46c6113113 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-SYN-011 | check | a7beb9e2314b | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-LIB-009 | check | 072f2e0a49ba | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-LIB-010 | check | 36b6f9b88911 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-LIB-011 | check | c9bcff615aff | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-LIB-012 | check | 7aa1d582d930 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-WRT-004 | check | 5e8ac5178ac2 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-WRT-005 | check | a6d1b80ca3d9 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-001 | check | 61a1841d4175 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-002 | check | e5d3daff1911 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-003 | check | fd732847e404 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-004 | check | 41bf95624d8c | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-005 | check | 9405f187dd64 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-006 | check | 12b559e2f956 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-007 | check | f756c9c2172d | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-008 | check | 22361ddf712c | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-009 | check | 891c34e37946 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-010 | check | 3f7df1157463 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-011 | check | 6806af9de8aa | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-012 | check | 8de42e81c8d0 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TC-RQW-013 | check | 0aa0a25a7996 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| SMOKE-RQT-001 | check | 5c611b326410 | Stefan Reiterer | 2026-11-17 | approved | slice 3 checks, 2026-11-17 |
+| TR-SL3-001 | test requirement | 7482d5be90ba | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-002 | test requirement | b5008588b37b | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-003 | test requirement | 52b37a429d1f | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-004 | test requirement | 0049de81ddb8 | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-005 | test requirement | 568d5b8dea7e | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-006 | test requirement | 2072a7a4970b | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| TR-SL3-007 | test requirement | 98e639847e79 | Stefan Reiterer | 2026-11-17 | approved | slice 3 test requirements, 2026-11-17 |
+| group:Action forms | group | 463f8623638e | maldun | 2026-11-25 | approved | batch 1, 2026-11-25 |
+| REQ-SYN-017 | requirement | 0d23b794484f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-018 | requirement | 919c1b02d237 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-019 | requirement | 2a6687731b54 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-020 | requirement | 5426b7a8444f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-021 | requirement | 46ff95bf628f | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| REQ-SYN-022 | requirement | 9e0bae1ed7f9 | maldun | 2026-11-25 | approved | group verdict group:Action forms: batch 1, 2026-11-25 |
+| group:Action translation | group | 74a5512cbdc7 | maldun | 2026-11-25 | approved | batch 2, 2026-11-25 |
+| REQ-STR-016 | requirement | 03b075150558 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-017 | requirement | db9914e05cc1 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-018 | requirement | 124e64fe6486 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-019 | requirement | 2b284d08e934 | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| REQ-STR-020 | requirement | 939bb1ab628e | maldun | 2026-11-25 | approved | group verdict group:Action translation: batch 2, 2026-11-25 |
+| group:N-1-language-lib:Action vocabulary | group | f266dda3819c | maldun | 2026-11-25 | approved | batch 3, 2026-11-25 |
+| REQ-LIB-018 | requirement | 79f0bd8c0688 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-019 | requirement | c439fa9bcd89 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-020 | requirement | 913993559fa4 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| REQ-LIB-021 | requirement | 4f1431aa4d50 | maldun | 2026-11-25 | approved | group verdict group:N-1-language-lib:Action vocabulary: batch 3, 2026-11-25 |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action reading | group | 5abd995e868c | maldun | 2026-11-25 | approved | batch 4a, 2026-11-25 |
+| REQ-SRD-029 | requirement | fddd20a3bfe8 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-030 | requirement | 5d9076fa79b5 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-031 | requirement | ff737aa903e2 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-032 | requirement | e474c87be618 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-033 | requirement | 747c5f4fb44e | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-034 | requirement | a4533042c17b | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| REQ-SRD-035 | requirement | 1ae6dda833a1 | maldun | 2026-11-25 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, 2026-11-25 |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action problems | group | 1e7821e1b93e | maldun | 2026-11-25 | discuss | batch 4b deep dive |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action reading | group | ac2e7c797e51 | maldun | 2026-11-27 | approved | batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-029 | requirement | 0c288e266b98 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-030 | requirement | 6298fd37dca1 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-031 | requirement | 9ace5767607e | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-032 | requirement | cc4a18d98bbb | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-033 | requirement | 6b899200f0e9 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-034 | requirement | a335599aab5b | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| REQ-SRD-035 | requirement | 8aba926e87a9 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action reading: batch 4a, re-marked 2026-11-27 after batch approval in Emacs (History lines changed) |
+| group:N-2-reader/nodes/N-2.1-structure-reader:Action problems | group | d7215f420ae1 | maldun | 2026-11-27 | approved | batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-036 | requirement | 90e61ddfbda7 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-037 | requirement | 17993b138ce5 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-038 | requirement | 9910cffc69fa | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-039 | requirement | 743ad0091f72 | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-040 | requirement | 524f08a0ec3e | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| REQ-SRD-041 | requirement | 5496a139c29f | maldun | 2026-11-27 | approved | group verdict group:N-2-reader/nodes/N-2.1-structure-reader:Action problems: batch 4b, 2026-11-27, REQ-SRD-041 added, no reader rule for equal names |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Action elements | group | b7d5958e2ca7 | maldun | 2026-11-27 | approved | batch 5a, 2026-11-27 |
+| REQ-SWR-022 | requirement | 8b8b8fd1ac0d | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-023 | requirement | a8a45f5ebd14 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-024 | requirement | e511cc180296 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-025 | requirement | 0b2438121f18 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-026 | requirement | 3ca874ce52b0 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| REQ-SWR-027 | requirement | 7db14ce046a2 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action elements: batch 5a, 2026-11-27 |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems | group | 64d0de23750a | maldun | 2026-11-27 | approved | batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| REQ-SWR-028 | requirement | 76c4ae21c376 | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| REQ-SWR-029 | requirement | 338b9b471f1c | maldun | 2026-11-27 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Action layout and problems: batch 5b, 2026-11-27, wording fixes in REQ-SWR-024 and 029 |
+| TC-LIB-018 | check | 47a9870f2940 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-019 | check | ed7fc4df3119 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-020 | check | 775972735e79 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-LIB-021 | check | 3c1d2ba245d4 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-030 | check | d369f1994cbd | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-031 | check | b92a17dd1a08 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-032 | check | 7af7fad27f8c | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-033 | check | 4ccb34190bc1 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-034 | check | 2b39a9afbbf7 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-035 | check | 4bbe7e4de264 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-036 | check | 56c747d12815 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-037 | check | 72ec4aca7ee8 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-038 | check | 5f2a85b6d207 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-039 | check | f4afe3d46624 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-040 | check | f7c182842e8f | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SRD-041 | check | 7513e5dce996 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-RDR-012 | check | 644b02645774 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-024 | check | 900a181e9db9 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-025 | check | c71d2fac57c9 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-026 | check | 6fbbcd434d94 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-027 | check | 4fad41eaa540 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-028 | check | 0e388854334c | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-029 | check | 26ff84e84162 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-030 | check | e2698adf482b | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-SWR-031 | check | 61be0b5b9f8e | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-WRT-007 | check | c1e6fede75f8 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-TRN-005 | check | 18fae14560e4 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| SMOKE-TRN-003 | check | 5bd7736186e2 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TC-REF-004 | check | c8a92fe8bc45 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-001 | test requirement | 4079d052311e | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-002 | test requirement | 72189db36604 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| TR-SL5-003 | test requirement | b380c1e14846 | maldun | 2026-11-27 | approved | slice 5 scenarios and test requirements, 2026-11-27 |
+| REQ-LIB-022 | requirement | b0e73aeee59d | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-LIB-023 | requirement | bab7892d4fab | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-LIB-024 | requirement | 6d9fd3e36178 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-RDR-013 | requirement | 122c03360be2 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-WRT-008 | requirement | aa8182a77442 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-022 | check | ef57e2b3f589 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-023 | check | 56bab968e69c | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-LIB-024 | check | 8e1a15ca7b92 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-RDR-013 | check | 4fd7c18668ab | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| TC-WRT-008 | check | f1077a0a9105 | maldun | 2026-11-28 | approved | slice 6 review batch 1, 2026-11-28 |
+| REQ-SRD-047 | requirement | d9e7842c4bc1 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-047 | check | a21f6566baa6 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-048 | requirement | 172de6bdc64c | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-048 | check | d7aa20b490cb | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-049 | requirement | 699a58ecbb00 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-049 | check | 87c3d61bae4a | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-050 | requirement | d0df9833f373 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-050 | check | 05b135b56827 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-051 | requirement | b210f7c3a3ea | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-051 | check | 3b14667aa5c5 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-052 | requirement | 80f79353373e | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-052 | check | c0e238be49b9 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-053 | requirement | 76186ca090a4 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-053 | check | 206d6882b224 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-054 | requirement | 9475d2ffc863 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-054 | check | 4d2ef5333379 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-055 | requirement | 978a9e84ec56 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-055 | check | fdcea18f287c | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| REQ-SRD-056 | requirement | a1cc3162cdf1 | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-SRD-056 | check | d210090b938e | maldun | 2026-11-28 | approved | slice 6 review batch 2, 2026-11-28 |
+| TC-TRN-006 | check | 1d9f74ce2fcd | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| SMOKE-TRN-004 | check | 5f358977767f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-030 | requirement | 6756e2cd3f8f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-031 | requirement | 6933014b867c | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-032 | requirement | 214a8348531b | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-033 | requirement | 467d01b9cb6f | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-034 | requirement | ed194f7e03ec | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-SWR-035 | requirement | 17cfb1df2272 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-034 | check | b5ab4a5d51b9 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-035 | check | e1e7661f76e2 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-036 | check | f54080f6bb38 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-037 | check | 991a5f474d84 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-038 | check | 5e739904c772 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| TC-SWR-039 | check | 0b66a70d2a22 | maldun | 2026-11-28 | approved | slice 6 review batch 3, 2026-11-28 |
+| REQ-BEH-006 | requirement | 54750300f707 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-TRN-006 | check | 5e9917c79397 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-001 | check | 3e1ace01f26c | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-002 | check | 5c7554c676b5 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-003 | check | e15f0319a63d | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-004 | check | cb4c02706e57 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-005 | check | f65d6e340c8a | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-BEH-006 | check | 2f34902378ff | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-REF-006 | check | bdfbc95f060d | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-004 | test requirement | fcf13db824ee | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-005 | test requirement | 510228d7d4e4 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL5-006 | test requirement | 6e5c4e1a1955 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-001 | test requirement | e4638a5625da | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-002 | test requirement | 73f208c4e13c | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-003 | test requirement | b69cb1b21cc4 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-004 | test requirement | 4bec3c6e3c00 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TR-SL6-005 | test requirement | e25450709482 | maldun | 2026-11-28 | approved | slice 6 review batches 4 and 5, 2026-11-28 |
+| TC-SRD-057 | check | 3b83fe696391 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| TC-SRD-058 | check | f9af5e59907b | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| TC-SWR-040 | check | 28196d28acd6 | maldun | 2026-11-28 | approved | slice 6 review batch 6 (A-17), 2026-11-28 |
+| IF-002 | requirement | b72108b8ea40 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| IF-004 | requirement | b4ef14c906ca | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| IF-006 | requirement | 8c96296eda9c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SWR-029 | requirement | c14511b90fd4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-005 | requirement | 35ea9e66e67d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-002 | requirement | 83ee1a8020ff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-004 | requirement | ce3cdd6d1951 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-REF-010 | requirement | 8b625e47f96f | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RQT-003 | requirement | 8338a2000a0b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RQT-005 | requirement | 6d7b984f32c8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-003 | requirement | b73681ff447d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-005 | requirement | 644b1bab51b3 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-007 | requirement | 735cb920f1c7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-008 | requirement | d07b40f30770 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-009 | requirement | 431a815ae643 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-STR-010 | requirement | a201b71064c4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SYN-005 | requirement | be5329b0ceab | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-SYN-009 | requirement | ea32853153fb | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-001 | requirement | 9fe8413bcd70 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-002 | requirement | 5021c2e971df | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-TRN-003 | requirement | 34a368653f03 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-RDR-010 | requirement | 7ca4afc256f6 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| REQ-WRT-003 | requirement | 8a8dd4e677a9 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 (parents, Whole-node, STR-002 reworded) |
+| TC-SYN-001 | check | 0564e36a7d62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-002 | check | 2af9d55d90fe | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-003 | check | 7ff2d4928965 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-006 | check | 19125ad5f59a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-007 | check | ab068fe56687 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-010 | check | 52afb50b4cd8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-001 | check | 3ec1abe16ac4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-002 | check | e0bd7f94f3b2 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-003 | check | bc0a565fa010 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-004 | check | ec68a7a17047 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-005 | check | b6cff5c7dfb2 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-006 | check | d48115526f0d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-007 | check | 9b29e3352499 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-008 | check | 8e11eff5fedc | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-009 | check | a0981fc303cf | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-STR-010 | check | d49b01f7341d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-001 | check | c18a7182c2de | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-002 | check | 7502b8a3632a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-003 | check | 59ccbdff01d7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-004 | check | 885e8a79205d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-DGN-005 | check | de4bed822e25 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-001 | check | 833d6e29ab52 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-002 | check | 64c10fec5427 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-003 | check | 10d6da074734 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REP-004 | check | 52efec444eb5 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-001 | check | aac398e7522f | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-003 | check | 0e9911b0a5b0 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-005 | check | 6343aa660407 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-007 | check | bd51121af41a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-IFC-008 | check | a4d1ae19a0dd | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-001 | check | 02c3e38cf56b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-002 | check | 1b44b9010342 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-003 | check | 008894c3b12b | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-004 | check | 8e1ee3a0e730 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-005 | check | e9b38693b03a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-006 | check | 92b55bb2b994 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-007 | check | ddb677ae0f41 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-008 | check | fb652071714a | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-009 | check | 84deb3f885e4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-010 | check | 17b0f9bf2ed8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-011 | check | 296abda4b68e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-012 | check | d0c9148a43ee | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-013 | check | 871fdd6a2b71 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-014 | check | 5afe783b1e52 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-INT-015 | check | c91eaac9da5e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-001 | check | f0234ddc72fb | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-002 | check | e4f88ab1e505 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-REF-003 | check | d03493a57711 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TC-SYN-009 | check | 69e0ee559746 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading | group | f8606da3dcf7 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SRD-047 | requirement | 6a90b925d811 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-048 | requirement | c6631a0d7cdd | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-049 | requirement | 40cc20b225ae | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-050 | requirement | 0440aab8485b | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| REQ-SRD-051 | requirement | cbfde9e207dc | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine reading: A-23 review in chat 2026-12-05 |
+| group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems | group | 9f148c1e92a1 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SRD-052 | requirement | 2e24d462f164 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-053 | requirement | add7c62c51c4 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-054 | requirement | 8f41c5c1389f | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-055 | requirement | 63222ae05409 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-056 | requirement | b27a3318aa8f | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-057 | requirement | eccb3b109314 | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| REQ-SRD-058 | requirement | a976902d9e5a | maldun | 2026-12-05 | approved | group verdict group:N-2-reader/nodes/N-2.3-behavior-reader:State machine problems: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements | group | 1200ecf38d4e | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SWR-030 | requirement | 49677f03210f | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-031 | requirement | 0526fbcfbe26 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-032 | requirement | 1ce6bdf48374 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| REQ-SWR-033 | requirement | 424cdd63492a | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine elements: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems | group | 5c677eda60f4 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SWR-034 | requirement | f836d57a8195 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| REQ-SWR-035 | requirement | 8ecdc055a451 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| REQ-SWR-036 | requirement | 230140ac4600 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.3-behavior-writer:State machine layout and problems: A-23 review in chat 2026-12-05 |
+| group:N-1-language-lib:Interface contracts | group | f4e500a0ed23 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-001 | requirement | f1a01838bc21 | maldun | 2026-12-05 | approved | group verdict group:N-1-language-lib:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-2-reader:Interface contracts | group | a4004749f9a9 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-007 | requirement | 89b4c33da3bb | maldun | 2026-12-05 | approved | group verdict group:N-2-reader:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-3-writer:Interface contracts | group | b27570ee8018 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-003 | requirement | fbdc1c84d5ee | maldun | 2026-12-05 | approved | group verdict group:N-3-writer:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-3-writer/nodes/N-3.1-structure-writer:Interface contracts | group | f6a8064a202d | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-008 | requirement | 8910f101bac6 | maldun | 2026-12-05 | approved | group verdict group:N-3-writer/nodes/N-3.1-structure-writer:Interface contracts: A-23 review in chat 2026-12-05 |
+| group:N-5-reference-check:Interface contracts | group | f2ed6fd48ee8 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| IF-005 | requirement | 2e7b5ec5e9ce | maldun | 2026-12-05 | approved | group verdict group:N-5-reference-check:Interface contracts: A-23 review in chat 2026-12-05 |
+| TR-A23-001 | test requirement | b60f89996049 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-002 | test requirement | 5a0f7addd790 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-003 | test requirement | 09098be5ccff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-004 | test requirement | ec8983780a62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| TR-A23-005 | test requirement | f9cc2c69c42c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |

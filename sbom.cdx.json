@@ -1,0 +1,2048 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "snakeoil",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "snakeoil:note",
+        "value": "no runtime dependencies; every component below is for development or checks"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "ast-serialize",
+      "version": "0.13.1",
+      "scope": "optional",
+      "purl": "pkg:pypi/ast-serialize@0.13.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02686b281ec9b8e9614f6f0db27e12e4cac515f336c5d05b678bc9eb73ff2af5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "032b09d86c785c3984e975378b7861f2a68ac44e22ba7b07b93a536b2524eeb8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0d764913374ba21df8cd618045b371ed104ce55c6276de7c59e554a4f5ba26fd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "121e1d08d58b75c15491cc3003609cbad71ac2b0016043c36d30a6b2032b6605"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1b158f1c9e3a0d386913924c57995d6df78224868a4d0f215bdd41587c97b34a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2015fd0165e463aac3b1aadc6a1fa1e5820c14ca950821f4fe02f8a3f6a388d6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "23d768369b89d551077dc173da6892fad00443338417523b6732f4e8ba4a7ed5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2876444a5f87a7c76f371af3c07c2fda563a08bc8af52568df812e8aba4bf568"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "29422d7bcd9e7f39411571c36cec45ce8a7a9b3ad4b2e7aa64497c15a9e397f6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2bad302ae2427454ef9dab71bd5c3ad67188860c39d36daee38f72031edb39c4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2f9a9ce8b0994f757b941f7f7fe384a6666b4162b941ebc5c248081baea18e47"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "30cf89b6a6844542d116c758725d13de5b97b9410a51ee577715f761270d0c1c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3e129d44b0cffbea24a7f40117ce49e30993c3d119e584d4817ebd6f87246456"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "401cc84e8888d4d76f2c8d296fa006ed1a5ff993b6aff90dd777c03973efd025"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "43e8ddd63e80fc280c2f790157386f27f9b9f6ccb9c4f8e803b863cbfb085769"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "48f11d96c9ec71119612f8e79a8c55c12f2b136716d68347433c561d27a25f43"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4bcf1d5f4eefecaa325a34ecf079b2741189e7d0821523f92cb343a389a67489"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4e385b17d5bde892a6184003a9aff3518387908b73f8f5ea539313c07c8c0ede"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4f98da562e5901d69c7dd30885594c5438f859edf354e9ac7517d188fb026c3a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "523d45bab16ddaf1399c04c4fe81bbf180f81e33c2f7bcbe76be56b0f7311ab4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5d99910e6b9a9b9360bcca2ae99aee36cc912ce058df2a57d1c33099b6cb2593"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5db12d843d931b9d1f1519ce66b9cbfe72d8563b75c1204d255322254d1964dd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "638333fb8ae72c62753f9e794fda20290883ddc65b0d85e26e08f8bb227567ad"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "68f8829d114dab6c9db4a8bbb8d0e342958faee1b5e15a29022678df639960f8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6eb0be64c9b8f1ed26637eef345abe75ea90351c92c85a8aec7838b3af971011"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6ffb0f548a7dc126067fdfb7b2325ab5dfcdeecc29faf5e0f0461c96d6ebfa3d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "732aaae9e498c973fc63fd7f308009b57c4afa6ff59d0b674d894e57d0bca01a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "75d7750fe98f6f35a96c43aba8d98a2e623e22c778a0c17ab9ede92eb10f5d82"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "77a6201b69ce42e919f2fd9a559138d5410b5d8afff7c3a6b1f500b0481ff7d8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7a5c38bdb93669c596f94fb7204dd6ebe4fadb19058ac9a2faf2948c2a175f96"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7f2427bddfca208e84de700044fadf9aef2769a70bae740a1bdabb89ee9e1117"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7f3e8a3eff69af640db985360fef35073fb46956dfc3e5c614cf00920d2746dd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "847cad4c22953823f5e76d0b126c6f9da670cfa45b1df41b9324e22189d77611"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "87427913c325adc811e81e7c9a757b061f47ef1e29114ac479aa0953a2687a98"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "885a62ec6481ce58ab24c6357360d7a82023b62dd7e5e7ceccf59e9662a3272b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8899c038b1c15ae8b98e379057fb3ef398ceb0b21d1737a8156dd5a0923b7e51"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "88df960e67184a71874e5b2ee014f87d1254a0dbc1f903c7bd7b1ab7733ecaef"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8c8ebd419811c435812d242fb2a173e57dfede198c9ac9a0a584666ebc9b9331"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9221e09496fb942901993c1812ee87950cc0ecbb514c7c0f1f5fa6d78f701ed8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "929eda0c419e622ab49df3a4c45f81c57dcc10874bbad55d0470a4a03324dac3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a01b515b25a03184eff4acef25b981ae007916379682e908fc8785b342a0bf3e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a789cbe14d0a0e9ec9b32a456e5abc81ad8799479c3cfd88a29e3442262aebe6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a8ab2c2585b2e22e48cd4aff2136fce4eab4ced569b85f150ef9a5a5d6f34d49"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "aca07de3ca8e3d9f2b716c3c31f4f384fe4bd2d03e09912417cff7a3e08036f7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "acf4e9f055d75058ab01536da330648746f2f82b7697a85230547f2d5ebe895c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ad88921f95b92bc144d9ad059a0e16f8c1ae69f5239f2d3c6536fd2774f73dfe"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bf53a3ba1cbe45399fc1e4ccd684b8f2a11cca450f89706b79122f478534c6f5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c652d9f5d52d8b81eff3ff2c95c9dd0f281de45f6ad5d3fa95527550c396454a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ca9acc67f796aa2554fa3037dccc022a4b08b38b2ad153edfac9c9bb7cb1f3c6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "cc34c670747d85d4232834665e247009413eaebe47c69eaf60a5c439aaecaed9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d9c1a920b2aa0c1e016bed7721689717034ca0dba64ac3a3ff243b003d4e8dd8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ddf7cbc9c8abf70102c4a088efe154bb86bfb825b0a10e556d2b15972cf99bd7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e14c4de98f965647a74e6eaf37e20207124e45451ccd36e84a6f6ebab45e0372"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "eb41e1906502ac80d24ff343f45008552a3f5b5158607959fe6a07dbfc6eb037"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f8b17e2921e56621bcb46792bd3e0b82ca3b85de78d5936e7b8174ba1758b0aa"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "fb8021f4dc3296de18737e3b8b34994411da725374d74a0b9eb32a738f2a23d0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "complexipy",
+      "version": "9.0.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/complexipy@9.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "04114fac4b306f1b64c50d5d1609282b895fa5c8814e8e8d644b6febf2ab465d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "04f22ee087c2a9af1dc39c15970cacd2fc9f01b369898ba9d498e97af24afdcc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0660a158d6a1526f5386db4f81cff1c0f352d786ff5781968af1c8ad2061e846"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "07fd1561ea9bbf26de1856b2700b391a7b6315f643c58f4a7327de129ff817ad"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0cf95655b1c805c1e39cc564fc53b92b5d0bccbec1f44c15a89abc88c471b21b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0fbaeae0158dda8fea9ecc837d1d203843a58db4fb554e4a32e6f134a38bb983"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "12ba68acbfcc588772383ce76f8890b1402daf077866475caec44526b0eb2ed1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1365d998d2ea926678806b43c90f94ec2e3c68989b8d6f61e45a7cb642cfef51"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "157fa3c61570f4b2ea86357bf34dacd6d1e51ac69a753340bf38dd355fee98ce"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1d8a90cbc0471ffe2927f5072e2d62722132ff89a8dd5c54002820da43bfc8bb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1e8c3d6d5ee8000221cfa6991ba9d8411d41023225eea6436ed446d7f8210f6d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1eb63b22fe223c4414700ab6d413b360c702f37e514a46b744d4e23643599f06"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "201192433b6858def43b7a516d92d588b3456f0dca60f64f678c1021d6e53d34"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2443dedb6f1d77a88cace0278df9c13e25aa3cea197448b71b8bfa0fcbed9a2f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "24fe6d0c1789caccdde1e6892ea11f6c6c73753510974666f3205e3472fa28bc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "27bed12341f0dc6f1d536a3f20e131e6a7f69845f147e1c3a9ffaafe181d3061"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "290b00bbfaf24ae83a2d0d2a0f9abc7ed5a4b2a2b3ab718cfd5e4f015abccf0d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "29ae87dfdafb28a62c48da49670c505081aa35f1551b526ca0d720e7b2798cb0"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "29bda96bacc80ec37c04ee28a81bd023a9054ed665b67b98e81a6db54cd62a4f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2b1de97c3de79cbd54b3e2a6b8e0ae008b0bb43ec1b96b91c9243b707061a389"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2c58dbe7572d5b9959fc1570889880bf6fca82a98171950c66217e33ed367d8e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2d9df1199625e8cb9725d4ba104e5cd4ec8ea946a54efda736b84f0f55c549cf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3273c8b0bf9536b6b255b81aa23e3fd176f444d2bfc9060a0fbe235c80d344f8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "32f24ef1802fd1d917f6bcb14649f182c7a6782348a21b65c8b1768cdf9b1932"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "334fa157415fdbb8334fc21c120b326391ed30e344353177bf48bde983f0a7c1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3746cad049349cf36a03bf3bbe1d7578840f6803b09383f8b8b8d4b06a2034dd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3c4164cd1019a4b2da985474bce6dd7f39430efd446146b237cc4cfe47cc6296"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3dabb895636db6692682c9bd29c2a5615612fa0750d8accef165946a98affbc1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3f042911b9a06683443178e6057d2349195931f2cdf8b4b54407d953c38bcaee"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "416c393444f37fc3503880360a5aaf2a71c6d860a565a43a4e116d20c6c92cae"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "41b5517113d7e1b596bb5d6b86b28aa0625f71c52d55426ee774ff5d6dcdba62"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "42a13851f71f029727f00e62f3cbd3c139f965d52e681f87c0750bca57d346c3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "43b5ef42036733f94bf2353d6e4d3252b7368a499deb2258cafe7d2a4f35c844"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "43ba894631a1475c79597ef3e3382c79da1c36f9ca6a8ab00dddf4dc94311f56"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "44f7e3721733ef07d36f9caba439bf2a208cc63464c7617fbd794df8e2df4ca6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4ab82780362e667aaf8bf56515e281c9ebad35839d3b5305ad5ea2cc80693bae"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4c160f485beb09ee1bbcfa1490ccb8fb57bec993ee7dc91ac49efdcacb96e03d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4cc5af679cff695e70d0400a22b9e193bfcd01f75ffa5e96b7f1a934f575340c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "50f27ac6ac464a017cf0dccc4f06bdc9d7e71c77900dab073dd871f4d1c83745"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "534b7c6f4be2972b26b198b0e21cd8c4f8f56c5b33cb419e323bb4cf3f1b6beb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "53914e507b1491429e948a96483f65097cf9ff2313b93daceb9987bbe6fc0c81"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "55a4f2c1e8c515c9cf50f44c79d72d22ff1f7e9a2e1e2682289fc2ce7a7510c7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "56c890a6d81b598179d025704662e3458eb3e222db3c3e51bce0e51f8baed277"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "58fbdcddf0607edb3d863f34abdc5f6a470b5259214d5ed72a240354129b627c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5995bf434972f48b64ae431873c30751c043c30c6d413c7a902b978c33e5a3b3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5eb2ac84b7cec35eede00d3ef41f2623aff6212b8c09d1fc03d82ffaf30b5029"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "66f70322cf7382be75de9f29173328cb6368b22cde85cf5e3c95cf81f3c3eb22"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "683fb19bedf816db69774bdc310c3b628a49a85ad5e3e52c6b22a72ff5163470"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6a039214f8e9f0c8d62a808070daa386a7de0b18522521f1133e1070fe5b1c3f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6a1e0ec4a0ab577c602fcc8f567bb678c3a7c2577364a456de4b244552c5d081"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6a4297747488c46c3cda56cbbb816424c1773596c664d96b6de97664e656d43b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6e5d83bd4547fa0779045d4302de4f377138e0c650c86aecf07bcf93e8436566"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6ef761c07f4d4ae6102c394a1c4c007bf94969e0847ebd5a41788997283127d8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "746b0b58e7e4c39eae40fb17dc74bc8b52b57da606b90b73428893623d85eef4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7657c1d2a6378a0984b227782b2f62ba1ee1e6c2244b3dbe8be316984fc5d327"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "773765e5e68617e08454f1c4a2918fe4fca411cccbc5260288d0d8369d90b8cd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "77a2ed19afecc01a4c44f1b6c63d15567928d522cab5c0971362ff19fe9f38bc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7b2e0ea0a57acd531bcec0313945eb46274c64558f5546f07cadf1033de21264"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7bfb362662f174b036d8cdeee1aa312c08af71252c5285f24cdd78b898145bd6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7c7c8d4b8a8ec99cb2908f9350a5a1497a48eeed36ee4101028a1c9857b9a444"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7ca9f423026dabbf8643098fdeb37e345cb89b06792d2f6e25f75b281a36c1e8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7da3c0c9241d1e929b29ff9943946a5ecdfbcdd4f794d0b3a4539e5f4e69c503"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7f311d1b5af306b4f950be251a634f797141610dbe1f9f6a7c62e9d8f10b366a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "839a0e9817aa5c9d482832e4c869371cd137b2fe4c73164383728373253c969a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "85ac944a96e039169ed55a6a2680674b163f74a765e57293de1379f17bc66fc9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8ca4823b866c5d4dcc6965ff0918361b783722bdb4b1a70a874eb9f1edcd7c41"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8d037fd0d402aacec56e0794e29f882c5f8083c60427a1492fdcaedadc557a9d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8dc24f6cf9a602d7d0fc22d76d922ddb57fbfebb6fa7d199498ff0d8a2cf1b27"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8f1c7685bd26bd7488459fd030f7f2cda333751b7161be9698a84529b67d9f1f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "91b1f00954c288e66fa8f974c0f0b2c391be7a0023c6a79b0f9b02d6da3853d5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "91ce323f895b93d1fe171282d4077a0db3e279d9e7d993c2035af0d645681f55"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "96d05ee0ce7683ebbaf3c6dfe28e18656b8fcb75569f707814d76ad45d47dd01"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9785fe775e05b35229daac594623e6d23c5304420652b9294153cfda65b0c8f3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "97e3d1a2326721dda752bb74f7ea2b3b3f109102025b7a4b46e4a67b34c4b2b6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "982438f6281e7f8453ed2e05e72d9f814c491ebabb9f0679047e7e1f7281ef84"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "99b8b7ecad6b82d34effdfa9e5aa50479d627b244ed7aed52e0231ef8cd6d3d2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9be63535dd5db7c4f654e955d825445655cafed0c4da269c4a9dbd058daaeb41"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9c743fd0d9a7f104df28ec07b1ab9b6ed6a68dc8e3d46e2dd365d9981e69b9bd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9d6a6b2b9cbb2706e77bd4dff35f849a22e0803b9aefc57a72b6976df125e6d9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a3ebcde9be5a6446cc98189d1cfeb86161eec7bf932096c9eff710571180231d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a6b15cb81aef23df427a8f9822a6eb824e07ea56112a3896a9d297400d948dcb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ae60bf88cc9e6c3dae1327173e253c8a4204a0be6f46dd407a7bbe98b387d35b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b02aa38560bbda0e10fb6f6b8efb55cb4e5eec0209b57a7da9fbe3e87e821448"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b281ac14ab7eaa03fe1febc8f4c3d25452e1f954f73577dc47199a8f3e364cbb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b2faed62a254b78cfce13cafd8b38a121ef576926b8eb83d97011549b526cf5d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b634845633e560f8d9cc7cab0680f0c3b8dc959e18d563ef228284d4206a2811"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b670fde53a1fe5a6023f41e644e472e33467f3fea5ec59576988e64e80fae761"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b6cae0428063d1e7d66650692a0997508c6099ec335d83e14c7f6b0416a7515a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b7873def3c06605cff80e62042f070ad01813d91f9d9b533d4beec776da716d1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ba4a2153db80daec004e3ac9a0fc151187a8e7d101de6deeca2d9faef550900f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bd4a1f6a109158c334c504eaefb3193d614bd0853034b9c3485f3fcf1ead1fb3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bd5170c1975adb79f56aea54ae993baaedfd626d1c4a41e3c25c426e529c869a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c1253ad70ea2137052e66e9b2a9a88c7655d542072910948ed931f73edc42c6f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c5c514e51cd38354aa8e4b070517d4835e7b47b6f6a62d42a1803505d9088078"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c7bf417b380c31d0c01b426d5f8cdbb9384d170d3636c941d0867552de55d8e4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c7d927c855db1ca0cbc67830c2731bd99b23e46e77d154a30f286855a92417ed"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c9412314f3ad862cd76c352e9085a4026bf6d3117a52cdde699ecf981aad70fb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c95393309699463ccb56f0db9609da543b7e9499b8174ba46af276525036592a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c97f6db43a1f1d0f54fe890f3dd88efd2fa26d974f11c8d60bf150627dc17d8f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "cf11fbdb0b092faa0c20bd54f5802c886e9e9769f5062e0ca4da519cd1b1273d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "cfdee4c533c280762c3067f070aaef3cb73152de79cc39ca0b6c807d36ea4e7a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d01107f6aa6b1fd47cbe46c27e0bd7da89266b9b257553cc82e6262d01957d7b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d4992a7e8e40232556d9baab7ad55529fecfd8b60f271f758d5734ee13acc7d0"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d6a778cc1960051617222bf99b2316ba8dfff36b8cbda4ca37f2a70f39963450"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d6c24c2f6e4bd9bba35417759564f63c17a0d05f28e2c90b5c55995d0d285576"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "da56f34fc98f80c5ab6947e79db96307074932615798fed6ef49dea6e0f15eee"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "daf78aca866d5a5bb696e3ea754b85f0f129a9780e150753afe61c3879337f68"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e568d0af103743522d0b6a69c86bd4d5ea7682d5cee74a1d4ef451fc4bead8e0"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e837b5466155fcc6982c3c2d93aaaef21fe95e01990848b233fcb4fe84d272bf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e8b0d5ccb2e696192156f47b43d90dc3a6c3e0ac6d13ff35d59dd85312d1a08a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ed58ed66859ee724b88bd799ee29942d7b4ede276f9e55dd93324845b1156daf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f28a674c97a9ec627f8531319e371ce06078105953de0d6a24c90a4d4a0dd710"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f4b499b837ecdff303507f5972a1a2e6e7d8d7e91af17ff2f81164b8d417f834"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f5808116c73845a7459b60cc470fde40415343f6ea17bf728c6d68eda0a6b4c4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f962cce98779c415eae8a42cba7d7142506497db1a4b5e04c68fb03b52550164"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "faa4dbe0d7120ce054c7429a1650abd65654106ed1143b9a2b4575feb2ba2b75"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "optional",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "librt",
+      "version": "0.17.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/librt@0.17.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0025ba147ad6b9fce960fd1cdbd6874fc2b6b2b423deeee16e1ed4319b490bde"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "002d5eecaa87785f768d8149827a433829c81b94739925b7d56212a791dc912f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "00bca40134bec8887a05a46188c160994414231fa5fce63a9695e0fe6120ab8e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "00c6499ae28dcf5882547dd7b5f8e69e119a68e335a4d7244c278c2cd849b8fd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "012f8d82d1c6c7d682f607fa2d550fbbd8331b3c4788fe5b49d44a9040dc2b15"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "07cb374c83c463c9bec6aa6dec7a19debe2f9faedc1c45abc4e954bde5d3fb69"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "09b3638d04e8089256615b776b40d3977566ee27c1d2d3e8ef7856c406410063"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0be9d2b660ffab171b493feb27b140af2f1c4f80489445d4133e74edf6747a63"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0c1421f1860b0d2d539e9b09c4a2f91bbab85711184b3a8ce8ecbfbd4b429494"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0d948526d121d4c35a3fcf40e25ef0a3141138f556c0f84a8ef4154ecc283dca"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1399d86dbd5f78d2b733042cff1f8ff3a0ac8741a1bfd3e02130f085e16fd54b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "141397d9905db1ed882c34fdd77be46738ceedbbfbc1a2a18286bb76037fa1b4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "198560588a78f95bcd726711bee28c61dafd65622a0f2056e826d062f064eab1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "199e799d55cd8dcf3796066cbb748e922329cd1a4a968f4c56ac4edbabd29940"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1c172aef403e2f26d0ea7c68201e8137cc0f349773202bea6bfbe82777bcdb91"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1e4eb0ba200157fd0bd8b8cba393170ab5ac2ff60ccf3cca190f55b6342bb2a2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1f1857c8681cf16c8311bb9d452ed68799182097f4fcbe2b7875fe6d27a5c27e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "20c742248ea9e1f9fb2ccbc44b5975d39f0aa4a52178429053e76526238fe14f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "22e27fb876b6b684373555a0589cad5e2cf0a6e19a301f17d3f6d604d7d65dee"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "271f9a8d2964c596b1d0e09b4f1507cc3b379d2fcbf3c6bd2eb23a051518a4a4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "28c174fc28a859189c6c4d370029a8d33e24f0147839c8ee35110d111b0b6fc1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2929dc060fc953767259176b8ebef6fa8f51e19c6ed3e832a9e36bdecc4f9cb6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "299f4012b01c3a2cbe5a540a00c52b0aefc0523032b3f3fb5f76252644c7e9e4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2a7872a06d9df07aa056c8ec83e4ecee3ffbc63603780a99caac4f4b4cb6bcd4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "332df03f953b993fd8dea47dd05145062508b64374cc038ac0dd52c90c5fe0c4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "343d12d5afd461a134280082bec8fb11f3880c83f9caff3de5268f933b7c826f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3bab088a47649389d68dad7e3e03761d39fc83696a01878947b772d192d60a13"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3cd446a0a7e76e3cab490aa9a79de132207e16c6383b36009ec068e6d6fb073b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3e8ab915c48e949dfcb0a2b299af96a6707d561fa7079a21169a4bb2aafc45e0"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "42a03a994c352193eea319779a11b7e96962de59c19189f5fd902515cef57401"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "46a64ea4e26a7e197428e066a317b8684b8fffc9ad47c657977f21813e7947dc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "477051a5c98895a0a6ea67cf33b84618adc10dac28f348efc287e170913097cf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "47c9ff64c555e70f980313973c0bedd469d7379f79ce90bad551b4b2475968e6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "484f2a702f38474ef71deca7cef41051dccf4bc95b930b3f5fdbe86bec31cb72"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4ae97bb49097ecdbc974f9ca4574ab2ce5827a0e5c362887dcb5a423c1024a6c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5125402936eda4457cb5ac71a715924dd8f48331276b98b7d58ad91478fe658b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5340d002860f153b47a9998e9c1108284ad482eafb9491a44d0b2a96a2f335a1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "55dd44d86797a521a7369f3d357d19b0431ec43fda486b5e5f878f24b0962e20"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "58073565b076ba6748108e824b98347f6afd53fb0fd1576bc323bcee933ffb13"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5872c9bfc14db93c721286340000fc105e8d2ed8033738ed1653026da2533bae"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "598c5455f07fc182a926b88e63776c49dc4cf47465c998cbc6ba1f010b875b51"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5b8684426add13e6de72635ed07f5df526169db39bd85fa10776ad0898415601"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5cd58b2dc6e3fa97bf311213d2b29876b5f167490084cad3bc6856f908d10927"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "609591dcb2ff6a2969ca8929bb13a9b3bbe31190aca6ba095777ca3d76936150"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "61172ef474485badc8e0f703f4e5f35f11d08d805cd44fb2b0571131dc790787"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "63109e7dfa5d1fde0c0f8b7204026e204e8908acff827e025919d2e466f497fa"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "64b64f6401386e45b328bc9f65660d80d0a6b817ba3573b88ed1b824c15544c6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "65f504d93228dc5e01b457f6726bf2be1d2f6046e370f5dfcb9d69b24050e38d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "66e4c15d8be0925f309c0d2b73e8dcc10a943c839e3ac4fa2b120ba6c6b3ea93"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "681d59c924342fb1478c13b64c34c081051e1a8916fb6d3fa47ab06db79fe2a6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6f64afeb41ba5c78e768a16a55a7380ae9cac8eb34043f2d25a1597ce814ffbb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "766b874a93f499ad64b33f0d75c993e218cc113c74f651bb9867f275c92b4059"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7717dd4506897d83ae6b3f60d337dbc8121130a3190bad265b116555181d8bb8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7731c41237794cc28470ad6f2465f347e4e0e98510cc845eed220af945bc8df4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7be0c07b6185548a1087f3120dd3d7aa64c07813f8b76b8fc97e2b2a1fe36450"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7f8600211ee5eebba8a5436219636c6490d74bb342155983b8def12ddb976d9d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "810c55c2248af580c248114e3a8529677bb27fed541fdebbdad4e37339915f08"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "850005c2d225a3b36ec69280cc7887f3a4145fb953fd3009bb92f2d33b48993c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8717505c32aeb19fa8a85bfbce8f25dd092e497a4ce78ae52f508d5c3beb4f87"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8741dcc4d80098c6be44ce52bddf13af2a50cdf67842243b1da71dea60a29098"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "87c5ed7bcdd937dd001d034e42de355818419a50c1d98f8f241a7cb8615c7dcd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8969e218c763704e9a153223e38daecb3945641d0e5e63f69dbfc1f06c8ace58"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8c1459ae89bb91c4b1314d3c40c4fea6106ee3e4ac33b5eca8de446d0a896a22"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8d22e0daedfd28e4e0001766ee50aa294718bbe7e1903ee30ca75d6ff42dd151"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8e509f098ae117489318592d52d40154c703d34ed19dc0c5615bbfc4a8eee74e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8e647bc3a850541a7d95b7e3d2a431d4dd29e985ceef7accd7633137cf7dfb38"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8f6fee21a5dd2eb97641d4d5a7f4d2918c08ffcda69bd8f13dc856c9c3a7a515"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "93934824a44651145c7fa9a60a3dfc861242d21a4ebacb84e482d0daad190379"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "956416408bd6787e003290f9a1139a9e6131a16107a46a612eb9282716c8aee9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "973d47787539e6d2c2586ef5d7e0b4ad1033d5d2ce4f21d4e2237dd010cf24f5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9938482372790c93c15d6962a5216312be2baac6bbb0deff8b2ae308ef358829"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9c67ede964192c970426aa09d6a7ccfb6a5e41b75462309d93547c6a11e15b10"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9f30860d852b4cf3eb206913f80191e16c3a69beb2558b686545e41408555063"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a0f0300eb17f9abc6f3e2834316e29e79b870b07aebf0c169c3ce981e1797a4a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a78889bdd2ee392dccb11709c5ac1a7875aa6bc4bf46e7f329d5e39b7c2ddca5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a91a9bf401629d570614308a04625d9b66fb6e6edda57b90551b5d62e0d69fa9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ad387ab88a78578fcce8fc871a740f27cd321d0168266eac1e0c8fa91a4abeff"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "afa8a6a1916f155e6f35c48d6cb547849af79e07060e36b6aaec1d1c63dc3c7e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b00337cf863338beb677f1ee84eb5d1e7c2b9e6ff3e1737951731bde24d95997"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b1936d4823e26b7a3abda2ce86fc59536d5bb60e7988e625ac0134cc4eca30cf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b3132402abc0063823c91012bb74ae02787c8f77086e659f9b41655d3ef18b71"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b41ad191fc8bdc9661949850a568e3e234a2731f84985fcbe1bfceab749601dc"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b88cc48007dae6f2efff4636cbf4cc59eca733aa39472d757f95c694a3a7bfcb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b8e18b076f6fe972ad7f163d101e7b2caaad68a9ddbbf8c128ee92321ff45014"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ba968b4db9d1be87d42d433c993f8259729dc74d60840b08757cbf0487552a25"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bdc73adb6376765fa8955ba936ed297277c814395eac82e862c621ff3b354602"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c0eb72866ecb97fc6501cba9fccee4fe510aef61a61c79a1a0112659e0e330ea"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c32d5577eafc07909517991d376051e5c9c325caac4f29bab850826847bfd821"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c4369eb665fd320d301c0a5f3bdd47b9d85f0646f88b749da983c751edb36bd5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "cde2f4b096780c848d0ac92b02965552fe14479400ac074b9c7764b202a4c2fa"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "cf9018f809a85b6106c6e07daacecae2159e8ba876736d2d9729a58bdfd90722"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d32a83e07306f4dad53a264671b55380e418f51d4420da85273725492189f95c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d591b7d3c5f8f3f181dd4a6ddf438ad0797ec48ad8930db3fc770b25c67d6c46"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d5ce86ceb3adedb4f26d8e39de1f96483f4c348c32874deee7622314157f7dcd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d6266bdb78cce8eacd8375306c11370098ebf0f8c22e43564d5628695d81ab46"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d7ba54178e46264de221455ca84e26680debc5ccdb3d11cf8fc64b83e0a91854"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d7d471616391c6c857bbddc7101fe3ee5ae361c37b3f29f33b5bf3bcc6331389"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d8d3bb5cb72f455007cf893151fdaf4b08aa1110af388ed9e0388510f7cbacff"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dc13eca8c176542b45c4c52ea31bb9e150f3156445a94dde497b7f3880779cf5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dc760b6cc322965fe830b00ae2819200d6f476833d257105d1b4445d9d31438f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de24bde7235355a1e08914490e38d4778c2353102a498bca160eedea66b5feff"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de25809ee1136e41fcd54dc27c76061ca67ccb7c19686bcccd2f43f4ba100037"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de7dd4d3ec15cf15299cd30839773f58d6dc109a057cb2c797bb11fba478721b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dfbee84c9e0bf961781e45201e1ad110dc4e85d9ad3bad266193300d61f842ef"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dfd17a61ade81f579d64e50461524bd96255168eab42f56eb1047266dc38adb2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e263e8959899b3dd8422cf8fed10eedc67379c47054f3806d286325efb5f77f8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e3dad4792d84979f5f1aaa46d22cd062b15f4551bcadc7d2b695d42aac971bf5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e3e96d0df8fbc2f79e99924dcda82885b452a1a48fc62ba0cd01d795ac82f800"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e5906d5e9d4245e14add09a9dd81c7af19ab9c68efb7cd8d60f10ec0ab74b035"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e5e8ad032847f27e5f3efe13bdca75b22eb707a1b0c77472f3c7f1bb66ecd063"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e70f1366f7bb9771865aa8c22da92e36a42343b78a9ced1c379b066b2b46eca3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e88bc3bdae31338b1c6b6d7a850d03b4cb0a7376a184179ccc1270f1c3f0a870"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "eaef1bcf036ffbaa0a8ed5eea8c5b3810248b80bd4c135eba8d82ca88acf8640"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "eaf8627ff98a1f0d6699c54d51c7c858188a14fe4c23690f3d7a26875c35d469"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ebc0c9c29b9dd33b6581548f1d5a1385cf0d89e221a7a16014b65548dc16cfb7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ef229a17f0bded688e0679989b73974e977ceced5f6b35392e0df0613e93d722"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "efe3dc0633c76bffa0db28925338a18e2b67c9d258d179c67608ffb1efb690b7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f7a8ca568ba0d443971eea77442d50ace854f53d0248e690bba45e942102888d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f8aca5ed80f46c407f8f65844cf9002d97ff4e242c08566f7fc3c9b03a6441a5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f91778229e88cfa7824bec109313c1ffe5c8e050318b4ec50db76af773d7ac51"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "fa9effa057fd97157c3b3f3bd565a0f32d11176861453164e630280f34584ace"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "fc93f5a5ce10be674b0707dec0e33fc5f0beb14a5077d103179f3518fcb48a9a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy",
+      "version": "2.4.1",
+      "scope": "optional",
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "01b7718552d017f88d1151f3cc9d6556d778a90bd58060a2c3d87d070f9099fb"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0724cf95fabc87ca4a2d5b7f276b43f51afce8a3804bde704490b008e377e50b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "080cf64a60b90a73435542feecf4171904cc5710658165b40c6869115d4aa100"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0c5bf267645351887b72903fd2f5fbddcf85234e0e6c4ad94e2fcfb4f0c3f971"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0e95ad0bec03ced9a73b42514208abd24c789e67f0e1eba476e276dd7a2dea3a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0f0a8b8f5dee799195a3f2670a5b2617ac7193d3563f52dbef42ad6770c6a9db"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "133886ef1a7a8cf673df55d865e41580c6c46aa9b8e31e1325dfe315c038f745"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1784648d6ec8c2b5465e3f26241b845a0b3cb4e56c993c64abe16989e7698999"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1fb70621535c22fd4b1a0450d37ed1d6c5eb39656a1cebfb189084c12de54ba7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2875280687e64740e6ddcef43bd4c5852ad45ff34549740f6aea3f0373870b93"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "2b4e0aa029ad0c1d42cc494daf86d1e0efd15dab4db7bd096ece29e8a9689c6a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3467b1d13000812ab85dc2a3834b9379ec77798ca1bcabe434e23fb21fead692"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "3f1613bfe6726169a5680ec3dad5fe1f6d96285c12aded51ad432eadedd39d45"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4af5ad558033bf71a44a1be149ed61633522824f84c1b6bc2445d3fe2d2a5296"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4c194c5d878130fca1ae662dfb1feb6274afbab0b40032c80147377e0ea803d5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4e18d0da3898b3bcd16192f15a206e7b8b8dd0f4a0b3e51aa5bd5c2afe749e2c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "51f742d4154824837ca6e92aa81f00eec222700a3c337bd258e5562a3880d75a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "63c6ff0e7ea546943001a91639c9f0c64b60d239268fa5d29e4a6c87f82c2373"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "680ba5d9f0e3fe0c746b3d14df15f2a718e4bc308a1145616a1ea691ce7c354b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6f7225951a277dd0d6add900731d487174b7d24ac133c09d670ed63b4d8cb90d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "70196470ac300f444a302a738541101893c2c57804078b33690286a7899149e9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "70971cc0bcb1d3f03d2eb68fa430a6481ccc03558dc001d9534d7e5fa274c392"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "71eda06e5bae51976ce869fda429159c9cec678bd02f25bb197f0265c8f991be"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "727890a32f1858c09549eb55a8b234fe990d460450b28f03e8213ef925f1247c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7344869cad05f073b8cae2826774fa0161e3eb2f5c685b76813574008d77d750"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "79a1e79199e980fb41f219cb3d4746d25c64b0b623840d3ed57df1cdc13a6502"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8e437811ebd26d3e6258efb562a711b385c139be597dffed5e735c801d15c77f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9d7dafd56179d296651df9e1844b91c9517c379398f017a2a435d077a28943c1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9ed1195502cca32be5ef756b1693477f4991db2f2e34eaa90cc4ad6bea4f9531"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a20ff6cd2af7a670c64f089bfa5fbcebe8ff3bf896c5e6ac7c9862c7960e4494"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a2d4a51db92059eecc2c33b2a5194b28585ebfd917292c015fe87a77dbff6cd2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a5b5da107dc2c93fb0a22f7a45dbaea5dc131afc7056b5468d78e819f9a138e6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "acdd82cb3a2eb10720e87706a128d75785d005a8c47e36a4973221524f41fc56"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b69a15fc2e75858d6b15e91ed3a0dcff1a533265183b64734138791fe0f49aa5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "be4c03f33c55500191df2ed4a9b5e7edbdd1fff067fe361a5a9b1b5d3262da6e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "beb254fec368c4e7f7f82a5f310c6470b893ec88a90b66426da971c6826b0453"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c3a4d0c47053cc90035dd3a2c321112b593ad42935d0cbfd747288e1564fa8ca"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c45485061ba08f700acc12cfc8b177e6997e6bc353605babfc0abb081e079456"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c535efcb91f7e66f41b9bd2b5dbd78900a7609ce88f4c020d668e4c82d082b0b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c6c7210e40dd423af7d65cbe428b5906d11dc60659337bdae4e5fdf02ce32ed7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d4c343b2a720741a016d720b255e75581a50e2bede61d53250484e18562a1d64"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d63737426a048a27705a4eedb828669f4bc0873612a1b46b0b9fe892b2ebaaaf"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d6e081b466e88d4343adffe11aff0f02df34b5b9070b4b700053a0b7294c0be1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d923cec43316f0e6736b8298fd00abeaaf348a091c20e7296b3aebceecb63eca"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "db599d03e7d60d15f2e0a11665c18bc52a88699fcab990fdf8cecd5be8ac801c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "de95648e0a6d46fa9929b956ed2c87c5dc9933d4d59945e6390e9d753c74e7c1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ea0714d2bccaf6d010c970e1d3ba2c9c2add79d2030aad2ef03167d788948276"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ec416d5d2ae689e681f5727e328723f18d8b5dc8c903a146b7851dc5727aad8a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ef8d5be90032261197ac388d945d8ff4f476c95880798a1911760af64ddfe71f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f44dd4c5ab22df21206dd926c98381ebdbf5bfd696df37dd38ded2d23143fcb6"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f9118a3f50de264b614861bb11814833a742138ac3c8e2e49a860b6977fb2704"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy-extensions",
+      "version": "1.2.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/mypy-extensions@1.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nodeenv",
+      "version": "1.12.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/nodeenv@1.12.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ea7f88339310afebc3253f2c7a91b94bacf97d73a36a5c108962abdfaca501e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "80644d65c10cc2be12e3e4b54b3367ff288c7ad24ae75c2dcc65454fc7449d4d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "optional",
+      "purl": "pkg:pypi/packaging@26.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "scope": "optional",
+      "purl": "pkg:pypi/pathspec@1.1.1",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.21.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyright",
+      "version": "1.1.414",
+      "scope": "optional",
+      "purl": "pkg:pypi/pyright@1.1.414",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a6b4b3298c9eec174c5ed83bd338de6eee82df2992f3e1930e6199d381be36f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "523c0a97c60da6333234955c277730c9cf4f5bd6d5399e7b7d2b0fc5d3599524"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ruff",
+      "version": "0.17.5",
+      "scope": "optional",
+      "purl": "pkg:pypi/ruff@0.17.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e5c125c5b31dc8efc948d41357496a4c4a312977565ccba740030efdff83580"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "40ca8afaac309b41a5b2e09e4e7beb1f824826b93c25697c4d74f573324fba4e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "50dfc3c6b3ebd0a932f11dfd579bd42234b0b7137e68940eb6abdbfdb9d69697"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "54c0f67d1be11b55d12c184a819fc229f5eee3ef45c16c4fcad41258e83b4882"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "625e57d80cd43352d12ea81690f3eac46cddc8c0f35026d137fb0f157f94592e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "64a6fd668a336df959c522991de33e9e3c8be463afc0c9ac8f029f9d19ef756e"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6f0db748508f04a04e3fbebcc636a5c8b3bd76274f8ed28f497c44d75c2ea2d7"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6f6a7b138edf9cc402ca736a59d9525e6d766e5395760b72e7e146e6251ac963"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "86bd1f3b83c25f9b8055c6e796f0685b39d3127ce947322098c3108cf82fd586"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "8e85601bd6d9b6c3e3b95c0e0dccdbac1d23c6bcef006d187fbcddaf8225a5df"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "aa415d57c244299279901d776607fee3df7831c2a7435433fbfacde8632c6550"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "b72fbc232e328bdbb9cdddf4f1aedcd61bd1aa64d75fc012114b4add0bd7f26b"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d511dd302982e46a285528942fa6557d57730edc4bdb9def95e86a2603d77396"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dd0dfe7c6fe5a447fce467c58e69893be1d9a7e4378f5b9906432da33d94a97f"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e1546609b2ad73f1d6c5c076881b788672b7b3cc3283981182cbdbb6524ed88a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e52622ecf3a0df9d03e796fe3eed4aa085adda65520db7e0619cbd2192a97342"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ec4ecf40fb4d6e1265b009dbe551727920926fc0f769070c452d6d84b422a74d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "f93d2b7d449ed9545304f6923699ca20d13c675b69f258481709a08ae61076db"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ty",
+      "version": "1.4.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/ty@1.4.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "059a248d203490e50cd75ab7753ae475d7b68b8aa0503c4c716b96e6416b4e55"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0789d2ebe355d6f999a067e338aca65ca848d8b2949564d58382ebefd7cd4a92"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "091f464d2d37fcfc33cf54a9517048a54f1253f61eaf28ff8ecba01143a4c93d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "114b67441480bd11679f90418ae4770064c0df210ad6f6068c2c8744738677e4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "21dff15538c9f3728e8f862daeeaa1d7cb3b4b0ab5b0f7514bbd6310bb71c9d4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "4be6c21963b38e69fe8b666b65e7283c277ecb81283175e5fa749c1d3bcdb332"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "549a23a7d8cb51d2fb373f620b1b12ac0233553b087e1edd346e43aae614cc1c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "5d014d593b227b1e9885e67350bbe8ea07ff88efa131e41d834ebf88c1def869"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "66f4ecfe735ff078a49de0afc06736b9329e363ba7ae32d6b3e38c4de0eb437a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "70feebddb9b674d079cea35487502f763b479d0726d3a6dde5024b7c1ece5115"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7420368c994fc20352eae0e3c6418d783361894385d1ab698b3ce8afcff43cc5"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "793fe60125f2d2a34a9d5025754707ec60a3aac157f25b8675bcdbe2a042ff0a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7e738ecdbb2de185d18b42d3ee615d8d9d3b2df321d2339d6f701516cc593731"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "960eb952b55262b5f203c6703f1aaa929c7765cbab9e7d537aeb3da449c50cc2"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "9b76220237baf5e2b34034488838e41be98a8d4adce0471307aa891a9105fc57"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bc24f3b492c864c1e65550e975145ce9d0a7c1cb6a171a79cefdbb9539b1fd48"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d5db51b0ca23f689e58617cdbe1fda5676208eb974f329f6bdc19e3a4fce9bef"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e5425d9fbe91924ad26e54269abc999dc0d5845261eeeba55f2bccaa1a7817b1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "SysML-v2-Pilot-Implementation (kernel)",
+      "version": "2026-09.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "EPL-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "downloaded, never committed"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "SysML-v2-Release (examples)",
+      "version": "2026-09.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "EPL-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Systems-Modeling/SysML-v2-Release"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "downloaded, never committed"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "641a580c14ebaf4482dbfec63b19a765af727d01224697d44da80ced9a96a0ea"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "eclipse-temurin",
+      "version": "21-jdk-noble",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "development image"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "06c1f157dacf6b68198bd9a4186dd4c34ef24e65d7bbbe2a0cf8e62571ad38c9"
+        }
+      ]
+    }
+  ]
+}

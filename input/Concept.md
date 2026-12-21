@@ -17,7 +17,7 @@
     - Out of scope yet: Compile the interface into Rust and use formal theorem provers like verus to confirm correctness of the underlying program
 
 ## How should it work 
-- A .pyio is written
+- A .pyoil is written
 - Compiled into sysml2
 - formally checked (as far as possible)
 - The model is then given to a coding agent. 

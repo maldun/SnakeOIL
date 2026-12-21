@@ -1,0 +1,8 @@
+{
+  "include": ["src", "tools"],
+  "exclude": ["**/__pycache__", "third_party"],
+  "pythonVersion": "3.12",
+  "venvPath": ".",
+  "venv": ".venv",
+  "typeCheckingMode": "standard"
+}

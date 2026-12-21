@@ -1,0 +1,40 @@
+# SnakeOIL: notes for the coding assistant
+
+SnakeOIL is a Python dialect (`.pyoil` files) that compiles into SysML v2 text. The workflow is the
+seven-phase `dev-workflow` (plan first, test first, fresh-agent verification, the owner signs the
+gates). Start with `specs/snakeoil/handover.md`. The owner is called "maldun" in documents.
+
+## Code standard (A-54)
+The code follows the established standard of its language, enforced by that ecosystem's tools. A
+failed check is fixed in the code, never by loosening a configuration or suppressing a finding
+without a reason that maldun has approved (a reason is written next to the `noqa` and logged).
+
+| Language | Standard | Formatter | Checks | Configuration (protected) |
+|---|---|---|---|---|
+| Python 3.12 | PEP 8, PEP 257, PEP 484 | `ruff format` | `ruff check` (incl. `C901` limit 8 and the bandit rules `S`), `mypy --strict`, `pyright`, `ty`, `complexipy` limit 8 (src and tools), `constants_check.py` | `ruff.toml`, `pyrightconfig.json`, `pyproject.toml` (mypy) |
+| Java (`tools/*.java`) | Google Java Style | none yet | the pilot's compiler | none |
+| Shell | Google Shell Style Guide | none yet | `bash -n` | none |
+| Emacs Lisp (`tools/emacs`) | the Emacs Lisp conventions | `emacs` indentation | byte-compile | none |
+
+Python rules that the checks enforce:
+- Constants live in constants modules (`constants.py`, `*_constants.py`) of `src/snakeoil/` and are
+  `Final` and immutable; the modules of the reader and the writer are in `support/` (node borders).
+- Functions stay at complexity 8 or less (`complexipy`, ruff `C901`).
+- No `type: ignore`; a marker attribute is set with `_mark` in `vocabulary.py`.
+- `assert` may narrow a type for mypy (`S101` is off); other bandit findings need a reason.
+
+The checkers are pinned with hashes in `requirements-dev.lock`. The stages are in `stages.yaml`
+(`format`, `lint`, `types`, `pyright`, `ty`, `constants`, `complexity`, `node-borders`, and the
+test steps); run them with `python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml`.
+
+## Protected material
+`tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`,
+`decomposition.yaml`, `plausibility.yaml`, `deferred.md`, `test-requirements.md` and `.claude/**` are
+denied to agent edits. A change is staged in `specs/snakeoil/staging/<name>/` with an install script
+that maldun runs from the repository root. Approved, Verified and Validated are set by people only.
+
+## Working rules
+- Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
+- Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
+- No `git stash` or `git checkout` in the working tree.
+- Use `.pyoil` for model files (not `.pyio`).

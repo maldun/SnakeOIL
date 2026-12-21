@@ -1,0 +1,116 @@
+# Prototype test RESULTS (agent-written). Declaration: prototype-tests.yaml. Run log: prototype/runs/2026-11-19-prototype-tests.md
+prototype_results:
+  PRT-01:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 96abf37e12f0
+  PRT-02:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 2188a8121db1
+  PRT-03:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 49f898fe9351
+  PRT-04:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 983221089a41
+  PRT-05:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-19
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 9b547cc3c015
+  PRT-06:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 909b89b87c6a
+  PRT-09:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: ff30de88cdd1
+  PRT-07:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: 8b9a7963a7f3
+  PRT-08:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: b8d0cebe3cd2
+  PRT-10:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: e77538c56317
+  PRT-11:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-27
+    source: specs/snakeoil/prototype/runs/2026-11-19-prototype-tests.md
+    fingerprint: cca1f2c09b5d
+  PRT-12:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-28
+    source: specs/snakeoil/prototype/runs/prt-12-snake-state-ref.sysml
+    fingerprint: 6174857e297e
+  PRT-13:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-13-part-defs.sysml
+    fingerprint: b5c567046423
+  PRT-14:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-14-generalization.sysml
+    fingerprint: cf3d868c3775
+  PRT-15:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-15-subsetting.sysml
+    fingerprint: c9b85d1486b4
+  PRT-16:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-16-redefinition.sysml
+    fingerprint: 9a13c52c5cd8
+  PRT-17:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-11-29
+    source: specs/snakeoil/prototype/runs/prt-17-redefinition-same-name.sysml
+    fingerprint: 6d3f7a1a0e71
+  PRT-18:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-12-01
+    source: specs/snakeoil/prototype/runs/prt-18-derivation.sysml
+    fingerprint: e0ef9badef38
+  PRT-19:
+    outcome: pass
+    hardware: HW-owner
+    date: 2026-12-01
+    source: specs/snakeoil/prototype/runs/prt-19-derivation-named.sysml
+    fingerprint: 8a0a521d5af9

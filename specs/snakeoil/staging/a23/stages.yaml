@@ -1,0 +1,15 @@
+# Stage ladder of SnakeOIL (M27). Slice 1 steps; later slices add translator checks.
+stages:
+  budget_s: {0: 10, 1: 120, 2: 600, 3: 1800}
+  required_for_merge: [1, 3]
+  review_starts_after: 3
+  long_run_max_age_days: 7
+
+steps:
+  - {id: format,   stage: 0, cmd: ".venv/bin/ruff format --check src tests", needs: []}
+  - {id: lint,     stage: 1, cmd: ".venv/bin/ruff check src tests", needs: []}
+  - {id: types,    stage: 1, cmd: ".venv/bin/mypy src", needs: []}
+  - {id: accept,   stage: 1, cmd: ".venv/bin/pytest tests/acceptance -q", needs: []}
+  - {id: integrate, stage: 1, cmd: ".venv/bin/pytest tests/integration -q", needs: [accept]}
+  - {id: integrate-pilot, stage: 3, cmd: ".venv/bin/pytest tests/integration -q -m large", needs: [integrate]}
+  - {id: smoke,    stage: 3, cmd: ".venv/bin/pytest tests/smoke -q -m large", needs: [accept]}

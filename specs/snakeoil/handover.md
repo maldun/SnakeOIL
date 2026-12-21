@@ -1,0 +1,569 @@
+# Handover: SnakeOIL
+
+## Start here (end of the session of 2026-12-21)
+
+**State.** Branch `goal/mvp`, 518 commits ahead of `main`, 43 not pushed to `origin/goal/mvp`; no CI. The tree of `src`, `tests` and `specs` is committed; untracked are only `input/` files, `staging/poc/`, `specs/mia/` and the Emacs autosave files (see below). Verified with accepted deviations (`verification-report-g-mvp-4.md`). Model files now end in **`.pyoil`** (another session renamed `.pyio`; use `.pyoil` in anything new). **Last full ladder: all 15 steps PASS on `eb8af7f` (2026-12-21 20:29 to 20:41, local, not CI evidence), which is BEFORE the code change of A-57/A-58 (`55ef4d7`, 20:42).** No full ladder has run on the current `HEAD`; the fast suite on it gives 1232 passed. **First thing to do: run `python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml --keep-going` on a clean tree (about 12 minutes), then update the evidence table of `quality.md`** (it still says `eb8af7f`).
+
+**Closed since the part below (all signed by maldun, installed, headings approved).**
+- M-1: REQ-CHK-013 approved (A-52 complete). M-2: A-53 moved the evidence of REQ-REF-012 into protected acceptance checks (TC-REF-019 to 022).
+- M-5, code standard: **A-54**. `src` and `tools` pass ruff (complexity 8, bandit rules `S`), strict mypy, pyright (standard mode), ty, `complexipy` 8 and `constants_check`; constants live in constants modules (`support/` holds the reader and writer ones because of the node borders); `ruff.toml` and `pyrightconfig.json` hold the configuration; `CLAUDE.md` names the standard; the lock has 16 packages with hashes (`complexipy`, `pyright`, `ty`, `nodeenv` added; `sbom.cdx.json` 19 components). `stages.yaml` has the gates `pyright`, `ty`, `constants`, `complexity`. `pip-audit` on the lock: no known vulnerabilities (tool in `~/.cache/snakeoil-tools/v312`, not in the lock).
+- M-6 and L-7: **A-59**: REQ-TRN-004 to 008 (output UTF-8, written into, failed write, output is not the model, model file encoding) and REQ-DGN-006 and 007 (integer range, cut at 40 characters), approved; TC-TRN-014 to 018, TC-DGN-006 and 007; the unit checks moved into protected acceptance checks (`test_output_a59.py`, `test_output_encoding_a59.py`, `test_input_a59.py`, `test_numbers_a59.py`, `test_long_names_a59.py`); 1218 fast checks.
+- **A-60** (container of the reference check): REQ-CHK-015, no network, all capabilities dropped, no gain of privileges, a read-only root file system and a writable `/tmp` (`CONTAINER_OPTIONS` in `refcheck/constants.py`, TC-CHK-015 fast and TC-CHK-016 large with the real engine); verdicts of the pilot unchanged. THR-006 of `threat-model.md` is closed (residual risk low).
+- M-7 in part: `quality.md` (**Approved**) and `threat-model.md` (**Approved**, out-of-scope items accepted by maldun); **A-56** gave 12 requirements a `Quality:` line and added REQ-REP-007 (code standard gates, TC-REP-007, protected check `test_code_standard_a56.py`). `quality_check`: 0 errors.
+
+- **A-61**: `Quality:` lines on REQ-SYN-002, REQ-TRN-005, REQ-TRN-007 (security), REQ-TRN-006 (reliability), REQ-DGN-006 (functional suitability), rows of `quality.md` and the mitigations of `threat-model.md` follow; documents only. REQ-DGN-005 keeps `reliability`. `quality_check`: 0 errors, 0 warnings.
+- **A-57 and A-58** (commit `55ef4d7`): names are written as they are, no snake-to-camel conversion; the translator derives no name except the subject reference `_SnakeGame`; `tools/model_names.py` converts the names for the comparison with the OMG originals (REQ-CHK-017). Details and numbers in `implementation-log.md`. Known issue: a module named like a library feature (`docs/deviations.md`).
+
+**Open, in the order I would take it (all maldun's to decide or sign).**
+1. Full ladder on `HEAD` (see State), then the evidence table of `quality.md`.
+2. Two open points of `threat-model.md`, both yours: a size limit for model files (THR-002; none today); `trust: boundary` and `threats:` on the entry points in `decomposition.yaml` (protected: an amendment with an install script). THR-006 is closed by A-60, the Quality lines by A-61.
+3. M-7 rest: `deploy/build.sh` (version set to `0.1.0` in `pyproject.toml`, 2026-12-21). The `decomp-baseline` tag is set (annotated, on `765649c`, local, not pushed); `date-released` in `CITATION.cff` is `2026-12-21` and must equal the day of the release tag `v0.1.0` (commit phase). **CI is deferred (maldun, 2026-12-21):** no artifacts are built yet and the stage logs (`.stages/log.jsonl`) hold the evidence; revisit with the first artifact. Until then `merge_gate.py` needs `--allow-local` on a clean tree (the run of `5c28c54` was dirty: `input/Concept.md` and the autosave file were modified). M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
+4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
+5. `Accepted by` of the four goals (CORE, SNAKE, CORPUS, G-MVP), signed together at the merge.
+6. A copy of `third_party/` on another disk.
+7. A-57 and A-58 are done (REQ-CHK-017 and TR-A57-001 approved, REQ-SWR-014 withdrawn into REQ-SWR-007, A-55 updated and committed). Next: the hardening of the core, then steps 2 to 4 of A-55 and the reverse translator (G-REVERSE).
+- `pyright` downloads Node at its first run; that download is not hash-pinned (noted in the lock header).
+- **Idea, not planned:** importing parts and other objects from another `.pyoil` file does not work today (warning, then "undefined type"); see `ideas/cross-file-imports-notes.md`.
+- Other sessions work in this repository: untracked `amendment-a55-*` (a draft: its derived-name rows are gone with A-57/A-58 and need an update, and it still waits for the hardening), `staging/a55/`, `staging/poc/`, `specs/mia/` and the files in `input/` (maldun's work in progress: `snake_oil.pyoil`, the corrected copy) are not part of the commits; do not commit them with other changes.
+
+## Earlier in the session of 2026-12-21 (first part)
+
+**State.** Branch `goal/mvp`, 447 commits ahead of `main`, 130 not pushed to `origin/goal/mvp`; no CI. The whole goal is **verified with accepted deviations** (`verification-report-g-mvp-4.md`, signed); both of its conditions are closed in the records (B-1 by A-46, B-2 by A-49). The Verify rows of G-MVP and G-MVP.CORE are `done` (`77aefdc`). Last green run of all 11 stages: clean clone at `cab714f` (1209 fast checks, accept-pilot 51, integrate-pilot 13, smoke 18, unit-pilot 6; local and dirty, so not CI evidence).
+
+**What this session did (amendments, all signed by maldun, installed, headings approved).**
+- A-45 licence check (REQ-REP-005), A-47 its `ruff format`.
+- A-46 retroactive approval of six changed protected checks (B-1).
+- A-48 graph comparison of translations and OMG originals (`tools/model_graph.py --port <name>`, REQ-REF-015/016, 18 large checks).
+- A-49 maldun's SysML review of the nine OMG ports (B-2); the `X` of row 7 in `manual-tests.md` stands in the wrong column (maldun: same structure).
+- A-50 goal records describe the work (M-4 a to c); A-51 record of the batch approval of 2026-12-20 (M-3).
+- A-52 hashes for lock file, downloads and base image, bill of materials `sbom.cdx.json`, REQ-ENV-009/010, REQ-CHK-013/014, REQ-REP-006 (M-1, part of M-7). `CITATION.cff` and `docs/ai-use.md` (M-7). Backup of `third_party/` (M-8) at `~/prog/Skills/SnakeOIL-third_party-backup-2026-12-20` (same disk). M-9: merge request, release notes and current state refreshed.
+
+**Open, in the order I would take it (all maldun's to decide or sign).**
+1. **REQ-CHK-013 is still `Draft`** (`nodes/N-5-reference-check/requirements.md`); the other four requirements of A-52 are approved. M-1 is closed in the records once it is approved and committed (`model_sync --write` afterwards, commit the three `specification.sysml` files too).
+2. Medium findings still open: M-2 (evidence of REQ-REF-012 in unprotected unit tests), M-5 (code standard: constants 56, `complexipy` 15, pyright 2, ty 3), M-6 (behaviour without a requirement), M-7 rest (`quality.md`, `threat-model.md`, CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0`), M-4 (d) (VAL-001/VAL-002 against `test-spec.md`, Phase 7). Not done in A-52: `pip-audit` on the hashed lock.
+3. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
+4. `Accepted by` of the four goals, signed together at the merge: CORE, SNAKE, CORPUS, then G-MVP. No script touches those lines.
+5. A copy of `third_party/` on another disk (the OMG ports exist only there, untracked).
+
+**Careful with.**
+- Commit by path, never `git commit -am`: the repository tracks the Emacs autosave file `specs/snakeoil/#requirements.md#` (modified while `requirements.md` is open), and lock files `.#requirements.md` are untracked. `specs/mia/` is untracked and not part of this project's work.
+- After approving requirements in Emacs: run `python3 ~/.claude/skills/dev-workflow/scripts/model_sync.py --spec-dir specs/snakeoil --write` from the repository root (`--spec-dir .` gives a wrong package name) and commit the regenerated `specification.sysml` files with the approvals.
+- Protected paths change only through staged scripts (`staging/aNN/`) that maldun runs; each amendment has a heading patch (`install-aNN-headings.sh`) to run before its main install.
+- Two Gwenview windows from my session may still be open; close them if you like.
+
+## Earlier state (2026-12-20: the whole goal verified a fourth time, report signed; B-1 and B-2 closed)
+
+**State.** Branch `goal/mvp`. The whole goal was verified a fourth time by a fresh session: `verification-report-g-mvp-4.md` (tree `c71080b`, commit `0b7aba0`, signed `1b9b116`): **verified with accepted deviations**, on two conditions that only maldun can close, B-1 (retroactive approval of the changed protected checks, now also `651a3a7`) and B-2 (SysML review of the OMG ports); both are closed in the records (A-46, A-49, signed). 0 Blocker, 0 High, 9 Medium, 11 Low, 4 Info. The Verify rows of G-MVP and G-MVP.CORE name it (`2367428`) and stay `in progress`: the state word is maldun's to change now that both conditions are closed. No CI. Next for maldun: the Medium findings M-1 (A-52, once REQ-CHK-013 is approved), M-3 (closed by A-51), M-4 (closed by A-50 except item d), M-7 (partly: A-52), M-9 (refreshed 2026-12-21), M-8 (done: backup of `third_party/`; a copy on another disk is still yours), M-1, M-2, M-5, M-6, M-7 (go to Phase 2 or 3 when you decide) and the goal acceptances.
+
+**Evidence of the verification (clean clone at `b8f1c65`, not CI).** Protected diff `cfad8e3..HEAD` empty; 1190 fast checks, ruff and strict mypy clean; all 10 stages pass (accept-pilot 33, integrate-pilot 13, smoke 18, unit-pilot 6 with the probe check TC-SWR-090); 14 examples byte-identical to `cfad8e3`; every A-35 reproduction I could rebuild is fixed; new probes (state machines, `connect`/`flow` ends, derivation ends) found no hidden names and no false errors. Install dry run in a copy: both scripts idempotent, then `trace_check` 0 errors and `model_sync` clean.
+
+**Low findings of the report**
+- L-1: **closed** (`f68bd34`). Two mutants of `writer/hiding.py` survived: line 305 (`type_port` against `type_attribute`) is now killed by `test_a_port_definition_and_an_attribute_definition_ask_their_own_set`; line 157 (derivation end kind) is equivalent, because the reader requires one `Original` and at least one `Derived` end. 1191 fast checks pass now.
+- L-2: one Java stack trace from `tools/model_compare.py` while the stage ladder ran in parallel; not reproduced in 3 re-runs. Look again if CI shows it.
+- L-3: only the large check TC-SWR-090 compares `writer/library_features.py` with the pilot (see the decision below).
+- Not run by the verifier: the A-35 mutant sets, `Dump.java` and table mutants, the security and static tools (`bandit`, `semgrep`, `vulture`, `pip-audit`, `gitleaks`, `pyright`, `ty`, licences).
+- Pitfall: a mutant that changes one character and is undone within the same second leaves a stale `.pyc`; delete `__pycache__` between mutants.
+
+**Where things are**
+- `src/snakeoil/writer/hiding.py`: the scopes and `captured(scope, place, ...)`; `writer/requirements.py` `report_captured`; `writer/library_features.py` is generated, do not edit by hand.
+- `tools/probe_library_features.py --write` regenerates the sets from the pinned pilot (about 6 minutes, needs podman and `snakeoil-dev`); `--check` compares them (large test `tests/unit/test_library_features.py`). Run `--write` when `tools/pins.toml` moves to another pilot release, then `ruff format`.
+- `tools/Dump.java`: `signature()`, `dump(e, indent, inKey)`.
+- Tests: `tests/unit/test_hidden_names_a35_findings.py`, `test_library_features.py`, `test_model_compare_a35_findings.py` (large).
+- Staging: `specs/snakeoil/staging/a35/` and `a36/` (install scripts, idempotent; A-35 first), already installed; `staging/install-a35-a36.sh` runs both plus the follow-up checks.
+- Reports: `verification-report-a35.md`, `verification-report-a36.md`; the brief `verification-brief-a35.md` is stale (A-35 commits, a scratchpad that is gone).
+
+**Pitfalls learned**
+- The Check JVM overflows its stack over hundreds of files: the tool runs `java -Xss512m` with chunks of 400.
+- `pgrep -f` or `pkill -f` with a pattern that is in your own command line kills your shell (exit 144). Find the PID with `ps -eo pid,args | grep "[p]attern"`.
+- A probe of the pilot must switch the hiding rules off (`mock.patch` of `report_hidden` and `report_captured`), or the writer refuses the probe.
+- A clone for `run_stages.py` needs `third_party/` and a `.venv` link, and `PYTHONPATH=<clone>/src`.
+- Scratch probes of the A-36 verification: `/tmp/claude-1000/s/213902045373/scratchpad/v36/`; not durable.
+
+**Done today (2026-12-20)** (commits in `git log`, newest first)
+- Node borders closed: A-38 (code map, trust decisions), A-39 (shared helpers in `src/snakeoil/support/`), the refactoring `57455cb` (N-2 and N-3 wire their children), A-40 (`node-borders` step). `node_boundary_check`: 0 errors (was 10); `decomp_check`: 0 errors, 1 warning (N-3.1 leaf exception). All signed (`84b445e`); 1191 fast checks pass; the pilot stages were not run after the refactoring.
+- A-37 installed and committed (`7199ec7`), signed (`3c6c246`): REQ-WRT-012 to 014 and REQ-CHK-012 refine REQ-STR-041 to 043 and REQ-REF-012; REQ-SWR-063 to 067 re-parented; REQ-REF-011, 013, 014 whole-node (`decomposition.yaml` step 6 decides them). `decomp-check`: 0 errors, 14 warnings.
+- `architecture.sysml` rewritten (`81bb9b9`, `bb146a1`): part tree = node tree, one port def `<'IF-nnn.port'>` and connection per interface, binds for boundary ports. Picture of the tree: `architecture-tree.png`, drawn by `architecture-tree.py` (`9c30e37`); the requirement-mode renderer shows no nesting yet (prompt: `/home/maldun/prog/Lisp/requirement-mode/docs/prompt-structure-view-nesting.md`).
+- All 315 Draft requirements and test requirements Approved, signatures A-31, A-33 to A-36 and the reports A-30 to A-36 (`22ce812`); A-35/A-36 test requirements installed (`6e18fe7`); slice proposals moved to `specs/snakeoil/history/` (`cc84e0a`); L-1 of the A-36 report closed (`f68bd34`).
+
+**Waiting for maldun**
+1. (done, `24946a7`) N-5 document approval and the model mirror after the A-37 approvals.
+2. (done, `3c6c246`) A-37 signed in `amendment-a37-parent-links.md` and in the log entry.
+3. (done) Heading states of A-29 to A-43 are `approved` in `implementation-log.md`; `spec-form` has no findings. The 12 old fragments `test-requirements-aNN` (A-22 to A-36) moved from `staging/aNN/` to `history/` as `.txt` (they are data of the install scripts, which read them there; as `.md` files `spec-form` warned about their `Status: Draft` lines).
+4. (decided by signing A-37) REQ-CHK-012 stays under N-5; the amendment text still lists the N-5 or N-6 question as open. If you meant N-6: move REQ-CHK-012 into the N-6 requirements by a new amendment.
+5. (done) A-38 (`04ef6e5`), A-39 (`d66ffe1`) and A-40 (`ec6d6ea`) are installed, committed and signed (`84b445e`). `node-borders` is a stage-1 step now; it needs the system python with PyYAML and `~/.claude/skills`, so it is local until CI exists.
+6. (decided 2026-12-20) The generated table `writer/library_features.py` stays compared with the pilot by the large check TC-SWR-090 (about 6 minutes) only; the writer does not ask the pilot at run time. Revisit if the table drifts after a pilot update.
+7. G-SNAKE is **Agreed** (`eb7589c`), but the MVP comes first (maldun, 2026-12-20): no work on G-SNAKE yet. Notes for later, all in `goals/G-SNAKE/goal.md`: OC-2 is the same model, scenarios and a **fixed seed** giving the same states and result, written so that a second implementation can be checked (Python first). Follow-up goals, only noted: (a) **termination proof** as a subgoal, a showcase of behavioural proof in both directions (the claim fails with a counterexample, a looping snake; a counter that ends the game after W*H steps without food closes the hole; then a variant proof holds); it needs the full-board transition to `over`; (b) **second implementation in Rust**, Rattle (an Anthropic research preview of 2026-12-17, x86-64 Linux, not maintained) at a later point, to check reproducibility. Still open from this item for the MVP: the review of `tests/helpers/references/` and the owner items of the sections below.
+8. `goal_check` for G-MVP (2026-12-20): 134 errors. 132 are GL5, 66 requirements in the scope of two subgoals that are not frozen: **A-42** is staged (`staging/a42/`, four slices `syn`, `ref`, `srd`, `nodes`, or all with no argument): run `staging/a42/install-a42.sh`, commit, sign the entry. Then left: GL4 (G-MVP.CORPUS has not agreed to the split, `Agreement` line), GL1 (G-MVP and G-SNAKE both open; ends with G-MVP), 4 GL11 and 1 GL10 warnings. The verdict of `verification-report-a36.md` is signed; the goal tables record the Verify phase (`2367428`).
+9. Run the renderer prompt in the requirement-mode project, if you want the tree drawn in Emacs.
+
+**Stage run after A-52 (2026-12-21, clean clone at `cab714f`, not CI: the clone had a `.venv` link and `third_party/`, so the run counts as dirty).** All 11 steps pass: format, lint, types, node-borders 0 errors, unit 465, accept 723, integrate 21 (1209 fast checks), accept-pilot 51 (282 s), integrate-pilot 13 (58 s), smoke 18 (98 s), unit-pilot 6 (268 s). Before: the run at `9de6caf` (after A-48) passed with 1203 fast checks; the earlier runs are listed below it.
+
+**Stage run after A-45 to A-48 (2026-12-20, clean clone at `9de6caf`, not CI: the clone had a `.venv` link and `third_party/`, so the run counts as dirty).** All 11 steps pass: format, lint, types, node-borders 0 errors, unit 464, accept 718, integrate 21 (1203 fast checks), accept-pilot 51 (282 s; 33 before A-48 plus the 18 large cases of the graph comparison), integrate-pilot 13 (59 s), smoke 18 (83 s), unit-pilot 6 (404 s, with TC-SWR-090). Earlier runs: `60f4eb2` (after A-47) all 11 passed with 1194 fast checks and accept-pilot 33; `8d843fd` failed only `format` (the A-45 check was not formatted, fixed by A-47); `e945edb` (refactoring) 10 steps passed.
+
+**Installed and signed (2026-12-20).** A-42 (`01fc1fc`, signed `bef3a69`), A-43 (`e366ec9`, signed `28ac5e3`) and the heading states of A-42 and A-43 (`staging/a44`, `8dc5ad9`) are in; `spec-form` has no findings. The merge request, the release notes and `deployment/current-state.md` are brought up to date with report 4 (`52d96c8`, `10404a9`).
+
+**A-45, the licence of the files (2026-12-20, done).** After the change to MPL-2.0 (`33b9f48`) nothing checked the licence. New REQ-REP-005 (parent HR-003, status **Approved** by maldun) and TC-REP-005 with TR-A45-001; the check is `tests/acceptance/devenv/test_licence_a45.py` (3 checks: every `.py`, `.pyoil`, `.toml`, `.java`, `.el` file of `src/`, `examples/` and `tools/` has `SPDX-License-Identifier: MPL-2.0` in its first 3 lines; the scan reports a file without it and one with another identifier; `LICENSE`, `pyproject.toml` and the README name MPL-2.0, no `COPYING`). It found 11 files without the line (`model.py`, nine files of `refcheck/`, `tools/pins.toml`); fixed in `514d14e`. Installed and signed `368c3d6`, heading `approved` `3f655d5`, requirement approved `7f1ba91`. The tests (protected, acceptance, smoke, integration, helpers; `tests/unit` partly) carry no identifier by decision of maldun; `test-spec.md` stays `Draft` as a document (an approval of the whole file was reverted, `f34c03c`). 1194 fast checks pass.
+
+**A-48, graph comparison (2026-12-20, done).** maldun's idea for B-2: compare the models as graphs. `tools/model_graph.py` (9 unit checks) builds a graph from the pilot's dump (nodes by kind and attributes, no names; edges for ownership and references; a chain by its parts), compares by colour refinement and confirms with an exact match ("not decided" if the search is too long), and lists the names that differ between matched elements. Accepted deviations are counted edits (`tests/helpers/omg_patterns.toml`: D-16 import of `ScalarValues`, the documentation of the Flashlight port (A-18), D-7 inline, D-11 typing). It is a second step beside TC-REF-014. REQ-REF-015 and 016 (approved, frozen like REF-011 to 014), TC-REF-023 to 025, TR-A48-001; 18 large cases (the nine ports, each with one edit left out, eight planted changes, renames and order). Result on the nine OMG pairs: equal after the edits; the only differing names are package names (D-4). Signed, installed `9f4a378`, requirements approved `0969668`, heading `a1e470a`. REQ-REP-005 got a `Whole-node` line and step 1 of N-0 decides it (a `decomp_check` error of A-45 that I had missed). Later uses of the graph (integration of nodes, reverse translation, version changes) are noted in `amendment-a48-graph-comparison.md`; the code stays in `tools/` until a second use exists. For B-2 the review of the five Flashlight differences can use the same tool.
+
+**A-52, supply chain and bill of materials (2026-12-21, installed `cab714f`; M-1 and part of M-7).** `requirements-dev.lock` lists 12 packages with 266 hashes and the image installs with `--require-hashes`; the Containerfile names the base image by digest (`06c1f157…`, the image the checks ran with); `tools/pins.toml` has `kernel_sha256` (the pilot zip) and `examples_sha256` (the uncompressed examples tar), checked by `src/snakeoil/refcheck/checksum.py` before anything is unpacked (a pin file without a value checks nothing; the committed one has both). `tools/make_sbom.py` writes `sbom.cdx.json` (CycloneDX, 15 components); `docs/ai-use.md` and `CITATION.cff` (author `alias: maldun`, `date-released` is a placeholder to set at the tag) came before it. New: REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-REP-006, TC-ENV-009, TC-ENV-010, TC-CHK-013, TC-CHK-014, TC-REP-006, TR-A52-001; changed protected checks: TC-ENV-002 and TC-REP-004. Four of the five requirements are approved (`REQ-CHK-013` still `Draft` on disk when I wrote this: maldun to approve). `release_check`: 0 errors (was 3), warnings S2 (SPDX line in tests) and S4 (no DOI). Real files: the new code accepted the real examples archive and the real pilot zip; the image builds and has the pinned tools. Not done: `pip-audit` on the hashed lock; I did not run the new checks red against the old files. M-7 is only partly closed: no `quality.md`, `threat-model.md`, CI, `decomp-baseline` tag, `deploy/build.sh`, and `pyproject.toml` still says `0.0.0`.
+
+**A-50, goal records (2026-12-20, done; closes M-4 a to c).** The records now say what happened: the work of CORE, SNAKE and CORPUS was done in the line `goal/mvp`, no branch `goal/mvp.snake` or `.corpus` exists. CORPUS `Agreed`; Plan, Implement, Verify `done` and Commit `in progress` for CORPUS and SNAKE; G-MVP Plan and Implement `done`, Commit `in progress`; the Agreement names read `Mal'Dun Finsterschreck`. Signed, heading patch and script installed by maldun, `87420bc`. `Accepted by` of the four goals is untouched: maldun signs them at the merge into `main`, in the order CORE, SNAKE, CORPUS, G-MVP. Open: M-4 (d) VAL-001/VAL-002 against `test-spec.md` (Phase 7); GL1 ends with the merge.
+
+**A-51, batch approval (2026-12-20, done; closes M-3).** Record of the 315 items approved in one batch (`22ce812`: 271 requirements, 40 test requirements, 4 high-level items) for M-3; `review-log.md` is not edited. maldun signed with option 1: the batch was a deliberate approval, this entry is its record (heading approved).
+
+**B-2 closed (2026-12-20).** A-49 (`db5fe4d`, signed) records maldun's review of the nine OMG ports in `manual-tests.md` M-A: same structure, example 1 with accepted deviations (D-7 and the others the graph check lists), nothing outside `docs/deviations.md`; the `X` of row 7 stands in the wrong column (maldun: misplaced, means same structure; the cells were left as entered). What the review rested on: `tools/model_graph.py --port <name>`, the Flashlight pictures `review/1-flashlight/7-graph-*.png` and the diagrams (the `^` marks of the translated diagrams are D-7; the 8 and 5 `^` marks of the original's tree and interconnection diagrams were not looked at). The statuses of D-4, D-5, D-8, D-9, D-13, D-14, D-15 in `docs/deviations.md` stay as they are until maldun says so. The heading patch `staging/a49/install-a49-headings.sh` is staged. The backup of `third_party/` was refreshed (1834 files, checksum equal).
+
+**B-1 closed (2026-12-20).** A-46 (`cec0f4f`, corrected `7471c5a`) records the six changes of protected checks without an approval record (`536ae2d`, `b025adf`, `8da283b`, `48e95b3` twice, `651a3a7`) and the cut-off approval line before A-18; signed `4116c21`, heading `approved` `f91cba5`. **B-2 is open** (SysML review of the OMG ports): `manual-tests.md` is open for maldun; the table is empty. maldun looked at the Flashlight: five translated elements are extra (definition `IlluminateRegion` and its typing, import of `ScalarValues`, the documentation comment), which `docs/deviations.md` lists. Idea of maldun for an automatic second step: compare the models as graphs. A spike on the nine dump pairs of `third_party/manual-tests/review/` (script and pictures in the job's scratch folder, not kept) finds exactly those elements; it is not committed. Open: decide whether it becomes an amendment (A-48). The backup of `third_party/` (M-8) is done (2026-12-20): `~/prog/Skills/SnakeOIL-third_party-backup-2026-12-20` (390 MB, 1830 files, the checksum of all files equals the original; outside the repository, on the same disk, so no protection against a disk failure).
+
+**Verification of the whole goal (2026-12-20):** brief `verification-brief-g-mvp-4.md`, report `verification-report-g-mvp-4.md`, signed by maldun (see State); the Verify rows of G-MVP and G-MVP.CORE name it (`2367428`) and stay `in progress` until B-1 and B-2 are closed. The stale statements it listed are corrected in the merge request, the release notes, `current-state.md` and here. Counts now: 415 commits ahead of `main`, 98 not pushed (2026-12-20).
+
+**Open for the agent**
+- Nothing is in progress. Candidates, if maldun wants them:
+  - `@pytest.mark.req` markers for REQ-RQR-034, REQ-SYN-012 to 042 and the four new requirements (36 `trace_check` warnings; markers in `tests/unit` are possible, in `tests/acceptance` the file is protected).
+  - The not-run parts of the A-36 verification: the A-35 mutant sets, `Dump.java` and table mutants, `bandit`, `semgrep`, `vulture`, `pip-audit`, `gitleaks`, `pyright`, `ty`, the licence check.
+- Not fixed from the A-35 report: L-3 (dead rules of `hiding.py`), L-4, L-5, L-6, and the A-34 list: G-1, G-2, and the older list: M-2 (no reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6 of `verification-report-a30-a32.md`.
+- The brief `verification-brief-a35.md` is stale (A-35 commits, a scratchpad that is gone). The documents `merge-request-g-mvp.md`, `release-notes-v0.1.0.md` and `deployment/current-state.md` were refreshed on 2026-12-20; the release notes still need the numbers of report 4 if wanted (for example the time for 50,000 parts: 4.9 s, not 15 s).
+
+## Earlier start (2026-12-20: A-35 verified once, A-36 fixes its findings; superseded)
+
+A-36 (`96e153e`) fixed the findings of `verification-report-a35.md`: `writer/library_features.py` written from the pinned pilot, one set for each place of the writer; package names and aliases; the comparison names unnamed elements by their full content and place. Verified in the section above.
+
+## Earlier start (2026-12-16: A-34 baseline committed, fix not implemented; superseded)
+
+**State.** Branch `goal/mvp`; the commit of this handover is the newest. No CI. **14 fast checks
+fail on purpose**, and the pilot checks of TC-REF-017 too: they wait for A-34. Everything else
+passed before the baseline (1079 fast). All 10 stages last passed at `ad5f46a`.
+
+**Next step: implement A-34** (`amendment-a34-hidden-names-and-comparison.md`)
+- The tried change is in `staging/a34/trial/`: from the repository root
+  `git apply specs/snakeoil/staging/a34/trial/trial.patch` and
+  `cp specs/snakeoil/staging/a34/trial/hiding.py src/snakeoil/writer/`.
+- On a clone, with the patch: the 17 new cases, 1093 fast and 33 large acceptance checks pass;
+  all examples and OMG ports translate. The other large checks and the stage ladder were not
+  run with it.
+- Then: run all checks and stages, CHANGELOG, log entry, commit. Then have it verified.
+- maldun was asked whether to implement it, and asked for this handover first; ask again.
+
+**Since the section below (2026-12-15 and 16)**
+- A-29 (members of a usage context), A-30 (output keeps the order of the model file), A-31
+  (translations compared with reference models, `tools/model_compare.py`), A-32 (hidden
+  names), A-33 (`examples/snake_game.pyoil`) implemented. Licence now MPL-2.0 (`LICENSE`).
+- `verification-report-a30-a32.md`: proposes A-32 and A-31 **Not verified** (H-1 to H-3, the
+  reason for A-34), A-30 and the licence verified with findings. The verdict is maldun's.
+  A-33, its correction and A-34 are not verified.
+- Goal **G-SNAKE** proposed (`goals/G-SNAKE/goal.md`): the Snake game and the language
+  extensions belong there. Explore notes `ideas/snake-goal-notes.md`; central question: does a
+  model that describes behavior become a program?
+- Throwaway prototype `prototype/snake/` (played and accepted by maldun), with
+  `DECISIONS.md`: what the model leaves open. `python3 specs/snakeoil/prototype/snake/play.py`.
+
+**Waiting for maldun**
+- Signatures (empty `Decided by:`): the A-31, A-33 and A-34 entries of `implementation-log.md`,
+  `verification-report-a30-a32.md`. Headings of signed amendments still say `proposed`.
+- REQ-SWR-021, 028, 031, 034 are Approved and describe the grouping that A-30 removed; new
+  texts in `amendment-a30-source-order.md`.
+- (done 2026-12-20: all Approved, see the top section)
+- G-SNAKE: agree the goal (`M-x requirement-agree-goal`); `goal_check` reports GL1 while G-MVP
+  is open.
+- Review of `tests/helpers/references/` (`rules.md` was written by the implementer, so for
+  several SysML forms the references are not independent).
+- From before: M-A table in `manual-tests.md` is empty; the verdicts and records listed in the
+  section below, as far as they are still open.
+
+**Open for the agent after A-34**
+- Verification report: M-1 (mutants that survive in A-30 and the type names of A-32), M-2 (no
+  reference for state machines and constraints), G-3, G-4, L-1, L-3 to L-6.
+- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md` are stale,
+  also on the licence.
+
+**Careful**
+- `third_party/` (OMG ports, originals, pilot, `manual-tests/`) exists on maldun's machine only
+  and is never committed. The OMG checks skip without it, and `accept-pilot` fails on a skip.
+- Protected paths are changed only by maldun running a staged install script (`bash ...`;
+  a `.py` patch with `python3`). After an install run
+  `model_sync.py --spec-dir specs/snakeoil --write`.
+- `rules.md`, the reference files and `omg_rewrites.toml` are inside `tests/helpers/`.
+
+## Earlier start (2026-12-13, end of day: fixes verified, manual review started; superseded)
+
+**State.** Branch `goal/mvp`, code at `144c9a3`, pushed; the commit of this handover comes on top. No CI. All 10 stages of `stages.yaml` pass locally (last run on the tree of `144c9a3`, before its commit). The check of the goal as a whole still stands at **Not verified** (`verification-report-g-mvp-3.md`: B-1, B-2, H-3, H-4 open); the verdict is maldun's.
+
+**Done since the section below**
+- The fixes of the third report were verified (`verification-report-g-mvp-3-fixes.md`, proposal *Verified with findings*); its findings N-1, N-3 to N-7 were fixed (`b52a01d`).
+- `b52a01d` was verified (`verification-report-g-mvp-3-fixes-2.md`, proposal *Verified with findings*, three medium, from writing `-o` through a temporary file). Fixed in `144c9a3`: the output is written into again, a failed write puts the old content back, a closed standard output gives no traceback. **`144c9a3` is not verified by a second session.**
+- Manual test sheet `manual-tests.md`. For its test M-A each of the 9 OMG examples has a check program that compares the model of the original with the model of the translation; all 9 pass.
+- Explore note for the formal checks goal (TLA+, implementation experiment): `ideas/formal-checks-goal-notes.md`. Not a goal yet.
+
+**Next, owner (maldun)**
+1. M-A, the SysML review of the OMG ports (closes B-2): run `python3 third_party/manual-tests/review/<n>-<name>/check.py` and judge the listed differences; the table in `manual-tests.md` is still empty. Main question: D-1 (Flashlight, `context` is only a part definition). Seen on the way: the Flashlight port's header comment becomes a `doc` (remove it from the port file if unwanted); the OMG derivation example itself binds `r1_2 ::> req1_1`.
+2. Approvals: the empty "Approved by" of the `stages.yaml` record (end of `implementation-log.md`); B-1, the retroactive record for the changed protected checks; H-3, H-4 (goal records); verdicts on the A-24 to A-27 and the two fix reports.
+3. Proposed requirement texts in `implementation-log.md` (output encoding, port values, integer limit, trigger rule, `REQ-RQR-035`).
+4. Decide: statements in the body of a `@port` method stay ignored? `tests/unit` as a protected path? The six questions at the end of the explore note.
+
+**Next, agent**
+- Include `144c9a3` in the next verification of G-MVP.
+- Open: W-6 (a very long number in `@requirement` arguments or an action body gives a traceback), W-7 (some file name and path errors); `-o /dev/stdout >> log` empties the log before writing, as before `b52a01d`; the other items of the M-2 row; L-6; `test_doc_check` 10 older errors.
+- `merge-request-g-mvp.md`, `release-notes-v0.1.0.md` and `deployment/current-state.md` predate `b52a01d` and `144c9a3`.
+
+**Careful**
+- The check programs live in `third_party/manual-tests/`, which is gitignored: they are on maldun's machine only and quote OMG (EPL-2.0) elements. Running one rewrites the files 3 to 6 of its folder. They need podman, the image `snakeoil-dev`, the pilot and the ports.
+- Run the stages with `python3 ~/.claude/skills/dev-workflow/scripts/run_stages.py --stages stages.yaml` (not with `.venv/bin/python`).
+
+## Earlier start (2026-12-13, after the third verification of G-MVP; superseded)
+
+**State.** Branch `goal/mvp`, pushed to `origin` up to `85c9245` (2026-12-13), no CI. `verification-report-g-mvp-3.md` (brief `verification-brief-g-mvp-3.md`, verified `856526a`, `62bec52`) proposes **Not verified**. The verdict is maldun's. Since the report: H-1 (output encoding, `3e63680`), H-2 (stages for `tests/unit`, `2e311a5`) and M-1 (port defaults and values, `06d3b25`) are fixed and committed; M-2 (integers the pilot cannot read) and `trigger=None` are fixed and committed too. None of these is verified by a second session. All 10 stages pass locally.
+
+**Next, owner (maldun)**
+1. H-2: the stages `unit` and `unit-pilot` are installed (maldun, `staging/unit-stage/`; all 10 stages pass locally). `tests/unit` itself is still not a protected path: a deny rule in `.claude/settings.json` is yours to decide.
+2. B-1: one retroactive approval record for the changed protected checks, or revert. B-2: a SysML-literate review of the OMG ports (OC-1).
+3. H-3, H-4: goal records (CORPUS agreement, GL5) and approvals. Verdicts on the A-24 to A-27 reports.
+4. Proposed requirement texts in `implementation-log.md`: output encoding ("H-1"), port values ("M-1"), integer limit ("M-2"), trigger rule (part 13), `REQ-RQR-035` (part 12).
+5. Decide: should statements in the body of a `@port` method stay ignored (M-1; the thermostat examples write `raise NotImplementedError` there)?
+
+**Next, agent:** the release documents (M-6, M-7; `handover-commit-phase.md`). Left from the report: the other items of the M-2 row (accepted with pilot warnings or silently), L-6, `test_doc_check` 10 older errors. Then a second verification of the fixes above by a fresh session.
+
+## Earlier start (2026-12-13, after a computer crash and A-26 part 13; superseded)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. The crash lost nothing: the last session had ended at `b62fae7` with a clean tree. Part 13 is committed (`dad0a61`), and so is the `ruff format` layout of the three slice 8 test files (installed by maldun): `ruff format --check src tools tests` passes.
+
+**Done:** parts 11 and 12 verified (`verification-report-a26-parts11-12.md`, proposal *Verified with findings*); P-1 to P-4 fixed test first (log "A-26, part 13"): the `trigger=` lambda drops nothing silently. 1008 fast checks pass (own run); the 50 large checks passed at `b62fae7`, not repeated after part 13.
+
+**Commit phase:** start with `handover-commit-phase.md` (review: `review-before-commit-phase.md`; G-MVP is not ready to merge yet).
+
+**Next**
+1. **Owner (maldun):** verdicts on `verification-report-a26-a27.md` and the parts 11-12 report; proposed Texts for `REQ-RQR-035` (log part 12) and the trigger rule (log part 13); the review log entries and tags of the list below.
+2. **Agent:** verify part 13 with a fresh session if wanted; then the commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
+
+The **Careful** notes of the next section still hold.
+
+## Earlier start (2026-12-12, after the second A-26/A-27 verification; its Next items 3 to 5 are done except the commit phase)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI, working tree clean apart from this file. HEAD `4f6a468`.
+
+**Done in this session**
+- A-26 and A-27 verified again by a session that had not written the fixes: `verification-report-a26-a27.md` (verified `fcbbf31`, verdict proposal *Verified with findings*, no blocker, V-1 to V-9). The verdict is maldun's and is not given yet (`98026bd`).
+- V-3 (a second error for a repeated part base used as a subject) and V-1 (weak checks) fixed test first (`56786e1`, log "A-26, part 11", `tests/unit/test_lost_constructs_f10.py`).
+- V-4 to V-7 fixed test first (`4f6a468`, log "A-26, part 12", `tests/unit/test_lost_constructs_f11.py`). After it (own runs): 998 fast and 50 large checks pass, ruff and strict mypy on `src` and `tools` clean, `trace_check` 0 errors, the 23 examples and ports translate, `test_doc_check` 10 older errors. Parts 11 and 12 are not verified by a fresh session.
+- Approvals: the batch approval `fec493f` had set more than intended. The 77 older requirements (49 in N-2.1, 28 in N-2.2) and the Status of `requirements.md` are Draft again (`8b179dc`); the 24 of A-24 to A-27 stay Approved. maldun then signed `TR-A24-001` to `003` and `TR-A25-001`, `002` (`a4e1674`). This replaces the "Draft items are signed" statement below.
+- One claim of the report is wrong: under V-3 it says `v = V()` gives a second error. A valid part class gives the same error, so that is no finding.
+
+**Next**
+1. **Owner (maldun):** give the verdict on the report; decide whether the review log gets entries for the A-24 to A-27 items (the rest of V-2); tags for A-26 and A-27 if wanted.
+2. **Owner (maldun):** the new Text proposed for `REQ-RQR-035` (parameter list rules of a constraint, log "A-26, part 12"; the Text is Approved and not edited).
+3. **Agent:** the `trigger=` lambda of a transition drops a default, `*a` and keyword-only parameters without a message (`lambda g=1: True` is accepted); not one of the findings. TC-SRD-126 still asserts no line.
+4. **Stage 0:** `ruff format` fails on three protected slice 8 test files, so `merge_gate.py` cannot pass. Stage reformatted copies with an install script for maldun.
+5. **Then:** verify parts 11 and 12 with a fresh session, commit phase (`CHANGELOG.md`, merge request and release notes predate A-22 to A-27; `deployment/current-state.md` is stale).
+
+**Careful**
+- `requirement-approve-drafts` approves every Draft item of a file: in the two N-2 files that is the 77 again; in `test-requirements.md` the 25 Draft items `TR-SL5-004` to `TR-SL9-005`. Sign single items with `C-c r S`.
+- V-8, GL4, GL5, `tests/unit/test_runner_concurrency.py` in no stage: left open.
+
+**Rules that still hold:** as listed in the next section.
+
+## Earlier start (2026-12-11, after A-26 part 10; superseded)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. HEAD `ffe0872` (code and docs of part 10 in `96346a6`). A-27 test requirements are installed (`911032a`); `trace_check` 0 errors, 32 warnings (older REQ-SYN markers only); `@pytest.mark.req` markers for REQ-SRD-120 to 125 and REQ-RQR-035 are in. F-A1 (low part, `V(Lamp, Lamp)`) and F-A8 (5, `docs/deviations.md`) are fixed, log entry "A-26, part 10". Evidence (agent's own runs, not verification): 960 fast pass; ruff and strict mypy on `src` and `tools` clean; the full large run (50) passed again at `fec493f` (3 min 26 s, 2026-12-11), after part 10.
+
+**Next**
+1. **Owner (maldun):** `staging/a28/install-tools-lint.sh` is run (2026-12-11; `tools` is in the steps format, lint, types; F-A6 (4) closed; `stages.yaml` is changed in the working tree, commit it). A-26 and A-27 are signed (`Decided by` in the log, headings `approved`, 2026-12-11; F-A7 a closed, tag them if you want). The Draft items are signed too (F-9 closed, 2026-12-11: 101 items in the three N-2 node files, with the older Drafts of those files, and the Status of `requirements.md`; mirrors regenerated, `trace_check` 0 errors, `model_sync --check` clean).
+2. **Agent:** verify A-26/A-27 again with a fresh agent (brief: `verification-brief-a26-a27.md`); then the commit phase (`CHANGELOG.md`, merge request, release notes are drafts that predate A-22 to A-27).
+3. **Left out on purpose, still open:** `@private @private` repeats lose nothing; TC-SRD-115 exempts the action in its protected code; `ruff format` fails on three protected test files; `tests/unit/test_runner_concurrency.py` is in no stage; GL4, GL5; the owner items of earlier sessions below.
+
+**Other sessions.** A requirement-mode command that approves an amendment is requested in `/home/maldun/prog/Lisp/requirement-mode/specs/requirement-mode/patches/request-approve-amendment.md` (another session works on it); nothing in SnakeOIL waits for it.
+
+**Rules that still hold:** protected paths (`tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`, `test-requirements.md`, `decomposition.yaml`, `plausibility.yaml`, `deferred.md`) are staged in `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the repository root; scratch files go to the session scratchpad; use "maldun"; regression test first, red then green, then log; no `git stash`/`git checkout` in the working tree; Approved, Verified and Validated are set by people only; commit messages end with the Co-Authored-By line; a verifier is a fresh agent that did not write the fixes.
+
+## Earlier start (2026-12-11, after the A-26 verification and its fixes; superseded)
+
+**State.** Branch `goal/mvp`, nothing pushed, no CI. A-26 was verified by a fresh agent: `verification-report-a26.md` (verified `4026b46`, verdict proposal *Verified with findings*, no blocker, 2 medium and 6 low findings F-A1 to F-A8). Since then (log: A-26 parts 8 and 9, A-27): F-A1, F-A2 (code), F-A3, F-A4 (a, b, d), F-A5 (tests), F-A6 fixed test first; F-A8 docs refreshed; A-27 (proposed, not approved) splits REQ-SRD-122 into 122 to 125, words REQ-SRD-120 as "class or method of a class", adds REQ-RQR-035, with scenarios TC-SRD-127 to 130, TC-RQR-037. Evidence (agent's own runs): 959 fast pass; ruff and strict mypy on `src` and `tools` clean; the full large run (50) passes at `911032a`, after all fixes of this session.
+
+**Next**
+1. **Owner (maldun):** run `specs/snakeoil/staging/a26/install-a27-test-requirements.sh` from the repository root (protected `test-requirements.md`; until then `trace_check` has 4 errors, the four new checks have no test requirement). Approve A-26 and A-27 (heading says "proposed"; tag or record in a commit of your own, F-A7 a) and sign the Draft items of A-24 to A-27 (F-9). Decisions already taken today: action return is `None` only, the Text names entry and exit actions, REQ-SRD-122 is split.
+2. **Agent after that:** `trace_check` and `req_lint` again; mark the unit tests with `@pytest.mark.req` for the new requirements (needs your OK, files under `tests/`).
+3. **Open findings of `verification-report-a26.md`:** the low part of F-A1 (a repeated base of a requirement class `V(Lamp, Lamp)` gives two messages); F-A6 (4) `tools/` is in no lint stage (needs a change of the protected `stages.yaml`, stage it); F-A8 (5) `docs/deviations.md` does not mention the new errors; F-A7 (a) approval records (yours). Then verify A-26/A-27 again with a fresh agent (new brief; the old one is `verification-brief-a26.md`), then the commit phase (`CHANGELOG.md`, merge request, release notes are drafts that predate A-22 to A-27).
+4. **Left out on purpose, still open:** `@private @private` repeats lose nothing; TC-SRD-115 exempts the action in its protected code; `ruff format` fails on three protected test files; `tests/unit/test_runner_concurrency.py` is in no stage; GL4, GL5; the owner items of earlier sessions below.
+
+**Other sessions.** A requirement-mode command that approves an amendment is requested in `/home/maldun/prog/Lisp/requirement-mode/specs/requirement-mode/patches/request-approve-amendment.md` (another session works on it); nothing in SnakeOIL waits for it.
+
+**Rules that still hold:** protected paths (`tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`, `test-requirements.md`, `decomposition.yaml`, `plausibility.yaml`, `deferred.md`) are staged in `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the repository root; scratch files go to the session scratchpad; use "maldun"; regression test first, red then green, then log; no `git stash`/`git checkout` in the working tree; Approved, Verified and Validated are set by people only; commit messages end with the Co-Authored-By line; a verifier is a fresh agent that did not write the fixes.
+
+## Earlier start (2026-12-07, after the A-26 fixes; superseded)
+
+**State.** Branch `goal/mvp`. Fresh-agent verification of A-24, A-25, T-50, T-51 is done: `verification-report-a24-a25.md` (verified `1fd625a`, verdict proposal *Verified with findings*, no blocker, 9 findings; the report and `CHANGELOG.md` are still untracked). Amendment **A-26** (proposed, not approved; log entries "A-26" and parts 2 to 6 in `implementation-log.md`) fixes F-1 to F-7 test-first, all committed, nothing pushed: F-2 `0e33c4c` (F-1 tool and F-2), F-3 `e0c6270`, F-4 `41e0f5b`, F-5 `9eb0e9e`, F-6 `4e0ba4d`, F-7 (this commit). Evidence (agent's own runs, not verification): 922 fast and 50 large checks pass (the large run was last repeated after F-6; F-7 touched `reader/requirements.py` and `reader/states.py` and the large run is not repeated), ruff and strict mypy on `src` clean, all examples and OMG ports translate.
+
+**What A-26 did.** F-1: `tools/no_skips.py` (a skipped check fails a stage). F-2: extra arguments of `@requirement(...)` and non-name assignment targets in a part are errors. F-3: type parameters, arguments of `@on_entry`/`@on_exit`, repeated or mis-annotated `initial`, second `subject`, guard/constraint/entry-action signatures, defaults of port members, repeated bases are errors. F-4: only the plain name or `snakeoil.<mark>` counts as a class mark (one error, not two). F-5: keyword errors name the keyword. F-6: tests for 11 of 17 mutation survivors (six are equivalent mutants). F-7 (code part): wording of two messages.
+
+**Next**
+1. Owner (maldun): (install-a26.sh done 2026-12-11: `tools/no_skips.py` is now in the step `accept-pilot` of `stages.yaml`; still to do: add a line to TR-A24-003, then F-1 is closed). Decide `staging/a26/requirement-wording-proposal.md` (changed Texts, new REQ-SRD-120, 121, REQ-RQR-034, and what REQ-RQR-033 should be); approve A-26; sign the Draft items of A-24, A-25, A-26 (F-9); the earlier owner items below stay.
+2. Agent after those decisions: write the accepted requirements and scenarios (TC for each new rule; the new unit tests are free and may be promoted), regenerate mirrors (`model_sync.py --write`), run `trace_check.py` and `req_lint.py`.
+3. Docs still stale (F-8): `deployment/current-state.md` (State line names slices 1 to 9 and A-21 only), the old "After T-50 ... Next" section below, "(proposed)" headings of A-24 and A-25 in `implementation-log.md`, `CHANGELOG.md` (untracked; its "Known limits" should list what is still not an error). Commit the verification report and the changelog when you want them in the history.
+4. Verify A-26 with a fresh agent after approval (this session also wrote the fixes). Equivalent mutants and the decisions of the F-6 entry are listed in its log entry.
+5. Not touched: F-3 items that were left (`@private @private` repeats lose nothing), TC-SRD-115 still exempts the action in its code (protected), `ruff format` of three protected test files, `tests/unit/test_runner_concurrency.py` in no stage, GL4/GL5, the owner items of earlier sessions.
+
+**Rules that still hold:** protected paths are staged in `specs/snakeoil/staging/<name>/` with an install script; scratch files go to the session scratchpad; use "maldun"; regression test first, red then green, then log; no `git stash`/`git checkout` in the working tree.
+
+## Earlier start (2026-12-05, after T-51, A-25)
+
+A-25 (attribute forms of the class marks, `plan-baseline-a25`, `b36aac9`) is implemented by T-51 (`5bd67dc`): 841 fast and 50 large checks pass (agent's own runs). The open question of T-50 is closed. Still open: sign the Draft requirements of A-24 and A-25, and verify A-24, A-25, T-50 and T-51 with a fresh agent. Brief for that agent: `verification-brief-a24-a25.md`. Below: the state after T-50.
+
+## After T-50, fixes of A-24 (superseded by the start section above; its Next list is done or moved)
+
+**State.** Branch `goal/mvp`, HEAD at the T-50 commits (code `aafaad9`) on top of `2333d7c` (`plan-baseline-a24`). The second verification of G-MVP (`verification-report-g-mvp-2.md`, verdict proposal *Not verified*, verified `8a980e1`) found G-1 (constructs dropped without a message) and G-2 (no stage ran the large acceptance checks). A-24 addresses both; T-50 implements it (committed).
+
+**Evidence** (agent's own runs, not verification): 830 fast and 50 large checks pass (real pilot); ruff check and strict mypy on `src` clean; stage 0 `format` fails on three protected test files (F-9, older than T-50).
+
+**Next**
+1. Owner (maldun): decide the open question in the T-50 entry of `implementation-log.md` (`@snakeoil.private` and the like are errors now, they were honored before); sign the new requirements of A-24 (Draft).
+2. Verify A-24 and T-50 with a fresh agent (the drafting session also did the second verification and the implementation).
+3. The other findings of both reports stay as listed below and in `verification-report-g-mvp-2.md`.
+
+## Previous state (after amendment A-23)
+
+**State.** Branch `goal/mvp`, HEAD `8a980e1`, tags up to `plan-baseline-a23`. Not committed: the commit-phase drafts of the ninth session (`CHANGELOG.md`, `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `deployment/current-state.md`) and this handover. Nothing merged, tagged for release or pushed.
+
+**Since the verification of G-MVP** (`verification-report-g-mvp.md`, verdict proposal *Not verified*, five blockers; it verified `379fc95`):
+
+| Finding | State |
+|---|---|
+| F-1 classes without a base dropped | fixed (A-22, T-49) |
+| F-2 OMG examples not shown | ports and pilot check added (A-22, TC-REF-010), deviations D-15, D-16; confirmation by a SysML reader still open |
+| F-3 29 requirements without check, F-4 integration missing | checks, stand-ins, contract suites and TC-INT-001 to 015 added (A-23) |
+| F-8 ruff findings in the examples | examples fixed (T-49); how `.pyoil` files are style-checked is not documented (open) |
+| F-13, F-15 | protected checks and architecture links added (A-23) |
+| F-5 to F-7, F-9 to F-12, F-14, F-16 to F-18 | open |
+
+**Evidence** (agent's own runs, not verification): on the installed A-23 tree 771 fast and 50 large checks pass (real pilot, nine ports present); after the status commits 771 fast pass, large not re-run (only status lines, history notes, mirrors and the log changed). Ruff and strict mypy clean, `trace_check` 0 errors (31 warnings), `decomp_check --require-files` 0 errors (10 warnings), `sysml_check` 0 errors (run before installation), `goal_check` 121 errors.
+
+**A-23 in short** (details: `implementation-log.md`). State machine requirements moved to the new nodes N-2.3 (REQ-SRD-047 to 058) and N-3.3 (REQ-SWR-030 to 036), IDs unchanged; new IF-001, 003, 005, 007, 008; REQ-STR-002 reworded to "first import"; all A-23 items Approved. Limits: the new checks could not be red first (each was shown to fail against broken copies, TR-A23-004); an integration step cannot swap one reader or writer inside a running translation (TR-A23-003). Tests were written directly by the agent.
+
+**Next**
+1. Verify G-MVP again with a fresh agent that did not see the A-22 and A-23 sessions: write `verification-brief-g-mvp-2.md` (briefs of earlier slices are templates), it writes only its report. It should recompute rather than trust this handover, and look at the A-23 checks critically (written by the same agent as the amendment).
+2. Owner (maldun): F-5 retroactive amendment record; F-6 review and Status lines (259 of 423 requirement blocks and 25 of 64 test requirements are still Draft), PRT-18 and PRT-19, the truncated `Approved by: maldun, 2026-11-2`; F-7 goal records; F-9 CI; F-11 stray files (E12); F-17 back up `third_party/omg-ports/` (untracked, only on this machine); the open items of `decisions-needed.md`.
+3. Agent, Phase 2 or 3 after decisions: F-10 documents, F-12 `quality.md`, F-14 unspecified behaviour, F-16 release material.
+4. Before the merge: bring the commit-phase drafts up to date (their figures predate A-22 and A-23).
+
+**Rules:** the "Rules that bit us" list in the eighth session section below still holds; `tests/integration/**`, `decomposition.yaml` and `stages.yaml` are protected too.
+
+## Update 2026-12-05 (ninth session): commit-phase drafts
+
+Drafted, nothing merged, tagged or pushed: `merge-request-g-mvp.md`, `release-notes-v0.1.0.md`, `CHANGELOG.md`; stale slice 9 lines in `deployment/current-state.md` and `prototype/status.md` corrected. Checks at `379fc95` as below (also 657 passed in a clean worktree). Corrections to the list below, details in the merge request draft: `goal/mvp.core` is already contained in `goal/mvp` (nothing to merge there); `Draft` Status lines are not limited to slices 4 to 9; `goal_check` has 128 errors (GL4, GL5; the 15 "frozen, but changed" are only the added `Frozen:` line); VAL-001/VAL-002 of the goal files do not match `test-spec.md`; no report verifies G-MVP as a whole; there is no CI for `merge_gate.py`.
+
+## Eighth session state (2026-12-01)
+
+**State.** Branch `goal/mvp`, HEAD `16150fc`, working tree clean. Slices 1 to 9 are implemented and each verified independently (reports `specs/snakeoil/verification-report-slice*.md`, `-a20-a21.md`); the A-20/A-21 re-verification and the slice 9 verification found no blocker and all their findings are fixed (regression tests in `tests/unit/test_verification_findings_slice9.py` and `test_reverification_a20_a21.py`). Evidence: 657 fast and 21 large checks (real pilot, container engine) pass; `.venv/bin/ruff check src tests`, `.venv/bin/mypy src` clean; `trace_check.py` shows only the 30 older errors; `model_sync.py` clean. Requirements of slices 4 to 9 are all `Draft`.
+
+**What the project is.** SnakeOIL: Python dialect (`.pyoil`) that compiles into SysML v2 text; goal G-MVP with subgoals CORE (Flashlight), SNAKE (state machine) and CORPUS (six more OMG examples: training 01 to 05 and RequirementDerivationExample, all now translate and the real pilot accepts them). Read the sections below for history; the workflow is the seven-phase `dev-workflow` (plan first, test first, fresh-agent verification, the owner approves gates).
+
+**What is left for G-MVP (all of it is the owner's, maldun; nothing is blocked on the agent):**
+1. Paste PRT-18 and PRT-19 from `specs/snakeoil/prototype/proposed-prototype-test-prt18.yaml` into the protected `prototype-tests.yaml` (results are already in `prototype-results.yaml`).
+2. Review the Draft requirements of slices 4 to 9 in batches (`req_review.py`), then set the Status lines; log approvals (`req_review.py mark ... --by maldun`).
+3. `decisions-needed.md`: E10 (D-13), E11 (sign GL4, GL5 scope of the slice 8 and 9 requirements), E12 (housekeeping), section F (slice 9 forms, D-14); also confirm D-4, D-5, D-7 to D-9, and complete the truncated line `Approved by: maldun, 2026-11-2` in `implementation-log.md`.
+4. The goal acceptance of G-MVP.CORPUS, G-MVP.SNAKE (branch name, baseline), then the commit phase: merge `goal/mvp.core` into `goal/mvp`, then into `main`, tag a version (the owner merges; `commit-phase` skill; `goal_check.py --parent-ref` before a subgoal merge).
+5. Optional cleanups the verifiers left: `ruff format` of three slice 8 test files and `Example:` lines in some protected test docstrings (protected: staged by the agent, installed by the owner), requirement groups over 10 items.
+
+**If you are an agent continuing:** do not start new slices without the owner. Useful work that needs no decision: prepare the commit-phase material (merge request draft, changelog, release notes; see `merge-request-g-mvp-core.md` for the format used for CORE), or explore the next goal ("patterns", `ideas/patterns-goal-notes.md`, explore phase, after the owner answers its open decisions). Bugs found later: write the failing regression test in `tests/unit/` first, then fix; log in `implementation-log.md`.
+
+**Rules that bit us (keep them):**
+- Protected paths (`tests/acceptance`, `tests/helpers`, `tests/smoke`, `contracts/`, `test-requirements.md`, `prototype-tests.yaml`, `stages.yaml`, `.claude/**`) are denied to agent edits. Stage changes in `specs/snakeoil/staging/<name>/` with an install script; the owner runs it. A defect in an installed protected file is corrected by a staged `fix-*.sh`, never by working around the denial.
+- Never `git stash` / `git checkout` in the working tree while background checks run (it once hid the working tree); use a scratch copy or `git worktree` in the scratchpad (and remove it afterwards).
+- Scratch files go to the session scratchpad, not `/tmp`. Use the nickname "maldun" for the owner in documents.
+- Fresh-agent verification: write a brief (`verification-brief-*.md`), spawn a general-purpose agent in the background, it writes only `verification-report-*.md`; then fix the findings test-first. Briefs of slices 5 to 9 and A-20/A-21 are in `specs/snakeoil/` as templates.
+- The forms of the language by slice are in `corpus-design.md`, `slice4-design.md` to `slice6-design.md` and `docs/deviations.md` (D-1 to D-14); the code is in `src/snakeoil/` (`vocabulary.py`, `model.py` = IF-002 v8, `reader/`, `writer/`, `translate.py`, `refcheck/`).
+
+**Slice 9 in one paragraph.** Forms: `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, `x = T(a=A())` (keywords are nested usages), `@usage class C(Part)` with `x = ref(x)`, `r = satisfy(R, by="x.a")` and a call `D(end=r, ...)` (bare = anonymous). Written as `requirement def`, `#derivation connection def`, `part x : T {...}`, `ref :>> x;`, `satisfy requirement`, `#derivation connection : D { end e ::> r; }` plus `private import RequirementDerivation::*;`. Code: `reader/derivations.py`, `writer/derivations.py`. Accepted limits (REQ-SRD-105): the type of a declaration is not compared with the end's type. A plain function call at module level is still only a warning.
+
+Updated 2026-12-01 (eighth session: T-43 done; slice 9 (RequirementDerivationExample) planned, implemented (T-44 to T-48), verified with findings and the findings fixed, see "Eighth session"; seventh session: the slice 8 findings are worked off. Amendment A-20 approved and installed, T-42 fixed F-1 to F-4, F-6 and F-10; amendment A-21 (docstrings of all elements, IF-002 v7) approved and installed, **T-43 done 2026-12-01, all checks green**). See "Seventh session" below. Earlier: slice 8 implemented and verified with findings in the sixth session (`verification-report-slice8.md`; `handover-after-verification-slice8.md` is the older short version, superseded by this file); slice 7 2026-11-29; slice 6 2026-11-28. Every open decision is in `specs/snakeoil/decisions-needed.md` (section E for slice 8). Read this first, then `specs/snakeoil/plan.md` and `implementation-log.md`.
+
+## What the project is
+
+SnakeOIL is a Python dialect for modeling that compiles into SysML v2 textual notation (`.pyoil` files in, `.sysml` out). The aim: models precise enough that a coding agent can implement the program from them, and as much formal checking as possible. Concept: `input/Concept.md`. License: LGPL-3.0-or-later (`COPYING.LESSER`, GPL text in `COPYING`). Owner: maldun.
+
+## Where things stand
+
+| Goal | State |
+|---|---|
+| G-MVP (iteration goal), subgoals G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS | CORE and SNAKE agreed 2026-11-16; **CORPUS agreement pending (owner; `goal_check` reports GL4 until then)** |
+| G-MVP.CORE: structure, requirements, diagnostics, Flashlight | Slices 1 to 4 implemented and verified independently (reports `verification-report-slice1..4.md`, `verification-report-slice4-fixes.md` (verdict proposed Verified, V-1 and V-2 closed), `-a07.md`, `-amendments-a04-a06.md`). **Slice 5 (Flashlight actions) is implemented and verified with findings** (see below) |
+| G-MVP.SNAKE: states, transitions, guards, the Snake model | Slice 6 implemented (T-29 to T-33) and verified with findings (F-1 to F-3, F-5, F-7 fixed); baseline commit and goal acceptance open |
+| G-MVP.CORPUS: six further OMG examples (FR-10) | **Slice 9 (derivation forms) implemented and verified with findings (2026-12-01); only the goal acceptance is open.** Slice 7 (structure forms, OMG training 02 to 05) implemented (T-34 to T-38) and verified with findings; slice 8 (packages, imports, aliases, comments, documentation: OMG training 01) implemented (T-39 to T-41) and verified with findings; slice 9 (RequirementDerivationExample) and the goal acceptance not started. The owner agreed to the goal in chat 2026-11-29 but has not signed the goal file (`goal_check` GL4) |
+
+Slice numbering (confirmed by the owner 2026-11-25): 4 = Flashlight structure, 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake.
+
+What `translate` does today: reads a `.pyoil` model (parts, attributes, ports in several forms, attribute and port definitions, typed and conjugated ports, nested part usages, interfaces via `connect`, unit types, requirement classes with prose and constraints) and writes SysML v2 text that the real OMG pilot accepts. Actions (definitions, usages, parameters, succession flows, performs) are translated too (slice 5), and state machines (slice 6: `state def` with a `ref` to the subject, states, entry and exit actions, transitions with a condition).
+
+Slice 4 (structure half of Flashlight): library names `Attribute`, `PortDef`, `Conjugate[P]`, `Interface`, `connect` (T-19), reader (T-20, T-21), writer (T-22), translate and the Flashlight port (T-23). Forms and deviations: `slice4-design.md`, `docs/deviations.md` (D-1 to D-5; D-4 and D-5 were added by me, confirm them). `Conjugate[...]` stays (owner decision, mypy rejects `~P`). Amendment A-10: TC-SWR-018 expects `out 'state' : String;` because `state` is a SysML keyword.
+
+Evidence (my own runs at `3a4c794`): 394 fast tests pass; the 10 large checks pass against the real pilot (including SMOKE-TRN-002 and TC-REF-004 with the Flashlight structure port in `third_party/omg-ports/`, untracked). Ruff and strict mypy clean. The slice 4 fixes (`tests/unit/test_verification_findings_slice4.py`, `test_f6_decisions_slice4.py`) were written by me and are not yet verified independently. Amendment A-11 (owner approved 2026-11-25) put the F-6 behavior into the requirements (REQ-SRD-018, 020, 023 to 028, REQ-SWR-008, 019; TC-SRD-023 to 029, TC-SWR-023); the requirements stay `Draft`. Trace check: 39 errors, 41 warnings, all older gaps (BEH, DGN, REF, REP, STR-001..010, SYN, and TR-SL4-001/002 whose group names are missing in the protected `test-requirements.md` Groups table).
+
+## Slice 5 (Flashlight actions): implemented, verified with findings
+
+Written 2026-11-28. T-24 to T-28 are implemented on `goal/mvp` (`55cc1d2`, `488b94f`, `b8f30cf`, `d72d707`, `9e53d74`); plan in `plan.md` (Slice 5), design in `slice5-design.md`, deviations D-7 to D-9 in `docs/deviations.md`. The protected checks were installed by the owner (`98bcec7`, tag `plan-baseline-slice5`, set after the implementation, so it marks the installed checks, not a red baseline); amendment A-12 (`Interface.perform`, IF-002 v3) is approved. The whole Flashlight port (`third_party/omg-ports/flashlight.pyoil`, untracked) translates and the real pilot accepts it.
+
+Forms: `class X(Action)` is `action def`, `x = X()` is the usage `perform` paths need; nested `class A(Action)` is a nested action; `p: Param[Out, T]` or bare `In`/`Out`; `f = flow(A.p, B.q)`; `perform(u.A, p=port.feature)  # noqa: F821` as a statement in a part (D-8); `connect(X.p, Y.q, perform=u.f)`. Code: `reader/actions.py`, `writer/actions.py`, `vocabulary.py`, IF-002 v3 in `model.py`.
+
+Independent verification (fresh agent, 2026-11-27, verified commit 6697b96): `verification-report-slice5.md`, verdict proposal **Verified with findings**. All acceptance checks green (423 fast, 12 large). Findings fixed after the report with regression tests first (`tests/unit/test_verification_findings_slice5.py`): F-1 (usage names in performs), F-2 (repeated keywords), F-3 (usage against package definitions is an error), F-4 (reserved names of action members warn), F-5 (a part class is no parameter type), F-7 (documents). Fast suite 430 passed. **Open for the owner:** F-3 to F-5 behavior needs wording in the requirements (amendments A-13 to A-15 in `implementation-log.md`, approved by maldun 2026-11-28; wording applied in REQ-SWR-012, REQ-SWR-029, REQ-SRD-004, REQ-SRD-031, REQ-SRD-032, REQ-SRD-038, scenarios TC-SWR-032, TC-SWR-033, TC-SRD-042 to 046; these items come back in the review); F-6 (test requirements for the unit-level TC ids of slice 5, `satisfy` link of REQ-SRD-041, mirror `specification.sysml` stale, PRT-09 stale after requirement changes); F-8 (behavior only the code defines, to be written into requirements or the log); O-1 (a bare scalar part member `q: float` is written `part q : Real` and the pilot rejects it; predates slice 5). The Status lines of the slice 5 requirements are for people to set.
+
+Prototype tests: PRT-09, PRT-10, PRT-11 are run and recorded; PRT-01..08 were re-run on 2026-11-27 (results and fingerprints in `prototype-results.yaml`), and their declaration is **proposed** in `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml`: the owner pastes it into `prototype-tests.yaml` (which now holds only PRT-09) and fills in the waivers (`decided_by`, `decided`). Review of the slice 5 scenarios and TR-SL5-001..003 is logged (`3491f7d`).
+
+## Slice 6 (Snake): implemented, verified with findings, fixes done
+
+Written 2026-11-28. T-29 to T-33 are implemented on `goal/mvp` (`cb6a229`, `53e560c`, `853d4c5`; the work stayed on `goal/mvp` by decision of maldun, the goal file of G-MVP.SNAKE still names `goal/mvp.snake`). Plan: `plan.md` section "Slice 6"; design: `slice6-design.md`.
+
+**What exists.** Forms: `class GameFlow(StateMachine)` with `subject = SnakeGame`; nested `class Idle(State)` with `initial = True` (or `initial: bool = True`); `@on_entry` / `@on_exit` methods in a state (at most one of each); `@transition(Idle, Running, trigger=lambda g: ...)` on a machine method whose single `return` is the guard; **each such method carries `@staticmethod` below the decorator** (strict mypy rejects a method without `self`; D-10). Guards read typed attributes of the subject (a guard comparing a port with a string fails strict mypy, so `key_in` is `attribute[str]`). The SysML has `state def` with `ref <subject> : <Part>;` (A-16), `entry; then <initial>;`, states, `entry action x; // body`, `transition t first a if cond then b;` (trigger and guard joined with `and`). Code: `vocabulary.py`, `model.py` (IF-002 v4), `reader/states.py`, `writer/states.py`, collisions and reserved names in `writer/structure.py`. Example: `examples/snake.pyoil` (translates to `tests/helpers/golden/snake.sysml`, accepted by the real pilot, PRT-12).
+
+**Specification.** Requirements REQ-LIB-022..024, REQ-RDR-013, REQ-WRT-008, REQ-SRD-047..058, REQ-SWR-030..036 and REQ-BEH-006 as amended; amendments A-16 (REQ-BEH-006, subject reference) and A-17 (verification findings, REQ-SRD-057, 058, REQ-SWR-036); scenarios TC-LIB-022..024, TC-RDR-013, TC-WRT-008, TC-SRD-047..058, TC-SWR-034..040, TC-TRN-006, TC-BEH-001..006, TC-REF-006, SMOKE-TRN-004; test requirements TR-SL5-004..006 and TR-SL6-001..005; PRT-12; deviation D-10. All requirements and scenarios are reviewed and logged as approved by maldun (batches 1 to 6, last `78895e8`); the requirement Status lines of slice 6 were signed by maldun in the working tree (Approved) and are **not committed**.
+
+**Independent verification** (fresh agent, `verification-report-slice6.md`, `5be72c4`, verified commit `c97dd50`): Verified with findings, no blocker. F-1 (subject part in lower camel case gave `ref gadget : gadget;`, pilot rejects), F-2 (second entry or exit action), F-3 (constructs dropped silently), F-5 (handover), F-7 (docstrings) are fixed (`0cdd042`, regression tests first in `tests/unit/test_verification_findings_slice6.py`); F-4 (body text) by the contract patch `patch-a17.sh` (done by the owner); F-6 is the missing baseline commit and tag (owner); F-8 is old prototype code (`prototype/rounds/03/expr_spike.py`, 2 ruff findings, left). The fixes were not re-verified (optional).
+
+**Evidence** (my own runs at `0cdd042`): 470 fast tests and 13 large checks (real pilot) pass; ruff, ruff format and strict mypy clean; `trace_check`: 30 errors, 40 warnings, all older gaps (scenarios of DGN, REF-001..003, 005, REP, STR, SYN missing; no `pytest.mark.req` markers), none for slices 5 and 6; `test_doc_check`: 0 errors, 6 warnings in the contract suites.
+
+**Open for the owner (slice 6):**
+1. **Baseline commit and tag.** Uncommitted in the working tree: the installed red tests (`tests/acceptance/**/test_*slice6.py`, `tests/smoke/test_slice6.py`, `tests/helpers/golden/snake.sysml`), `contracts/IF-002-structure-model.md` (v4, body rule patched), `test-requirements.md` (TR-SL5-004..006, TR-SL6-001..005, Applies-to lines patched), the requirement files of nodes N-1, N-2, N-2.1, N-3, N-3.1 with your Status edits and the new requirements, their `specification.sysml` mirrors, `architecture.sysml` (satisfy links). Delete `test-requirements-slice5-unit-proposal.md` and `test-requirements-slice6-proposal.md` (already pasted), then `git add -A && git commit` and `git tag plan-baseline-slice6` (marks the installed checks, as in slice 5).
+2. **Status lines** of TR-SL5-004..006 and TR-SL6-001..005 in the protected `test-requirements.md` are still Draft (reviewed, not signed).
+3. **Review not yet logged:** the Slice 6 section of `plan.md`.
+4. **Decisions** logged under "Unspecified behavior": the reader ignores a `staticmethod` decorator (add a clause to REQ-SRD-049/050?); a machine stays when one of its elements is bad; a `...` or `pass` body is written as `// ...` or `// pass`.
+5. **Prototype declarations:** paste PRT-01..08, 10, 11 and decide the 8 waivers (`prototype/proposed-prototype-tests-prt01-08.yaml`); only PRT-09 and PRT-12 are declared.
+6. **G-MVP.SNAKE:** settle the branch name (`goal/mvp.snake` in `goal.md` vs work on `goal/mvp`), run `goal_check.py`, then the goal acceptance.
+
+**Next for the agent:** nothing is blocked on me for slice 6. Optional: re-verify the A-17 fixes. Later: G-MVP.CORPUS planning, the patterns goal, the commit phase (merge into `main`, tag; the owner merges).
+
+## Slice 7 (corpus structure forms): implemented, verified with findings
+
+Written 2026-11-29 on `goal/mvp`. Slice 7 = OMG training 02 to 05 (part definitions, generalization, subsetting, redefinition); slice 8 = training 01 (packages, imports, alias, comments) and RequirementDerivationExample (about eight tasks, the split check may cut it again). Design sheet and all decisions: `specs/snakeoil/corpus-design.md` (commits `4e099b4`, `77fd203`).
+
+**Decisions of maldun (2026-11-28/29).** Two slices as in the goal file; forms as in the sketch with two changes from the spike: `subsets("parts")` (the member name as a string, ruff F821 otherwise) and `Many[T, Literal[4]]` / `Many[T, Literal[4], Literal[6]]` (`Many[T, 4]` fails strict mypy). Library imports: both `from snakeoil.lib.isq import TorqueValue` (B) and `import snakeoil.lib.isq as isq` (A), with a module table (`isq` gives `ISQ`, `scalar_values` gives `ScalarValues`); the public/private import form is settled in slice 8. Deviations accepted for OC-1: only the anonymous `part redefines cyl[4]` (written with a name) and the order of `satisfy` inside a part. The agreement to the goal was given in chat; the goal file is protected, so the signature is the owner's.
+
+**Prototype tests PRT-13..17** (`prototype/runs/prt-13..17-*.sysml`, declared in `prototype-tests.yaml`, commit `a8cfc5e`, covers updated in `97074c9`): the real pilot accepts the target SysML of training 02 to 05 and a same-name redefinition (`part cyl : Cylinder[4] redefines cyl;`). Not yet in `prototype-results.yaml` (run recording with fingerprints still to do).
+
+**Requirements drafted (Status Draft, commit `97074c9`):** REQ-SYN-023..029 (forms), REQ-STR-021..027 and REQ-REF-007 (translation, acceptance), REQ-LIB-025..029, REQ-RDR-014 (IF-002 v5), REQ-WRT-009, REQ-SRD-059..070 (seven reading rules, five error cases), REQ-SWR-037..043. Forms: `status: attribute[VehicleStatus]` and members in `class VehicleStatus(Attribute)`, `driver: Ref[Person]`, `@abstract`, `class X(A, B)`, `Many[...]`, `= subsets("name")`, `= redefines(Class.member)`. `req_lint` clean; `model_sync --write` done; the commit also carries your uncommitted slice 6 Status lines in those files. `trace_check`: 109 errors (28 new ones are the missing scenarios and `satisfy` links, not yet checked one by one).
+
+**Done 2026-11-29 (second session):** (1) scenarios in `test-spec.md` (TC-LIB-025..029, TC-SRD-059..070, TC-RDR-014, TC-SWR-041..047, TC-WRT-009, TC-TRN-007, TC-REF-007, SMOKE-TRN-005 and the table rows); **the TC ids of the writer were renumbered from 037..043 to 041..047** (slice 6 already holds TC-SWR-037..040; REQ-STR-021..027 and REQ-SWR-037..043 now point at 041..047); (2) `satisfy` links in `architecture.sysml`; (3) `test-requirements-slice7-proposal.md` (TR-SL7-001..005 and the Groups rows) and `if-002-v5-proposal.md` for the protected files; no protected test asserts the old error "derives from the part", only the free test `tests/unit/test_verification_findings_slice2.py::test_f4_classes_the_reader_cannot_use_are_reported` (to change in T-36); (4a) `plan.md` section "Slice 7" (T-34 to T-38); (5) PRT-13..17 run on the real pilot (all ACCEPTED) and recorded with fingerprints in `prototype-results.yaml`; (6) deviation D-11 in `docs/deviations.md`. `trace_check`: no `satisfy` and no scenario errors for slice 7; left are the "no test requirement applies" errors (until you paste the proposal) and the missing `pytest.mark.req` markers (until the tests exist).
+
+**Staged 2026-11-29 (third session):** red acceptance tests of slice 7 in `specs/snakeoil/staging/slice7/` (contract v5, vocabulary, reader, writer, translate, smoke, five golden files accepted by the real pilot, `install-slice7.sh` which copies them into `tests/`); the four examples `examples/corpus_*.pyoil` are written (free files, not yet type-checked: the vocabulary does not exist). Decisions inside them: field order and defaults of IF-002 v5 as in `if-002-v5-proposal.md` (multiplicity 1 to 1 = none written, so an explicit `Literal[1]` is not distinguished), an empty part ends with `;`, reader errors are asserted by line and by the names in the message, not by wording.
+
+**Next for the agent (slice 7), done 2026-11-29 (kept for the record):** the owner steps first (see `decisions-needed.md`: reinstall script, TR-SL7 and IF-002 v5 patch scripts, baseline tag `plan-baseline-slice7`); then the review batches of the slice 7 requirements (marking is yours); then the open findings F-4 to F-6 and F-10 to F-12 of `verification-report-slice7.md` as you decide; then plan slice 8 (training 01 and the requirement derivation example). T-34 to T-38 are done (`plan.md`); the examples `examples/corpus_*.pyoil` and the verification are described in the report.
+
+**Owner steps for CORPUS:** paste `test-requirements-slice7-proposal.md` into the protected `test-requirements.md` and apply `if-002-v5-proposal.md` to the contract, sign the goal file (GL4), set the Status lines (Approved) of the slice 7 requirements after the review batches, and the slice 6 baseline commit and tag (see "Open for the owner (slice 6)"; the working tree still holds the uncommitted slice 6 tests, contract, `test-requirements.md` and `architecture.sysml`).
+
+**Open from slice 5 (owner steps; some are done: the test requirements of slice 5 were pasted by script on 2026-11-28):**
+1. **Emacs restart:** after it run `M-x requirement-enable-claude-tools` (the `requirement_*` tools in a Claude session are registered then; the updated skill allows `requirement_set_status` with `Approved` only after `M-x requirement-delegate-gates` on the file, 15 minutes, one gate). The attempt on `nodes/N-1-language-lib/requirements.md` still failed with "gate status: people decide" (old registration or expired delegation). Items waiting for `Approved`: REQ-LIB-018..021 (`nodes/N-1-language-lib/requirements.md`), REQ-RDR-012 (`nodes/N-2-reader/requirements.md`), REQ-WRT-007 (`nodes/N-3-writer/requirements.md`), REQ-SYN-017..022 and REQ-STR-016..020 (`requirements.md`); their review is logged as approved. Otherwise `C-c r S` or `requirement-approve-drafts`.
+2. **Protected `test-requirements.md`:** (done by script on 2026-11-28, see slice 6) paste `specs/snakeoil/test-requirements-slice5-unit-proposal.md` (replace Groups rows 5 and 6, append TR-SL5-004..006; they cover TC-LIB-018, TC-SRD-030..046, TC-SWR-024..033). `.claude/settings.json` denies the agent edits (`Edit/Write(specs/snakeoil/**/test-requirements.md)`); either paste it yourself or lift that pair of rules for the edit. Afterwards run `trace_check.py` (the "no test requirement applies" errors for slice 5 must be gone) and delete the proposal file.
+3. **Prototype declarations:** paste `specs/snakeoil/prototype/proposed-prototype-tests-prt01-08.yaml` (tests PRT-01..08, 10, 11 and the 8 waivers with `decided_by`/`decided` to fill in) into `specs/snakeoil/prototype-tests.yaml` (holds only PRT-09; fingerprints in `prototype-results.yaml` depend on the `covers` lists). With the file as proposed `req_prototype_tests.py` reports 0 errors, 0 warnings.
+4. **Re-approve in the review log** (`req_review.py mark ... --by maldun --result approved`, on your word): REQ-SWR-012, REQ-SWR-029 (A-13), REQ-SRD-004 (A-15), REQ-SRD-031, 032, 038 (A-13, A-14), the scenarios TC-SWR-032, TC-SWR-033, TC-SRD-042..046 and TR-SL5-004..006 once pasted.
+5. **Decisions left** (log "Unspecified behavior"): `flow(A.p, A.p)` and the same `perform` twice are accepted silently (warning?); the order of problems (action classes and port definitions come first); the output position of flows in D-9 or REQ-SWR-024. D-4, D-5 (slice 4) and D-7 to D-9 are still to be confirmed; push `origin/goal/mvp` and `origin/goal/mvp.core`; then the commit phase (merge to `main`, tag). The fast suite is 434 passed, the 12 large checks pass, ruff and strict mypy are clean at the last commit.
+
+**Tool note (requirement-mode):** the batch approval `requirement-approve-drafts` lives only on the branch `feat/approve-drafts` of `~/prog/Lisp/requirement-mode` (worktree `.claude/worktrees/approve-drafts`), not on `main`. It sets Status only; the review log needs `req_review.py mark ...` afterwards (items by ID, or `--group "<node path>:<group>"`), then `model_sync.py --write` for the mirror. Marking is the owner's sign-off: run it on their word.
+
+## Slice 8 (corpus package forms): implemented, verified with findings
+
+Written 2026-11-30 on `goal/mvp`. Slice 8 = OMG training 01 (packages, imports, aliases, comments, documentation, visibility). The requirement derivation example moved to a slice 9 of its own. Design and decisions: `corpus-design.md`, "Slice 8 design"; plan: `plan.md`, "Slice 8" (T-39 to T-41).
+
+**What exists.** Forms: `from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib import isq` (then `isq.TorqueValue`; module table `isq` to `ISQ`, `scalar_values` to `ScalarValues`), `public_import(...)` for a public import, `Car = Automobile` (alias, written `alias Car for Automobile;`, D-13 proposed), `comment("...")` unnamed or `Name = comment("...", about=X)`, docstrings of part, attribute and port definitions and of the module as `doc` (A-18: nine older goldens gained `doc` blocks), `@private` / `@public` on definitions. Code: `vocabulary.py`, `lib/isq.py`, `lib/scalar_values.py`, `reader/packages.py`, `writer/packages.py`, IF-002 v6 in `model.py`. Examples: `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil` (goldens in `tests/helpers/golden/`, accepted by the real pilot, SMOKE-TRN-006). Protected checks installed by maldun (`fe5fd27`, tag `plan-baseline-slice8`), A-19 corrections installed (`4869586`).
+
+**Specification.** REQ-SYN-030..037, REQ-STR-028..034, REQ-REF-008, REQ-LIB-030..033, REQ-RDR-015, REQ-SRD-071..086, REQ-WRT-010, REQ-SWR-044..053 (all `Draft`, review batches not logged); scenarios TC-LIB-030..033, TC-RDR-015, TC-SRD-071..086, TC-SWR-048..057, TC-WRT-010, TC-TRN-008, TC-REF-008, SMOKE-TRN-006; TR-SL8-001..006.
+
+**Independent verification** (fresh agent, `verification-report-slice8.md`, `d4b93c6`): verdict proposal Verified with findings; 578 fast, 20 large, mypy clean, ruff 2 findings in protected tests (F-10). Findings: F-7 (mirror, approval of A-18/A-19) and F-9 (stale documents) fixed 2026-11-30; F-1 to F-4, F-6 and F-10 fixed by A-20 and T-42; the docstring part of F-3 is A-21 / T-43 (see "Seventh session"); F-8 (GL4, GL5, G7, review batches, Status lines) is the owner's (E11). Decisions: `decisions-needed.md`, section E. The probe models and mutation scripts of the verifier are kept in `.stages/verification-slice8-probes/` (untracked, ignored).
+
+## Seventh session (2026-11-30): A-20, T-42, A-21
+
+**A-20** (slice 8 findings, decided by maldun as E3 to E9 of `decisions-needed.md`; an alias before its target is an error). New Draft requirements REQ-SRD-087..094 and REQ-SWR-054, widened REQ-SRD-073, 077, 078, 079, REQ-SWR-047, 050; scenarios TC-SRD-087..098, TC-SWR-058, 059. Proposed `45588d0`, approved and installed by maldun (`f430de3`, tag `plan-baseline-a20`; staging in `staging/a20/`).
+
+**T-42 done** (`e57400b`): `lib/__init__.py` `library_members(module)` reads the classes and type aliases of a stub as syntax; `reader/packages.py` checks library members (import and `<alias>.<name>`), one set of taken names (definitions, imports, aliases, named comments), "defined later (line N)" for alias targets and `about=`, warning on a second doc of an alias, error for any other qualified form (`isq.A.b`); `reader/structure.py` warns about strings after the first statement of the module or a class body (not in requirement classes), warns about foreign and relative imports (`snakeoil`, `typing`, `__future__` are silent), reports an alias used as a type or base, `@private`/`@public` on a nested part class and both marks on one class. The unprotected unit test `tests/unit/test_f6_decisions_slice4.py` now uses `import typing` instead of `import os`. At `e57400b`: 597 fast, 20 large, ruff and strict mypy clean, `trace_check` 30 errors (all older). Unspecified behavior logged for review (end of the T-42 log entry).
+
+**A-21** (E5: docstrings of unit types, nested parts, actions, nested actions, state machines and states are written as `doc`). Widened REQ-SRD-080 and REQ-SWR-049 (no new requirement), IF-002 v7 (`doc: list[str]`, default empty, last field of the six types), scenarios TC-SRD-099, TC-SWR-060, TR-SL8-007 (changed goldens differ by doc blocks only). Proposed `731118f`, approved and installed by maldun (`e32e626`, tag `plan-baseline-a21`; staging in `staging/a21/`). The four amended goldens (`thermostat`, `thermostat_structure`: `attribute def Celsius :> Real { doc /* ... */ }`; `lamp_actions`: Illuminate; `snake`: GameFlow, doc before `ref`) and the text of TC-SWR-060 were accepted by the real pilot.
+
+**State now (after T-43):** 605 fast and 20 large pass. Before T-43: 24 failed, 581 passed. The red checks are exactly those of A-21: `test_if_002_v7.py` (6), the field lists in `test_if_002_slice4/5/6.py`, `test_if_002_structure_model.py` (stand-in and reader), `test_read_structure_a21.py`, `test_write_structure_a21.py`, the golden comparisons of TC-TRN-001, 005, 006, TC-RQT-002, TC-WRT-004, 007, 008, TC-SWR-011 and the stand-in model checks TC-WRT-001, 002, 005 (the mocks now pass `doc=` to `UnitType`).
+
+**T-43 done 2026-12-01 (see implementation-log); was the next task:** (`plan.md`). A throwaway implementation made all of them green in a scratch copy, so the recipe is known:
+- `model.py`: `doc: list[str] = field(default_factory=list)` as the last field of UnitType, NestedPart, ActionDef, NestedAction, StateMachineDef, StateDef.
+- Readers: pass `doc_lines(ast.get_docstring(node, clean=False))` (from `reader/packages.py`) at the six constructions: `reader/structure.py` (UnitType, NestedPart: `self.documentation(node)`), `reader/actions.py` (ActionDef, NestedAction), `reader/states.py` (StateMachineDef, StateDef).
+- Writers (`doc_block` from `writer/packages.py`): `writer/structure.py` `unit_type` (a body only when there is documentation) and the NestedPart branch of `member_lines` (doc first); `writer/actions.py` `_nested` and `action_block`; `writer/states.py` `_state` (`state x;` only without actions and documentation) and `state_machine_block` (doc right after the head, before `ref`).
+- Adjust the unprotected `tests/unit/test_behavior_scenarios.py` TC-BEH-002: it expects `ref` as the first line of the machine body (now the second in the Snake model).
+- Green when: whole suite, `-m large`, strict mypy, ruff; then a log entry, update `prototype/status.md` and `deployment/current-state.md`.
+
+After T-43: the owner items E10 (D-13), E11 (GL4, GL5 scope of slice 8, review batches, Status lines), E12 (housekeeping), and the truncated line `Approved by: maldun, 2026-11-2` in `implementation-log.md` (before the A-18 entry; maldun to complete). Then slice 9 (RequirementDerivationExample) and the acceptance of G-MVP.CORPUS. A re-verification of A-20/T-42 and A-21/T-43 by a fresh agent is advisable before the goal acceptance.
+
+## Eighth session (2026-12-01): slice 9 planned, T-43 done
+
+T-43 is done (`6978b8a`). Slice 9 (RequirementDerivationExample) is planned: design `corpus-design.md` "Slice 9 design"; requirements REQ-SYN-038..042, REQ-STR-035..040, REQ-REF-009, REQ-LIB-034, 035, REQ-RDR-016, REQ-WRT-011, REQ-SRD-095..107, REQ-SWR-055..062 (Draft); scenarios in `test-spec.md`; `plan.md` "Slice 9" (T-44..T-48); example `examples/corpus_derivation.pyoil`; staging `staging/slice9/` (red tests, golden, `install-slice9.sh`, `patch-if-002-v8.sh`, `patch-test-requirements-slice9.sh`, `model-v8.patch`, README); PRT-18, 19 run and recorded. **Waiting for the owner (`decisions-needed.md` section F):** review, then run the install scripts and tag `plan-baseline-slice9`. **Then the agent:** T-44 (vocabulary, apply `model-v8.patch`), T-45, T-46 (reader), T-47 (writer), T-48 (translate, pilot, docs), then verification by a fresh agent. Forms: `class R(Requirement)`, `class D(Derivation)` with `Original[R]` / `Derived[R]`, `x = T(a=A())`, `@usage class C(Part)` with `ref(x)`, `satisfy(R, by="a.b")` and a call of `D(end=name, ...)`. Do not use `git stash` with long-running background checks (it hid the working tree once).
+
+**Slice 9 result.** T-44 to T-47 (`48e95b3`..`45bedce`), golden correction `8da283b`, verification `verification-report-slice9.md` (`cab0a3c`, Verified with findings, no blocker). F-1 (a plain function call at module level stays a warning; only part classes, aliases and class-like names are read as usages), F-2 (repeated names in ends, nested usages, derivation keywords), F-3 (end with a value, `@usage` base), F-4 (f-string docstring), F-6 (survivors: quoting, doc of a derivation) are fixed with regression tests first (`tests/unit/test_verification_findings_slice9.py`); F-5 is an accepted limit written into REQ-SRD-105 (type of a declaration not compared with the end). Deviation D-14 (agent's, to be confirmed). **Open for the owner:** paste PRT-18 and PRT-19 into `prototype-tests.yaml` (F-7a); the review batches and Status lines of slice 9; GL4/GL5 (E11, F4). Then the re-verification of A-20/T-42 and A-21/T-43 (optional, advisable) and the acceptance of G-MVP.CORPUS.
+
+**Re-verification of A-20/T-42 and A-21/T-43** (fresh agent, `verification-report-a20-a21.md`, verified `8f5057e`): Verified with findings, no blocker; slice 8 findings F-1 to F-4, F-6, F-7, F-10 confirmed fixed. New findings fixed with regression tests first (`tests/unit/test_reverification_a20_a21.py`): an alias of, or a comment about, a context or an upper-case usage is an error (the SysML name is lower case; the pilot rejected it), a comment name is compared after lowering, a definition with the name of an import is an error, an alias as the type of a derivation end is named, and pinning tests for `Ref[B]`, `Many[B]`, `Conjugate[B]`, relative imports and `*/` in doc blocks. Left as they are: three slice 8 test files not `ruff format` clean and docstrings without `Example:` in protected tests (the owner may fix them), groups over 10 items, GL4/GL5 and the other owner items. **The only step left for G-MVP.CORPUS is the owner's:** E10 to E12, F1 to F4 (`decisions-needed.md`), then the goal acceptance.
+
+## Try it
+
+```bash
+./dev venv                  # once: .venv with Python 3.12 and the pinned tools
+./dev image                 # once: development image (JDK 21 + Python 3.12), needs podman or docker
+export PYTHONPATH=src
+.venv/bin/python -m snakeoil translate examples/thermostat.pyoil -o /tmp/out.sysml
+.venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml         # real pilot: ACCEPTED or REJECTED
+.venv/bin/python -m snakeoil.refcheck fetch                         # OMG examples into third_party/ (untracked, EPL-2.0)
+```
+The first `check` downloads the pinned pilot kernel (126 MB, release 2026-09.1) into `third_party/`. Exit codes: 0 fine, 1 the model or file has an error, 2 the tool itself failed. Details: `specs/snakeoil/deployment/current-state.md`.
+
+## Layout
+
+- `src/snakeoil/`: `vocabulary.py` (names a model imports), `model.py` (data classes of the contracts IF-002 and IF-006), `diagnostics.py`, `reader/` (structure and requirements, `ast` only, never executes a model), `writer/` (structure, requirements, names), `translate.py`, `refcheck/` (runs the pilot in the container).
+- `examples/`: original example models (`thermostat.pyoil`, `thermostat_structure.pyoil`), shipped under our license. OMG examples are never committed.
+- `tests/`: `acceptance/` (protected), `helpers/` (protected: stand-ins, golden SysML files, recorded real pilot transcripts, keyword list), `smoke/` (protected, stage 3), `unit/` (free).
+- `specs/snakeoil/`: the plan package. Source of truth: the Markdown (`top-level-spec.md`, `high-level-spec.md`, `requirements.md`, node folders under `nodes/`, `test-spec.md`, `test-requirements.md`, `plan.md`). `specification.sysml` files are generated mirrors (`dev-workflow/scripts/model_sync.py --write`), never edit them. `architecture.sysml` is written by people. `decomposition.yaml` is the product tree. `contracts/` holds IF-002, IF-004, IF-006.
+- `tools/pins.toml` pins the pilot and example releases; `requirements-dev.lock` pins pytest, ruff, mypy; `containers/Containerfile` is the dev image (Ubuntu 24.04 Temurin JDK 21 + Python 3.12).
+
+## How we work (the process matters)
+
+We follow the seven-phase workflow of the `dev-workflow` skills: Explore, Plan, Implement, Verify, Commit, Deploy, Validate, per goal, with one commit per task and the owner approving every gate. Practical rules that took effort to learn:
+
+1. **Protected material** (tests under `tests/acceptance`, `tests/helpers`, `tests/smoke`, `test-requirements.md`, `stages.yaml`, `plausibility.yaml`, `deferred.md`, `decomposition.yaml`, `.claude/**`) is denied to agent edits by `.claude/settings.json`. New protected tests are staged outside the repository and installed by the owner with a reviewable script, after the owner approved scenarios and test requirements. Never work around a denial; the classifier blocked attempts and was right.
+2. **Test first.** Findings from verification become a failing regression test (in `tests/unit/`, free) before the fix. Tests mirror their scenario in `test-spec.md` step by step.
+3. **Plan before code, review in small batches** (5 to 7 items, as questionnaires), approvals recorded with `plan-phase/scripts/req_review.py mark` into `review-log.md`.
+4. **Verification is done by a fresh agent** that did not see the implementation. Reports: `verification-report-slice1.md`, `verification-report-slice2.md`. Do not run pilot checks at the same time as a verifier unless the runner fix (below) is in place; it is.
+5. **A rating of plausibility is a person's.** `plausibility.yaml` holds the owner's ratings for slice 1 only. Slices 2 and 3 are deferred by the owner until the first prototype run; that run has now worked, so the ratings are due (accepted risk recorded in `plan.md`).
+6. Do not put scratch files in `/tmp` directly; use the session scratchpad. Staged files of this project lived in `/tmp/claude-1000/-home-maldun-prog-Skills-SnakeOIL/*/scratchpad/` and may be gone; everything approved is committed.
+
+## Decisions of the owner worth knowing
+
+- Python 3.12, parser is the standard `ast`; models are never executed (DR-5). A preparser (SageMath style) is an escape hatch, unused (DR-6). Symbols like `-->` are allowed only once a preparser is used.
+- Constraints, guards and triggers are functions; a lambda is the one-liner. Logic stays plain Python (`and`, `or`, `not`); `implies(a, b)` and `always(p)` are functions. State machines are classes built with inheritance and decorators (`@on_entry`, `@on_exit`, `@transition`), as designed in prototype rounds 01 to 03; implemented in slice 6 (methods under `@staticmethod`, D-10).
+- Ports: `Port[In, T]` (declarative) or a `@port` function (parameters are inputs, return type the output). Unit types are classes derived from int, float, bool or str.
+- Names the SysML text cannot hold are written in single quotes (keywords recorded from the pilot in `tests/helpers/sysml_keywords.txt`, provisional VAL-004); names that collide after camel-casing are errors.
+- Requirements: `@requirement(id=...)`, docstring is prose (warning: not verified), `subject = Part`, constraint subset is minimal (OQ-9): no locals, no port values, `always` only outermost, chained comparisons become `and`, minimal parentheses by KerML precedence, `// always` marker comment.
+- Examples shipped are original; OMG examples are fetched by script into `third_party/` (EPL-2.0), never committed. Their language ports stay there too.
+- G-MVP.CORE first, SNAKE after CORE's first slice; interfaces IF-002, IF-004, IF-006 are deliberately not frozen.
+
+## Findings fixed and found (so you do not rediscover them)
+
+- Pilot behavior learned by running it (`prototype/rounds/03`): scalar types need `private import ScalarValues::*;`; ports must be typed by `port def`; part-typed members must be `part`; `start` clashes with an inherited name; the library path must be absolute inside the container; 123 SysML words are rejected as unquoted names; quoted names work.
+- Overlapping pilot runs used to fail at random because each container run relabeled the project folder (`:Z`). The runner now mounts only the pilot folder and a temporary copy of the file with the shared label `z`; a test runs eight real checks at once.
+- Strict mypy rejects a signature-port body of `...` or only a docstring (`empty-body`); `raise NotImplementedError` passes. A plain literal default on a unit-typed attribute fails the type check, so the examples avoid it.
+- The plain `eclipse-temurin:21-jdk` tag moved to Ubuntu 26.04 (Python 3.14); the image is pinned to `21-jdk-noble`.
+
+## Open items
+
+**Needed for the goal**
+1. Slice 4 is done (T-19 to T-23, verified, findings F-1 to F-8 fixed except the owner decisions below).
+2. Owner steps open: confirm deviations D-4 and D-5 (D-6 came with A-11); optionally promote the new slice 4 checks to protected acceptance tests; add the two missing groups of TR-SL4 to the protected `test-requirements.md`; confirm G-MVP.CORPUS agreement (GL4); install the staged `prototype-tests.yaml` with `install-prototype-tests.sh` (scratchpad `stage/`, may be gone) and decide the new waivers marked "TO BE CONFIRMED"; run fingerprints and results for PRT-07 and PRT-08; push `origin/goal/mvp` and `origin/goal/mvp.core` (behind); review the slice 4 plan batches; confirm the slice renumbering. Untracked `specs/snakeoil/#requirements.md#` is an Emacs autosave file (2026-11-25): check for unsaved edits, then delete it.
+3. Slice 3 was verified independently on 2026-11-19 (`verification-report-slice3.md`, follow-ups A-04 to A-07, A-09); a refresh at the current HEAD is optional. Plausibility ratings are replaced by prototype tests (amendment in `plan.md`).
+4. **New goal "patterns"** (metaprogramming and algorithmic modeling with re-used patterns): decided by the owner on 2026-11-25 to be a new goal, not a subgoal of G-MVP; not explored yet. Discussion, use cases, levels A to C, the candidate design (trusted pattern library, models only invoke patterns, DR-5 kept) and five open decisions are in `specs/snakeoil/ideas/patterns-goal-notes.md`. Next: the owner answers the open decisions, then explore-phase (interview, TLS entry, throwaway spike with a `SensorArray(n)` pattern).
+5. Slice 6 is implemented (see above); G-MVP.CORPUS is being planned (slice 7 requirements drafted, see "Slice 7").
+6. Commit phase (merge `goal/mvp.core` into `goal/mvp`, then `main`, tag a version); the owner merges. Before a subgoal merge run `goal_check.py --parent-ref`.
+7. Known older gaps: `trace_check` errors (TC-BEH, TC-DGN, TC-REF-001..003 missing) pre-exist; the IF-006 contract location check and the system-level REQ-SYN checks are open.
+
+**Lower findings, owner decides**
+- Slice 1: F-5 (no check covers real downloads), F-6 (half-unpacked pilot cache counts as complete, no container timeout), F-7 (unspecified behavior: image never rebuilt, `exec` without command exits 0, corpus list handling), F-8, F-9 (no checksums, transcript provenance), F-11 (no contract suite for the fake tools).
+- Slice 2: F-7 (defaults not checked against the attribute type), F-8 (reserved-name warning narrow, lost when the model has errors), F-9 (columns are UTF-8 byte offsets), F-10 (50,000 parts take 15 s), F-11 (`-o -` creates a file named `-`, output not atomic).
+- System-level syntax requirements REQ-SYN-001, 002, 003, 006, 007, 009, 010 have no check of their own (covered by node-level checks); close with a small amendment.
+- Unspecified behavior is logged in `implementation-log.md` ("Unspecified behavior") for wording amendments, for example the writer layout rules and the prose normalization.
+- Proposed but not made: a project `CLAUDE.md` and an after-edit formatting hook (agent configuration, owner reviews).
+
+## Next steps I would take
+
+See "Start here" at the top: everything left is the owner's (reviews, signatures, install of PRT-18/19, goal acceptance, the merge to `main`). The checks before the merge: `.venv/bin/ruff format --check src; .venv/bin/ruff check src tests; .venv/bin/mypy src; .venv/bin/python -m pytest -q; .venv/bin/python -m pytest -q -m large`.
+
+Tool notes: `.venv/bin/*` is the only environment (`./dev venv` builds it); agent edits to `test-requirements.md` and other protected files are blocked, so stage them in the scratchpad for the owner. Use the nickname "maldun" for the owner in new documents.
+
+## Pointers
+
+`input/Concept.md`; `specs/snakeoil/top-level-spec.md` (what and why, FR/NFR); `high-level-spec.md` (technology, DR-1..6, dependencies); `goals/*/goal.md`; `prototype/rounds/01..03` (syntax sketches and risk spikes); `research.md`; `review-log.md` (who approved what); skills used: `dev-workflow`, `explore-phase`, `plan-phase`, `decomposition`, `implement-phase`, `verify-phase`.

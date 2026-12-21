@@ -3,6 +3,9 @@
 # Integration order chosen by the owner for MVP speed (reasons on the steps).
 decomposition:
   system: snakeoil
+  shared:
+  - src/snakeoil/model.py
+  - src/snakeoil/support
   levels:
   - top
   - high
@@ -17,6 +20,9 @@ decomposition:
     name: SnakeOIL
     level: top
     subject: SnakeOILSystem
+    code:
+    - src/snakeoil/translate.py
+    - src/snakeoil/__main__.py
     folder: specs/snakeoil
     status: Draft
     children:
@@ -30,6 +36,10 @@ decomposition:
     name: language-lib
     level: high
     subject: LanguageLibrary
+    code:
+    - src/snakeoil/vocabulary.py
+    - src/snakeoil/lib
+    - src/snakeoil/__init__.py
     folder: specs/snakeoil/nodes/N-1-language-lib
     status: Planned
     children: []
@@ -41,6 +51,8 @@ decomposition:
     name: reader
     level: high
     subject: Reader
+    code:
+    - src/snakeoil/reader
     folder: specs/snakeoil/nodes/N-2-reader
     status: Planned
     test_stage: 1
@@ -80,6 +92,11 @@ decomposition:
     name: structure-reader
     level: low
     subject: StructureReader
+    code:
+    - src/snakeoil/reader/structure.py
+    - src/snakeoil/reader/actions.py
+    - src/snakeoil/reader/packages.py
+    - src/snakeoil/reader/derivations.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
     status: Planned
     children: []
@@ -89,6 +106,8 @@ decomposition:
     name: requirement-reader
     level: low
     subject: RequirementReader
+    code:
+    - src/snakeoil/reader/requirements.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader
     status: Planned
     children: []
@@ -98,6 +117,8 @@ decomposition:
     name: behavior-reader
     level: low
     subject: BehaviorReader
+    code:
+    - src/snakeoil/reader/states.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.3-behavior-reader
     status: Planned
     children: []
@@ -107,6 +128,8 @@ decomposition:
     name: writer
     level: high
     subject: Writer
+    code:
+    - src/snakeoil/writer
     folder: specs/snakeoil/nodes/N-3-writer
     status: Planned
     test_stage: 1
@@ -140,6 +163,13 @@ decomposition:
     name: structure-writer
     level: low
     subject: StructureWriter
+    code:
+    - src/snakeoil/writer/structure.py
+    - src/snakeoil/writer/actions.py
+    - src/snakeoil/writer/packages.py
+    - src/snakeoil/writer/derivations.py
+    - src/snakeoil/writer/hiding.py
+    - src/snakeoil/writer/library_constants.py
     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.1-structure-writer
     status: Planned
     children: []
@@ -151,6 +181,8 @@ decomposition:
     name: requirement-writer
     level: low
     subject: RequirementWriter
+    code:
+    - src/snakeoil/writer/requirements.py
     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.2-requirement-writer
     status: Planned
     children: []
@@ -160,6 +192,8 @@ decomposition:
     name: behavior-writer
     level: low
     subject: BehaviorWriter
+    code:
+    - src/snakeoil/writer/states.py
     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.3-behavior-writer
     status: Planned
     children: []
@@ -169,6 +203,8 @@ decomposition:
     name: diagnostics
     level: high
     subject: Diagnostics
+    code:
+    - src/snakeoil/diagnostics.py
     folder: specs/snakeoil/nodes/N-4-diagnostics
     status: Planned
     children: []
@@ -179,6 +215,8 @@ decomposition:
     name: reference-check
     level: high
     subject: ReferenceCheck
+    code:
+    - src/snakeoil/refcheck
     folder: specs/snakeoil/nodes/N-5-reference-check
     status: Planned
     children: []
@@ -190,6 +228,9 @@ decomposition:
     name: dev-environment
     level: high
     subject: DevEnvironment
+    code:
+    - containers
+    - dev
     folder: specs/snakeoil/nodes/N-6-dev-environment
     status: Planned
     children: []
@@ -204,6 +245,7 @@ decomposition:
     - N-2
     - actor:author
     decided_by: N-0
+    trust: internal
     version: v1
     mock:
       complexity: 1
@@ -211,7 +253,7 @@ decomposition:
       location: tests/helpers/mocks/if_001_model_vocabulary.py
       does:
       - offers the names a model may import (Part, Port, Requirement, StateMachine,
-        implies, always, expr)
+        implies, always)
       does_not:
       - checks types
       - runs any behavior
@@ -240,6 +282,7 @@ decomposition:
     - N-5
     - actor:agent
     decided_by: N-0
+    trust: internal
     version: v1
     mock:
       complexity: 1
@@ -274,6 +317,7 @@ decomposition:
     consumers:
     - actor:author
     decided_by: N-0
+    trust: internal
     version: v1
     mock:
       complexity: 1
@@ -339,6 +383,7 @@ decomposition:
     order:
     - child: N-6
       test: tests/integration/N-0/step_01
+      decides: [REQ-REP-005, REQ-REP-006, REQ-REP-007]
       reason: 'MVP speed: environment first, everything else runs in it'
     - child: N-5
       test: tests/integration/N-0/step_02
@@ -352,10 +397,12 @@ decomposition:
       reason: 'MVP speed: small, needed by reader and writer'
     - child: N-2
       test: tests/integration/N-0/step_05
+      decides: [REQ-SYN-005, REQ-SYN-009]
       reason: 'MVP speed: structure part first (N-2.1), thin end-to-end slice with
         N-3.1'
     - child: N-3
       test: tests/integration/N-0/step_06
+      decides: [REQ-STR-002, REQ-STR-003, REQ-STR-005, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-RQT-003, REQ-RQT-005, REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008, REQ-DGN-006, REQ-DGN-007, REQ-REF-004, REQ-REF-010, REQ-REF-011, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016]
       reason: 'MVP speed: structure part first (N-3.1) closes the first end-to-end
         slice'
   - node: N-2
@@ -363,18 +410,23 @@ decomposition:
     order:
     - child: N-2.1
       test: tests/integration/N-2/step_01
+      decides: [IF-002, REQ-RDR-010]
     - child: N-2.2
       test: tests/integration/N-2/step_02
+      decides: [IF-006]
     - child: N-2.3
       test: tests/integration/N-2/step_03
+      decides: [IF-007]
   - node: N-3
     skeleton: tests/integration/N-3/step_00
     order:
     - child: N-3.1
       test: tests/integration/N-3/step_01
+      decides: [IF-003]
       reason: 'MVP speed: owns the fragment sink and writes structure; closes the
         first end-to-end slice before requirements and behavior'
     - child: N-3.2
       test: tests/integration/N-3/step_02
     - child: N-3.3
       test: tests/integration/N-3/step_03
+      decides: [REQ-WRT-003]

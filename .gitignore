@@ -4,3 +4,4 @@
 *.kate-swp
 __pycache__/
 .venv/
+.stages/

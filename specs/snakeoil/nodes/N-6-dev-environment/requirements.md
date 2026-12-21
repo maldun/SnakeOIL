@@ -7,7 +7,7 @@
 ## Groups
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
-| 1 | Container | Image with the toolchain | REQ-ENV-001, REQ-ENV-002, REQ-ENV-003 |
+| 1 | Container | Image with the toolchain | REQ-ENV-001, REQ-ENV-002, REQ-ENV-003, REQ-ENV-009, REQ-ENV-010 |
 | 2 | Virtual environment | Translator-only setup without Java | REQ-ENV-004 |
 | 3 | Check commands | One command per check | REQ-ENV-005, REQ-ENV-006, REQ-ENV-007 |
 | 4 | Environment problems | What the developer sees when something is missing | REQ-ENV-008 |
@@ -24,8 +24,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-001
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-002 – Pinned tools
 - Level: high   Subject: DevEnvironment
@@ -37,8 +37,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-002
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-003 – Project mounted
 - Level: high   Subject: DevEnvironment
@@ -50,8 +50,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-003
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-004 – Venv recipe
 - Level: high   Subject: DevEnvironment
@@ -63,8 +63,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-004
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-005 – Test command
 - Level: high   Subject: DevEnvironment
@@ -76,8 +76,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-005
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-006 – Style command
 - Level: high   Subject: DevEnvironment
@@ -89,8 +89,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-006
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-007 – Type command
 - Level: high   Subject: DevEnvironment
@@ -102,8 +102,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-007
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ### REQ-ENV-008 – Missing engine
 - Level: high   Subject: DevEnvironment
@@ -115,15 +115,44 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-ENV-008
-- Status: Draft
-- History: –
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
+
+### REQ-ENV-009 – Hashes in the lock file
+- Level: high   Subject: DevEnvironment
+- Group: Container
+- Text: The DevEnvironment shall list in the lock file every package that the tools need, each with the SHA-256 hashes of its files, and shall install from the lock file with hash checking switched on.
+- Rationale: M-1 of report 4: a lock file without hashes is not a lock, the installed tools differ with the day. HR-004, DEP-2 to DEP-4.
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-009
+- Quality: security measure: packages of the lock file without a SHA-256 hash; target: none; context: installation of the tools and of the image
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
+
+### REQ-ENV-010 – Base image by digest
+- Level: high   Subject: DevEnvironment
+- Group: Container
+- Text: The DevEnvironment shall build the image from a base image that the container recipe names with its SHA-256 digest.
+- Rationale: M-1 of report 4: a tag moves (the tag of the Temurin image did between 2026-11-11 and 2026-12-21); all checks ran against one image.
+- Parent: REQ-REP-004
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-ENV-010
+- Quality: security measure: base images of the container recipe named without a digest; target: none; context: building the image
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
 
 ## Assumptions
 
 ### ASM-002 – Container engine
 - Text: podman or docker is installed and can run containers without administrator rights.
 - Rationale: Read on the owner's machine 2026-11-16 (podman 5.7.1 rootless).
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-20
 
 ## Traceability
 | Requirement | Level | Parent | Subject (part) | Functions | Interfaces | Verified by | Status |
@@ -136,3 +165,5 @@
 | REQ-ENV-006 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-006 | Draft |
 | REQ-ENV-007 | high | REQ-REP-003 | DevEnvironment | – | – | TC-ENV-007 | Draft |
 | REQ-ENV-008 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-008 | Draft |
+| REQ-ENV-009 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-009 | Draft |
+| REQ-ENV-010 | high | REQ-REP-004 | DevEnvironment | – | – | TC-ENV-010 | Draft |

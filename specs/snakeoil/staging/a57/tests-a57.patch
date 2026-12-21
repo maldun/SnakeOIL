@@ -1,0 +1,1611 @@
+diff --git a/tests/acceptance/reader/test_read_structure_a23.py b/tests/acceptance/reader/test_read_structure_a23.py
+index d87742a..86b4f54 100644
+--- a/tests/acceptance/reader/test_read_structure_a23.py
++++ b/tests/acceptance/reader/test_read_structure_a23.py
+@@ -98,7 +98,7 @@ def test_tc_srd_026_a_port_connected_to_itself() -> None:
+ 
+     # Then one warning and the interface in the text
+     assert found(diagnostics) == [("warning", "echo", 12)]
+-    assert "interface echo connect a.p to a.p;" in text
++    assert "interface echo connect A.p to A.p;" in text
+ 
+ 
+ @pytest.mark.req("REQ-SRD-026")
+diff --git a/tests/acceptance/reader/test_requirement_a05.py b/tests/acceptance/reader/test_requirement_a05.py
+index fae3d31..448e52b 100644
+--- a/tests/acceptance/reader/test_requirement_a05.py
++++ b/tests/acceptance/reader/test_requirement_a05.py
+@@ -13,9 +13,9 @@ from .test_read_requirements import read
+ 
+ @pytest.mark.req("REQ-RQR-020")
+ def test_tc_rqr_020_no_constraint_names_the_parameter_after_the_part() -> None:
+-    """TC-RQR-020: the parameter is the part name with a lower case first letter and _unconstrained.
++    """TC-RQR-020: the parameter is the part name as written and _unconstrained (A-58).
+ 
+-    Example: subject `T` gives `t_unconstrained`, subject `Sensor` gives `sensor_unconstrained`.
++    Example: subject `T` gives `T_unconstrained`, subject `Sensor` gives `Sensor_unconstrained`.
+     """
+     # Given two requirements without constraint, on T and on Sensor
+     body = (
+@@ -28,8 +28,8 @@ def test_tc_rqr_020_no_constraint_names_the_parameter_after_the_part() -> None:
+ 
+     # Then the parameters are named after the parts, and there is no constraint
+     assert [(r.parameter, r.constraint) for r in model.requirements] == [
+-        ("t_unconstrained", None),
+-        ("sensor_unconstrained", None),
++        ("T_unconstrained", None),
++        ("Sensor_unconstrained", None),
+     ]
+ 
+ 
+diff --git a/tests/acceptance/reference/test_flashlight.py b/tests/acceptance/reference/test_flashlight.py
+index e1841e0..edae77a 100644
+--- a/tests/acceptance/reference/test_flashlight.py
++++ b/tests/acceptance/reference/test_flashlight.py
+@@ -6,6 +6,7 @@ owner decision 2026-11-16). Without a port the check is skipped, not passed (TR-
+ 
+ import io
+ import shutil
++import sys
+ from pathlib import Path
+ 
+ import pytest
+@@ -14,6 +15,9 @@ from snakeoil.refcheck.cli import main as refcheck
+ from snakeoil.translate import main as translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
++sys.path.insert(0, str(ROOT / "tools"))
++from model_names import to_original_style
++
+ PORTS = ROOT / "third_party" / "omg-ports"
+ PORT = PORTS / "flashlight_structure.pyoil"
+ FULL_PORT = PORTS / "flashlight.pyoil"
+@@ -76,7 +80,7 @@ def test_tc_ref_004_the_full_flashlight_example_is_accepted_by_the_real_pilot(
+     # Then the verdict is ACCEPTED, with the action elements of the example in the text
+     assert "ACCEPTED" in out.getvalue()
+     assert verdict == 0
+-    text = target.read_text()
++    text = to_original_style(target.read_text())
+     assert "action illuminateRegion : IlluminateRegion;" in text
+     assert "succession flow onOffCmdFlow" in text
+     assert "perform illuminateRegion.onOffCmdFlow;" in text
+diff --git a/tests/acceptance/reference/test_model_graph_a48.py b/tests/acceptance/reference/test_model_graph_a48.py
+index aee61ae..d06f6b9 100644
+--- a/tests/acceptance/reference/test_model_graph_a48.py
++++ b/tests/acceptance/reference/test_model_graph_a48.py
+@@ -20,9 +20,9 @@ from snakeoil.translate import main as translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(ROOT / "tools"))
+-
+ import model_graph
+ from model_compare import ModelRunner
++from model_names import to_original_style
+ 
+ pytestmark = [
+     pytest.mark.large,
+@@ -86,6 +86,7 @@ def port_and_original(name: str, folder: Path) -> tuple[Path, Path]:
+         [str(port), "-o", str(translated)], stdout=io.StringIO(), stderr=io.StringIO()
+     )
+     assert status == 0
++    translated.write_text(to_original_style(translated.read_text("utf-8")), "utf-8")
+     return original, translated
+ 
+ 
+diff --git a/tests/acceptance/reference/test_omg_models.py b/tests/acceptance/reference/test_omg_models.py
+index de8b2db..a176f42 100644
+--- a/tests/acceptance/reference/test_omg_models.py
++++ b/tests/acceptance/reference/test_omg_models.py
+@@ -18,8 +18,8 @@ from snakeoil.translate import main as translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(ROOT / "tools"))
+-
+ from model_compare import compare
++from model_names import to_original_style
+ 
+ pytestmark = [
+     pytest.mark.large,
+@@ -80,6 +80,7 @@ def test_tc_ref_014_a_port_means_what_its_original_means(
+         [str(port), "-o", str(translated)], stdout=io.StringIO(), stderr=io.StringIO()
+     )
+     assert status == 0
++    translated.write_text(to_original_style(translated.read_text("utf-8")), "utf-8")
+     expected.write_text(rewritten(name, original.read_text("utf-8")), "utf-8")
+ 
+     # Then the two models are equal
+diff --git a/tests/acceptance/reference/test_omg_ports.py b/tests/acceptance/reference/test_omg_ports.py
+index 5211fbc..8d28ecc 100644
+--- a/tests/acceptance/reference/test_omg_ports.py
++++ b/tests/acceptance/reference/test_omg_ports.py
+@@ -17,6 +17,9 @@ from snakeoil.refcheck.cli import main as refcheck
+ from snakeoil.translate import main as translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
++sys.path.insert(0, str(ROOT / "tools"))
++from model_names import to_original_style
++
+ PORTS = ROOT / "third_party" / "omg-ports"
+ pytestmark = [
+     pytest.mark.large,
+@@ -118,7 +121,7 @@ def test_tc_ref_010_the_omg_example_is_translated_and_accepted(
+         [str(port(name)), "-o", str(target)], stdout=io.StringIO(), stderr=err
+     )
+     assert code == 0, err.getvalue()
+-    text = target.read_text()
++    text = to_original_style(target.read_text())
+ 
+     # When the file is checked with the reference check
+     out = io.StringIO()
+diff --git a/tests/acceptance/reference/test_reference_models.py b/tests/acceptance/reference/test_reference_models.py
+index 0d3f06d..0764557 100644
+--- a/tests/acceptance/reference/test_reference_models.py
++++ b/tests/acceptance/reference/test_reference_models.py
+@@ -15,8 +15,8 @@ from snakeoil.translate import main as translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ sys.path.insert(0, str(ROOT / "tools"))
+-
+ from model_compare import compare
++from model_names import to_original_style
+ 
+ pytestmark = [
+     pytest.mark.large,
+@@ -51,6 +51,7 @@ def test_tc_ref_011_every_translation_equals_its_reference(tmp_path: Path) -> No
+             stderr=io.StringIO(),
+         )
+         assert status == 0, name
++        translated.write_text(to_original_style(translated.read_text("utf-8")), "utf-8")
+         pairs.append((REFERENCES / f"{name}.sysml", translated))
+ 
+     # When each is compared with its reference
+diff --git a/tests/acceptance/reference/test_snake_game.py b/tests/acceptance/reference/test_snake_game.py
+index 1e3efaa..5074fc2 100644
+--- a/tests/acceptance/reference/test_snake_game.py
++++ b/tests/acceptance/reference/test_snake_game.py
+@@ -20,16 +20,16 @@ DECLARED = [
+     "part board : Board;",
+     "part snake : Snake;",
+     "part food : Food;",
+-    "attribute keyIn : String;",
++    "attribute key_in : String;",
+     "part body : Segment[*];",
+     "action def Tick",
+-    "state idle",
+-    "state running",
+-    "state over",
+-    "then running;",
+-    "transition grow first running if snakeGame.ate then running;",
++    "state Idle",
++    "state Running",
++    "state Over",
++    "then Running;",
++    "transition grow first Running if _SnakeGame.ate then Running;",
+     "requirement def <'REQ-SNAKE-001'> WallEndsTheGame",
+-    "implies g.wallHit",
++    "implies g.wall_hit",
+     "g.snake.length == 3 + g.score",
+     "requirement def <'REQ-SNAKE-003'> NewRound",
+     "requirement def <'REQ-SNAKE-004'> Steering",
+diff --git a/tests/acceptance/translate/test_input_a59.py b/tests/acceptance/translate/test_input_a59.py
+index 3b8b747..c121c33 100644
+--- a/tests/acceptance/translate/test_input_a59.py
++++ b/tests/acceptance/translate/test_input_a59.py
+@@ -34,7 +34,7 @@ def test_tc_trn_018_a_model_with_and_without_a_byte_order_mark_gives_the_same_te
+     code_b, text_b, _ = _run(str(marked))
+     # Then both succeed, and the text is the same but for the package name
+     assert (code_a, code_b) == (0, 0)
+-    assert text_a.replace("Plain", "X") == text_b.replace("PlainB", "X")
++    assert text_a.replace("plain", "X") == text_b.replace("plain_b", "X")
+ 
+ 
+ @pytest.mark.req("REQ-TRN-008")
+diff --git a/tests/acceptance/translate/test_output_a59.py b/tests/acceptance/translate/test_output_a59.py
+index 5471040..17998fe 100644
+--- a/tests/acceptance/translate/test_output_a59.py
++++ b/tests/acceptance/translate/test_output_a59.py
+@@ -94,14 +94,14 @@ def _translate_limited(model: Path, output: Path) -> subprocess.CompletedProcess
+ def test_a_file_name_with_umlauts_gives_the_same_package(
+     tmp_path: Path, environment: dict[str, str]
+ ) -> None:
+-    """Example: `grün.pyoil` is `package 'Grün'` in every locale."""
++    """Example: `grün.pyoil` is `package 'grün'` in every locale (A-57: the module name as it is)."""
+     # Given a model whose file name is UTF-8, and a locale that is not
+     path = _model(tmp_path, "grün.pyoil")
+     # When it is translated to standard output
+     done = _run([str(path)], environment, stdout=subprocess.PIPE)
+     # Then the package is named as in a UTF-8 locale
+     assert done.returncode == 0, done.stderr
+-    assert done.stdout.decode("utf-8").startswith("package 'Grün' {")
++    assert done.stdout.decode("utf-8").startswith("package 'grün' {")
+ 
+ 
+ @pytest.mark.req("REQ-TRN-006")
+@@ -134,7 +134,7 @@ def test_the_output_keeps_its_mode_and_a_link_stays_a_link(tmp_path: Path) -> No
+     # Then the target holds the text, with its mode, and the link is still one
+     assert code == 0
+     assert link.is_symlink()
+-    assert target.read_text().startswith("package M {")
++    assert target.read_text().startswith("package m {")
+     assert stat.S_IMODE(target.stat().st_mode) == 0o640
+ 
+ 
+@@ -169,7 +169,7 @@ def test_an_output_that_is_no_regular_file_is_written_into(tmp_path: Path) -> No
+     reader.join(timeout=10)
+     # Then the reader gets the text and the pipe is still a pipe
+     assert done.returncode == 0, done.stderr
+-    assert received and received[0].startswith("package M {")
++    assert received and received[0].startswith("package m {")
+     assert fifo.is_fifo()
+ 
+ 
+@@ -187,7 +187,7 @@ def test_the_output_file_is_written_into_not_replaced(tmp_path: Path) -> None:
+     code = main(arguments, stdout=io.StringIO(), stderr=io.StringIO())
+     # Then both names give the new text
+     assert code == 0
+-    assert other.read_text().startswith("package M {")
++    assert other.read_text().startswith("package m {")
+ 
+ 
+ @pytest.mark.req("REQ-TRN-005")
+@@ -202,7 +202,7 @@ def test_dev_stdout_redirected_to_a_log_keeps_what_follows(tmp_path: Path) -> No
+         stream.write(b"AFTER\n")
+     # Then the file holds both
+     assert done.returncode == 0, done.stderr
+-    assert log.read_text().startswith("package M {")
++    assert log.read_text().startswith("package m {")
+     assert log.read_text().endswith("AFTER\n")
+ 
+ 
+diff --git a/tests/acceptance/translate/test_translate_a23.py b/tests/acceptance/translate/test_translate_a23.py
+index 3924f76..825ce13 100644
+--- a/tests/acceptance/translate/test_translate_a23.py
++++ b/tests/acceptance/translate/test_translate_a23.py
+@@ -128,7 +128,7 @@ def test_tc_syn_006_a_state_machine_is_a_class_with_states(tmp_path: Path) -> No
+     # Then the state definition has both states and the entry transition
+     assert code == 0, messages
+     inner = block(text, "state def LampFlow")
+-    assert {"entry; then off;", "state off;", "state on;"} <= set(inner)
++    assert {"entry; then Off;", "state Off;", "state On;"} <= set(inner)
+ 
+ 
+ @pytest.mark.req("REQ-SYN-007")
+@@ -141,8 +141,8 @@ def test_tc_syn_007_a_declarative_port_is_read(tmp_path: Path) -> None:
+     text = lamp(tmp_path)
+ 
+     # Then the port usage and the feature of its definition are written
+-    assert "port powerOn : HeaterPowerOnPort;" in block(text, "part def Heater")
+-    assert "in powerOn : Boolean;" in block(text, "port def HeaterPowerOnPort")
++    assert "port power_on : Heater_power_on_Port;" in block(text, "part def Heater")
++    assert "in power_on : Boolean;" in block(text, "port def Heater_power_on_Port")
+ 
+ 
+ @pytest.mark.req("REQ-SYN-009")
+@@ -184,7 +184,7 @@ def test_tc_syn_010_a_signature_port_is_read(tmp_path: Path) -> None:
+     text = lamp(tmp_path)
+ 
+     # Then the definition of status holds the input and the output
+-    assert block(text, "port def HeaterStatusPort") == [
++    assert block(text, "port def Heater_status_Port") == [
+         "in setpoint : Celsius;",
+         "out result : Celsius;",
+     ]
+@@ -200,8 +200,8 @@ def test_tc_str_001_one_package_named_after_the_module(tmp_path: Path) -> None:
+     lines = lamp(tmp_path).splitlines()
+ 
+     # Then there is one package and its brace closes the text
+-    assert [x for x in lines if x.startswith("package ")] == ["package Lamp {"]
+-    assert lines[0] == "package Lamp {" and lines[-1] == "}"
++    assert [x for x in lines if x.startswith("package ")] == ["package lamp {"]
++    assert lines[0] == "package lamp {" and lines[-1] == "}"
+ 
+ 
+ @pytest.mark.req("REQ-STR-002")
+@@ -279,22 +279,22 @@ def test_tc_str_006_scalar_and_unit_members_are_attributes(tmp_path: Path) -> No
+     text = lamp(tmp_path)
+ 
+     # Then both kinds are attributes
+-    assert block(text, "part def Sensor") == ["attribute maxValue : Celsius;"]
++    assert block(text, "part def Sensor") == ["attribute max_value : Celsius;"]
+     assert "attribute count : Integer;" in block(text, "part def Heater")
+ 
+ 
+ @pytest.mark.req("REQ-STR-007")
+-def test_tc_str_007_member_names_in_lower_camel_case(tmp_path: Path) -> None:
+-    """TC-STR-007: member names are converted, type names are kept.
++def test_tc_str_007_member_names_are_written_as_they_are(tmp_path: Path) -> None:
++    """TC-STR-007: member and type names are written as they are (A-57).
+ 
+-    Example: `power_on` gives `powerOn`.
++    Example: `power_on` stays `power_on`.
+     """
+     # Given the lamp model / When it is translated
+     text = lamp(tmp_path)
+ 
+-    # Then the member names are in lower camel case
+-    assert "maxValue" in text and "max_value" not in text
+-    assert "powerOn" in text and "power_on" not in text
++    # Then the member names are as written, not converted to camel case
++    assert "max_value" in text and "maxValue" not in text
++    assert "power_on" in text and "powerOn" not in text
+     # And the type names are unchanged
+     for line in (
+         "attribute def Celsius :> Real;",
+@@ -314,8 +314,8 @@ def test_tc_str_008_a_declarative_port(tmp_path: Path) -> None:
+     text = lamp(tmp_path)
+ 
+     # Then definition and usage are written
+-    assert block(text, "port def HeaterPowerOnPort") == ["in powerOn : Boolean;"]
+-    assert "port powerOn : HeaterPowerOnPort;" in block(text, "part def Heater")
++    assert block(text, "port def Heater_power_on_Port") == ["in power_on : Boolean;"]
++    assert "port power_on : Heater_power_on_Port;" in block(text, "part def Heater")
+ 
+ 
+ @pytest.mark.req("REQ-STR-009")
+@@ -328,11 +328,11 @@ def test_tc_str_009_a_signature_port(tmp_path: Path) -> None:
+     text = lamp(tmp_path)
+ 
+     # Then definition and usage are written
+-    assert block(text, "port def HeaterStatusPort") == [
++    assert block(text, "port def Heater_status_Port") == [
+         "in setpoint : Celsius;",
+         "out result : Celsius;",
+     ]
+-    assert "port status : HeaterStatusPort;" in block(text, "part def Heater")
++    assert "port status : Heater_status_Port;" in block(text, "part def Heater")
+ 
+ 
+ @pytest.mark.req("REQ-STR-010")
+diff --git a/tests/acceptance/translate/test_translate_a29.py b/tests/acceptance/translate/test_translate_a29.py
+index 78e0df3..9199b75 100644
+--- a/tests/acceptance/translate/test_translate_a29.py
++++ b/tests/acceptance/translate/test_translate_a29.py
+@@ -46,7 +46,7 @@ def test_tc_trn_012_a_context_with_parts_is_translated(tmp_path: Path) -> None:
+     # Then exit code 0, nothing reported, a usage with the parts and no definition
+     assert (code, err.getvalue()) == (0, "")
+     text = out.getvalue()
+-    assert "part context {" in text
++    assert "part Context {" in text
+     assert "part def Context" not in text
+-    assert "part user {" in text
+-    assert "interface link connect user.cmdPort to device.cmdPort" in text
++    assert "part User {" in text
++    assert "interface link connect User.cmd_port to Device.cmd_port" in text
+diff --git a/tests/acceptance/translate/test_translate_slice6.py b/tests/acceptance/translate/test_translate_slice6.py
+index d11d7b0..98548b4 100644
+--- a/tests/acceptance/translate/test_translate_slice6.py
++++ b/tests/acceptance/translate/test_translate_slice6.py
+@@ -65,10 +65,10 @@ def test_tc_beh_006_the_subject_is_declared_and_guards_read_from_it(
+     # the transition reads from it, and no feature is declared for the guard
+     text = out.getvalue()
+     assert code == 0
+-    assert "    state def GameFlow {\n        ref snakeGame : SnakeGame;\n" in text
++    assert "    state def GameFlow {\n        ref _SnakeGame : SnakeGame;\n" in text
+     assert (
+-        'transition begin first idle if snakeGame.keyIn == "space" '
+-        "and not snakeGame.over then running;"
++        'transition begin first Idle if _SnakeGame.key_in == "space" '
++        "and not _SnakeGame.over then Running;"
+     ) in text
+     body = text[text.index("state def GameFlow") :]
+     assert "attribute" not in body
+diff --git a/tests/acceptance/writer/test_names.py b/tests/acceptance/writer/test_names.py
+index 202d5e0..b7b0f0f 100644
+--- a/tests/acceptance/writer/test_names.py
++++ b/tests/acceptance/writer/test_names.py
+@@ -81,39 +81,39 @@ def test_tc_swr_016_odd_names_are_quoted_plain_names_are_not() -> None:
+     # Then only the odd names are quoted
+     assert "    part def 'Größe' {" in lines
+     assert "        attribute 'größe' : Integer;" in lines
+-    assert "        attribute plainX : Integer;" in lines
++    assert "        attribute plain_x : Integer;" in lines
+ 
+     # And package names from odd module names are quoted, a quote is escaped
+     assert write(StructureModel("1model", [], []))[0].startswith("package '1model' {")
+     assert write(StructureModel("my-model", [], []))[0].startswith(
+-        "package 'My-model' {"
++        "package 'my-model' {"
+     )
+-    assert write(StructureModel("it's", [], []))[0].startswith("package 'It\\'s' {")
++    assert write(StructureModel("it's", [], []))[0].startswith("package 'it\\'s' {")
+ 
+ 
+ @pytest.mark.req("REQ-SWR-014")
+ @pytest.mark.parametrize(
+     ("python_name", "sysml_name"),
+     [
+-        ("max_safe", "maxSafe"),
+-        ("a__b", "aB"),
++        ("max_safe", "max_safe"),
++        ("a__b", "a__b"),
+         ("_x", "_x"),
+         ("_", "_"),
+         ("x_", "x_"),
+         ("__x__", "__x__"),
+-        ("my_2nd", "my2nd"),
++        ("my_2nd", "my_2nd"),
+         ("plain", "plain"),
+         ("r1_1", "r1_1"),
+         ("a1__2", "a1__2"),
+         ("v1_2_3", "v1_2_3"),
+-        ("x1_y", "x1Y"),
+-        ("a_1", "a1"),
++        ("x1_y", "x1_y"),
++        ("a_1", "a_1"),
+     ],
+ )
+-def test_tc_swr_014_camel_case_rule(python_name: str, sysml_name: str) -> None:
+-    """TC-SWR-014: underscores between two letters or digits are removed, not between two digits.
++def test_tc_swr_014_names_are_not_converted(python_name: str, sysml_name: str) -> None:
++    """TC-SWR-014: a name with underscores is written as it is (A-57; the camel case rule is gone).
+ 
+-    Example: `a__b` gives `aB`; `_` stays `_` (it used to become an empty name).
++    Example: `a__b` stays `a__b`; `_` stays `_` (it used to become an empty name).
+     """
+     # Given a member with the Python name
+     # When it is written
+@@ -129,28 +129,28 @@ def errors(model: StructureModel) -> list[str]:
+ 
+ @pytest.mark.req("REQ-SWR-015")
+ def test_tc_swr_015_name_collisions_are_errors_naming_both() -> None:
+-    """TC-SWR-015: names that become equal are an error, not a silent duplicate.
++    """TC-SWR-015: a name used twice is an error, not a silent duplicate.
+ 
+-    Example: `max_safe` and `maxSafe` in one part.
++    Example: `max_safe` twice in one part (A-57: `max_safe` and `maxSafe` are two names).
+     """
+-    # Given members whose SysML names become equal
++    # Given members with one name twice
+     members = PartDef(
+         "A",
+         1,
+         [
+             AttributeDef("max_safe", "int", None, 2),
+-            AttributeDef("maxSafe", "int", None, 3),
++            AttributeDef("max_safe", "int", None, 3),
+         ],
+     )
+     ports = PartDef(
+-        "H", 1, [PortDecl("p_q", "in", "bool", 2), PortDecl("pQ", "in", "bool", 3)]
++        "H", 1, [PortDecl("p_q", "in", "bool", 2), PortDecl("p_q", "in", "bool", 3)]
+     )
+     parameter = PartDef("H", 1, [SignaturePort("s", [("result", "float")], "float", 2)])
+     definitions = StructureModel(
+         "m",
+         [],
+         [
+-            PartDef("HPowerPort", 1, []),
++            PartDef("H_power_Port", 1, []),
+             PartDef("H", 5, [PortDecl("power", "in", "bool", 6)]),
+         ],
+     )
+@@ -165,7 +165,7 @@ def test_tc_swr_015_name_collisions_are_errors_naming_both() -> None:
+ 
+     # Then each reports exactly one error that names both names
+     assert [len(v) for v in found.values()] == [1, 1, 1, 1]
+-    assert "max_safe" in found["members"][0] and "maxSafe" in found["members"][0]
+-    assert "p_q" in found["ports"][0] and "pQ" in found["ports"][0]
++    assert "max_safe" in found["members"][0]
++    assert "p_q" in found["ports"][0]
+     assert "result" in found["parameter"][0]
+-    assert "HPowerPort" in found["definitions"][0]
++    assert "H_power_Port" in found["definitions"][0]
+diff --git a/tests/acceptance/writer/test_write_requirements.py b/tests/acceptance/writer/test_write_requirements.py
+index 69b4537..0787a18 100644
+--- a/tests/acceptance/writer/test_write_requirements.py
++++ b/tests/acceptance/writer/test_write_requirements.py
+@@ -298,16 +298,16 @@ def test_tc_rqw_010_parentheses_only_where_the_meaning_needs_them(
+ 
+ 
+ @pytest.mark.req("REQ-RQW-011")
+-def test_tc_rqw_011_paths_are_the_parameter_and_camel_case_members() -> None:
+-    """TC-RQW-011: `t.maxSafe`, `t.sensor.limitX`.
++def test_tc_rqw_011_paths_are_the_parameter_and_the_members_as_written() -> None:
++    """TC-RQW-011: `t.max_safe`, `t.sensor.limit_x` (A-57: no camel case).
+ 
+-    Example: max_safe becomes maxSafe.
++    Example: `max_safe` stays `max_safe`.
+     """
+     # Given paths with underscores
+     # When they are written
+-    # Then the members are in lower camel case, separated by dots
+-    assert expression(P(["max_safe"])) == "t.maxSafe"
+-    assert expression(P(["sensor", "limit_x"])) == "t.sensor.limitX"
++    # Then the members are as written, separated by dots
++    assert expression(P(["max_safe"])) == "t.max_safe"
++    assert expression(P(["sensor", "limit_x"])) == "t.sensor.limit_x"
+ 
+ 
+ @pytest.mark.req("REQ-RQW-012")
+diff --git a/tests/acceptance/writer/test_write_structure.py b/tests/acceptance/writer/test_write_structure.py
+index f9d245c..4d6bf47 100644
+--- a/tests/acceptance/writer/test_write_structure.py
++++ b/tests/acceptance/writer/test_write_structure.py
+@@ -49,7 +49,7 @@ def test_tc_wrt_001_example_is_written_as_a_package_with_part_definitions() -> N
+     text, _ = write(example_model())
+ 
+     # Then the text starts with the package line and defines every part
+-    assert text.startswith("package ThermostatStructure {")
++    assert text.startswith("package thermostat_structure {")
+     for part in ("TemperatureSensor", "Heater", "Thermostat"):
+         assert f"    part def {part} {{" in text
+ 
+@@ -85,7 +85,7 @@ def test_tc_swr_001_package_is_named_after_the_module() -> None:
+     text, _ = write(model)
+ 
+     # Then the first line is the package line
+-    assert text.splitlines()[0] == "package ThermostatStructure {"
++    assert text.splitlines()[0] == "package thermostat_structure {"
+ 
+ 
+ @pytest.mark.req("REQ-SWR-002")
+@@ -202,8 +202,8 @@ def test_tc_swr_007_member_names_are_lower_camel_case_type_names_unchanged() ->
+ 
+     # Then the member names are camel case and the type name is unchanged
+     lines = text.splitlines()
+-    assert "        attribute maxSafe : Integer;" in lines
+-    assert "        part theSpeed : Speed;" in lines
++    assert "        attribute max_safe : Integer;" in lines
++    assert "        part the_speed : Speed;" in lines
+ 
+ 
+ @pytest.mark.req("REQ-SWR-008")
+@@ -220,11 +220,11 @@ def test_tc_swr_008_declarative_port_becomes_port_definition_and_usage() -> None
+ 
+     # Then the port definition, its feature and the usage are written
+     lines = text.splitlines()
+-    assert "    port def HeaterPowerOnPort {" in lines
+-    assert "        in powerOn : Boolean;" in lines
+-    assert "        port powerOn : HeaterPowerOnPort;" in lines
++    assert "    port def Heater_power_on_Port {" in lines
++    assert "        in power_on : Boolean;" in lines
++    assert "        port power_on : Heater_power_on_Port;" in lines
+     # And the port definition comes before the part definition
+-    assert lines.index("    port def HeaterPowerOnPort {") < lines.index(
++    assert lines.index("    port def Heater_power_on_Port {") < lines.index(
+         "    part def Heater {"
+     )
+ 
+@@ -243,14 +243,14 @@ def test_tc_swr_009_signature_port_has_in_features_and_one_out_feature() -> None
+ 
+     # Then the port definition has the in feature and the out feature
+     lines = text.splitlines()
+-    start = lines.index("    port def HeaterStatusPort {")
++    start = lines.index("    port def Heater_status_Port {")
+     assert lines[start + 1 : start + 4] == [
+         "        in setpoint : Celsius;",
+         "        out result : Celsius;",
+         "    }",
+     ]
+     # And the part has the port usage
+-    assert "        port status : HeaterStatusPort;" in lines
++    assert "        port status : Heater_status_Port;" in lines
+ 
+ 
+ @pytest.mark.req("REQ-SWR-010")
+diff --git a/tests/acceptance/writer/test_write_structure_a21.py b/tests/acceptance/writer/test_write_structure_a21.py
+index d39efbe..04ed7ed 100644
+--- a/tests/acceptance/writer/test_write_structure_a21.py
++++ b/tests/acceptance/writer/test_write_structure_a21.py
+@@ -20,7 +20,7 @@ from snakeoil.model import (
+ from snakeoil.writer import write_structure
+ 
+ EXPECTED = """\
+-package M {
++package m {
+     private import ScalarValues::*;
+ 
+     attribute def Celsius :> Real {
+@@ -28,7 +28,7 @@ package M {
+     }
+ 
+     part def Room {
+-        part lamp {
++        part Lamp {
+             doc /* The lamp. */
+         }
+     }
+@@ -38,19 +38,19 @@ package M {
+          * Shines,
+          *   then stops.
+          */
+-        action glow {
++        action Glow {
+             doc /* Gives light. */
+         }
+     }
+ 
+     state def Flow {
+         doc /* The flow. */
+-        ref room : Room;
+-        entry; then off;
+-        state off {
++        ref _Room : Room;
++        entry; then Off;
++        state Off {
+             doc /* Dark. */
+         }
+-        state on;
++        state On;
+     }
+ }
+ """
+diff --git a/tests/acceptance/writer/test_write_structure_a23.py b/tests/acceptance/writer/test_write_structure_a23.py
+index 9545ef0..daa6226 100644
+--- a/tests/acceptance/writer/test_write_structure_a23.py
++++ b/tests/acceptance/writer/test_write_structure_a23.py
+@@ -28,8 +28,9 @@ def test_tc_swr_023_port_definitions_of_nested_ports_and_usage_names() -> None:
+     # Then definition, use and usage names are as in the scenario
+     assert diagnostics.problems == []
+     assert (
+-        "    port def HeaterCoilPowerOnPort {\n        in powerOn : Boolean;\n" in text
++        "    port def Heater_Coil_power_on_Port {\n        in power_on : Boolean;\n"
++        in text
+     )
+-    assert "            port powerOn : HeaterCoilPowerOnPort;\n" in text
+-    assert "        part coil {\n" in text
+-    assert "        part spot {\n" in text
++    assert "            port power_on : Heater_Coil_power_on_Port;\n" in text
++    assert "        part Coil {\n" in text
++    assert "        part Spot {\n" in text
+diff --git a/tests/acceptance/writer/test_write_structure_a29.py b/tests/acceptance/writer/test_write_structure_a29.py
+index 473ddda..4cabee9 100644
+--- a/tests/acceptance/writer/test_write_structure_a29.py
++++ b/tests/acceptance/writer/test_write_structure_a29.py
+@@ -63,7 +63,7 @@ def test_tc_swr_069_a_context_is_written_like_a_part_definition() -> None:
+ 
+     # Then the texts differ in the header line only
+     assert "part def Context {" in part_text
+-    assert usage_text == part_text.replace("part def Context {", "part context {")
++    assert usage_text == part_text.replace("part def Context {", "part Context {")
+ 
+ 
+ @pytest.mark.req("REQ-SWR-063")
+@@ -87,27 +87,26 @@ def test_tc_swr_070_mixed_members_are_written_in_source_order() -> None:
+ 
+     # Then the three appear in this order inside the context
+     assert problems == []
+-    inside = text[text.index("part context {") :]
++    inside = text[text.index("part Context {") :]
+     places = [
+         inside.index(s)
+-        for s in ("satisfy requirement stop", "part user", "ref :>> lamp;")
++        for s in ("satisfy requirement stop", "part User", "ref :>> lamp;")
+     ]
+     assert places == sorted(places)
+ 
+ 
+ @pytest.mark.req("REQ-SWR-064")
+-def test_tc_swr_071_colliding_members_of_a_context_are_an_error() -> None:
+-    """TC-SWR-071: two members with one SysML name are reported.
++def test_tc_swr_071_members_of_a_context_with_different_names_are_two_members() -> None:
++    """TC-SWR-071: names that differ in the model stay two names (A-57).
+ 
+-    Example: `max_safe` and `maxSafe`.
++    Example: `max_safe` and `maxSafe` in one context are two members, no error.
+     """
+-    # Given a context with two names that become one
++    # Given a context with two names that differ only in the use of underscores
+     body = "@usage\nclass Context(Part):\n    max_safe: attribute[int]\n    maxSafe: attribute[int]\n"
+ 
+     # When it is written
+-    _, problems = write(body)
++    text, problems = write(body)
+ 
+-    # Then one error naming both
+-    (error,) = [p for p in problems if p.kind == "error"]
+-    assert "max_safe" in error.message
+-    assert "maxSafe" in error.message
++    # Then there is no error and both names are written
++    assert [p for p in problems if p.kind == "error"] == []
++    assert "max_safe" in text and "maxSafe" in text
+diff --git a/tests/acceptance/writer/test_write_structure_a30.py b/tests/acceptance/writer/test_write_structure_a30.py
+index 047e434..bcffd4a 100644
+--- a/tests/acceptance/writer/test_write_structure_a30.py
++++ b/tests/acceptance/writer/test_write_structure_a30.py
+@@ -124,11 +124,11 @@ def test_tc_swr_073_states_and_transitions_keep_their_order() -> None:
+     found = places(
+         MACHINE,
+         [
+-            "ref lamp : Lamp;",
+-            "entry; then off;",
+-            "state off;",
++            "ref _Lamp : Lamp;",
++            "entry; then Off;",
++            "state Off;",
+             "transition stay",
+-            "state lit;",
++            "state Lit;",
+             "transition back",
+         ],
+     )
+diff --git a/tests/acceptance/writer/test_write_structure_a32.py b/tests/acceptance/writer/test_write_structure_a32.py
+index 9cda3d5..534c6cf 100644
+--- a/tests/acceptance/writer/test_write_structure_a32.py
++++ b/tests/acceptance/writer/test_write_structure_a32.py
+@@ -50,7 +50,7 @@ def one_error(body: str, *names: str) -> None:
+         ('    lamp: Lamp\n    stop = satisfy(Stop, by="lamp")\n', "lamp"),
+         (
+             (
+-                "    class Holder(Part):\n        lamp_b: Lamp\n\n"
++                "    class holder(Part):\n        lamp_b: Lamp\n\n"
+                 '    stop = satisfy(Stop, by="holder.sub")\n'
+             ),
+             "holder",
+@@ -146,24 +146,28 @@ def test_tc_swr_078_a_port_method_in_a_context_gets_its_definition() -> None:
+ 
+     # Then the definition comes before the usage that names it
+     assert problems == []
+-    assert text.count("port def ContextTurnPort") == 1
+-    assert text.index("port def ContextTurnPort") < text.index("part context {")
++    assert text.count("port def Context_turn_Port") == 1
++    assert text.index("port def Context_turn_Port") < text.index("part Context {")
+ 
+ 
+ @pytest.mark.req("REQ-SWR-064")
+-def test_tc_swr_079_nested_members_of_a_context_are_name_checked() -> None:
+-    """TC-SWR-079: two nested members with one SysML name are an error.
++def test_tc_swr_079_nested_members_of_a_context_with_different_names_are_two_members() -> (
++    None
++):
++    """TC-SWR-079: the nested members of a context are checked like those of a part.
+ 
+-    Example: `max_safe` and `maxSafe` in a nested part.
++    Example: `max_safe` and `maxSafe` in a nested part are two names, no error (A-57).
+     """
+-    # Given a context with a nested part whose two members get one SysML name
++    # Given a context with a nested part whose members differ in the use of underscores
+     body = CONTEXT + (
+         "    class Inner(Part):\n        max_safe: Lamp\n        maxSafe: Lamp\n"
+     )
+ 
+     # When it is written
+-    # Then there is one error that names both members
+-    one_error(body, "max_safe", "maxSafe")
++    _, problems = write(body)
++
++    # Then there is no error
++    assert [p for p in problems if p.kind == "error"] == []
+ 
+ 
+ @pytest.mark.req("REQ-SRD-101")
+diff --git a/tests/acceptance/writer/test_write_structure_a34.py b/tests/acceptance/writer/test_write_structure_a34.py
+index 42aadd2..d947207 100644
+--- a/tests/acceptance/writer/test_write_structure_a34.py
++++ b/tests/acceptance/writer/test_write_structure_a34.py
+@@ -91,8 +91,8 @@ def test_tc_swr_081_a_satisfy_or_derivation_member_may_not_hide(
+             "ISQ",
+         ),
+         (
+-            "class Room(Part):\n    RoomPPort: attribute[int]\n    p: Port[In, int]\n",
+-            "RoomPPort",
++            "class Room(Part):\n    Room_p_Port: attribute[int]\n    p: Port[In, int]\n",
++            "Room_p_Port",
+         ),
+     ],
+     ids=["scalar type", "inherited", "library", "generated port"],
+diff --git a/tests/acceptance/writer/test_write_structure_slice4.py b/tests/acceptance/writer/test_write_structure_slice4.py
+index 5cd0419..a685ee9 100644
+--- a/tests/acceptance/writer/test_write_structure_slice4.py
++++ b/tests/acceptance/writer/test_write_structure_slice4.py
+@@ -164,8 +164,8 @@ def test_tc_swr_019_typed_and_conjugated_port_usages_are_written() -> None:
+     text = write(StructureModel("m", [], [part]))
+ 
+     # Then both lines are in the part
+-    assert "        port requestPort : RequestPort;" in lines_of(text)
+-    assert "        port glowPort : ~GlowPort;" in lines_of(text)
++    assert "        port request_port : RequestPort;" in lines_of(text)
++    assert "        port glow_port : ~GlowPort;" in lines_of(text)
+ 
+ 
+ @pytest.mark.req("REQ-SWR-019")
+@@ -186,9 +186,9 @@ def test_tc_swr_020_nested_parts_are_written_one_step_deeper() -> None:
+     # Then the nesting shows in the indentation
+     assert (
+         "    part def Room {\n"
+-        "        part reflectingSource {\n"
+-        "            port glowPort : ~GlowPort;\n"
+-        "            part spot {\n"
++        "        part ReflectingSource {\n"
++        "            port glow_port : ~GlowPort;\n"
++        "            part Spot {\n"
+         "                attribute size : Real;\n"
+         "            }\n"
+         "        }\n"
+@@ -211,7 +211,7 @@ def test_tc_swr_021_an_interface_is_written_with_its_two_ends() -> None:
+ 
+     # Then the line is in the part
+     assert (
+-        "        interface personToLamp connect person.requestPort to lamp.requestPort;"
++        "        interface person_to_lamp connect Person.request_port to Lamp.request_port;"
+         in lines_of(text)
+     )
+ 
+diff --git a/tests/acceptance/writer/test_write_structure_slice5.py b/tests/acceptance/writer/test_write_structure_slice5.py
+index 1a7eb8a..fd7c6fb 100644
+--- a/tests/acceptance/writer/test_write_structure_slice5.py
++++ b/tests/acceptance/writer/test_write_structure_slice5.py
+@@ -197,8 +197,8 @@ def test_tc_swr_024_an_action_definition_has_nested_actions_one_step_deeper() ->
+     # Then the blocks are as expected
+     assert (
+         "    action def IlluminateRegion {\n"
+-        "        action sendOnOffCmd {\n"
+-        "            out onOffCmd : OnOffCmd;\n"
++        "        action SendOnOffCmd {\n"
++        "            out on_off_cmd : OnOffCmd;\n"
+         "        }\n"
+         "    }\n"
+     ) in text
+@@ -235,7 +235,7 @@ def test_tc_swr_025_parameters_are_typed_or_untyped() -> None:
+ 
+     # Then both lines are there
+     assert "            out light : Light;" in lines
+-    assert "            in onOffCmd;" in lines
++    assert "            in on_off_cmd;" in lines
+ 
+ 
+ @pytest.mark.req("REQ-SWR-024")
+@@ -261,7 +261,7 @@ def test_tc_swr_026_a_succession_flow_is_written_in_its_action() -> None:
+     lines = lines_of(write(model))
+ 
+     # Then the flow line is inside the action definition
+-    flow = "        succession flow lightFlow from produceDirectedLight.light to reflectLight.light;"
++    flow = "        succession flow light_flow from ProduceDirectedLight.light to ReflectLight.light;"
+     assert flow in lines
+     assert lines.index("    action def A {") < lines.index(flow) < lines.index("    }")
+ 
+@@ -283,7 +283,7 @@ def test_tc_swr_027_an_action_usage_follows_its_definition() -> None:
+     lines = lines_of(write(model))
+ 
+     # Then the usage line is right after the closing brace
+-    at = lines.index("    action illuminateRegion : IlluminateRegion;")
++    at = lines.index("    action illuminate_region : IlluminateRegion;")
+     assert lines[at - 1] == "    }"
+ 
+ 
+@@ -298,7 +298,7 @@ def part_model(*members: object) -> StructureModel:
+ def test_tc_swr_028_performs_with_and_without_bindings() -> None:
+     """TC-SWR-028: a perform with an out binding is a block, one without a binding is a line.
+ 
+-    Example: `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;`.
++    Example: `perform illuminate_region.SendOnOffCmd {` with `out on_off_cmd = on_off_cmd_port.on_off_cmd;`.
+     """
+     # Given a part with a port and two performs
+     model = part_model(
+@@ -317,11 +317,11 @@ def test_tc_swr_028_performs_with_and_without_bindings() -> None:
+ 
+     # Then the block and the line are as expected
+     assert (
+-        "        perform illuminateRegion.sendOnOffCmd {\n"
+-        "            out onOffCmd = onOffCmdPort.onOffCmd;\n"
++        "        perform illuminate_region.SendOnOffCmd {\n"
++        "            out on_off_cmd = on_off_cmd_port.on_off_cmd;\n"
+         "        }\n"
+     ) in text
+-    assert "        perform illuminateRegion.reflectLight;" in lines_of(text)
++    assert "        perform illuminate_region.ReflectLight;" in lines_of(text)
+ 
+ 
+ @pytest.mark.req("REQ-SWR-027")
+@@ -347,8 +347,8 @@ def test_tc_swr_029_an_interface_with_a_perform_has_a_block() -> None:
+ 
+     # Then the block is as expected
+     assert (
+-        "        interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {\n"
+-        "            perform illuminateRegion.onOffCmdFlow;\n"
++        "        interface user_to_flashlight connect User.on_off_cmd_port to Flashlight.on_off_cmd_port {\n"
++        "            perform illuminate_region.on_off_cmd_flow;\n"
+         "        }\n"
+     ) in text
+ 
+@@ -375,7 +375,7 @@ def test_tc_swr_030_definitions_and_usages_keep_their_order() -> None:
+     marks = [
+         "part def Context",
+         "action def IlluminateRegion",
+-        "action illuminateRegion : IlluminateRegion;",
++        "action illuminate_region : IlluminateRegion;",
+         "port def OnOffCmdPort",
+     ]
+     positions = [text.index(m) for m in marks]
+@@ -384,7 +384,7 @@ def test_tc_swr_030_definitions_and_usages_keep_their_order() -> None:
+ 
+ @pytest.mark.req("REQ-SWR-029")
+ def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
+-    """TC-SWR-031: parameters my_x and myX, and usages my_use and myUse collide.
++    """TC-SWR-031: parameters my_x twice, and usages my_use twice collide.
+ 
+     Example: one error naming my_x and myX and one naming my_use and myUse.
+     """
+@@ -395,12 +395,15 @@ def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
+             ActionDef(
+                 "A",
+                 1,
+-                [ActionParam("my_x", "in", None, 2), ActionParam("myX", "in", None, 3)],
++                [
++                    ActionParam("my_x", "in", None, 2),
++                    ActionParam("my_x", "in", None, 3),
++                ],
+             )
+         ],
+         action_usages=[
+             ActionUsage("my_use", "A", 4),
+-            ActionUsage("myUse", "A", 5),
++            ActionUsage("my_use", "A", 5),
+         ],
+     )
+ 
+@@ -412,8 +415,8 @@ def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
+     errors = [p for p in diagnostics.problems if p.kind == "error"]
+     assert len(errors) == 2
+     texts = [p.message for p in errors]
+-    assert any("my_x" in t and "myX" in t for t in texts)
+-    assert any("my_use" in t and "myUse" in t for t in texts)
++    assert any("my_x" in t for t in texts)
++    assert any("my_use" in t for t in texts)
+ 
+ 
+ @pytest.mark.req("REQ-WRT-007")
+diff --git a/tests/acceptance/writer/test_write_structure_slice6.py b/tests/acceptance/writer/test_write_structure_slice6.py
+index 2ba3f3d..1707f74 100644
+--- a/tests/acceptance/writer/test_write_structure_slice6.py
++++ b/tests/acceptance/writer/test_write_structure_slice6.py
+@@ -116,7 +116,7 @@ def test_tc_swr_034_a_state_definition_declares_the_subject() -> None:
+ 
+     # Then the state definition has the reference one step deeper
+     assert (
+-        "    state def GameFlow {\n        ref snakeGame : SnakeGame;\n    }\n"
++        "    state def GameFlow {\n        ref _SnakeGame : SnakeGame;\n    }\n"
+     ) in text
+ 
+ 
+@@ -137,11 +137,11 @@ def test_tc_swr_035_states_follow_the_entry_transition() -> None:
+     # Then the lines are in this order, one step deeper than the state definition
+     assert (
+         "    state def GameFlow {\n"
+-        "        ref snakeGame : SnakeGame;\n"
+-        "        entry; then idle;\n"
+-        "        state idle;\n"
+-        "        state running;\n"
+-        "        state over;\n"
++        "        ref _SnakeGame : SnakeGame;\n"
++        "        entry; then Idle;\n"
++        "        state Idle;\n"
++        "        state Running;\n"
++        "        state Over;\n"
+         "    }\n"
+     ) in text
+ 
+@@ -172,9 +172,9 @@ def test_tc_swr_036_entry_and_exit_actions_carry_the_body_as_a_comment() -> None
+ 
+     # Then the state has a block with the two actions one step deeper
+     assert (
+-        "        state running {\n"
+-        "            entry action resetScore; // g.score = 0\n"
+-        "            exit action saveHighscore; // ...\n"
++        "        state Running {\n"
++        "            entry action reset_score; // g.score = 0\n"
++        "            exit action save_highscore; // ...\n"
+         "        }\n"
+     ) in text
+ 
+@@ -207,9 +207,9 @@ def test_tc_swr_037_transitions_have_one_condition() -> None:
+ 
+     # Then each transition is one line with its condition
+     assert (
+-        '        transition begin first idle if snakeGame.keyIn == "space" then running;\n'
+-        "        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;\n"
+-        '        transition both first idle if snakeGame.keyIn == "q" and snakeGame.wallHit then over;\n'
++        '        transition begin first Idle if _SnakeGame.key_in == "space" then Running;\n'
++        "        transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;\n"
++        '        transition both first Idle if _SnakeGame.key_in == "q" and _SnakeGame.wall_hit then Over;\n'
+     ) in text
+ 
+ 
+@@ -242,14 +242,14 @@ def test_tc_swr_038_state_definitions_keep_their_place() -> None:
+ def test_tc_swr_039_names_in_state_machines() -> None:
+     """TC-SWR-039: colliding names are errors; a reserved transition name is a warning.
+ 
+-    Example: states my_state and myState; a machine named like the part SnakeGame; `start`.
++    Example: the state my_state twice; a machine named like the part SnakeGame; `start`.
+     """
+     # Given a machine with colliding states and a transition named start, and a second machine
+     # named like the part
+     states = [
+         StateDef("Idle", True, [], 3),
+         StateDef("my_state", False, [], 4),
+-        StateDef("myState", False, [], 5),
++        StateDef("my_state", False, [], 5),
+     ]
+     first = StateMachineDef(
+         "GameFlow",
+@@ -272,7 +272,7 @@ def test_tc_swr_039_names_in_state_machines() -> None:
+     warnings = [p for p in diagnostics.problems if p.kind == "warning"]
+     texts = [p.message for p in errors]
+     assert len(errors) == 2
+-    assert any("my_state" in t and "myState" in t for t in texts)
++    assert any("my_state" in t for t in texts)
+     assert any("SnakeGame" in t for t in texts)
+     assert [(w.name, w.line) for w in warnings] == [("start", 9)]
+ 
+diff --git a/tests/acceptance/writer/test_write_structure_slice7.py b/tests/acceptance/writer/test_write_structure_slice7.py
+index 9af8778..380c91d 100644
+--- a/tests/acceptance/writer/test_write_structure_slice7.py
++++ b/tests/acceptance/writer/test_write_structure_slice7.py
+@@ -59,8 +59,8 @@ def test_tc_swr_041_attribute_definition_members() -> None:
+     # Then the members stand one step deeper, in order
+     assert (
+         "    attribute def VehicleStatus {\n"
+-        "        attribute gearSetting : Integer;\n"
+-        "        attribute acceleratorPosition : Real;\n"
++        "        attribute gear_setting : Integer;\n"
++        "        attribute accelerator_position : Real;\n"
+         "    }\n"
+     ) in text
+ 
+@@ -235,7 +235,7 @@ def test_tc_swr_047_redefines() -> None:
+     text = write(model)
+ 
+     # Then the lines are as in the example
+-    assert "        part smallEng : SmallEngine redefines eng;\n" in text
++    assert "        part small_eng : SmallEngine redefines eng;\n" in text
+     assert "        part cyl : Cylinder[4] redefines cyl;\n" in text
+ 
+ 
+diff --git a/tests/acceptance/writer/test_write_structure_slice8.py b/tests/acceptance/writer/test_write_structure_slice8.py
+index 1458d5a..bc58d4c 100644
+--- a/tests/acceptance/writer/test_write_structure_slice8.py
++++ b/tests/acceptance/writer/test_write_structure_slice8.py
+@@ -58,7 +58,7 @@ def test_tc_swr_048_imports_follow_the_standard_import_in_source_order() -> None
+ 
+     # Then the three import lines follow each other under the package line
+     assert lines[:5] == [
+-        "package M {",
++        "package m {",
+         "    private import ScalarValues::*;",
+         "    private import ISQ::TorqueValue;",
+         "    private import ScalarValues::Integer;",
+diff --git a/tests/acceptance/writer/test_write_structure_slice9.py b/tests/acceptance/writer/test_write_structure_slice9.py
+index 6980cb1..fac24b6 100644
+--- a/tests/acceptance/writer/test_write_structure_slice9.py
++++ b/tests/acceptance/writer/test_write_structure_slice9.py
+@@ -163,7 +163,7 @@ def test_tc_swr_064_a_context_has_documentation_then_the_reference() -> None:
+ 
+     # Then the lines come in this order
+     assert (
+-        "\n\n    part safetyCase {\n"
++        "\n\n    part SafetyCase {\n"
+         "        doc /* The satisfaction. */\n"
+         "        ref :>> vehicle;\n"
+         "    }\n"
+@@ -185,13 +185,13 @@ def test_tc_swr_065_satisfy_declarations() -> None:
+     lines = write(model).splitlines()
+ 
+     # Then three satisfy lines, names in lower camel case, paths with dots
+-    assert "        satisfy requirement stopInTime : StopInTime by vehicle;" in lines
++    assert "        satisfy requirement stop_in_time : StopInTime by vehicle;" in lines
+     assert (
+-        "        satisfy requirement brakeForce : BrakeForce by vehicle.brakes;"
++        "        satisfy requirement brake_force : BrakeForce by vehicle.brakes;"
+         in lines
+     )
+     assert (
+-        "        satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;"
++        "        satisfy requirement brake_response : BrakeResponse by vehicle.controller;"
+         in lines
+     )
+ 
+@@ -225,15 +225,15 @@ def test_tc_swr_066_derivation_usages_keep_the_order_of_their_bindings() -> None
+ 
+     # Then both heads and, for each, the three end lines in the order of its bindings
+     ends = (
+-        "            end stop ::> stopInTime;\n"
+-        "            end force ::> brakeForce;\n"
+-        "            end response ::> brakeResponse;\n"
++        "            end stop ::> stop_in_time;\n"
++        "            end force ::> brake_force;\n"
++        "            end response ::> brake_response;\n"
+         "        }\n"
+     )
+     first = (
+-        "            end response ::> brakeResponse;\n"
+-        "            end stop ::> stopInTime;\n"
+-        "            end force ::> brakeForce;\n"
++        "            end response ::> brake_response;\n"
++        "            end stop ::> stop_in_time;\n"
++        "            end force ::> brake_force;\n"
+         "        }\n"
+     )
+     assert "        #derivation connection : StopDerivation {\n" + first in text
+@@ -274,7 +274,7 @@ def test_tc_swr_067_the_derivation_library_is_imported_when_needed() -> None:
+ def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None:
+     """TC-SWR-068: parts, requirement definitions, derivation definitions, usages, contexts.
+ 
+-    Example: the usages `Sys1` and `sys1` collide.
++    Example: the usage `Sys1` twice collides (A-57: `Sys1` and `sys1` are two names).
+     """
+     # Given elements of all four kinds and a part definition
+     model = StructureModel(
+@@ -288,14 +288,14 @@ def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None
+     clash = StructureModel(
+         "m",
+         parts=[PartDef("Vehicle", 1)],
+-        usages=[UsageDecl("Sys1", "Vehicle", 5), UsageDecl("sys1", "Vehicle", 6)],
++        usages=[UsageDecl("Sys1", "Vehicle", 5), UsageDecl("Sys1", "Vehicle", 6)],
+     )
+ 
+     # When they are written
+     text = write(model)
+     errors = write_with_errors(clash)
+ 
+-    # Then the blocks follow in the fixed order, and the clash is one error naming sys1
++    # Then the blocks follow in the fixed order, and the clash is one error naming Sys1
+     positions = [
+         text.index(marker)
+         for marker in (
+@@ -303,12 +303,12 @@ def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None
+             "requirement def StopInTime",
+             "#derivation connection def StopDerivation",
+             "part vehicle : Vehicle",
+-            "part safetyCase",
++            "part SafetyCase",
+         )
+     ]
+     assert positions == sorted(positions)
+     assert len(errors) == 1
+-    assert "sys1" in errors[0].message
++    assert "Sys1" in errors[0].message
+ 
+ 
+ @pytest.mark.req("REQ-WRT-011")
+diff --git a/tests/helpers/golden/corpus_comments.sysml b/tests/helpers/golden/corpus_comments.sysml
+index 28d3427..637bdbc 100644
+--- a/tests/helpers/golden/corpus_comments.sysml
++++ b/tests/helpers/golden/corpus_comments.sysml
+@@ -1,4 +1,4 @@
+-package CorpusComments {
++package corpus_comments {
+     doc /* Comments: an original example model of SnakeOIL (the forms of OMG training lesson 01, Comment Example). */
+     private import ScalarValues::*;
+ 
+diff --git a/tests/helpers/golden/corpus_derivation.sysml b/tests/helpers/golden/corpus_derivation.sysml
+index 5039931..9a4d69d 100644
+--- a/tests/helpers/golden/corpus_derivation.sysml
++++ b/tests/helpers/golden/corpus_derivation.sysml
+@@ -1,4 +1,4 @@
+-package CorpusDerivation {
++package corpus_derivation {
+     doc /*
+      * Requirement derivation: an original example model of SnakeOIL (the forms of the OMG RequirementDerivationExample).
+      *
+@@ -35,16 +35,16 @@ package CorpusDerivation {
+         part controller : Controller;
+     }
+ 
+-    part safetyCase {
++    part SafetyCase {
+         doc /* The satisfaction of the requirements. */
+         ref :>> vehicle;
+-        satisfy requirement stopInTime : StopInTime by vehicle;
+-        satisfy requirement brakeForce : BrakeForce by vehicle.brakes;
+-        satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;
++        satisfy requirement stop_in_time : StopInTime by vehicle;
++        satisfy requirement brake_force : BrakeForce by vehicle.brakes;
++        satisfy requirement brake_response : BrakeResponse by vehicle.controller;
+         #derivation connection : StopDerivation {
+-            end stop ::> stopInTime;
+-            end force ::> brakeForce;
+-            end response ::> brakeResponse;
++            end stop ::> stop_in_time;
++            end force ::> brake_force;
++            end response ::> brake_response;
+         }
+     }
+ }
+diff --git a/tests/helpers/golden/corpus_documentation.sysml b/tests/helpers/golden/corpus_documentation.sysml
+index d0d7290..9507b88 100644
+--- a/tests/helpers/golden/corpus_documentation.sysml
++++ b/tests/helpers/golden/corpus_documentation.sysml
+@@ -1,4 +1,4 @@
+-package CorpusDocumentation {
++package corpus_documentation {
+     doc /* Documentation: an original example model of SnakeOIL (the forms of OMG training lesson 01, Documentation Example). */
+     private import ScalarValues::*;
+ 
+diff --git a/tests/helpers/golden/corpus_generalization.sysml b/tests/helpers/golden/corpus_generalization.sysml
+index d5974c2..8c1f005 100644
+--- a/tests/helpers/golden/corpus_generalization.sysml
++++ b/tests/helpers/golden/corpus_generalization.sysml
+@@ -1,4 +1,4 @@
+-package CorpusGeneralization {
++package corpus_generalization {
+     doc /*
+      * Generalization: an original example model of SnakeOIL (the forms of OMG training lesson 03).
+      *
+diff --git a/tests/helpers/golden/corpus_packages.sysml b/tests/helpers/golden/corpus_packages.sysml
+index 04a0cbd..8f9381f 100644
+--- a/tests/helpers/golden/corpus_packages.sysml
++++ b/tests/helpers/golden/corpus_packages.sysml
+@@ -1,4 +1,4 @@
+-package CorpusPackages {
++package corpus_packages {
+     doc /* Packages: an original example model of SnakeOIL (the forms of OMG training lesson 01, Package Example). */
+     private import ScalarValues::*;
+     public import ISQ::TorqueValue;
+diff --git a/tests/helpers/golden/corpus_parts.sysml b/tests/helpers/golden/corpus_parts.sysml
+index 426e6d2..abdc07c 100644
+--- a/tests/helpers/golden/corpus_parts.sysml
++++ b/tests/helpers/golden/corpus_parts.sysml
+@@ -1,4 +1,4 @@
+-package CorpusParts {
++package corpus_parts {
+     doc /*
+      * Part definitions: an original example model of SnakeOIL (the forms of OMG training lesson 02).
+      *
+@@ -8,8 +8,8 @@ package CorpusParts {
+ 
+     attribute def VehicleStatus {
+         doc /* The state of the drive. */
+-        attribute gearSetting : Integer;
+-        attribute acceleratorPosition : Real;
++        attribute gear_setting : Integer;
++        attribute accelerator_position : Real;
+     }
+ 
+     part def Engine {
+diff --git a/tests/helpers/golden/corpus_redefinition.sysml b/tests/helpers/golden/corpus_redefinition.sysml
+index 5932682..d05ff87 100644
+--- a/tests/helpers/golden/corpus_redefinition.sysml
++++ b/tests/helpers/golden/corpus_redefinition.sysml
+@@ -1,4 +1,4 @@
+-package CorpusRedefinition {
++package corpus_redefinition {
+     doc /*
+      * Redefinition: an original example model of SnakeOIL (the forms of OMG training lesson 05).
+      *
+@@ -18,12 +18,12 @@ package CorpusRedefinition {
+ 
+     part def SmallEngine :> Engine {
+         doc /* An engine with four cylinders. */
+-        part smallCyl : Cylinder[4] redefines cyl;
++        part small_cyl : Cylinder[4] redefines cyl;
+     }
+ 
+     part def BigEngine :> Engine {
+         doc /* An engine with six cylinders. */
+-        part bigCyl : Cylinder[6] redefines cyl;
++        part big_cyl : Cylinder[6] redefines cyl;
+     }
+ 
+     part def Vehicle {
+@@ -33,11 +33,11 @@ package CorpusRedefinition {
+ 
+     part def SmallVehicle :> Vehicle {
+         doc /* A vehicle with a small engine. */
+-        part smallEng : SmallEngine redefines eng;
++        part small_eng : SmallEngine redefines eng;
+     }
+ 
+     part def BigVehicle :> Vehicle {
+         doc /* A vehicle with a big engine. */
+-        part bigEng : BigEngine redefines eng;
++        part big_eng : BigEngine redefines eng;
+     }
+ }
+diff --git a/tests/helpers/golden/corpus_subsetting.sysml b/tests/helpers/golden/corpus_subsetting.sysml
+index 2421a19..45b0aab 100644
+--- a/tests/helpers/golden/corpus_subsetting.sysml
++++ b/tests/helpers/golden/corpus_subsetting.sysml
+@@ -1,4 +1,4 @@
+-package CorpusSubsetting {
++package corpus_subsetting {
+     doc /*
+      * Subsetting: an original example model of SnakeOIL (the forms of OMG training lesson 04).
+      *
+diff --git a/tests/helpers/golden/lamp_actions.sysml b/tests/helpers/golden/lamp_actions.sysml
+index 91e27ab..437f2d1 100644
+--- a/tests/helpers/golden/lamp_actions.sysml
++++ b/tests/helpers/golden/lamp_actions.sysml
+@@ -1,4 +1,4 @@
+-package LampActions {
++package lamp_actions {
+     doc /*
+      * A person switches a lamp that lights a wall, with the actions behind it: an original example.
+      *
+@@ -29,48 +29,48 @@ package LampActions {
+ 
+     action def Illuminate {
+         doc /* Switch on, shine, and light the wall. */
+-        action press {
++        action Press {
+             out request : Request;
+         }
+-        action radiate {
++        action Radiate {
+             in request;
+             out glow : Glow;
+         }
+-        action receive {
++        action Receive {
+             in glow : Glow;
+         }
+-        succession flow requestFlow from press.request to radiate.request;
+-        succession flow glowFlow from radiate.glow to receive.glow;
++        succession flow request_flow from Press.request to Radiate.request;
++        succession flow glow_flow from Radiate.glow to Receive.glow;
+     }
+     action illuminate : Illuminate;
+ 
+     part def Room {
+         doc /* The person, the lamp and the wall. */
+-        part person {
+-            port requestPort : RequestPort;
+-            perform illuminate.press {
+-                out request = requestPort.request;
++        part Person {
++            port request_port : RequestPort;
++            perform illuminate.Press {
++                out request = request_port.request;
+             }
+         }
+-        part lamp {
+-            port requestPort : ~RequestPort;
+-            port glowPort : GlowPort;
+-            perform illuminate.radiate {
+-                in request = requestPort.request;
+-                out glow = glowPort.glow;
++        part Lamp {
++            port request_port : ~RequestPort;
++            port glow_port : GlowPort;
++            perform illuminate.Radiate {
++                in request = request_port.request;
++                out glow = glow_port.glow;
+             }
+         }
+-        part wall {
+-            port glowPort : ~GlowPort;
+-            perform illuminate.receive {
+-                in glow = glowPort.glow;
++        part Wall {
++            port glow_port : ~GlowPort;
++            perform illuminate.Receive {
++                in glow = glow_port.glow;
+             }
+         }
+-        interface personToLamp connect person.requestPort to lamp.requestPort {
+-            perform illuminate.requestFlow;
++        interface person_to_lamp connect Person.request_port to Lamp.request_port {
++            perform illuminate.request_flow;
+         }
+-        interface lampToWall connect lamp.glowPort to wall.glowPort {
+-            perform illuminate.glowFlow;
++        interface lamp_to_wall connect Lamp.glow_port to Wall.glow_port {
++            perform illuminate.glow_flow;
+         }
+     }
+ }
+diff --git a/tests/helpers/golden/lamp_structure.sysml b/tests/helpers/golden/lamp_structure.sysml
+index 269a687..01f137c 100644
+--- a/tests/helpers/golden/lamp_structure.sysml
++++ b/tests/helpers/golden/lamp_structure.sysml
+@@ -1,4 +1,4 @@
+-package LampStructure {
++package lamp_structure {
+     doc /*
+      * A person switches a lamp that lights a wall: an original example model of SnakeOIL.
+      *
+@@ -28,16 +28,16 @@ package LampStructure {
+ 
+     part def Room {
+         doc /* The person, the lamp and the wall. */
+-        part person {
+-            port requestPort : RequestPort;
++        part Person {
++            port request_port : RequestPort;
+         }
+-        part lamp {
+-            port requestPort : ~RequestPort;
+-            port glowPort : GlowPort;
++        part Lamp {
++            port request_port : ~RequestPort;
++            port glow_port : GlowPort;
+         }
+-        part wall {
+-            port glowPort : ~GlowPort;
++        part Wall {
++            port glow_port : ~GlowPort;
+         }
+-        interface personToLamp connect person.requestPort to lamp.requestPort;
++        interface person_to_lamp connect Person.request_port to Lamp.request_port;
+     }
+ }
+diff --git a/tests/helpers/golden/same_name_redefinition.sysml b/tests/helpers/golden/same_name_redefinition.sysml
+index 0f2a2be..42f0731 100644
+--- a/tests/helpers/golden/same_name_redefinition.sysml
++++ b/tests/helpers/golden/same_name_redefinition.sysml
+@@ -1,4 +1,4 @@
+-package SameNameRedefinition {
++package same_name_redefinition {
+     private import ScalarValues::*;
+ 
+     part def Cylinder {
+diff --git a/tests/helpers/golden/snake.sysml b/tests/helpers/golden/snake.sysml
+index adc5bc4..92ba90f 100644
+--- a/tests/helpers/golden/snake.sysml
++++ b/tests/helpers/golden/snake.sysml
+@@ -1,4 +1,4 @@
+-package Snake {
++package snake {
+     doc /*
+      * The Snake game, structure and states: an original example model of SnakeOIL.
+      *
+@@ -9,22 +9,22 @@ package Snake {
+ 
+     part def SnakeGame {
+         doc /* The game: knows the last key pressed and whether the snake has hit something. */
+-        attribute keyIn : String;
+-        attribute wallHit : Boolean;
+-        attribute selfHit : Boolean;
++        attribute key_in : String;
++        attribute wall_hit : Boolean;
++        attribute self_hit : Boolean;
+     }
+ 
+     state def GameFlow {
+         doc /* Idle until space is pressed, running until the snake hits a wall or itself. */
+-        ref snakeGame : SnakeGame;
+-        entry; then idle;
+-        state idle;
+-        state running {
+-            entry action resetScore; // ...
+-            exit action saveHighscore; // ...
++        ref _SnakeGame : SnakeGame;
++        entry; then Idle;
++        state Idle;
++        state Running {
++            entry action reset_score; // ...
++            exit action save_highscore; // ...
+         }
+-        state over;
+-        transition begin first idle if snakeGame.keyIn == "space" then running;
+-        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;
++        state Over;
++        transition begin first Idle if _SnakeGame.key_in == "space" then Running;
++        transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;
+     }
+ }
+diff --git a/tests/helpers/golden/thermostat.sysml b/tests/helpers/golden/thermostat.sysml
+index 8038a6d..1ff1587 100644
+--- a/tests/helpers/golden/thermostat.sysml
++++ b/tests/helpers/golden/thermostat.sysml
+@@ -1,4 +1,4 @@
+-package Thermostat {
++package thermostat {
+     doc /* Room thermostat with requirements: an original example model of SnakeOIL. */
+     private import ScalarValues::*;
+ 
+@@ -6,29 +6,29 @@ package Thermostat {
+         doc /* Temperature in degrees Celsius. */
+     }
+ 
+-    port def TemperatureSensorReadingPort {
++    port def TemperatureSensor_reading_Port {
+         out reading : Celsius;
+     }
+ 
+     part def TemperatureSensor {
+         doc /* Measures the room temperature. */
+         attribute limit : Real = 30.0;
+-        port reading : TemperatureSensorReadingPort;
++        port reading : TemperatureSensor_reading_Port;
+     }
+ 
+-    port def HeaterPowerOnPort {
+-        in powerOn : Boolean;
++    port def Heater_power_on_Port {
++        in power_on : Boolean;
+     }
+ 
+-    port def HeaterStatusPort {
++    port def Heater_status_Port {
+         in setpoint : Celsius;
+         out result : Celsius;
+     }
+ 
+     part def Heater {
+         doc /* Heats the room when switched on. */
+-        port powerOn : HeaterPowerOnPort;
+-        port status : HeaterStatusPort;
++        port power_on : Heater_power_on_Port;
++        port status : Heater_status_Port;
+     }
+ 
+     part def Thermostat {
+diff --git a/tests/helpers/golden/thermostat_structure.sysml b/tests/helpers/golden/thermostat_structure.sysml
+index 860ceee..3fc9388 100644
+--- a/tests/helpers/golden/thermostat_structure.sysml
++++ b/tests/helpers/golden/thermostat_structure.sysml
+@@ -1,4 +1,4 @@
+-package ThermostatStructure {
++package thermostat_structure {
+     doc /* Room thermostat, structure only: an original example model of SnakeOIL. */
+     private import ScalarValues::*;
+ 
+@@ -6,28 +6,28 @@ package ThermostatStructure {
+         doc /* Temperature in degrees Celsius. */
+     }
+ 
+-    port def TemperatureSensorReadingPort {
++    port def TemperatureSensor_reading_Port {
+         out reading : Celsius;
+     }
+ 
+     part def TemperatureSensor {
+         doc /* Measures the room temperature. */
+-        port reading : TemperatureSensorReadingPort;
++        port reading : TemperatureSensor_reading_Port;
+     }
+ 
+-    port def HeaterPowerOnPort {
+-        in powerOn : Boolean;
++    port def Heater_power_on_Port {
++        in power_on : Boolean;
+     }
+ 
+-    port def HeaterStatusPort {
++    port def Heater_status_Port {
+         in setpoint : Celsius;
+         out result : Celsius;
+     }
+ 
+     part def Heater {
+         doc /* Heats the room when switched on. */
+-        port powerOn : HeaterPowerOnPort;
+-        port status : HeaterStatusPort;
++        port power_on : Heater_power_on_Port;
++        port status : Heater_status_Port;
+     }
+ 
+     part def Thermostat {
+diff --git a/tests/helpers/mocks/if_008_fragment_sink.py b/tests/helpers/mocks/if_008_fragment_sink.py
+index 3a1b1af..e92dd79 100644
+--- a/tests/helpers/mocks/if_008_fragment_sink.py
++++ b/tests/helpers/mocks/if_008_fragment_sink.py
+@@ -24,9 +24,9 @@ def structure_block() -> list[str]:
+     return [
+         "    part def SnakeGame {",
+         "        doc /* The game: knows the last key pressed and whether the snake has hit something. */",
+-        "        attribute keyIn : String;",
+-        "        attribute wallHit : Boolean;",
+-        "        attribute selfHit : Boolean;",
++        "        attribute key_in : String;",
++        "        attribute wall_hit : Boolean;",
++        "        attribute self_hit : Boolean;",
+         "    }",
+     ]
+ 
+@@ -36,16 +36,16 @@ def behavior_block() -> list[str]:
+     return [
+         "    state def GameFlow {",
+         "        doc /* Idle until space is pressed, running until the snake hits a wall or itself. */",
+-        "        ref snakeGame : SnakeGame;",
+-        "        entry; then idle;",
+-        "        state idle;",
+-        "        state running {",
+-        "            entry action resetScore; // ...",
+-        "            exit action saveHighscore; // ...",
++        "        ref _SnakeGame : SnakeGame;",
++        "        entry; then Idle;",
++        "        state Idle;",
++        "        state Running {",
++        "            entry action reset_score; // ...",
++        "            exit action save_highscore; // ...",
+         "        }",
+-        "        state over;",
+-        '        transition begin first idle if snakeGame.keyIn == "space" then running;',
+-        "        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;",
++        "        state Over;",
++        '        transition begin first Idle if _SnakeGame.key_in == "space" then Running;',
++        "        transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;",
+         "    }",
+     ]
+ 

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MPL-2.0
+"""A person switches a lamp that lights a wall: an original example model of SnakeOIL.
+
+It uses the same structure constructs as the structure half of the OMG Flashlight
+example (attribute definitions, port definitions, typed and conjugated ports, nested
+part usages and an interface), so that the committed checks can stand in for it.
+"""
+
+from snakeoil import Attribute, Conjugate, Out, Part, Port, PortDef, connect
+
+
+class Request(Attribute):
+    """A request to switch the lamp on or off."""
+
+
+class Glow(Attribute):
+    """The light of the lamp."""
+
+
+class RequestPort(PortDef):
+    """Sends a request."""
+
+    request: Port[Out, Request]
+
+
+class GlowPort(PortDef):
+    """Sends light."""
+
+    glow: Port[Out, Glow]
+
+
+class Room(Part):
+    """The person, the lamp and the wall."""
+
+    class Person(Part):
+        request_port: RequestPort
+
+    class Lamp(Part):
+        request_port: Conjugate[RequestPort]
+        glow_port: GlowPort
+
+    class Wall(Part):
+        glow_port: Conjugate[GlowPort]
+
+    person_to_lamp = connect(Person.request_port, Lamp.request_port)

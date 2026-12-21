@@ -1,0 +1,43 @@
+# Changelog
+
+Versions follow Semantic Versioning.
+
+## [0.1.0] - not released yet
+
+First compiler: models written in the Python dialect (`.pyio`) translate into SysML v2 text.
+
+Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
+
+### Added
+- `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
+- Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.
+- Requirements with prose (documentation, with a warning that it is not verified) and a constraint subset.
+- Actions: definitions, usages, parameters, succession flows, performs.
+- State machines with entry and exit actions and guarded transitions.
+- Specialization, abstract definitions, multiplicity, references, subsetting, redefinition.
+- Library imports, public imports, aliases, comments, documentation from docstrings, visibility. The class marks are also read as `snakeoil.abstract`, `snakeoil.private`, `snakeoil.public` and `snakeoil.usage`.
+- Requirement derivation: derivation definitions, part usages, `satisfy`, derivation connections.
+- The SysML text keeps the order of the model file, after the documentation and the imports.
+- Names that hide an element used in a body are an error in every body (A-34, A-35): written names, inherited members, `satisfy` and derivation members, `perform` bindings, definitions of the package named like a library type in use (`Real`, `ISQ`), transitions of a state machine and ends of a derivation definition. A name that the pinned pilot reads as a feature of the library (`start`, `done`, `self`, `result`, ...) is an error in the places where it does (A-35, A-36): the start of a `satisfy` path, a `ref`, a `perform`, the action of an interface, the port of a binding, the type of a member and the subject of a requirement; each place has its own list (`tools/probe_library_features.py`). Package definitions named `ScalarValues`, `RequirementDerivation`, `derivation`, `original`, `derive`, like an alias, or `ISQ` beside an alias or import of an ISQ type are errors when the package is used. A member that was accepted before may need a new name.
+- `python tools/model_compare.py a.sysml b.sysml`: do two SysML files mean the same? The pilot resolves both and the compared trees keep the place of documentation and comments, the order of parameters, of multiplicity bounds and of the ends of unnamed connections, the targets of a succession without ends and the paragraphs of a text; `[1]` and `[1..1]` are the same. Unnamed elements are told apart by their content with references, parameter order and place (A-36).
+- Example `snake_game.pyio`: the whole Snake game with board, growth, the order of one step and its rules as requirements.
+- Reference check with the pinned OMG pilot implementation (release 2026-09.1) in podman or docker, fetch of the OMG examples, corpus run, `./dev` script.
+
+- The SysML text is written in UTF-8, to a file and to standard output, whatever the locale. The package name is taken from the file name read as UTF-8.
+- The output file is written into, so it keeps its owner, group, mode and links. If writing fails, the old content is put back; a killed process can leave a part of the text.
+
+### Errors instead of silent loss
+A construct that the model has no place for is an error at its line, not left out of the output:
+- a member of a part or usage context that would hide an element used in its body (SysML would take the member);
+- classes without a base class, unknown decorators, class keywords, extra members of requirements, machines and states, methods without their mark;
+- type parameters, a base class named twice, assignment targets that are not plain names;
+- repeated or wrongly annotated `initial` and `subject`, arguments of `@on_entry` and `@on_exit`, extra arguments of `@requirement`;
+- signatures of guards, constraints, actions and `trigger=` lambdas with defaults, extra parameters or other annotations;
+- defaults of port method parameters and values of port members;
+- integers the pilot cannot read (beyond -2147483647 to 2147483647).
+
+### Known limits
+- Not covered: actions with bodies, `do`, accept triggers, composite and parallel states, formal checks.
+- Accepted with at most a pilot warning: a requirement id equal to a part definition name, the same method name for an entry and an exit action, a wrongly typed default, a non-boolean constraint, a guard that returns a string.
+- Statements in the body of a `@port` method are not read. A repeated mark (`@private @private`) is read once, without a message.
+- Where the dialect differs from the OMG forms: `docs/deviations.md`.

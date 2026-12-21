@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Part definitions: an original example model of SnakeOIL (the forms of OMG training lesson 02).
+
+An attribute definition with members, a part typed by it, a part usage and a reference part.
+"""
+
+from snakeoil import Attribute, Part, Ref, attribute
+
+
+class VehicleStatus(Attribute):
+    """The state of the drive."""
+
+    gear_setting: attribute[int]
+    accelerator_position: attribute[float]
+
+
+class Engine(Part):
+    """Drives the vehicle."""
+
+
+class Person(Part):
+    """Sits in the vehicle."""
+
+
+class Vehicle(Part):
+    """A vehicle with a status, an engine and a driver who is not part of it."""
+
+    mass: attribute[float]
+    status: attribute[VehicleStatus]
+    eng: Engine
+    driver: Ref[Person]

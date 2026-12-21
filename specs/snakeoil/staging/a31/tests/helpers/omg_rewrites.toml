@@ -1,0 +1,67 @@
+# How each OMG original differs from what the dialect can say (REQ-REF-013, amendment A-31).
+# Each rewrite is applied once to the fetched original, which is not changed on disk; after
+# all of them the original must mean the same as the translation of the port. Every rewrite
+# names its deviation in docs/deviations.md. The short `old` texts quote the OMG examples
+# (EPL-2.0).
+
+[flashlight]
+original = "examples/Flashlight Example/Flashlight Example.sysml"
+# the header note of the port about its deviations is not part of the model
+drop_port_docstring = true
+rewrites = [
+    { deviation = "D-4", old = "package 'Flashlight Example'", new = "package Flashlight" },
+    { deviation = "D-16", old = "attribute def OnOffCmd;", new = "private import ScalarValues::*; attribute def OnOffCmd;" },
+    { deviation = "D-7", old = "action illuminateRegion {", new = "action illuminateRegion : IlluminateRegion; action def IlluminateRegion {" },
+]
+
+[package_example]
+original = "training/01. Packages/Package Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Package Example'", new = "package PackageExample" },
+    { deviation = "D-13", old = "public alias Car", new = "alias Car" },
+]
+
+[comment_example]
+original = "training/01. Packages/Comment Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Comment Example' {", new = "package CommentExample { private import ScalarValues::*;" },
+]
+
+[documentation_example]
+original = "training/01. Packages/Documentation Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Documentation Example' {", new = "package DocumentationExample { private import ScalarValues::*;" },
+    { deviation = "D-15", old = "doc Document1", new = "doc" },
+]
+
+[part_definition_example]
+original = "training/02. Part Definitions/Part Definition Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Part Definition Example'", new = "package PartDefinitionExample" },
+]
+
+[generalization_example]
+original = "training/03. Generalization/Generalization Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Generalization Example' {", new = "package GeneralizationExample { private import ScalarValues::*;" },
+]
+
+[subsetting_example]
+original = "training/04. Subsetting/Subsetting Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Subsetting Example' {", new = "package SubsettingExample { private import ScalarValues::*;" },
+]
+
+[redefinition_example]
+original = "training/05. Redefinition/Redefinition Example.sysml"
+rewrites = [
+    { deviation = "D-4", old = "package 'Redefinition Example' {", new = "package RedefinitionExample { private import ScalarValues::*;" },
+    { deviation = "D-11", old = "part redefines cyl[4];", new = "part cyl : Cylinder redefines cyl[4];" },
+    { deviation = "D-11", old = "part redefines cyl[6];", new = "part cyl : Cylinder redefines cyl[6];" },
+]
+
+[requirement_derivation_example]
+original = "examples/Requirements Examples/RequirementDerivationExample.sysml"
+rewrites = [
+    { deviation = "D-16", old = "private import RequirementDerivation::*;", new = "private import ScalarValues::*; private import RequirementDerivation::*;" },
+]

@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Room thermostat with requirements: an original example model of SnakeOIL."""
+
+from snakeoil import (
+    In,
+    Out,
+    Part,
+    Port,
+    always,
+    attribute,
+    implies,
+    port,
+    requirement,
+)
+
+
+class Celsius(float):
+    """Temperature in degrees Celsius."""
+
+
+class TemperatureSensor(Part):
+    """Measures the room temperature."""
+
+    limit: attribute[float] = 30.0
+    reading: Port[Out, Celsius]
+
+
+class Heater(Part):
+    """Heats the room when switched on."""
+
+    power_on: Port[In, bool]
+
+    @port
+    def status(self, setpoint: Celsius) -> Celsius:
+        raise NotImplementedError
+
+
+class Thermostat(Part):
+    """Keeps the room at the target temperature."""
+
+    sensor: TemperatureSensor
+    heater: Heater
+    target: attribute[Celsius]
+    hysteresis: attribute[float] = 0.5
+
+
+@requirement(id="REQ-T-001")
+class TargetBelowLimit:
+    """Prose hint, not verified: the target stays below the sensor limit."""
+
+    subject = Thermostat
+
+    @staticmethod
+    def constraint(t: Thermostat) -> bool:
+        return t.target < t.sensor.limit
+
+
+@requirement(id="REQ-T-002")
+class HysteresisPositive:
+    """Prose hint, not verified: the hysteresis is always greater than zero."""
+
+    subject = Thermostat
+    constraint = lambda t: always(t.hysteresis > 0.0)
+
+
+@requirement(id="REQ-T-003")
+class WideHysteresisNeedsLowTarget:
+    subject = Thermostat
+
+    @staticmethod
+    def constraint(t: Thermostat) -> bool:
+        return implies(t.hysteresis > 1.0, t.target < 20.0)

@@ -1,0 +1,10 @@
+# Proposal for maldun: append to prototype_tests.tests in specs/snakeoil/prototype-tests.yaml (protected).
+# The results are recorded in prototype-results.yaml (agent-written).
+      PRT-18:
+        covers: [REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042, REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009, REQ-WRT-011]
+        what: "the real pilot accepts the target form of the OMG RequirementDerivationExample (requirement defs, #derivation connection def with #original and #derive ends, part usage with nested parts, ref :>>, satisfy ... by, derivation connection usage with ::> ends, private import RequirementDerivation::*)"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-18-derivation.sysml"
+      PRT-19:
+        covers: [REQ-STR-039, REQ-SWR-060, REQ-WRT-011]
+        what: "the real pilot accepts the translated derivation example with the derivation usage named (`#derivation connection link : StopDerivation`), the form of `link = StopDerivation(...)`"
+        command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-19-derivation-named.sysml"
