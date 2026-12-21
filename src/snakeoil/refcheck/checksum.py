@@ -9,6 +9,7 @@ import gzip
 import hashlib
 from pathlib import Path
 
+from snakeoil.refcheck.constants import HASH_BLOCK_BYTES
 from snakeoil.refcheck.errors import DownloadError
 
 
@@ -16,7 +17,7 @@ def sha256_of(path: Path, decompress: bool = False) -> str:
     """The SHA-256 of a file, or of its gzip-decompressed content."""
     digest = hashlib.sha256()
     with gzip.open(path, "rb") if decompress else path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
+        for block in iter(lambda: handle.read(HASH_BLOCK_BYTES), b""):
             digest.update(block)
     return digest.hexdigest()
 

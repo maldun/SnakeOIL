@@ -18,29 +18,38 @@ from snakeoil.model import (
     Not,
     Path,
 )
-from snakeoil.support.constants import COMMENT_JOINT
+from snakeoil.support.constants import (
+    AND,
+    ATOM,
+    COMMENT_JOINT,
+    EQUALITY,
+    IMPLIES,
+    OR,
+    ORDER,
+    PRODUCT,
+    SUM,
+    UNARY,
+)
 from snakeoil.support.names import literal, lower_camel, quote
-
-UNARY, ATOM = 9, 10
 
 
 def level(expression: Expr) -> int:
     """How tightly the outermost operator of the expression binds."""
     match expression:
         case Implies():
-            return 1
+            return IMPLIES
         case BoolOp(op="or"):
-            return 2
+            return OR
         case BoolOp():
-            return 4
+            return AND
         case Compare(op="==" | "!="):
-            return 5
+            return EQUALITY
         case Compare():
-            return 6
+            return ORDER
         case BinOp(op="+" | "-"):
-            return 7
+            return SUM
         case BinOp():
-            return 8
+            return PRODUCT
         case Not() | Neg():
             return UNARY
         case Const(value=value) if (

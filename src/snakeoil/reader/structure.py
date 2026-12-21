@@ -35,11 +35,11 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
-from snakeoil.reader.constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
 from snakeoil.support.numbers import outside_pilot_range
+from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
 from snakeoil.support.source import (
     decorator_text,
     doc_lines,

@@ -8,7 +8,7 @@ writes a small model with a usage or a definition of that name and asks the pilo
 A place with a `Check` verdict hides a name if the pilot rejects the output; a place with a
 `Dump` verdict hides it if the name resolves to a library feature and not to the model.
 
-Usage: python tools/probe_library_features.py --write   (rewrites writer/library_features.py)
+Usage: python tools/probe_library_features.py --write   (rewrites writer/library_constants.py)
        python tools/probe_library_features.py --check   (exit 1 if the module is out of date)
 """
 
@@ -31,7 +31,7 @@ from snakeoil.refcheck.pins import read_pins
 from snakeoil.refcheck.runner import ContainerRunner
 from snakeoil.translate import read_and_write
 
-MODULE = ROOT / "src" / "snakeoil" / "writer" / "library_features.py"
+MODULE = ROOT / "src" / "snakeoil" / "writer" / "library_constants.py"
 LIBRARIES = ("Kernel Libraries/Kernel Semantic Library", "Systems Library")
 DECLARATION = re.compile(
     r"(?:feature|ref|part|item|action|state|port|attribute|connection|interface|calc|"
@@ -249,6 +249,10 @@ def render(found: dict[str, set[str]]) -> str:
         '"""',
         "",
         "",
+        "from types import MappingProxyType",
+        "from typing import Final",
+        "",
+        "",
         "def _names(text: str) -> frozenset[str]:",
         "    return frozenset(text.split())",
         "",
@@ -257,17 +261,18 @@ def render(found: dict[str, set[str]]) -> str:
     for place in sorted(found):
         words = textwrap.wrap(" ".join(sorted(found[place])), 84)
         if not words:
-            lines += [f"{place.upper()}: frozenset[str] = frozenset()", ""]
+            lines += [f"{place.upper()}: Final[frozenset[str]] = frozenset()", ""]
             continue
-        lines.append(f"{place.upper()} = _names(")
+        lines.append(f"{place.upper()}: Final = _names(")
         lines += [
             f'    "{w} "' if i < len(words) - 1 else f'    "{w}"'
             for i, w in enumerate(words)
         ]
         lines += [")", ""]
-    lines.append("PLACES = {")
-    lines += [f'    "{p}": {p.upper()},' for p in sorted(found)]
-    lines += ["}", ""]
+    lines.append("PLACES: Final = MappingProxyType(")
+    lines.append("    {")
+    lines += [f'        "{p}": {p.upper()},' for p in sorted(found)]
+    lines += ["    }", ")", ""]
     return "\n".join(lines)
 
 
@@ -283,7 +288,7 @@ def main(arguments: list[str]) -> int:
     if arguments == ["--write"]:
         MODULE.write_text(render(found), "utf-8")
         return 0
-    from snakeoil.writer.library_features import PLACES
+    from snakeoil.writer.library_constants import PLACES
 
     stale = False
     for place in sorted(set(found) | set(PLACES)):

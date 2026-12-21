@@ -15,7 +15,11 @@ from pathlib import Path
 from typing import Protocol, TextIO
 
 from snakeoil.refcheck.checksum import verify_sha256
-from snakeoil.refcheck.constants import FETCH_FAILED, RELEASE_URL
+from snakeoil.refcheck.constants import (
+    DOWNLOAD_TIMEOUT_SECONDS,
+    FETCH_FAILED,
+    RELEASE_URL,
+)
 from snakeoil.refcheck.errors import DownloadError
 from snakeoil.refcheck.pins import read_pins
 
@@ -34,7 +38,9 @@ class UrlDownloader:
     def download(self, url: str, dest: Path) -> None:
         try:
             with (
-                urllib.request.urlopen(url, timeout=300) as response,
+                urllib.request.urlopen(
+                    url, timeout=DOWNLOAD_TIMEOUT_SECONDS
+                ) as response,
                 dest.open("wb") as target,
             ):
                 shutil.copyfileobj(response, target)

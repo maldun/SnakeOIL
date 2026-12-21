@@ -6,7 +6,7 @@ import inspect
 import os
 from pathlib import Path
 
-from snakeoil.support.constants import CLASS_MARKS, LIMIT
+from snakeoil.support.constants import CLASS_MARKS, ELLIPSIS, LIMIT
 
 
 def module_name(file: str) -> str:
@@ -34,7 +34,7 @@ def source_name(node: ast.AST) -> str:
         if isinstance(node, ast.Constant):
             return "a very long number"
         return type(node).__name__
-    return text if len(text) <= LIMIT else text[: LIMIT - 3] + "..."
+    return text if len(text) <= LIMIT else text[: LIMIT - len(ELLIPSIS)] + ELLIPSIS
 
 
 def keyword_note(node: ast.ClassDef) -> str:

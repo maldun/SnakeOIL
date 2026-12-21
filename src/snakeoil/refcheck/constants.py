@@ -15,3 +15,6 @@ KERNEL_URL: Final = (
     "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/"
     "releases/download/{tag}/{zip}"
 )
+
+HASH_BLOCK_BYTES: Final = 1 << 20  # a file is hashed in blocks of 1 MiB
+DOWNLOAD_TIMEOUT_SECONDS: Final = 300

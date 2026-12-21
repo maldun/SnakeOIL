@@ -3,18 +3,23 @@
 
 import ast
 import re
+from types import MappingProxyType
 from typing import Final
 
-COMPARE_OPS: Final = {
-    ast.Lt: "<",
-    ast.LtE: "<=",
-    ast.Eq: "==",
-    ast.NotEq: "!=",
-    ast.GtE: ">=",
-    ast.Gt: ">",
-}
+COMPARE_OPS: Final = MappingProxyType(
+    {
+        ast.Lt: "<",
+        ast.LtE: "<=",
+        ast.Eq: "==",
+        ast.NotEq: "!=",
+        ast.GtE: ">=",
+        ast.Gt: ">",
+    }
+)
 
-ARITHMETIC_OPS: Final = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
+ARITHMETIC_OPS: Final = MappingProxyType(
+    {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
+)
 
 SYSML_KEYWORDS: Final[frozenset[str]] = frozenset(
     {
@@ -162,3 +167,24 @@ COMMENT_JOINT: Final = re.compile(r"(?<=/)(?=\*)|(?<=\*)(?=/)")
 LIMIT: Final = 40
 
 CLASS_MARKS: Final = ("abstract", "private", "public", "usage")
+
+# a shortened text keeps `LIMIT - len(ELLIPSIS)` characters
+ELLIPSIS: Final = "..."
+
+# How tightly an operator binds, loosest first (KerML precedence; 3 is left free).
+IMPLIES: Final = 1
+OR: Final = 2
+AND: Final = 4
+EQUALITY: Final = 5
+ORDER: Final = 6
+SUM: Final = 7
+PRODUCT: Final = 8
+UNARY: Final = 9
+ATOM: Final = 10
+
+LIBRARY_PACKAGES: Final = MappingProxyType(
+    {
+        "isq": "ISQ",
+        "scalar_values": "ScalarValues",
+    }
+)

@@ -21,7 +21,7 @@ from snakeoil.model import (
     UsageDecl,
 )
 from snakeoil.support.names import lower_camel, quote
-from snakeoil.writer.constants import INDENT
+from snakeoil.support.writer_constants import INDENT
 from snakeoil.writer.packages import doc_block
 
 

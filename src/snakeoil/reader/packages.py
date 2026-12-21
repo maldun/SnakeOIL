@@ -10,8 +10,9 @@ import ast
 from typing import Protocol
 
 from snakeoil.lib import library_members
-from snakeoil.lib.constants import LIBRARY_PACKAGES
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl, StructureModel
+from snakeoil.support.constants import LIBRARY_PACKAGES
+from snakeoil.support.reader_constants import LIBRARY_IMPORT_PARTS
 from snakeoil.support.source import doc_lines
 
 
@@ -144,9 +145,13 @@ class PackageReader:
                 elif self.package_of(node, alias.name) is not None:
                     self.modules[alias.asname or alias.name] = alias.name
             return
-        package = self.package_of(node, parts[2]) if len(parts) == 3 else None
+        package = (
+            self.package_of(node, parts[2])
+            if len(parts) == LIBRARY_IMPORT_PARTS
+            else None
+        )
         if package is None:
-            if len(parts) != 3:
+            if len(parts) != LIBRARY_IMPORT_PARTS:
                 self.report(
                     node, node.module or "", "unsupported import of snakeoil.lib"
                 )
@@ -173,7 +178,7 @@ class PackageReader:
             parts = alias.name.split(".")
             if parts[:2] != ["snakeoil", "lib"]:
                 continue
-            if len(parts) != 3 or alias.asname is None:
+            if len(parts) != LIBRARY_IMPORT_PARTS or alias.asname is None:
                 self.report(
                     node, alias.name, "write `import snakeoil.lib.<module> as <name>`"
                 )

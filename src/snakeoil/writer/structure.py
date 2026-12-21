@@ -38,6 +38,7 @@ from snakeoil.model import (
     UsageContext,
 )
 from snakeoil.support.names import literal, lower_camel, quote, upper_camel
+from snakeoil.support.writer_constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.actions import (
     action_block,
     action_usage_line,
@@ -46,7 +47,6 @@ from snakeoil.writer.actions import (
     perform_lines,
     subject_name,
 )
-from snakeoil.writer.constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.derivations import (
     context_block,
     context_names,

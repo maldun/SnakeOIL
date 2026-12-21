@@ -33,9 +33,9 @@ from snakeoil.model import (
     StructureModel,
     UsageDecl,
 )
-from snakeoil.writer.constants import SYSML_SCALARS
+from snakeoil.support.writer_constants import SYSML_SCALARS
 from snakeoil.writer.derivations import needs_import
-from snakeoil.writer.library_features import PLACES
+from snakeoil.writer.library_constants import PLACES
 
 Spell = Callable[[str], str]
 

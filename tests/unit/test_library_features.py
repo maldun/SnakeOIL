@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from snakeoil.writer.library_features import PLACES
+from snakeoil.writer.library_constants import PLACES
 
 ROOT = Path(__file__).resolve().parents[2]
 

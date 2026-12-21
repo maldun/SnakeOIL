@@ -14,8 +14,8 @@ from snakeoil.model import (
 )
 from snakeoil.support.names import lower_camel, quote
 from snakeoil.support.rendering import prose_lines, render
-from snakeoil.writer.constants import INDENT
-from snakeoil.writer.library_features import PLACES
+from snakeoil.support.writer_constants import CONSTRAINT_DEPTH, INDENT
+from snakeoil.writer.library_constants import PLACES
 
 
 def requirement_block(requirement: RequirementDef) -> list[str]:
@@ -31,7 +31,7 @@ def requirement_block(requirement: RequirementDef) -> list[str]:
             lines.append(f"{INDENT * 2}// always")
         lines.append(f"{INDENT * 2}require constraint {{")
         lines.append(
-            f"{INDENT * 3}{render(requirement.constraint, requirement.parameter)}"
+            f"{INDENT * CONSTRAINT_DEPTH}{render(requirement.constraint, requirement.parameter)}"
         )
         lines.append(f"{INDENT * 2}}}")
     lines.append(f"{INDENT}}}")
