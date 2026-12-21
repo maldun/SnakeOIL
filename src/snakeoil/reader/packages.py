@@ -28,6 +28,14 @@ def _call_name(node: ast.expr) -> str:
     return ""
 
 
+def _claims_assignment(statement: ast.Assign) -> bool:
+    """`name = other`, `name = module.other` or `name = comment(...)`."""
+    if len(statement.targets) != 1 or not isinstance(statement.targets[0], ast.Name):
+        return False
+    value = statement.value
+    return isinstance(value, ast.Name | ast.Attribute) or _call_name(value) == "comment"
+
+
 class PackageReader:
     """Reads the package forms of one file; problems go to `report(node, name, message)`."""
 
@@ -57,16 +65,7 @@ class PackageReader:
             return any(a.name.startswith("snakeoil.lib") for a in statement.names)
         if isinstance(statement, ast.Expr):
             return _call_name(statement.value) in {"public_import", "comment", "doc"}
-        if isinstance(statement, ast.Assign):
-            if len(statement.targets) != 1 or not isinstance(
-                statement.targets[0], ast.Name
-            ):
-                return False
-            value = statement.value
-            return isinstance(value, ast.Name | ast.Attribute) or (
-                _call_name(value) == "comment"
-            )
-        return False
+        return isinstance(statement, ast.Assign) and _claims_assignment(statement)
 
     def scan_aliases(self, tree: ast.Module) -> None:
         """Note every alias of the file first: an alias is no type name (REQ-SRD-092)."""
@@ -141,11 +140,7 @@ class PackageReader:
         if len(parts) == 2:  # from snakeoil.lib import isq
             self.library_modules(node)
             return
-        package = None
-        if len(parts) == LIBRARY_IMPORT_PARTS:
-            package = self.package_of(node, parts[2])
-        else:
-            self.report(node, node.module or "", "unsupported import of snakeoil.lib")
+        package = self.library_package(node, parts)
         if package is None:
             return
         for alias in node.names:
@@ -153,6 +148,13 @@ class PackageReader:
             if declaration is not None:
                 model.imports.append(declaration)
                 self.imported[alias.name] = declaration
+
+    def library_package(self, node: ast.ImportFrom, parts: list[str]) -> str | None:
+        """The package of `from snakeoil.lib.<module> import ...`; None after a report."""
+        if len(parts) == LIBRARY_IMPORT_PARTS:
+            return self.package_of(node, parts[2])
+        self.report(node, node.module or "", "unsupported import of snakeoil.lib")
+        return None
 
     def library_modules(self, node: ast.ImportFrom) -> None:
         """`from snakeoil.lib import isq`: the modules that are named."""
@@ -304,6 +306,17 @@ class PackageReader:
             return
         if name is not None:
             self.comment_names.add(name)
+        self.place_comment(statement, text, about, name, model)
+
+    def place_comment(
+        self,
+        statement: ast.stmt,
+        text: list[str],
+        about: str | None,
+        name: str | None,
+        model: StructureModel,
+    ) -> None:
+        """A comment goes to the model, to the alias it is about, or to a problem."""
         if about is None:
             model.comments.append(CommentDecl(text, statement.lineno, name))
         elif about in self.aliases:
@@ -323,38 +336,47 @@ class PackageReader:
         if text is None or not ok:
             return
         if about is not None and about in self.aliases:
-            alias = self.aliases[about]
-            if alias.doc:
-                self.report(
-                    statement,
-                    about,
-                    f"alias '{about}' already has documentation: the later text is kept",
-                    "warning",
-                )
-            alias.doc = text
-        elif about is not None and self.report_later(statement, about, "doc"):
-            return
-        else:
+            self.document_alias(statement, about, text)
+        elif about is None or not self.report_later(statement, about, "doc"):
             self.report(
                 statement,
                 about or "doc",
                 'doc(...) is for an alias: write `doc("text", about=<alias>)`',
             )
 
+    def document_alias(self, statement: ast.stmt, about: str, text: list[str]) -> None:
+        """`doc("text", about=<alias>)`: the later text of an alias is kept."""
+        alias = self.aliases[about]
+        if alias.doc:
+            self.report(
+                statement,
+                about,
+                f"alias '{about}' already has documentation: the later text is kept",
+                "warning",
+            )
+        alias.doc = text
+
+    def named_goal(self, statement: ast.Assign, name: str, target: str) -> str | None:
+        """The goal of `name = target`: a text, "" after a report, None if unknown."""
+        if self.report_later(
+            statement, target, f"alias '{name}'"
+        ) or self.report_hidden(statement, target, f"alias '{name}'"):
+            return ""
+        if target in self.imported:
+            declaration = self.imported[target]
+            return f"{declaration.package}::{declaration.name}"
+        if target in self.names | set(self.aliases):
+            return target
+        return None
+
     def alias_goal(
         self, statement: ast.Assign, name: str, value: ast.expr
     ) -> str | None:
         """What the alias `name = value` stands for; None after reporting a problem."""
-        if isinstance(value, ast.Name) and (
-            self.report_later(statement, value.id, f"alias '{name}'")
-            or self.report_hidden(statement, value.id, f"alias '{name}'")
-        ):
-            return None
-        if isinstance(value, ast.Name) and value.id in self.imported:
-            declaration = self.imported[value.id]
-            return f"{declaration.package}::{declaration.name}"
-        if isinstance(value, ast.Name) and value.id in self.names | set(self.aliases):
-            return value.id
+        if isinstance(value, ast.Name):
+            found = self.named_goal(statement, name, value.id)
+            if found is not None:
+                return found or None
         if isinstance(value, ast.Attribute):
             return self.qualified(value, name)
         shown = value.id if isinstance(value, ast.Name) else ast.unparse(value)
