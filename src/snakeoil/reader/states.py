@@ -158,7 +158,17 @@ class StateReader:
             doc_lines(ast.get_docstring(node, clean=False)),
         )
         self.check_initial(node, states)
-        names = {s.name for s in states}
+        self.read_body(node, machine, subject, {s.name for s in states})
+        return machine
+
+    def read_body(
+        self,
+        node: ast.ClassDef,
+        machine: StateMachineDef,
+        subject: PartDef,
+        names: set[str],
+    ) -> None:
+        """The transitions of a machine; anything else that is dropped is reported."""
         for statement in node.body:
             if isinstance(statement, ast.AsyncFunctionDef):
                 self.check_async(statement, ("transition",))
@@ -172,7 +182,6 @@ class StateReader:
                 or _target(statement) == "subject"  # see subject()
             ):
                 self.lost(statement, f"state machine '{node.name}'", node.name)
-        return machine
 
     def lost(self, statement: ast.stmt, owner: str, name: str) -> None:
         """A statement that is no part of a machine or state (REQ-SRD-115, 116)."""
@@ -275,14 +284,7 @@ class StateReader:
         for statement in node.body:
             value = _assigned(statement, "initial")
             if isinstance(value, ast.Constant) and isinstance(value.value, bool):
-                if seen:
-                    message = (
-                        f"'initial' is set more than once in the state '{node.name}'"
-                    )
-                    self.host.problem(statement, node.name, message)
-                elif not _bool_annotation(statement):
-                    message = f"'initial' in the state '{node.name}' may only be annotated bool"
-                    self.host.problem(statement, node.name, message)
+                self.check_initial_flag(node, statement, seen)
                 seen = True
                 initial = initial or value.value
             elif isinstance(statement, ast.AsyncFunctionDef):
@@ -301,6 +303,17 @@ class StateReader:
             node.lineno,
             doc_lines(ast.get_docstring(node, clean=False)),
         )
+
+    def check_initial_flag(
+        self, node: ast.ClassDef, statement: ast.stmt, seen: bool
+    ) -> None:
+        """`initial = True`: once per state, and annotated bool at most."""
+        if seen:
+            message = f"'initial' is set more than once in the state '{node.name}'"
+            self.host.problem(statement, node.name, message)
+        elif not _bool_annotation(statement):
+            message = f"'initial' in the state '{node.name}' may only be annotated bool"
+            self.host.problem(statement, node.name, message)
 
     def action(
         self,
