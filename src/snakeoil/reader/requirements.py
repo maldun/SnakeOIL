@@ -66,6 +66,24 @@ def _assigned_name(statement: ast.stmt) -> str | None:
     return target.id if isinstance(target, ast.Name) else None
 
 
+def _is_constraint(statement: ast.stmt) -> bool:
+    """A method or an assignment named `constraint` in a requirement body."""
+    if isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef):
+        return statement.name == "constraint"
+    if isinstance(statement, ast.Assign):
+        target = statement.targets[0]
+        return (
+            len(statement.targets) == 1
+            and isinstance(target, ast.Name)
+            and target.id == "constraint"
+        )
+    return (
+        isinstance(statement, ast.AnnAssign)
+        and isinstance(statement.target, ast.Name)
+        and statement.target.id == "constraint"
+    )
+
+
 class _Reader:
     def __init__(
         self, file: str, structure: StructureModel, diagnostics: Diagnostics
@@ -220,28 +238,27 @@ class _Reader:
         )
         return True, None
 
+    def plain_staticmethod(
+        self, member: ast.FunctionDef | ast.AsyncFunctionDef, owner: str
+    ) -> ast.FunctionDef:
+        """The constraint method, if it is a plain `@staticmethod`; else a Stop."""
+        plain = isinstance(member, ast.FunctionDef) and [
+            d.id for d in member.decorator_list if isinstance(d, ast.Name)
+        ] == ["staticmethod"]
+        if not plain or len(member.decorator_list) != 1:
+            raise Stop(
+                member,
+                owner,
+                f"the constraint of '{owner}' must be a plain staticmethod:"
+                " not async and no other decorator",
+            )
+        assert isinstance(member, ast.FunctionDef)
+        return member
+
     def constraint(
         self, node: ast.ClassDef, subject: PartDef
     ) -> tuple[str, Expr | None, bool]:
-        members = [
-            statement
-            for statement in node.body
-            if (
-                isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef)
-                and statement.name == "constraint"
-            )
-            or (
-                isinstance(statement, ast.Assign)
-                and len(statement.targets) == 1
-                and isinstance(statement.targets[0], ast.Name)
-                and statement.targets[0].id == "constraint"
-            )
-            or (
-                isinstance(statement, ast.AnnAssign)
-                and isinstance(statement.target, ast.Name)
-                and statement.target.id == "constraint"
-            )
-        ]
+        members = [s for s in node.body if _is_constraint(s)]
         if len(members) > 1:
             raise Stop(
                 members[1],
@@ -255,18 +272,7 @@ class _Reader:
             return unconstrained, None, False
         member = members[0]
         if isinstance(member, ast.FunctionDef | ast.AsyncFunctionDef):
-            plain = isinstance(member, ast.FunctionDef) and [
-                d.id for d in member.decorator_list if isinstance(d, ast.Name)
-            ] == ["staticmethod"]
-            if not plain or len(member.decorator_list) != 1:
-                raise Stop(
-                    member,
-                    node.name,
-                    f"the constraint of '{node.name}' must be a plain staticmethod:"
-                    " not async and no other decorator",
-                )
-            assert isinstance(member, ast.FunctionDef)
-            return self.function(member, subject)
+            return self.function(self.plain_staticmethod(member, node.name), subject)
         if isinstance(member, ast.AnnAssign):
             raise Stop(
                 member,
@@ -382,6 +388,35 @@ def _is_read(statement: ast.stmt) -> bool:
     return isinstance(statement, ast.Pass)
 
 
+def _read_class(
+    reader: "_Reader", node: ast.ClassDef, at_top: bool, requirement_id: str | None
+) -> RequirementDef | None:
+    """The requirement of one decorated class, or None after reporting a problem."""
+    problem = _decorator_problem(node, at_top)
+    if problem is not None:
+        reader.report(node, node.name, problem)
+        return None
+    if any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases):
+        return None  # the structure reader reports the decorator of a machine
+    reader.lost(node)
+    return reader.requirement(node, requirement_id)
+
+
+def _decorator_problem(node: ast.ClassDef, at_top: bool) -> str | None:
+    """What is wrong with the place or the decorators of a requirement class."""
+    if not at_top:
+        return f"requirement class '{node.name}' must be at the top level of the file"
+    found = _requirement_decorators(node)
+    if len(found) > 1:
+        return f"class '{node.name}' has more than one requirement decorator"
+    if _form(found[0]) == "unknown":
+        return (
+            f"class '{node.name}' has an unknown form of the requirement decorator: "
+            "write @requirement or @snakeoil.requirement"
+        )
+    return None
+
+
 def read_requirements(
     source: str, file: str, structure: StructureModel, diagnostics: Diagnostics
 ) -> RequirementModel:
@@ -402,33 +437,8 @@ def read_requirements(
         if not is_requirement:
             continue
         reader.reserve(node, requirement_id)
-        if id(node) not in top:
-            reader.report(
-                node,
-                node.name,
-                f"requirement class '{node.name}' must be at the top level of the file",
-            )
-        elif len(found := _requirement_decorators(node)) > 1:
-            reader.report(
-                node,
-                node.name,
-                f"class '{node.name}' has more than one requirement decorator",
-            )
-        elif _form(found[0]) == "unknown":
-            reader.report(
-                node,
-                node.name,
-                f"class '{node.name}' has an unknown form of the requirement decorator: "
-                "write @requirement or @snakeoil.requirement",
-            )
-        elif any(
-            isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases
-        ):
-            continue  # the structure reader reports the decorator of a machine
-        else:
-            reader.lost(node)
-            requirement = reader.requirement(node, requirement_id)
-            if requirement is not None:
-                model.requirements.append(requirement)
+        requirement = _read_class(reader, node, id(node) in top, requirement_id)
+        if requirement is not None:
+            model.requirements.append(requirement)
     reader.flush()
     return model
