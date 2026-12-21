@@ -10,6 +10,8 @@
 - M-6 and L-7: **A-59**: REQ-TRN-004 to 008 (output UTF-8, written into, failed write, output is not the model, model file encoding) and REQ-DGN-006 and 007 (integer range, cut at 40 characters), approved; TC-TRN-014 to 018, TC-DGN-006 and 007; the unit checks moved into protected acceptance checks (`test_output_a59.py`, `test_output_encoding_a59.py`, `test_input_a59.py`, `test_numbers_a59.py`, `test_long_names_a59.py`); 1218 fast checks.
 - M-7 in part: `quality.md` drafted, **Status `Draft`**; **A-56** gave 12 requirements a `Quality:` line and added REQ-REP-007 (code standard gates, TC-REP-007, protected check `test_code_standard_a56.py`). `quality_check`: 0 errors.
 
+- **A-57 and A-58** (commit `55ef4d7`): names are written as they are, no snake-to-camel conversion; the translator derives no name except the subject reference `_SnakeGame`; `tools/model_names.py` converts the names for the comparison with the OMG originals (REQ-CHK-017). Details and numbers in `implementation-log.md`. Known issue: a module named like a library feature (`docs/deviations.md`).
+
 **Open, in the order I would take it (all maldun's to decide or sign).**
 1. Walk `quality.md` and set it `Approved`; targets of quality in use are yours to set in Validate. The reasons for the four `not now` rows and the satisfaction target were accepted "for now" on 2026-12-21.
 2. `threat-model.md` is drafted (**Status `Draft`**, nine threats; its open points are your decisions: `--network none` for the container, `trust: boundary` in `decomposition.yaml`, a size limit, `Quality: security` lines).
@@ -17,8 +19,9 @@
 4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
 5. `Accepted by` of the four goals (CORE, SNAKE, CORPUS, G-MVP), signed together at the merge.
 6. A copy of `third_party/` on another disk.
+7. After A-57/A-58: approve REQ-CHK-017, TC-CHK-017 and TR-A57-001 (Draft) in a batch and look at REQ-SWR-014 (rewritten, not withdrawn); then update A-55 and continue with the hardening of the core and the reverse translator (G-REVERSE).
 - `pyright` downloads Node at its first run; that download is not hash-pinned (noted in the lock header).
-- Other sessions work in this repository: untracked `amendment-a55-*`, `a57`, `a58` and `specs/mia/` are not mine; do not commit them with these changes.
+- Other sessions work in this repository: untracked `amendment-a55-*` (a draft: its derived-name rows are gone with A-57/A-58 and need an update, and it still waits for the hardening), `staging/a55/`, `staging/poc/`, `specs/mia/` and the files in `input/` (maldun's work in progress: `snake_oil.pyoil`, the corrected copy) are not part of the commits; do not commit them with other changes.
 
 ## Earlier in the session of 2026-12-21 (first part)
 

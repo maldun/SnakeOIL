@@ -873,3 +873,21 @@ Approved by: maldun, 2026-11-2
 - Draft only: REQ-CHK-015, TC-CHK-015, TC-CHK-016 and TR-A60-001 and the change of `runner.py` are proposed in the file, not yet in `requirements.md`, `test-spec.md`, `test-requirements.md` or `src`; the staging package follows your decision.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
+
+## Amendment A-57 (approved 2026-12-21, drafted 2026-12-21): names are written as they are (FR-8, REQ-STR-007; before A-55)
+- Source: A-55 step 1 (`staging/a55/step1-result.md`): the snake-to-camel conversion made `max_safe` and `maxSafe` one name, a loss that a reverse translation cannot undo. The conversion had been chosen to compare with the OMG originals; the code standard (ruff has no naming rules) is no reason to keep it. Text and decisions: `amendment-a57-names-as-written.md`.
+- Behaviour that changes: member, port, parameter, flow, derivation-end and attribute-path names and the package name (the module name) are written exactly as they are; a generated port definition is `<Owner>_<port>_Port` (`Heater_Coil_power_on_Port`); `camel`, `lower_camel` and `upper_camel` leave `src/snakeoil/support/names.py` and live in `tools/model_names.py`, where the comparison with the originals converts the names of a translation. Deviation D-2 is removed. REQ-SWR-014 is rewritten as the positive rule "names are not converted", not withdrawn (TC-SWR-014 stays its check).
+- Installed as one package (`staging/a57/install-a57.sh`, commit `55ef4d7`): requirement texts (`edit_specs.py`), the protected checks (`tests-a57.patch`: 43 files, golden texts, the fragment mock; the five reference checks convert the translation with `to_original_style` before they compare), the files of the product (`tree/`: 14 in `src`, `tools/model_names.py`, the probe, 9 unit checks).
+- Measured: with the conversion off 96 of 1212 fast checks failed (`staging/a57/step1-measurements.md`); after the hand and mapped fixes 1232 pass (A-59 and A-60 included); all 15 stages including the four pilot stages pass on the installed package. Oracle: the converted new output equals the old golden text for 13 of 13 examples.
+- Found on the way: the probe of the library names (`tools/probe_library_features.py`) named its files after the names it tests, so the package took that name and changed the pilot's verdict; it uses neutral file names now and the table is re-derived (`subject_type` 86 to 67, `type_action` 429 to 79). One file at a time the pilot accepts `actors`, `parts` and ten more names that only the old table had (`staging/a57/step2-pilot-finding.md`). A module named like a library feature (`parts.pyoil`) is a known issue (`docs/deviations.md`).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
+
+## Amendment A-58 (approved 2026-12-21, drafted 2026-12-21): no derived names, `_` for the subject reference (A-57, decision 2)
+- Source: maldun's question whether the first-letter rule was needed at all: four of five derived usages are untyped, Python forbids a name twice, and the rule only served to rebuild the originals. Text: `amendment-a58-derived-names-underscore.md`. It replaces decision 2 of A-57.
+- Behaviour that changes: a nested part, a nested action, a state, a context and a derivation usage keep the class name as written (`part Lamp`); only the subject reference of a state machine is `_` and the class name (`ref _SnakeGame : SnakeGame;`), so the error of F-1 (slice 6, A-17) is gone; a requirement without constraint has the parameter `<subject as written>_unconstrained` (REQ-RQR-020). `usage_name` and `action_usage_name` are removed. The comparison lowers the first letter of a usage declared with a capital, and of its references outside type positions, and strips one leading `_`.
+- Decision 2 of A-58 is settled: the pilot accepts the name with the underscore (the Snake model and the nine OMG ports pass the large checks).
+- New: REQ-CHK-017 (the comparison converts the names, parent REQ-REF-013), TC-CHK-017, TR-A57-001, all Draft; REQ-CHK-015 and 016 had gone to A-60.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
+
