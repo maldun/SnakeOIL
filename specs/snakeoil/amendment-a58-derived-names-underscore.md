@@ -57,9 +57,9 @@ These came up while the A-57 package was built; they are part of what you sign w
    `<subject, first letter lowered>_unconstrained` (REQ-RQR-020, `reader/requirements.py`). It is now
    `<subject as written>_unconstrained` (`T_unconstrained`); the comparison gives `tUnconstrained` as before
    for the examples. REQ-RQR-020 is in the edits.
-2. **REQ-SWR-014 is rewritten, not withdrawn.** A-57 listed it as withdrawn. The package keeps it as the
-   positive rule "every name is written exactly as it is" (title "Names are not converted"), so TC-SWR-014
-   stays its check and nothing is left dangling. Say if you want it withdrawn instead.
+2. **REQ-SWR-014 is withdrawn after the install (maldun, 2026-12-21).** The install package kept it as the
+   positive rule "every name is written exactly as it is"; after your word it is Superseded by REQ-SWR-007,
+   which now carries the rule, and TC-SWR-014 verifies REQ-SWR-007 (commit `3c5f9a9`). This is as A-57 listed it.
 3. **The new comparison requirement is REQ-CHK-017** (TC-CHK-017, TR-A57-001), not "REQ-REF-nnn": N-5 uses
    REQ-CHK, and REQ-CHK-015 and 016 went to A-60.
 4. **The table of library names (REQ-SWR-067) is re-derived.** The probe named each probe file after the library
