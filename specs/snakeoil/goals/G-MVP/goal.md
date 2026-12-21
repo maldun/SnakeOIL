@@ -5,7 +5,7 @@
 - Statement: A programmer can write a model in the Python-like language and get SysML v2 text that the reference tooling accepts, shown on one official OMG example and on the Snake game model.
 - Exit criterion: VAL-001 (Flashlight plus six further OMG examples (training lessons 01 to 05 and RequirementDerivationExample)), VAL-002 (Snake model), both referring to OC-1 to OC-6 (proposed; five more = training lessons 01-10 chosen in step 1b and the Requirements examples).
 - Supervision: supervised
-- Accepted by: –
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp
 - Subgoals: G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS
 - Status: Agreed
