@@ -69,7 +69,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Parts
 | Part | Real or stand-in | Notes |
 |---|---|---|
-| Tetris, two builds | to be built | The two programs compared |
+| Tetris, two builds | stand-in | Not built yet; the two programs to be compared, written fresh in this goal |
 
 ## Frozen requirements
 | Requirement | Shared by | Reason |
