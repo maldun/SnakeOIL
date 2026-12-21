@@ -868,7 +868,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
 
-## Amendment A-60 (proposed 2026-12-21): the container of the reference check has no network and no extra rights (THR-006, THR-008)
+## Amendment A-60 (approved 2026-12-21, drafted 2026-12-21): the container of the reference check has no network and no extra rights (THR-006, THR-008)
 - Source: `threat-model.md`, THR-006 and THR-008 (the check container is started without `--network none`, without dropped capabilities, with a writable root). Text, measurements (podman, the real pilot) and three decisions: `amendment-a60-container-hardening.md`.
 - Draft only: REQ-CHK-015, TC-CHK-015, TC-CHK-016 and TR-A60-001 and the change of `runner.py` are proposed in the file, not yet in `requirements.md`, `test-spec.md`, `test-requirements.md` or `src`; the staging package follows your decision.
 - Decided by: Mal'Dun Finsterschreck
