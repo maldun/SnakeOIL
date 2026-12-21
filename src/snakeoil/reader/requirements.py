@@ -84,6 +84,21 @@ def _is_constraint(statement: ast.stmt) -> bool:
     )
 
 
+def _single_return(function: ast.FunctionDef) -> ast.expr:
+    """The value of the one `return` of a constraint function, after an optional docstring."""
+    body = list(function.body)
+    if (
+        body
+        and isinstance(body[0], ast.Expr)
+        and isinstance(body[0].value, ast.Constant)
+    ):
+        body = body[1:]
+    if len(body) == 1 and isinstance(body[0], ast.Return) and body[0].value is not None:
+        return body[0].value
+    offender = body[0] if body and not isinstance(body[0], ast.Return) else function
+    raise unsupported(offender, "statement in a constraint: only one return is allowed")
+
+
 class _Reader:
     def __init__(
         self, file: str, structure: StructureModel, diagnostics: Diagnostics
@@ -121,45 +136,46 @@ class _Reader:
 
     def lost_header(self, node: ast.ClassDef) -> None:
         for d in node.decorator_list:
-            # the visibility and abstract marks are reported by the structure reader
-            if _form(d) is None and written_name(d) not in (
-                "abstract",
-                "private",
-                "public",
-            ):
-                message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{node.name}'"
-                self.report(d, node.name, message)
+            self.lost_decorator(d, node.name)
         for d in node.decorator_list:
-            if _form(d) == "known" and isinstance(d, ast.Call):
-                extra = [ast.unparse(a) for a in d.args] + [
-                    ast.unparse(k) for k in d.keywords if k.arg != "id"
-                ]
-                if extra:
-                    message = (
-                        f"unsupported argument of the requirement decorator of "
-                        f"'{node.name}': {', '.join(extra)}"
-                    )
-                    self.report(d, node.name, message)
+            self.lost_arguments(d, node.name)
         if node.keywords:
             shown = ", ".join(source_name(k) for k in node.keywords)
             message = f"unsupported class keyword of '{node.name}': {shown}"
             self.report(node, node.name, message)
 
+    def lost_decorator(self, d: ast.expr, owner: str) -> None:
+        """A decorator that is no requirement mark and no mark of the structure reader."""
+        # the visibility and abstract marks are reported by the structure reader
+        if _form(d) is None and written_name(d) not in (
+            "abstract",
+            "private",
+            "public",
+        ):
+            message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{owner}'"
+            self.report(d, owner, message)
+
+    def lost_arguments(self, d: ast.expr, owner: str) -> None:
+        """Arguments of `@requirement(...)` other than `id=`."""
+        if _form(d) == "known" and isinstance(d, ast.Call):
+            extra = [ast.unparse(a) for a in d.args] + [
+                ast.unparse(k) for k in d.keywords if k.arg != "id"
+            ]
+            if extra:
+                message = (
+                    f"unsupported argument of the requirement decorator of "
+                    f"'{owner}': {', '.join(extra)}"
+                )
+                self.report(d, owner, message)
+
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
     ) -> RequirementDef | None:
         declared, subject = self.subject(node)
-        if requirement_id is None:
-            self.report(node, node.name, f"requirement '{node.name}' has no id")
-        if not declared:
-            self.report(
-                node,
-                node.name,
-                f"requirement '{node.name}' has no subject: write subject = Part",
-            )
-        if requirement_id is not None and not self.unique(node, requirement_id):
+        self.report_missing(node, requirement_id, declared)
+        if requirement_id is None or not self.unique(node, requirement_id):
             return None
-        if requirement_id is None or subject is None:
+        if subject is None:
             return None
         try:
             parameter, constraint, always = self.constraint(node, subject)
@@ -186,6 +202,19 @@ class _Reader:
             always,
             node.lineno,
         )
+
+    def report_missing(
+        self, node: ast.ClassDef, requirement_id: str | None, declared: bool
+    ) -> None:
+        """A requirement without an id or a subject."""
+        if requirement_id is None:
+            self.report(node, node.name, f"requirement '{node.name}' has no id")
+        if not declared:
+            self.report(
+                node,
+                node.name,
+                f"requirement '{node.name}' has no subject: write subject = Part",
+            )
 
     def reserve(self, node: ast.ClassDef, requirement_id: str | None) -> None:
         """Every class with a requirement decorator reserves its id (REQ-RQR-017)."""
@@ -302,25 +331,8 @@ class _Reader:
         if not (isinstance(annotation, ast.Name) and annotation.id == subject.name):
             message = f"parameter '{argument.arg}' needs the type annotation '{subject.name}' (the subject part)"
             raise Stop(argument, argument.arg, message)
-        body = list(function.body)
-        if (
-            body
-            and isinstance(body[0], ast.Expr)
-            and isinstance(body[0].value, ast.Constant)
-        ):
-            body = body[1:]
-        if (
-            len(body) != 1
-            or not isinstance(body[0], ast.Return)
-            or body[0].value is None
-        ):
-            offender = (
-                body[0] if body and not isinstance(body[0], ast.Return) else function
-            )
-            raise unsupported(
-                offender, "statement in a constraint: only one return is allowed"
-            )
-        return self.expression(body[0].value, argument.arg, subject)
+        value = _single_return(function)
+        return self.expression(value, argument.arg, subject)
 
     @staticmethod
     def parameter_list(node: ast.AST, arguments: ast.arguments) -> None:
