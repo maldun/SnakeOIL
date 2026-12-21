@@ -35,9 +35,11 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
+from snakeoil.reader.constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
-from snakeoil.support.numbers import MAX_INTEGER, PILOT_INTEGERS, outside_pilot_range
+from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
+from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.source import (
     decorator_text,
     doc_lines,
@@ -47,21 +49,6 @@ from snakeoil.support.source import (
     source_name,
     written_name,
 )
-
-SCALARS = ("int", "float", "bool", "str")
-ALLOWED_MODULES = ("snakeoil", "typing", "__future__")  # imports that are no warning
-# The decorators each kind of class defines (REQ-SRD-109). A kind that is not listed here
-# is not checked: it is reported as unsupported, or another reader checks it.
-CLASS_DECORATORS: dict[str, tuple[str, ...]] = {
-    "part": ("abstract", "private", "public"),
-    "attribute": ("private", "public"),
-    "portdef": ("private", "public"),
-    "context": ("usage",),
-    "unit": (),
-    "action": (),
-    "requirement": (),
-    "derivation": (),
-}
 
 
 def _base_names(node: ast.ClassDef) -> list[str]:

@@ -7,12 +7,11 @@ from pathlib import Path
 from typing import Any, TextIO
 
 from snakeoil.refcheck.check import FAILED, check_file, combined_code
+from snakeoil.refcheck.constants import USAGE
 from snakeoil.refcheck.corpus import run_corpus
 from snakeoil.refcheck.fetch import UrlDownloader, fetch_examples
 from snakeoil.refcheck.pins import read_pins
 from snakeoil.refcheck.runner import ContainerRunner
-
-USAGE = "usage: python -m snakeoil.refcheck check FILE... | corpus LIST | fetch"
 
 
 def pins_problem(project: Path, out: TextIO) -> bool:

@@ -5,7 +5,8 @@ import io
 import os
 import sys
 
-from snakeoil.translate import USAGE, main
+from snakeoil.constants import USAGE
+from snakeoil.translate import main
 
 if sys.argv[1:2] == ["translate"]:
     # with a closed standard output there is none; a read-only stand-in makes writing

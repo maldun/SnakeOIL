@@ -4,8 +4,7 @@
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl
 from snakeoil.support.names import quote
 from snakeoil.support.rendering import break_marks, prose_lines
-
-INDENT = "    "
+from snakeoil.writer.constants import INDENT
 
 
 def doc_block(lines: list[str], indent: str) -> list[str]:

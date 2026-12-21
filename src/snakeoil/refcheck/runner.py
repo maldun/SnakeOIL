@@ -14,15 +14,10 @@ from pathlib import Path
 from typing import Protocol
 
 from snakeoil.refcheck.checksum import verify_sha256
+from snakeoil.refcheck.constants import IMAGE, KERNEL_URL
 from snakeoil.refcheck.errors import DownloadError, PilotUnavailable
 from snakeoil.refcheck.fetch import Downloader, UrlDownloader
 from snakeoil.refcheck.pins import read_pins
-
-IMAGE = "snakeoil-dev"
-KERNEL_URL = (
-    "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/"
-    "releases/download/{tag}/{zip}"
-)
 
 
 class PilotRunner(Protocol):

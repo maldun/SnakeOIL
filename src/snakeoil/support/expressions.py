@@ -19,18 +19,9 @@ from snakeoil.model import (
     Path,
     Perform,
 )
-from snakeoil.support.numbers import PILOT_INTEGERS, outside_pilot_range
+from snakeoil.support.constants import ARITHMETIC_OPS, COMPARE_OPS, PILOT_INTEGERS
+from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.source import source_name
-
-COMPARE_OPS = {
-    ast.Lt: "<",
-    ast.LtE: "<=",
-    ast.Eq: "==",
-    ast.NotEq: "!=",
-    ast.GtE: ">=",
-    ast.Gt: ">",
-}
-ARITHMETIC_OPS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
 
 
 class Stop(Exception):

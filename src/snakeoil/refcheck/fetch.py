@@ -15,11 +15,9 @@ from pathlib import Path
 from typing import Protocol, TextIO
 
 from snakeoil.refcheck.checksum import verify_sha256
+from snakeoil.refcheck.constants import FETCH_FAILED, RELEASE_URL
 from snakeoil.refcheck.errors import DownloadError
 from snakeoil.refcheck.pins import read_pins
-
-RELEASE_URL = "https://github.com/Systems-Modeling/SysML-v2-Release/archive/refs/tags/{tag}.tar.gz"
-FAILED = 2
 
 
 class Downloader(Protocol):
@@ -69,7 +67,7 @@ def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
             )
         except DownloadError as problem:
             print(f"fetch failed, existing files unchanged: {problem}", file=out)
-            return FAILED
+            return FETCH_FAILED
         # Unpack into a staging folder first; the target is touched only after
         # the whole archive was read, so a broken archive changes nothing.
         staging = Path(scratch) / "unpacked"
@@ -80,6 +78,6 @@ def fetch_examples(root: Path, downloader: Downloader, out: TextIO) -> int:
             print(
                 f"fetch failed, the archive could not be unpacked: {problem}", file=out
             )
-            return FAILED
+            return FETCH_FAILED
     print(f"fetched release {tag} into {target}", file=out)
     return 0

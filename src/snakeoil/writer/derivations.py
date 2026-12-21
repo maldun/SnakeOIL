@@ -21,11 +21,8 @@ from snakeoil.model import (
     UsageDecl,
 )
 from snakeoil.support.names import lower_camel, quote
+from snakeoil.writer.constants import INDENT
 from snakeoil.writer.packages import doc_block
-
-INDENT = "    "
-
-IMPORT_LINE = f"{INDENT}private import RequirementDerivation::*;"
 
 
 def usage_name(name: str) -> str:

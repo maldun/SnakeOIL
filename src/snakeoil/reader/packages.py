@@ -9,7 +9,8 @@ Nothing is evaluated: the reader looks at the syntax only.
 import ast
 from typing import Protocol
 
-from snakeoil.lib import LIBRARY_PACKAGES, library_members
+from snakeoil.lib import library_members
+from snakeoil.lib.constants import LIBRARY_PACKAGES
 from snakeoil.model import AliasDecl, CommentDecl, ImportDecl, StructureModel
 from snakeoil.support.source import doc_lines
 

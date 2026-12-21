@@ -13,11 +13,11 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TextIO
 
+from snakeoil.constants import USAGE
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.reader import read_requirements, read_source
 from snakeoil.writer import write_structure
 
-USAGE = "usage: python -m snakeoil translate MODEL.pyio [-o OUT.sysml]"
 OK, MODEL_ERROR, FAILED = 0, 1, 2
 
 

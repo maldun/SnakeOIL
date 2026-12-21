@@ -7,8 +7,6 @@ relational (< <= > >=), additive, multiplicative, unary. Python's `not` binds
 looser than a comparison, SysML's tighter, so `not (a == b)` keeps its parentheses.
 """
 
-import re
-
 from snakeoil.model import (
     BinOp,
     BoolOp,
@@ -20,6 +18,7 @@ from snakeoil.model import (
     Not,
     Path,
 )
+from snakeoil.support.constants import COMMENT_JOINT
 from snakeoil.support.names import literal, lower_camel, quote
 
 UNARY, ATOM = 9, 10
@@ -109,9 +108,6 @@ def render(expression: Expr, parameter: str) -> str:
                 f"-{wrap(operand, UNARY, right=True, strict=True, parameter=parameter)}"
             )
     raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
-
-
-COMMENT_JOINT = re.compile(r"(?<=/)(?=\*)|(?<=\*)(?=/)")
 
 
 def break_marks(text: str) -> str:

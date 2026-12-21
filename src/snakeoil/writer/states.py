@@ -16,9 +16,8 @@ from snakeoil.model import (
 from snakeoil.support.names import quote
 from snakeoil.support.rendering import render
 from snakeoil.writer.actions import action_usage_name, subject_name
+from snakeoil.writer.constants import INDENT
 from snakeoil.writer.packages import doc_block
-
-INDENT = "    "
 
 
 def _name(name: str) -> str:

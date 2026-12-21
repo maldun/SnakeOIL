@@ -16,9 +16,8 @@ from snakeoil.model import (
     StateMachineDef,
 )
 from snakeoil.support.names import lower_camel, quote
+from snakeoil.writer.constants import INDENT
 from snakeoil.writer.packages import doc_block
-
-INDENT = "    "
 
 
 def action_usage_name(name: str) -> str:

@@ -3,11 +3,7 @@
 
 import re
 
-from snakeoil.support.keywords import SYSML_KEYWORDS
-
-PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-# Underscores between two letters or digits; `_joined` decides what becomes of them.
-SEPARATOR = re.compile(r"(?<=[^\W_])_+([^\W_])")
+from snakeoil.support.constants import PLAIN_NAME, SEPARATOR, SYSML_KEYWORDS
 
 
 def camel(name: str) -> str:

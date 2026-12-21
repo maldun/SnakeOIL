@@ -10,8 +10,6 @@ import ast
 from functools import cache
 from pathlib import Path
 
-LIBRARY_PACKAGES: dict[str, str] = {"isq": "ISQ", "scalar_values": "ScalarValues"}
-
 
 @cache
 def library_members(module: str) -> frozenset[str]:

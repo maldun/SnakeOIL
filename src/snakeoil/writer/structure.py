@@ -46,8 +46,8 @@ from snakeoil.writer.actions import (
     perform_lines,
     subject_name,
 )
+from snakeoil.writer.constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.derivations import (
-    IMPORT_LINE,
     context_block,
     context_names,
     derivation_block,
@@ -66,9 +66,6 @@ from snakeoil.writer.packages import (
     name_of,
     visibility_prefix,
 )
-
-SCALAR_TYPES = {"int": "Integer", "float": "Real", "bool": "Boolean", "str": "String"}
-INDENT = "    "
 
 
 def sysml_type(name: str) -> str:

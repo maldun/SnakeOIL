@@ -14,9 +14,8 @@ from snakeoil.model import (
 )
 from snakeoil.support.names import lower_camel, quote
 from snakeoil.support.rendering import prose_lines, render
+from snakeoil.writer.constants import INDENT
 from snakeoil.writer.library_features import PLACES
-
-INDENT = "    "
 
 
 def requirement_block(requirement: RequirementDef) -> list[str]:

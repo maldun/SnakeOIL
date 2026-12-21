@@ -33,11 +33,11 @@ from snakeoil.model import (
     StructureModel,
     UsageDecl,
 )
+from snakeoil.writer.constants import SYSML_SCALARS
 from snakeoil.writer.derivations import needs_import
 from snakeoil.writer.library_features import PLACES
 
 Spell = Callable[[str], str]
-SCALARS = ("Integer", "Real", "Boolean", "String")  # the library of ScalarValues
 
 
 @dataclass
@@ -128,7 +128,7 @@ class Scopes:
         for alias in model.aliases:
             self.library(alias.target)
         used |= {i.package.split("::")[0] for i in model.imports}
-        if used & set(SCALARS):
+        if used & set(SYSML_SCALARS):
             used.add("ScalarValues")
         used |= self.derivation_names()
         scope = Scope("the package", used=used)

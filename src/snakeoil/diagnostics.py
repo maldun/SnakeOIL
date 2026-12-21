@@ -3,11 +3,7 @@
 
 from dataclasses import dataclass
 
-# Names the SysML libraries already use for inherited members. Found in round 03
-# (`start` of StateAction, `self`); more are expected from later models (VAL-003).
-RESERVED_NAMES: frozenset[str] = frozenset({"start", "self"})
-
-KINDS = ("error", "warning")
+from snakeoil.constants import KINDS, RESERVED_NAMES
 
 
 @dataclass(frozen=True)

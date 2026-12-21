@@ -6,8 +6,7 @@ import inspect
 import os
 from pathlib import Path
 
-LIMIT = 40
-CLASS_MARKS = ("abstract", "private", "public", "usage")
+from snakeoil.support.constants import CLASS_MARKS, LIMIT
 
 
 def module_name(file: str) -> str:
