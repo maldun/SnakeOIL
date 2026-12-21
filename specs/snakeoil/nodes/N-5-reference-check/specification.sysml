@@ -321,10 +321,11 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-015, TC-CHK-016";
             attribute 'Quality' = "security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; Frozen: G-MVP by A-62 2026-12-21";
         }
         dependency 'REQ-CHK-015:Parent:REQ-REF-001' from 'REQ-CHK-015' to 'REQ-REF-001';
         dependency 'REQ-CHK-015:Verified by:TC-CHK-015' from 'REQ-CHK-015' to 'TC-CHK-015';
@@ -341,9 +342,10 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-CHK-017";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21";
+            attribute 'History' = "A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21; Frozen: G-MVP by A-62 2026-12-21";
         }
         dependency 'REQ-CHK-017:Parent:REQ-REF-013' from 'REQ-CHK-017' to 'REQ-REF-013';
         dependency 'REQ-CHK-017:Verified by:TC-CHK-017' from 'REQ-CHK-017' to 'TC-CHK-017';

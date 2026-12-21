@@ -897,3 +897,10 @@ Approved by: maldun, 2026-11-2
 - Draft only: `Quality:` lines on REQ-SYN-002, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007 and REQ-DGN-006 (REQ-DGN-005 keeps its line) and the changes of `quality.md` and `threat-model.md` are proposed in the file; the staging package follows your decision. No source, test or protected file changes.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
+
+## Amendment A-62 (proposed 2026-12-21, drafted 2026-12-21): REQ-CHK-015 and REQ-CHK-017 are frozen in G-MVP
+- Source: `goal_check` (2026-12-21): GL5 on REQ-CHK-015 (A-60) and REQ-CHK-017 (A-57, A-58), both in the scope of G-MVP.CORE and G-MVP.CORPUS and not frozen. REQ-CHK-012 to 014 were frozen the same way.
+- Change: `- Frozen: G-MVP` on both requirements and two rows in the Frozen requirements table of `goals/G-MVP/goal.md`. No text, status or check changes.
+- Installed by `staging/a62/install-a62.sh`.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21

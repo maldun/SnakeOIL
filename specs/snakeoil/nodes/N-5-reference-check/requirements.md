@@ -223,10 +223,11 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-CHK-015, TC-CHK-016
 - Quality: security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus
 - Status: Approved
-- History: A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; Frozen: G-MVP by A-62 2026-12-21
 
 ### REQ-CHK-017 – Names of a translation in the style of the originals
 - Level: high   Subject: ReferenceCheck
@@ -237,9 +238,10 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
 - Verified by: TC-CHK-017
 - Status: Approved
-- History: A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21
+- History: A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21; Frozen: G-MVP by A-62 2026-12-21
 
 ## Assumptions
 
