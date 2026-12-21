@@ -15,5 +15,5 @@ done
 echo "--- checks"
 .venv/bin/ruff format --check tests/acceptance/reference
 .venv/bin/ruff check tests/acceptance/reference
-python3 tools/no_skips.py tests/acceptance/reference -q -m large 2>&1 | tail -3
+.venv/bin/python tools/no_skips.py tests/acceptance/reference -q -m large 2>&1 | tail -3
 echo "Next: read 'git status', sign the A-53 entry, commit."
