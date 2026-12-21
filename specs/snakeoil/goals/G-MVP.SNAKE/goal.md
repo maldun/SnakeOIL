@@ -3,7 +3,7 @@
 - Kind: subgoal
 - Parent: G-MVP
 - Statement: The Snake game model (parts, a wall-collision requirement with formal part, states with guards) is written in the language and translates into SysML v2 text accepted by the reference tooling.
-- Exit criterion: OC-1 and OC-2 hold (VAL-002 proposed).
+- Exit criterion: OC-1 and OC-2 hold (VAL-002 of `test-spec.md`, A-64).
 - Supervision: supervised
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.snake

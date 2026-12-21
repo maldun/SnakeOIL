@@ -3,7 +3,7 @@
 - Kind: subgoal
 - Parent: G-MVP
 - Statement: Six further public OMG examples (training lessons 01 to 05: packages, part definitions, generalization, subsetting, redefinition; and RequirementDerivationExample), written in the language, translate into SysML v2 text accepted by the reference tooling.
-- Exit criterion: OC-1 and OC-2 hold for the six examples (VAL-001 proposed).
+- Exit criterion: OC-1 and OC-2 hold for the six examples (VAL-002 of `test-spec.md`, A-64).
 - Supervision: supervised
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.corpus

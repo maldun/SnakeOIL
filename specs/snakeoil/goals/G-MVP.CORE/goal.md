@@ -3,7 +3,7 @@
 - Kind: subgoal
 - Parent: G-MVP
 - Statement: The Flashlight example of the OMG, written in the language, translates into SysML v2 text accepted by the reference tooling.
-- Exit criterion: OC-1 to OC-5 hold (VAL-001 proposed).
+- Exit criterion: OC-1 to OC-5 hold (VAL-001 and VAL-002 of `test-spec.md`, A-64).
 - Supervision: supervised
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.core
