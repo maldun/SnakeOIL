@@ -46,7 +46,7 @@ def test_f5_the_keyword_error_names_class_and_keyword(kind: str) -> None:
     diagnostics = Diagnostics()
 
     # When it is read
-    read_source(HEADER + body, "m.pyio", diagnostics)
+    read_source(HEADER + body, "m.pyoil", diagnostics)
 
     # Then there is one error, and it names the class and the keyword
     errors = [p for p in diagnostics.problems if p.kind == "error"]

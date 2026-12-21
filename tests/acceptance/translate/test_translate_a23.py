@@ -37,7 +37,7 @@ def test_tc_syn_001_only_valid_python_is_accepted(tmp_path: Path) -> None:
     # Then exit 1, no output, one error with file, line and name
     assert (code, text) == (1, "")
     (line,) = messages.splitlines()
-    assert "lamp.pyio:1:" in line and "error" in line and "[syntax]" in line
+    assert "lamp.pyoil:1:" in line and "error" in line and "[syntax]" in line
 
 
 @pytest.mark.req("REQ-SYN-002")
@@ -102,7 +102,7 @@ def test_tc_syn_003_a_feature_without_annotation_is_reported(
     # Then exit 1 and an error at its line naming it
     assert code == 1
     assert any(
-        f"lamp.pyio:{line}:" in m and " error: " in m and m.endswith(f"[{name}]")
+        f"lamp.pyoil:{line}:" in m and " error: " in m and m.endswith(f"[{name}]")
         for m in messages.splitlines()
     ), messages
 
@@ -349,14 +349,14 @@ def test_tc_str_010_a_unit_type_is_an_attribute_definition(tmp_path: Path) -> No
 def test_tc_dgn_001_a_problem_names_file_line_and_element(tmp_path: Path) -> None:
     """TC-DGN-001: file, line and name of the offending element.
 
-    Example: `undef.pyio`, line 5, Brightness.
+    Example: `undef.pyoil`, line 5, Brightness.
     """
     # Given a model with an undefined type / When it is translated
     code, _, messages = run(UNDEFINED, tmp_path, "undef")
 
     # Then the message has all three
     assert code == 1
-    assert "undef.pyio:5:" in messages and "[Brightness]" in messages
+    assert "undef.pyoil:5:" in messages and "[Brightness]" in messages
 
 
 @pytest.mark.req("REQ-DGN-002")
@@ -393,7 +393,7 @@ def test_tc_dgn_003_an_unsupported_construct_is_reported(
     code, _, messages = run(source, tmp_path)
 
     # Then it is reported at its line with its kind
-    assert f"lamp.pyio:{line}:" in messages and f" {kind}: " in messages
+    assert f"lamp.pyoil:{line}:" in messages and f" {kind}: " in messages
     assert code == (1 if kind == "error" else 0)
 
 
@@ -411,7 +411,7 @@ def test_tc_dgn_004_a_reserved_name_is_reported(tmp_path: Path) -> None:
 
     # Then one warning names it
     assert code == 0
-    assert "lamp.pyio:5:" in messages and " warning: " in messages
+    assert "lamp.pyoil:5:" in messages and " warning: " in messages
     assert "SysML libraries [start]" in messages
 
 
@@ -422,7 +422,7 @@ def test_tc_dgn_005_no_output_when_there_is_an_error(tmp_path: Path) -> None:
     Example: the undefined type Brightness.
     """
     # Given a wrong model
-    model = tmp_path / "undef.pyio"
+    model = tmp_path / "undef.pyoil"
     model.write_text(UNDEFINED)
     target = tmp_path / "undef.sysml"
 
@@ -460,14 +460,14 @@ def translate_process(model: Path, code: str = "", seed: str = "0") -> bytes:
 def test_tc_rep_001_the_output_is_identical(name: str, tmp_path: Path) -> None:
     """TC-REP-001: other folder, other hash seed, same bytes.
 
-    Example: `snake.pyio` with PYTHONHASHSEED 1 and 2.
+    Example: `snake.pyoil` with PYTHONHASHSEED 1 and 2.
     """
     # Given two copies of the model in two folders
     copies = []
     for folder in ("one", "two"):
         (tmp_path / folder).mkdir()
         copies.append(
-            Path(shutil.copy(ROOT / "examples" / f"{name}.pyio", tmp_path / folder))
+            Path(shutil.copy(ROOT / "examples" / f"{name}.pyoil", tmp_path / folder))
         )
 
     # When each is translated in its own process
@@ -484,7 +484,7 @@ def test_tc_rep_002_translation_needs_no_network(tmp_path: Path) -> None:
     Example: the thermostat example.
     """
     # Given a copy of the example and a process without sockets
-    model = Path(shutil.copy(ROOT / "examples" / "thermostat.pyio", tmp_path))
+    model = Path(shutil.copy(ROOT / "examples" / "thermostat.pyoil", tmp_path))
     block_network = (
         "import socket\n"
         "def refuse(*a, **k): raise OSError('network used')\n"

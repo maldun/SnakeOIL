@@ -122,7 +122,7 @@ def candidates(library: Path) -> list[str]:
 
 def translate(source: str, folder: Path, name: str) -> str | None:
     """The SysML text of a probe, without the rule that is being measured."""
-    file = folder / f"{name}.pyio"
+    file = folder / f"{name}.pyoil"
     file.write_text(IMPORTS + source, "utf-8")
     diagnostics = Diagnostics()
     with (

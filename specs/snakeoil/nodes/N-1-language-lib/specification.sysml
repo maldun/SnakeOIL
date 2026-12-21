@@ -331,7 +331,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "Vocabulary";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyio`.";
+            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyoil`.";
             attribute 'Parent' = "REQ-SYN-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -461,7 +461,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "State machine vocabulary";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: the Snake model `examples/snake.pyio`.";
+            attribute 'Rationale' = "OC-2: the usual checks of the host language work on these forms. Example: the Snake model `examples/snake.pyoil`.";
             attribute 'Parent' = "REQ-SYN-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -553,7 +553,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "Structure form vocabulary";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-2 for slice 7. Example: the shipped originals `examples/corpus_*.pyio`.";
+            attribute 'Rationale' = "OC-2 for slice 7. Example: the shipped originals `examples/corpus_*.pyoil`.";
             attribute 'Parent' = "REQ-SYN-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -631,7 +631,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "Package vocabulary (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`.";
+            attribute 'Rationale' = "OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil`.";
             attribute 'Parent' = "REQ-SYN-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -672,7 +672,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "Derivation vocabulary (corpus)";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyio`.";
+            attribute 'Rationale' = "OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyoil`.";
             attribute 'Parent' = "REQ-SYN-003";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

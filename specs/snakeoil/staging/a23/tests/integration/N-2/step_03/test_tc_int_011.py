@@ -26,8 +26,8 @@ def test_tc_int_011_the_real_behavior_reader() -> None:
     good, bad = Diagnostics(), Diagnostics()
 
     # When the Snake example and a bad machine are read
-    model = read_model(ROOT / "examples" / "snake.pyio", good)
-    read_source(BAD, "m.pyio", bad)
+    model = read_model(ROOT / "examples" / "snake.pyoil", good)
+    read_source(BAD, "m.pyoil", bad)
 
     # Then the machines equal the stand-in
     assert good.problems == []

@@ -11,7 +11,7 @@ TLA+ can serve both, and they need different work.
 
 | Question | What is compared | Value |
 |---|---|---|
-| Q1 Is the **translation** faithful? | the `.pyio` model against the translated SysML | guards our compiler |
+| Q1 Is the **translation** faithful? | the `.pyoil` model against the translated SysML | guards our compiler |
 | Q2 Is the **model** right? | the model against properties (no deadlock, reachability, order) | helps every user |
 | Q3 Does a **program** do what the model says? | runs of an implementation against the model | closes the gap to the code |
 
@@ -33,7 +33,7 @@ Open points of this reading: whether one transition or an action is one step; wh
 ## The implementation experiment (maldun's question)
 **Yes, it is possible**, and it tries the main claim of the concept: a model is enough to implement from.
 
-**Base model.** The Flashlight port is derived from the OMG example (EPL-2.0) and is never committed. `examples/lamp_actions.pyio` is our own model with the same constructs (person, lamp, wall; three actions, two flows). Proposal: build the app on the lamp so it can be committed, and repeat it locally with the Flashlight if wanted.
+**Base model.** The Flashlight port is derived from the OMG example (EPL-2.0) and is never committed. `examples/lamp_actions.pyoil` is our own model with the same constructs (person, lamp, wall; three actions, two flows). Proposal: build the app on the lamp so it can be committed, and repeat it locally with the Flashlight if wanted.
 
 **Three independent parts.**
 

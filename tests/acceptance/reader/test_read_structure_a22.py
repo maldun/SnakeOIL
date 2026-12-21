@@ -23,8 +23,8 @@ HELPER = "def helper() -> None:\n    class Local:\n        pass\n"
 def read(body: str) -> tuple[Diagnostics, str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     return diagnostics, source
 
 

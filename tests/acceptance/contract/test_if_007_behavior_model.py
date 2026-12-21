@@ -9,7 +9,7 @@ from snakeoil.model import StructureModel
 from snakeoil.reader import read_model
 from tests.helpers.mocks.if_007_behavior_model import snake_model
 
-EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "snake.pyio"
+EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "snake.pyoil"
 
 
 def provide(provider: str) -> StructureModel:

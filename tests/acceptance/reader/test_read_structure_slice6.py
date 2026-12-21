@@ -34,7 +34,7 @@ HEADER = (
     "    wall_hit: attribute[bool]\n"
     "    self_hit: attribute[bool]\n\n\n"
 )
-SNAKE = Path(__file__).resolve().parents[3] / "examples" / "snake.pyio"
+SNAKE = Path(__file__).resolve().parents[3] / "examples" / "snake.pyoil"
 STATES = (
     "    class Idle(State):\n        initial = True\n\n"
     "    class Running(State): ...\n\n"
@@ -49,7 +49,7 @@ def machine(body: str, states: str = STATES) -> str:
 def read(body: str) -> tuple[StructureModel, Diagnostics, str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:
@@ -367,7 +367,7 @@ def test_tc_srd_056_a_malformed_state_machine_class_is_an_error() -> None:
 
 @pytest.mark.req("REQ-RDR-013")
 def test_tc_rdr_013_the_snake_example_is_read_as_a_whole() -> None:
-    """TC-RDR-013: examples/snake.pyio gives the machine, states, actions and transitions.
+    """TC-RDR-013: examples/snake.pyoil gives the machine, states, actions and transitions.
 
     Example: GameFlow of SnakeGame, begin and crash with guards, no problem.
     """

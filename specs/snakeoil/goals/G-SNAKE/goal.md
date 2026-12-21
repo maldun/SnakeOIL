@@ -59,7 +59,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | NFR-7 | in | |
 
 ## What the goal starts from
-- Model `examples/snake_game.pyio` (REQ-REF-014, amendment A-33). It was added while G-MVP was open and is developed further only here.
+- Model `examples/snake_game.pyoil` (REQ-REF-014, amendment A-33). It was added while G-MVP was open and is developed further only here.
 - Prototype and its decision table: `../../prototype/snake/` (played and accepted by maldun, 2026-12-16).
 - Explore notes with the candidate extensions: `../../ideas/snake-goal-notes.md`.
 - Proof of termination: a follow-up subgoal (see the split check, maldun 2026-12-20). It needs the full-board transition named in the faults below.

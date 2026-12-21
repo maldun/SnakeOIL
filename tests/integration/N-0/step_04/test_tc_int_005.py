@@ -14,7 +14,7 @@ from snakeoil.refcheck.report import parse_transcript
 def test_tc_int_005_the_real_sink_keeps_order_kinds_and_format() -> None:
     """TC-INT-005: a warning and an error are listed in order.
 
-    Example: `f.pyio:9:2: warning: m [B]`.
+    Example: `f.pyoil:9:2: warning: m [B]`.
     """
     # Given the chain with the real problem sink
     sink = Diagnostics()
@@ -27,12 +27,12 @@ def test_tc_int_005_the_real_sink_keeps_order_kinds_and_format() -> None:
     assert report.accepted
 
     # When a warning and an error are reported into it
-    sink.report(Problem("f.pyio", 9, 2, "B", "warning", "m"))
-    sink.report(Problem("f.pyio", 3, 1, "A", "error", "m"))
+    sink.report(Problem("f.pyoil", 9, 2, "B", "warning", "m"))
+    sink.report(Problem("f.pyoil", 3, 1, "A", "error", "m"))
 
     # Then order, format and error flag are as agreed
     assert [sink.format(p) for p in sink.problems] == [
-        "f.pyio:9:2: warning: m [B]",
-        "f.pyio:3:1: error: m [A]",
+        "f.pyoil:9:2: warning: m [B]",
+        "f.pyoil:3:1: error: m [A]",
     ]
     assert sink.has_errors

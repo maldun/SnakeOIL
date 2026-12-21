@@ -8,7 +8,7 @@ files are EPL-2.0). Write your findings below each test; the boxes are yours.
 Who: a person who reads SysML.
 
 Each folder `third_party/manual-tests/review/<n>-<name>/` holds `1-original.sysml` (OMG),
-`2-port-*.pyio` (our Python form) and `3-translated.sysml` (the output; the pilot accepted all
+`2-port-*.pyoil` (our Python form) and `3-translated.sysml` (the output; the pilot accepted all
 nine). Compare 1 with 3, in Emacs with `M-x ediff-files`.
 
 **Aid: a check program per example.** `python3 third_party/manual-tests/review/<n>-<name>/check.py`
@@ -53,21 +53,21 @@ the Flashlight are part of the model comparison of M-A. For the Snake model the 
 Python model and of the translated SysML agree on all 32 cases (both transitions, every
 combination of inputs; a planted `or` to `and` gave 8 differences):
 
-    .venv/bin/python -m snakeoil translate examples/snake.pyio -o /tmp/snake.sysml
+    .venv/bin/python -m snakeoil translate examples/snake.pyoil -o /tmp/snake.sysml
     PYTHONPATH=src .venv/bin/python third_party/manual-tests/semantic/snake_behaviour.py /tmp/snake.sysml
 
 It evaluates the SysML conditions with Python's operator rules. Entry and exit actions have no
 behaviour to compare: their bodies are not translated (written as `// ...`).
 
 ## M-B  Ordinary editor and style check (OC-2)
-1. Open `examples/snake.pyio` in your editor. It should highlight like Python. Editors do not
-   know the ending `.pyio`, so tell it once:
-   - Emacs: `(add-to-list 'auto-mode-alist '("\\.pyio\\'" . python-mode))`
-   - VS Code: `"files.associations": {"*.pyio": "python"}`
+1. Open `examples/snake.pyoil` in your editor. It should highlight like Python. Editors do not
+   know the ending `.pyoil`, so tell it once:
+   - Emacs: `(add-to-list 'auto-mode-alist '("\\.pyoil\\'" . python-mode))`
+   - VS Code: `"files.associations": {"*.pyoil": "python"}`
 2. Run the checks:
 
-        .venv/bin/ruff check --extension pyio:python examples/*.pyio
-        MYPYPATH=src .venv/bin/mypy --strict examples/snake.pyio
+        .venv/bin/ruff check --extension pyoil:python examples/*.pyoil
+        MYPYPATH=src .venv/bin/mypy --strict examples/snake.pyoil
 
 3. Make a deliberate mistake (misspell `Part`, or give an attribute a wrong type) and see that
    the checker or your editor marks it.
@@ -77,7 +77,7 @@ Both commands passed on 2026-12-13.
 Emacs shortcut for steps 1 and 2: `M-x load-file` on `tools/emacs/snakeoil-mode.el`, open the
 model, then `C-c C-v` runs both checks (`M-g n` jumps to a finding). The mode is derived from
 `python-mode` and adds only the file ending and the check command. It does not show how an
-editor without it treats `.pyio` files.
+editor without it treats `.pyoil` files.
 
 - [X] Highlighting and checks behave like Python, and what differs is documented.
 
@@ -95,8 +95,8 @@ is only half done.
 Copy the repository and `third_party/manual-tests/two-machines/expected.sha256` to the other
 machine, then:
 
-    mkdir -p /tmp/om && for f in examples/*.pyio; do
-      python -m snakeoil translate "$f" -o "/tmp/om/$(basename "$f" .pyio).sysml"; done
+    mkdir -p /tmp/om && for f in examples/*.pyoil; do
+      python -m snakeoil translate "$f" -o "/tmp/om/$(basename "$f" .pyoil).sysml"; done
     (cd /tmp/om && sha256sum -c -) < third_party/manual-tests/two-machines/expected.sha256
 
 Every line must say `OK` (13 files). Translating needs Python 3.12 only, no network.

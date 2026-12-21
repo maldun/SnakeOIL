@@ -54,7 +54,7 @@ ALL = HEADER + PARTS + REQS + DERIVATION + USAGE
 def read(body: str, base: str = ALL) -> tuple[StructureModel, Diagnostics, str]:
     source = base + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:
@@ -461,14 +461,14 @@ def test_tc_srd_112_taken_names_are_errors() -> None:
 
 @pytest.mark.req("REQ-RDR-016")
 def test_tc_rdr_016_the_derivation_example_is_read_as_a_whole() -> None:
-    """TC-RDR-016: `examples/corpus_derivation.pyio` gives all derivation elements.
+    """TC-RDR-016: `examples/corpus_derivation.pyoil` gives all derivation elements.
 
     Example: the context SafetyCase with three declarations and one derivation usage.
     """
     # Given the shipped original
     # When it is read
     diagnostics = Diagnostics()
-    model = read_model(ROOT / "examples" / "corpus_derivation.pyio", diagnostics)
+    model = read_model(ROOT / "examples" / "corpus_derivation.pyoil", diagnostics)
 
     # Then the elements of the scenario are in the model and there is no problem
     assert diagnostics.problems == []

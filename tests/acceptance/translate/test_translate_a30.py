@@ -29,7 +29,7 @@ def test_tc_trn_013_translate_keeps_the_order_of_the_model_file(tmp_path: Path) 
     Example: the first comment of the file stays before the first part.
     """
     # Given a model file with comments between its parts
-    source = tmp_path / "order.pyio"
+    source = tmp_path / "order.pyoil"
     source.write_text(MODEL)
     out, err = io.StringIO(), io.StringIO()
 

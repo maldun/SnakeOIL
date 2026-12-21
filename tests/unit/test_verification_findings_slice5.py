@@ -38,7 +38,7 @@ HEADER = (
 
 def read(body: str) -> tuple[StructureModel, Diagnostics]:
     diagnostics = Diagnostics()
-    return read_source(HEADER + body, "m.pyio", diagnostics), diagnostics
+    return read_source(HEADER + body, "m.pyoil", diagnostics), diagnostics
 
 
 def test_f1_usage_names_are_the_same_in_the_declaration_and_in_performs() -> None:
@@ -254,7 +254,7 @@ def test_f5_a_part_class_is_no_parameter_type() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # Then the part type is an error and the float parameter is read
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
@@ -281,7 +281,7 @@ def test_f8_a_malformed_flow_end_is_reported_once() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then the error is reported once
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
@@ -306,7 +306,7 @@ def test_f8_a_default_on_a_parameter_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # Then the default is an error and only q is read
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
@@ -338,7 +338,7 @@ def test_o1_a_bare_scalar_member_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # Then each bare member is an error and the valid members are read
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
@@ -367,7 +367,7 @@ def test_f8_a_flow_end_that_comes_after_the_flow_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # Then there is one error naming C at the flow's line and no flow
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [

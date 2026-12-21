@@ -43,7 +43,7 @@ SATISFY_HEAD = "class Stop(Requirement): ...\n\n\nlamp = Lamp()\n\n\n"
 def read(body: str) -> tuple[StructureModel, Diagnostics, str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:

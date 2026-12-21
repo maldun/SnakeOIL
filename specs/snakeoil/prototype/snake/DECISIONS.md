@@ -1,6 +1,6 @@
 # Snake: the decisions in the prototype, held against the model (2026-12-16)
 
-maldun played the prototype and said it is the game meant. Model: `examples/snake_game.pyio`.
+maldun played the prototype and said it is the game meant. Model: `examples/snake_game.pyoil`.
 
 Labels: **model** = in a structure, default, guard, constraint or flow; **prose** = only in a
 docstring or requirement text; **missing** = not stated, or stated wrongly; **impl** = an

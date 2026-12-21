@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-LAMP = ROOT / "examples" / "lamp_actions.pyio"
+LAMP = ROOT / "examples" / "lamp_actions.pyoil"
 IMPORTS = (
     "from snakeoil import (\n"
     "    Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef, connect, flow, perform\n"

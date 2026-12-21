@@ -35,4 +35,4 @@ PY
 while IFS= read -r f; do
     install -D -m 644 "$f" "${f#$S/}"
 done < <(find "$S/tests" -type f | sort)
-echo "installed; the new checks are expected to fail until examples/snake_game.pyio exists"
+echo "installed; the new checks are expected to fail until examples/snake_game.pyoil exists"

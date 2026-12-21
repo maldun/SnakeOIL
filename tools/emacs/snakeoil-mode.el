@@ -4,7 +4,7 @@
 
 ;;; Commentary:
 
-;; Opens `.pyio' files in a mode derived from `python-mode' and checks them
+;; Opens `.pyoil' files in a mode derived from `python-mode' and checks them
 ;; with ruff and mypy (manual test M-B, outcome OC-2).  Highlighting,
 ;; indentation and editing are those of `python-mode'; nothing is added.
 ;;
@@ -31,7 +31,7 @@
   "Return the shell command that checks FILE.
 Both checkers always run; the command fails if either of them does."
   (let ((file (shell-quote-argument (expand-file-name file))))
-    (format (concat "%s check --output-format concise --extension pyio:python %s; "
+    (format (concat "%s check --output-format concise --extension pyoil:python %s; "
                     "r=$?; MYPYPATH=%s %s --strict %s && exit $r")
             (shell-quote-argument (snakeoil-mode--program "ruff"))
             file
@@ -55,12 +55,12 @@ Both checkers always run; the command fails if either of them does."
 (define-key snakeoil-mode-map (kbd "C-c C-v") #'snakeoil-check)
 
 ;;;###autoload
-(add-to-list 'auto-mode-alist '("\\.pyio\\'" . snakeoil-mode))
+(add-to-list 'auto-mode-alist '("\\.pyoil\\'" . snakeoil-mode))
 
 ;; Model files that were open before this file was loaded change mode too.
 (dolist (buffer (buffer-list))
   (with-current-buffer buffer
-    (when (and buffer-file-name (string-suffix-p ".pyio" buffer-file-name))
+    (when (and buffer-file-name (string-suffix-p ".pyoil" buffer-file-name))
       (snakeoil-mode))))
 
 (provide 'snakeoil-mode)

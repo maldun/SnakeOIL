@@ -13,7 +13,7 @@ from snakeoil.translate import main as translate
 from snakeoil.writer import write_structure
 
 ROOT = Path(__file__).resolve().parents[2]
-EXAMPLE = ROOT / "examples" / "thermostat_structure.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat_structure.pyoil"
 pytestmark = [
     pytest.mark.large,
     pytest.mark.skipif(

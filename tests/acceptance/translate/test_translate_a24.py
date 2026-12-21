@@ -54,7 +54,7 @@ def test_tc_trn_011_lost_constructs_stop_the_translation(tmp_path: Path) -> None
     Example: the state Dim inside On at line 25.
     """
     # Given the model with three constructs that were dropped before
-    model = tmp_path / "lost.pyio"
+    model = tmp_path / "lost.pyoil"
     model.write_text(MODEL, encoding="utf-8")
     target = tmp_path / "lost.sysml"
     err = io.StringIO()
@@ -66,5 +66,5 @@ def test_tc_trn_011_lost_constructs_stop_the_translation(tmp_path: Path) -> None
     assert code == 1
     assert not target.exists()
     errors = [x for x in err.getvalue().splitlines() if " error: " in x]
-    lines = sorted(int(x.split("lost.pyio:")[1].split(":")[0]) for x in errors)
+    lines = sorted(int(x.split("lost.pyoil:")[1].split(":")[0]) for x in errors)
     assert lines == list(LINES)

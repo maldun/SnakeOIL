@@ -59,10 +59,10 @@ def test_tc_int_007_the_translation_equals_the_expected_file(
 ) -> None:
     """TC-INT-007: standard output and -o give the expected text.
 
-    Example: `snake.pyio` gives `snake.sysml`.
+    Example: `snake.pyoil` gives `snake.sysml`.
     """
     # Given an example / When it is translated to standard output and to a file
-    model = str(ROOT / "examples" / f"{name}.pyio")
+    model = str(ROOT / "examples" / f"{name}.pyoil")
     target = tmp_path / f"{name}.sysml"
     shown, written = translate(model), translate(model, "-o", str(target))
 
@@ -78,12 +78,12 @@ def test_tc_int_007_the_translation_equals_the_expected_file(
 def test_tc_int_007_the_exit_codes(tmp_path: Path) -> None:
     """TC-INT-007: 1 for a wrong model, 2 with the path for a missing one.
 
-    Example: `nope.pyio`.
+    Example: `nope.pyoil`.
     """
     # Given a broken model and a missing path
-    broken = tmp_path / "broken.pyio"
+    broken = tmp_path / "broken.pyoil"
     broken.write_text("class Lamp(:\n")
-    missing = tmp_path / "nope.pyio"
+    missing = tmp_path / "nope.pyoil"
 
     # When each is translated
     first, second = translate(str(broken)), translate(str(missing))
@@ -101,7 +101,7 @@ def test_tc_int_007_documentation_and_always_marker() -> None:
     Example: REQ-T-002.
     """
     # Given the thermostat example / When it is translated
-    text = translate(str(ROOT / "examples" / "thermostat.pyio")).stdout
+    text = translate(str(ROOT / "examples" / "thermostat.pyoil")).stdout
 
     # Then documentation and marker are there
     assert (
@@ -131,7 +131,7 @@ def test_tc_int_007_the_real_pilot_accepts_the_example(
     # Given the translated example
     target = tmp_path / f"{name}.sysml"
     assert (
-        translate(str(ROOT / "examples" / f"{name}.pyio"), "-o", str(target)).returncode
+        translate(str(ROOT / "examples" / f"{name}.pyoil"), "-o", str(target)).returncode
         == 0
     )
 
@@ -149,7 +149,7 @@ def test_tc_int_007_the_real_pilot_accepts_the_port(name: str, tmp_path: Path) -
 
     Example: `flashlight`; skipped without the port.
     """
-    port = ROOT / "third_party" / "omg-ports" / f"{name}.pyio"
+    port = ROOT / "third_party" / "omg-ports" / f"{name}.pyoil"
     if not port.exists():
         pytest.skip(f"the port {port.name} is not fetched")
 

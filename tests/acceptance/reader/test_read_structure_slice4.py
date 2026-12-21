@@ -25,12 +25,12 @@ HEADER = (
     "from snakeoil import Attribute, Conjugate, In, Out, Part, Port, PortDef, "
     "attribute, connect\n\n\n"
 )
-LAMP = Path(__file__).resolve().parents[3] / "examples" / "lamp_structure.pyio"
+LAMP = Path(__file__).resolve().parents[3] / "examples" / "lamp_structure.pyoil"
 
 
 def read(body: str) -> tuple[StructureModel, Diagnostics]:
     diagnostics = Diagnostics()
-    return read_source(HEADER + body, "m.pyio", diagnostics), diagnostics
+    return read_source(HEADER + body, "m.pyoil", diagnostics), diagnostics
 
 
 PORT_DEFINITION = (

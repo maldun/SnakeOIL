@@ -23,8 +23,8 @@ def test_trigger_none_is_the_same_as_no_trigger() -> None:
     # Given the two spellings
     written, plain = Diagnostics(), Diagnostics()
     # When both are read
-    model = read_source(MODEL.format(trigger=", trigger=None"), "m.pyio", written)
-    expected = read_source(MODEL.format(trigger=""), "m.pyio", plain)
+    model = read_source(MODEL.format(trigger=", trigger=None"), "m.pyoil", written)
+    expected = read_source(MODEL.format(trigger=""), "m.pyoil", plain)
     # Then there is no problem and the transition is the same
     assert written.problems == []
     assert model.state_machines[0].transitions == expected.state_machines[0].transitions

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "corpus_derivation.pyio"
+EXAMPLE = ROOT / "examples" / "corpus_derivation.pyoil"
 
 
 def run_tool(*argv: str) -> subprocess.CompletedProcess[str]:
@@ -96,7 +96,7 @@ def test_tc_lib_034_the_forms_pass_strict_mypy(tmp_path: Path) -> None:
 def test_tc_lib_035_the_derivation_example_passes_the_checks(tmp_path: Path) -> None:
     """TC-LIB-035: the shipped derivation example passes strict mypy and ruff.
 
-    Example: `examples/corpus_derivation.pyio` copied to a .py file.
+    Example: `examples/corpus_derivation.pyoil` copied to a .py file.
     """
     # Given the original copied to a .py file
     copy = tmp_path / EXAMPLE.with_suffix(".py").name

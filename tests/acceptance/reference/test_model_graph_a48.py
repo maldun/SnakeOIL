@@ -74,7 +74,7 @@ def dumps(files: list[Path]) -> list[str]:
 
 def port_and_original(name: str, folder: Path) -> tuple[Path, Path]:
     """The fetched original and the translation of the port, as they are."""
-    port = ROOT / "third_party/omg-ports" / f"{name}.pyio"
+    port = ROOT / "third_party/omg-ports" / f"{name}.pyoil"
     tag = read_pins(ROOT).examples_tag
     original = (
         ROOT / "third_party/omg-examples" / tag / "sysml/src" / RULES[name]["original"]

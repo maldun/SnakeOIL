@@ -110,7 +110,7 @@ def test_tc_rdr_010_problem_names_are_source_names() -> None:
     # Given the statement print('x') in a part
     diagnostics = Diagnostics()
     source = "from snakeoil import Part\n\n\nclass A(Part):\n    print('x')\n"
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # And a constraint with an unsupported operation on a sum of five paths
     long = "(t.target + t.target + t.target + t.target + t.target) ** 2 > 1"

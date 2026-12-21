@@ -29,7 +29,7 @@ pytestmark = [
 REFERENCES = ROOT / "tests" / "helpers" / "references"
 NAMES = sorted(
     p.stem
-    for p in (ROOT / "examples").glob("*.pyio")
+    for p in (ROOT / "examples").glob("*.pyoil")
     if p.stem.startswith(("corpus_", "lamp_"))
 )
 
@@ -46,7 +46,7 @@ def test_tc_ref_011_every_translation_equals_its_reference(tmp_path: Path) -> No
     for name in NAMES:
         translated = tmp_path / f"{name}.sysml"
         status = translate(
-            [str(ROOT / "examples" / f"{name}.pyio"), "-o", str(translated)],
+            [str(ROOT / "examples" / f"{name}.pyoil"), "-o", str(translated)],
             stdout=io.StringIO(),
             stderr=io.StringIO(),
         )

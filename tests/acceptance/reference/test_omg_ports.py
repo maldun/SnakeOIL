@@ -96,7 +96,7 @@ EXAMPLES = {
 
 
 def port(name: str) -> Path:
-    path = PORTS / f"{name}.pyio"
+    path = PORTS / f"{name}.pyoil"
     if not path.exists():
         pytest.skip(f"the port {path.name} is not fetched")
     return path

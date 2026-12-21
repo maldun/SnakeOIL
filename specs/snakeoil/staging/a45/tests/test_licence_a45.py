@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 LINE = "SPDX-License-Identifier: MPL-2.0"
-MARKED = (".py", ".pyio", ".toml", ".java", ".el")
+MARKED = (".py", ".pyoil", ".toml", ".java", ".el")
 FOLDERS = ("src", "examples", "tools")
 HEAD_LINES = 3
 

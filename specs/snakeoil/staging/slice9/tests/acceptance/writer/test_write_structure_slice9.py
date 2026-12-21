@@ -311,7 +311,7 @@ def test_tc_wrt_011_the_derivation_example_is_written_as_the_golden_text() -> No
 
     Example: `tests/helpers/golden/corpus_derivation.sysml`.
     """
-    # Given the structure model of examples/corpus_derivation.pyio built by hand
+    # Given the structure model of examples/corpus_derivation.pyoil built by hand
     model = StructureModel(
         "corpus_derivation",
         doc=[

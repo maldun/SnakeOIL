@@ -47,14 +47,14 @@ def _run(
     )
 
 
-def _model(tmp_path: Path, name: str = "m.pyio") -> Path:
+def _model(tmp_path: Path, name: str = "m.pyoil") -> Path:
     path = tmp_path / name
     path.write_text(MODEL, encoding="utf-8")
     return path
 
 
 def _large_model(tmp_path: Path) -> Path:
-    path = tmp_path / "m.pyio"
+    path = tmp_path / "m.pyoil"
     parts = "".join(f"class P{i}(Part):\n    pass\n\n\n" for i in range(100))
     path.write_text("from snakeoil import Part\n\n\n" + parts)
     return path
@@ -92,9 +92,9 @@ def _translate_limited(model: Path, output: Path) -> subprocess.CompletedProcess
 def test_a_file_name_with_umlauts_gives_the_same_package(
     tmp_path: Path, environment: dict[str, str]
 ) -> None:
-    """Example: `grün.pyio` is `package 'Grün'` in every locale."""
+    """Example: `grün.pyoil` is `package 'Grün'` in every locale."""
     # Given a model whose file name is UTF-8, and a locale that is not
-    path = _model(tmp_path, "grün.pyio")
+    path = _model(tmp_path, "grün.pyoil")
     # When it is translated to standard output
     done = _run([str(path)], environment, stdout=subprocess.PIPE)
     # Then the package is named as in a UTF-8 locale
@@ -114,7 +114,7 @@ def test_a_write_that_fails_half_way_leaves_the_output_file(tmp_path: Path) -> N
     # Then it fails, the file is as before and nothing is left behind
     assert done.returncode == 2, done.stderr
     assert output.read_text() == "old"
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["m.pyio", "out.sysml"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["m.pyoil", "out.sysml"]
 
 
 @pytest.mark.req("REQ-TRN-001")
@@ -226,7 +226,7 @@ def test_a_link_loop_as_output_is_a_failure_of_the_translator(tmp_path: Path) ->
     ("to_file", "code"), [(True, 0), (False, 2)], ids=["to-a-file", "to-stdout"]
 )
 def test_a_closed_standard_output(tmp_path: Path, to_file: bool, code: int) -> None:
-    """Example: `translate m.pyio -o out.sysml >&-` ended with exit code 1 (W-1)."""
+    """Example: `translate m.pyoil -o out.sysml >&-` ended with exit code 1 (W-1)."""
     # Given a shell that closes standard output
     arguments = [str(_model(tmp_path))]
     if to_file:
@@ -284,7 +284,7 @@ def test_a_failed_write_leaves_no_new_file(tmp_path: Path) -> None:
 def test_a_file_name_that_is_not_utf_8_is_kept_as_it_is() -> None:
     """Example: the byte 0xff in a name stays as the locale decoded it."""
     # Given such a name, when the module name is taken from it
-    name = module_name("bad\udcff.pyio")
+    name = module_name("bad\udcff.pyoil")
     # Then it is the stem as given
     assert name == "bad\udcff"
 
@@ -315,8 +315,8 @@ def test_a_number_too_long_to_print_is_named_as_a_number() -> None:
     )
     diagnostics = Diagnostics()
     # When it is read
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     # Then the error names it as a number
     names = [p.name for p in diagnostics.problems]
     assert names == ["a very long number"], names
@@ -337,7 +337,7 @@ def test_only_none_means_no_trigger(trigger: str) -> None:
     )
     diagnostics = Diagnostics()
     # When it is read
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
     # Then there is one error about the trigger
     messages = [p.message for p in diagnostics.problems if p.kind == "error"]
     assert len(messages) == 1 and "trigger must be a lambda" in messages[0]

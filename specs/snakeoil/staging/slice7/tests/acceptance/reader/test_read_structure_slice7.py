@@ -24,7 +24,7 @@ HEADER = (
 def read(body: str) -> tuple[StructureModel, Diagnostics, str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:
@@ -54,7 +54,7 @@ def usage(model: StructureModel, owner: str, name: str) -> PartUsage:
 
 def example(name: str) -> StructureModel:
     diagnostics = Diagnostics()
-    model = read_model(ROOT / "examples" / f"corpus_{name}.pyio", diagnostics)
+    model = read_model(ROOT / "examples" / f"corpus_{name}.pyoil", diagnostics)
     assert diagnostics.problems == []
     return model
 

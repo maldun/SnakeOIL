@@ -14,7 +14,7 @@ ROOM = PORT + "class Room(Part):\n    class A(Part):\n        p: P\n\n"  # 8-11
 
 def read(source: str) -> tuple[StructureModel, Diagnostics]:
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics
+    return read_source(source, "m.pyoil", diagnostics), diagnostics
 
 
 def found(diagnostics: Diagnostics) -> list[tuple[str, str, int]]:

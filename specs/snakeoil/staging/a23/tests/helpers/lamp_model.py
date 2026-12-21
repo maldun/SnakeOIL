@@ -38,8 +38,8 @@ class Lamp(Part):
 
 
 def run(source: str, folder: Path, name: str = "lamp") -> tuple[int, str, str]:
-    """Translate the source as <folder>/<name>.pyio; return code, output and messages."""
-    model = folder / f"{name}.pyio"
+    """Translate the source as <folder>/<name>.pyoil; return code, output and messages."""
+    model = folder / f"{name}.pyoil"
     model.write_text(source, encoding="utf-8")
     out, err = io.StringIO(), io.StringIO()
     code = main([str(model)], stdout=out, stderr=err)

@@ -6,7 +6,7 @@ Status: draft for the owner's review, 2026-11-19. Not a requirement document: af
 - Flashlight first, in G-MVP.CORE. The six further OMG examples are the subgoal G-MVP.CORPUS (agreement to be confirmed).
 - Flashlight is cut in two: slice 4 = structure (this sheet), slice 5 = actions (`action`, `perform`, `succession flow`). The Snake model and state machines move behind them.
 - Ports stay the same structure; items without a natural Python form go on a documented deviation list.
-- The port of Flashlight stays in `third_party/` (EPL-2.0, never committed). The protected fast tests use an original look-alike (`examples/lamp_structure.pyio`: a lamp, a switch and a bulb with the same constructs). The real pilot run of the Flashlight port is a stage 4 check that skips when the example is not fetched.
+- The port of Flashlight stays in `third_party/` (EPL-2.0, never committed). The protected fast tests use an original look-alike (`examples/lamp_structure.pyoil`: a lamp, a switch and a bulb with the same constructs). The real pilot run of the Flashlight port is a stage 4 check that skips when the example is not fetched.
 - Part usages without their own type are written as classes nested in a part class.
 
 ## Pilot spike (prototype test PRT-07, run 2026-11-19)

@@ -31,7 +31,7 @@ CONTEXT = "@usage\nclass Ctx(Part):\n"
 
 def problems_of(body: str) -> list[Problem]:
     diagnostics = Diagnostics()
-    model = read_source(HEADER + body, "m.pyio", diagnostics)
+    model = read_source(HEADER + body, "m.pyoil", diagnostics)
     assert diagnostics.problems == []
     write_structure(model, diagnostics)
     return diagnostics.problems

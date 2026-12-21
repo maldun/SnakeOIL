@@ -25,13 +25,13 @@ def test_tc_int_009_the_real_structure_reader() -> None:
 
     # When both examples and a bad model are read
     thermostat = read_model(
-        ROOT / "examples" / "thermostat_structure.pyio", diagnostics
+        ROOT / "examples" / "thermostat_structure.pyoil", diagnostics
     )
-    snake = read_model(ROOT / "examples" / "snake.pyio", diagnostics)
+    snake = read_model(ROOT / "examples" / "snake.pyoil", diagnostics)
     assert diagnostics.problems == []
     read_source(
         "from snakeoil import Part\n\n\nclass Car(Part):\n    speed = 3\n",
-        "m.pyio",
+        "m.pyoil",
         diagnostics,
     )
 

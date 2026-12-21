@@ -61,7 +61,7 @@ def test_tc_srd_099_every_element_class_keeps_its_docstring() -> None:
     diagnostics = Diagnostics()
 
     # When it is read
-    model = read_source(SOURCE, "m.pyio", diagnostics)
+    model = read_source(SOURCE, "m.pyoil", diagnostics)
 
     # Then there is no problem and each element has its lines, the indentation removed
     assert diagnostics.problems == []

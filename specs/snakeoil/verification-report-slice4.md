@@ -19,8 +19,8 @@ All checks in scope are green in my own runs, protected material changed only by
 | `ruff check src tests` | All checks passed |
 | `mypy src` | no issues in 25 source files |
 | `pytest -q` | 379 passed, 10 deselected |
-| `pytest -q -m large` (real pilot, run alone) | 10 passed, 0 skipped, 52 s; includes SMOKE-TRN-002 (lamp example ACCEPTED) and TC-REF-004 (`third_party/omg-ports/flashlight_structure.pyio` ACCEPTED, port was present so the check did not skip) |
-| `mypy --strict examples/lamp_structure.pyio` | clean (TC-LIB-017 / OC-2) |
+| `pytest -q -m large` (real pilot, run alone) | 10 passed, 0 skipped, 52 s; includes SMOKE-TRN-002 (lamp example ACCEPTED) and TC-REF-004 (`third_party/omg-ports/flashlight_structure.pyoil` ACCEPTED, port was present so the check did not skip) |
+| `mypy --strict examples/lamp_structure.pyoil` | clean (TC-LIB-017 / OC-2) |
 | `trace_check.py` | no gap for slice 4 requirements or checks except WARN no `@pytest.mark.req` marker for REQ-SYN-012..016 (system-level requirements verified through node checks; same as the earlier SYN items). The 39 errors are older system-level TC ids that are in no test-spec table (REQ-BEH, DGN, REP, STR-001..010, ...); not slice 4. |
 | `goal_check.py` | GL4 (G-MVP.CORPUS agreement pending, owner step, known) and GL11 warning; nothing new |
 | `model_sync.py --check` | drift: one line (TC-SWR-018 'Then') differs, see F-5 |
@@ -34,7 +34,7 @@ Test requirements (a): TR-SL3-001/TR-SL3-002 style items extended by the slice 4
 | REQ-LIB-014 PortDef | `vocabulary.py` `PortDef` | TC-LIB-014 | pass |
 | REQ-LIB-015 Conjugate[P] | `vocabulary.py` (`type Conjugate[P] = P`) | TC-LIB-015 | pass |
 | REQ-LIB-016 connect | `vocabulary.py` `connect`, `Interface` | TC-LIB-016 | pass |
-| REQ-LIB-017 type check of the forms | `examples/lamp_structure.pyio` | TC-LIB-017; my own `mypy --strict` | pass |
+| REQ-LIB-017 type check of the forms | `examples/lamp_structure.pyoil` | TC-LIB-017; my own `mypy --strict` | pass |
 | REQ-SYN-012/013 | as LIB-013/014 | via TC-LIB-013/014 | pass |
 | REQ-SRD-014 attribute def | `reader/structure.py` `classify`, `check_attribute_body` | TC-SRD-014 | pass |
 | REQ-SRD-015 port def features | `port_definition` | TC-SRD-015 | pass; duplicate feature names unchecked (F-2) |

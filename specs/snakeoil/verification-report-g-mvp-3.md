@@ -56,11 +56,11 @@ Proposed by: Claude Sonnet 5.5, 2026-12-13.   Approved by: – (a person; not fi
 
 ### Reproducing H-1
 ```
-printf 'from snakeoil import Part\n\n\nclass Box(Part):\n    """Gr\303\274\303\237e"""\n' > m.pyio
+printf 'from snakeoil import Part\n\n\nclass Box(Part):\n    """Gr\303\274\303\237e"""\n' > m.pyoil
 echo GOOD > out.sysml
-LC_ALL=C PYTHONUTF8=0 PYTHONCOERCECLOCALE=0 PYTHONPATH=src .venv/bin/python -m snakeoil translate m.pyio -o out.sysml
+LC_ALL=C PYTHONUTF8=0 PYTHONCOERCECLOCALE=0 PYTHONPATH=src .venv/bin/python -m snakeoil translate m.pyoil -o out.sysml
 echo $?; wc -c out.sysml          # UnicodeEncodeError, 1, 0 bytes
-LC_ALL=en_US.ISO-8859-1 PYTHONUTF8=0 PYTHONPATH=src .venv/bin/python -m snakeoil translate m.pyio -o out.sysml
+LC_ALL=en_US.ISO-8859-1 PYTHONUTF8=0 PYTHONPATH=src .venv/bin/python -m snakeoil translate m.pyoil -o out.sysml
 file out.sysml                    # ISO-8859 text
 ```
 
@@ -169,7 +169,7 @@ CI (none); gitleaks (not installed); the SysML-literate review; the human review
 - Does a SysML reader accept the renamings, the order and D-14?
 - Do users write defaults on port parameters and expect them in SysML?
 - Is a stale output file after a failed run a problem?
-- Editor experience with `.pyio` files.
+- Editor experience with `.pyoil` files.
 
 ## Suggested order
 1. maldun: B-1 record, B-2 review, stage for `tests/unit` (H-2).

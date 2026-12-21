@@ -9,4 +9,4 @@ RESERVED_NAMES: Final[frozenset[str]] = frozenset({"start", "self"})
 
 KINDS: Final = ("error", "warning")
 
-USAGE: Final = "usage: python -m snakeoil translate MODEL.pyio [-o OUT.sysml]"
+USAGE: Final = "usage: python -m snakeoil translate MODEL.pyoil [-o OUT.sysml]"

@@ -30,7 +30,7 @@ CONTEXT = "@usage\nclass Context(Part):\n"
 
 def write(body: str) -> tuple[str, list[Problem]]:
     diagnostics = Diagnostics()
-    model = read_source(HEADER + body, "m.pyio", diagnostics)
+    model = read_source(HEADER + body, "m.pyoil", diagnostics)
     assert diagnostics.problems == []
     text = write_structure(model, diagnostics)
     return text, diagnostics.problems
@@ -186,7 +186,7 @@ def test_tc_swr_080_subsets_in_a_context_is_written_and_checked() -> None:
     diagnostics = Diagnostics()
     read_source(
         HEADER + CONTEXT + '    eng: Lamp = subsets("nothing")\n',
-        "m.pyio",
+        "m.pyoil",
         diagnostics,
     )
     assert [p.kind for p in diagnostics.problems] == ["error"]

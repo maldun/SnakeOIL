@@ -20,7 +20,7 @@ person: the checks (1,203 fast checks, the large checks with the OMG pilot, stri
 the linter) and the independent verification stand in for that, and a person reviews code only
 where a requirement is marked for it.
 
-**Data and standards.** The tool reads `.pyio` files (Python syntax, parsed without executing
+**Data and standards.** The tool reads `.pyoil` files (Python syntax, parsed without executing
 them) and writes SysML v2 text (the OMG SysML v2 textual notation, checked by the OMG pilot
 implementation, release 2026-09.1). The source is archived in the git repository; a deposit with
 a DOI (for example at Zenodo) is planned for the first release.

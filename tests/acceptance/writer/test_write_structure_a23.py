@@ -23,7 +23,7 @@ def test_tc_swr_023_port_definitions_of_nested_ports_and_usage_names() -> None:
 
     # When it is read and written
     diagnostics = Diagnostics()
-    text = write_structure(read_source(source, "m.pyio", diagnostics), diagnostics)
+    text = write_structure(read_source(source, "m.pyoil", diagnostics), diagnostics)
 
     # Then definition, use and usage names are as in the scenario
     assert diagnostics.problems == []

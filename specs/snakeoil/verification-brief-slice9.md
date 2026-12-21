@@ -9,7 +9,7 @@ For a fresh agent that did not see the implementation chat. Load the skills `dev
 ## Scope
 - Requirements: REQ-SYN-038..042, REQ-STR-035..040, REQ-REF-009, REQ-LIB-034, 035, REQ-RDR-016, REQ-WRT-011, REQ-SRD-095..107, REQ-SWR-055..062.
 - Checks: TC-LIB-034, 035, TC-RDR-016, TC-SRD-100..112, TC-SWR-061..068, TC-WRT-011, TC-TRN-009, TC-REF-009, SMOKE-TRN-007, the contract checks of IF-002 v8.
-- Code: `src/snakeoil/vocabulary.py`, `model.py`, `reader/derivations.py` (new), `reader/structure.py`, `writer/derivations.py` (new), `writer/structure.py`; example `examples/corpus_derivation.pyio`.
+- Code: `src/snakeoil/vocabulary.py`, `model.py`, `reader/derivations.py` (new), `reader/structure.py`, `writer/derivations.py` (new), `writer/structure.py`; example `examples/corpus_derivation.pyoil`.
 - Sources: `plan.md` ("Slice 9"), `corpus-design.md` ("Slice 9 design"), `requirements.md` and `nodes/*/requirements.md`, `test-spec.md`, `test-requirements.md` (TR-SL9), `contracts/IF-002-structure-model.md`, `implementation-log.md` (T-44 to T-47), `handover.md`.
 - Not in scope: slices 1 to 8, the goal acceptance.
 

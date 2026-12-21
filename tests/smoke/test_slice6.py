@@ -10,7 +10,7 @@ from snakeoil.refcheck.cli import main as refcheck
 from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[2]
-EXAMPLE = ROOT / "examples" / "snake.pyio"
+EXAMPLE = ROOT / "examples" / "snake.pyoil"
 pytestmark = [
     pytest.mark.large,
     pytest.mark.skipif(

@@ -3450,7 +3450,7 @@ package Spec_snakeoil {
         dependency 'TR-SL4-002:Applies to:TC-REF-004' from 'TR-SL4-002' to 'TC-REF-004';
         dependency 'TR-SL4-002:Requirement:REQ-REF-004' from 'TR-SL4-002' to 'REQ-REF-004';
         requirement def <'TR-SL5-001'> TrSl5001 {
-            doc /* The action look-alike `examples/lamp_actions.pyio` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct. */
+            doc /* The action look-alike `examples/lamp_actions.pyoil` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct. */
             attribute '@Title' = "Action look-alike is a faithful stand-in credibility";
             attribute 'Applies to' = "TC-LIB-021, TC-RDR-012, TC-WRT-007, TC-TRN-005, SMOKE-TRN-003";
             attribute 'Requirement' = "REQ-STR-016";
@@ -3599,7 +3599,7 @@ package Spec_snakeoil {
         dependency 'TR-SL5-006:Applies to:TC-SWR-033' from 'TR-SL5-006' to 'TC-SWR-033';
         dependency 'TR-SL5-006:Requirement:REQ-SRD-029' from 'TR-SL5-006' to 'REQ-SRD-029';
         requirement def <'TR-SL6-001'> TrSl6001 {
-            doc /* The Snake model `examples/snake.pyio` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct. */
+            doc /* The Snake model `examples/snake.pyoil` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct. */
             attribute '@Title' = "Snake model is a faithful stand-in credibility";
             attribute 'Applies to' = "TC-LIB-024, TC-RDR-013, TC-WRT-008, TC-TRN-006, SMOKE-TRN-004, TC-REF-006";
             attribute 'Requirement' = "REQ-REF-006";
@@ -3608,7 +3608,7 @@ package Spec_snakeoil {
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "The Snake model is the acceptance example of G-MVP.SNAKE (OC-1, OC-2); it must stand for the whole state machine vocabulary, so that a pass means all forms work. Its golden text is accepted by the real pilot (PRT-12, release 2026-09.1).";
             attribute 'Credibility aspect' = "stand-in fidelity";
-            attribute 'Verified by' = "review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate";
+            attribute 'Verified by' = "review of the example against `prototype/rounds/01/snake_sketch.pyoil` at the plan gate";
             attribute 'Status' = "Approved";
         }
         dependency 'TR-SL6-001:Applies to:TC-LIB-024' from 'TR-SL6-001' to 'TC-LIB-024';
@@ -3723,7 +3723,7 @@ package Spec_snakeoil {
         dependency 'TR-SL6-005:Applies to:TC-SWR-039' from 'TR-SL6-005' to 'TC-SWR-039';
         dependency 'TR-SL6-005:Requirement:REQ-SRD-047' from 'TR-SL6-005' to 'REQ-SRD-047';
         requirement def <'TR-SL7-001'> TrSl7001 {
-            doc /* The four examples `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` shall hold every structure form of REQ-SYN-023 to REQ-SYN-029 and the same elements as OMG training lessons 02 to 05, with the deviations of `docs/deviations.md` (the named redefinition instead of the anonymous one, D-11) as the only differences, and no other construct. */
+            doc /* The four examples `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil` shall hold every structure form of REQ-SYN-023 to REQ-SYN-029 and the same elements as OMG training lessons 02 to 05, with the deviations of `docs/deviations.md` (the named redefinition instead of the anonymous one, D-11) as the only differences, and no other construct. */
             attribute '@Title' = "Corpus examples are faithful stand-ins credibility";
             attribute 'Applies to' = "TC-LIB-029, TC-RDR-014, TC-WRT-009, TC-TRN-007, SMOKE-TRN-005, TC-REF-007";
             attribute 'Requirement' = "REQ-REF-007";
@@ -3847,7 +3847,7 @@ package Spec_snakeoil {
         dependency 'TR-SL7-005:Applies to:TC-SWR-047' from 'TR-SL7-005' to 'TC-SWR-047';
         dependency 'TR-SL7-005:Requirement:REQ-SRD-059' from 'TR-SL7-005' to 'REQ-SRD-059';
         requirement def <'TR-SL8-001'> TrSl8001 {
-            doc /* The three examples `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio` shall hold every package form of REQ-SYN-030 to REQ-SYN-037 and the same elements as the three files of OMG training lesson 01, with the deviation of `docs/deviations.md` (no keyword on an alias, D-13) as the only difference, and no other construct. */
+            doc /* The three examples `examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil` shall hold every package form of REQ-SYN-030 to REQ-SYN-037 and the same elements as the three files of OMG training lesson 01, with the deviation of `docs/deviations.md` (no keyword on an alias, D-13) as the only difference, and no other construct. */
             attribute '@Title' = "Package examples are faithful stand-ins credibility";
             attribute 'Applies to' = "TC-LIB-033, TC-RDR-015, TC-WRT-010, TC-TRN-008, SMOKE-TRN-006, TC-REF-008";
             attribute 'Requirement' = "REQ-REF-008";
@@ -4060,7 +4060,7 @@ package Spec_snakeoil {
         dependency 'TR-SL8-007:Requirement:REQ-SRD-080' from 'TR-SL8-007' to 'REQ-SRD-080';
         dependency 'TR-SL8-007:Requirement:REQ-SWR-049' from 'TR-SL8-007' to 'REQ-SWR-049';
         requirement def <'TR-SL9-001'> TrSl9001 {
-            doc /* The example `examples/corpus_derivation.pyio` shall hold every form of REQ-SYN-038 to REQ-SYN-042 and the same kinds of elements as the OMG RequirementDerivationExample (requirement definitions, a derivation connection definition with one original and two derived ends, part definitions, a part usage with two nested usages, a context with a reference, three satisfy declarations and a derivation usage), with the deviations of `docs/deviations.md` only. */
+            doc /* The example `examples/corpus_derivation.pyoil` shall hold every form of REQ-SYN-038 to REQ-SYN-042 and the same kinds of elements as the OMG RequirementDerivationExample (requirement definitions, a derivation connection definition with one original and two derived ends, part definitions, a part usage with two nested usages, a context with a reference, three satisfy declarations and a derivation usage), with the deviations of `docs/deviations.md` only. */
             attribute '@Title' = "Derivation example is a faithful stand-in credibility";
             attribute 'Applies to' = "TC-LIB-035, TC-RDR-016, TC-WRT-011, TC-TRN-009, SMOKE-TRN-007, TC-REF-009";
             attribute 'Requirement' = "REQ-REF-009";
@@ -7153,7 +7153,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "translate `examples/lamp_structure.pyio`";
+            attribute 'c5' = "translate `examples/lamp_structure.pyoil`";
             attribute 'c6' = "exit 0 and the text of the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7193,7 +7193,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-LIB-021";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "the action look-alike `examples/lamp_actions.pyio`";
+            attribute 'c5' = "the action look-alike `examples/lamp_actions.pyoil`";
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7223,7 +7223,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-LIB-024";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "the Snake model `examples/snake.pyio`";
+            attribute 'c5' = "the Snake model `examples/snake.pyoil`";
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7273,7 +7273,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "translate `examples/lamp_actions.pyio`";
+            attribute 'c5' = "translate `examples/lamp_actions.pyoil`";
             attribute 'c6' = "exit 0 and the text of the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7283,7 +7283,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "translate `examples/snake.pyio`";
+            attribute 'c5' = "translate `examples/snake.pyoil`";
             attribute 'c6' = "exit 0 and the golden text";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7433,7 +7433,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-LIB-029";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "the four shipped originals `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio`, `corpus_redefinition.pyio`";
+            attribute 'c5' = "the four shipped originals `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil`, `corpus_redefinition.pyoil`";
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7713,7 +7713,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-LIB-033";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "the three shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`";
+            attribute 'c5' = "the three shipped originals `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil`";
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -8213,7 +8213,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-LIB-035";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "the shipped original `examples/corpus_derivation.pyio` copied to a .py file";
+            attribute 'c5' = "the shipped original `examples/corpus_derivation.pyoil` copied to a .py file";
             attribute 'c6' = "strict mypy and ruff report no findings";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -8223,7 +8223,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RDR-016";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "`examples/corpus_derivation.pyio` read as a whole";
+            attribute 'c5' = "`examples/corpus_derivation.pyoil` read as a whole";
             attribute 'c6' = "three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -8433,7 +8433,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-REF-014";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "translate `examples/snake_game.pyio`";
+            attribute 'c5' = "translate `examples/snake_game.pyoil`";
             attribute 'c6' = "exit 0, the declarations of the game, a warning that the prose is not verified";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9213,7 +9213,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SYN-007";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A declarative port is read: lamp.pyio";
+            attribute 'c5' = "A declarative port is read: lamp.pyoil";
             attribute 'c6' = "the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9233,7 +9233,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SYN-010";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A signature port is read: lamp.pyio";
+            attribute 'c5' = "A signature port is read: lamp.pyoil";
             attribute 'c6' = "the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;`";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9243,7 +9243,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-001";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "One package named after the module: lamp.pyio";
+            attribute 'c5' = "One package named after the module: lamp.pyoil";
             attribute 'c6' = "the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9253,7 +9253,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-002";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "The scalar library is imported first: lamp.pyio with and without module docstring";
+            attribute 'c5' = "The scalar library is imported first: lamp.pyoil with and without module docstring";
             attribute 'c6' = "in both the first import inside the package is `private import ScalarValues::*;`; only the package doc comes before it";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9263,7 +9263,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-003";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Scalar types are mapped: lamp.pyio";
+            attribute 'c5' = "Scalar types are mapped: lamp.pyoil";
             attribute 'c6' = "`attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;`";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9273,7 +9273,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-004";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Part classes are part definitions: lamp.pyio";
+            attribute 'c5' = "Part classes are part definitions: lamp.pyoil";
             attribute 'c6' = "`part def Sensor` and `part def Heater`, and no other part definition";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9283,7 +9283,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-005";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A member typed by a part is a part usage: lamp.pyio";
+            attribute 'c5' = "A member typed by a part is a part usage: lamp.pyoil";
             attribute 'c6' = "`part sensor : Sensor;` inside Heater";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9293,7 +9293,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-006";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Scalar and unit members are attributes: lamp.pyio";
+            attribute 'c5' = "Scalar and unit members are attributes: lamp.pyoil";
             attribute 'c6' = "`attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9303,7 +9303,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-007";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Member names in lower camel case, type names unchanged: lamp.pyio";
+            attribute 'c5' = "Member names in lower camel case, type names unchanged: lamp.pyoil";
             attribute 'c6' = "`max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9313,7 +9313,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-008";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A declarative port: lamp.pyio";
+            attribute 'c5' = "A declarative port: lamp.pyoil";
             attribute 'c6' = "`port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9323,7 +9323,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-009";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A signature port: lamp.pyio";
+            attribute 'c5' = "A signature port: lamp.pyoil";
             attribute 'c6' = "`port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`; `port status : HeaterStatusPort;` inside Heater";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9333,7 +9333,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-010";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Unit types are attribute definitions: lamp.pyio";
+            attribute 'c5' = "Unit types are attribute definitions: lamp.pyoil";
             attribute 'c6' = "`attribute def Celsius :> Real;`";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9343,8 +9343,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-DGN-001";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "A problem names file, line and element: `undef.pyio` with `level: Brightness` at line 5";
-            attribute 'c6' = "exit code 1 and a message with `undef.pyio`, line 5 and `Brightness`";
+            attribute 'c5' = "A problem names file, line and element: `undef.pyoil` with `level: Brightness` at line 5";
+            attribute 'c6' = "exit code 1 and a message with `undef.pyoil`, line 5 and `Brightness`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-DGN-002'> TcDgn002 {
@@ -9393,7 +9393,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-REP-001";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Identical output: `examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders";
+            attribute 'c5' = "Identical output: `examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders";
             attribute 'c6' = "the two outputs of each model are equal byte for byte";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9403,7 +9403,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-REP-002";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Translation needs no network: `examples/thermostat.pyio` and a process in which creating a socket raises";
+            attribute 'c5' = "Translation needs no network: `examples/thermostat.pyoil` and a process in which creating a socket raises";
             attribute 'c6' = "exit code 0 and the text equals that of a normal run";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9513,7 +9513,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-007";
             attribute 'c3' = "contract";
             attribute 'c4' = "1";
-            attribute 'c5' = "Behavior model: stand-in and real reader: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio`";
+            attribute 'c5' = "Behavior model: stand-in and real reader: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyoil`";
             attribute 'c6' = "each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order; stand-in and real list are equal";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9563,7 +9563,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-001";
             attribute 'c3' = "integration";
             attribute 'c4' = "1";
-            attribute 'c5' = "N-0 step 3: real vocabulary: `examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2";
+            attribute 'c5' = "N-0 step 3: real vocabulary: `examples/thermostat_structure.pyoil` and `examples/snake.pyoil` as `.py` copies; the rest as in step 2";
             attribute 'c6' = "no finding, and every name the examples import is provided by the real package; the chain ends accepted";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9583,7 +9583,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-002, REQ-SYN-005, REQ-SYN-009";
             attribute 'c3' = "integration";
             attribute 'c4' = "1";
-            attribute 'c5' = "N-0 step 5: real reader: the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed";
+            attribute 'c5' = "N-0 step 5: real reader: the real reader on `examples/thermostat_structure.pyoil` and `examples/thermostat.pyoil`, the writer still replayed";
             attribute 'c6' = "the structure model equals the structure stand-in; the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9613,7 +9613,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-002, REQ-RDR-010";
             attribute 'c3' = "integration";
             attribute 'c4' = "1";
-            attribute 'c5' = "N-2 step 1: real structure reader: `examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct";
+            attribute 'c5' = "N-2 step 1: real structure reader: `examples/thermostat_structure.pyoil`, `examples/snake.pyoil` and a model with a bad construct";
             attribute 'c6' = "unit types and parts equal the stand-in's; the problem is named after the member concerned";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9623,7 +9623,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-006";
             attribute 'c3' = "integration";
             attribute 'c4' = "1";
-            attribute 'c5' = "N-2 step 2: real requirement reader: `examples/thermostat.pyio` read by the real structure and requirement readers";
+            attribute 'c5' = "N-2 step 2: real requirement reader: `examples/thermostat.pyoil` read by the real structure and requirement readers";
             attribute 'c6' = "they equal the requirement stand-in, and every subject is a part the structure reader found";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9633,7 +9633,7 @@ package Spec_snakeoil {
             attribute 'c2' = "IF-007";
             attribute 'c3' = "integration";
             attribute 'c4' = "1";
-            attribute 'c5' = "N-2 step 3: real behavior reader: `examples/snake.pyio` and a machine whose subject is no part";
+            attribute 'c5' = "N-2 step 3: real behavior reader: `examples/snake.pyoil` and a machine whose subject is no part";
             attribute 'c6' = "the machines equal the behavior stand-in; one error names the machine and its line";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -10071,7 +10071,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-008#scenario'> TcLib008Scenario {
             attribute '@Title' = "No findings";
             attribute 'Verifies' = "REQ-LIB-008";
-            attribute 'Given' = "The example model `examples/thermostat_structure.pyio` copied to a .py file.";
+            attribute 'Given' = "The example model `examples/thermostat_structure.pyoil` copied to a .py file.";
             attribute 'When' = "The strict type checker is run on the copy.";
             attribute 'Then' = "It reports no findings.";
             // derived
@@ -10080,7 +10080,7 @@ package Spec_snakeoil {
         verification def <'TC-DIA-001#scenario'> TcDia001Scenario {
             attribute '@Title' = "Six fields readable";
             attribute 'Verifies' = "REQ-DIA-001";
-            attribute 'Given' = "A problem with file m.pyio, line 4, column 5, name Foo, kind error, message undefined type.";
+            attribute 'Given' = "A problem with file m.pyoil, line 4, column 5, name Foo, kind error, message undefined type.";
             attribute 'When' = "The problem is reported to a Diagnostics and read back.";
             attribute 'Then' = "File, line, column, name, kind and message are the given values.";
             // derived
@@ -10100,7 +10100,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-DIA-003";
             attribute 'Given' = "The problem of TC-DIA-001.";
             attribute 'When' = "The problem is formatted.";
-            attribute 'Then' = "The result is `m.pyio:4:5: error: undefined type [Foo]`.";
+            attribute 'Then' = "The result is `m.pyoil:4:5: error: undefined type [Foo]`.";
             // derived
             objective { verify requirement : 'REQ-DIA-003'; }
         }
@@ -10152,7 +10152,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-002#scenario'> TcRdr002Scenario {
             attribute '@Title' = "Parts and unit type read";
             attribute 'Verifies' = "REQ-RDR-002";
-            attribute 'Given' = "The example model `examples/thermostat_structure.pyio`.";
+            attribute 'Given' = "The example model `examples/thermostat_structure.pyoil`.";
             attribute 'When' = "`read_model` is run on it.";
             attribute 'Then' = "The model has the parts TemperatureSensor, Heater and Thermostat in this order and the unit type Celsius; no problem is reported.";
             // derived
@@ -10441,7 +10441,7 @@ package Spec_snakeoil {
             attribute '@Title' = "Same text as the golden file";
             attribute 'Verifies' = "REQ-TRN-001";
             attribute 'Given' = "The example model and an output path.";
-            attribute 'When' = "`translate examples/thermostat_structure.pyio` and `translate ... -o out.sysml` are run.";
+            attribute 'When' = "`translate examples/thermostat_structure.pyoil` and `translate ... -o out.sysml` are run.";
             attribute 'Then' = "Without -o the text on standard output equals the golden file; with -o the file equals the golden file and standard output is empty.";
             // derived
             objective { verify requirement : 'REQ-TRN-001'; }
@@ -10458,9 +10458,9 @@ package Spec_snakeoil {
         verification def <'TC-TRN-003#scenario'> TcTrn003Scenario {
             attribute '@Title' = "Path named, exit 2";
             attribute 'Verifies' = "REQ-TRN-003";
-            attribute 'Given' = "No file nope.pyio.";
-            attribute 'When' = "`translate nope.pyio` is run.";
-            attribute 'Then' = "The path nope.pyio is named and the exit code is 2.";
+            attribute 'Given' = "No file nope.pyoil.";
+            attribute 'When' = "`translate nope.pyoil` is run.";
+            attribute 'Then' = "The path nope.pyoil is named and the exit code is 2.";
             // derived
             objective { verify requirement : 'REQ-TRN-003'; }
         }
@@ -11187,7 +11187,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-017#scenario'> TcLib017Scenario {
             attribute '@Title' = "The lamp example passes strict mypy and the style check";
             attribute 'Verifies' = "REQ-LIB-017";
-            attribute 'Given' = "the example `examples/lamp_structure.pyio` copied to a .py file";
+            attribute 'Given' = "the example `examples/lamp_structure.pyoil` copied to a .py file";
             attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
             attribute 'Then' = "both report no findings";
             // derived
@@ -11223,7 +11223,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-021#scenario'> TcLib021Scenario {
             attribute '@Title' = "The action look-alike passes strict mypy and the style check";
             attribute 'Verifies' = "REQ-LIB-021";
-            attribute 'Given' = "the example `examples/lamp_actions.pyio` copied to a .py file";
+            attribute 'Given' = "the example `examples/lamp_actions.pyoil` copied to a .py file";
             attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
             attribute 'Then' = "both report no findings";
             // derived
@@ -11250,7 +11250,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-024#scenario'> TcLib024Scenario {
             attribute '@Title' = "The Snake model passes strict mypy and the style check";
             attribute 'Verifies' = "REQ-LIB-024";
-            attribute 'Given' = "the example `examples/snake.pyio` (written in T-33) copied to a .py file";
+            attribute 'Given' = "the example `examples/snake.pyoil` (written in T-33) copied to a .py file";
             attribute 'When' = "strict mypy and ruff (the rules of the project) are run on the copy";
             attribute 'Then' = "both report no findings";
             // derived
@@ -11665,7 +11665,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-011#scenario'> TcRdr011Scenario {
             attribute '@Title' = "The lamp example is read as a whole";
             attribute 'Verifies' = "REQ-RDR-011";
-            attribute 'Given' = "the example `examples/lamp_structure.pyio`";
+            attribute 'Given' = "the example `examples/lamp_structure.pyoil`";
             attribute 'When' = "read_model is run on it";
             attribute 'Then' = "two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem";
             // derived
@@ -11674,7 +11674,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-012#scenario'> TcRdr012Scenario {
             attribute '@Title' = "The action look-alike is read as a whole";
             attribute 'Verifies' = "REQ-RDR-012";
-            attribute 'Given' = "the example `examples/lamp_actions.pyio`";
+            attribute 'Given' = "the example `examples/lamp_actions.pyoil`";
             attribute 'When' = "read_model is run on it";
             attribute 'Then' = "one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem";
             // derived
@@ -11683,7 +11683,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-013#scenario'> TcRdr013Scenario {
             attribute '@Title' = "The Snake model is read as a whole";
             attribute 'Verifies' = "REQ-RDR-013";
-            attribute 'Given' = "the example `examples/snake.pyio`";
+            attribute 'Given' = "the example `examples/snake.pyoil`";
             attribute 'When' = "read_model is run on it";
             attribute 'Then' = "one state machine GameFlow at its line with the subject SnakeGame; the states idle (initial), running (entry action reset_score, exit action save_highscore) and over; the transitions begin (idle to running, guard on `keyIn == \"space\"`) and crash (running to over, guard `wallHit or selfHit`); and no problem";
             // derived
@@ -11936,7 +11936,7 @@ package Spec_snakeoil {
         verification def <'TC-TRN-004#scenario'> TcTrn004Scenario {
             attribute '@Title' = "The lamp example is translated";
             attribute 'Verifies' = "REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015";
-            attribute 'Given' = "`examples/lamp_structure.pyio`";
+            attribute 'Given' = "`examples/lamp_structure.pyoil`";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0 and the output is exactly:";
             //| ```
@@ -11985,7 +11985,7 @@ package Spec_snakeoil {
         verification def <'TC-TRN-005#scenario'> TcTrn005Scenario {
             attribute '@Title' = "The action look-alike is translated";
             attribute 'Verifies' = "REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020";
-            attribute 'Given' = "`examples/lamp_actions.pyio`";
+            attribute 'Given' = "`examples/lamp_actions.pyoil`";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0 and the output is exactly:";
             //| ```
@@ -12056,8 +12056,8 @@ package Spec_snakeoil {
         verification def <'TC-TRN-006#scenario'> TcTrn006Scenario {
             attribute '@Title' = "The Snake model is translated";
             attribute 'Verifies' = "REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006";
-            attribute 'Note' = "the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006";
-            attribute 'Given' = "`examples/snake.pyio` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013";
+            attribute 'Note' = "the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyoil` exists, together with the amended TC-BEH-006";
+            attribute 'Given' = "`examples/snake.pyoil` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0 and the output is exactly:";
             //| ```
@@ -12099,7 +12099,7 @@ package Spec_snakeoil {
         verification def <'TC-BEH-001#scenario'> TcBeh001Scenario {
             attribute '@Title' = "A machine and its states are written as a state definition";
             attribute 'Verifies' = "REQ-BEH-001";
-            attribute 'Given' = "`examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)";
+            attribute 'Given' = "`examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over)";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the text has `state def GameFlow {` and, inside it, the states `state idle;`, `state running {` (with a body) and `state over;`, and no other state";
             // derived
@@ -12108,7 +12108,7 @@ package Spec_snakeoil {
         verification def <'TC-BEH-002#scenario'> TcBeh002Scenario {
             attribute '@Title' = "The initial state is the target of the entry transition";
             attribute 'Verifies' = "REQ-BEH-002";
-            attribute 'Given' = "`examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)";
+            attribute 'Given' = "`examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over)";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the line `entry; then idle;` is the first line after the reference in `state def GameFlow`, before `state idle;`, and Running and Over are not the target";
             // derived
@@ -12117,7 +12117,7 @@ package Spec_snakeoil {
         verification def <'TC-BEH-003#scenario'> TcBeh003Scenario {
             attribute '@Title' = "Entry and exit actions";
             attribute 'Verifies' = "REQ-BEH-003";
-            attribute 'Given' = "`examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) where Running has the methods `reset_score` under `@on_entry` and `save_highscore` under `@on_exit`";
+            attribute 'Given' = "`examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over) where Running has the methods `reset_score` under `@on_entry` and `save_highscore` under `@on_exit`";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the state `running` has the lines `entry action resetScore; // ...` and `exit action saveHighscore; // ...`, and the states idle and over have no action";
             // derived
@@ -12126,7 +12126,7 @@ package Spec_snakeoil {
         verification def <'TC-BEH-004#scenario'> TcBeh004Scenario {
             attribute '@Title' = "Transitions";
             attribute 'Verifies' = "REQ-BEH-004";
-            attribute 'Given' = "`examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) with the transitions begin (Idle to Running) and crash (Running to Over)";
+            attribute 'Given' = "`examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over) with the transitions begin (Idle to Running) and crash (Running to Over)";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the text has `transition begin first idle if snakeGame.keyIn == \"space\" then running;` and `transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;`, in this order, after the states";
             // derived
@@ -12171,7 +12171,7 @@ package Spec_snakeoil {
         verification def <'TC-REF-004#scenario'> TcRef004Scenario {
             attribute '@Title' = "The Flashlight structure half is accepted";
             attribute 'Verifies' = "REQ-REF-004";
-            attribute 'Given' = "the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)";
+            attribute 'Given' = "the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyoil` (structure half) and, from slice 5, `flashlight.pyoil` (structure and actions)";
             attribute 'When' = "each is translated and the result is checked by the pilot";
             attribute 'Then' = "the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example";
             // derived
@@ -12216,7 +12216,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-029#scenario'> TcLib029Scenario {
             attribute '@Title' = "Corpus structure examples pass the checks";
             attribute 'Verifies' = "REQ-LIB-029";
-            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` (written in slice 7) copied to .py files";
+            attribute 'Given' = "`examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil` (written in slice 7) copied to .py files";
             attribute 'When' = "strict mypy and ruff are run on each copy";
             attribute 'Then' = "both report no findings for each";
             // derived
@@ -12333,7 +12333,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-014#scenario'> TcRdr014Scenario {
             attribute '@Title' = "The corpus structure examples are read as a whole";
             attribute 'Verifies' = "REQ-RDR-014";
-            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`";
+            attribute 'Given' = "`examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil`";
             attribute 'When' = "read_model is run on each";
             attribute 'Then' = "parts: the attribute definition VehicleStatus with two members, the part Vehicle with mass, status, eng and the reference driver, and no problem; generalization: the abstract Vehicle and the general types of the three derived parts; subsetting: parts as `[*]`, eng and trans subsetting it, wheels as `[4]` subsetting it; redefinition: smallEng and bigEng redefining eng, cyl as `[4..6]` and its two redefinitions with `[4]` and `[6]`";
             // derived
@@ -12415,7 +12415,7 @@ package Spec_snakeoil {
             attribute '@Title' = "The corpus structure examples are translated";
             attribute 'Verifies' = "REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027";
             attribute 'Note' = "the golden texts are `tests/helpers/golden/corpus_parts.sysml`, `corpus_generalization.sysml`, `corpus_subsetting.sysml`, `corpus_redefinition.sysml` and `same_name_redefinition.sysml`; they follow the target forms of PRT-13 to PRT-17 with the writer's order of definitions (attribute definitions first, parts in source order, an empty part ends with `;`) and were accepted by the real pilot on 2026-11-29";
-            attribute 'Given' = "`examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`, and a model whose member `cyl` redefines the member `cyl` of its general type";
+            attribute 'Given' = "`examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil`, and a model whose member `cyl` redefines the member `cyl` of its general type";
             attribute 'When' = "`translate` is run on each";
             attribute 'Then' = "the exit code is 0 and each output equals its golden file";
             // derived
@@ -12478,7 +12478,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-015#scenario'> TcRdr015Scenario {
             attribute '@Title' = "The corpus package examples are read as a whole";
             attribute 'Verifies' = "REQ-RDR-015";
-            attribute 'Given' = "`examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`";
+            attribute 'Given' = "`examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil`";
             attribute 'When' = "read_model is run on each";
             attribute 'Then' = "packages: the public import of ISQ::TorqueValue, the private part Automobile, the aliases Car (of Automobile) and Torque (of ISQ::TorqueValue) and the package documentation; comments: the named comment Comment1, the comment about Automobile and a comment about the alias Car; documentation: the documentation of Automobile and of the alias Car; no problem for any";
             // derived
@@ -12722,7 +12722,7 @@ package Spec_snakeoil {
             attribute '@Title' = "The corpus package examples are translated";
             attribute 'Verifies' = "REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034";
             attribute 'Note' = "the golden texts are `specs/snakeoil/staging/slice8/golden/corpus_packages.sysml`, `corpus_comments.sysml` and `corpus_documentation.sysml` (installed as `tests/helpers/golden/...`); the package carries the docstring of the module as `doc`; each element block follows a blank line; they were accepted by the real pilot on 2026-11-29";
-            attribute 'Given' = "`examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`";
+            attribute 'Given' = "`examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil`";
             attribute 'When' = "`translate` is run on each";
             attribute 'Then' = "the exit code is 0 and each output equals its golden file";
             // derived
@@ -12927,7 +12927,7 @@ package Spec_snakeoil {
         verification def <'TC-LIB-035#scenario'> TcLib035Scenario {
             attribute '@Title' = "Corpus derivation example passes the checks";
             attribute 'Verifies' = "REQ-LIB-035";
-            attribute 'Given' = "the shipped original `examples/corpus_derivation.pyio` copied to a .py file";
+            attribute 'Given' = "the shipped original `examples/corpus_derivation.pyoil` copied to a .py file";
             attribute 'When' = "strict mypy and ruff are run on the copy";
             attribute 'Then' = "both report no findings";
             // derived
@@ -12936,7 +12936,7 @@ package Spec_snakeoil {
         verification def <'TC-RDR-016#scenario'> TcRdr016Scenario {
             attribute '@Title' = "The corpus derivation example is read as a whole";
             attribute 'Verifies' = "REQ-RDR-016";
-            attribute 'Given' = "`examples/corpus_derivation.pyio`";
+            attribute 'Given' = "`examples/corpus_derivation.pyoil`";
             attribute 'When' = "read_model is run on it";
             attribute 'Then' = "the part definitions Vehicle, Brakes and Controller; the requirement definitions StopInTime (documentation \"The vehicle stops within the allowed distance.\"), BrakeForce and BrakeResponse; the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived); the usage vehicle of Vehicle with the usages brakes and controller; the context SafetyCase with the documentation, the reference vehicle, the declarations stop_in_time, brake_force and brake_response with the paths vehicle, vehicle.brakes and vehicle.controller, and one anonymous derivation usage of StopDerivation binding stop to stop_in_time, force to brake_force and response to brake_response; no problem";
             // derived
@@ -13062,7 +13062,7 @@ package Spec_snakeoil {
         verification def <'TC-WRT-011#scenario'> TcWrt011Scenario {
             attribute '@Title' = "The corpus derivation example is written as the golden text";
             attribute 'Verifies' = "REQ-WRT-011";
-            attribute 'Given' = "the structure model of `examples/corpus_derivation.pyio`, built by hand with the classes of IF-002 v8 (the reader is not used)";
+            attribute 'Given' = "the structure model of `examples/corpus_derivation.pyoil`, built by hand with the classes of IF-002 v8 (the reader is not used)";
             attribute 'When' = "it is written";
             attribute 'Then' = "the text equals the golden text of TC-TRN-009 byte for byte";
             // derived
@@ -13144,7 +13144,7 @@ package Spec_snakeoil {
             attribute '@Title' = "The corpus derivation example is translated";
             attribute 'Verifies' = "REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040";
             attribute 'Note' = "the golden text is `specs/snakeoil/staging/slice9/golden/corpus_derivation.sysml` (installed as `tests/helpers/golden/corpus_derivation.sysml`); the package carries the docstring of the module as `doc`; each element block follows a blank line; it was accepted by the real pilot on 2026-12-01";
-            attribute 'Given' = "`examples/corpus_derivation.pyio`";
+            attribute 'Given' = "`examples/corpus_derivation.pyoil`";
             attribute 'When' = "`translate` is run on it";
             attribute 'Then' = "the exit code is 0 and the output equals the golden file";
             // derived
@@ -13235,7 +13235,7 @@ package Spec_snakeoil {
         verification def <'TC-SYN-007#scenario'> TcSyn007Scenario {
             attribute '@Title' = "A declarative port is read";
             attribute 'Verifies' = "REQ-SYN-007";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`";
             // derived
@@ -13254,7 +13254,7 @@ package Spec_snakeoil {
         verification def <'TC-SYN-010#scenario'> TcSyn010Scenario {
             attribute '@Title' = "A signature port is read";
             attribute 'Verifies' = "REQ-SYN-010";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;`";
             // derived
@@ -13263,7 +13263,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-001#scenario'> TcStr001Scenario {
             attribute '@Title' = "One package named after the module";
             attribute 'Verifies' = "REQ-STR-001";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line";
             // derived
@@ -13272,7 +13272,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-002#scenario'> TcStr002Scenario {
             attribute '@Title' = "The scalar library is imported";
             attribute 'Verifies' = "REQ-STR-002";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`); and the same model with a module docstring";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`); and the same model with a module docstring";
             attribute 'When' = "it is translated";
             attribute 'Then' = "in both texts the first import inside the package is `private import ScalarValues::*;`";
             attribute 'And' = "without docstring it is the first line inside the package, with docstring only the package's `doc` comes before it";
@@ -13282,7 +13282,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-003#scenario'> TcStr003Scenario {
             attribute '@Title' = "Scalar types are mapped";
             attribute 'Verifies' = "REQ-STR-003";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;`";
             // derived
@@ -13291,7 +13291,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-004#scenario'> TcStr004Scenario {
             attribute '@Title' = "Part classes are part definitions";
             attribute 'Verifies' = "REQ-STR-004";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`part def Sensor` and `part def Heater`, and no other part definition";
             // derived
@@ -13300,7 +13300,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-005#scenario'> TcStr005Scenario {
             attribute '@Title' = "A member typed by a part is a part usage";
             attribute 'Verifies' = "REQ-STR-005";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`part sensor : Sensor;` inside Heater";
             // derived
@@ -13309,7 +13309,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-006#scenario'> TcStr006Scenario {
             attribute '@Title' = "Scalar and unit members are attributes";
             attribute 'Verifies' = "REQ-STR-006";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater";
             // derived
@@ -13318,7 +13318,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-007#scenario'> TcStr007Scenario {
             attribute '@Title' = "Member names in lower camel case, type names unchanged";
             attribute 'Verifies' = "REQ-STR-007";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`max_value` is written `maxValue` and `power_on` is written `powerOn`";
             attribute 'And' = "Celsius, Sensor and Heater keep their names";
@@ -13328,7 +13328,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-008#scenario'> TcStr008Scenario {
             attribute '@Title' = "A declarative port";
             attribute 'Verifies' = "REQ-STR-008";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`";
             attribute 'And' = "`port powerOn : HeaterPowerOnPort;` inside Heater";
@@ -13338,7 +13338,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-009#scenario'> TcStr009Scenario {
             attribute '@Title' = "A signature port";
             attribute 'Verifies' = "REQ-STR-009";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`";
             attribute 'And' = "`port status : HeaterStatusPort;` inside Heater";
@@ -13348,7 +13348,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-010#scenario'> TcStr010Scenario {
             attribute '@Title' = "Unit types are attribute definitions";
             attribute 'Verifies' = "REQ-STR-010";
-            attribute 'Given' = "the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
+            attribute 'Given' = "the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)";
             attribute 'When' = "it is translated";
             attribute 'Then' = "`attribute def Celsius :> Real;`";
             // derived
@@ -13357,9 +13357,9 @@ package Spec_snakeoil {
         verification def <'TC-DGN-001#scenario'> TcDgn001Scenario {
             attribute '@Title' = "A problem names file, line and element";
             attribute 'Verifies' = "REQ-DGN-001";
-            attribute 'Given' = "`undef.pyio` with `level: Brightness` at line 5";
+            attribute 'Given' = "`undef.pyoil` with `level: Brightness` at line 5";
             attribute 'When' = "it is translated";
-            attribute 'Then' = "exit code 1 and a message with `undef.pyio`, line 5 and `Brightness`";
+            attribute 'Then' = "exit code 1 and a message with `undef.pyoil`, line 5 and `Brightness`";
             // derived
             objective { verify requirement : 'REQ-DGN-001'; }
         }
@@ -13403,7 +13403,7 @@ package Spec_snakeoil {
         verification def <'TC-REP-001#scenario'> TcRep001Scenario {
             attribute '@Title' = "Identical output";
             attribute 'Verifies' = "REQ-REP-001";
-            attribute 'Given' = "`examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders";
+            attribute 'Given' = "`examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders";
             attribute 'When' = "each copy is translated in its own process, with PYTHONHASHSEED 1 and 2";
             attribute 'Then' = "the two outputs of each model are equal byte for byte";
             // derived
@@ -13412,7 +13412,7 @@ package Spec_snakeoil {
         verification def <'TC-REP-002#scenario'> TcRep002Scenario {
             attribute '@Title' = "Translation needs no network";
             attribute 'Verifies' = "REQ-REP-002";
-            attribute 'Given' = "`examples/thermostat.pyio` and a process in which creating a socket raises";
+            attribute 'Given' = "`examples/thermostat.pyoil` and a process in which creating a socket raises";
             attribute 'When' = "it is translated";
             attribute 'Then' = "exit code 0 and the text equals that of a normal run";
             // derived
@@ -13567,7 +13567,7 @@ package Spec_snakeoil {
         verification def <'TC-IFC-007#scenario'> TcIfc007Scenario {
             attribute '@Title' = "Behavior model: stand-in and real reader";
             attribute 'Verifies' = "IF-007";
-            attribute 'Given' = "the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio`";
+            attribute 'Given' = "the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyoil`";
             attribute 'When' = "the same checks run against both";
             attribute 'Then' = "each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order";
             attribute 'And' = "stand-in and real list are equal";
@@ -13614,7 +13614,7 @@ package Spec_snakeoil {
         verification def <'TC-INT-004#scenario'> TcInt004Scenario {
             attribute '@Title' = "N-0 step 3: real vocabulary";
             attribute 'Verifies' = "IF-001";
-            attribute 'Given' = "`examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2";
+            attribute 'Given' = "`examples/thermostat_structure.pyoil` and `examples/snake.pyoil` as `.py` copies; the rest as in step 2";
             attribute 'When' = "strict mypy checks the copies and the chain runs";
             attribute 'Then' = "no finding, and every name the examples import is provided by the real package";
             attribute 'And' = "the chain ends accepted";
@@ -13633,7 +13633,7 @@ package Spec_snakeoil {
         verification def <'TC-INT-006#scenario'> TcInt006Scenario {
             attribute '@Title' = "N-0 step 5: real reader";
             attribute 'Verifies' = "IF-002, REQ-SYN-005, REQ-SYN-009";
-            attribute 'Given' = "the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed";
+            attribute 'Given' = "the real reader on `examples/thermostat_structure.pyoil` and `examples/thermostat.pyoil`, the writer still replayed";
             attribute 'When' = "they are read";
             attribute 'Then' = "the structure model equals the structure stand-in";
             attribute 'And' = "the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error";
@@ -13664,7 +13664,7 @@ package Spec_snakeoil {
         verification def <'TC-INT-009#scenario'> TcInt009Scenario {
             attribute '@Title' = "N-2 step 1: real structure reader";
             attribute 'Verifies' = "IF-002, REQ-RDR-010";
-            attribute 'Given' = "`examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct";
+            attribute 'Given' = "`examples/thermostat_structure.pyoil`, `examples/snake.pyoil` and a model with a bad construct";
             attribute 'When' = "they are read and the state machine list is compared apart";
             attribute 'Then' = "unit types and parts equal the stand-in's";
             attribute 'And' = "the problem is named after the member concerned";
@@ -13674,7 +13674,7 @@ package Spec_snakeoil {
         verification def <'TC-INT-010#scenario'> TcInt010Scenario {
             attribute '@Title' = "N-2 step 2: real requirement reader";
             attribute 'Verifies' = "IF-006";
-            attribute 'Given' = "`examples/thermostat.pyio` read by the real structure and requirement readers";
+            attribute 'Given' = "`examples/thermostat.pyoil` read by the real structure and requirement readers";
             attribute 'When' = "the requirements are compared";
             attribute 'Then' = "they equal the requirement stand-in, and every subject is a part the structure reader found";
             // derived
@@ -13683,7 +13683,7 @@ package Spec_snakeoil {
         verification def <'TC-INT-011#scenario'> TcInt011Scenario {
             attribute '@Title' = "N-2 step 3: real behavior reader";
             attribute 'Verifies' = "IF-007";
-            attribute 'Given' = "`examples/snake.pyio` and a machine whose subject is no part";
+            attribute 'Given' = "`examples/snake.pyoil` and a machine whose subject is no part";
             attribute 'When' = "they are read";
             attribute 'Then' = "the machines equal the behavior stand-in";
             attribute 'And' = "one error names the machine and its line";
@@ -14135,7 +14135,7 @@ package Spec_snakeoil {
         verification def <'TC-REF-015#scenario'> TcRef015Scenario {
             attribute '@Title' = "The Snake game declares the game";
             attribute 'Verifies' = "REQ-REF-014";
-            attribute 'Given' = "`examples/snake_game.pyio`";
+            attribute 'Given' = "`examples/snake_game.pyoil`";
             attribute 'When' = "it is translated";
             attribute 'Then' = "exit 0; board, snake, food, key input, tick, the states, the growth transition and the requirements REQ-SNAKE-001 to 006 are declared; the prose of REQ-SNAKE-001 is warned about";
             // derived
@@ -14144,7 +14144,7 @@ package Spec_snakeoil {
         verification def <'TC-REF-016#scenario'> TcRef016Scenario {
             attribute '@Title' = "The pilot accepts the Snake game";
             attribute 'Verifies' = "REQ-REF-014";
-            attribute 'Given' = "the translation of `examples/snake_game.pyio`";
+            attribute 'Given' = "the translation of `examples/snake_game.pyoil`";
             attribute 'When' = "the pilot checks it";
             attribute 'Then' = "ACCEPTED";
             // derived
@@ -14565,7 +14565,7 @@ package Spec_snakeoil {
         //| **Top-level spec:** specs/snakeoil/top-level-spec.md   **Owner:** Stefan Reiterer   **Date:** 2026-11-16
         //|
         //| ## 1. Big parts and technology
-        //| SnakeOIL is a translator from a Python-like model language (`.pyio` files) to SysML v2 textual notation. Models import a small **language library** (classes, decorators and helper functions such as `Part`, `Port`, `Requirement`, `StateMachine`, `implies`, `always`), so ordinary Python tools see valid Python. The **translator** reads a model file with the standard library's syntax tree (it never executes the model), builds an internal model, and writes SysML v2 text. **Diagnostics** report problems with file, line and name. A separate **reference check** step runs the OMG pilot implementation on the output and on fetched OMG examples. Everything runs in a **development container** (Python 3.12, Java 21, Maven) so the toolchain is reproducible; a plain virtual environment works for the translator alone. Refined view: `architecture.sysml`.
+        //| SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to SysML v2 textual notation. Models import a small **language library** (classes, decorators and helper functions such as `Part`, `Port`, `Requirement`, `StateMachine`, `implies`, `always`), so ordinary Python tools see valid Python. The **translator** reads a model file with the standard library's syntax tree (it never executes the model), builds an internal model, and writes SysML v2 text. **Diagnostics** report problems with file, line and name. A separate **reference check** step runs the OMG pilot implementation on the output and on fetched OMG examples. Everything runs in a **development container** (Python 3.12, Java 21, Maven) so the toolchain is reproducible; a plain virtual environment works for the translator alone. Refined view: `architecture.sysml`.
         //|
         //| | Part (node) | Purpose | Technology | New / existing | Decided in |
         //| |---|---|---|---|---|

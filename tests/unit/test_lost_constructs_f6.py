@@ -22,8 +22,8 @@ REQ = '@requirement(id="R")\nclass Low:\n    subject = Lamp\n    constraint = la
 def _read(body: str) -> list[tuple[str, str]]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     return [(p.kind, p.message) for p in diagnostics.problems]
 
 

@@ -8,12 +8,12 @@ from snakeoil.diagnostics import Diagnostics
 from snakeoil.reader import read_model
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "thermostat_structure.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat_structure.pyoil"
 
 
 def read_text(tmp_path: Path, text: str) -> tuple[object, Diagnostics]:
     """Write a model file into tmp_path and read it."""
-    path = tmp_path / "m.pyio"
+    path = tmp_path / "m.pyoil"
     path.write_text(text)
     diagnostics = Diagnostics()
     return read_model(path, diagnostics), diagnostics

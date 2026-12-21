@@ -30,7 +30,7 @@ BUILDERS = {
 
 
 def example_docs(example: str) -> tuple[list[str], dict[str, list[str]]]:
-    tree = ast.parse(Path("examples", example + ".pyio").read_text())
+    tree = ast.parse(Path("examples", example + ".pyoil").read_text())
     module = (ast.get_docstring(tree) or "").splitlines()
     classes: dict[str, list[str]] = {}
     part_like: set[str] = set()

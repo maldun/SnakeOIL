@@ -35,7 +35,7 @@ def test_a_docstring_is_no_body_statement_and_a_bad_trigger_is_an_error() -> Non
     diagnostics = Diagnostics()
 
     # When it is read
-    model = read_source(SOURCE, "m.pyio", diagnostics)
+    model = read_source(SOURCE, "m.pyoil", diagnostics)
 
     # Then the body holds the two statements without the docstring
     action = model.state_machines[0].states[0].actions[0]

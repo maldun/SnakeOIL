@@ -17,7 +17,7 @@ def test_tc_trn_010_a_model_with_a_class_without_a_base_is_not_translated(
     Example: `class Wheel:` on line 4 gives exit code 1 and no output file.
     """
     # Given a model whose only class has no base
-    model = tmp_path / "wheel.pyio"
+    model = tmp_path / "wheel.pyoil"
     model.write_text(
         "from snakeoil import attribute\n\n\nclass Wheel:\n    radius: attribute[float]\n"
     )

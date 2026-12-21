@@ -51,7 +51,7 @@ install -m 644 "$S"/tests/acceptance/reference/test_omg_ports.py tests/acceptanc
 install -m 644 "$S"/tests/acceptance/writer/test_names.py tests/acceptance/writer/
 
 for n in package comment documentation part_definition generalization subsetting redefinition requirement_derivation; do
-  [ -f "third_party/omg-ports/${n}_example.pyio" ] || echo "note: third_party/omg-ports/${n}_example.pyio is missing; its check will be skipped"
+  [ -f "third_party/omg-ports/${n}_example.pyoil" ] || echo "note: third_party/omg-ports/${n}_example.pyoil is missing; its check will be skipped"
 done
 
 echo "done. Check: git status --short tests specs/snakeoil/test-requirements.md"

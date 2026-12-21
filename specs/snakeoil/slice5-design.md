@@ -76,7 +76,7 @@ class Context(Part):
 - N-2.1 reader: action usage (REQ-SRD-029), nested action, parameters, `flow`, `perform` in a part, `perform` in `connect`; problems: unknown action or parameter, wrong direction, non-parameter end in `flow`, malformed `perform`, binding to something that is not a port feature.
 - N-3.1 writer: action usage with members, parameters, succession flow, perform with binding, perform in an interface body, layout, name collisions across action levels, order of definitions (the action before the parts that perform it is not required in SysML, but fixed for readable output).
 - System: REQ-STR-016 to 019 (translate the actions), REQ-REF-004 (full Flashlight: structure and actions, stage 4 check on the real port).
-- Checks: scenarios for each, a look-alike example in `examples/` (original, a lamp with switch and bulb performing a small action), the Flashlight port in `third_party/omg-ports/flashlight.pyio`.
+- Checks: scenarios for each, a look-alike example in `examples/` (original, a lamp with switch and bulb performing a small action), the Flashlight port in `third_party/omg-ports/flashlight.pyoil`.
 
 ## Tasks (sketch, to be fixed in `plan.md`)
 | Task | Delivers | Demonstrator after the task |

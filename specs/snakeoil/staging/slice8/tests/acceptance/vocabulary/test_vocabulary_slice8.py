@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 EXAMPLES = [
-    ROOT / "examples" / f"corpus_{name}.pyio"
+    ROOT / "examples" / f"corpus_{name}.pyoil"
     for name in ("packages", "comments", "documentation")
 ]
 
@@ -134,7 +134,7 @@ def test_tc_lib_033_the_package_examples_pass_the_checks(
 ) -> None:
     """TC-LIB-033: each package example, copied to a .py file, passes mypy and ruff.
 
-    Example: `examples/corpus_packages.pyio` (OC-2, FR-1).
+    Example: `examples/corpus_packages.pyoil` (OC-2, FR-1).
     """
     # Given the example copied to a .py file
     copy = tmp_path / f"{example.stem}.py"

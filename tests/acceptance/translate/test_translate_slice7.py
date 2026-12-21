@@ -32,10 +32,10 @@ def test_tc_trn_007_the_corpus_examples_are_translated_to_the_golden_text(
 ) -> None:
     """TC-TRN-007: `translate` on each corpus example gives exit 0 and the golden text.
 
-    Example: `examples/corpus_redefinition.pyio`.
+    Example: `examples/corpus_redefinition.pyoil`.
     """
     # Given a corpus example
-    example = ROOT / "examples" / f"corpus_{name}.pyio"
+    example = ROOT / "examples" / f"corpus_{name}.pyoil"
 
     # When translate is run on it
     code, text, err = translate(example)
@@ -55,7 +55,7 @@ def test_tc_trn_007_a_member_may_redefine_the_member_of_the_same_name(
     Example: `part cyl : Cylinder[4] redefines cyl;`.
     """
     # Given a model whose member redefines the member of the same name
-    model = tmp_path / "same_name_redefinition.pyio"
+    model = tmp_path / "same_name_redefinition.pyoil"
     model.write_text(
         "from typing import Literal\n\n"
         "from snakeoil import Many, Part, redefines\n\n\n"

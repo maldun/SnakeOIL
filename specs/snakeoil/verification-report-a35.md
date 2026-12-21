@@ -46,7 +46,7 @@ Every change of a probe from accepted to rejected (18 of 150 probes in sets 1 to
 
 ## Findings
 
-Reproductions: `/tmp/claude-1000/s/271222264139/scratchpad/v35/repro/*.pyio` (also in the text below). Translate with `python -m snakeoil translate m.pyio -o m.sysml`; "pilot" means the pinned pilot 2026-09.1 in `snakeoil-dev`.
+Reproductions: `/tmp/claude-1000/s/271222264139/scratchpad/v35/repro/*.pyoil` (also in the text below). Translate with `python -m snakeoil translate m.pyoil -o m.sysml`; "pilot" means the pinned pilot 2026-09.1 in `snakeoil-dev`.
 
 ### High
 
@@ -62,18 +62,18 @@ start = Lamp()
 class Ctx(Part):
     start = ref(start)
 ```
-Output `ref :>> start;`. Dumped with the pilot: `Redefinition redefinedFeature->Parts::Part::start`, not the usage of the model. 72 of the 90 names do it in `ref` (probe `lf/big/refall.pyio`, 711 candidate names, one context each; the 18 that do not are the 18 that `perform` also accepts, and `that` does here). Same at the baseline; not a regression, not in any requirement.
+Output `ref :>> start;`. Dumped with the pilot: `Redefinition redefinedFeature->Parts::Part::start`, not the usage of the model. 72 of the 90 names do it in `ref` (probe `lf/big/refall.pyoil`, 711 candidate names, one context each; the 18 that do not are the 18 that `perform` also accepts, and `that` does here). Same at the baseline; not a regression, not in any requirement.
 
 **H-2. The class of H-2 of the A-34 report is not closed: exit 0, the pilot rejects.** Each is one file in `repro/` (a one-name probe; more names in `lf/` and `hp7/` to `hp10/`):
 | Case | Repro | Pilot |
 |---|---|---|
-| package definition `ScalarValues` beside any scalar type (named in the A-34 report, not fixed) | `scalar.pyio` | `Couldn't resolve reference to Type 'Integer'` (all 5 definition kinds, probes `hp7/*_ScalarValues`) |
-| package definition `RequirementDerivation`, or `derivation`, `original`, `derive` (lower case), beside a derivation | `derivpkg.pyio` | rejected |
-| an alias named like a library type (`Real = Lamp`, also `Integer`, `Boolean`, `String`, `ISQ`, `ScalarValues`) beside its use | `alias.pyio` | rejected |
-| a definition `ISQ` beside `Torque = isq.TorqueValue` or `public_import(TorqueValue)` | `isqalias.pyio` | `Couldn't resolve reference to Element 'ISQ::TorqueValue'` |
-| `connect(X.p, Y.p, perform=start.f)`: the action usage of an interface named like a library feature | `iface.pyio` | rejected for 71 of the 90 names (`lf/big/ico`, 711 files); the rule `captured` is not applied to `Interface.perform` |
-| a port member named like a library feature, bound in a perform: `perform(a.B, mp=start.m)` | `binding.pyio` | rejected for `done self start subactions that this timeSlices` (probe `portname_*`) |
-| a definition class with a lower case library name used as a type: `class start(Part)` and `x: start`, also as attribute type, port definition, requirement type | `typed.pyio` | rejected for `done self shape start subparts this timeSlices` (more for requirement types) |
+| package definition `ScalarValues` beside any scalar type (named in the A-34 report, not fixed) | `scalar.pyoil` | `Couldn't resolve reference to Type 'Integer'` (all 5 definition kinds, probes `hp7/*_ScalarValues`) |
+| package definition `RequirementDerivation`, or `derivation`, `original`, `derive` (lower case), beside a derivation | `derivpkg.pyoil` | rejected |
+| an alias named like a library type (`Real = Lamp`, also `Integer`, `Boolean`, `String`, `ISQ`, `ScalarValues`) beside its use | `alias.pyoil` | rejected |
+| a definition `ISQ` beside `Torque = isq.TorqueValue` or `public_import(TorqueValue)` | `isqalias.pyoil` | `Couldn't resolve reference to Element 'ISQ::TorqueValue'` |
+| `connect(X.p, Y.p, perform=start.f)`: the action usage of an interface named like a library feature | `iface.pyoil` | rejected for 71 of the 90 names (`lf/big/ico`, 711 files); the rule `captured` is not applied to `Interface.perform` |
+| a port member named like a library feature, bound in a perform: `perform(a.B, mp=start.m)` | `binding.pyoil` | rejected for `done self start subactions that this timeSlices` (probe `portname_*`) |
+| a definition class with a lower case library name used as a type: `class start(Part)` and `x: start`, also as attribute type, port definition, requirement type | `typed.pyoil` | rejected for `done self shape start subparts this timeSlices` (more for requirement types) |
 | the subject of a requirement named like a library feature: `def constraint(self: Th)` | probes `reqparam_*`, `reqsubj_*` | rejected for `result self that this timeSlices` and, as a subject type, `actors constraints result self this timeSlices` |
 The translator writes these without a problem. They are all "a name used where a member the writer does not look at hides it". Whether these are in the scope of A-35 is maldun's decision: REQ-SWR-066 and 067 do not name them, REQ-STR-043 says "a body".
 
@@ -93,7 +93,7 @@ Order independence of the signature (sorted contents) is wanted for members; it 
 result = A()        # action usage; a part Car with q: MP
 perform(result.B, mp=q.m)
 ```
-Baseline: exit 0, the pilot accepts, the dump chains `A::b` and the package usage `result`. HEAD: `error: 'result' is used in part 'Car', where it means the feature 'result' that every part inherits from the library` (`repro/result.pyio`). For `satisfy` all 90 names hide (exact, below); for `perform` only 71 do (`lf/big/pfo`: 640 of 711 names accepted, the 71 rejected are all in the table; the 19 accepted ones resolve to the package usage in the dump). REQ-SWR-067 and the code use one set for both. `result` and `constraints` are plausible usage names; the message tells the user a thing that is not true.
+Baseline: exit 0, the pilot accepts, the dump chains `A::b` and the package usage `result`. HEAD: `error: 'result' is used in part 'Car', where it means the feature 'result' that every part inherits from the library` (`repro/result.pyoil`). For `satisfy` all 90 names hide (exact, below); for `perform` only 71 do (`lf/big/pfo`: 640 of 711 names accepted, the 71 rejected are all in the table; the 19 accepted ones resolve to the package usage in the dump). REQ-SWR-067 and the code use one set for both. `result` and `constraints` are plausible usage names; the message tells the user a thing that is not true.
 
 **M-4. The check of the table is the table.** `test_a_satisfy_path_may_not_start_with_a_feature_of_the_library` is parametrised with `LIBRARY_FEATURES`: removing a name from the set cannot fail it. 84 of 90 "remove one name" mutants survive all 1129 fast checks (the 6 killed are names that other checks use). Together with M-3 and H-1, a name that is wrong in the table or missing from it is found by nothing in the repository; TR-A35-001 (staged) says the check uses names of the table and names the pilot resolves to the package, but the only names of the second group are `parts items ports things lamps`, and none of the 19 of M-3.
 

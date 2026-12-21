@@ -41,7 +41,7 @@ def write(model: StructureModel) -> str:
 
 
 def lamp_actions_model() -> StructureModel:
-    """The structure model of examples/lamp_actions.pyio, written by hand."""
+    """The structure model of examples/lamp_actions.pyoil, written by hand."""
     illuminate = ActionDef(
         "Illuminate",
         46,

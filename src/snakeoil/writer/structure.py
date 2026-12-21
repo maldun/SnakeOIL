@@ -617,9 +617,9 @@ def write_structure(
     """Write the model as SysML v2 text (requirements are written after the parts).
 
     Reserved member names give warnings; names that collide give errors. `file` is the
-    name problems are reported with; without it the module name plus `.pyio`.
+    name problems are reported with; without it the module name plus `.pyoil`.
     """
-    file = file or f"{model.module}.pyio"
+    file = file or f"{model.module}.pyoil"
     _Collisions(model, diagnostics, file).find()
     report_hidden(model, _SPELLING, diagnostics, file)
     placed = placed_definitions(model, fragments, diagnostics, file)

@@ -42,7 +42,7 @@ BODY = (
 
 def write(body: str) -> tuple[str, list[Problem]]:
     diagnostics = Diagnostics()
-    model = read_source(HEADER + body, "m.pyio", diagnostics)
+    model = read_source(HEADER + body, "m.pyoil", diagnostics)
     assert diagnostics.problems == []
     text = write_structure(model, diagnostics)
     return text, diagnostics.problems

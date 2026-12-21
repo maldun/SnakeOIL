@@ -33,7 +33,7 @@ def test_smoke_trn_006_translated_package_examples_are_accepted_by_the_real_pilo
     """
     # Given the example translated into a file
     target = tmp_path / f"corpus_{name}.sysml"
-    source = ROOT / "examples" / f"corpus_{name}.pyio"
+    source = ROOT / "examples" / f"corpus_{name}.pyoil"
     assert (
         translate(
             [str(source), "-o", str(target)], stdout=io.StringIO(), stderr=io.StringIO()

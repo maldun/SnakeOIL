@@ -33,7 +33,7 @@ Process gap (F-6): the protected checks are not committed and not tagged; the ba
 | `goal_check.py` | 1 error (GL4: G-MVP.CORPUS has not agreed; owner step, known), 2 warnings (GL11 size). Branch name `goal/mvp` vs `goal/mvp.snake` in `goal.md` is not flagged by the script but known |
 | `req_prototype_tests.py` (requirements of all nodes, `prototype-tests.yaml`, `prototype-results.yaml`) | 0 errors; PRT-09 and PRT-12 pass; PRT-12 covers REQ-BEH-001..006, REQ-WRT-008, REQ-SWR-030..033, REQ-REF-006; `--fingerprint`: PRT-12 `6174857e297e` stored = current |
 | `refcheck check prt-12-snake-state-ref.sysml` | ACCEPTED |
-| `translate examples/snake.pyio` | exit 0; equals `tests/helpers/golden/snake.sysml`; `refcheck check` on it: ACCEPTED |
+| `translate examples/snake.pyoil` | exit 0; equals `tests/helpers/golden/snake.sysml`; `refcheck check` on it: ACCEPTED |
 | `test_doc_check.py --tests-dir tests` | 6 errors (T1, tests without docstring, in the implementer's unit files), 6 warnings (T4, contract suites; slices 4, 5 and 6 alike) (F-7) |
 | `req_review.py status` | slice 6 scenarios and TR-SL6 approved; 122 items "changed since review" overall (mostly older requirements, mirror text) |
 | Adversarial probes (own models, scratchpad) | about 150 small models, see below |
@@ -42,7 +42,7 @@ Not run: bandit, vulture, semgrep, dependency audit, license bill (no changes to
 
 ## Pilot comparison (check 5)
 
-Translation of `examples/snake.pyio` against `prototype/runs/prt-12-snake-state-ref.sysml`: identical except the package name (`Snake` against `SnakeModel`) and the header comment. Against `prototype/rounds/01/snake_expected.sysml` (round 01 form, A-16 superseded it) the differences are, all by decision:
+Translation of `examples/snake.pyoil` against `prototype/runs/prt-12-snake-state-ref.sysml`: identical except the package name (`Snake` against `SnakeModel`) and the header comment. Against `prototype/rounds/01/snake_expected.sysml` (round 01 form, A-16 superseded it) the differences are, all by decision:
 
 1. `ref snakeGame : SnakeGame;` and guards read `snakeGame.keyIn` instead of invented Boolean attributes (`keySpace`, `wallHit`, `selfHit` in the state definition) (A-16).
 2. `keyIn` is an `attribute : String` of the part (round 01: a port of `KeyPort`); no port definitions (strict mypy rejects a guard on a port, D-10 notes).

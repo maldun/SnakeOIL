@@ -36,7 +36,7 @@ def test_tc_trn_012_a_context_with_parts_is_translated(tmp_path: Path) -> None:
     Example: `part context { part user { ... } }`.
     """
     # Given a model file with a context
-    source = tmp_path / "flash.pyio"
+    source = tmp_path / "flash.pyoil"
     source.write_text(MODEL)
     out, err = io.StringIO(), io.StringIO()
 

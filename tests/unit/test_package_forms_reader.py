@@ -9,7 +9,7 @@ from snakeoil.reader import read_source
 
 def read(source: str) -> tuple[object, Diagnostics]:
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics
+    return read_source(source, "m.pyoil", diagnostics), diagnostics
 
 
 @pytest.mark.req("REQ-SRD-073")

@@ -42,7 +42,7 @@
 - Level: high   Subject: Diagnostics
 - Group: Problem record
 - Text: The Diagnostics shall format a problem as file:line:column: kind: message [name].
-- Rationale: Same shape as compilers and linters, so editors can jump to the place. Example: `m.pyio:4:5: error: undefined type Foo [Foo]`.
+- Rationale: Same shape as compilers and linters, so editors can jump to the place. Example: `m.pyoil:4:5: error: undefined type Foo [Foo]`.
 - Parent: REQ-DGN-001
 - Priority: Must
 - Verification method: Test

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """The translate command: model file in, SysML v2 text out (REQ-TRN-001 to 003).
 
-    python -m snakeoil translate MODEL.pyio [-o OUT.sysml]
+    python -m snakeoil translate MODEL.pyoil [-o OUT.sysml]
 
 Exit code 0: no error. 1: the model has an error, nothing is written.
 2: the translator itself failed (missing or unreadable file, bad call).

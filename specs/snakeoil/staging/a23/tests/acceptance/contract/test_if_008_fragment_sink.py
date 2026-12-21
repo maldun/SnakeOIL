@@ -24,7 +24,7 @@ def provide(provider: str) -> list[list[str]]:
         return [stand_in.behavior_block(), stand_in.requirement_block()]
     behavior = [state_machine_block(m) for m in snake_model().state_machines]
     return behavior + requirement_blocks(
-        snake_requirements(), Diagnostics(), "snake.pyio"
+        snake_requirements(), Diagnostics(), "snake.pyoil"
     )
 
 

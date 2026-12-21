@@ -21,8 +21,8 @@ HEADER = (
 
 def problems(source: str):
     diagnostics = Diagnostics()
-    structure = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", structure, diagnostics)
+    structure = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", structure, diagnostics)
     return diagnostics.problems
 
 
@@ -80,7 +80,7 @@ def test_f5_unsupported_statement_in_a_part_is_named_by_its_source() -> None:
     diagnostics = Diagnostics()
 
     # When it is read
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then the problem is named by the statement
     (problem,) = diagnostics.problems
@@ -89,12 +89,12 @@ def test_f5_unsupported_statement_in_a_part_is_named_by_its_source() -> None:
 
 @pytest.mark.req("REQ-WRT-005")
 def test_f5_writer_warning_carries_the_file_name_given(tmp_path: Path) -> None:
-    """F-5: the prose warning names the file as given to translate, not `<module>.pyio`.
+    """F-5: the prose warning names the file as given to translate, not `<module>.pyoil`.
 
-    Example: `sub/m.pyio` is named with its folder.
+    Example: `sub/m.pyoil` is named with its folder.
     """
     # Given a model in a sub folder with a requirement that has prose
-    model = tmp_path / "sub" / "m.pyio"
+    model = tmp_path / "sub" / "m.pyoil"
     model.parent.mkdir()
     model.write_text(
         HEADER
@@ -142,7 +142,7 @@ def test_amendments_f2_blank_docstring_is_no_prose(tmp_path: Path) -> None:
     Example: a docstring of three blank lines.
     """
     # Given a requirement whose docstring has only blank lines
-    model = tmp_path / "m.pyio"
+    model = tmp_path / "m.pyoil"
     model.write_text(
         HEADER
         + '@requirement(id="R1")\nclass C:\n    """\n\n    \n    """\n\n    subject = T\n'

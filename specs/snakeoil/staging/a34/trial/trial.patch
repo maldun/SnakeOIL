@@ -119,7 +119,7 @@ index a56bb04..069619f 100644
  ) -> list[list[str]]:
 @@ -628,6 +587,7 @@ def write_structure(
      """
-     file = file or f"{model.module}.pyio"
+     file = file or f"{model.module}.pyoil"
      _Collisions(model, diagnostics, file).find()
 +    report_hidden(model, _SPELLING, diagnostics, file)
      placed = placed_definitions(model, diagnostics, file)

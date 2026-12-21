@@ -13,15 +13,15 @@ import sys
 from pathlib import Path
 
 PAIRS = {
-    "thermostat_structure": "thermostat_structure.pyio",
-    "thermostat": "thermostat.pyio",
-    "lamp_structure": "lamp_structure.pyio",
-    "lamp_actions": "lamp_actions.pyio",
-    "snake": "snake.pyio",
-    "corpus_parts": "corpus_parts.pyio",
-    "corpus_generalization": "corpus_generalization.pyio",
-    "corpus_subsetting": "corpus_subsetting.pyio",
-    "corpus_redefinition": "corpus_redefinition.pyio",
+    "thermostat_structure": "thermostat_structure.pyoil",
+    "thermostat": "thermostat.pyoil",
+    "lamp_structure": "lamp_structure.pyoil",
+    "lamp_actions": "lamp_actions.pyoil",
+    "snake": "snake.pyoil",
+    "corpus_parts": "corpus_parts.pyoil",
+    "corpus_generalization": "corpus_generalization.pyoil",
+    "corpus_subsetting": "corpus_subsetting.pyoil",
+    "corpus_redefinition": "corpus_redefinition.pyoil",
 }
 KINDS = {"Part", "Attribute", "PortDef"}
 

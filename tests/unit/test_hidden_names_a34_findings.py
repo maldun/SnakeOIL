@@ -26,7 +26,7 @@ HEADER = (
 def errors_of(source: str) -> list[Problem]:
     """The errors of writing a model; the model itself must read without a problem."""
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
     assert diagnostics.problems == []
     write_structure(model, diagnostics)
     return [p for p in diagnostics.problems if p.kind == "error"]

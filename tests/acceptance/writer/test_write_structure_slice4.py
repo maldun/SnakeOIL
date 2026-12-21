@@ -39,7 +39,7 @@ def lines_of(text: str) -> list[str]:
 
 
 def lamp_model() -> StructureModel:
-    """The structure model of examples/lamp_structure.pyio, written by hand."""
+    """The structure model of examples/lamp_structure.pyoil, written by hand."""
     ends = (("Person", "request_port"), ("Lamp", "request_port"))
     room = PartDef(
         "Room",

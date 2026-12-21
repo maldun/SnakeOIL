@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-SNAKE = ROOT / "examples" / "snake.pyio"
+SNAKE = ROOT / "examples" / "snake.pyoil"
 
 
 def run_tool(*argv: str) -> subprocess.CompletedProcess[str]:

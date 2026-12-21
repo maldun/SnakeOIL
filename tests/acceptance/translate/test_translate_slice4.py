@@ -8,7 +8,7 @@ import pytest
 from snakeoil.translate import main
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "lamp_structure.pyio"
+EXAMPLE = ROOT / "examples" / "lamp_structure.pyoil"
 GOLDEN = ROOT / "tests" / "helpers" / "golden" / "lamp_structure.sysml"
 
 

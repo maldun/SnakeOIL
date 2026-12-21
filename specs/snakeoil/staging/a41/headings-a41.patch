@@ -43,10 +43,10 @@
 -## Amendment A-33 (proposed 2026-12-15): a Snake example that describes the whole game
 +## Amendment A-33 (approved 2026-12-20, drafted 2026-12-15): a Snake example that describes the whole game
  - Source: maldun in chat (no growth; an agent could not build the game). Text: `amendment-a33-snake-game.md`.
- - Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyio`; `snake.pyio` unchanged.
+ - Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyoil`; `snake.pyoil` unchanged.
  - Staged in `staging/a33/` with the tried model in `trial/`. The trial translates, is accepted by the pilot, and passes strict mypy and ruff.
 @@ -640,7 +640,7 @@
- - New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyio` stay and are listed in the goal.
+ - New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyoil` stay and are listed in the goal.
  - `goal_check` GL1: G-MVP is still open beside it.
  
 -## Amendment A-34 (proposed 2026-12-16): findings H-1 to H-3 of `verification-report-a30-a32.md`

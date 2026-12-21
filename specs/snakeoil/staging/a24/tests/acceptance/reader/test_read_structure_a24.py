@@ -38,8 +38,8 @@ KINDS = {
 def read(body: str) -> tuple[list[Problem], str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     return diagnostics.problems, source
 
 

@@ -1,4 +1,4 @@
-"""Stand-in of IF-007: the state machines of examples/snake.pyio (lines counted by hand).
+"""Stand-in of IF-007: the state machines of examples/snake.pyoil (lines counted by hand).
 
 Does: gives the writer checks the Snake machine and the structure it belongs to.
 Does not: parse state machine classes, report problems, know any other model.

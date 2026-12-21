@@ -34,7 +34,7 @@ HEADER = (
 
 def read(body: str, header: str = HEADER) -> tuple[StructureModel, list[Problem]]:
     diagnostics = Diagnostics()
-    model = read_source(header + body, "m.pyio", diagnostics)
+    model = read_source(header + body, "m.pyoil", diagnostics)
     return model, diagnostics.problems
 
 

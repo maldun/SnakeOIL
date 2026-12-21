@@ -13,7 +13,7 @@
 | Installed slice 8 tests against `staging/slice8/tests/` (`cmp`) | six files byte-identical (contract, vocabulary, reader, writer, translate, smoke) |
 | Goldens `corpus_packages`, `corpus_comments`, `corpus_documentation` against `staging/slice8/golden/` | identical |
 | A-18: nine goldens against `staging/slice8/amend/golden/` (and `golden2/` for the two lamp goldens, A-19) | all nine identical to the staged version |
-| A-18: each golden against its version at `ab1d5fe^` | only lines added, all `doc` blocks, each repeating the docstring of its example (translating `examples/*.pyio` gives the goldens byte for byte, 12 of 12). One consequence beyond pure additions: `attribute def Request;` becomes a block when it has documentation (`lamp_structure`, `lamp_actions`, A-19), as A-19 states |
+| A-18: each golden against its version at `ab1d5fe^` | only lines added, all `doc` blocks, each repeating the docstring of its example (translating `examples/*.pyoil` gives the goldens byte for byte, 12 of 12). One consequence beyond pure additions: `attribute def Request;` becomes a block when it has documentation (`lamp_structure`, `lamp_actions`, A-19), as A-19 states |
 | A-19: `plan-baseline-slice8..HEAD` in `tests/` | four files: `lamp_structure.sysml`, `lamp_actions.sysml` (documentation block of the two attribute definitions), `test_translate_requirements.py` (6 lines: counts only the "Prose hint" documentation lines), `test_write_structure_slice8.py` (TC-SWR-050, TC-SWR-056). Plus the free test `tests/unit/test_package_forms_reader.py` (new) |
 | Tests of slices 1 to 7 changed since `plan-baseline-slice7` | only the A-18 changes: field lists in `test_if_002_slice4.py` and `test_if_002_slice7.py`, the hand-made models of the writer tests of slices 4 to 7, the two mocks (`if_002_structure_model.py`, `thermostat_model.py`), the nine goldens, and (A-19) `test_translate_requirements.py` |
 | `contracts/IF-002-structure-model.md` | says v6; field order of `StructureModel`, `PartDef`, `AttributeType`, `PortDefinition`, `ImportDecl`, `AliasDecl`, `CommentDecl` equals the dataclasses in `model.py` (checked with `dataclasses.fields`), defaults as stated |
@@ -33,9 +33,9 @@
 | `pytest -q -m large` (real pilot) | 20 passed (125 s) |
 | `ruff check src tests` | 2 findings, both in slice 8 tests as the implementer said: RUF015 at `test_read_structure_slice8.py:404`, I001 in `test_write_structure_slice8.py` (protected files, not fixed); `src` clean |
 | `mypy --strict src` | no issues, 34 files |
-| `translate examples/*.pyio` (all 12) | exit 0 each, equal to the golden of the same name |
+| `translate examples/*.pyoil` (all 12) | exit 0 each, equal to the golden of the same name |
 | `refcheck check` on the 12 translations and on all 13 files in `tests/helpers/golden/` | **all ACCEPTED** (including the nine amended goldens, so no `doc` block is in a place the pilot rejects, and the three new examples) |
-| strict mypy on `examples/*.pyio` copied to `.py` (`MYPYPATH=src`) | no issues in 12 files |
+| strict mypy on `examples/*.pyoil` copied to `.py` (`MYPYPATH=src`) | no issues in 12 files |
 | ruff on the examples (isolated, `E,F,I,PLR0402,RUF`) | only E501 (long docstring lines, not in the project's rule set) and one I001; PLR0402 not triggered (the examples use `from snakeoil.lib import isq`) |
 | `from snakeoil.lib.scalar_values import Integer, Real, Boolean, String` with `attribute[Integer] = 3` etc. | strict mypy clean (`type Integer = int` works as an attribute type), translates, **pilot ACCEPTED**. The writer adds `private import ScalarValues::Integer;` next to `private import ScalarValues::*;` (redundant, accepted) |
 | `ISQ::TorqueValue` | accepted by the pilot (corpus_packages, corpus_comments) |

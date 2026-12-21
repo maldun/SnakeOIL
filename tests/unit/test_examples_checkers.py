@@ -1,6 +1,6 @@
 """Every shipped example passes the style and type check (OC-2; verification of G-MVP, F-8).
 
-`ruff check examples` finds no `.pyio` file, so each one is checked as a `.py` copy.
+`ruff check examples` finds no `.pyoil` file, so each one is checked as a `.py` copy.
 """
 
 import subprocess
@@ -10,14 +10,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-EXAMPLES = sorted((ROOT / "examples").glob("*.pyio"))
+EXAMPLES = sorted((ROOT / "examples").glob("*.pyoil"))
 
 
 @pytest.mark.parametrize("example", EXAMPLES, ids=lambda path: path.stem)
 def test_example_has_no_style_or_type_finding(example: Path, tmp_path: Path) -> None:
     """OC-2: ruff and strict mypy report nothing for a shipped example.
 
-    Example: `thermostat.pyio` has no unused `noqa`.
+    Example: `thermostat.pyoil` has no unused `noqa`.
     """
     # Given a copy of the example as a Python file
     copy = tmp_path / f"{example.stem}.py"

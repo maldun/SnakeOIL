@@ -1,4 +1,4 @@
-// Expected SysML v2 output for thermostat.pyio. ACCEPTED by the OMG pilot implementation 2026-09.1 (round 03 spike).
+// Expected SysML v2 output for thermostat.pyoil. ACCEPTED by the OMG pilot implementation 2026-09.1 (round 03 spike).
 package ThermostatModel {
     private import ScalarValues::*;
 

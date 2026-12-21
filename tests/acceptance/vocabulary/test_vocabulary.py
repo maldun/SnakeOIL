@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 VOCABULARY = ROOT / "src" / "snakeoil" / "vocabulary.py"
-EXAMPLE = ROOT / "examples" / "thermostat_structure.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat_structure.pyoil"
 
 
 @pytest.mark.req("REQ-LIB-001")

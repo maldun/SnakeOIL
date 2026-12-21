@@ -21,11 +21,11 @@ Every protected check is green in my own runs (423 fast tests, 12 large checks a
 | `ruff check src tests examples` | All checks passed |
 | `mypy src` (strict via pyproject) | no issues in 27 source files |
 | `pytest -q` | 423 passed, 12 deselected |
-| `pytest -q -m large` (real pilot 2026-09.1 via podman, run alone) | 12 passed, 0 skipped, 66 s; includes SMOKE-TRN-003 and both TC-REF-004 tests (structure port and full `flashlight.pyio`, both present) |
-| `mypy --strict` on `examples/lamp_actions.pyio` and on the full port (as `.py`) | clean |
+| `pytest -q -m large` (real pilot 2026-09.1 via podman, run alone) | 12 passed, 0 skipped, 66 s; includes SMOKE-TRN-003 and both TC-REF-004 tests (structure port and full `flashlight.pyoil`, both present) |
+| `mypy --strict` on `examples/lamp_actions.pyoil` and on the full port (as `.py`) | clean |
 | `ruff check` on both as `.py` | clean; with `--ignore-noqa` exactly 4 findings each, all F821, one per `# noqa: F821` (D-8). No other rule is silenced. The reader uses `ast`, so comments do not matter (probes with comments and docstrings in action classes read the same) |
-| `snakeoil.refcheck check` on `translate examples/lamp_actions.pyio` | ACCEPTED, text identical to `tests/helpers/golden/lamp_actions.sysml` |
-| `translate third_party/omg-ports/flashlight.pyio` then `refcheck check` | ACCEPTED; text identical to `prototype/runs/prt-09-flashlight-def-usage.sysml` (which is also ACCEPTED on its own) |
+| `snakeoil.refcheck check` on `translate examples/lamp_actions.pyoil` | ACCEPTED, text identical to `tests/helpers/golden/lamp_actions.sysml` |
+| `translate third_party/omg-ports/flashlight.pyoil` then `refcheck check` | ACCEPTED; text identical to `prototype/runs/prt-09-flashlight-def-usage.sysml` (which is also ACCEPTED on its own) |
 | `trace_check.py --spec-dir specs/snakeoil --tests-dir tests --src-dir src` | 59 errors; slice 5 ones: TC-LIB-018, TC-SRD-030..041, TC-SWR-024..029 have no test requirement (F-6), REQ-SRD-041 has no `satisfy` link, WARN no `@pytest.mark.req` for REQ-SYN-017..022 (system level, as before). Known older gaps (BEH, DGN, REF-003/005/006, REP, STR-001..010, SYN) unchanged |
 | `goal_check.py` | GL4 (CORPUS agreement, owner step, known) and GL11 warning; nothing new |
 | `model_sync.py --check` | stale mirror: `specification.sysml` lacks TR-SL5-001/002/003 in the test-requirement groups (F-6) |
@@ -75,7 +75,7 @@ Test requirements (a): TR-SL5-001 (stand-in fidelity: look-alike against the OMG
 - D-1..D-9: the port's translation differs from the original `Flashlight Example.sysml` in these places: package name (D-4), `part def Context` instead of `part context` (D-1), camel case from snake case (D-2), action as `action def IlluminateRegion` plus `action illuminateRegion : IlluminateRegion;` (D-7), actions written before the parts and ports before performs (D-9), the four `succession flow` lines written after the nested actions instead of interleaved with them and the interface at the end of the part instead of between parts (covered only loosely by D-9: it speaks of ports and action classes before parts, not of the interface or flow position; Info), `private import ScalarValues::*;` added (every translation, REQ-SWR-002, not an action deviation), `out light: Light` spacing. Nothing else differs. D-8 (noqa) does not show in the SysML text.
 
 ## 5. Adversarial probes (own models, `translate`, then the real pilot)
-About 60 models in the scratchpad (`p/a*.pyio` ... `p/f*.pyio`), each run through `snakeoil translate` and, when exit 0, `snakeoil.refcheck check`.
+About 60 models in the scratchpad (`p/a*.pyoil` ... `p/f*.pyoil`), each run through `snakeoil translate` and, when exit 0, `snakeoil.refcheck check`.
 | Probe | Result |
 |---|---|
 | usage name with a capital first letter (`Region = Act()`, `ACT = Act()`) and a perform on it | exit 0; pilot REJECTED: `Couldn't resolve reference to Feature 'Region'` (F-1) |

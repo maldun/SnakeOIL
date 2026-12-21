@@ -40,7 +40,7 @@ Every change of a probe from accepted to rejected (26 of 76 probes, set 1) match
 
 ## Findings
 
-Model sources below start with the header of `tests/acceptance/writer/test_write_structure_a34.py` (`Stop`, `Go`, `Split`, `Lamp`, `Box`, `lamp`, `box`). Translate with `python -m snakeoil translate m.pyio`.
+Model sources below start with the header of `tests/acceptance/writer/test_write_structure_a34.py` (`Stop`, `Go`, `Split`, `Lamp`, `Box`, `lamp`, `box`). Translate with `python -m snakeoil translate m.pyoil`.
 
 ### High
 
@@ -104,7 +104,7 @@ Killed: the paragraph rules and the trailing space (4 mutants), the directed par
 | L-4 | `req_lint`: REQ-REF-012 has 41 words and REQ-STR-043 39 (limit 35); REQ-SWR-066 passes. |
 | L-5 | `test-spec.md`: the heading "TC-SWR-081 – Satisfy and derivation members hide nothing" says the opposite of its Then ("one error each"). |
 | L-6 | TC-SWR-083's "nested" case already passes at the baseline: it does not show the change. |
-| L-7 | The claim "all 13 examples" is now 14 (`snake_game.pyio`, A-33); all 14 translate with identical output. |
+| L-7 | The claim "all 13 examples" is now 14 (`snake_game.pyoil`, A-33); all 14 translate with identical output. |
 
 ## The questions of the brief
 | Question | Answer |

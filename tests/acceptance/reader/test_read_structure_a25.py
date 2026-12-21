@@ -35,8 +35,8 @@ LOW = (
 def read(body: str) -> tuple[StructureModel, list[Problem]]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     return model, diagnostics.problems
 
 

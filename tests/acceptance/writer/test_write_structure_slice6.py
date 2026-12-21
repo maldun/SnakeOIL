@@ -66,7 +66,7 @@ def three_states() -> list[StateDef]:
 
 
 def snake_model() -> StructureModel:
-    """The structure model of examples/snake.pyio, written by hand."""
+    """The structure model of examples/snake.pyoil, written by hand."""
     running = StateDef(
         "Running",
         False,

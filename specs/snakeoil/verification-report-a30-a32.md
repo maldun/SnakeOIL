@@ -17,7 +17,7 @@ Proposed by: Claude Sonnet 5.5, 2026-12-16.
 ## Findings
 
 Model sources below start with `from snakeoil import ...`. `Stop` is `class Stop(Requirement): ...`, `Lamp` is `class Lamp(Part): ...`.
-Translate with `python -m snakeoil translate m.pyio`.
+Translate with `python -m snakeoil translate m.pyoil`.
 
 ### High
 

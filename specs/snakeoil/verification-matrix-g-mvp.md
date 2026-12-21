@@ -461,7 +461,7 @@ All have source: product-specific (no catalog adoption). `Applies to without a c
 | TR-SL5-004 | unit | reference accuracy | known answer | 18 | 0 | 0 | Draft |
 | TR-SL5-005 | unit | reference accuracy | known answer | 10 | 0 | 0 | Draft |
 | TR-SL5-006 | setup | measurement conditions | inspection | 28 | 0 | 0 | Draft |
-| TR-SL6-001 | setup | stand-in fidelity | review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate | 6 | 1 | 0 | Draft |
+| TR-SL6-001 | setup | stand-in fidelity | review of the example against `prototype/rounds/01/snake_sketch.pyoil` at the plan gate | 6 | 1 | 0 | Draft |
 | TR-SL6-002 | unit | reference accuracy | known answer | 13 | 0 | 0 | Draft |
 | TR-SL6-003 | unit | reference accuracy | known answer | 13 | 0 | 0 | Draft |
 | TR-SL6-004 | setup | measurement conditions | inspection | 2 | 0 | 0 | Draft |

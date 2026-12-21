@@ -48,7 +48,7 @@ def test_the_translation_keeps_the_order_of_the_model_file() -> None:
     diagnostics = Diagnostics()
 
     # When it is read and written
-    text = write_structure(read_source(SOURCE, "m.pyio", diagnostics), diagnostics)
+    text = write_structure(read_source(SOURCE, "m.pyoil", diagnostics), diagnostics)
 
     # Then no problem is reported and the elements stand in the order of the file
     assert diagnostics.problems == []

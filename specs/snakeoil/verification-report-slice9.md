@@ -29,11 +29,11 @@
 | `ruff check src tests` | all checks passed (slice 8 had two findings in tests; they are gone) |
 | `mypy --strict src` | no issues, 36 files |
 | `ruff --select C901 src` | passed (complexity 10) |
-| `translate examples/corpus_derivation.pyio` | exit 0; output equals the golden byte for byte |
+| `translate examples/corpus_derivation.pyoil` | exit 0; output equals the golden byte for byte |
 | `refcheck check` on the translation, on all 14 files in `tests/helpers/golden/`, on `prototype/runs/prt-18-derivation.sysml` and `prt-19-derivation-named.sysml` | **all ACCEPTED** |
-| strict mypy on all 13 `examples/*.pyio` copied to `.py` (`MYPYPATH=src`) | no issues in 13 files (so `Part.__init__(**usages)` and the new names cause no regression in the older examples) |
+| strict mypy on all 13 `examples/*.pyoil` copied to `.py` (`MYPYPATH=src`) | no issues in 13 files (so `Part.__init__(**usages)` and the new names cause no regression in the older examples) |
 | ruff (isolated, `E,F,I,PLR0402,RUF`, E501 ignored) on the derivation example | passed |
-| Mixed model: `thermostat.pyio` (with `@requirement` classes) plus plain `Requirement` classes, a derivation and a context | translates (exit 0, the two prose warnings of the old requirements), pilot ACCEPTED, strict mypy clean: both requirement readers coexist |
+| Mixed model: `thermostat.pyoil` (with `@requirement` classes) plus plain `Requirement` classes, a derivation and a context | translates (exit 0, the two prose warnings of the old requirements), pilot ACCEPTED, strict mypy clean: both requirement readers coexist |
 | Adversarial probes: 4 batches, 148 models (61, 25, 60 and 2 in `p1.py` to `p4.py`) | every model that translates with exit 0 (batches 1, 3, 4) was run through the real pilot: **all ACCEPTED, none REJECTED**; strict mypy on each: 17 of 54 accepted models differ (the cases of F-2 to F-5, plus models that use an unknown name on purpose) |
 | `trace_check.py` | 30 errors, all older (same count as slice 8); **none for a slice 9 id**; warnings: REQ-SYN-038..042 "no marker" (top-level items, as REQ-SYN-023..037 before); every child requirement carries a marker. All 28 checks (TC-LIB-034, 035, TC-RDR-016, TC-SRD-100..112, TC-SWR-061..068, TC-WRT-011, TC-TRN-009, SMOKE-TRN-007; TC-REF-009 is automated by SMOKE-TRN-007 as its scenario says) are found in tests or in the test spec |
 | `goal_check.py` | 113 errors (GL4 once, GL5 112 times); the same 113 appear on the tree before the slice-9 install, so the implementation added none; 40 of the GL5 lines name slice 9 requirements (in both goal scopes and not frozen, the same family as F-8 of slice 8) |

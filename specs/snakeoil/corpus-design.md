@@ -102,7 +102,7 @@ The pilot accepts all five SysML shapes needed: `public import ISQ::TorqueValue;
 ## Next steps
 1. maldun decides points 1 to 4 (a questionnaire) and agrees to the goal (GL4).
 2. Prototype tests PRT-13 to PRT-18: the six SysML targets run through the pilot (they are the OMG files themselves; the point is the shape our writer produces), forms spiked in a scratch directory.
-3. Requirements (N-1 vocabulary, N-2.1 reader, N-3.1 writer, REQ-STR / REQ-SYN items with parent FR-10), scenarios, test requirements, review in small batches, `plan.md` sections "Slice 7" to "Slice 9", the Python examples `examples/corpus_*.pyio` (original, the OMG ports stay in `third_party/omg-ports/`), `goal_check.py`.
+3. Requirements (N-1 vocabulary, N-2.1 reader, N-3.1 writer, REQ-STR / REQ-SYN items with parent FR-10), scenarios, test requirements, review in small batches, `plan.md` sections "Slice 7" to "Slice 9", the Python examples `examples/corpus_*.pyoil` (original, the OMG ports stay in `third_party/omg-ports/`), `goal_check.py`.
 
 ## Slice 8 design (2026-11-29, decisions of maldun and a spike)
 Decisions of maldun, 2026-11-29: (1) **two slices**: slice 8 = training 01 (packages), slice 9 = RequirementDerivationExample; (2) **comments**: a docstring is the `doc` of its package or definition; `comment("text")` and `comment("text", about=X)` are module-level calls, never evaluated, `#` notes stay out of the model; (3) **visibility**: marker `@private` / `@public` on a class, imports private by default, `public_import(Name)` after a from-import makes one public, the default is not written; (4) **alias**: an assignment `Car = Automobile`, `Torque = isq.TorqueValue`; a body comes from `comment`/`doc` calls naming the alias.
@@ -116,7 +116,7 @@ Open points the requirements must settle: the module table (`isq` gives `ISQ`, `
 |---|---|
 | T-39 | vocabulary: `private`, `public`, `comment`, `public_import`, the `snakeoil.lib` stubs (`isq`, `scalar_values`); spike result above is the proof for the type check |
 | T-40 | reader: imports and the mapping table, docstrings, aliases, comments, visibility marks; model v6 fields |
-| T-41 | writer: imports, doc, alias with body, comments, visibility; three examples `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` pass the pilot |
+| T-41 | writer: imports, doc, alias with body, comments, visibility; three examples `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil` pass the pilot |
 
 ## Slice 9 design (2026-12-01): RequirementDerivationExample
 Maldun delegated planning, implementation and verification of slice 9 to the agent on 2026-12-01; the forms below are the agent's decisions, logged for review (a form that maldun dislikes is changed by amendment before the checks are installed).

@@ -9,7 +9,7 @@ from snakeoil.model import RequirementModel
 from snakeoil.reader import read_model, read_requirements
 from tests.helpers.mocks.if_006_requirement_model import example_requirements
 
-EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "thermostat.pyio"
+EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "thermostat.pyoil"
 
 
 def provider(name: str) -> RequirementModel:

@@ -8,7 +8,7 @@ import pytest
 from snakeoil.translate import main
 
 ROOT = Path(__file__).resolve().parents[1].parent
-SNAKE = ROOT / "examples" / "snake.pyio"
+SNAKE = ROOT / "examples" / "snake.pyoil"
 
 
 def translate(path: Path) -> str:
@@ -96,7 +96,7 @@ def test_tc_beh_005_trigger_and_guard_are_one_condition(tmp_path: Path) -> None:
     Example: `snakeGame.keyIn == "space" and not snakeGame.over`.
     """
     # Given a machine with a trigger and a guard, and one transition with a guard only
-    model = tmp_path / "game.pyio"
+    model = tmp_path / "game.pyoil"
     model.write_text(
         "from snakeoil import Part, State, StateMachine, attribute, transition\n\n\n"
         "class SnakeGame(Part):\n    key_in: attribute[str]\n    over: attribute[bool]\n\n\n"

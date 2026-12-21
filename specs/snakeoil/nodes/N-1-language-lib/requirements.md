@@ -230,7 +230,7 @@
 - Level: high   Subject: LanguageLib
 - Group: Vocabulary
 - Text: The LanguageLib shall let a model with port definitions, nested parts and interfaces pass the strict type check and the style check without findings.
-- Rationale: OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyio`.
+- Rationale: OC-2: the usual checks of the host language work on these forms. Example: `examples/lamp_structure.pyoil`.
 - Parent: REQ-SYN-003
 - Priority: Must
 - Verification method: Test
@@ -321,7 +321,7 @@
 - Level: high   Subject: LanguageLib
 - Group: State machine vocabulary
 - Text: The LanguageLib shall let a model with state machines, states, the class attributes subject and initial, entry and exit actions and transitions pass the strict type check and the style check without findings.
-- Rationale: OC-2: the usual checks of the host language work on these forms. Example: the Snake model `examples/snake.pyio`.
+- Rationale: OC-2: the usual checks of the host language work on these forms. Example: the Snake model `examples/snake.pyoil`.
 - Parent: REQ-SYN-003
 - Priority: Must
 - Verification method: Test
@@ -386,7 +386,7 @@
 - Level: high   Subject: LanguageLib
 - Group: Structure form vocabulary
 - Text: The LanguageLib shall let the language versions of OMG training lessons 02 to 05 pass strict mypy and ruff.
-- Rationale: OC-2 for slice 7. Example: the shipped originals `examples/corpus_*.pyio`.
+- Rationale: OC-2 for slice 7. Example: the shipped originals `examples/corpus_*.pyoil`.
 - Parent: REQ-SYN-003
 - Priority: Must
 - Verification method: Test
@@ -441,7 +441,7 @@
 - Level: high   Subject: LanguageLib
 - Group: Package vocabulary (corpus)
 - Text: The LanguageLib shall let the language version of OMG training lesson 01 pass strict mypy and ruff.
-- Rationale: OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio`.
+- Rationale: OC-2 for slice 8. Example: the shipped originals `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil`.
 - Parent: REQ-SYN-003
 - Priority: Must
 - Verification method: Test
@@ -468,7 +468,7 @@
 - Level: high   Subject: LanguageLib
 - Group: Derivation vocabulary (corpus)
 - Text: The LanguageLib shall let the language version of the OMG RequirementDerivationExample pass strict mypy and ruff.
-- Rationale: OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyio`.
+- Rationale: OC-2 for slice 9. Example: the shipped original `examples/corpus_derivation.pyoil`.
 - Parent: REQ-SYN-003
 - Priority: Must
 - Verification method: Test

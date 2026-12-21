@@ -1,4 +1,4 @@
-"""Stand-in: the structure model of examples/thermostat.pyio (lines counted by hand).
+"""Stand-in: the structure model of examples/thermostat.pyoil (lines counted by hand).
 
 Does: gives the requirement writer checks a structure without reading any file.
 Does not: read a file or report problems.

@@ -73,7 +73,7 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Subject' = "Diagnostics"; // joined
             attribute 'Group' = "Problem record";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same shape as compilers and linters, so editors can jump to the place. Example: `m.pyio:4:5: error: undefined type Foo [Foo]`.";
+            attribute 'Rationale' = "Same shape as compilers and linters, so editors can jump to the place. Example: `m.pyoil:4:5: error: undefined type Foo [Foo]`.";
             attribute 'Parent' = "REQ-DGN-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

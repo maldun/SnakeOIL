@@ -27,8 +27,8 @@
 | `pytest -q -m large` (real pilot) | 17 passed (88 s) |
 | `ruff check src tests` | clean |
 | `mypy --strict src` | no issues, 29 files |
-| strict mypy and ruff on `examples/corpus_*.pyio` (copied to `.py` in the scratchpad, `MYPYPATH=src`) | no issues, all checks passed |
-| `translate examples/corpus_{parts,generalization,subsetting,redefinition}.pyio` | exit 0; equal to the **staged** goldens, not to the installed ones (see above) |
+| strict mypy and ruff on `examples/corpus_*.pyoil` (copied to `.py` in the scratchpad, `MYPYPATH=src`) | no issues, all checks passed |
+| `translate examples/corpus_{parts,generalization,subsetting,redefinition}.pyoil` | exit 0; equal to the **staged** goldens, not to the installed ones (see above) |
 | `refcheck check` on the four translations | ACCEPTED (as `pytest -m large` covers SMOKE-TRN-005) |
 | `trace_check.py` | 59 errors (30 older, see slice 6 report, plus 29 for slice 7: TC-LIB-025..029, TC-RDR-014, TC-REF-007, TC-SRD-059..070, TC-SWR-041..047, TC-TRN-007, TC-WRT-009 and SMOKE-TRN-005 "no test requirement applies", expected until TR-SL7 is pasted). 47 warnings: REQ-SYN-023..029 "no `pytest.mark.req` marker" (top-level items, the same pattern as every older REQ-SYN); the markers of the child requirements are present (36 `pytest.mark.req` markers in the five slice 7 acceptance files) |
 | `goal_check.py` | **79 errors** (1 before slice 7): GL4 as known, plus 78 GL5 errors: every slice 7 requirement (REQ-SYN-023..029, STR-021..027, REF-007, LIB-025..027, RDR-014, SRD-059..070, SWR-037..043, WRT-009) is in the scope of G-MVP.CORE and G-MVP.CORPUS but not frozen (F-9) |

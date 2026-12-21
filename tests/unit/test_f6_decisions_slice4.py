@@ -28,7 +28,7 @@ def test_f6_a_port_connected_to_itself_is_accepted_with_a_warning() -> None:
 
     # When it is read and written
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
     text = write_structure(model, diagnostics)
 
     # Then one warning is reported at the statement and the interface is written
@@ -49,7 +49,7 @@ def test_f6_a_connect_outside_a_part_class_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then one error names the interface and says where it belongs
     (problem,) = diagnostics.problems
@@ -75,7 +75,7 @@ def test_f6_other_top_level_statements_give_a_warning() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then each statement gets a warning at its line and the function none
     assert [(p.kind, p.line) for p in diagnostics.problems] == [
@@ -102,7 +102,7 @@ def test_f6_a_connect_before_its_nested_parts_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # Then the ends are errors and Room has no interface
     assert [(p.kind, p.name, p.line) for p in diagnostics.problems] == [
@@ -130,7 +130,7 @@ def test_f6_an_end_deeper_than_one_nested_part_is_an_error() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then each end is an error that asks for Part.port
     assert [(p.kind, p.line) for p in diagnostics.problems] == [
@@ -156,7 +156,7 @@ def test_f6_port_definitions_of_nested_ports_are_named_by_the_owner_path() -> No
 
     # When it is read and written
     diagnostics = Diagnostics()
-    text = write_structure(read_source(source, "m.pyio", diagnostics), diagnostics)
+    text = write_structure(read_source(source, "m.pyoil", diagnostics), diagnostics)
 
     # Then the definition, its use and the usage names are as in the scenario
     assert diagnostics.problems == []

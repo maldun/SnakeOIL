@@ -8,7 +8,7 @@ import pytest
 from snakeoil.translate import main
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "snake.pyio"
+EXAMPLE = ROOT / "examples" / "snake.pyoil"
 GOLDEN = ROOT / "tests" / "helpers" / "golden" / "snake.sysml"
 
 
@@ -44,7 +44,7 @@ def test_tc_beh_006_the_subject_is_declared_and_guards_read_from_it(
     Example: `ref snakeGame : SnakeGame;` and `snakeGame.keyIn == "space"`.
     """
     # Given a model with a part and a machine whose transition has a trigger lambda
-    model = tmp_path / "game.pyio"
+    model = tmp_path / "game.pyoil"
     model.write_text(
         "from snakeoil import Part, State, StateMachine, attribute, transition\n\n\n"
         "class SnakeGame(Part):\n    key_in: attribute[str]\n    over: attribute[bool]\n\n\n"

@@ -17,7 +17,7 @@ HEADER = (
 
 def _errors(source: str) -> list[tuple[int, str, str]]:
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
     return [
         (p.line, p.name, p.message) for p in diagnostics.problems if p.kind == "error"
     ]

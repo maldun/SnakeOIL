@@ -25,10 +25,10 @@ def translate(*argv: str) -> tuple[int, str, str]:
 def test_f1_output_never_overwrites_the_model_file(tmp_path: Path) -> None:
     """F-1: `-o` naming the model file is refused, the model stays as it was.
 
-    Example: `translate m.pyio -o m.pyio` used to replace the model with SysML.
+    Example: `translate m.pyoil -o m.pyoil` used to replace the model with SysML.
     """
     # Given a model file
-    model = tmp_path / "m.pyio"
+    model = tmp_path / "m.pyoil"
     model.write_text(HEADER + "class A(Part):\n    x: attribute[int]\n")
     before = model.read_text()
 
@@ -48,7 +48,7 @@ def test_f2_non_utf8_file_is_a_failure_with_a_message(tmp_path: Path) -> None:
     Example: byte 0xff at the start of a string.
     """
     # Given a model file with an invalid UTF-8 byte
-    model = tmp_path / "bad.pyio"
+    model = tmp_path / "bad.pyoil"
     model.write_bytes(b'x = "\xff"\n')
 
     # When translate is run on it
@@ -68,7 +68,7 @@ def test_f2_extremely_deep_input_is_a_failure_with_a_message(tmp_path: Path) -> 
     Example: a sum of 200000 terms.
     """
     # Given a model with a huge nested expression
-    model = tmp_path / "deep.pyio"
+    model = tmp_path / "deep.pyoil"
     model.write_text("x = " + " + ".join(["1"] * 200_000) + "\n")
 
     # When translate is run on it
@@ -87,7 +87,7 @@ def test_f3_byte_order_mark_is_accepted(tmp_path: Path) -> None:
     Example: editors on some systems add the mark.
     """
     # Given a valid model that starts with a byte order mark
-    model = tmp_path / "bom.pyio"
+    model = tmp_path / "bom.pyoil"
     model.write_bytes(
         b"\xef\xbb\xbf" + (HEADER + "class A(Part):\n    pass\n").encode()
     )
@@ -102,7 +102,7 @@ def test_f3_byte_order_mark_is_accepted(tmp_path: Path) -> None:
 
 def read(source: str) -> Diagnostics:
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
     return diagnostics
 
 

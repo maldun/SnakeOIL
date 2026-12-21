@@ -61,14 +61,14 @@ Proposed by: Claude Sonnet 5.5, 2026-12-20.   Approved by: – (for maldun)
 | `-o -` | exit 0, **writes a file named `-`** (known issue in the release notes; no stdout alias) |
 | model with `os.system(...)`, `__import__`, `open("/etc/hostname")` in defaults, decorators and constraints | never executed (no `pwned` file); each use is a warning or error with line |
 | `LC_ALL=C PYTHONUTF8=0 PYTHONCOERCECLOCALE=0`, model with `ü ß` | exit 0, output file UTF-8 (finding H-1 of report 3 is closed); ISO-8859-1 locale also UTF-8 on stdout |
-| refcheck `check` on ok / broken / empty file, a directory, a missing file, no argument, a `.pyio` file, `corpus <directory>`, unknown verb | verdicts and codes 0, 1, 0, 2, 2, 2, 1, 2, 2; the directory is reported as "file not found" (L-1) |
+| refcheck `check` on ok / broken / empty file, a directory, a missing file, no argument, a `.pyoil` file, `corpus <directory>`, unknown verb | verdicts and codes 0, 1, 0, 2, 2, 2, 1, 2, 2; the directory is reported as "file not found" (L-1) |
 
 ## Questions of the brief
 
 ### 1. Earlier blockers and High findings: really closed?
 | Finding (report) | State today, where I looked |
 |---|---|
-| F-1 classes without a base dropped (report 1) | Closed. `class Wheel:` and a mistyped `@requirment` give exit 1 and "has no base class" (probe `hostile/p.pyio`) |
+| F-1 classes without a base dropped (report 1) | Closed. `class Wheel:` and a mistyped `@requirment` give exit 1 and "has no base class" (probe `hostile/p.pyoil`) |
 | G-1 constructs inside state machines and requirement classes dropped (report 2) | Closed for (a) nested state, (b) method without `@transition`, (d) `foo = 3`, `inital = True`, second constraint: each is an error with line |
 | M-1 (report 3) default of a `@port` method parameter, value of a port-typed member | Closed: both give "unsupported" errors |
 | M-2 (report 3) integer beyond 32 bit | Closed: error naming the range (see S-3 for the missing requirement text) |
@@ -107,7 +107,7 @@ Earlier changes since each `plan-baseline-*` tag: against the first `plan-baseli
 ### 5. Architecture against code
 - `architecture.sysml`: `SnakeOILSystem` has 7 `connect` (languageLibrary→reader IF-001; reader→writer IF-002, 006, 007; writer→referenceCheck IF-003; diagnostics←reader and ←writer IF-004), `Writer` has 2 (IF-008 from requirement and behavior writer to the document writer), `Reader` and `Writer` have `bind` for their boundary ports; 8 port defs `IF-001.port` to `IF-008.port`. This is what the code does: `translate.py` joins reader and writer and takes `Diagnostics` (N-0), N-2 and N-3 wire their children with `partial` / `Fragments`, children import no sibling or parent, `support/` and `model.py` are shared. `decomposition.yaml` interface table: IF-001 to 008 with providers and consumers as in the model; `trust: internal` on IF-001, 003, 005 is plausible (vocabulary, generated text and check report all flow out of the product, no untrusted input crosses them). `decomp_check` M1 to M7 and K1 to K4 are 0 errors.
 - **Model without code:** the connection `writer.textOut → referenceCheck.textIn` (IF-003) has no code: the check reads a file, not the writer's value; the consumer is reached through the file system and the CLI. That is acceptable as a system-level flow, but it is a flow the code does not carry (I-1).
-- **Code not in the model:** the CLI paths `translate.py` / `__main__.py` (N-0 code) have no behavior model; `tools/` (`model_compare.py`, `probe_library_features.py`, `no_skips.py`) import `snakeoil.refcheck`, `snakeoil.translate` and patch writer internals, and are in no node (not scanned by `node_boundary_check`; by design tooling). The untrusted input of the system, the `.pyio` file, crosses the system border through no `IF-`: N-0's own requirements (REQ-SRD-001: read by syntax tree only) cover it, there is no `threat-model.md` (L-8).
+- **Code not in the model:** the CLI paths `translate.py` / `__main__.py` (N-0 code) have no behavior model; `tools/` (`model_compare.py`, `probe_library_features.py`, `no_skips.py`) import `snakeoil.refcheck`, `snakeoil.translate` and patch writer internals, and are in no node (not scanned by `node_boundary_check`; by design tooling). The untrusted input of the system, the `.pyoil` file, crosses the system border through no `IF-`: N-0's own requirements (REQ-SRD-001: read by syntax tree only) cover it, there is no `threat-model.md` (L-8).
 
 ### 6. Specification against code (sample by family, M42)
 Families and counts of requirement blocks (460 `REQ-`/`IF-` blocks; 463 `Status: Approved` lines include assumptions); a requirement counts as marked if a `@pytest.mark.req` names it:
@@ -173,9 +173,9 @@ Outcome criteria of `goals/G-MVP/goal.md`, my reading beside the implementer's i
 | OC | Evidence I found | Open |
 |---|---|---|
 | OC-1 OMG examples translate, reviewer confirms structure | Flashlight (2 files) and 8 further ports translate, exit 0, pilot accepts (`accept-pilot` 33 incl. TC-REF-004/010). The ports live only in untracked `third_party/omg-ports/` on this machine (not backed up) | **B-2: SysML-literate review**; deviations are proposals in `docs/deviations.md` |
-| OC-2 editor and usual style check | strict mypy and ruff run on the examples by tests; `ruff` finds no `.pyio` unless named | editor highlighting is a person's check; "usual style check" for `.pyio` (carried F-8) |
+| OC-2 editor and usual style check | strict mypy and ruff run on the examples by tests; `ruff` finds no `.pyoil` unless named | editor highlighting is a person's check; "usual style check" for `.pyoil` (carried F-8) |
 | OC-3 formal and prose requirement | acceptance tests; warnings "prose is not verified" seen in my probes | – |
-| OC-4 Snake model | `examples/snake.pyio`, `snake_game.pyio` translate, pilot accepts (SMOKE-TRN-004), warnings printed | the model is developed further in G-SNAKE |
+| OC-4 Snake model | `examples/snake.pyoil`, `snake_game.pyoil` translate, pilot accepts (SMOKE-TRN-004), warnings printed | the model is developed further in G-SNAKE |
 | OC-5 error with file, line, name; no output as valid | probes under "hostile input" and Q1; all unsupported constructs I tried are errors with a line | low findings of older reports (`handover.md`) |
 | OC-6 identical, fast, offline | three trees give identical bytes; 50,000 parts in 4.9 s; no network needed for translate (needed for the first `refcheck` and `fetch`) | no run on two machines recorded (I did not have one) |
 
@@ -218,13 +218,13 @@ Severity: Medium M, Low L, Info I. "S-n" are supply-chain / spec items, numbered
 | # | Finding | Reproduce | Destination |
 |---|---|---|---|
 | L-1 | `python -m snakeoil.refcheck check <directory>` says "file not found" | `refcheck check hostile/adir` | Phase 3 |
-| L-2 | `translate -o -` writes a file named `-` (documented as known issue, but not in the usage text) | `cd /tmp && python -m snakeoil translate m.pyio -o -` (I removed my `/tmp/-`) | Phase 2 decision: stdout alias or documentation |
+| L-2 | `translate -o -` writes a file named `-` (documented as known issue, but not in the usage text) | `cd /tmp && python -m snakeoil translate m.pyoil -o -` (I removed my `/tmp/-`) | Phase 2 decision: stdout alias or documentation |
 | L-3 | The public calls `read_source`, `read_model`, `write_structure` are `functools.partial` objects: no `__name__`, `help()` shows the text of `partial`. Their description lives in the module docstring | `python -c "from snakeoil.reader import read_source as f; print(f.__doc__[:40])"` | Phase 3 (small wrapper functions, or `update_wrapper`) |
 | L-4 | `refcheck/corpus.py:16` reads the list file with `read_text()` without encoding (locale; the H-1 class of problem) | read the line | Phase 3 |
 | L-5 | The refcheck container runs without a timeout, a memory limit or `--network none` (`runner.py:_container`); the input is a hostile-capable SysML file, the pilot only parses it | read `runner.py` lines 70 to 90 | Phase 3 |
 | L-6 | 36 requirements without a direct marker (REQ-SYN-012 to 042, REQ-CHK-012, REQ-RQR-034, REQ-WRT-012 to 014); `req_graph` shows 35 G7 errors for the same | `trace_check`, `req_graph` | Phase 3: add markers |
 | L-7 | Messages cut names at 40 characters (`LIMIT`) without a requirement | `support/source.py:9` | with M-6 |
-| L-8 | The `.pyio` input is untrusted at the system border but no threat is written (`threat-model.md` absent); the code is safe by construction (syntax tree only, probe above) | – | Phase 2 |
+| L-8 | The `.pyoil` input is untrusted at the system border but no threat is written (`threat-model.md` absent); the code is safe by construction (syntax tree only, probe above) | – | Phase 2 |
 | L-9 | Protected test input changed inside a `feat` commit: `651a3a7` edits `tests/acceptance/writer/test_write_structure_a29.py` (`count: int` to `attribute[int]`); the log records a "correction staged for maldun" (`implementation-log.md` A-29) but no separate approval commit names the approver. Add to the B-1 list | `git show 651a3a7 -- tests` | maldun with B-1 |
 | L-10 | Mutation gaps in `support/rendering.py` (parenthesising of nested comparison, arithmetic and boolean operands) and one in `support/expressions.py:106`; see the mutant list above | `mut/` with `mutate.py 14` | Phase 3 tests |
 | L-11 | Tracked editor files: `specs/snakeoil/#requirements.md#` is committed, plus `history/test-requirements.md.bak-before-slice8`; untracked `#requirements.md#` and `.#requirements.md` in `nodes/N-5-reference-check/`, and `specs/mia/` (another project) are in the working tree | `git ls-files \| grep "#"`; `git status` | cleanup |

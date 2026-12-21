@@ -10,7 +10,7 @@ from snakeoil.refcheck.cli import main as refcheck
 from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "snake_game.pyio"
+EXAMPLE = ROOT / "examples" / "snake_game.pyoil"
 
 # what AC-1 of the top-level specification and the rules of the game ask for
 DECLARED = [

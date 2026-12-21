@@ -1,6 +1,6 @@
 """Throwaway prototype of the Snake game: the rules only, no screen and no keyboard.
 
-Built from examples/snake_game.pyio to find out what that model leaves open (see README.md).
+Built from examples/snake_game.pyoil to find out what that model leaves open (see README.md).
 Names follow the model: the steps of `Tick`, the states of `GameFlow`, the keys of `key_in`.
 """
 

@@ -29,8 +29,8 @@ GOOD_REQ = (
 
 def _read(source: str) -> list[str]:
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     return [p.message for p in diagnostics.problems if p.kind == "error"]
 
 

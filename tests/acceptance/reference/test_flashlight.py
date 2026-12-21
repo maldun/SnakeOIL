@@ -15,8 +15,8 @@ from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
 PORTS = ROOT / "third_party" / "omg-ports"
-PORT = PORTS / "flashlight_structure.pyio"
-FULL_PORT = PORTS / "flashlight.pyio"
+PORT = PORTS / "flashlight_structure.pyoil"
+FULL_PORT = PORTS / "flashlight.pyoil"
 pytestmark = [
     pytest.mark.large,
     pytest.mark.skipif(

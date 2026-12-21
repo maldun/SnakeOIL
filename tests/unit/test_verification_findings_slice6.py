@@ -24,7 +24,7 @@ def machine(body: str, states: str = STATES) -> str:
 def read(body: str) -> tuple[StructureModel, list[Problem], str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
     return model, [p for p in diagnostics.problems if p.kind == "error"], source
 
 
@@ -91,7 +91,7 @@ def test_tc_srd_058_constructs_that_would_be_lost_are_errors() -> None:
 
     # When it is read
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then there is one error each, with the name and the line
     found = {(p.name, p.line) for p in diagnostics.problems if p.kind == "error"}

@@ -8,7 +8,7 @@ import pytest
 from snakeoil.translate import main
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "thermostat.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat.pyoil"
 GOLDEN = ROOT / "tests" / "helpers" / "golden" / "thermostat.sysml"
 HEADER = (
     "from snakeoil import Part, attribute, requirement, implies, always\n\n\n"
@@ -23,7 +23,7 @@ def translate(path: Path) -> tuple[int, str, str]:
 
 
 def small(tmp_path: Path, constraint: str, extra: str = "") -> tuple[int, str, str]:
-    model = tmp_path / "m.pyio"
+    model = tmp_path / "m.pyoil"
     model.write_text(
         HEADER
         + f'@requirement(id="R1")\nclass C:\n{extra}    subject = T\n{constraint}\n'
@@ -93,7 +93,7 @@ def test_tc_rqt_003_docstrings_become_documentation() -> None:
 def test_tc_rqt_004_prose_gives_warnings_but_exit_code_zero() -> None:
     """TC-RQT-004: a warning on stderr for REQ-T-001 and REQ-T-002, exit code 0.
 
-    Example: `thermostat.pyio:...: warning: ... not verified [REQ-T-001]`.
+    Example: `thermostat.pyoil:...: warning: ... not verified [REQ-T-001]`.
     """
     # Given the example
     # When it is translated

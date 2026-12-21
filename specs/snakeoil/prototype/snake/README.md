@@ -1,6 +1,6 @@
 # Snake, throwaway prototype (2026-12-16)
 
-Built from `examples/snake_game.pyio` so that maldun can play it and say whether it is the
+Built from `examples/snake_game.pyoil` so that maldun can play it and say whether it is the
 game meant. Then each decision in the code gets a label: stated in the model, only in prose,
 missing, or implementation detail. Not part of the product.
 

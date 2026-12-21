@@ -16,7 +16,7 @@ from snakeoil.model import (
 
 
 def example_model() -> StructureModel:
-    """The structure model of examples/thermostat_structure.pyio (lines counted by hand)."""
+    """The structure model of examples/thermostat_structure.pyoil (lines counted by hand)."""
     return StructureModel(
         module="thermostat_structure",
         unit_types=[

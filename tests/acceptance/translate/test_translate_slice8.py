@@ -30,10 +30,10 @@ def test_tc_trn_008_the_package_examples_are_translated_to_the_golden_text(
 ) -> None:
     """TC-TRN-008: `translate` on each package example gives exit 0 and the golden text.
 
-    Example: `examples/corpus_comments.pyio`.
+    Example: `examples/corpus_comments.pyoil`.
     """
     # Given a package example
-    example = ROOT / "examples" / f"corpus_{name}.pyio"
+    example = ROOT / "examples" / f"corpus_{name}.pyoil"
 
     # When translate is run on it
     code, text, err = translate(example)
@@ -51,7 +51,7 @@ def test_tc_trn_008_a_library_type_is_written_qualified(tmp_path: Path) -> None:
     Example: `attribute torque : ISQ::TorqueValue;`.
     """
     # Given a part with a member typed by the qualified library name
-    model = tmp_path / "axle.pyio"
+    model = tmp_path / "axle.pyoil"
     model.write_text(
         "import snakeoil.lib.isq as isq\n"
         "from snakeoil import Part, attribute\n\n\n"

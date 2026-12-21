@@ -21,8 +21,8 @@ def translate(body: str) -> tuple[str, list[Problem]]:
     """Read and write a model; the text is empty if the reader found an error."""
     diagnostics = Diagnostics()
     source = HEADER + body
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
     text = "" if diagnostics.has_errors else write_structure(model, diagnostics)
     return text, diagnostics.problems
 

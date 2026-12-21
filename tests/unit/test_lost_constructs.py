@@ -55,8 +55,8 @@ def test_a_lost_construct_gives_exactly_one_error(body: str) -> None:
     diagnostics = Diagnostics()
 
     # When both readers read it
-    model = read_source(source, "m.pyio", diagnostics)
-    read_requirements(source, "m.pyio", model, diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", model, diagnostics)
 
     # Then there is exactly one error and nothing else
     assert [p.kind for p in diagnostics.problems] == ["error"]

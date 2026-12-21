@@ -7,7 +7,7 @@ Written 2026-11-30 for a fresh session. Branch `goal/mvp`. Verified commit `4869
 ## State
 - Slice 8 (package forms, T-39..T-41, A-18, A-19) is implemented and verified with findings. Proposed verdict: **Verified with findings**; the verdict is maldun's. No Status line, test, requirement or code was changed by the verifier.
 - Fast suite 578 passed, `-m large` 20 passed, `mypy --strict src` clean, ruff: 2 findings in protected slice 8 tests (RUF015, I001; do not fix without an amendment).
-- Run tools from the repo root with `PYTHONPATH=src` and `.venv/bin/*` (system python has no pytest/ruff/mypy). Translate: `python -m snakeoil translate FILE.pyio -o OUT.sysml`; pilot: `python -m snakeoil.refcheck check FILE.sysml...` (needs the container engine).
+- Run tools from the repo root with `PYTHONPATH=src` and `.venv/bin/*` (system python has no pytest/ruff/mypy). Translate: `python -m snakeoil translate FILE.pyoil -o OUT.sysml`; pilot: `python -m snakeoil.refcheck check FILE.sysml...` (needs the container engine).
 
 ## Open findings (details and minimal models in the report)
 | ID | What | Suggested route |

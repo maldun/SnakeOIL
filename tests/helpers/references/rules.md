@@ -1,7 +1,7 @@
 <!-- Input of the author of the reference files (A-31), kept as a record. -->
 # The Python dialect: what a model file means
 
-A `.pyio` file in `inputs/` is a SysML v2 model written in Python. It is read, never run.
+A `.pyoil` file in `inputs/` is a SysML v2 model written in Python. It is read, never run.
 For each file, write by hand the SysML v2 textual model that it means: `out/<same name>.sysml`.
 The order of elements does not matter, except where SysML makes it matter.
 

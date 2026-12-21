@@ -27,7 +27,7 @@ HEADER = (
 def read(body: str, header: str = HEADER) -> tuple[StructureModel, Diagnostics, str]:
     source = header + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:
@@ -47,7 +47,7 @@ def part(model: StructureModel, name: str) -> PartDef:
 
 def example(name: str) -> StructureModel:
     diagnostics = Diagnostics()
-    model = read_model(ROOT / "examples" / f"corpus_{name}.pyio", diagnostics)
+    model = read_model(ROOT / "examples" / f"corpus_{name}.pyoil", diagnostics)
     assert diagnostics.problems == []
     return model
 
@@ -412,7 +412,7 @@ def test_tc_srd_086_an_imported_name_is_an_attribute_type() -> None:
 def test_tc_rdr_015_the_package_examples_are_read_as_a_whole() -> None:
     """TC-RDR-015: the three package originals give the elements of training 01.
 
-    Example: `examples/corpus_packages.pyio`.
+    Example: `examples/corpus_packages.pyoil`.
     """
     # Given the three originals
     # When each is read

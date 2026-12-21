@@ -31,7 +31,7 @@ HEADER = (
     "class Light(Attribute): ...\n\n\n"
     "class OnOffCmdPort(PortDef):\n    on_off_cmd: Port[Out, OnOffCmd]\n\n\n"
 )
-LAMP = Path(__file__).resolve().parents[3] / "examples" / "lamp_actions.pyio"
+LAMP = Path(__file__).resolve().parents[3] / "examples" / "lamp_actions.pyoil"
 ACTION = (
     "class IlluminateRegion(Action):\n"
     "    class SendOnOffCmd(Action):\n"
@@ -47,7 +47,7 @@ USAGE = "illuminate_region = IlluminateRegion()\n\n\n"
 def read(body: str) -> tuple[StructureModel, Diagnostics, str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:

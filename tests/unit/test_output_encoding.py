@@ -19,7 +19,7 @@ LATIN = {"PYTHONUTF8": "0", "PYTHONIOENCODING": "latin-1"}
 def _translate(
     tmp_path: Path, environment: dict[str, str], *options: str, model: str = MODEL
 ) -> subprocess.CompletedProcess[bytes]:
-    path = tmp_path / "m.pyio"
+    path = tmp_path / "m.pyoil"
     path.write_text(model, encoding="utf-8")
     return subprocess.run(
         [sys.executable, "-m", "snakeoil", "translate", str(path), *options],

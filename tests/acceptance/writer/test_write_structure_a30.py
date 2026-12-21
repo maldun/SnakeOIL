@@ -91,9 +91,9 @@ class Flow(StateMachine):
 
 def places(source: str, marks: list[str]) -> list[int]:
     diagnostics = Diagnostics()
-    structure = read_source(source, "m.pyio", diagnostics)
-    requirements = read_requirements(source, "m.pyio", structure, diagnostics)
-    text = write_structure(structure, diagnostics, requirements, "m.pyio")
+    structure = read_source(source, "m.pyoil", diagnostics)
+    requirements = read_requirements(source, "m.pyoil", structure, diagnostics)
+    text = write_structure(structure, diagnostics, requirements, "m.pyoil")
     assert [p for p in diagnostics.problems if p.kind == "error"] == []
     assert [text.count(mark) for mark in marks] == [1] * len(marks)
     return [text.index(mark) for mark in marks]

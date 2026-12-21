@@ -18,7 +18,7 @@ def test_tc_int_010_the_real_requirement_reader() -> None:
     Example: subject Thermostat.
     """
     # Given the real structure and requirement readers
-    path = ROOT / "examples" / "thermostat.pyio"
+    path = ROOT / "examples" / "thermostat.pyoil"
     diagnostics = Diagnostics()
     structure = read_model(path, diagnostics)
 

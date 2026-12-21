@@ -23,8 +23,8 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 ## Requirements
 | ID | Requirement |
 |---|---|
-| REQ-EMC-001 | When a file ending in `.pyio` is opened after the mode is loaded, the mode shall use `snakeoil-mode` for it. |
-| REQ-EMC-002 | When the mode is loaded, it shall switch every open buffer of a `.pyio` file to `snakeoil-mode`. |
+| REQ-EMC-001 | When a file ending in `.pyoil` is opened after the mode is loaded, the mode shall use `snakeoil-mode` for it. |
+| REQ-EMC-002 | When the mode is loaded, it shall switch every open buffer of a `.pyoil` file to `snakeoil-mode`. |
 | REQ-EMC-003 | The mode shall derive highlighting, indentation and editing from `python-mode`, adding none of its own. |
 | REQ-EMC-004 | When `snakeoil-check` is called, the mode shall offer to save the unsaved model buffers, then run `ruff check` and `mypy --strict` on the current file. |
 | REQ-EMC-005 | The mode shall run both checkers even if the first reports findings, and the check shall fail if either fails. |
@@ -36,7 +36,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 - `snakeoil-mode` is defined with `define-derived-mode` from `python-mode`.
 - The repository root is found from the location of the mode file. It gives `.venv/bin` and
   `src`, which is passed to mypy as `MYPYPATH`, so a model file may lie outside the repository.
-- ruff reads `.pyio` files as Python (`--extension pyio:python`) and uses the configuration it
+- ruff reads `.pyoil` files as Python (`--extension pyoil:python`) and uses the configuration it
   finds for the model file.
 - The check is a compilation (`compile.el`), which provides the jumping.
 
@@ -46,9 +46,9 @@ repository, so there is no automated test.
 
 | Requirement | Checked |
 |---|---|
-| 001, 003 | a `.pyio` file opens in `snakeoil-mode` with keyword highlighting |
+| 001, 003 | a `.pyoil` file opens in `snakeoil-mode` with keyword highlighting |
 | 002 | a buffer in Fundamental mode switches when the mode is loaded |
-| 004 to 006 | `examples/snake.pyio` passes; a copy with a misspelled type fails in both checkers; the jump reaches line 22 |
+| 004 to 006 | `examples/snake.pyoil` passes; a copy with a misspelled type fails in both checkers; the jump reaches line 22 |
 | all | the file byte-compiles without warnings |
 
 Not checked: saving before a check, a failure of only one checker, 007 without a `.venv`, 008.

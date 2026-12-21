@@ -24,7 +24,7 @@ HEADER = (
 
 def read(body: str) -> tuple[StructureModel, list[Problem]]:
     diagnostics = Diagnostics()
-    model = read_source(HEADER + body, "m.pyio", diagnostics)
+    model = read_source(HEADER + body, "m.pyoil", diagnostics)
     return model, diagnostics.problems
 
 
@@ -155,7 +155,7 @@ def test_f5_a_comment_end_inside_a_multi_line_doc_block_is_broken() -> None:
     # Given a part with a two-line docstring that holds `*/`
     source = 'from snakeoil import Part\n\n\nclass V(Part):\n    """First.\n\n    a */ b\n    """\n'
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
 
     # When it is written
     text = write_structure(model, diagnostics)

@@ -26,7 +26,7 @@ BARE = "from snakeoil import Attribute, Part, attribute, comment, doc\n\n\n"
 def read(body: str, header: str = HEADER) -> tuple[StructureModel, Diagnostics, str]:
     source = header + body
     diagnostics = Diagnostics()
-    return read_source(source, "m.pyio", diagnostics), diagnostics, source
+    return read_source(source, "m.pyoil", diagnostics), diagnostics, source
 
 
 def line_of(source: str, snippet: str) -> int:

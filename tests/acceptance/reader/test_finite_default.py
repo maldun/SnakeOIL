@@ -20,7 +20,7 @@ def test_tc_srd_013_float_default_must_be_finite() -> None:
     diagnostics = Diagnostics()
 
     # When read_source is run
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
 
     # Then only line 5 is reported, as unsupported
     (problem,) = diagnostics.problems

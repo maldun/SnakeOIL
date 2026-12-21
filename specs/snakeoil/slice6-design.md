@@ -4,7 +4,7 @@ Status: draft for the review of maldun, 2026-11-28. Not a requirement document: 
 
 ## What exists already
 - System requirements REQ-SYN-006, REQ-BEH-001..006, REQ-REF-006 (Approved, Frozen: G-MVP). They fix: `class X(StateMachine)` is `state def X`, nested `State` classes are states, the initial state is the target of `entry; then <state>;`, `@on_entry` and `@on_exit` give entry and exit actions (name only, Python body as comment), `@transition` gives a transition, trigger and guard become one condition joined with `and`, every guard variable is declared in the state definition.
-- Round 01 sketch (`prototype/rounds/01/snake_sketch.pyio`) and its SysML target (`snake_expected.sysml`, accepted by the pilot, PRT-05, output form only). Round 03 findings: guard variables must be declared in the state def; `start` clashes with an inherited name (reserved-name check).
+- Round 01 sketch (`prototype/rounds/01/snake_sketch.pyoil`) and its SysML target (`snake_expected.sysml`, accepted by the pilot, PRT-05, output form only). Round 03 findings: guard variables must be declared in the state def; `start` clashes with an inherited name (reserved-name check).
 - Slices 1 to 5 supply parts, attributes, ports, requirements with constraints, and the constraint-expression subset (OQ-9).
 
 ## Pilot spike (2026-11-28, becomes a prototype test)
@@ -59,12 +59,12 @@ Points 1 (ref to the subject, REQ-BEH-006 reworded by an amendment), 2 (camel-ca
 
 **Points 4 to 6 confirmed by maldun, 2026-11-28, as proposed:** transition name from the function name; scope left out as listed; `@satisfy` on the machine stays out of slice 6 (unless the requirements writer already supports it, to be checked in the plan). Amendment A-16 (REQ-BEH-006) is drafted in `implementation-log.md`, waiting for maldun.
 
-**Finding while staging the tests (2026-11-28):** a guard `g.key_in == "space"` on a *port* member fails strict mypy (`comparison-overlap`, spike in the scratchpad). The Snake model therefore declares `key_in: attribute[str]` on `SnakeGame` (SysML `attribute keyIn : String;`); the guard text and all approved requirements stay the same. The golden package name is `Snake` (from the file name `snake.pyio`).
+**Finding while staging the tests (2026-11-28):** a guard `g.key_in == "space"` on a *port* member fails strict mypy (`comparison-overlap`, spike in the scratchpad). The Snake model therefore declares `key_in: attribute[str]` on `SnakeGame` (SysML `attribute keyIn : String;`); the guard text and all approved requirements stay the same. The golden package name is `Snake` (from the file name `snake.pyoil`).
 
 ## Plan sketch (to be written after the decisions)
 - T-29 vocabulary: `StateMachine`, `State`, `transition`, `on_entry`, `on_exit` (N-1, REQ-LIB-022..).
 - T-30 model types IF-002 v4 and reader of machines (N-2.1, REQ-SRD-047..).
 - T-31 reader of transitions and guards, problems (N-2.1).
 - T-32 writer of state definitions (N-3.1).
-- T-33 translate and the Snake model `examples/snake.pyio`, pilot check (REQ-REF-006, OC-1, OC-2).
+- T-33 translate and the Snake model `examples/snake.pyoil`, pilot check (REQ-REF-006, OC-1, OC-2).
 Estimated five tasks, one slice (about the size of slice 5), so no split is proposed.

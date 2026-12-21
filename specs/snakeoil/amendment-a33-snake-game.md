@@ -4,11 +4,11 @@ Draft for maldun.
 
 ## Why
 maldun: the Snake example has no way for the snake to grow, and an agent could not build the
-game from it. It also falls short of AC-1 of the top-level specification: `examples/snake.pyio`
+game from it. It also falls short of AC-1 of the top-level specification: `examples/snake.pyoil`
 has no board, no snake and no requirement.
 
 ## Proposal
-A new example `examples/snake_game.pyio`. `examples/snake.pyio` stays as it is: about twenty
+A new example `examples/snake_game.pyoil`. `examples/snake.pyoil` stays as it is: about twenty
 protected checks expect exactly its content, and it remains the test model of state machines.
 
 It holds: board, snake with a body, food, key input; one tick as an action with five steps and

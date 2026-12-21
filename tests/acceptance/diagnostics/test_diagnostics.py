@@ -4,14 +4,14 @@ import pytest
 
 from snakeoil.diagnostics import RESERVED_NAMES, Diagnostics, Problem
 
-PROBLEM = Problem("m.pyio", 4, 5, "Foo", "error", "undefined type")
+PROBLEM = Problem("m.pyoil", 4, 5, "Foo", "error", "undefined type")
 
 
 @pytest.mark.req("REQ-DIA-001")
 def test_tc_dia_001_record_keeps_all_six_fields() -> None:
     """TC-DIA-001: a reported problem is read back with all six fields.
 
-    Example: file m.pyio, line 4, column 5, name Foo.
+    Example: file m.pyoil, line 4, column 5, name Foo.
     """
     # Given a problem with six values
     diagnostics = Diagnostics()
@@ -21,7 +21,7 @@ def test_tc_dia_001_record_keeps_all_six_fields() -> None:
     (problem,) = diagnostics.problems
 
     # Then every field is the given value
-    assert (problem.file, problem.line, problem.column) == ("m.pyio", 4, 5)
+    assert (problem.file, problem.line, problem.column) == ("m.pyoil", 4, 5)
     assert (problem.name, problem.kind, problem.message) == (
         "Foo",
         "error",
@@ -52,14 +52,14 @@ def test_tc_dia_002_only_error_and_warning_are_kinds() -> None:
 def test_tc_dia_003_format_is_file_line_column_kind_message_name() -> None:
     """TC-DIA-003: the problem line has the shape editors can jump from.
 
-    Example: `m.pyio:4:5: error: undefined type [Foo]`.
+    Example: `m.pyoil:4:5: error: undefined type [Foo]`.
     """
     # Given the problem of TC-DIA-001
     # When it is formatted
     text = Diagnostics().format(PROBLEM)
 
     # Then the line is exactly the expected one
-    assert text == "m.pyio:4:5: error: undefined type [Foo]"
+    assert text == "m.pyoil:4:5: error: undefined type [Foo]"
 
 
 @pytest.mark.req("REQ-DIA-004")
@@ -108,8 +108,8 @@ def test_tc_dia_006_reserved_name_gives_one_warning() -> None:
     diagnostics = Diagnostics()
 
     # When the names start and speed are checked at line 7 column 9
-    diagnostics.check_name("start", "m.pyio", 7, 9)
-    diagnostics.check_name("speed", "m.pyio", 7, 9)
+    diagnostics.check_name("start", "m.pyoil", 7, 9)
+    diagnostics.check_name("speed", "m.pyoil", 7, 9)
 
     # Then one warning names start at 7:9 and none names speed
     (problem,) = diagnostics.problems

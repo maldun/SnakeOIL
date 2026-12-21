@@ -26,10 +26,10 @@ def translate(path: Path) -> tuple[int, str, str]:
 def test_tc_trn_009_the_derivation_example_is_translated_to_the_golden_text() -> None:
     """TC-TRN-009: `translate` on the derivation example gives exit 0 and the golden text.
 
-    Example: `examples/corpus_derivation.pyio`.
+    Example: `examples/corpus_derivation.pyoil`.
     """
     # Given the derivation example
-    example = ROOT / "examples" / "corpus_derivation.pyio"
+    example = ROOT / "examples" / "corpus_derivation.pyoil"
 
     # When translate is run on it
     code, text, err = translate(example)

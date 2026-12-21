@@ -20,7 +20,7 @@ HEADER = (
 def read(body: str) -> tuple[StructureModel, list[Problem], str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    model = read_source(source, "m.pyio", diagnostics)
+    model = read_source(source, "m.pyoil", diagnostics)
     return model, [p for p in diagnostics.problems if p.kind == "error"], source
 
 

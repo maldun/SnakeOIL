@@ -24,7 +24,7 @@ def test_tc_int_014_the_real_requirement_writer() -> None:
     text = write_structure(structure, diagnostics, requirements)
 
     # Then each block of the requirement writer follows the part definitions
-    blocks = requirement_blocks(requirements, Diagnostics(), "thermostat.pyio")
+    blocks = requirement_blocks(requirements, Diagnostics(), "thermostat.pyoil")
     positions = [text.index("\n".join(b)) for b in blocks]
     assert positions == sorted(positions)
     assert text.rindex("    part def ") < positions[0]

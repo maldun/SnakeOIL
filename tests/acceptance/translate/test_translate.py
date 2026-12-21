@@ -8,7 +8,7 @@ import pytest
 from snakeoil.translate import main
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "thermostat_structure.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat_structure.pyoil"
 GOLDEN = ROOT / "tests" / "helpers" / "golden" / "thermostat_structure.sysml"
 
 
@@ -46,7 +46,7 @@ def test_tc_trn_002_exit_codes_0_1_2(tmp_path: Path) -> None:
     Example: an undefined type gives 1 and writes nothing to stdout.
     """
     # Given a clean model, a model with an undefined type and a path that cannot be read
-    bad = tmp_path / "bad.pyio"
+    bad = tmp_path / "bad.pyoil"
     bad.write_text(
         "from snakeoil import Part, attribute\n\n\nclass A(Part):\n    x: attribute[Foo]\n"
     )
@@ -69,13 +69,13 @@ def test_tc_trn_002_exit_codes_0_1_2(tmp_path: Path) -> None:
 def test_tc_trn_003_missing_model_file_is_named(tmp_path: Path) -> None:
     """TC-TRN-003: a missing model file is named and ends with exit code 2.
 
-    Example: `translate nope.pyio`.
+    Example: `translate nope.pyoil`.
     """
-    # Given no file nope.pyio
+    # Given no file nope.pyoil
     # When translate is run on it
-    code, stdout, stderr = translate(str(tmp_path / "nope.pyio"))
+    code, stdout, stderr = translate(str(tmp_path / "nope.pyoil"))
 
     # Then the path is named on stderr and the exit code is 2
-    assert "nope.pyio" in stderr
+    assert "nope.pyoil" in stderr
     assert code == 2
     assert stdout == ""

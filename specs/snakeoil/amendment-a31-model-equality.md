@@ -15,7 +15,7 @@ job, but it is a local, unverified aid (`third_party/manual-tests/`).
 1. **Comparison tool** (committed, `tools/`): the pinned pilot resolves two SysML files; their
    resolved models are compared. Layout does not count; order counts only for connection
    ends, flow ends and parameters. Result: equal, or the list of differing elements.
-2. **Reference pairs** (committed): for each `examples/corpus_*.pyio` and the Flashlight
+2. **Reference pairs** (committed): for each `examples/corpus_*.pyoil` and the Flashlight
    look-alike, a SysML file written by hand from the intended meaning. A large check requires
    the model of the translation to equal the model of the reference, with no list of
    exceptions.

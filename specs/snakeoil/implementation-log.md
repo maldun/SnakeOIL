@@ -61,7 +61,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | A 126 MB download needs more than 120 s per read on a slow link; timeout raised to 300 s | T-06 | none (network) |
 | Strict mypy rejects a signature port with the body `...` or only a docstring (`empty-body`); `raise NotImplementedError` and `@abstractmethod` pass. The example uses `raise NotImplementedError` | planning of slice 2 | TC-LIB-008 (example passes strict mypy) |
 | Strict mypy rejects a plain literal default on a unit-typed attribute (`max_safe: attribute[Celsius] = 30.0`: float is not Celsius); the example uses a float attribute with a default instead. A later amendment could let `attribute[T]` accept the base type | planning of slice 2 | TC-LIB-008 |
-| `translate m.pyio -o m.pyio` overwrote the model with SysML (slice 2 verification F-1) | after T-12 | tests/unit/test_verification_findings_slice2.py::test_f1 |
+| `translate m.pyoil -o m.pyoil` overwrote the model with SysML (slice 2 verification F-1) | after T-12 | tests/unit/test_verification_findings_slice2.py::test_f1 |
 | Non-UTF-8 input and extremely deep input ended with a traceback and exit code 1 (F-2); a byte order mark was rejected (F-3) | after T-12 | test_f2 (2), test_f3 |
 | A subclass of a part, an unknown or several base classes, a body in a unit type, `*args`, keyword-only and non-`self` first parameters of a port were silently ignored (F-4) | after T-12 | test_f4 (9 cases) |
 | Overlapping real pilot runs failed at random (slice 1 finding F-7, seen again in the slice 2 report): every run relabeled the whole project folder with the private SELinux label `:Z`. The runner now mounts only the pilot folder and a temporary copy of the file, with the shared label `z` | after T-12 | tests/unit/test_runner_concurrency.py (8 overlapping real runs, red before, green three times after), tests/unit/test_runner_mounts.py |
@@ -113,7 +113,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 - Found in: verification of slice 3 (`verification-report-slice3.md`, F-4, F-5, F-6)
 - Problem F-4: a requirement class inside a function or class is ignored, `subject: type[T] = T` is reported only as "no subject", a constraint function without `@staticmethod` is accepted.
 - Decision (owner, 2026-11-19): report each. New low-level requirements REQ-RQR-022 (top level), REQ-RQR-023 (form of the subject, also in the message for a missing subject), REQ-RQR-024 (static method); checks TC-RQR-022..024.
-- F-5 (no requirement change, owner decision 2026-11-19: fix names): the problem name in brackets is the source name instead of an AST class name (the member name for a port in a path, the class or function name, else the source text of the construct, at most 40 characters); writer warnings carry the file name given to translate instead of `<module>.pyio` (optional argument of `write_structure`). Tests in tests/unit, red first.
+- F-5 (no requirement change, owner decision 2026-11-19: fix names): the problem name in brackets is the source name instead of an AST class name (the member name for a port in a path, the class or function name, else the source text of the construct, at most 40 characters); writer warnings carry the file name given to translate instead of `<module>.pyoil` (optional argument of `write_structure`). Tests in tests/unit, red first.
 - F-6 (no requirement change, owner decision 2026-11-19): split `translate.main` below complexity 10 and enable ruff rule C901 in `pyproject.toml` (owner reviews the config change).
 - Kind: amendment (new requirements and checks; protected files change by the approver)
 - Status: approved
@@ -263,7 +263,7 @@ Goal: G-MVP.CORE (slice 1)   Line of work: goal/mvp.core   Supervision: supervis
 | Slice 5 (F-8): `flow(A.p, A.p)` and the same `perform(...)` twice in a part are accepted without a message | src/snakeoil/reader/actions.py | Decide: accept (as `connect(A.p, A.p)`, REQ-SRD-025, warning?) or error |
 | Slice 5 (F-8): action classes and port definitions are read before the parts, so their problems are reported first | src/snakeoil/reader/structure.py | Decide: sort all problems by line (REQ-DIA-004) or state the order |
 | Slice 5 (F-8): in the output the action definitions with their usages come after the port definitions and before the parts; flows come after the nested actions of their action | src/snakeoil/writer/structure.py, actions.py | REQ-SWR-028 states the first part; add the position of flows to D-9 or REQ-SWR-024 |
-| Slice 6 (T-29): the methods of states and machines carry `@staticmethod` below `@on_entry`, `@on_exit` and `@transition`; the reader has to ignore a `staticmethod` decorator (REQ-SRD-049, 050 do not mention it) | examples/snake.pyio, docs/deviations.md D-10 | Decide: add "a decorator `staticmethod` is ignored" to REQ-SRD-049 and REQ-SRD-050 by amendment |
+| Slice 6 (T-29): the methods of states and machines carry `@staticmethod` below `@on_entry`, `@on_exit` and `@transition`; the reader has to ignore a `staticmethod` decorator (REQ-SRD-049, 050 do not mention it) | examples/snake.pyoil, docs/deviations.md D-10 | Decide: add "a decorator `staticmethod` is ignored" to REQ-SRD-049 and REQ-SRD-050 by amendment |
 | Slice 6 (T-30): `StateAction.body` is the body statements as `ast.unparse` gives them (formatting normalized), joined with `; `, docstring left out; the contract file says "source text" | src/snakeoil/reader/states.py | Decide: say "unparsed" in IF-002 v4 (protected file) |
 | Slice 6 (T-30): a machine with a wrong subject or header is left out; a wrong state, transition, guard or trigger is reported once and left out, the machine stays; a state class without a base or with a keyword in the header is an error | src/snakeoil/reader/states.py | Specified by REQ-SRD-052 to 056 except "the machine stays" |
 | Slice 7 (T-35): a multiplicity of 1 to 1 means none written, so `Many[P, Literal[1]]` is written without brackets; a bound of 0 and an upper bound of 0 are accepted | src/snakeoil/reader/structure.py, writer/structure.py | Say so in REQ-SRD-065 and REQ-SWR-041, or give the model a flag |
@@ -332,7 +332,7 @@ Approved by: maldun, 2026-11-2
 - Result: 605 fast passed, 20 large passed (real pilot), strict mypy and `ruff check` clean.
 
 ## T-44 to T-47 (2026-12-01): derivation forms (slice 9)
-- T-44: `vocabulary.py` has `Requirement`, `Derivation`, `Original`, `Derived`, `usage`, `ref`, `satisfy`; `Part.__init__(**usages)`; IF-002 v8 dataclasses in `model.py`; `examples/corpus_derivation.pyio` (imports reformatted for ruff). Finding: the installed check `test_tc_lib_034_the_forms_pass_strict_mypy` had a snippet with two `from snakeoil import` lines (ruff I001); corrected by maldun with `staging/slice9/fix-vocabulary-test.sh`.
+- T-44: `vocabulary.py` has `Requirement`, `Derivation`, `Original`, `Derived`, `usage`, `ref`, `satisfy`; `Part.__init__(**usages)`; IF-002 v8 dataclasses in `model.py`; `examples/corpus_derivation.pyoil` (imports reformatted for ruff). Finding: the installed check `test_tc_lib_034_the_forms_pass_strict_mypy` had a snippet with two `from snakeoil import` lines (ruff I001); corrected by maldun with `staging/slice9/fix-vocabulary-test.sh`.
 - T-45, T-46: `reader/derivations.py` (new) and `reader/structure.py`: classes derived from `Requirement` or `Derivation`, `@usage` classes are no part definitions, module-level `x = T(...)` calls are part usages (an unknown class is now an error where a plain `x = foo()` was a warning), contexts with references, satisfy declarations and derivation usages; one error per bad element, the taken-name check runs over imports, definitions and the new elements (first line in the message). All 13 reader checks green at the first run.
 - T-47: `writer/derivations.py` (new) and `writer/structure.py`: block order requirement defs, derivation defs, usages, contexts after the state machines; the import line after `ScalarValues`; bindings sorted by the ends of the definition; collisions for the new names. Finding: the first golden had `part def X;`; the writer (as in all goldens) writes `part def X {` and `}`; corrected golden staged (`staging/slice9/fix-golden.sh`, accepted by the real pilot), until installed `TC-TRN-009` and `TC-WRT-011` stay red.
 - Unspecified behavior (for review): a derivation use binds ends to declarations of the same context only; the type of a declaration is not compared with the type of the end; `by` paths may start with a module-level usage without a reference; a `@usage` class with a base other than `Part` is read as a context anyway; `Requirement` with `@requirement` is left to the requirement reader.
@@ -362,7 +362,7 @@ Approved by: maldun, 2026-11-2
 ## T-49 (2026-12-05): fixes of A-22
 - Done test-first against the installed A-22 checks (11 fast and 1 large red at `plan-baseline-a22`) and a new unit test `tests/unit/test_examples_checkers.py` (red for the two thermostat examples).
 - `reader/structure.py`: `classify_without_base` (REQ-SRD-108): only a requirement class needs no base, any other top-level class without one is an error. `writer/names.py`: `_joined` keeps underscores between two digits (REQ-SWR-014).
-- Finding F-8 of the verification of G-MVP: the unused `noqa` in `thermostat.pyio` and the import order in `thermostat_structure.pyio` fixed; every example is now checked by ruff and strict mypy as a `.py` copy. `ruff check examples` still finds no `.pyio` file (configuration or user text: open, Phase 2).
+- Finding F-8 of the verification of G-MVP: the unused `noqa` in `thermostat.pyoil` and the import order in `thermostat_structure.pyoil` fixed; every example is now checked by ruff and strict mypy as a `.py` copy. `ruff check examples` still finds no `.pyoil` file (configuration or user text: open, Phase 2).
 - Changed an agent-written unit test: `test_f5_abstract_misuse_is_an_error` expects the one error about `@abstract` and allows the base-class error beside it.
 - Unspecified behavior (for review): the message names `Part` as the example of a base; `@abstract`, `@private` or `@public` on a class without a base give their own error as well; a package name from a file name follows the digit rule too (`lesson_1_2` stays).
 - Result (own feedback, not verification): 686 fast and 37 large pass (real pilot, the eight ports present), ruff and strict mypy clean on `src`.
@@ -622,22 +622,22 @@ Approved by: maldun, 2026-11-2
 
 ## Amendment A-33 (approved 2026-12-20, drafted 2026-12-15): a Snake example that describes the whole game
 - Source: maldun in chat (no growth; an agent could not build the game). Text: `amendment-a33-snake-game.md`.
-- Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyio`; `snake.pyio` unchanged.
+- Draft: REQ-REF-014; TC-REF-015, 016; TR-A33-001. New file `examples/snake_game.pyoil`; `snake.pyoil` unchanged.
 - Staged in `staging/a33/` with the tried model in `trial/`. The trial translates, is accepted by the pilot, and passes strict mypy and ruff.
 - No code change.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-20
 
 ## A-33 implemented (2026-12-15)
-- `examples/snake_game.pyio`, changelog. No change in `src/`. TC-REF-015, 016 green.
+- `examples/snake_game.pyoil`, changelog. No change in `src/`. TC-REF-015, 016 green.
 
 ## A-33, correction (2026-12-16): growing reset the round
 - Fault of the implementing session: `grow` goes from Running to Running, so it left and entered the state, which ran `save_highscore` and `new_round`. Pilot and checks only confirm form and declarations.
-- `examples/snake_game.pyio`: `new_round` on leaving Idle, `save_highscore` on entering Over; prose in plain words instead of Python names. The protected check is unchanged.
+- `examples/snake_game.pyoil`: `new_round` on leaving Idle, `save_highscore` on entering Over; prose in plain words instead of Python names. The protected check is unchanged.
 
 ## 2026-12-16: the Snake game and the language extensions go to G-SNAKE
 - maldun in chat: move the Snake example and the language extensions into the Snake goal, as an opportunity to think about extending the language.
-- New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyio` stay and are listed in the goal.
+- New, Proposed: `goals/G-SNAKE/goal.md`, `ideas/snake-goal-notes.md`; decision table `prototype/snake/DECISIONS.md`. No requirement, check, model or code changed; the faults of `snake_game.pyoil` stay and are listed in the goal.
 - `goal_check` GL1: G-MVP is still open beside it.
 
 ## Amendment A-34 (approved 2026-12-20, drafted 2026-12-16): findings H-1 to H-3 of `verification-report-a30-a32.md`
@@ -738,7 +738,7 @@ Approved by: maldun, 2026-11-2
 
 ## Amendment A-45 (approved 2026-12-20, drafted 2026-12-20): the licence of the files is checked
 - Source: maldun asked for tests after the change to MPL-2.0 (`33b9f48`, `relicense-mpl2.md`). Nothing checked the licence: HR-003 says all source files carry the identifier, and report 4 (`verification-report-g-mvp-4.md`, M-7) found the release material incomplete. Measured on `c71080b`: 11 files of `src/` and `tools/` have no identifier line (`src/snakeoil/model.py`, nine files of `src/snakeoil/refcheck/`, `tools/pins.toml`).
-- New requirement REQ-REP-005 (top, group 8, parent HR-003) and TC-REP-005; test requirement TR-A45-001 (the expected line and licence name are written in the check, and the scan is shown to report a file without the line and one with another identifier). Scope of the files: `.py`, `.pyio`, `.toml`, `.java`, `.el` in `src/`, `examples/` and `tools/`; the protected tests and `tests/unit` are not in it (decision of maldun: consistency check, no headers in the tests). The group name "Reproducibility and environment" is the nearest existing one; say if the requirement belongs elsewhere.
+- New requirement REQ-REP-005 (top, group 8, parent HR-003) and TC-REP-005; test requirement TR-A45-001 (the expected line and licence name are written in the check, and the scan is shown to report a file without the line and one with another identifier). Scope of the files: `.py`, `.pyoil`, `.toml`, `.java`, `.el` in `src/`, `examples/` and `tools/`; the protected tests and `tests/unit` are not in it (decision of maldun: consistency check, no headers in the tests). The group name "Reproducibility and environment" is the nearest existing one; say if the requirement belongs elsewhere.
 - Staged: `staging/a45/install-a45.sh` (requirements.md and test-spec.md rows and blocks with status Draft, protected `test-requirements.md`, protected `tests/acceptance/devenv/test_licence_a45.py`, `model_sync --write`). Run: `bash specs/snakeoil/staging/a45/install-a45.sh`.
 - Dry run in a copy of the repository: the script runs twice and the second run changes nothing; `trace_check` 0 errors once `architecture.sysml` has the satisfy link of REQ-REP-005 (the script adds it; my first dry run missed that error), `model_sync` no findings; the new check fails on `c71080b` with exactly the 11 files (2 other cases pass); after one header line in each of the 11 files: 3 new checks pass, 1194 fast checks pass, ruff and strict mypy clean. The headers are not added yet: they follow the install (test first), as an unprotected `fix` commit.
 - Needs maldun: the decision below, the install, then approval of REQ-REP-005 and TC-REP-005 (status Draft after the install).

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def real(example: str) -> str:
     out = io.StringIO()
-    path = ROOT / "examples" / f"{example}.pyio"
+    path = ROOT / "examples" / f"{example}.pyoil"
     assert main([str(path)], stdout=out, stderr=io.StringIO()) == 0
     return out.getvalue()
 

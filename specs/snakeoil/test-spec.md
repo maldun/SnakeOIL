@@ -234,20 +234,20 @@
 | TC-SWR-039 | REQ-SWR-035 | unit | 1 | the scenario of names in state machines | one error per collision and one warning for a reserved name | exact (stage 1) |
 | TC-SWR-040 | REQ-SWR-036 | unit | 1 | a machine on the part `gadget` (lower camel case), and one on the part `do` | one error naming the machine and the subject; no text is presented as valid | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
-| TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
+| TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyoil` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
 | TC-LIB-019 | REQ-LIB-019 | component | 1 | the annotations `Param[Out, Light]`, `Param[In, Light]`, `In` and `Out` in action classes | strict mypy reports no finding | exact (stage 1) |
 | TC-LIB-020 | REQ-LIB-020 | component | 1 | `flow(A.p, B.q)`, `perform(u.A)`, `perform(u.A, p=port.f)` and `connect(X.p, Y.q, perform=u.f)` in a model | strict mypy reports no finding, and each can be assigned or used as a statement as the form requires | exact (stage 1) |
-| TC-LIB-021 | REQ-LIB-021 | component | 1 | the action look-alike `examples/lamp_actions.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-021 | REQ-LIB-021 | component | 1 | the action look-alike `examples/lamp_actions.pyoil` | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-LIB-022 | REQ-LIB-022 | unit | 1 | a class derived from StateMachine with a nested class derived from State | both are valid classes; `StateMachine` and `State` are importable from snakeoil | exact (stage 1) |
 | TC-LIB-023 | REQ-LIB-023 | component | 1 | `@on_entry`, `@on_exit` and `@transition(Idle, Running, trigger=lambda g: g.key_in == "space")` on methods | strict mypy reports no finding | exact (stage 1) |
-| TC-LIB-024 | REQ-LIB-024 | component | 1 | the Snake model `examples/snake.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-024 | REQ-LIB-024 | component | 1 | the Snake model `examples/snake.pyoil` | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-RDR-012 | REQ-RDR-012 | component | 1 | the action look-alike read as a whole | one action definition with three nested actions, four parameters, two flows, one action usage, three performs and two interfaces with a perform, and no problem | exact (stage 1) |
 | TC-RDR-013 | REQ-RDR-013 | component | 1 | the Snake model read as a whole | one state machine GameFlow with subject SnakeGame, three states, two actions, two transitions with guards, and no problem | exact (stage 1) |
 | TC-WRT-007 | REQ-WRT-007 | component | 1 | the structure model of the action look-alike (stand-in) | the text equals the golden text of TC-TRN-005 | exact (stage 1) |
 | TC-WRT-008 | REQ-WRT-008 | component | 1 | the structure model of the Snake model (stand-in) | the text equals the golden text of TC-TRN-006 | exact (stage 1) |
-| TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyio` | exit 0 and the text of the scenario | exact (stage 1) |
-| TC-TRN-006 | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | component | 1 | translate `examples/snake.pyio` | exit 0 and the golden text | exact (stage 1) |
+| TC-TRN-005 | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 | component | 1 | translate `examples/lamp_actions.pyoil` | exit 0 and the text of the scenario | exact (stage 1) |
+| TC-TRN-006 | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 | component | 1 | translate `examples/snake.pyoil` | exit 0 and the golden text | exact (stage 1) |
 | TC-BEH-006 | REQ-BEH-006 | component | 1 | translate a model with the machine GameFlow of the part SnakeGame and a guard `g.key_in == "space"` | exit 0; the state definition has `ref snakeGame : SnakeGame;` and the guard reads `snakeGame.keyIn`; no feature is declared for the guard | exact (stage 1) |
 | TC-BEH-001 | REQ-BEH-001 | component | 1 | translate the Snake model | a `state def GameFlow` holding `state idle;`, `state running {` and `state over;` | exact (stage 1) |
 | TC-BEH-002 | REQ-BEH-002 | component | 1 | translate the Snake model | `entry; then idle;` before the states | exact (stage 1) |
@@ -262,7 +262,7 @@
 | TC-LIB-026 | REQ-LIB-026 | unit | 1 | `@abstract` on a part class | the decorator returns the same class object | exact (stage 1) |
 | TC-LIB-027 | REQ-LIB-027 | unit | 1 | `subsets("parts")` and `redefines(Engine.cyl)` as member values | both are importable and callable; the class body runs without error | exact (stage 1) |
 | TC-LIB-028 | REQ-LIB-028 | component | 1 | a model with Ref, Many, abstract, subsets and a redefinition with a more special type | strict mypy and ruff report no findings | exact (stage 1) |
-| TC-LIB-029 | REQ-LIB-029 | component | 1 | the four shipped originals `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio`, `corpus_redefinition.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-029 | REQ-LIB-029 | component | 1 | the four shipped originals `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil`, `corpus_redefinition.pyoil` | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-SRD-059 | REQ-SRD-059 | unit | 1 | an attribute class with `gear_setting: attribute[int]` and `accelerator_position: attribute[float]` | two members with name, type and line, in source order | exact (stage 1) |
 | TC-SRD-060 | REQ-SRD-060 | unit | 1 | a part member `status: attribute[VehicleStatus]` and one with an unknown class | a usage typed by the attribute definition; one error for the unknown class | exact (stage 1) |
 | TC-SRD-061 | REQ-SRD-061 | unit | 1 | a part member `driver: Ref[Person]` | a part usage marked reference with name, type and line | exact (stage 1) |
@@ -290,7 +290,7 @@
 | TC-LIB-030 | REQ-LIB-030 | component | 1 | `from snakeoil.lib.isq import TorqueValue` and `from snakeoil.lib.scalar_values import Integer` in a typed file | both imports pass strict mypy | exact (stage 1) |
 | TC-LIB-031 | REQ-LIB-031 | unit | 1 | `@private` and `@public` on a class | the class is returned unchanged | exact (stage 1) |
 | TC-LIB-032 | REQ-LIB-032 | unit | 1 | `comment("t")`, `comment("t", about=A)`, `doc("t", about=A)`, `public_import(X)` | each returns None and does nothing else | exact (stage 1) |
-| TC-LIB-033 | REQ-LIB-033 | component | 1 | the three shipped originals `examples/corpus_packages.pyio`, `corpus_comments.pyio`, `corpus_documentation.pyio` | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-LIB-033 | REQ-LIB-033 | component | 1 | the three shipped originals `examples/corpus_packages.pyoil`, `corpus_comments.pyoil`, `corpus_documentation.pyoil` | strict mypy and ruff report no findings | exact (stage 1) |
 | TC-RDR-015 | REQ-RDR-015 | component | 1 | the three package originals read as a whole | the imports, visibilities, aliases, documentation and comments of training 01 in the model, and no problem | exact (stage 1) |
 | TC-SRD-071 | REQ-SRD-071 | unit | 1 | `from snakeoil.lib.isq import TorqueValue` at line 3 | one private import of ISQ::TorqueValue at line 3 | exact (stage 1) |
 | TC-SRD-072 | REQ-SRD-072 | unit | 1 | `from snakeoil.lib.mass import Kilogram` at line 3 | one error naming the module mass at line 3 | exact (stage 1) |
@@ -340,8 +340,8 @@
 | SMOKE-TRN-006 | REQ-REF-008, REQ-WRT-010 | smoke | 3 | the three translated package originals checked by the real pilot | ACCEPTED each | verdict (stage 3) |
 | TC-REF-004 | REQ-REF-004 | large | 3 | the Flashlight ports from third_party/ (skipped if not fetched), structure half and, from slice 5, the full example | ACCEPTED | verdict (stage 3) |
 | TC-LIB-034 | REQ-LIB-034 | unit | 1 | `Requirement`, `Derivation`, `Original[R]`, `Derived[R]`, `usage`, `ref`, `satisfy` and `Part(sub=Part())` | each does nothing but return its input or an instance; `usage` and `ref` return their argument | exact (stage 1) |
-| TC-LIB-035 | REQ-LIB-035 | component | 1 | the shipped original `examples/corpus_derivation.pyio` copied to a .py file | strict mypy and ruff report no findings | exact (stage 1) |
-| TC-RDR-016 | REQ-RDR-016 | component | 1 | `examples/corpus_derivation.pyio` read as a whole | three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem | exact (stage 1) |
+| TC-LIB-035 | REQ-LIB-035 | component | 1 | the shipped original `examples/corpus_derivation.pyoil` copied to a .py file | strict mypy and ruff report no findings | exact (stage 1) |
+| TC-RDR-016 | REQ-RDR-016 | component | 1 | `examples/corpus_derivation.pyoil` read as a whole | three requirement definitions, the derivation StopDerivation with three ends, the usage vehicle with two nested usages, the context SafetyCase with a reference, three satisfy declarations and one derivation usage, and no problem | exact (stage 1) |
 | TC-SRD-100 | REQ-SRD-095 | unit | 1 | `class StopInTime(Requirement)` with a docstring and `class BrakeForce(Requirement): ...` | two requirement definitions, the first with its documentation | exact (stage 1) |
 | TC-SRD-101 | REQ-SRD-096 | unit | 1 | a class derived from Requirement with `subject = Vehicle` | one error naming the class and the requirement mark at its line | exact (stage 1) |
 | TC-SRD-102 | REQ-SRD-097 | unit | 1 | a derivation class with `stop: Original[StopInTime]` and two `Derived` members | three ends in source order with kind and type | exact (stage 1) |
@@ -362,7 +362,7 @@
 | TC-REF-012 | REQ-REF-012 | large | 3 | a model and eight copies, each with one change | differences for each copy | exact (stage 3) |
 | TC-REF-013 | REQ-REF-012 | large | 3 | a model, a reordered and a relaid copy | no difference | exact (stage 3) |
 | TC-REF-014 | REQ-REF-013 | large | 3 | each port, its fetched original and the rewrite rules (skipped if not fetched) | no difference | exact (stage 3) |
-| TC-REF-015 | REQ-REF-014 | component | 1 | translate `examples/snake_game.pyio` | exit 0, the declarations of the game, a warning that the prose is not verified | exact (stage 1) |
+| TC-REF-015 | REQ-REF-014 | component | 1 | translate `examples/snake_game.pyoil` | exit 0, the declarations of the game, a warning that the prose is not verified | exact (stage 1) |
 | TC-REF-016 | REQ-REF-014 | large | 3 | the translated Snake game checked by the pilot | ACCEPTED | exact (stage 3) |
 | TC-REF-017 | REQ-REF-012 | large | 3 | pairs of files that differ in where an element stands, a value or the number of elements | differences for each | exact (stage 3) |
 | TC-REF-018 | REQ-REF-012 | large | 3 | a paragraph wrapped at another place | no difference | exact (stage 3) |
@@ -440,26 +440,26 @@
 | TC-SYN-002 | REQ-SYN-002 | component | 1 | Model code is not executed: a model with `os.system("touch ran")` and `open("ran2", "w")` at module level, run in an empty folder | exit code 0; neither `ran` nor `ran2` exists | exact (stage 1) |
 | TC-SYN-003 | REQ-SYN-003 | component | 1 | Features without a type annotation are reported: three models: a part member `on = 1`; a port function parameter `setpoint` without annotation; a constraint parameter `l` without annotation | exit code 1 and an error at the line of the feature naming `on`, `setpoint` and `l` | exact (stage 1) |
 | TC-SYN-006 | REQ-SYN-006 | component | 1 | A state machine is a class with nested states: a part Lamp and `class LampFlow(StateMachine)` with `subject = Lamp` and the nested states Off (initial) and On | the text has `state def LampFlow` with `state off;` and `state on;` and `entry; then off;` | exact (stage 1) |
-| TC-SYN-007 | REQ-SYN-007 | component | 1 | A declarative port is read: lamp.pyio | the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;` | exact (stage 1) |
+| TC-SYN-007 | REQ-SYN-007 | component | 1 | A declarative port is read: lamp.pyoil | the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;` | exact (stage 1) |
 | TC-SYN-009 | REQ-SYN-009 | component | 1 | Unit types of the four base types: classes derived from int, float, bool and str with the body `pass`, and a part attribute typed by the int one | `attribute def` Count :> Integer, Ratio :> Real, Flag :> Boolean, Tag :> String; the attribute is typed Count | exact (stage 1) |
-| TC-SYN-010 | REQ-SYN-010 | component | 1 | A signature port is read: lamp.pyio | the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;` | exact (stage 1) |
-| TC-STR-001 | REQ-STR-001 | component | 1 | One package named after the module: lamp.pyio | the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line | exact (stage 1) |
-| TC-STR-002 | REQ-STR-002 | component | 1 | The scalar library is imported first: lamp.pyio with and without module docstring | in both the first import inside the package is `private import ScalarValues::*;`; only the package doc comes before it | exact (stage 1) |
-| TC-STR-003 | REQ-STR-003 | component | 1 | Scalar types are mapped: lamp.pyio | `attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;` | exact (stage 1) |
-| TC-STR-004 | REQ-STR-004 | component | 1 | Part classes are part definitions: lamp.pyio | `part def Sensor` and `part def Heater`, and no other part definition | exact (stage 1) |
-| TC-STR-005 | REQ-STR-005 | component | 1 | A member typed by a part is a part usage: lamp.pyio | `part sensor : Sensor;` inside Heater | exact (stage 1) |
-| TC-STR-006 | REQ-STR-006 | component | 1 | Scalar and unit members are attributes: lamp.pyio | `attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater | exact (stage 1) |
-| TC-STR-007 | REQ-STR-007 | component | 1 | Member names in lower camel case, type names unchanged: lamp.pyio | `max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names | exact (stage 1) |
-| TC-STR-008 | REQ-STR-008 | component | 1 | A declarative port: lamp.pyio | `port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater | exact (stage 1) |
-| TC-STR-009 | REQ-STR-009 | component | 1 | A signature port: lamp.pyio | `port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`; `port status : HeaterStatusPort;` inside Heater | exact (stage 1) |
-| TC-STR-010 | REQ-STR-010 | component | 1 | Unit types are attribute definitions: lamp.pyio | `attribute def Celsius :> Real;` | exact (stage 1) |
-| TC-DGN-001 | REQ-DGN-001 | component | 1 | A problem names file, line and element: `undef.pyio` with `level: Brightness` at line 5 | exit code 1 and a message with `undef.pyio`, line 5 and `Brightness` | exact (stage 1) |
+| TC-SYN-010 | REQ-SYN-010 | component | 1 | A signature port is read: lamp.pyoil | the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;` | exact (stage 1) |
+| TC-STR-001 | REQ-STR-001 | component | 1 | One package named after the module: lamp.pyoil | the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line | exact (stage 1) |
+| TC-STR-002 | REQ-STR-002 | component | 1 | The scalar library is imported first: lamp.pyoil with and without module docstring | in both the first import inside the package is `private import ScalarValues::*;`; only the package doc comes before it | exact (stage 1) |
+| TC-STR-003 | REQ-STR-003 | component | 1 | Scalar types are mapped: lamp.pyoil | `attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;` | exact (stage 1) |
+| TC-STR-004 | REQ-STR-004 | component | 1 | Part classes are part definitions: lamp.pyoil | `part def Sensor` and `part def Heater`, and no other part definition | exact (stage 1) |
+| TC-STR-005 | REQ-STR-005 | component | 1 | A member typed by a part is a part usage: lamp.pyoil | `part sensor : Sensor;` inside Heater | exact (stage 1) |
+| TC-STR-006 | REQ-STR-006 | component | 1 | Scalar and unit members are attributes: lamp.pyoil | `attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater | exact (stage 1) |
+| TC-STR-007 | REQ-STR-007 | component | 1 | Member names in lower camel case, type names unchanged: lamp.pyoil | `max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names | exact (stage 1) |
+| TC-STR-008 | REQ-STR-008 | component | 1 | A declarative port: lamp.pyoil | `port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater | exact (stage 1) |
+| TC-STR-009 | REQ-STR-009 | component | 1 | A signature port: lamp.pyoil | `port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`; `port status : HeaterStatusPort;` inside Heater | exact (stage 1) |
+| TC-STR-010 | REQ-STR-010 | component | 1 | Unit types are attribute definitions: lamp.pyoil | `attribute def Celsius :> Real;` | exact (stage 1) |
+| TC-DGN-001 | REQ-DGN-001 | component | 1 | A problem names file, line and element: `undef.pyoil` with `level: Brightness` at line 5 | exit code 1 and a message with `undef.pyoil`, line 5 and `Brightness` | exact (stage 1) |
 | TC-DGN-002 | REQ-DGN-002 | component | 1 | An undefined type is reported: the model of TC-DGN-001 | the message says that the type `Brightness` is undefined | exact (stage 1) |
 | TC-DGN-003 | REQ-DGN-003 | component | 1 | Unsupported constructs are reported: models with, one each: a part member without annotation; a class without a base; a top-level statement `y = 5` | a message at the line of the construct for each: an error for the first two, a warning for the third | exact (stage 1) |
 | TC-DGN-004 | REQ-DGN-004 | component | 1 | Reserved names are reported: a part with the attribute `start` at line 5 | exit code 0 and a warning at line 5 naming `start` as used by the SysML libraries | exact (stage 1) |
 | TC-DGN-005 | REQ-DGN-005 | component | 1 | No output when there is an error: the model of TC-DGN-001 | nothing on standard output; the output file is not created | exact (stage 1) |
-| TC-REP-001 | REQ-REP-001 | component | 1 | Identical output: `examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders | the two outputs of each model are equal byte for byte | exact (stage 1) |
-| TC-REP-002 | REQ-REP-002 | component | 1 | Translation needs no network: `examples/thermostat.pyio` and a process in which creating a socket raises | exit code 0 and the text equals that of a normal run | exact (stage 1) |
+| TC-REP-001 | REQ-REP-001 | component | 1 | Identical output: `examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders | the two outputs of each model are equal byte for byte | exact (stage 1) |
+| TC-REP-002 | REQ-REP-002 | component | 1 | Translation needs no network: `examples/thermostat.pyoil` and a process in which creating a socket raises | exit code 0 and the text equals that of a normal run | exact (stage 1) |
 | TC-REP-003 | REQ-REP-003 | component | 1 | One command per check: DEV_MODE=local | exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src` | exact (stage 1) |
 | TC-REP-004 | REQ-REP-004 | unit | 0 | The container recipe: `containers/Containerfile` and `requirements-dev.lock` | the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them | exact (stage 0) |
 | TC-REP-005 | REQ-REP-005 | unit | 0 | the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README, and three small files made by the check | every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it | exact (stage 0) |
@@ -470,19 +470,19 @@
 | TC-IFC-001 | IF-001 | contract | 1 | Vocabulary: stand-in and real package: the stand-in vocabulary and the package snakeoil | Part, Port, Requirement, StateMachine, implies and always can be imported; a class can derive from Part, Requirement and StateMachine; implies and always can be called | exact (stage 1) |
 | TC-IFC-003 | IF-003 | contract | 1 | SysML text: stand-in and real writer: the stand-in that replays the expected files of the thermostat structure and Snake models, and the real translation of both | the text starts with `package ` or the package's name line and ends with `}` and a line feed, without carriage returns; two requests give the same text, and stand-in and real text are equal | exact (stage 1) |
 | TC-IFC-005 | IF-005 | contract | 1 | Check report: stand-in and real reader of transcripts: the stand-in reports and the reports read from the recorded transcripts `accepted_clean`, `accepted_with_warning`, `rejected_broken` | accepted, accepted, rejected; each message has severity ERROR or WARNING and a text; line and column are both numbers or both empty; a report is accepted exactly if it has no ERROR | exact (stage 1) |
-| TC-IFC-007 | IF-007 | contract | 1 | Behavior model: stand-in and real reader: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio` | each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order; stand-in and real list are equal | exact (stage 1) |
+| TC-IFC-007 | IF-007 | contract | 1 | Behavior model: stand-in and real reader: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyoil` | each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order; stand-in and real list are equal | exact (stage 1) |
 | TC-IFC-008 | IF-008 | contract | 1 | Fragments: stand-in and real writers: the blocks of the stand-in and the blocks of the requirement writer (thermostat) and the behavior writer (Snake) | every block is a non-empty list of lines indented for the package body, without a package line; each real block is one contiguous piece of the written package, in the order given | exact (stage 1) |
 | TC-INT-001 | IF-002, IF-003, IF-005 | integration | 1 | N-0 step 0: walking skeleton, all stand-ins: stand-ins for vocabulary, structure model, problem sink, SysML text and check report | the chain ends with an accepted report and no error in the sink | exact (stage 1) |
 | TC-INT-002 | REQ-ENV-005 | integration | 1 | N-0 step 1: real development environment: the chain of step 0 as a script | exit code 0 for the working chain, and a non-zero exit code when the script fails | exact (stage 1) |
 | TC-INT-003 | IF-003, IF-005 | integration | 1 | N-0 step 2: real reference check: the replayed SysML text in a file, the real check code and a fake runner with recorded transcripts | the real report has the same verdict and messages as the report stand-in, for an accepted and a rejected run | exact (stage 1) |
-| TC-INT-004 | IF-001 | integration | 1 | N-0 step 3: real vocabulary: `examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2 | no finding, and every name the examples import is provided by the real package; the chain ends accepted | exact (stage 1) |
+| TC-INT-004 | IF-001 | integration | 1 | N-0 step 3: real vocabulary: `examples/thermostat_structure.pyoil` and `examples/snake.pyoil` as `.py` copies; the rest as in step 2 | no finding, and every name the examples import is provided by the real package; the chain ends accepted | exact (stage 1) |
 | TC-INT-005 | IF-004 | integration | 1 | N-0 step 4: real diagnostics: the chain of step 3 with the real problem sink | both are listed in order, formatted `file:line:column: kind: message [name]`, and the error flag is set | exact (stage 1) |
-| TC-INT-006 | IF-002, REQ-SYN-005, REQ-SYN-009 | integration | 1 | N-0 step 5: real reader: the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed | the structure model equals the structure stand-in; the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error | exact (stage 1) |
+| TC-INT-006 | IF-002, REQ-SYN-005, REQ-SYN-009 | integration | 1 | N-0 step 5: real reader: the real reader on `examples/thermostat_structure.pyoil` and `examples/thermostat.pyoil`, the writer still replayed | the structure model equals the structure stand-in; the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error | exact (stage 1) |
 | TC-INT-007 | IF-003, REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-RQT-003, REQ-RQT-005, REQ-STR-002, REQ-STR-003, REQ-STR-005, REQ-STR-007, REQ-STR-008, REQ-STR-009, REQ-STR-010, REQ-REF-004, REQ-REF-010 | integration | 3 | N-0 step 6: the whole translator, no stand-in: the examples thermostat, thermostat_structure and snake, a broken model, a missing path and, if present, the OMG ports | standard output equals the expected file, and -o writes the same text; exit codes 0, 1 for the broken model and 2 with the path for the missing one; the thermostat text holds the requirement documentation and the `// always` comment; the pilot accepts the outputs and the ports (skipped if absent) | verdict (stage 1 and 3) |
 | TC-INT-008 | IF-002, IF-006, IF-007 | integration | 1 | N-2 step 0: reader skeleton: the stand-ins of the structure, requirement and behavior models | every requirement subject and every machine subject is a part of the structure model it belongs to | exact (stage 1) |
-| TC-INT-009 | IF-002, REQ-RDR-010 | integration | 1 | N-2 step 1: real structure reader: `examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct | unit types and parts equal the stand-in's; the problem is named after the member concerned | exact (stage 1) |
-| TC-INT-010 | IF-006 | integration | 1 | N-2 step 2: real requirement reader: `examples/thermostat.pyio` read by the real structure and requirement readers | they equal the requirement stand-in, and every subject is a part the structure reader found | exact (stage 1) |
-| TC-INT-011 | IF-007 | integration | 1 | N-2 step 3: real behavior reader: `examples/snake.pyio` and a machine whose subject is no part | the machines equal the behavior stand-in; one error names the machine and its line | exact (stage 1) |
+| TC-INT-009 | IF-002, REQ-RDR-010 | integration | 1 | N-2 step 1: real structure reader: `examples/thermostat_structure.pyoil`, `examples/snake.pyoil` and a model with a bad construct | unit types and parts equal the stand-in's; the problem is named after the member concerned | exact (stage 1) |
+| TC-INT-010 | IF-006 | integration | 1 | N-2 step 2: real requirement reader: `examples/thermostat.pyoil` read by the real structure and requirement readers | they equal the requirement stand-in, and every subject is a part the structure reader found | exact (stage 1) |
+| TC-INT-011 | IF-007 | integration | 1 | N-2 step 3: real behavior reader: `examples/snake.pyoil` and a machine whose subject is no part | the machines equal the behavior stand-in; one error names the machine and its line | exact (stage 1) |
 | TC-INT-012 | IF-008 | integration | 1 | N-3 step 0: writer skeleton: stand-in blocks for structure, requirements and behavior and the replayed expected text | the collected blocks are in the order structure, behavior, requirements, each found in the replayed text | exact (stage 1) |
 | TC-INT-013 | IF-002, IF-003 | integration | 1 | N-3 step 1: real structure writer: the structure stand-in of the thermostat | the text equals the expected file of the thermostat structure | exact (stage 1) |
 | TC-INT-014 | IF-006, IF-008 | integration | 1 | N-3 step 2: real requirement writer: the requirement stand-in and its structure model | the requirement definitions come after the part definitions, as the blocks of the requirement writer, and each requirement prose gives a warning | exact (stage 1) |
@@ -706,13 +706,13 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-LIB-008 – No findings
 - Verifies: REQ-LIB-008
-- Given: The example model `examples/thermostat_structure.pyio` copied to a .py file.
+- Given: The example model `examples/thermostat_structure.pyoil` copied to a .py file.
 - When: The strict type checker is run on the copy.
 - Then: It reports no findings.
 
 ### TC-DIA-001 – Six fields readable
 - Verifies: REQ-DIA-001
-- Given: A problem with file m.pyio, line 4, column 5, name Foo, kind error, message undefined type.
+- Given: A problem with file m.pyoil, line 4, column 5, name Foo, kind error, message undefined type.
 - When: The problem is reported to a Diagnostics and read back.
 - Then: File, line, column, name, kind and message are the given values.
 
@@ -726,7 +726,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-DIA-003
 - Given: The problem of TC-DIA-001.
 - When: The problem is formatted.
-- Then: The result is `m.pyio:4:5: error: undefined type [Foo]`.
+- Then: The result is `m.pyoil:4:5: error: undefined type [Foo]`.
 
 ### TC-DIA-004 – Order kept
 - Verifies: REQ-DIA-004
@@ -760,7 +760,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-RDR-002 – Parts and unit type read
 - Verifies: REQ-RDR-002
-- Given: The example model `examples/thermostat_structure.pyio`.
+- Given: The example model `examples/thermostat_structure.pyoil`.
 - When: `read_model` is run on it.
 - Then: The model has the parts TemperatureSensor, Heater and Thermostat in this order and the unit type Celsius; no problem is reported.
 
@@ -953,7 +953,7 @@ none in slice 1 (no performance bound; HR decision).
 ### TC-TRN-001 – Same text as the golden file
 - Verifies: REQ-TRN-001
 - Given: The example model and an output path.
-- When: `translate examples/thermostat_structure.pyio` and `translate ... -o out.sysml` are run.
+- When: `translate examples/thermostat_structure.pyoil` and `translate ... -o out.sysml` are run.
 - Then: Without -o the text on standard output equals the golden file; with -o the file equals the golden file and standard output is empty.
 
 ### TC-TRN-002 – 0, 1, 2
@@ -964,9 +964,9 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-TRN-003 – Path named, exit 2
 - Verifies: REQ-TRN-003
-- Given: No file nope.pyio.
-- When: `translate nope.pyio` is run.
-- Then: The path nope.pyio is named and the exit code is 2.
+- Given: No file nope.pyoil.
+- When: `translate nope.pyoil` is run.
+- Then: The path nope.pyoil is named and the exit code is 2.
 
 ### TC-IFC-002 – Same invariants
 - Verifies: IF-002
@@ -1453,7 +1453,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-LIB-017 – The lamp example passes strict mypy and the style check
 - Verifies: REQ-LIB-017
-- Given: the example `examples/lamp_structure.pyio` copied to a .py file
+- Given: the example `examples/lamp_structure.pyoil` copied to a .py file
 - When: strict mypy and ruff (the rules of the project) are run on the copy
 - Then: both report no findings
 
@@ -1477,7 +1477,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-LIB-021 – The action look-alike passes strict mypy and the style check
 - Verifies: REQ-LIB-021
-- Given: the example `examples/lamp_actions.pyio` copied to a .py file
+- Given: the example `examples/lamp_actions.pyoil` copied to a .py file
 - When: strict mypy and ruff (the rules of the project) are run on the copy
 - Then: both report no findings
 
@@ -1495,7 +1495,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-LIB-024 – The Snake model passes strict mypy and the style check
 - Verifies: REQ-LIB-024
-- Given: the example `examples/snake.pyio` (written in T-33) copied to a .py file
+- Given: the example `examples/snake.pyoil` (written in T-33) copied to a .py file
 - When: strict mypy and ruff (the rules of the project) are run on the copy
 - Then: both report no findings
 
@@ -1772,19 +1772,19 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-RDR-011 – The lamp example is read as a whole
 - Verifies: REQ-RDR-011
-- Given: the example `examples/lamp_structure.pyio`
+- Given: the example `examples/lamp_structure.pyoil`
 - When: read_model is run on it
 - Then: two attribute definitions, two port definitions, the part Room with the usages person, lamp, wall and the interface person_to_lamp, and no problem
 
 ### TC-RDR-012 – The action look-alike is read as a whole
 - Verifies: REQ-RDR-012
-- Given: the example `examples/lamp_actions.pyio`
+- Given: the example `examples/lamp_actions.pyoil`
 - When: read_model is run on it
 - Then: one action definition Illuminate with the nested actions press, radiate and receive, the parameters request out typed Request, request in untyped, glow out typed Glow and glow in typed Glow, the flows request_flow and glow_flow, one action usage illuminate of Illuminate, the performs of press (person), radiate (lamp, two bindings, directions in and out) and receive (wall), two interfaces each with the perform of its flow, and no problem
 
 ### TC-RDR-013 – The Snake model is read as a whole
 - Verifies: REQ-RDR-013
-- Given: the example `examples/snake.pyio`
+- Given: the example `examples/snake.pyoil`
 - When: read_model is run on it
 - Then: one state machine GameFlow at its line with the subject SnakeGame; the states idle (initial), running (entry action reset_score, exit action save_highscore) and over; the transitions begin (idle to running, guard on `keyIn == "space"`) and crash (running to over, guard `wallHit or selfHit`); and no problem
 
@@ -1953,7 +1953,7 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-TRN-004 – The lamp example is translated
 - Verifies: REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015
-- Given: `examples/lamp_structure.pyio`
+- Given: `examples/lamp_structure.pyoil`
 - When: `translate` is run on it
 - Then: the exit code is 0 and the output is exactly:
 ```
@@ -1996,7 +1996,7 @@ package LampStructure {
 
 ### TC-TRN-005 – The action look-alike is translated
 - Verifies: REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020
-- Given: `examples/lamp_actions.pyio`
+- Given: `examples/lamp_actions.pyoil`
 - When: `translate` is run on it
 - Then: the exit code is 0 and the output is exactly:
 ```
@@ -2064,8 +2064,8 @@ package LampActions {
 
 ### TC-TRN-006 – The Snake model is translated
 - Verifies: REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006
-- Note: the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyio` exists, together with the amended TC-BEH-006
-- Given: `examples/snake.pyio` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013
+- Note: the golden text is a sketch of the target form (pilot spike 2026-11-28); it is fixed when `examples/snake.pyoil` exists, together with the amended TC-BEH-006
+- Given: `examples/snake.pyoil` (written in T-33): the part SnakeGame with the attributes keyIn (String), wallHit and selfHit (Boolean), and the state machine GameFlow of TC-RDR-013
 - When: `translate` is run on it
 - Then: the exit code is 0 and the output is exactly:
 ```
@@ -2101,25 +2101,25 @@ package Snake {
 
 ### TC-BEH-001 – A machine and its states are written as a state definition
 - Verifies: REQ-BEH-001
-- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)
+- Given: `examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over)
 - When: `translate` is run on it
 - Then: the text has `state def GameFlow {` and, inside it, the states `state idle;`, `state running {` (with a body) and `state over;`, and no other state
 
 ### TC-BEH-002 – The initial state is the target of the entry transition
 - Verifies: REQ-BEH-002
-- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over)
+- Given: `examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over)
 - When: `translate` is run on it
 - Then: the line `entry; then idle;` is the first line after the reference in `state def GameFlow`, before `state idle;`, and Running and Over are not the target
 
 ### TC-BEH-003 – Entry and exit actions
 - Verifies: REQ-BEH-003
-- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) where Running has the methods `reset_score` under `@on_entry` and `save_highscore` under `@on_exit`
+- Given: `examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over) where Running has the methods `reset_score` under `@on_entry` and `save_highscore` under `@on_exit`
 - When: `translate` is run on it
 - Then: the state `running` has the lines `entry action resetScore; // ...` and `exit action saveHighscore; // ...`, and the states idle and over have no action
 
 ### TC-BEH-004 – Transitions
 - Verifies: REQ-BEH-004
-- Given: `examples/snake.pyio` (the machine GameFlow with the states Idle (initial), Running and Over) with the transitions begin (Idle to Running) and crash (Running to Over)
+- Given: `examples/snake.pyoil` (the machine GameFlow with the states Idle (initial), Running and Over) with the transitions begin (Idle to Running) and crash (Running to Over)
 - When: `translate` is run on it
 - Then: the text has `transition begin first idle if snakeGame.keyIn == "space" then running;` and `transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;`, in this order, after the states
 
@@ -2149,7 +2149,7 @@ package Snake {
 
 ### TC-REF-004 – The Flashlight structure half is accepted
 - Verifies: REQ-REF-004
-- Given: the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyio` (structure half) and, from slice 5, `flashlight.pyio` (structure and actions)
+- Given: the ports of the OMG Flashlight example in `third_party/omg-ports/` (not committed; each part of the check is skipped if its port is absent): `flashlight_structure.pyoil` (structure half) and, from slice 5, `flashlight.pyoil` (structure and actions)
 - When: each is translated and the result is checked by the pilot
 - Then: the verdict is ACCEPTED, and the deviations of `docs/deviations.md` (D-1 to D-7) are the only differences from the example
 
@@ -2179,7 +2179,7 @@ package Snake {
 
 ### TC-LIB-029 – Corpus structure examples pass the checks
 - Verifies: REQ-LIB-029
-- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` (written in slice 7) copied to .py files
+- Given: `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil` (written in slice 7) copied to .py files
 - When: strict mypy and ruff are run on each copy
 - Then: both report no findings for each
 
@@ -2257,7 +2257,7 @@ package Snake {
 
 ### TC-RDR-014 – The corpus structure examples are read as a whole
 - Verifies: REQ-RDR-014
-- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`
+- Given: `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil`
 - When: read_model is run on each
 - Then: parts: the attribute definition VehicleStatus with two members, the part Vehicle with mass, status, eng and the reference driver, and no problem; generalization: the abstract Vehicle and the general types of the three derived parts; subsetting: parts as `[*]`, eng and trans subsetting it, wheels as `[4]` subsetting it; redefinition: smallEng and bigEng redefining eng, cyl as `[4..6]` and its two redefinitions with `[4]` and `[6]`
 
@@ -2312,7 +2312,7 @@ package Snake {
 ### TC-TRN-007 – The corpus structure examples are translated
 - Verifies: REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027
 - Note: the golden texts are `tests/helpers/golden/corpus_parts.sysml`, `corpus_generalization.sysml`, `corpus_subsetting.sysml`, `corpus_redefinition.sysml` and `same_name_redefinition.sysml`; they follow the target forms of PRT-13 to PRT-17 with the writer's order of definitions (attribute definitions first, parts in source order, an empty part ends with `;`) and were accepted by the real pilot on 2026-11-29
-- Given: `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio`, and a model whose member `cyl` redefines the member `cyl` of its general type
+- Given: `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil`, and a model whose member `cyl` redefines the member `cyl` of its general type
 - When: `translate` is run on each
 - Then: the exit code is 0 and each output equals its golden file
 
@@ -2354,7 +2354,7 @@ package Snake {
 
 ### TC-RDR-015 – The corpus package examples are read as a whole
 - Verifies: REQ-RDR-015
-- Given: `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`
+- Given: `examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil`
 - When: read_model is run on each
 - Then: packages: the public import of ISQ::TorqueValue, the private part Automobile, the aliases Car (of Automobile) and Torque (of ISQ::TorqueValue) and the package documentation; comments: the named comment Comment1, the comment about Automobile and a comment about the alias Car; documentation: the documentation of Automobile and of the alias Car; no problem for any
 
@@ -2517,7 +2517,7 @@ package Snake {
 ### TC-TRN-008 – The corpus package examples are translated
 - Verifies: REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034
 - Note: the golden texts are `specs/snakeoil/staging/slice8/golden/corpus_packages.sysml`, `corpus_comments.sysml` and `corpus_documentation.sysml` (installed as `tests/helpers/golden/...`); the package carries the docstring of the module as `doc`; each element block follows a blank line; they were accepted by the real pilot on 2026-11-29
-- Given: `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio`
+- Given: `examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil`
 - When: `translate` is run on each
 - Then: the exit code is 0 and each output equals its golden file
 
@@ -2659,13 +2659,13 @@ package Snake {
 
 ### TC-LIB-035 – Corpus derivation example passes the checks
 - Verifies: REQ-LIB-035
-- Given: the shipped original `examples/corpus_derivation.pyio` copied to a .py file
+- Given: the shipped original `examples/corpus_derivation.pyoil` copied to a .py file
 - When: strict mypy and ruff are run on the copy
 - Then: both report no findings
 
 ### TC-RDR-016 – The corpus derivation example is read as a whole
 - Verifies: REQ-RDR-016
-- Given: `examples/corpus_derivation.pyio`
+- Given: `examples/corpus_derivation.pyoil`
 - When: read_model is run on it
 - Then: the part definitions Vehicle, Brakes and Controller; the requirement definitions StopInTime (documentation "The vehicle stops within the allowed distance."), BrakeForce and BrakeResponse; the derivation StopDerivation with the ends stop (original, StopInTime), force and response (derived); the usage vehicle of Vehicle with the usages brakes and controller; the context SafetyCase with the documentation, the reference vehicle, the declarations stop_in_time, brake_force and brake_response with the paths vehicle, vehicle.brakes and vehicle.controller, and one anonymous derivation usage of StopDerivation binding stop to stop_in_time, force to brake_force and response to brake_response; no problem
 
@@ -2749,7 +2749,7 @@ package Snake {
 
 ### TC-WRT-011 – The corpus derivation example is written as the golden text
 - Verifies: REQ-WRT-011
-- Given: the structure model of `examples/corpus_derivation.pyio`, built by hand with the classes of IF-002 v8 (the reader is not used)
+- Given: the structure model of `examples/corpus_derivation.pyoil`, built by hand with the classes of IF-002 v8 (the reader is not used)
 - When: it is written
 - Then: the text equals the golden text of TC-TRN-009 byte for byte
 
@@ -2804,7 +2804,7 @@ package Snake {
 ### TC-TRN-009 – The corpus derivation example is translated
 - Verifies: REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040
 - Note: the golden text is `specs/snakeoil/staging/slice9/golden/corpus_derivation.sysml` (installed as `tests/helpers/golden/corpus_derivation.sysml`); the package carries the docstring of the module as `doc`; each element block follows a blank line; it was accepted by the real pilot on 2026-12-01
-- Given: `examples/corpus_derivation.pyio`
+- Given: `examples/corpus_derivation.pyoil`
 - When: `translate` is run on it
 - Then: the exit code is 0 and the output equals the golden file
 
@@ -2865,7 +2865,7 @@ package Snake {
 
 ### TC-SYN-007 – A declarative port is read
 - Verifies: REQ-SYN-007
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`
 
@@ -2878,79 +2878,79 @@ package Snake {
 
 ### TC-SYN-010 – A signature port is read
 - Verifies: REQ-SYN-010
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;`
 
 ### TC-STR-001 – One package named after the module
 - Verifies: REQ-STR-001
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line
 
 ### TC-STR-002 – The scalar library is imported
 - Verifies: REQ-STR-002
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`); and the same model with a module docstring
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`); and the same model with a module docstring
 - When: it is translated
 - Then: in both texts the first import inside the package is `private import ScalarValues::*;`
 - And: without docstring it is the first line inside the package, with docstring only the package's `doc` comes before it
 
 ### TC-STR-003 – Scalar types are mapped
 - Verifies: REQ-STR-003
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `attribute count : Integer;`, `attribute gain : Real;`, `attribute active : Boolean;`, `attribute label : String;`
 
 ### TC-STR-004 – Part classes are part definitions
 - Verifies: REQ-STR-004
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `part def Sensor` and `part def Heater`, and no other part definition
 
 ### TC-STR-005 – A member typed by a part is a part usage
 - Verifies: REQ-STR-005
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `part sensor : Sensor;` inside Heater
 
 ### TC-STR-006 – Scalar and unit members are attributes
 - Verifies: REQ-STR-006
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater
 
 ### TC-STR-007 – Member names in lower camel case, type names unchanged
 - Verifies: REQ-STR-007
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `max_value` is written `maxValue` and `power_on` is written `powerOn`
 - And: Celsius, Sensor and Heater keep their names
 
 ### TC-STR-008 – A declarative port
 - Verifies: REQ-STR-008
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`
 - And: `port powerOn : HeaterPowerOnPort;` inside Heater
 
 ### TC-STR-009 – A signature port
 - Verifies: REQ-STR-009
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`
 - And: `port status : HeaterStatusPort;` inside Heater
 
 ### TC-STR-010 – Unit types are attribute definitions
 - Verifies: REQ-STR-010
-- Given: the model `lamp.pyio` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
+- Given: the model `lamp.pyoil` (a unit type `Celsius(float)`; a part Sensor with `max_value: attribute[Celsius]`; a part Heater with `sensor: Sensor`, attributes `count` int, `gain` float, `active` bool, `label` str, `power_on: Port[In, bool]` and `@port def status(self, setpoint: Celsius) -> Celsius`)
 - When: it is translated
 - Then: `attribute def Celsius :> Real;`
 
 ### TC-DGN-001 – A problem names file, line and element
 - Verifies: REQ-DGN-001
-- Given: `undef.pyio` with `level: Brightness` at line 5
+- Given: `undef.pyoil` with `level: Brightness` at line 5
 - When: it is translated
-- Then: exit code 1 and a message with `undef.pyio`, line 5 and `Brightness`
+- Then: exit code 1 and a message with `undef.pyoil`, line 5 and `Brightness`
 
 ### TC-DGN-002 – An undefined type is reported
 - Verifies: REQ-DGN-002
@@ -2979,13 +2979,13 @@ package Snake {
 
 ### TC-REP-001 – Identical output
 - Verifies: REQ-REP-001
-- Given: `examples/snake.pyio` and `examples/thermostat.pyio`, each copied into two different folders
+- Given: `examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders
 - When: each copy is translated in its own process, with PYTHONHASHSEED 1 and 2
 - Then: the two outputs of each model are equal byte for byte
 
 ### TC-REP-002 – Translation needs no network
 - Verifies: REQ-REP-002
-- Given: `examples/thermostat.pyio` and a process in which creating a socket raises
+- Given: `examples/thermostat.pyoil` and a process in which creating a socket raises
 - When: it is translated
 - Then: exit code 0 and the text equals that of a normal run
 
@@ -3093,7 +3093,7 @@ package Snake {
 
 ### TC-IFC-007 – Behavior model: stand-in and real reader
 - Verifies: IF-007
-- Given: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyio`
+- Given: the stand-in state machines of the Snake example, built from fixed data, and those read from `examples/snake.pyoil`
 - When: the same checks run against both
 - Then: each machine has a name, a line, a subject that is a part of the model, states with exactly one initial one, and transitions between its own states, in source order
 - And: stand-in and real list are equal
@@ -3125,7 +3125,7 @@ package Snake {
 
 ### TC-INT-004 – N-0 step 3: real vocabulary
 - Verifies: IF-001
-- Given: `examples/thermostat_structure.pyio` and `examples/snake.pyio` as `.py` copies; the rest as in step 2
+- Given: `examples/thermostat_structure.pyoil` and `examples/snake.pyoil` as `.py` copies; the rest as in step 2
 - When: strict mypy checks the copies and the chain runs
 - Then: no finding, and every name the examples import is provided by the real package
 - And: the chain ends accepted
@@ -3138,7 +3138,7 @@ package Snake {
 
 ### TC-INT-006 – N-0 step 5: real reader
 - Verifies: IF-002, REQ-SYN-005, REQ-SYN-009
-- Given: the real reader on `examples/thermostat_structure.pyio` and `examples/thermostat.pyio`, the writer still replayed
+- Given: the real reader on `examples/thermostat_structure.pyoil` and `examples/thermostat.pyoil`, the writer still replayed
 - When: they are read
 - Then: the structure model equals the structure stand-in
 - And: the unit type Celsius and the lambda constraint of REQ-T-002 are in the models, without problems of kind error
@@ -3160,20 +3160,20 @@ package Snake {
 
 ### TC-INT-009 – N-2 step 1: real structure reader
 - Verifies: IF-002, REQ-RDR-010
-- Given: `examples/thermostat_structure.pyio`, `examples/snake.pyio` and a model with a bad construct
+- Given: `examples/thermostat_structure.pyoil`, `examples/snake.pyoil` and a model with a bad construct
 - When: they are read and the state machine list is compared apart
 - Then: unit types and parts equal the stand-in's
 - And: the problem is named after the member concerned
 
 ### TC-INT-010 – N-2 step 2: real requirement reader
 - Verifies: IF-006
-- Given: `examples/thermostat.pyio` read by the real structure and requirement readers
+- Given: `examples/thermostat.pyoil` read by the real structure and requirement readers
 - When: the requirements are compared
 - Then: they equal the requirement stand-in, and every subject is a part the structure reader found
 
 ### TC-INT-011 – N-2 step 3: real behavior reader
 - Verifies: IF-007
-- Given: `examples/snake.pyio` and a machine whose subject is no part
+- Given: `examples/snake.pyoil` and a machine whose subject is no part
 - When: they are read
 - Then: the machines equal the behavior stand-in
 - And: one error names the machine and its line
@@ -3475,13 +3475,13 @@ package Snake {
 
 ### TC-REF-015 – The Snake game declares the game
 - Verifies: REQ-REF-014
-- Given: `examples/snake_game.pyio`
+- Given: `examples/snake_game.pyoil`
 - When: it is translated
 - Then: exit 0; board, snake, food, key input, tick, the states, the growth transition and the requirements REQ-SNAKE-001 to 006 are declared; the prose of REQ-SNAKE-001 is warned about
 
 ### TC-REF-016 – The pilot accepts the Snake game
 - Verifies: REQ-REF-014
-- Given: the translation of `examples/snake_game.pyio`
+- Given: the translation of `examples/snake_game.pyoil`
 - When: the pilot checks it
 - Then: ACCEPTED
 

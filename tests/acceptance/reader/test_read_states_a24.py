@@ -25,7 +25,7 @@ ON = "    class On(State):\n"
 def read(body: str) -> tuple[list[Problem], str]:
     source = HEADER + body
     diagnostics = Diagnostics()
-    read_source(source, "m.pyio", diagnostics)
+    read_source(source, "m.pyoil", diagnostics)
     return diagnostics.problems, source
 
 

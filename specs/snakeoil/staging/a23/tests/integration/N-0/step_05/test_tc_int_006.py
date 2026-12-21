@@ -24,8 +24,8 @@ def test_tc_int_006_the_real_reader_gives_the_stand_in_models() -> None:
     diagnostics = Diagnostics()
 
     # When both thermostat examples are read
-    structure = read_model(EXAMPLES / "thermostat_structure.pyio", diagnostics)
-    path = EXAMPLES / "thermostat.pyio"
+    structure = read_model(EXAMPLES / "thermostat_structure.pyoil", diagnostics)
+    path = EXAMPLES / "thermostat.pyoil"
     thermostat = read_model(path, diagnostics)
     requirements = read_requirements(
         path.read_text(), str(path), thermostat, diagnostics

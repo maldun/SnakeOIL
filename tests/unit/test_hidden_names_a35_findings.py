@@ -23,7 +23,7 @@ IMPORTS = (
 
 def errors_of(source: str, tmp_path: Path) -> list[Problem]:
     """The errors of translating a model file."""
-    file = tmp_path / "m.pyio"
+    file = tmp_path / "m.pyoil"
     file.write_text(IMPORTS + source, "utf-8")
     diagnostics = Diagnostics()
     read_and_write(file, diagnostics, io.StringIO())

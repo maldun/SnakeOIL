@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 EXAMPLES = [
-    ROOT / "examples" / f"corpus_{name}.pyio"
+    ROOT / "examples" / f"corpus_{name}.pyoil"
     for name in ("parts", "generalization", "subsetting", "redefinition")
 ]
 
@@ -144,7 +144,7 @@ def test_tc_lib_029_the_corpus_examples_pass_the_checks(
 ) -> None:
     """TC-LIB-029: each corpus structure example, copied to a .py file, passes mypy and ruff.
 
-    Example: `examples/corpus_subsetting.pyio` (OC-2, FR-1).
+    Example: `examples/corpus_subsetting.pyoil` (OC-2, FR-1).
     """
     # Given the example copied to a .py file
     copy = tmp_path / f"{example.stem}.py"

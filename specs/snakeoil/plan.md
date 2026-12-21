@@ -96,7 +96,7 @@
 **Requirements:** nodes N-1, N-2, N-2.1, N-3, N-3.1, N-4 and REQ-TRN-001..003   **Status:** Draft
 
 ## Deployment and feedback (M51)
-- Deploy command: `./dev image && PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat_structure.pyio -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
+- Deploy command: `./dev image && PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat_structure.pyoil -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
 - Refresh cadence: after every green task merge, by hand by the owner; record: specs/snakeoil/deployment/current-state.md
 - Feedback slice: **Slice 2 = T-07 to T-12.** Covered: REQ-LIB-001..008, REQ-DIA-001..007, REQ-RDR-001..006, REQ-SRD-001..012, REQ-WRT-001..003, REQ-SWR-001..012, REQ-TRN-001..003. Not done yet: requirements and behavior translation (slices 3 and 4).
 - Living prototype: `specs/snakeoil/prototype/status.md`; the demonstrator is the translate command.
@@ -117,7 +117,7 @@
 ### T-07: Vocabulary of the language
 - Implements: REQ-LIB-001 to REQ-LIB-008
 - Tests to turn green: TC-LIB-001 to TC-LIB-008
-- Touches: src/snakeoil/__init__.py, src/snakeoil/vocabulary.py, examples/thermostat_structure.pyio (exists)
+- Touches: src/snakeoil/__init__.py, src/snakeoil/vocabulary.py, examples/thermostat_structure.pyoil (exists)
 - Must not touch: protected material, src/snakeoil/refcheck
 - Depends on: –
 - Demonstrator after this task: a model file imports `Part`, `Port`, `In`, `Out`, `attribute`, `port` and passes the strict type check.
@@ -179,7 +179,7 @@
 **Requirements:** nodes N-1 (LIB-009..012), N-2 (RDR-007..009, IF-006), N-2.2, N-3 (WRT-004, 005), N-3.2 and REQ-RQT-001..005, REQ-SYN-004, 005, 008, 011   **Status:** Draft
 
 ## Deployment and feedback (M51)
-- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat.pyio -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/thermostat.pyoil -o /tmp/out.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/out.sysml`
 - Feedback slice: **Slice 3 = T-14 to T-17.** Covered: requirements with formal constraints and prose, `implies`, `always`. Not done yet: state machines and guards (slice 4), the OMG example corpus.
 - Plausibility (L2b): superseded by prototype tests, see "Amendment: prototype tests" at the end of this file.
 - Design decisions of the owner (2026-11-16): `@requirement(id=...)` lower case; minimal expression subset (OQ-9); no locals and no ports in constraints yet; `// always` marker comment; chained comparisons become `and`; minimal parentheses by precedence.
@@ -228,7 +228,7 @@
 Numbering: the earlier text called state machines "slice 4". After the owner's decision of 2026-11-19 (Flashlight first, in two halves; the six further examples are G-MVP.CORPUS) the slices are: **4 = Flashlight structure (this one), 5 = Flashlight actions (`action`, `perform`, `succession flow`), 6 = Snake (states, transitions, guards, G-MVP.SNAKE)**. Design sheet: `slice4-design.md`.
 
 ## Deployment and feedback (M51)
-- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_structure.pyio -o /tmp/lamp.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp.sysml`
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_structure.pyoil -o /tmp/lamp.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp.sysml`
 - Feedback slice: **Slice 4 = T-19 to T-23.** Covered: attribute and port definitions, typed and conjugated ports, nested part usages, interfaces (structure half of Flashlight). Not done yet: `action`, `perform`, `succession flow` (slice 5), states (slice 6), the six further OMG examples (G-MVP.CORPUS).
 - Prototype tests: PRT-07 (the pilot accepts the SysML target form of the structure half), PRT-08 (the Python forms pass strict mypy and ruff); results recorded in `prototype/runs/2026-11-19-prototype-tests.md`.
 - Design decisions of the owner (2026-11-19): nested class = part usage; `Conjugate[P]` (not `~P`, which mypy rejects); `connect(A.p, B.q)` for interfaces; a top-level usage becomes a part definition (deviation D-1); ports stay out of `third_party/` EPL-2.0 files.
@@ -247,7 +247,7 @@ Numbering: the earlier text called state machines "slice 4". After the owner's d
 
 ### T-19: Names of the vocabulary
 - Implements: REQ-LIB-013 to REQ-LIB-017, REQ-SYN-012, REQ-SYN-013
-- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_structure.pyio (exists)
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_structure.pyoil (exists)
 - Demonstrator after this task: the lamp example passes the strict type check and ruff (OC-2).
 
 ### T-20: Reading attribute and port definitions
@@ -268,7 +268,7 @@ Numbering: the earlier text called state machines "slice 4". After the owner's d
 
 ### T-23: Translate, pilot, Flashlight port
 - Implements: REQ-STR-011 to REQ-STR-015, REQ-REF-004 (structure half)
-- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight_structure.pyio` (untracked, written by hand), `docs/` deviation list D-1..D-3
+- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight_structure.pyoil` (untracked, written by hand), `docs/` deviation list D-1..D-3
 - Demonstrator after this task: **slice 4 complete**: `translate` turns the Flashlight port (structure half) into SysML that the real pilot accepts.
 - Done when: all slice 4 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 4 (owner writes the Flashlight structure in the language, VAL-001)
@@ -280,9 +280,9 @@ Numbering: the earlier text called state machines "slice 4". After the owner's d
 Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus instance for a package-level action, untyped parameters stay untyped, forms `Action`, `Param`, `flow`, `perform`). Scope: only what Flashlight uses; no action bodies, `if`, `loop`, `fork`, no `first`/`then`.
 
 ## Deployment and feedback (M51)
-- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_actions.pyio -o /tmp/lamp_actions.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp_actions.sysml`
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/lamp_actions.pyoil -o /tmp/lamp_actions.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/lamp_actions.sysml`
 - Feedback slice: **Slice 5 = T-24 to T-28.** Covered: action definitions and usages, parameters, succession flows, performs in parts and interfaces (action half of Flashlight). Not done yet: states (slice 6), the six further OMG examples (G-MVP.CORPUS).
-- Prototype tests: PRT-09 (the pilot accepts def-plus-usage SysML of the whole Flashlight example; spike run 2026-11-25, the expected text of `examples/lamp_actions.pyio` was accepted 2026-11-27; staged for the owner); PRT-10 (the Python forms pass strict mypy and ruff) is the T-24 spike.
+- Prototype tests: PRT-09 (the pilot accepts def-plus-usage SysML of the whole Flashlight example; spike run 2026-11-25, the expected text of `examples/lamp_actions.pyoil` was accepted 2026-11-27; staged for the owner); PRT-10 (the Python forms pass strict mypy and ruff) is the T-24 spike.
 - Order of work: the protected checks of this slice are staged for the owner (`stage/install-slice5.sh` in the session scratchpad: IF-002 v3, red tests, golden file `lamp_actions.sysml`; test requirements TR-SL5-001..003, extension of TC-REF-004); then `plan-baseline-slice5`. The red tests fail until T-24..T-28 are done, because the model types of IF-002 v3 do not exist yet.
 - Deviation D-7 (class plus instance for a package-level action) replaces D-3 when the slice is done (T-28).
 
@@ -299,7 +299,7 @@ Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus ins
 
 ### T-24: Names of the vocabulary for actions
 - Implements: REQ-LIB-018 to REQ-LIB-021, the forms of REQ-SYN-017 to REQ-SYN-022
-- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_actions.pyio (exists)
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/lamp_actions.pyoil (exists)
 - Notes: first a spike with strict mypy and ruff: a bare `In` annotation next to `Param[In, T]`, and a port name used in a `perform` binding before it has a value. If either fails, stop and come back to the owner (alternative in the design sheet: `Param[In]` with a default type parameter).
 - Demonstrator after this task: the action look-alike passes the strict type check and ruff (OC-2).
 
@@ -321,7 +321,7 @@ Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus ins
 
 ### T-28: Translate, Flashlight port, pilot, deviations
 - Implements: REQ-STR-016 to REQ-STR-020, REQ-REF-004 (full Flashlight)
-- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight.pyio` (untracked, written by hand), `docs/deviations.md` (D-7 replaces D-3)
+- Touches: src/snakeoil/translate.py (only if needed), `third_party/omg-ports/flashlight.pyoil` (untracked, written by hand), `docs/deviations.md` (D-7 replaces D-3)
 - Demonstrator after this task: **slice 5 complete**: `translate` turns the whole Flashlight port (structure and actions) into SysML that the real pilot accepts (OC-1).
 - Done when: all slice 5 tests green incl. stage 3 and (with the port present) stage 4, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 5 (owner writes the Flashlight actions in the language, VAL-001)
@@ -333,7 +333,7 @@ Design sheet: `slice5-design.md` (decisions of maldun 2026-11-25: class plus ins
 Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the subject named from the camel-cased class of the subject, the function is the guard and `trigger=` an optional lambda joined with `and`, transition name from the function name; scope left out: action bodies, `do`, accept triggers, composite and parallel states, loops, FR-7, `@satisfy`). Open: the amendment A-16 (REQ-BEH-006, TC-BEH-006) is approved by maldun in the log but not yet applied to the requirement.
 
 ## Deployment and feedback (M51)
-- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/snake.pyio -o /tmp/snake.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/snake.sysml`
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/snake.pyoil -o /tmp/snake.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/snake.sysml`
 - Feedback slice: **Slice 6 = T-29 to T-33.** Covered: state machines with states, initial state, entry and exit actions, transitions with trigger and guard on the subject (the Snake model). Not done yet: the six further OMG examples (G-MVP.CORPUS), the goal acceptance of G-MVP.SNAKE.
 - Prototype tests: PRT-12 (the pilot accepts the target form with `ref` to the subject; run accepted 2026-11-28, `prototype/runs/prt-12-snake-state-ref.sysml`, declared in `prototype-tests.yaml`, result recorded with fingerprint); PRT-05 (round 01 form) stays as history; the type check of the Python forms was the spike of T-29 (found: `@staticmethod` is needed, D-10; and a guard on a port member fails strict mypy, so the Snake model uses `key_in: attribute[str]`).
 - Order of work: the protected checks of this slice are staged for the owner (IF-002 v4 and its contract check, red tests, golden file `snake.sysml`; test requirements TR-SL6-001..005); then `plan-baseline-slice6`. Installed by the owner on 2026-11-28 (`install-slice6.sh`, test requirements pasted by script); all of them are green with T-29..T-33. The tag marks the installed checks, as in slice 5. Two extra checks: `tests/unit/test_states_reader.py`, `tests/unit/test_behavior_scenarios.py` (TC-BEH-001..005).
@@ -346,14 +346,14 @@ Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the s
 | T-30 | IF-002 v4 types, REQ-SRD-047..050, 052, 053, 056 | TC-SRD-047..050, 052, 053, 056, IF-002 v4 checks | T-29 |
 | T-31 | REQ-SRD-051, 054, 055, REQ-RDR-013 | TC-SRD-051, 054, 055, TC-RDR-013 | T-30 |
 | T-32 | REQ-SWR-030..035, REQ-WRT-008 | TC-SWR-034..039, TC-WRT-008 | T-29 (IF-002 v4 types from T-30) |
-| T-33 | REQ-BEH-001..006, REQ-REF-006, `examples/snake.pyio` | TC-TRN-006, SMOKE-TRN-004 (stage 3) | T-31, T-32 |
+| T-33 | REQ-BEH-001..006, REQ-REF-006, `examples/snake.pyoil` | TC-TRN-006, SMOKE-TRN-004 (stage 3) | T-31, T-32 |
 
 ## Tasks
 
 ### T-29: Names of the vocabulary for state machines
 - Implements: REQ-LIB-022 to REQ-LIB-024, the forms of REQ-SYN-006
 - Done 2026-11-28 (`cb6a229`). Spike result: strict mypy needs `@staticmethod` below each decorator (owner decision, D-10); a guard comparing a port with a string fails `comparison-overlap`.
-- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/snake.pyio (first version)
+- Touches: src/snakeoil/vocabulary.py, src/snakeoil/__init__.py, examples/snake.pyoil (first version)
 - Notes: first a spike with strict mypy and ruff: a lambda trigger reading `g.key_in`, a guard function with an unannotated parameter, the class attributes `subject` and `initial`. If one fails, stop and come back to the owner.
 - Demonstrator after this task: the Snake model passes the strict type check and ruff (OC-2).
 
@@ -379,7 +379,7 @@ Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the s
 ### T-33: Translate, Snake model, pilot
 - Done 2026-11-28 (`853d4c5`): `translate` needed no change; the 13 large checks pass, including SMOKE-TRN-004.
 - Implements: REQ-BEH-001 to REQ-BEH-006, REQ-REF-006
-- Touches: src/snakeoil/translate.py (only if needed), examples/snake.pyio (final), `docs/deviations.md` (if any)
+- Touches: src/snakeoil/translate.py (only if needed), examples/snake.pyoil (final), `docs/deviations.md` (if any)
 - Demonstrator after this task: **slice 6 complete**: `translate` turns the Snake model into SysML that the real pilot accepts (OC-1, OC-2).
 - Done when: all slice 6 tests green incl. stage 3, `status.md` rows `real`, current-state record updated; the goal check of G-MVP.SNAKE runs (`goal_check.py`)
 - Feedback slice: Slice 6 (owner writes the Snake model in the language, VAL-001)
@@ -393,10 +393,10 @@ Design sheet: `slice6-design.md` (decisions of maldun 2026-11-28: `ref` to the s
 Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29: two slices; forms `subsets("name")`, `redefines(Class.member)`, `Many[T, Literal[4]]`, `Ref[P]`, `@abstract`, bases for specialization; library imports A and B, settled in slice 8; deviation D-11 only for the anonymous redefinition and the order of `satisfy`). Scenarios: TC-LIB-025..029, TC-SRD-059..070, TC-RDR-014, TC-SWR-041..047 (renumbered from 037..043: slice 6 holds 037..040), TC-WRT-009, TC-TRN-007, TC-REF-007, SMOKE-TRN-005. Test requirements: TR-SL7-001..005 (proposal `test-requirements-slice7-proposal.md`); contract IF-002 v5 (proposal `if-002-v5-proposal.md`).
 
 ## Deployment and feedback (M51)
-- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/corpus_parts.pyio -o /tmp/parts.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/parts.sysml`
+- Deploy command: `PYTHONPATH=src .venv/bin/python -m snakeoil translate examples/corpus_parts.pyoil -o /tmp/parts.sysml && PYTHONPATH=src .venv/bin/python -m snakeoil.refcheck check /tmp/parts.sysml`
 - Feedback slice: **Slice 7 = T-34 to T-38.** Covered: attribute definitions with members, reference parts, abstract parts, specialization, multiplicity, subsetting, redefinition (training 02 to 05). Not done yet: training 01 and the requirement derivation example (slice 8), the goal acceptance of G-MVP.CORPUS.
 - Prototype tests: PRT-13..17 (the pilot accepts the target forms, run and recorded 2026-11-29 with fingerprints, `prototype/runs/prt-13..17-*.sysml`).
-- Staged red tests: `specs/snakeoil/staging/slice7/` (six test files, five goldens, `install-slice7.sh`); the four examples `examples/corpus_*.pyio` are written already (free files, to be confirmed by the type check in T-34); 37 of the 39 tests are red today, the two others (a bad base, a bad multiplicity) were hardened to be red.
+- Staged red tests: `specs/snakeoil/staging/slice7/` (six test files, five goldens, `install-slice7.sh`); the four examples `examples/corpus_*.pyoil` are written already (free files, to be confirmed by the type check in T-34); 37 of the 39 tests are red today, the two others (a bad base, a bad multiplicity) were hardened to be red.
 - Order of work: the owner pastes the test requirements and the contract v5, then installs the red acceptance tests of this slice (staged by the agent after the review batches), then `plan-baseline-slice7`; T-34 (spike) runs before any of it needs the tests.
 - Free test to change in T-36: `tests/unit/test_verification_findings_slice2.py::test_f4_classes_the_reader_cannot_use_are_reported` expects an error for a class that derives from a part and for several bases; REQ-SRD-063 and REQ-SRD-064 replace both errors (a class with a bad base still reports).
 - Branch: `goal/mvp`, as in slice 6.
@@ -441,7 +441,7 @@ Design sheet: `corpus-design.md` (decisions of maldun 2026-11-28 and 2026-11-29:
 ### T-38: Translate, corpus examples, pilot
 - Done 2026-11-29: `translate` needed no change; the four examples (written at staging time) pass strict mypy and ruff, translate to the golden texts and the 17 large checks pass, including SMOKE-TRN-005 for all four. D-11 was entered earlier. Not verified independently yet.
 - Implements: REQ-STR-021 to REQ-STR-027, REQ-REF-007, REQ-LIB-029
-- Touches: examples/corpus_parts.pyio, corpus_generalization.pyio, corpus_subsetting.pyio, corpus_redefinition.pyio (original, shipped), src/snakeoil/translate.py (only if needed), `docs/deviations.md` (D-11)
+- Touches: examples/corpus_parts.pyoil, corpus_generalization.pyoil, corpus_subsetting.pyoil, corpus_redefinition.pyoil (original, shipped), src/snakeoil/translate.py (only if needed), `docs/deviations.md` (D-11)
 - Demonstrator after this task: **slice 7 complete**: `translate` turns the four examples into SysML that the real pilot accepts (OC-1, OC-2).
 - Done when: all slice 7 tests green incl. stage 3, `status.md` rows `real`, current-state record updated
 - Feedback slice: Slice 7 (maldun writes a corpus example in the language, VAL-001)
@@ -512,7 +512,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Implements: REQ-SRD-080, REQ-SWR-049 (widened), IF-002 v7
 - Green when: `test_read_structure_a21.py`, `test_write_structure_a21.py`, `test_if_002_v7.py` and the four changed golden comparisons pass with the whole suite, `-m large`, strict mypy and ruff
 - Files: `src/snakeoil/model.py`, `src/snakeoil/reader/structure.py`, `reader/actions.py`, `reader/states.py`, `src/snakeoil/writer/structure.py`, `writer/actions.py`, `writer/states.py`; the unprotected unit test `tests/unit/test_behavior_scenarios.py` (TC-BEH-002 expects `ref` as the first line of the machine body; it comes after the doc block now)
-- Demonstrator after this task: `examples/thermostat.pyio`, `lamp_actions.pyio` and `snake.pyio` keep every docstring in the SysML text.
+- Demonstrator after this task: `examples/thermostat.pyoil`, `lamp_actions.pyoil` and `snake.pyoil` keep every docstring in the SysML text.
 
 ---
 
@@ -538,7 +538,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 ### T-44: Vocabulary, model types and the example
 - Done 2026-12-01 (see `implementation-log.md`).
 - Implements: REQ-LIB-034, REQ-LIB-035, REQ-RDR-016 (contract part)
-- Touches: `src/snakeoil/vocabulary.py`, `src/snakeoil/__init__.py`, `src/snakeoil/model.py` (apply `staging/slice9/model-v8.patch`), `examples/corpus_derivation.pyio` (exists, original)
+- Touches: `src/snakeoil/vocabulary.py`, `src/snakeoil/__init__.py`, `src/snakeoil/model.py` (apply `staging/slice9/model-v8.patch`), `examples/corpus_derivation.pyoil` (exists, original)
 - Reuses: the vocabulary of slices 7 and 8 (`subsets`, `Many`, `abstract`)
 - Demonstrator after this task: a model with the derivation forms passes strict mypy and ruff (OC-2).
 - Done when: the checks of TC-LIB-034, 035 and the IF-002 v8 contract checks are green

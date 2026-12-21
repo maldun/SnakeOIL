@@ -27,7 +27,7 @@ from snakeoil.model import (
 from snakeoil.reader import read_model, read_requirements, read_source
 
 ROOT = Path(__file__).resolve().parents[3]
-EXAMPLE = ROOT / "examples" / "thermostat.pyio"
+EXAMPLE = ROOT / "examples" / "thermostat.pyoil"
 
 HEADER = (
     "from snakeoil import Part, Port, In, attribute, requirement, implies, always\n\n\n"  # 1-3
@@ -44,9 +44,9 @@ def read(body: str) -> tuple[RequirementModel, Diagnostics]:
     """Read HEADER + body: first the structure, then the requirements."""
     source = HEADER + body
     diagnostics = Diagnostics()
-    structure = read_source(source, "m.pyio", diagnostics)
+    structure = read_source(source, "m.pyoil", diagnostics)
     assert diagnostics.problems == []
-    return read_requirements(source, "m.pyio", structure, diagnostics), diagnostics
+    return read_requirements(source, "m.pyoil", structure, diagnostics), diagnostics
 
 
 def one(expression: str):
@@ -76,8 +76,8 @@ def test_tc_rqr_001_requirement_class_gives_id_name_and_line() -> None:
     ]
     source = HEADER + "class Plain:\n    subject = T\n"
     diagnostics = Diagnostics()  # the structure reader reports the class (REQ-SRD-108)
-    structure = read_source(source, "m.pyio", diagnostics)
-    plain = read_requirements(source, "m.pyio", structure, diagnostics)
+    structure = read_source(source, "m.pyoil", diagnostics)
+    plain = read_requirements(source, "m.pyoil", structure, diagnostics)
     assert plain.requirements == []
 
 

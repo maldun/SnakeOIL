@@ -36,7 +36,7 @@ def test_smoke_trn_007_the_translated_derivation_example_is_accepted_by_the_real
     """
     # Given the example translated into a file
     target = tmp_path / "corpus_derivation.sysml"
-    source = ROOT / "examples" / "corpus_derivation.pyio"
+    source = ROOT / "examples" / "corpus_derivation.pyoil"
     assert (
         translate(
             [str(source), "-o", str(target)], stdout=io.StringIO(), stderr=io.StringIO()

@@ -338,7 +338,7 @@
 - Requirement: REQ-STR-016
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The action look-alike `examples/lamp_actions.pyio` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct.
+- Text: The action look-alike `examples/lamp_actions.pyoil` shall use every action construct of the Flashlight example (an action with nested actions, typed and untyped parameters, succession flows, a package-level action usage, performs with bindings in parts, performs in interfaces) and no other construct.
 - Rationale: The committed checks cannot use the OMG file (EPL-2.0, never committed, owner decision 2026-11-16); the look-alike must stand for it, so that a pass means the same constructs work. Its golden text was accepted by the real pilot on 2026-11-27 (release 2026-09.1).
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against third_party/omg-examples (Flashlight Example.sysml) at the plan gate
@@ -404,10 +404,10 @@
 - Requirement: REQ-REF-006
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The Snake model `examples/snake.pyio` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct.
+- Text: The Snake model `examples/snake.pyoil` shall use every state machine construct of REQ-BEH-001 to REQ-BEH-006 (a machine with a subject, an initial state, states with entry and exit actions, transitions with a guard; the trigger lambda is covered by the unit checks TC-SRD-051, TC-SWR-037 and TC-LIB-023) and the structure forms of the Snake sketch of round 01, and no other construct.
 - Rationale: The Snake model is the acceptance example of G-MVP.SNAKE (OC-1, OC-2); it must stand for the whole state machine vocabulary, so that a pass means all forms work. Its golden text is accepted by the real pilot (PRT-12, release 2026-09.1).
 - Credibility aspect: stand-in fidelity
-- Verified by: review of the example against `prototype/rounds/01/snake_sketch.pyio` at the plan gate
+- Verified by: review of the example against `prototype/rounds/01/snake_sketch.pyoil` at the plan gate
 - Status: Approved
 
 ### TR-SL6-002 – Located state machine sources credibility
@@ -459,7 +459,7 @@
 - Requirement: REQ-REF-007
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The four examples `examples/corpus_parts.pyio`, `corpus_generalization.pyio`, `corpus_subsetting.pyio` and `corpus_redefinition.pyio` shall hold every structure form of REQ-SYN-023 to REQ-SYN-029 and the same elements as OMG training lessons 02 to 05, with the deviations of `docs/deviations.md` (the named redefinition instead of the anonymous one, D-11) as the only differences, and no other construct.
+- Text: The four examples `examples/corpus_parts.pyoil`, `corpus_generalization.pyoil`, `corpus_subsetting.pyoil` and `corpus_redefinition.pyoil` shall hold every structure form of REQ-SYN-023 to REQ-SYN-029 and the same elements as OMG training lessons 02 to 05, with the deviations of `docs/deviations.md` (the named redefinition instead of the anonymous one, D-11) as the only differences, and no other construct.
 - Rationale: The examples are the acceptance examples of slice 7 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden texts are the target forms accepted by the real pilot (PRT-13 to PRT-17, release 2026-09.1).
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the examples against the OMG files in `third_party/omg-examples/` at the plan gate
@@ -514,7 +514,7 @@
 - Requirement: REQ-REF-008
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The three examples `examples/corpus_packages.pyio`, `corpus_comments.pyio` and `corpus_documentation.pyio` shall hold every package form of REQ-SYN-030 to REQ-SYN-037 and the same elements as the three files of OMG training lesson 01, with the deviation of `docs/deviations.md` (no keyword on an alias, D-13) as the only difference, and no other construct.
+- Text: The three examples `examples/corpus_packages.pyoil`, `corpus_comments.pyoil` and `corpus_documentation.pyoil` shall hold every package form of REQ-SYN-030 to REQ-SYN-037 and the same elements as the three files of OMG training lesson 01, with the deviation of `docs/deviations.md` (no keyword on an alias, D-13) as the only difference, and no other construct.
 - Rationale: The examples are the acceptance examples of slice 8 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden texts are accepted by the real pilot (spike of 2026-11-29, release 2026-09.1). The library names of the stubs `snakeoil.lib.isq` and `scalar_values` exist in the pilot's library, so that the stubs do not invent names.
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the examples against the OMG files in `third_party/omg-examples/` at the plan gate
@@ -591,7 +591,7 @@
 - Requirement: REQ-REF-009
 - Group: Stand-in fidelity
 - Kind: setup
-- Text: The example `examples/corpus_derivation.pyio` shall hold every form of REQ-SYN-038 to REQ-SYN-042 and the same kinds of elements as the OMG RequirementDerivationExample (requirement definitions, a derivation connection definition with one original and two derived ends, part definitions, a part usage with two nested usages, a context with a reference, three satisfy declarations and a derivation usage), with the deviations of `docs/deviations.md` only.
+- Text: The example `examples/corpus_derivation.pyoil` shall hold every form of REQ-SYN-038 to REQ-SYN-042 and the same kinds of elements as the OMG RequirementDerivationExample (requirement definitions, a derivation connection definition with one original and two derived ends, part definitions, a part usage with two nested usages, a context with a reference, three satisfy declarations and a derivation usage), with the deviations of `docs/deviations.md` only.
 - Rationale: The example is the acceptance example of slice 9 (OC-1, OC-2 of G-MVP.CORPUS); a pass has to mean that the OMG forms work. The golden text and the target of the OMG file are accepted by the real pilot (spike of 2026-12-01, release 2026-09.1). The names are the original's own, the structure is the OMG one.
 - Credibility aspect: stand-in fidelity
 - Verified by: review of the example against `RequirementDerivationExample.sysml` in `third_party/omg-examples/` at the plan gate

@@ -29,7 +29,7 @@ def test_tc_int_004_the_examples_check_against_the_real_vocabulary(
     """
     # Given the examples as Python files
     copies = [
-        Path(shutil.copy(ROOT / "examples" / f"{n}.pyio", tmp_path / f"{n}.py"))
+        Path(shutil.copy(ROOT / "examples" / f"{n}.pyoil", tmp_path / f"{n}.py"))
         for n in ("thermostat_structure", "snake")
     ]
 

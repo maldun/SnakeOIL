@@ -13,7 +13,7 @@ Before any `Accepted by` can be signed (maldun, 2026-12-20) the records have to 
 |---|---|---|
 | G-MVP.CORE | Status *In progress*; Flashlight; line of work `goal/mvp.core`; scope excludes FR-10 and the slice 7 items | slices 1 to 3 merged into `goal/mvp` (2026-11-19); slices 4 to 9, the fixes and A-01 to A-49 were committed on `goal/mvp`. Slices 7 to 9 are the corpus forms of CORPUS; A-42 froze the 66 requirements both goals hold (GL5) |
 | G-MVP.CORPUS | Status *Proposed*; Plan `open`, Implement `open`, Verify `open`; "belong to this goal alone"; Agreement row `[x] Mal'Dun Finsterschreck` | the six examples translate and the pilot accepts them; the nine ports are reviewed (A-49); report 4 verified the whole goal |
-| G-MVP.SNAKE | Status *Agreed*; Plan `in progress`, the rest `open`; line of work `goal/mvp.snake` | `examples/snake.pyio` and `snake_game.pyio` (A-33), the state machines (REQ-SWR) are built, verified (report 4: guards agree on all 32 cases) |
+| G-MVP.SNAKE | Status *Agreed*; Plan `in progress`, the rest `open`; line of work `goal/mvp.snake` | `examples/snake.pyoil` and `snake_game.pyoil` (A-33), the state machines (REQ-SWR) are built, verified (report 4: guards agree on all 32 cases) |
 | Branches | `goal/mvp.snake`, `goal/mvp.corpus` named as lines of work | do not exist; `goal/mvp.core` exists and ends at slice 3. Everything after is on `goal/mvp` |
 | Agreement table | CORE and SNAKE: `Stefan Reiterer`; CORPUS: `[x] Mal'Dun Finsterschreck` | the sign tool writes the second form everywhere else; project documents use the nickname, not the real name |
 | `Accepted by` | `–` in all four goals | the acceptance is signed at the merge into `main` |

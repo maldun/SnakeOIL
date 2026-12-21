@@ -75,11 +75,11 @@ def test_tc_lib_012_example_with_requirements_passes_the_strict_type_check(
 ) -> None:
     """TC-LIB-012: the example with requirement classes passes strict mypy.
 
-    Example: examples/thermostat.pyio copied to a .py file.
+    Example: examples/thermostat.pyoil copied to a .py file.
     """
     # Given the example with requirement classes copied to a .py file
     copy = tmp_path / "thermostat.py"
-    shutil.copy(ROOT / "examples" / "thermostat.pyio", copy)
+    shutil.copy(ROOT / "examples" / "thermostat.pyoil", copy)
 
     # When the strict type checker runs on the copy
     done = subprocess.run(

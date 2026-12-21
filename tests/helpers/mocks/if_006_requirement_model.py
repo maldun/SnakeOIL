@@ -1,4 +1,4 @@
-"""Stand-in of IF-006: the requirement model of examples/thermostat.pyio (lines counted by hand).
+"""Stand-in of IF-006: the requirement model of examples/thermostat.pyoil (lines counted by hand).
 
 Does: gives the writer checks the requirements of the example without reading any file.
 Does not: read a file, report problems, know any other model.

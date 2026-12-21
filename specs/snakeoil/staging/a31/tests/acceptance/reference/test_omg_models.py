@@ -63,7 +63,7 @@ def test_tc_ref_014_a_port_means_what_its_original_means(
     Example: package_example.
     """
     # Given the port and the fetched original
-    port = ROOT / "third_party/omg-ports" / f"{name}.pyio"
+    port = ROOT / "third_party/omg-ports" / f"{name}.pyoil"
     tag = read_pins(ROOT).examples_tag
     original = (
         ROOT / "third_party/omg-examples" / tag / "sysml/src" / RULES[name]["original"]

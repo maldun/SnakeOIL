@@ -14,7 +14,7 @@ Can the core of a SysML v2 model (parts, ports, requirements with formal constra
 | FR-3 | Requirements carry a formal part, prose is marked unverifiable | partly: constraint as function, see ASM-2 |
 
 ## What was built
-Two files: `snake_sketch.pyio` (Snake structure, one requirement, a state machine) and `snake_expected.sysml` (hand-written expected output). No tooling ran.
+Two files: `snake_sketch.pyoil` (Snake structure, one requirement, a state machine) and `snake_expected.sysml` (hand-written expected output). No tooling ran.
 
 ## Findings
 - Parts, attributes, ports and requirements map naturally onto classes, annotations and decorators.
@@ -35,7 +35,7 @@ None measured. Rating: estimate, to be settled in Plan by a spike (parse the ske
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Snake sketch | `snake_sketch.pyio` | adapt | re-derive through Plan; syntax conventions settled there |
+| Snake sketch | `snake_sketch.pyoil` | adapt | re-derive through Plan; syntax conventions settled there |
 | Expected SysML | `snake_expected.sysml` | adapt | unverified; re-derive against the pilot implementation |
 
 Decided by: Stefan Reiterer, 2026-11-16. Only carried items enter Plan.
