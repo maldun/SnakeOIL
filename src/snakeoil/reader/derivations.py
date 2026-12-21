@@ -42,6 +42,7 @@ class Host(Protocol):
 
     def marks_of(self, members: list[Member]) -> AbstractContextManager[None]:
         """Collect the `subsets` and `redefines` marks of one list of members."""
+        ...
 
 
 def _is_filler(statement: ast.stmt) -> bool:

@@ -253,13 +253,18 @@ def transition[F: Callable[..., bool]](
     return apply
 
 
+def _mark(target: object, marker: str, value: object) -> None:
+    """Set a marker attribute that the reader looks for (not part of the type)."""
+    setattr(target, marker, value)
+
+
 def port[F: Callable[..., object]](function: F) -> F:
     """Mark a method as a signature port.
 
     The parameters of the method are the inputs of the port, its return type is
     the output. The reader looks for the marker `__snakeoil_port__`.
     """
-    function.__snakeoil_port__ = True  # type: ignore[attr-defined]
+    _mark(function, "__snakeoil_port__", True)
     return function
 
 
@@ -271,7 +276,7 @@ def requirement[C: type](*, id: str) -> Callable[[C], C]:
     """
 
     def decorate(cls: C) -> C:
-        cls.__snakeoil_requirement__ = id  # type: ignore[attr-defined]
+        _mark(cls, "__snakeoil_requirement__", id)
         return cls
 
     return decorate

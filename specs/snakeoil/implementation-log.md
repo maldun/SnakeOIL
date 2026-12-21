@@ -844,5 +844,5 @@ Approved by: maldun, 2026-11-2
 ## Amendment A-54 (proposed 2026-12-21): the code follows the standard of the workflow (M-5)
 - Source: `verification-report-g-mvp-4.md`, M-5. Text, measurements, four steps and three decisions: `amendment-a54-code-standard.md`.
 - Draft only: nothing is changed yet. Behaviour stays the same in every step; the existing checks are the guard.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21

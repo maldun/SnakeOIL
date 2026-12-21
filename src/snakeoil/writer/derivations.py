@@ -91,8 +91,11 @@ MemberLines = Callable[[str, Member], list[str]]
 
 def part_members(context: UsageContext) -> list[Member]:
     """The members of a context that a part class can have too."""
-    derivation = ContextRef | SatisfyDecl | DerivationUse
-    return [m for m in context.members if not isinstance(m, derivation)]
+    members: list[Member] = []
+    for member in context.members:
+        if not isinstance(member, ContextRef | SatisfyDecl | DerivationUse):
+            members.append(member)
+    return members
 
 
 def context_block(context: UsageContext, member_lines: MemberLines) -> list[str]:

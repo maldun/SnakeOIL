@@ -6,7 +6,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 
 import ast
 import math
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -625,7 +625,7 @@ class _Reader:
     @contextmanager
     def marks_of(
         self, members: list[Member], owner: str | None = None
-    ) -> Iterator[None]:
+    ) -> Generator[None]:
         """Keep the marks read inside for the check against these members."""
         outer, self.marks = self.marks, []
         yield
