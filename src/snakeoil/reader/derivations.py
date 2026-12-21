@@ -236,13 +236,9 @@ class DerivationReader:
     def nested(self, name: str, call: ast.Call) -> UsageDecl | str:
         """The usage of a call, or the text of what is wrong with it."""
         type_name = _func_name(call)
-        if type_name in self.alias_names:
-            return f"'{type_name}' is an alias, and an alias is no type name: use the name it stands for"
-        if type_name not in self.part_names:
-            shown = type_name or ast.unparse(call.func)
-            return f"'{shown}' is no part class"
-        if call.args:
-            return "arguments must be keywords: `name=Part()`"
+        wrong = self.wrong_type(type_name, call)
+        if wrong is not None:
+            return wrong
         inner: list[UsageDecl] = []
         seen: set[str] = set()
         for keyword in call.keywords:
@@ -257,6 +253,17 @@ class DerivationReader:
                 return found
             inner.append(found)
         return UsageDecl(name, type_name, call.lineno, inner)
+
+    def wrong_type(self, type_name: str | None, call: ast.Call) -> str | None:
+        """What is wrong with the type or the arguments of a usage call, if anything."""
+        if type_name in self.alias_names:
+            return f"'{type_name}' is an alias, and an alias is no type name: use the name it stands for"
+        if type_name not in self.part_names:
+            shown = type_name or ast.unparse(call.func)
+            return f"'{shown}' is no part class"
+        if call.args:
+            return "arguments must be keywords: `name=Part()`"
+        return None
 
     # --- contexts ------------------------------------------------------------------------
 
@@ -397,6 +404,28 @@ class DerivationReader:
                 return f"'{segment}' of the path '{'.'.join(path)}' is no nested part usage"
         return None
 
+    def bound_ends(
+        self, call: ast.Call, definition: DerivationDef, declared: set[str]
+    ) -> tuple[dict[str, str], str | None]:
+        """The ends the keywords of a call bind, and the last problem found (if any)."""
+        given: dict[str, str] = {}
+        problem: str | None = None
+        if call.args:
+            problem = "ends are keywords: `end=declaration`"
+        names = {e.name for e in definition.ends}
+        for keyword in call.keywords:
+            if keyword.arg in given:
+                problem = f"the end '{keyword.arg}' is bound twice"
+            elif keyword.arg is None or keyword.arg not in names:
+                problem = f"'{keyword.arg}' is no end of '{definition.name}'"
+            elif not (
+                isinstance(keyword.value, ast.Name) and keyword.value.id in declared
+            ):
+                problem = f"the end '{keyword.arg}' must name a satisfy declaration of this context"
+            else:
+                given[keyword.arg] = keyword.value.id
+        return given, problem
+
     def derive(
         self,
         statement: ast.stmt,
@@ -408,23 +437,7 @@ class DerivationReader:
         definition = self.derivations[_func_name(call)]
         label = target or definition.name
         declared = {m.name for m in members if isinstance(m, SatisfyDecl)}
-        given: dict[str, str] = {}
-        problem: str | None = None
-        if call.args:
-            problem = "ends are keywords: `end=declaration`"
-        for keyword in call.keywords:
-            if keyword.arg in given:
-                problem = f"the end '{keyword.arg}' is bound twice"
-            elif keyword.arg is None or keyword.arg not in {
-                e.name for e in definition.ends
-            }:
-                problem = f"'{keyword.arg}' is no end of '{definition.name}'"
-            elif not (
-                isinstance(keyword.value, ast.Name) and keyword.value.id in declared
-            ):
-                problem = f"the end '{keyword.arg}' must name a satisfy declaration of this context"
-            else:
-                given[keyword.arg] = keyword.value.id
+        given, problem = self.bound_ends(call, definition, declared)
         missing = [e.name for e in definition.ends if e.name not in given]
         if problem is None and missing:
             problem = f"the ends {', '.join(missing)} are not bound"

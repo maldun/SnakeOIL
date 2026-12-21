@@ -64,6 +64,22 @@ def _call_of(node: ast.expr, name: str) -> ast.Call | None:
     return None
 
 
+def _param_shape(annotation: ast.expr) -> tuple[str, ast.expr] | None:
+    """`Param[In, T]` or `Param[Out, T]` as (`in` or `out`, T); None for any other form."""
+    if not (
+        isinstance(annotation, ast.Subscript)
+        and isinstance(annotation.value, ast.Name)
+        and annotation.value.id == "Param"
+        and isinstance(annotation.slice, ast.Tuple)
+        and len(annotation.slice.elts) == 2
+    ):
+        return None
+    direction, kind = annotation.slice.elts
+    if isinstance(direction, ast.Name) and direction.id in ("In", "Out"):
+        return direction.id.lower(), kind
+    return None
+
+
 class ActionReader:
     """Reads action classes into the action elements of the structure model."""
 
@@ -160,29 +176,21 @@ class ActionReader:
         annotation = statement.annotation
         if isinstance(annotation, ast.Name) and annotation.id in ("In", "Out"):
             return ActionParam(name, annotation.id.lower(), None, statement.lineno)
-        if (
-            isinstance(annotation, ast.Subscript)
-            and isinstance(annotation.value, ast.Name)
-            and annotation.value.id == "Param"
-            and isinstance(annotation.slice, ast.Tuple)
-            and len(annotation.slice.elts) == 2
-        ):
-            direction, kind = annotation.slice.elts
-            if isinstance(direction, ast.Name) and direction.id in ("In", "Out"):
-                if isinstance(kind, ast.Name) and kind.id in self.part_names:
-                    message = f"'{kind.id}' is a part, not an attribute definition or unit type"
-                    self.host.problem(kind, kind.id, message)
-                    return None
-                type_name = self.host.type_name(kind, name)
-                if type_name is not None:
-                    return ActionParam(
-                        name, direction.id.lower(), type_name, statement.lineno
-                    )
-                return None
-        self.host.problem(
-            statement, name, f"unsupported annotation for the parameter '{name}'"
-        )
-        return None
+        shape = _param_shape(annotation)
+        if shape is None:
+            self.host.problem(
+                statement, name, f"unsupported annotation for the parameter '{name}'"
+            )
+            return None
+        direction, kind = shape
+        if isinstance(kind, ast.Name) and kind.id in self.part_names:
+            message = f"'{kind.id}' is a part, not an attribute definition or unit type"
+            self.host.problem(kind, kind.id, message)
+            return None
+        type_name = self.host.type_name(kind, name)
+        if type_name is None:
+            return None
+        return ActionParam(name, direction, type_name, statement.lineno)
 
     def flow(
         self, statement: ast.Assign, before: list[ActionMember]
