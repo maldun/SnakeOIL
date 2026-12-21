@@ -11,7 +11,7 @@ without a reason that maldun has approved (a reason is written next to the `noqa
 
 | Language | Standard | Formatter | Checks | Configuration (protected) |
 |---|---|---|---|---|
-| Python 3.12 | PEP 8, PEP 257, PEP 484 | `ruff format` | `ruff check` (incl. `C901` limit 8 and the bandit rules `S`), `mypy --strict`, `pyright`, `ty`, `complexipy` limit 8, `constants_check.py` | `ruff.toml`, `pyrightconfig.json`, `pyproject.toml` (mypy) |
+| Python 3.12 | PEP 8, PEP 257, PEP 484 | `ruff format` | `ruff check` (incl. `C901` limit 8 and the bandit rules `S`), `mypy --strict`, `pyright`, `ty`, `complexipy` limit 8 (src and tools), `constants_check.py` | `ruff.toml`, `pyrightconfig.json`, `pyproject.toml` (mypy) |
 | Java (`tools/*.java`) | Google Java Style | none yet | the pilot's compiler | none |
 | Shell | Google Shell Style Guide | none yet | `bash -n` | none |
 | Emacs Lisp (`tools/emacs`) | the Emacs Lisp conventions | `emacs` indentation | byte-compile | none |

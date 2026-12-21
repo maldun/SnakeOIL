@@ -75,6 +75,21 @@ class Graph:
         return found
 
 
+def _marks(rest: str) -> tuple[dict[str, str], list[tuple[str, str]]]:
+    """The `name: value` attributes and the `name -> target` references of a dump line."""
+    marks = list(_MARK.finditer(rest))
+    attributes: dict[str, str] = {}
+    references: list[tuple[str, str]] = []
+    for index, mark in enumerate(marks):
+        end = marks[index + 1].start() if index + 1 < len(marks) else len(rest)
+        value = rest[mark.end() : end].strip()
+        if mark.group(2) == "->":
+            references.append((mark.group(1), value))
+        else:
+            attributes[mark.group(1)] = " ".join(value.split())
+    return attributes, references
+
+
 def _parse(
     dump: str,
 ) -> tuple[
@@ -89,16 +104,7 @@ def _parse(
             continue
         depth = (len(line) - len(line.lstrip(" "))) // 2
         kind, _, rest = line.strip().partition(" ")
-        marks = list(_MARK.finditer(rest))
-        attributes: dict[str, str] = {}
-        references: list[tuple[str, str]] = []
-        for index, mark in enumerate(marks):
-            end = marks[index + 1].start() if index + 1 < len(marks) else len(rest)
-            value = rest[mark.end() : end].strip()
-            if mark.group(2) == "->":
-                references.append((mark.group(1), value))
-            else:
-                attributes[mark.group(1)] = " ".join(value.split())
+        attributes, references = _marks(rest)
         node = len(nodes)
         nodes[node] = (kind, attributes, references)
         del stack[depth:]
@@ -158,6 +164,54 @@ def _resolve(key: str, by_name: dict[str, int], root_name: str) -> list[int | st
     return [key]
 
 
+def _own_edge(
+    nodes: dict[int, tuple[str, dict[str, str], list[tuple[str, str]]]],
+    parent: dict[int, int],
+    keep: set[int],
+    node: int,
+    up: int,
+) -> tuple[int, str, int]:
+    """The edge from the owner to a node, with the membership folded into its label."""
+    wrapper = parent.get(node)
+    inner = wrapper is not None and wrapper not in keep
+    via = nodes[wrapper][0] if wrapper is not None and inner else "owns"
+    place = nodes[wrapper][1].get("position") if wrapper is not None and inner else None
+    return (up, f"own:{via}" + (f"#{place}" if place else ""), node)
+
+
+def _reference_edges(
+    graph: Graph,
+    nodes: dict[int, tuple[str, dict[str, str], list[tuple[str, str]]]],
+    node: int,
+    by_name: dict[str, int],
+    root_name: str,
+    outside: dict[str, int],
+) -> None:
+    """The reference edges of a node; a target outside the model becomes an `outside` node."""
+    for label, target in nodes[node][2]:
+        steps = _resolve(target.replace("'", ""), by_name, root_name)
+        for index, step in enumerate(steps):
+            found = _target_node(graph, nodes, step, outside)
+            suffix = f".{index}" if len(steps) > 1 else ""
+            graph.edges.append((node, f"ref:{label}{suffix}", found))
+
+
+def _target_node(
+    graph: Graph,
+    nodes: dict[int, tuple[str, dict[str, str], list[tuple[str, str]]]],
+    step: int | str,
+    outside: dict[str, int],
+) -> int:
+    """The node a reference step points at; a label becomes an `outside` node."""
+    if isinstance(step, int):
+        return step
+    found = outside.setdefault(step, max(nodes, default=0) + 1 + len(outside))
+    if found not in graph.labels:
+        graph.labels[found] = f"outside {step}"
+        graph.kinds[found] = "outside"
+    return found
+
+
 def build(dump: str) -> Graph:
     """The graph of a dumped model: memberships are folded into the label of the edge."""
     nodes, parent = _parse(dump)
@@ -174,17 +228,7 @@ def build(dump: str) -> Graph:
         graph.labels[node] = f"{kind} {shown}".strip()
         up = _owner(parent, keep, node)
         if up is not None:
-            wrapper = parent.get(node)
-            inner = wrapper is not None and wrapper not in keep
-            via = nodes[wrapper][0] if wrapper is not None and inner else "owns"
-            place = (
-                nodes[wrapper][1].get("position")
-                if wrapper is not None and inner
-                else None
-            )
-            graph.edges.append(
-                (up, f"own:{via}" + (f"#{place}" if place else ""), node)
-            )
+            graph.edges.append(_own_edge(nodes, parent, keep, node, up))
     qualified = _qualified_names(nodes, parent, keep)
     by_name = {
         qualified[n].lstrip(":").replace("'", ""): n for n in sorted(keep, reverse=True)
@@ -197,26 +241,7 @@ def build(dump: str) -> Graph:
     root_name = nodes[roots[0]][1].get(_NAME, "").replace("'", "") if roots else ""
     outside: dict[str, int] = {}
     for node in sorted(keep):
-        for label, target in nodes[node][2]:
-            steps = _resolve(target.replace("'", ""), by_name, root_name)
-            for index, step in enumerate(steps):
-                found = (
-                    step
-                    if isinstance(step, int)
-                    else outside.setdefault(
-                        step, max(nodes, default=0) + 1 + len(outside)
-                    )
-                )
-                if not isinstance(step, int) and found not in graph.labels:
-                    graph.labels[found] = f"outside {step}"
-                    graph.kinds[found] = "outside"
-                graph.edges.append(
-                    (
-                        node,
-                        f"ref:{label}" + (f".{index}" if len(steps) > 1 else ""),
-                        found,
-                    )
-                )
+        _reference_edges(graph, nodes, node, by_name, root_name, outside)
     return graph
 
 
@@ -268,40 +293,53 @@ class _Matcher:
 
     def consistent(self, a: int, b: int) -> bool:
         """Do the edges between `a` and the nodes mapped so far exist between `b` and their images?"""
-        for x, label, y in self.ea:
-            if a not in (x, y):
-                continue
-            image_x = b if x == a else self.mapping.get(x)
-            image_y = b if y == a else self.mapping.get(y)
-            if (
-                image_x is not None
-                and image_y is not None
-                and (image_x, label, image_y) not in self.eb
-            ):
-                return False
-        return True
+        return all(
+            self.has_image(x, label, y, a, b) for x, label, y in self.ea if a in (x, y)
+        )
+
+    def has_image(self, x: int, label: str, y: int, a: int, b: int) -> bool:
+        """An edge at `a`: its image exists, or one of its ends is not mapped yet."""
+        image_x = b if x == a else self.mapping.get(x)
+        image_y = b if y == a else self.mapping.get(y)
+        if image_x is None or image_y is None:
+            return True
+        return (image_x, label, image_y) in self.eb
 
     def search(self, index: int) -> bool | None:
         if index == len(self.order):
-            return all(
-                (self.mapping[a], label, self.mapping[b]) in self.eb
-                for a, label, b in self.ea
-            )
+            return self.complete()
         node = self.order[index]
         for candidate in self.free[self.ca[node]]:
             self.steps += 1
             if self.steps > _STEPS:
                 return None
-            if candidate in self.used or not self.consistent(node, candidate):
-                continue
-            self.mapping[node] = candidate
-            self.used.add(candidate)
-            answer = self.search(index + 1)
+            answer = self.attempt(node, candidate, index)
             if answer is not False:
                 return answer
+        return False
+
+    def attempt(self, node: int, candidate: int, index: int) -> bool | None:
+        """Try one candidate: False if it does not fit or leads nowhere."""
+        if candidate in self.used or not self.consistent(node, candidate):
+            return False
+        return self.assign(node, candidate, index)
+
+    def complete(self) -> bool:
+        """Every edge of the first graph has its image in the second."""
+        return all(
+            (self.mapping[a], label, self.mapping[b]) in self.eb
+            for a, label, b in self.ea
+        )
+
+    def assign(self, node: int, candidate: int, index: int) -> bool | None:
+        """Map `node` to `candidate` and search on; the mapping is undone after a no."""
+        self.mapping[node] = candidate
+        self.used.add(candidate)
+        answer = self.search(index + 1)
+        if answer is False:
             del self.mapping[node]
             self.used.discard(candidate)
-        return False
+        return answer
 
 
 def isomorphic(one: Graph, other: Graph) -> tuple[bool | None, dict[int, int]]:
@@ -322,32 +360,36 @@ def apply_edits(
     """Apply the edits of `side`; return a message for each edit that did not match its count."""
     problems: list[str] = []
     for edit in edits:
-        if edit["side"] != side:
-            continue
-        label = f"{edit['deviation']} {edit['op']} {edit['kind']}"
-        wanted = int(str(edit.get("count", 1)))
-        if edit["op"] == "delete":
-            hits = _select(graph, edit)
-            if len(hits) != wanted:
-                problems.append(
-                    f"{label}: matched {len(hits)} on the {side} side, expected {wanted}"
-                )
-                continue
-            doomed: set[int] = set()
-            for node in hits:
-                doomed |= graph.below(node)
-                _note(applied, edit, side, graph.path(node))
-            graph.drop(doomed)
-        elif edit["op"] == "inline":
-            found = _inline(graph, str(edit["kind"]))
-            _note(applied, edit, side, f"{found} definition(s) folded into their usage")
-            if found != wanted:
-                problems.append(
-                    f"{label}: matched {found} on the {side} side, expected {wanted}"
-                )
-        else:
-            problems.append(f"{label}: unknown operation {edit['op']!r}")
+        if edit["side"] == side:
+            problems += _apply_edit(graph, side, edit, applied)
     return problems
+
+
+def _apply_edit(
+    graph: Graph, side: str, edit: dict[str, object], applied: list[str] | None
+) -> list[str]:
+    """Apply one edit; a message if it did not match its count (or is unknown)."""
+    label = f"{edit['deviation']} {edit['op']} {edit['kind']}"
+    wanted = int(str(edit.get("count", 1)))
+    if edit["op"] == "delete":
+        hits = _select(graph, edit)
+        if len(hits) != wanted:
+            return [
+                f"{label}: matched {len(hits)} on the {side} side, expected {wanted}"
+            ]
+        doomed: set[int] = set()
+        for node in hits:
+            doomed |= graph.below(node)
+            _note(applied, edit, side, graph.path(node))
+        graph.drop(doomed)
+        return []
+    if edit["op"] == "inline":
+        found = _inline(graph, str(edit["kind"]))
+        _note(applied, edit, side, f"{found} definition(s) folded into their usage")
+        if found != wanted:
+            return [f"{label}: matched {found} on the {side} side, expected {wanted}"]
+        return []
+    return [f"{label}: unknown operation {edit['op']!r}"]
 
 
 def _note(
@@ -360,32 +402,43 @@ def _note(
 
 
 def _select(graph: Graph, edit: dict[str, object]) -> list[int]:
-    hits = []
-    for node, kind in sorted(graph.kinds.items()):
-        if kind != edit["kind"]:
-            continue
-        up = graph.owner(node)
-        if "owner" in edit and (up is None or graph.kinds[up] != edit["owner"]):
-            continue
-        if "owner_child" in edit and (
-            up is None
-            or not any(
-                a == up
-                and label.startswith("own:")
-                and graph.kinds[b] == edit["owner_child"]
-                for a, label, b in graph.edges
-            )
-        ):
-            continue
-        if "reference" in edit and not any(
-            a == node
-            and label.startswith("ref:")
-            and str(edit["reference"]) in graph.labels[b] + " " + graph.names.get(b, "")
-            for a, label, b in graph.edges
-        ):
-            continue
-        hits.append(node)
-    return hits
+    return [
+        node
+        for node, kind in sorted(graph.kinds.items())
+        if kind == edit["kind"] and _matches(graph, edit, node)
+    ]
+
+
+def _matches(graph: Graph, edit: dict[str, object], node: int) -> bool:
+    """Does the node meet the `owner`, `owner_child` and `reference` conditions of an edit?"""
+    up = graph.owner(node)
+    if "owner" in edit and (up is None or graph.kinds[up] != edit["owner"]):
+        return False
+    if "owner_child" in edit and (
+        up is None or not _has_child_kind(graph, up, str(edit["owner_child"]))
+    ):
+        return False
+    if "reference" in edit:
+        return _refers_to(graph, node, str(edit["reference"]))
+    return True
+
+
+def _has_child_kind(graph: Graph, owner: int, kind: str) -> bool:
+    """Does the owner own an element of this kind?"""
+    return any(
+        a == owner and label.startswith("own:") and graph.kinds[b] == kind
+        for a, label, b in graph.edges
+    )
+
+
+def _refers_to(graph: Graph, node: int, text: str) -> bool:
+    """Does the node reference an element whose label or name has this text?"""
+    return any(
+        a == node
+        and label.startswith("ref:")
+        and text in graph.labels[b] + " " + graph.names.get(b, "")
+        for a, label, b in graph.edges
+    )
 
 
 def _inline(graph: Graph, kind: str) -> int:
@@ -508,6 +561,26 @@ def dot(graph: Graph, bad: set[int], title: str) -> str:
     return "\n".join(lines)
 
 
+def _port_edits(port: str) -> list[dict[str, object]]:
+    """The accepted edits of an OMG port, from tests/helpers/omg_patterns.toml."""
+    path = Path(__file__).resolve().parents[1] / "tests/helpers/omg_patterns.toml"
+    edits: list[dict[str, object]] = tomllib.loads(path.read_text("utf-8"))[port][
+        "edits"
+    ]
+    return edits
+
+
+def _print(result: Result) -> None:
+    """The accepted edits, the renamed elements, the failed edits and the differences."""
+    for line in result.accepted:
+        print("accepted   ", line)
+    for line in result.renames:
+        print("renamed    ", line)
+    for line in result.unmatched_edits:
+        print("EDIT FAILED", line)
+    print("\n".join(result.differences) if result.differences else "same structure")
+
+
 def main(arguments: list[str]) -> int:
     """Compare two dumps; with `--port <name>` apply the accepted edits of that OMG port."""
     port = arguments[arguments.index("--port") + 1] if "--port" in arguments else None
@@ -519,24 +592,11 @@ def main(arguments: list[str]) -> int:
             file=sys.stderr,
         )
         return 2
-    edits: list[dict[str, object]] = []
-    if port:
-        patterns = tomllib.loads(
-            (
-                Path(__file__).resolve().parents[1] / "tests/helpers/omg_patterns.toml"
-            ).read_text("utf-8")
-        )
-        edits = patterns[port]["edits"]
+    edits = _port_edits(port) if port else []
     result = compare(
         Path(paths[0]).read_text("utf-8"), Path(paths[1]).read_text("utf-8"), edits
     )
-    for line in result.accepted:
-        print("accepted   ", line)
-    for line in result.renames:
-        print("renamed    ", line)
-    for line in result.unmatched_edits:
-        print("EDIT FAILED", line)
-    print("\n".join(result.differences) if result.differences else "same structure")
+    _print(result)
     return 0 if result.equal else 1
 
 
