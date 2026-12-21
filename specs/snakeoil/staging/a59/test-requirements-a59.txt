@@ -1,0 +1,10 @@
+### TR-A59-001 – A-59 the checks of the translate command come from the documents and can fail
+- Applies to: TC-TRN-014, TC-TRN-015, TC-TRN-016, TC-TRN-017, TC-TRN-018, TC-DGN-006, TC-DGN-007
+- Requirement: REQ-TRN-004
+- Group: Known answers
+- Kind: unit
+- Text: The expected values shall come from the documents, not from a run of the translator: UTF-8 and its byte order mark (`EF BB BF`), the integers the pilot reads (-2147483647 to 2147483647), the exit code 2 of REQ-TRN-002, the cut at 40 characters of REQ-DGN-007; each check shall be shown to fail on a planted change: a locale encoding for the output, an output replaced by a new file, an old output lost after a failed write, an output equal to the model written, a model with a byte order mark refused, an integer at the limit rejected, a text of 40 characters cut.
+- Rationale: A check whose expected values are read from the code under test passes whatever the code does, and these seven behaviours had no requirement until A-59.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

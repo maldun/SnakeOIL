@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: Draft
+Status: Approved
 
 Draft for maldun. This file changes nothing. After your decision I stage the package
 (`staging/a59/`: the requirements, their test cases, the protected checks, one install script)
@@ -66,5 +66,11 @@ change the text before you approve it.
 3. The cut at 40 characters (REQ-DGN-007) is kept at Should; or removed from the amendment, and
    the limit stays an implementation detail.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
+
+## Corrections found while staging (2026-12-21, after your signature; the decisions stand)
+- The test cases of REQ-TRN-004 to 008 are **TC-TRN-014 to 018**: TC-TRN-004 to 013 already belong to other requirements. TC-DGN-006 and 007 are as written.
+- The table above says one unit check exists for the output equal to the model (row 4) and none for the cut at 40 characters; in fact there is none for rows 4 and 5 and only the number of row 7. So the new checks are six: a BOM model, a model that is not UTF-8, the output equal to the model, a link to the model, the cut to 37 characters and `...`, and exactly 40 characters kept whole (about 30 checks in all, 1218 fast checks after the install, was 1212).
+- The unit file `test_output_findings.py` also held one check of REQ-SRD-051 (`trigger` that is not None). It stays a unit check, in `tests/unit/test_trigger_not_none_a59.py`.
+- The checks `test_closed_standard_output` and `test_a_full_standard_output...` keep their requirement ids (REQ-TRN-001, REQ-TRN-002).

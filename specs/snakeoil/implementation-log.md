@@ -864,6 +864,6 @@ Approved by: maldun, 2026-11-2
 
 ## Amendment A-59 (proposed 2026-12-21): behaviour that only the code states gets requirements (M-6, L-7)
 - Source: `verification-report-g-mvp-4.md`, M-6 and L-7 (output encoding, written into, restore, output equal to the model, BOM and non-UTF-8 model, 32-bit integer range, cut at 40 characters: in the code and in unit checks, no requirement). Text, table of the behaviour, the seven proposed requirements and three decisions: `amendment-a59-unspecified-behaviour.md`.
-- Draft only: REQ-TRN-004 to 008, REQ-DGN-006 and 007, TC-TRN-004 to 008, TC-DGN-006 and 007 and TR-A59-001 are proposed in the file, not yet in `requirements.md`, `test-spec.md` or `test-requirements.md`; the staging package follows your decision.
-- Decided by:
-- Date:
+- Draft only: REQ-TRN-004 to 008, REQ-DGN-006 and 007, TC-TRN-014 to 018 (TC-TRN-004 to 013 were taken), TC-DGN-006 and 007 and TR-A59-001 are staged in `staging/a59/` (install script `install-a59.sh`, dry run on a copy: 1218 fast checks, `trace_check` 0 errors); not yet in `requirements.md`, `test-spec.md` or `test-requirements.md`. The decisions of 2026-12-21 (all three recommendations) are in the amendment file; corrections found while staging are at its end.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
