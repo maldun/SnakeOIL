@@ -371,14 +371,20 @@ class _Reader:
                 node.name,
                 f"unsupported base class of '{node.name}': use a plain name",
             )
-        elif node.name in part_names:
+            return "bad"
+        return self.classify_plain_bases(node, names, part_names)
+
+    def classify_plain_bases(
+        self, node: ast.ClassDef, names: list[str], part_names: set[str]
+    ) -> str:
+        """A class whose bases are all plain names: part, or other, or a problem."""
+        if node.name in part_names:
             return "part"
-        elif "Part" in names or any(n in part_names for n in names):
+        if "Part" in names or any(n in part_names for n in names):
             message = f"unsupported: '{node.name}' has a base that is no part class"
             self.problem(node, node.name, message)
-        else:
-            return self.classify_other(node, names)
-        return "bad"
+            return "bad"
+        return self.classify_other(node, names)
 
     def classify_repeated(self, node: ast.ClassDef, part_names: set[str]) -> str:
         """A class that names a base class twice: one error, then part or bad."""
@@ -450,31 +456,27 @@ class _Reader:
             node.name, node.lineno, [], self.documentation(node), self.visibility(node)
         )
         for statement in node.body:
-            if (
-                isinstance(statement, ast.Pass)
-                or _is_docstring(statement)
-                or _is_ellipsis(statement)
-            ):
+            if _is_filler(statement):
                 continue
-            if (
-                isinstance(statement, ast.AnnAssign)
-                and isinstance(statement.target, ast.Name)
-                and _subscripted(statement.annotation) == "attribute"
-                and isinstance(statement.annotation, ast.Subscript)
-            ):
-                name = statement.target.id
-                member = self.attribute(
-                    statement,
-                    name,
-                    self.attribute_type(statement.annotation.slice, name),
-                )
-                if member is not None:
-                    definition.members.append(member)
-            else:
-                self.unsupported_member(
-                    statement, f"attribute definition '{node.name}'"
-                )
+            member = self.attribute_feature(statement, node.name)
+            if member is not None:
+                definition.members.append(member)
         return definition
+
+    def attribute_feature(self, statement: ast.stmt, owner: str) -> AttributeDef | None:
+        """A statement of an attribute definition: `name: attribute[T]`, else a problem."""
+        if not (
+            isinstance(statement, ast.AnnAssign)
+            and isinstance(statement.target, ast.Name)
+            and _subscripted(statement.annotation) == "attribute"
+            and isinstance(statement.annotation, ast.Subscript)
+        ):
+            self.unsupported_member(statement, f"attribute definition '{owner}'")
+            return None
+        name = statement.target.id
+        return self.attribute(
+            statement, name, self.attribute_type(statement.annotation.slice, name)
+        )
 
     def unsupported_member(self, statement: ast.stmt, owner: str) -> None:
         if isinstance(statement, ast.AnnAssign) and isinstance(
@@ -523,22 +525,32 @@ class _Reader:
         if defined is not None:
             self.check_keywords(node)
         for d in node.decorator_list:
-            mark = written_name(d)
-            if mark == "abstract" and kind != "part":
-                message = f"'@abstract' is only for part classes, '{node.name}' is none"
-                self.problem(d, node.name, message)
-            elif mark in ("private", "public") and (
-                isinstance(d, ast.Call) or kind not in ("part", "attribute", "portdef")
-            ):
-                message = f"'@{mark}' is only for part, attribute and port definition classes and takes no arguments ('{node.name}')"
-                self.problem(d, node.name, message)
-            elif defined is not None:
-                self.check_decorator(d, node.name, defined)
+            self.check_class_decorator(d, node, kind, defined)
         marks = [written_name(d) for d in node.decorator_list]
         if "private" in marks and "public" in marks:
             message = f"'{node.name}' is marked both @private and @public: use one"
             self.problem(node, node.name, message)
         return kind
+
+    def check_class_decorator(
+        self,
+        d: ast.expr,
+        node: ast.ClassDef,
+        kind: str,
+        defined: tuple[str, ...] | None,
+    ) -> None:
+        """One decorator of a class: the marks `abstract`, `private`, `public`, or a lost one."""
+        mark = written_name(d)
+        if mark == "abstract" and kind != "part":
+            message = f"'@abstract' is only for part classes, '{node.name}' is none"
+            self.problem(d, node.name, message)
+        elif mark in ("private", "public") and (
+            isinstance(d, ast.Call) or kind not in ("part", "attribute", "portdef")
+        ):
+            message = f"'@{mark}' is only for part, attribute and port definition classes and takes no arguments ('{node.name}')"
+            self.problem(d, node.name, message)
+        elif defined is not None:
+            self.check_decorator(d, node.name, defined)
 
     def check_decorator(
         self, decorator: ast.expr, owner: str, defined: tuple[str, ...]
@@ -622,19 +634,12 @@ class _Reader:
         """The ports of a part class: name -> port definition, in the class body."""
         ports: dict[str, str] = {}
         for statement in owner.body:
-            if not (
-                isinstance(statement, ast.AnnAssign)
-                and isinstance(statement.target, ast.Name)
+            if isinstance(statement, ast.AnnAssign) and isinstance(
+                statement.target, ast.Name
             ):
-                continue
-            annotation = statement.annotation
-            if (
-                isinstance(annotation, ast.Subscript)
-                and _subscripted(annotation) == "Conjugate"
-            ):
-                annotation = annotation.slice
-            if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
-                ports[statement.target.id] = annotation.id
+                annotation = _unconjugated(statement.annotation)
+                if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
+                    ports[statement.target.id] = annotation.id
         return ports
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
@@ -705,14 +710,8 @@ class _Reader:
         if header is None:
             return None
         call, name = header
-        performs = [k for k in call.keywords if k.arg == "perform"]
-        if len(call.args) != 2 or len(performs) != len(call.keywords):
-            self.problem(statement, name, f"connect of '{name}' needs two ports")
-            return None
-        if len(performs) > 1:
-            self.problem(
-                statement, name, f"connect of '{name}' has several perform keywords"
-            )
+        performs = self.connect_performs(statement, call, name)
+        if performs is None:
             return None
         perform = None
         if performs:
@@ -726,6 +725,21 @@ class _Reader:
             message = f"both ends of '{name}' are the same port"
             self.problem(statement, name, message, "warning")
         return Interface(name, (ends[0], ends[1]), statement.lineno, perform)
+
+    def connect_performs(
+        self, statement: ast.Assign, call: ast.Call, name: str
+    ) -> list[ast.keyword] | None:
+        """The `perform=` keywords of a connect call (none or one); else a problem."""
+        performs = [k for k in call.keywords if k.arg == "perform"]
+        if len(call.args) != 2 or len(performs) != len(call.keywords):
+            self.problem(statement, name, f"connect of '{name}' needs two ports")
+            return None
+        if len(performs) > 1:
+            self.problem(
+                statement, name, f"connect of '{name}' has several perform keywords"
+            )
+            return None
+        return performs
 
     def interface_end(
         self, arg: ast.expr, before: list[Member]
@@ -827,17 +841,7 @@ class _Reader:
         """Read the value `subsets("name")` or `redefines(Class.member)` of a part usage."""
         if usage is None or statement.value is None:
             return usage
-        value = statement.value
-        arg = (
-            value.args[0]
-            if isinstance(value, ast.Call) and len(value.args) == 1
-            else None
-        )
-        func = (
-            value.func.id
-            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
-            else ""
-        )
+        func, arg = _mark_call(statement.value)
         if (
             func == "subsets"
             and isinstance(arg, ast.Constant)
@@ -916,17 +920,21 @@ class _Reader:
         if kind == "Many":
             return self.marked(statement, self.many(statement, name, inner))
         if kind == "Port" and isinstance(inner, ast.Tuple) and len(inner.elts) == 2:
-            direction = _type_name(inner.elts[0])
-            port_type = self.type_name(inner.elts[1], name)
-            self.no_value(statement, name)
-            if direction not in ("In", "Out"):
-                self.problem(
-                    statement, name, f"unsupported port direction for '{name}'"
-                )
-            elif port_type:
-                return PortDecl(name, direction.lower(), port_type, statement.lineno)
-            return None
+            return self.port_declaration(statement, name, inner)
         self.problem(statement, name, f"unsupported annotation for '{name}'")
+        return None
+
+    def port_declaration(
+        self, statement: ast.AnnAssign, name: str, inner: ast.Tuple
+    ) -> PortDecl | None:
+        """`name: Port[In, T]` or `Port[Out, T]`."""
+        direction = _type_name(inner.elts[0])
+        port_type = self.type_name(inner.elts[1], name)
+        self.no_value(statement, name)
+        if direction not in ("In", "Out"):
+            self.problem(statement, name, f"unsupported port direction for '{name}'")
+        elif port_type:
+            return PortDecl(name, direction.lower(), port_type, statement.lineno)
         return None
 
     def no_value(self, statement: ast.AnnAssign, name: str) -> None:
@@ -1024,14 +1032,7 @@ class _Reader:
 
     def signature_port(self, function: ast.FunctionDef) -> SignaturePort | None:
         arguments = function.args
-        if (
-            arguments.vararg
-            or arguments.kwarg
-            or arguments.kwonlyargs
-            or arguments.posonlyargs
-            or not arguments.args
-            or arguments.args[0].arg != "self"
-        ):
+        if _unsupported_port_parameters(arguments):
             message = f"unsupported parameters of the port '{function.name}': only self and annotated parameters"
             self.problem(function, function.name, message)
             return None
@@ -1039,15 +1040,7 @@ class _Reader:
         for argument in arguments.args[len(arguments.args) - len(arguments.defaults) :]:
             message = f"unsupported default value of '{argument.arg}' of the port '{function.name}'"
             self.problem(function, argument.arg, message)
-        inputs: list[tuple[str, str]] = []
-        for argument in function.args.args[1:]:  # the first parameter is self
-            if argument.annotation is None:
-                message = f"parameter '{argument.arg}' has no type annotation"
-                self.problem(argument, argument.arg, message)
-                continue
-            inputs.append(
-                (argument.arg, self.type_name(argument.annotation, argument.arg) or "")
-            )
+        inputs = self.port_inputs(arguments)
         output = None
         if function.returns is not None and not (
             isinstance(function.returns, ast.Constant)
@@ -1055,6 +1048,48 @@ class _Reader:
         ):
             output = self.type_name(function.returns, function.name)
         return SignaturePort(function.name, inputs, output, function.lineno)
+
+    def port_inputs(self, arguments: ast.arguments) -> list[tuple[str, str]]:
+        """The annotated parameters of a port method after `self`, as (name, type)."""
+        inputs: list[tuple[str, str]] = []
+        for argument in arguments.args[1:]:  # the first parameter is self
+            if argument.annotation is None:
+                message = f"parameter '{argument.arg}' has no type annotation"
+                self.problem(argument, argument.arg, message)
+                continue
+            type_name = self.type_name(argument.annotation, argument.arg) or ""
+            inputs.append((argument.arg, type_name))
+        return inputs
+
+
+def _mark_call(value: ast.expr) -> tuple[str, ast.expr | None]:
+    """The function name and the single argument of `subsets(...)` or `redefines(...)`."""
+    if not isinstance(value, ast.Call):
+        return "", None
+    arg = value.args[0] if len(value.args) == 1 else None
+    return (value.func.id if isinstance(value.func, ast.Name) else ""), arg
+
+
+def _unsupported_port_parameters(arguments: ast.arguments) -> bool:
+    """A port method takes `self` and plain parameters only."""
+    return bool(
+        arguments.vararg
+        or arguments.kwarg
+        or arguments.kwonlyargs
+        or arguments.posonlyargs
+        or not arguments.args
+        or arguments.args[0].arg != "self"
+    )
+
+
+def _unconjugated(annotation: ast.expr) -> ast.expr:
+    """`Conjugate[P]` as `P`; any other annotation unchanged."""
+    if (
+        isinstance(annotation, ast.Subscript)
+        and _subscripted(annotation) == "Conjugate"
+    ):
+        return annotation.slice
+    return annotation
 
 
 def _connect_call(node: ast.expr) -> bool:
