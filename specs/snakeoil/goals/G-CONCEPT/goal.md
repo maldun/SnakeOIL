@@ -50,6 +50,16 @@ Core in both directions (candidate G-REVERSE), reader and interface, pre-process
 | FR-5 | in | Mirrored by the model file of the core, not changed |
 | NFR-10 | in | Addendum draft: modularity (G-CONCEPT.SPLIT) |
 | NFR-11 | in | Addendum draft: productivity (G-CONCEPT.PROOF) |
+| FR-14 | out | Goal G-IMPORT |
+| FR-15 | out | Goal G-IMPORT |
+| FR-16 | out | Goal G-IMPORT |
+| FR-17 | out | Goal G-IMPORT |
+| FR-18 | out | Goal G-IMPORT |
+| FR-19 | out | Goal G-IMPORT |
+| NFR-8 | out | Goal G-IMPORT |
+| NFR-9 | out | Goal G-IMPORT |
+| STAB-1 | out | Goal G-IMPORT |
+| FR-20 | out | Later: module library, not in this goal |
 | NFR-12 | in | Addendum draft: distribution (G-CONCEPT.DIST) |
 | FR-6 | out | Outside the core (proposal, maldun to confirm) |
 | FR-7 | out | Outside the core (proposal, maldun to confirm) |

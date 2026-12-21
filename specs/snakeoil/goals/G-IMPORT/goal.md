@@ -45,6 +45,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | NFR-8 | in | Addendum `tls-addendum-model-imports.md` |
 | NFR-9 | in | Addendum `tls-addendum-model-imports.md` |
 | STAB-1 | in | Addendum `tls-addendum-model-imports.md` |
+| NFR-10 | out | Goal G-CONCEPT.SPLIT |
+| NFR-11 | out | Goal G-CONCEPT.PROOF |
 | FR-1 | out | Not touched by this goal; unchanged |
 | FR-2 | out | Not touched by this goal; unchanged |
 | FR-3 | out | Not touched by this goal; unchanged |

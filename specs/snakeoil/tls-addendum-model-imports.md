@@ -2,9 +2,11 @@
 
 Sign with: M-x requirement-sign
 
-**Status:** Draft
+**Status:** Approved
 **Owner:** maldun   **Date:** 2026-12-21
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md` (Approved 2026-11-16): new top-level items FR-14 to FR-19, NFR-8, NFR-9, NFR-10, NFR-11, STAB-1, one candidate goal and its proposed split. On approval the items move into `top-level-spec.md` (section 3 and section 2); until then this file is the draft. Technology independent. The facts behind it: `ideas/cross-file-imports-notes.md` (spike of 2026-12-21).
+
+Merged into `top-level-spec.md` on 2026-12-22 (items, constraints, scenarios, risks, prototype decision, candidate goals). This file stays as the record and for section 7 (notes for Plan), which is not part of the top-level spec.
 
 Approved by:
 
