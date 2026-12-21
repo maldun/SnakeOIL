@@ -6014,7 +6014,7 @@ package Spec_snakeoil {
         verification def <'TC-SWR-014'> TcSwr014 {
             // style: row
             attribute 'c1' = "TC-SWR-014";
-            attribute 'c2' = "REQ-SWR-014";
+            attribute 'c2' = "REQ-SWR-007";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "thirteen member names";
@@ -10904,12 +10904,12 @@ package Spec_snakeoil {
         }
         verification def <'TC-SWR-014#scenario'> TcSwr014Scenario {
             attribute '@Title' = "Names are not converted";
-            attribute 'Verifies' = "REQ-SWR-014";
+            attribute 'Verifies' = "REQ-SWR-007";
             attribute 'Given' = "Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.";
             attribute 'When' = "They are written.";
             attribute 'Then' = "The SysML names are max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.";
             // derived
-            objective { verify requirement : 'REQ-SWR-014'; }
+            objective { verify requirement : 'REQ-SWR-007'; }
         }
         verification def <'TC-SWR-015#scenario'> TcSwr015Scenario {
             attribute '@Title' = "One error each naming the name";

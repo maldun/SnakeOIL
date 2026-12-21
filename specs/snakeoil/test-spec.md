@@ -96,7 +96,7 @@
 
 | TC-SWR-013 | REQ-SWR-013 | unit | 1 | the 123 recorded keywords as member names | each written in single quotes | exact (stage 1) |
 | TC-SWR-016 | REQ-SWR-013 | unit | 1 | odd names and package names | quoted exactly where needed | exact (stage 1) |
-| TC-SWR-014 | REQ-SWR-014 | unit | 1 | thirteen member names | the same names, not converted | exact (stage 1) |
+| TC-SWR-014 | REQ-SWR-007 | unit | 1 | thirteen member names | the same names, not converted | exact (stage 1) |
 | TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
 | TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
 
@@ -1041,7 +1041,7 @@ none in slice 1 (no performance bound; HR decision).
 - Then: `größe` and `Größe` are in single quotes; `plainX` is not; the packages are `'1model'`, `'My-model'` and `'It\'s'`.
 
 ### TC-SWR-014 – Names are not converted
-- Verifies: REQ-SWR-014
+- Verifies: REQ-SWR-007
 - Given: Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.
 - When: They are written.
 - Then: The SysML names are max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.

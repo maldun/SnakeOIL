@@ -6,7 +6,7 @@ examples write camel case and usages with a small first letter (`maxSafe`, `part
 The comparison with an original converts the names of the translation first, by the rules
 the writer applied before A-57:
 - underscores between two letters or digits are removed and the next character is
-  capitalized, but not between two digits (REQ-SWR-014);
+  capitalized, but not between two digits (the withdrawn REQ-SWR-014);
 - a usage that starts with a capital (`part Lamp {`) and the references to it get a small
   first letter; a name after `:`, `:>`, `~` or `def` names a type and is left alone;
 - the subject reference `_SnakeGame` (A-58) becomes `snakeGame`.

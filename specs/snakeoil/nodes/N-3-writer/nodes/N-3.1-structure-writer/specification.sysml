@@ -147,23 +147,24 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-006:Parent:REQ-WRT-001' from 'REQ-SWR-006' to 'REQ-WRT-001';
         dependency 'REQ-SWR-006:Verified by:TC-SWR-006' from 'REQ-SWR-006' to 'TC-SWR-006';
         requirement def <'REQ-SWR-007'> ReqSwr007 {
-            doc /* The StructureWriter shall write member names as they are in the model. */
+            doc /* The StructureWriter shall write member names exactly as they are in the model: it shall neither remove nor add an underscore and shall not change the case of a letter. */
             attribute '@Title' = "Member names";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-STR-007. Example: `max_safe` stays `max_safe`.";
+            attribute 'Rationale' = "REQ-STR-007; A-57 withdrew REQ-SWR-014 (the camel case rule) and this requirement carries its place. Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-007";
+            attribute 'Verified by' = "TC-SWR-007, TC-SWR-014";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); REQ-SWR-014 withdrawn into this requirement 2026-12-21 (maldun)";
         }
         dependency 'REQ-SWR-007:Parent:REQ-WRT-001' from 'REQ-SWR-007' to 'REQ-WRT-001';
         dependency 'REQ-SWR-007:Verified by:TC-SWR-007' from 'REQ-SWR-007' to 'TC-SWR-007';
+        dependency 'REQ-SWR-007:Verified by:TC-SWR-014' from 'REQ-SWR-007' to 'TC-SWR-014';
         requirement def <'REQ-SWR-008'> ReqSwr008 {
             doc /* The StructureWriter shall write a declarative port as a port definition named after its owner and the port, with one directed feature, and a port usage typed by it. */
             attribute '@Title' = "Declarative port definitions";
@@ -276,20 +277,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-013:Parent:REQ-WRT-001' from 'REQ-SWR-013' to 'REQ-WRT-001';
         dependency 'REQ-SWR-013:Verified by:TC-SWR-013' from 'REQ-SWR-013' to 'TC-SWR-013';
         requirement def <'REQ-SWR-014'> ReqSwr014 {
-            doc /* The StructureWriter shall write every name exactly as it is in the model: it shall neither remove nor add an underscore and shall not change the case of a letter. */
-            attribute '@Title' = "Names are not converted";
+            doc /* The StructureWriter shall write every name exactly as it is in the model, as REQ-SWR-007 states; this requirement is withdrawn. */
+            attribute '@Title' = "Camel case rule (withdrawn)";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Names";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A-57 replaces the camel case rule (F-5, A-22). Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).";
+            attribute 'Rationale' = "Superseded by REQ-SWR-007 (A-57). It was the camel case rule (F-5, A-22); the rule lives on in the comparison with the originals (REQ-CHK-017).";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-014";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
+            attribute 'Status' = "Superseded";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); withdrawn, superseded by REQ-SWR-007, 2026-12-21 (maldun)";
         }
         dependency 'REQ-SWR-014:Parent:REQ-WRT-001' from 'REQ-SWR-014' to 'REQ-WRT-001';
         dependency 'REQ-SWR-014:Verified by:TC-SWR-014' from 'REQ-SWR-014' to 'TC-SWR-014';

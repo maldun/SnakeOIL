@@ -101,15 +101,15 @@
 ### REQ-SWR-007 – Member names
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write member names as they are in the model.
-- Rationale: REQ-STR-007. Example: `max_safe` stays `max_safe`.
+- Text: The StructureWriter shall write member names exactly as they are in the model: it shall neither remove nor add an underscore and shall not change the case of a letter.
+- Rationale: REQ-STR-007; A-57 withdrew REQ-SWR-014 (the camel case rule) and this requirement carries its place. Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-007
+- Verified by: TC-SWR-007, TC-SWR-014
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
+- History: Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); REQ-SWR-014 withdrawn into this requirement 2026-12-21 (maldun)
 
 ### REQ-SWR-008 – Declarative port definitions
 - Level: low   Subject: StructureWriter
@@ -190,18 +190,18 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-27
 
-### REQ-SWR-014 – Names are not converted
+### REQ-SWR-014 – Camel case rule (withdrawn)
 - Level: low   Subject: StructureWriter
 - Group: Names
-- Text: The StructureWriter shall write every name exactly as it is in the model: it shall neither remove nor add an underscore and shall not change the case of a letter.
-- Rationale: A-57 replaces the camel case rule (F-5, A-22). Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).
+- Text: The StructureWriter shall write every name exactly as it is in the model, as REQ-SWR-007 states; this requirement is withdrawn.
+- Rationale: Superseded by REQ-SWR-007 (A-57). It was the camel case rule (F-5, A-22); the rule lives on in the comparison with the originals (REQ-CHK-017).
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-014
-- Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
+- Status: Superseded
+- History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); withdrawn, superseded by REQ-SWR-007, 2026-12-21 (maldun)
 
 ### REQ-SWR-015 – Name collisions
 - Level: low   Subject: StructureWriter

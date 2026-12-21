@@ -91,7 +91,7 @@ def test_tc_swr_016_odd_names_are_quoted_plain_names_are_not() -> None:
     assert write(StructureModel("it's", [], []))[0].startswith("package 'it\\'s' {")
 
 
-@pytest.mark.req("REQ-SWR-014")
+@pytest.mark.req("REQ-SWR-007")
 @pytest.mark.parametrize(
     ("python_name", "sysml_name"),
     [
