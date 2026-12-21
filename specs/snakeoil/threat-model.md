@@ -4,7 +4,7 @@ Sign with: M-x requirement-sign
 
 **Architecture:** specs/snakeoil/architecture.sysml
 
-**Status:** Draft
+**Status:** Approved
 
 Draft written on 2026-12-21 from the code, the requirements and the results of A-52 to A-59; maldun walks it. SnakeOIL is a command line tool on a developer machine: no server, no accounts, no secrets. It reads files that other people or coding agents wrote, writes files where it is told to, and (for the reference check only) downloads two archives and runs a container.
 
@@ -132,5 +132,5 @@ Considered and not addressed; to be accepted by maldun (empty until signed):
 - A huge model file (THR-002 residual): the author runs the tool on their own files.
 - Agent behaviour (THR-009): a process rule; `Accepted by:` and `Date:` below.
 
-- Accepted by:
-- Date:
+- Accepted by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
