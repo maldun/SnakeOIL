@@ -843,7 +843,7 @@ Approved by: maldun, 2026-11-2
 
 ## Amendment A-54 (approved 2026-12-21, drafted 2026-12-21): the code follows the standard of the workflow (M-5)
 - Source: `verification-report-g-mvp-4.md`, M-5. Text, measurements, four steps and three decisions: `amendment-a54-code-standard.md`.
-- Draft only: nothing is changed yet. Behaviour stays the same in every step; the existing checks are the guard.
+- Done in four steps, behaviour unchanged in each, the existing checks as the guard: step 1 types (`accf9bd`, pyright and ty clean, no `type: ignore` left in `src`); step 2 constants (`6dc7657`, `2875f1c`, `186ed81`, `constants_check` 0 errors, node borders 0 errors); step 3 complexity (`1884a51` to `e11d08f`, ruff C901 and complexipy 0 at limit 8); step 4 configuration and gates (`a8e029a`, `56606bc`, `ruff.toml`, `pyrightconfig.json`, `CLAUDE.md`, the four gates in `stages.yaml`, installed by maldun).
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
 
