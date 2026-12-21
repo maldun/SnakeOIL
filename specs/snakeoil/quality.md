@@ -41,9 +41,9 @@ Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the require
 |---|---|
 | Dependency audit | `pip-audit` 2.10.1 on `requirements-dev.lock` (16 packages, hashed): no known vulnerabilities, with and without dependency resolution. Not covered: the base image, the pilot zip, the examples tar (pinned by digest or checksum) and the Node runtime that `pyright` downloads at first run |
 | Bill of materials | `sbom.cdx.json`, 19 components, `make_sbom.py --check` up to date |
-| Code standard (A-54, A-56) | `src` and `tools`: ruff (C901 limit 8, rules S) clean, mypy strict clean (53 files), pyright standard 0 errors, ty clean, `complexipy` limit 8 clean, `constants_check` 0 errors |
-| Fast checks | 1212 passed (unit and acceptance 1191, integration the rest), 88 deselected as large; about 11 s |
-| Stage ladder | all 15 steps PASS on `2a39c9f` (2026-12-21, local run on a clean tree; not CI evidence): format, node-borders, unit, accept, integrate, lint, types, pyright, ty, constants, complexity in 11 s; accept-pilot 306 s, integrate-pilot 64 s, smoke 77 s, unit-pilot 228 s |
+| Code standard (A-54, A-56, A-60) | `src` and `tools`: ruff (C901 limit 8, rules S) clean, mypy strict clean (53 files), pyright standard 0 errors, ty clean, `complexipy` limit 8 clean, `constants_check` 0 errors |
+| Fast checks | 1220 passed on `eb8af7f` (unit 435, acceptance 764, integration 21), 89 deselected as large; about 12 s |
+| Stage ladder | all 15 steps PASS on `eb8af7f` (2026-12-21, local run, not CI evidence): format, node-borders, unit, accept, integrate, lint, types, pyright, ty, constants, complexity in 11 s; accept-pilot 56 checks 324 s (with the real-container check TC-CHK-016), integrate-pilot 13 checks 60 s, smoke 18 checks 91 s. unit-pilot (2 checks) passed in the run (248 s), but another session changed files of the working tree during that step, so I ran it again on a clean export of `eb8af7f`: passed, 255 s |
 
 ## Open points
 - Targets of quality in use are maldun's to set in Validate.
