@@ -55,6 +55,6 @@ see G-MVP
 | Plan | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
 | Implement | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
 | Verify | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
-| Commit | in progress | to be merged with G-MVP into main; no branch `goal/mvp.corpus` was made, the work is on `goal/mvp` (A-50) |
-| Deploy | empty | nothing users can reach alone (reason to confirm) |
+| Commit | done | `goal/mvp` merged into `main` as `245e71d` (2026-12-21) and tagged `v0.1.0`, both pushed; merge gate PASS on `8601edf` (local stage logs, no CI), approved by maldun |
+| Deploy | empty | nothing users can reach alone; the release `v0.1.0` is a checkout of the repository (see G-MVP) |
 | Validate | open | |

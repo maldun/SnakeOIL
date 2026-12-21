@@ -181,8 +181,8 @@
 | Plan | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (slices 1 to 9, amendments A-01 to A-50); the Snake example came with A-33; the three subgoals were worked in one line, `goal/mvp` (A-50) |
 | Implement | done | G-MVP.CORE, G-MVP.SNAKE and G-MVP.CORPUS: done (T-01 to T-51 and the amendments); the six further examples and the Snake model translate (A-50) |
 | Verify | done | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
-| Commit | in progress | nothing is merged into main yet; `merge-request-g-mvp.md` and `release-notes-v0.1.0.md` are drafted; `Accepted by` of the four goals is signed by maldun at the merge (A-50) |
-| Deploy | open | |
+| Commit | done | `goal/mvp` merged into `main` as `245e71d` (2026-12-21) and tagged `v0.1.0`, both pushed; merge gate PASS on `8601edf` (local stage logs, no CI), approved by maldun |
+| Deploy | empty | `v0.1.0` is a checkout of the repository: no artifact and no CI (maldun, 2026-12-22); distribution is the subject of the proposed subgoal G-CONCEPT.DIST |
 | Validate | open | |
 
 ## Joint amendments
