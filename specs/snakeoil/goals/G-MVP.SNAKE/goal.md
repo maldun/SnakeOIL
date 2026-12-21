@@ -8,7 +8,7 @@
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.snake
 - Subgoals: –
-- Status: Agreed
+- Status: Closed
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -73,4 +73,4 @@ see G-MVP
 | Verify | done | worked in the line of G-MVP (`goal/mvp`), no branch of its own; verified with the whole goal (`verification-report-g-mvp-4.md`); merged with G-MVP (A-50) |
 | Commit | done | `goal/mvp` merged into `main` as `245e71d` (2026-12-21) and tagged `v0.1.0`, both pushed; merge gate PASS on `8601edf` (local stage logs, no CI), approved by maldun |
 | Deploy | empty | nothing users can reach alone; the release `v0.1.0` is a checkout of the repository (see G-MVP) |
-| Validate | open | |
+| Validate | done | accepted by maldun 2026-12-22: manual tests M-A to M-D ticked (M-C without the pilot GUI, M-D in a container), VAL-001 to VAL-004 as in `test-spec.md` (A-64); the own-model test M-E is deferred to G-CONCEPT.OWN and the test on a real second machine to G-CONCEPT.DIST |
