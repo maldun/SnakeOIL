@@ -29,7 +29,8 @@ def _junit_path(arguments: list[str], fallback: Path) -> tuple[Path, list[str]]:
 
 def _reasons(report: Path) -> list[str]:
     reasons = []
-    for case in ET.parse(report).getroot().iter("testcase"):
+    root = ET.parse(report).getroot()  # noqa: S314 - the report pytest has just written
+    for case in root.iter("testcase"):
         for skipped in case.iter("skipped"):
             name = f"{case.get('classname', '')}::{case.get('name', '')}"
             reasons.append(f"  {name}: {skipped.get('message', '')}")
@@ -39,7 +40,7 @@ def _reasons(report: Path) -> list[str]:
 def main(arguments: list[str]) -> int:
     with tempfile.TemporaryDirectory() as folder:
         report, arguments = _junit_path(arguments, Path(folder) / "report.xml")
-        code = subprocess.run(
+        code = subprocess.run(  # noqa: S603 - our own interpreter and pytest
             [sys.executable, "-m", "pytest", *arguments], check=False
         ).returncode
         reasons = _reasons(report) if report.exists() else []

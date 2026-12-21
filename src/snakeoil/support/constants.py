@@ -3,10 +3,11 @@
 
 import ast
 import re
+from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-COMPARE_OPS: Final = MappingProxyType(
+COMPARE_OPS: Final[Mapping[type[ast.cmpop], str]] = MappingProxyType(
     {
         ast.Lt: "<",
         ast.LtE: "<=",
@@ -17,7 +18,7 @@ COMPARE_OPS: Final = MappingProxyType(
     }
 )
 
-ARITHMETIC_OPS: Final = MappingProxyType(
+ARITHMETIC_OPS: Final[Mapping[type[ast.operator], str]] = MappingProxyType(
     {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
 )
 

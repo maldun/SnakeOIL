@@ -38,7 +38,7 @@ class UrlDownloader:
     def download(self, url: str, dest: Path) -> None:
         try:
             with (
-                urllib.request.urlopen(
+                urllib.request.urlopen(  # noqa: S310 - https URL from RELEASE_URL
                     url, timeout=DOWNLOAD_TIMEOUT_SECONDS
                 ) as response,
                 dest.open("wb") as target,

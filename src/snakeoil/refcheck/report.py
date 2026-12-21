@@ -42,6 +42,17 @@ class Report:
         return all(m.severity != "ERROR" for m in self.messages)
 
 
+def _message(match: re.Match[str]) -> Message:
+    """One `severity: text` line of a transcript, with its position if it has one."""
+    line_no, column = match.group("line"), match.group("column")
+    return Message(
+        severity=match.group(1),
+        text=match.group("text").strip(),
+        line=int(line_no) if line_no else None,
+        column=int(column) if column else None,
+    )
+
+
 def parse_transcript(text: str) -> Report:
     """Read a pilot transcript; output without a verdict line is a failure."""
     report = Report()
@@ -52,15 +63,7 @@ def parse_transcript(text: str) -> Report:
             continue
         match = _MESSAGE.match(line)
         if match:
-            line_no, column = match.group("line"), match.group("column")
-            report.messages.append(
-                Message(
-                    severity=match.group(1),
-                    text=match.group("text").strip(),
-                    line=int(line_no) if line_no else None,
-                    column=int(column) if column else None,
-                )
-            )
+            report.messages.append(_message(match))
     if not seen_verdict:
         raise PilotUnavailable("the pilot printed no verdict")
     return report

@@ -87,7 +87,7 @@ class ContainerRunner:
         command = [engine, "run", "--rm"]
         for host, target, read_only in mounts:
             command += ["-v", _mount(host, target, read_only, label)]
-        done = subprocess.run(
+        done = subprocess.run(  # noqa: S603 - the engine and the arguments are ours
             [*command, IMAGE, *args], check=False, capture_output=True, text=True
         )
         if done.returncode != 0 and not done.stdout.strip():

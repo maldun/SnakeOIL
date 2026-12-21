@@ -47,9 +47,14 @@ def main(
                 return FAILED
             return run_corpus(Path(listing), project, pilot, out)
         case ["fetch"]:
-            if pins_problem(project, out):
-                return FAILED
-            return fetch_examples(project, downloader or UrlDownloader(), out)
+            return _fetch(project, downloader, out)
         case _:
             print(USAGE, file=out)
             return FAILED
+
+
+def _fetch(project: Path, downloader: Any, out: TextIO) -> int:
+    """The command `fetch`: the OMG examples into third_party/."""
+    if pins_problem(project, out):
+        return FAILED
+    return fetch_examples(project, downloader or UrlDownloader(), out)

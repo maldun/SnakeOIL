@@ -190,17 +190,22 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
         return _nested_part_lines(owner, member, pad, depth)
     if isinstance(member, Interface):
         return _interface_lines(member, pad, name)
+    if isinstance(member, PortUsage | AttributeDef | PartUsage):
+        return [f"{pad}{_usage_text(name, member)};"]
+    return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+
+
+def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
+    """A port, attribute or part usage, without the semicolon."""
     if isinstance(member, PortUsage):
         tilde = "~" if member.conjugated else ""
-        return [f"{pad}port {name} : {tilde}{quote(member.type)};"]
+        return f"port {name} : {tilde}{quote(member.type)}"
     if isinstance(member, AttributeDef):
         text = f"attribute {name} : {sysml_type(member.type)}"
         if member.default is not None:
             text += f" = {literal(member.default)}"
-        return [f"{pad}{text};"]
-    if isinstance(member, PartUsage):
-        return [f"{pad}{part_usage(name, member)};"]
-    return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+        return text
+    return part_usage(name, member)
 
 
 def multiplicity(usage: PartUsage) -> str:

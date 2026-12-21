@@ -7,6 +7,7 @@ Nothing is evaluated: the reader looks at the syntax only.
 """
 
 import ast
+from collections.abc import Sequence
 from typing import Protocol
 
 from snakeoil.lib import library_members
@@ -136,7 +137,8 @@ class PackageReader:
         return package
 
     def from_import(self, node: ast.ImportFrom, model: StructureModel) -> None:
-        parts = (node.module or "").split(".")
+        module: str = node.module or ""
+        parts = module.split(".")
         if len(parts) == 2:  # from snakeoil.lib import isq
             self.library_modules(node)
             return
@@ -149,7 +151,7 @@ class PackageReader:
                 model.imports.append(declaration)
                 self.imported[alias.name] = declaration
 
-    def library_package(self, node: ast.ImportFrom, parts: list[str]) -> str | None:
+    def library_package(self, node: ast.ImportFrom, parts: Sequence[str]) -> str | None:
         """The package of `from snakeoil.lib.<module> import ...`; None after a report."""
         if len(parts) == LIBRARY_IMPORT_PARTS:
             return self.package_of(node, parts[2])

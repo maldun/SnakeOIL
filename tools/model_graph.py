@@ -228,7 +228,7 @@ def colours(graph: Graph, rounds: int = _ROUNDS) -> list[dict[int, str]]:
         out[a].append((label, b))
         into[b].append((label, a))
     colour = {
-        n: hashlib.sha1(label.encode()).hexdigest()[:12]
+        n: hashlib.sha1(label.encode(), usedforsecurity=False).hexdigest()[:12]
         for n, label in graph.labels.items()
     }
     history = [colour]
@@ -241,7 +241,8 @@ def colours(graph: Graph, rounds: int = _ROUNDS) -> list[dict[int, str]]:
                     + ",".join(sorted(f"{lab}>{colour[b]}" for lab, b in out[n]))
                     + "|"
                     + ",".join(sorted(f"{lab}<{colour[a]}" for lab, a in into[n]))
-                ).encode()
+                ).encode(),
+                usedforsecurity=False,
             ).hexdigest()[:12]
             for n in graph.labels
         }

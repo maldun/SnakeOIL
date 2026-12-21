@@ -17,16 +17,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LICENCES = {
     "ast-serialize": "MIT",
+    "complexipy": "MIT",
     "iniconfig": "MIT",
     "librt": "MIT",
     "mypy": "MIT",
     "mypy-extensions": "MIT",
+    "nodeenv": "BSD-3-Clause",
     "packaging": "Apache-2.0 OR BSD-2-Clause",
     "pathspec": "MPL-2.0",
     "pluggy": "MIT",
     "pygments": "BSD-2-Clause",
+    "pyright": "MIT",
     "pytest": "MIT",
     "ruff": "MIT",
+    "ty": "MIT",
     "typing-extensions": "PSF-2.0",
 }
 PILOT = "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation"

@@ -27,13 +27,12 @@ def _form(decorator: ast.expr) -> str | None:
     if isinstance(target, ast.Name):
         return "known" if target.id == "requirement" else None
     if isinstance(target, ast.Attribute) and target.attr == "requirement":
-        base = target.value
-        return (
-            "known"
-            if isinstance(base, ast.Name) and base.id == "snakeoil"
-            else "unknown"
-        )
+        return "known" if _is_snakeoil(target.value) else "unknown"
     return None
+
+
+def _is_snakeoil(base: ast.expr) -> bool:
+    return isinstance(base, ast.Name) and base.id == "snakeoil"
 
 
 def _requirement_decorators(node: ast.ClassDef) -> list[ast.expr]:
@@ -47,12 +46,16 @@ def _decorator_id(node: ast.ClassDef) -> tuple[bool, str | None]:
     if not found:
         return False, None
     first = found[0]
-    if isinstance(first, ast.Call):
-        for keyword in first.keywords:
-            value = keyword.value
-            if keyword.arg == "id" and isinstance(value, ast.Constant):
-                return True, value.value if isinstance(value.value, str) else None
-    return True, None
+    return True, _written_id(first) if isinstance(first, ast.Call) else None
+
+
+def _written_id(call: ast.Call) -> str | None:
+    """The string of `id=...` in a decorator call; None if it is no string."""
+    for keyword in call.keywords:
+        value = keyword.value
+        if keyword.arg == "id" and isinstance(value, ast.Constant):
+            return value.value if isinstance(value.value, str) else None
+    return None
 
 
 def _assigned_name(statement: ast.stmt) -> str | None:
