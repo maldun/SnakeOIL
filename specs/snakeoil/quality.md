@@ -4,7 +4,7 @@ Sign with: M-x requirement-sign
 
 **Model:** ISO/IEC 25010:2023 (product quality), ISO/IEC 25019 (quality in use)   **Walked:** 2026-12-21 by Claude (draft for maldun to walk)
 
-**Status:** Draft
+**Status:** Approved
 
 Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the requirements and the results of A-52 and A-54. maldun walks it; nothing here is decided until the status is `Approved`. A requirement named in the table carries a `Quality:` line in `requirements.md` (A-56).
 

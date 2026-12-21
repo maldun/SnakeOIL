@@ -77,5 +77,5 @@ docker daemon gives; the options reduce what the container may do, not what the 
 3. The documents (`threat-model.md`, `quality.md`) change in the same install (recommended), or
    in a separate step after you have walked them.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21

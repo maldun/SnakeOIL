@@ -1,0 +1,10 @@
+### TR-A60-001 – A-60 the container check has its expectations from the engine documents and can fail
+- Applies to: TC-CHK-015, TC-CHK-016
+- Requirement: REQ-CHK-015
+- Group: Known answers
+- Kind: unit
+- Text: The five options (`--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp`) shall come from the documents of the engines, not from a run of the code under test; the fast check shall be shown to fail on a command without `--network none` and on a check that mounts the pilot folder read-write, and the large check shall show with the real engine that no connection can be made and that `/` cannot be written.
+- Rationale: A check that reads its options from the constant under test passes whatever the constant says; only the real engine shows that the options do what they promise.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
