@@ -947,7 +947,7 @@
 - Rationale: A scan that takes its expectation from the files, or one that never reports, passes whatever the files say.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A48-001 – A-48 the graph comparison can fail and has independent expectations
 - Applies to: TC-REF-023, TC-REF-024, TC-REF-025
@@ -958,7 +958,7 @@
 - Rationale: A comparison whose expected differences come from its own output, or one that cannot fail, passes whatever the models say.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A52-001 – A-52 the supply chain checks have outside expectations and can fail
 - Applies to: TC-ENV-009, TC-ENV-010, TC-CHK-013, TC-CHK-014, TC-REP-006
@@ -969,7 +969,7 @@
 - Rationale: A hash taken from the file that it is meant to protect protects nothing, and a check that cannot fail passes whatever the files say.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A56-001 – A-56 the code standard check has its expectations from the standard and can fail
 - Applies to: TC-REP-007
@@ -980,7 +980,7 @@
 - Rationale: A check that reads its expectations from the file it guards passes whatever the file says.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A59-001 – A-59 the checks of the translate command come from the documents and can fail
 - Applies to: TC-TRN-014, TC-TRN-015, TC-TRN-016, TC-TRN-017, TC-TRN-018, TC-DGN-006, TC-DGN-007
@@ -991,7 +991,7 @@
 - Rationale: A check whose expected values are read from the code under test passes whatever the code does, and these seven behaviours had no requirement until A-59.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A60-001 – A-60 the container check has its expectations from the engine documents and can fail
 - Applies to: TC-CHK-015, TC-CHK-016
@@ -1002,7 +1002,7 @@
 - Rationale: A check that reads its options from the constant under test passes whatever the constant says; only the real engine shows that the options do what they promise.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-A57-001 – A-57 the conversion into the style of the originals has outside expectations and can fail
 - Applies to: TC-CHK-017
@@ -1013,4 +1013,4 @@
 - Rationale: A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved

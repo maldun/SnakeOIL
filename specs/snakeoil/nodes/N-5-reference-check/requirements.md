@@ -238,8 +238,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CHK-017
-- Status: Draft
-- History: A-57 and A-58 proposed 2026-12-21
+- Status: Approved
+- History: A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21
 
 ## Assumptions
 

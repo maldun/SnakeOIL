@@ -342,8 +342,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CHK-017";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-57 and A-58 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-57 and A-58 proposed 2026-12-21; Approved in batch in Emacs on 2026-12-21";
         }
         dependency 'REQ-CHK-017:Parent:REQ-REF-013' from 'REQ-CHK-017' to 'REQ-REF-013';
         dependency 'REQ-CHK-017:Verified by:TC-CHK-017' from 'REQ-CHK-017' to 'TC-CHK-017';

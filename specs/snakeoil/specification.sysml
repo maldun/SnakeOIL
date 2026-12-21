@@ -5016,7 +5016,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A scan that takes its expectation from the files, or one that never reports, passes whatever the files say.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A45-001:Applies to:TC-REP-005' from 'TR-A45-001' to 'TC-REP-005';
         dependency 'TR-A45-001:Requirement:REQ-REP-005' from 'TR-A45-001' to 'REQ-REP-005';
@@ -5031,7 +5031,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A comparison whose expected differences come from its own output, or one that cannot fail, passes whatever the models say.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A48-001:Applies to:TC-REF-023' from 'TR-A48-001' to 'TC-REF-023';
         dependency 'TR-A48-001:Applies to:TC-REF-024' from 'TR-A48-001' to 'TC-REF-024';
@@ -5048,7 +5048,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A hash taken from the file that it is meant to protect protects nothing, and a check that cannot fail passes whatever the files say.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A52-001:Applies to:TC-ENV-009' from 'TR-A52-001' to 'TC-ENV-009';
         dependency 'TR-A52-001:Applies to:TC-ENV-010' from 'TR-A52-001' to 'TC-ENV-010';
@@ -5067,7 +5067,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A check that reads its expectations from the file it guards passes whatever the file says.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A56-001:Applies to:TC-REP-007' from 'TR-A56-001' to 'TC-REP-007';
         dependency 'TR-A56-001:Requirement:REQ-REP-007' from 'TR-A56-001' to 'REQ-REP-007';
@@ -5082,7 +5082,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A check whose expected values are read from the code under test passes whatever the code does, and these seven behaviours had no requirement until A-59.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A59-001:Applies to:TC-TRN-014' from 'TR-A59-001' to 'TC-TRN-014';
         dependency 'TR-A59-001:Applies to:TC-TRN-015' from 'TR-A59-001' to 'TC-TRN-015';
@@ -5103,7 +5103,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A check that reads its options from the constant under test passes whatever the constant says; only the real engine shows that the options do what they promise.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-A60-001:Applies to:TC-CHK-015' from 'TR-A60-001' to 'TC-CHK-015';
         dependency 'TR-A60-001:Applies to:TC-CHK-016' from 'TR-A60-001' to 'TC-CHK-016';
@@ -5119,7 +5119,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-A57-001:Applies to:TC-CHK-017' from 'TR-A57-001' to 'TC-CHK-017';
