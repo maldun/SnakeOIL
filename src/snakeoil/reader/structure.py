@@ -379,13 +379,7 @@ class _Reader:
             return self.classify_action(node)
         names = _base_names(node)
         if len(set(names)) != len(names):
-            message = f"'{node.name}' names a base class more than once"
-            self.problem(node, node.name, message)
-            if node.name not in part_names or any(
-                _is_requirement_decorator(d) for d in node.decorator_list
-            ):
-                return "bad"
-            return "part"  # still read, so a use of it is no second error
+            return self.classify_repeated(node, part_names)
         if len(names) != len(node.bases):
             self.problem(
                 node,
@@ -400,6 +394,16 @@ class _Reader:
         else:
             return self.classify_other(node, names)
         return "bad"
+
+    def classify_repeated(self, node: ast.ClassDef, part_names: set[str]) -> str:
+        """A class that names a base class twice: one error, then part or bad."""
+        message = f"'{node.name}' names a base class more than once"
+        self.problem(node, node.name, message)
+        if node.name not in part_names or any(
+            _is_requirement_decorator(d) for d in node.decorator_list
+        ):
+            return "bad"
+        return "part"  # still read, so a use of it is no second error
 
     def classify_without_base(self, node: ast.ClassDef) -> str:
         """Only a requirement class needs no base; any other is an error (REQ-SRD-108)."""
@@ -505,26 +509,25 @@ class _Reader:
             self.visibility(node),
         )
         for statement in node.body:
-            if (
-                isinstance(statement, ast.Pass)
-                or _is_docstring(statement)
-                or _is_ellipsis(statement)
-            ):
+            if _is_filler(statement):
                 continue
-            member = None
-            if (
-                isinstance(statement, ast.AnnAssign)
-                and isinstance(statement.target, ast.Name)
-                and _subscripted(statement.annotation) == "Port"
-            ):
-                member = self.annotated(statement, statement.target.id)
-                if statement.value is not None:  # reported by subscripted()
-                    member = None
-            else:
-                self.unsupported_member(statement, f"port definition '{node.name}'")
+            member = self.port_feature(statement, node.name)
             if isinstance(member, PortDecl):
                 definition.features.append(member)
         return definition
+
+    def port_feature(self, statement: ast.stmt, owner: str) -> Member | None:
+        """A statement of a port definition: a `Port[...]` member, else a problem."""
+        if not (
+            isinstance(statement, ast.AnnAssign)
+            and isinstance(statement.target, ast.Name)
+            and _subscripted(statement.annotation) == "Port"
+        ):
+            self.unsupported_member(statement, f"port definition '{owner}'")
+            return None
+        member = self.annotated(statement, statement.target.id)
+        # a value is reported by subscripted()
+        return None if statement.value is not None else member
 
     def kind_of(self, node: ast.ClassDef, part_names: set[str]) -> str:
         """`classify`, and the problems of the class's decorators and keywords."""
@@ -739,32 +742,35 @@ class _Reader:
         ):
             return self.annotated(statement, statement.target.id)
         if isinstance(statement, ast.Assign):
-            for target in statement.targets:
-                if isinstance(target, ast.Name):
-                    message = f"member '{target.id}' has no type annotation"
-                    self.problem(statement, target.id, message)
-                else:
-                    shown = ast.unparse(target)
-                    message = (
-                        f"unsupported assignment target in part '{part}': '{shown}'"
-                    )
-                    self.problem(statement, shown, message)
+            self.unannotated(statement, part)
             return None
-        if isinstance(statement, ast.FunctionDef) and any(
-            isinstance(d, ast.Name) and d.id == "port" for d in statement.decorator_list
-        ):
-            for d in statement.decorator_list:
+        if isinstance(statement, ast.FunctionDef):
+            return self.method(statement, part)
+        if not _is_filler(statement):
+            kind = type(statement).__name__
+            message = f"unsupported construct in part '{part}': {kind}"
+            self.problem(statement, source_name(statement), message)
+        return None
+
+    def unannotated(self, statement: ast.Assign, part: str) -> None:
+        """An assignment in a part body: always a problem."""
+        for target in statement.targets:
+            if isinstance(target, ast.Name):
+                message = f"member '{target.id}' has no type annotation"
+                self.problem(statement, target.id, message)
+            else:
+                shown = ast.unparse(target)
+                message = f"unsupported assignment target in part '{part}': '{shown}'"
+                self.problem(statement, shown, message)
+
+    def method(self, statement: ast.FunctionDef, part: str) -> Member | None:
+        """A method of a part body: read when it is a `@port`."""
+        decorators = statement.decorator_list
+        if any(isinstance(d, ast.Name) and d.id == "port" for d in decorators):
+            for d in decorators:
                 self.check_decorator(d, statement.name, ("port",))
             return self.signature_port(statement)
-        if (
-            isinstance(statement, ast.Pass)
-            or _is_docstring(statement)
-            or _is_ellipsis(statement)
-        ):
-            return None
-        if isinstance(statement, ast.FunctionDef) and any(
-            decorator_text(d) == "snakeoil.port" for d in statement.decorator_list
-        ):
+        if any(decorator_text(d) == "snakeoil.port" for d in decorators):
             message = f"the method '{statement.name}' is not read: write @port, not @snakeoil.port"
             self.problem(statement, statement.name, message)
             return None
@@ -1131,6 +1137,15 @@ def _is_requirement_decorator(node: ast.expr) -> bool:
     target = node.func if isinstance(node, ast.Call) else node
     name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
     return name == "requirement"
+
+
+def _is_filler(statement: ast.stmt) -> bool:
+    """`pass`, a docstring or `...`: no member."""
+    return (
+        isinstance(statement, ast.Pass)
+        or _is_docstring(statement)
+        or _is_ellipsis(statement)
+    )
 
 
 def _is_ellipsis(statement: ast.stmt) -> bool:
