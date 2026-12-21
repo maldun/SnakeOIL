@@ -139,39 +139,46 @@ class PackageReader:
     def from_import(self, node: ast.ImportFrom, model: StructureModel) -> None:
         parts = (node.module or "").split(".")
         if len(parts) == 2:  # from snakeoil.lib import isq
-            for alias in node.names:
-                if alias.name == "*":
-                    self.report(node, "*", "unsupported import of snakeoil.lib: *")
-                elif self.package_of(node, alias.name) is not None:
-                    self.modules[alias.asname or alias.name] = alias.name
+            self.library_modules(node)
             return
-        package = (
-            self.package_of(node, parts[2])
-            if len(parts) == LIBRARY_IMPORT_PARTS
-            else None
-        )
+        package = None
+        if len(parts) == LIBRARY_IMPORT_PARTS:
+            package = self.package_of(node, parts[2])
+        else:
+            self.report(node, node.module or "", "unsupported import of snakeoil.lib")
         if package is None:
-            if len(parts) != LIBRARY_IMPORT_PARTS:
-                self.report(
-                    node, node.module or "", "unsupported import of snakeoil.lib"
-                )
             return
         for alias in node.names:
-            if alias.asname or alias.name == "*":
-                self.report(
-                    node, alias.name, "import the name of a library member as it is"
-                )
-                continue
-            if alias.name not in library_members(parts[2]):
-                self.report(
-                    node,
-                    alias.name,
-                    f"'{alias.name}' is no member of the library module '{parts[2]}'",
-                )
-                continue
-            declaration = ImportDecl(package, alias.name, node.lineno)
-            model.imports.append(declaration)
-            self.imported[alias.name] = declaration
+            declaration = self.library_member(node, alias, parts[2], package)
+            if declaration is not None:
+                model.imports.append(declaration)
+                self.imported[alias.name] = declaration
+
+    def library_modules(self, node: ast.ImportFrom) -> None:
+        """`from snakeoil.lib import isq`: the modules that are named."""
+        for alias in node.names:
+            if alias.name == "*":
+                self.report(node, "*", "unsupported import of snakeoil.lib: *")
+            elif self.package_of(node, alias.name) is not None:
+                self.modules[alias.asname or alias.name] = alias.name
+
+    def library_member(
+        self, node: ast.ImportFrom, alias: ast.alias, module: str, package: str
+    ) -> ImportDecl | None:
+        """One imported library member; None after reporting a problem."""
+        if alias.asname or alias.name == "*":
+            self.report(
+                node, alias.name, "import the name of a library member as it is"
+            )
+            return None
+        if alias.name not in library_members(module):
+            self.report(
+                node,
+                alias.name,
+                f"'{alias.name}' is no member of the library module '{module}'",
+            )
+            return None
+        return ImportDecl(package, alias.name, node.lineno)
 
     def module_import(self, node: ast.Import) -> None:
         for alias in node.names:
@@ -334,6 +341,30 @@ class PackageReader:
                 'doc(...) is for an alias: write `doc("text", about=<alias>)`',
             )
 
+    def alias_goal(
+        self, statement: ast.Assign, name: str, value: ast.expr
+    ) -> str | None:
+        """What the alias `name = value` stands for; None after reporting a problem."""
+        if isinstance(value, ast.Name) and (
+            self.report_later(statement, value.id, f"alias '{name}'")
+            or self.report_hidden(statement, value.id, f"alias '{name}'")
+        ):
+            return None
+        if isinstance(value, ast.Name) and value.id in self.imported:
+            declaration = self.imported[value.id]
+            return f"{declaration.package}::{declaration.name}"
+        if isinstance(value, ast.Name) and value.id in self.names | set(self.aliases):
+            return value.id
+        if isinstance(value, ast.Attribute):
+            return self.qualified(value, name)
+        shown = value.id if isinstance(value, ast.Name) else ast.unparse(value)
+        self.report(
+            statement,
+            name,
+            f"alias '{name}': '{shown}' is no definition of the model and no library member",
+        )
+        return None
+
     def assignment(self, statement: ast.Assign, model: StructureModel) -> None:
         target = statement.targets[0]
         assert isinstance(target, ast.Name)
@@ -353,26 +384,7 @@ class PackageReader:
                 statement, target.id, f"the alias name '{target.id}' is already used"
             )
             return
-        if isinstance(value, ast.Name) and (
-            self.report_later(statement, value.id, f"alias '{target.id}'")
-            or self.report_hidden(statement, value.id, f"alias '{target.id}'")
-        ):
-            return
-        if isinstance(value, ast.Name) and value.id in self.imported:
-            declaration = self.imported[value.id]
-            goal: str | None = f"{declaration.package}::{declaration.name}"
-        elif isinstance(value, ast.Name) and value.id in self.names | set(self.aliases):
-            goal = value.id
-        elif isinstance(value, ast.Attribute):
-            goal = self.qualified(value, target.id)
-        else:
-            shown = value.id if isinstance(value, ast.Name) else ast.unparse(value)
-            self.report(
-                statement,
-                target.id,
-                f"alias '{target.id}': '{shown}' is no definition of the model and no library member",
-            )
-            return
+        goal = self.alias_goal(statement, target.id, value)
         if goal is None:
             return
         alias = AliasDecl(target.id, goal, statement.lineno)
