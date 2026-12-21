@@ -21,10 +21,10 @@
 4. `goal_check` on `main`: GL1 ends with the merge; the other errors belong to `G-CONCEPT` and `G-IMPORT`.
 5. The older `Accepted by` and merge items below are done.
 6. A copy of `third_party/` on another disk.
-7. A-57 and A-58 are done (REQ-CHK-017 and TR-A57-001 approved, REQ-SWR-014 withdrawn into REQ-SWR-007, A-55 updated and committed). Next: the hardening of the core, then steps 2 to 4 of A-55 and the reverse translator (G-REVERSE).
+7. A-57 and A-58 are done (REQ-CHK-017 and TR-A57-001 approved, REQ-SWR-014 withdrawn into REQ-SWR-007, A-55 updated and committed). Next: steps 2 to 4 of A-55 and the reverse translator (G-REVERSE). **Hardening of the core is not a goal of its own (maldun, 2026-12-22):** fix what a milestone needs and re-evaluate the core after a bigger milestone.
 - `pyright` downloads Node at its first run; that download is not hash-pinned (noted in the lock header).
 - **Idea, not planned:** importing parts and other objects from another `.pyoil` file does not work today (warning, then "undefined type"); see `ideas/cross-file-imports-notes.md`.
-- Other sessions work in this repository: untracked `amendment-a55-*` (a draft: its derived-name rows are gone with A-57/A-58 and need an update, and it still waits for the hardening), `staging/a55/`, `staging/poc/`, `specs/mia/` and the files in `input/` (maldun's work in progress: `snake_oil.pyoil`, the corrected copy) are not part of the commits; do not commit them with other changes.
+- Other sessions work in this repository: untracked `amendment-a55-*` (a draft: its derived-name rows are gone with A-57/A-58 and need an update, and it waits for the re-evaluation of the core after a bigger milestone), `staging/a55/`, `staging/poc/`, `specs/mia/` and the files in `input/` (maldun's work in progress: `snake_oil.pyoil`, the corrected copy) are not part of the commits; do not commit them with other changes.
 
 ## Earlier in the session of 2026-12-21 (first part)
 
