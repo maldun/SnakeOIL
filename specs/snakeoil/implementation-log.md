@@ -859,5 +859,5 @@ Approved by: maldun, 2026-11-2
 - Source: `quality.md` (draft `5c0b206`; the checker reports 13 errors of rule Q4 because no requirement has a `Quality:` line). Text, table of the lines, dry run: `amendment-a56-quality-lines.md`.
 - Staged, not installed: `staging/a56/install-a56.sh` adds a `Quality:` line to 12 approved requirements (REQ-REF-001, REQ-REF-003, REQ-DGN-001, REQ-TRN-002, REQ-REP-001, REQ-DGN-005, REQ-REP-002, REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-REP-006; status stays Approved), the new requirement REQ-REP-007 (code standard gates, Draft) with TC-REP-007, TR-A56-001 and the protected check `test_code_standard_a56.py`, and updates `quality.md`.
 - Decisions taken by maldun in the conversation on 2026-12-21: add the lines; Maintainability is a requirement; the four `not now` reasons and the satisfaction target are accepted for now.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
