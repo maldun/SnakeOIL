@@ -75,7 +75,13 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Frozen requirements
 | Requirement | Shared by | Reason |
 |---|---|---|
-| FR-14, FR-19, NFR-8 | all subgoals | Core of every example; agreed in Plan |
+| FR-14 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Core of every example |
+| FR-19 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Failure rule of every example |
+| NFR-8 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Same result everywhere |
+| FR-15 | G-IMPORT.HIDING, G-IMPORT.CONCEPT | Hiding rule |
+| FR-16 | G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Package rule |
+| FR-17 | G-IMPORT.PAIR, G-IMPORT.PACKAGES | Where files are found |
+| FR-18 | G-IMPORT.CONCEPT, G-IMPORT.OMG | One result per file or combined |
 
 ## Agreement
 | Subgoal | Agreed by | Date |
