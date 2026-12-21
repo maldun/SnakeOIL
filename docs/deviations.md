@@ -37,3 +37,11 @@ The examples never use these forms. The reader (A-24 to A-27) reports each one a
 | extra arguments of `@requirement(...)` (anything but `id=`) | one error naming the argument | REQ-RQR-034 |
 | a default of a parameter of a `@port` method, a value on a member typed by a port definition or `Conjugate[...]` | one error naming the member or parameter | none yet |
 | an integer default, or an integer in a constraint, guard or trigger, beyond -2147483647 to 2147483647 (the OMG pilot cannot read it) | one error at its line | none yet |
+
+## Known issues
+
+- **A module named like a library feature.** The package takes the module name as it is (A-57), so
+  `parts.pyoil` gives `package parts`. The probe of A-57 showed that a package name can change how the pilot
+  reads a name inside it. Python has the same problem with module names (a module `parts` hides other names
+  in the same way), so it is accepted as a known issue, not a rule of the translator. Decided by maldun,
+  2026-12-21 (`specs/snakeoil/staging/a57/step2-pilot-finding.md`).
