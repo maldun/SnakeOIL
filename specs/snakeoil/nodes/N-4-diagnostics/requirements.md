@@ -99,10 +99,9 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Provisional: VAL-003 – further inherited names that clash in later models
 - Verified by: TC-DIA-007
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; Provisional VAL-003 settled (confirmed for 0.1.0, A-65 2026-12-22): further inherited names found in real models come as feedback items, first from G-CONCEPT.OWN
 
 ### IF-004 – Problem record interface
 - Level: high   Subject: Diagnostics
