@@ -840,3 +840,9 @@ Approved by: maldun, 2026-11-2
 - Not part of it: `tests/unit/test_library_features.py` (REQ-SWR-067, TC-SWR-090) stays unit; it was not in M-2 of this entry's scope.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
+
+## Amendment A-54 (proposed 2026-12-21): the code follows the standard of the workflow (M-5)
+- Source: `verification-report-g-mvp-4.md`, M-5. Text, measurements, four steps and three decisions: `amendment-a54-code-standard.md`.
+- Draft only: nothing is changed yet. Behaviour stays the same in every step; the existing checks are the guard.
+- Decided by:
+- Date:
