@@ -8,7 +8,7 @@
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp
 - Subgoals: G-MVP.CORE, G-MVP.SNAKE, G-MVP.CORPUS
-- Status: Agreed
+- Status: Closed
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -183,7 +183,7 @@
 | Verify | done | the goal as a whole: `verification-report-g-mvp-4.md` (2026-12-20, signed by maldun): verified with accepted deviations, on the conditions B-1 and B-2; details in G-MVP.CORE. B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
 | Commit | done | `goal/mvp` merged into `main` as `245e71d` (2026-12-21) and tagged `v0.1.0`, both pushed; merge gate PASS on `8601edf` (local stage logs, no CI), approved by maldun |
 | Deploy | empty | `v0.1.0` is a checkout of the repository: no artifact and no CI (maldun, 2026-12-22); distribution is the subject of the proposed subgoal G-CONCEPT.DIST |
-| Validate | open | |
+| Validate | done | accepted by maldun 2026-12-22: manual tests M-A to M-D ticked (M-C without the pilot GUI, M-D in a container), VAL-001 to VAL-004 as in `test-spec.md` (A-64); the own-model test M-E is deferred to G-CONCEPT.OWN and the test on a real second machine to G-CONCEPT.DIST |
 
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |

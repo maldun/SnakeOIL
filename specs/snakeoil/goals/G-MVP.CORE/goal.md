@@ -8,7 +8,7 @@
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-21
 - Line of work: goal/mvp.core
 - Subgoals: –
-- Status: In progress
+- Status: Closed
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -76,4 +76,4 @@ see G-MVP
 | Verify | done | independent verification: slices 1 to 9 (`verification-report-slice1.md` to `slice9.md`), the amendments A-04 to A-36 (`verification-report-a*.md`; the reports A-30 to A-36 are signed), and the goal as a whole four times (`verification-report-g-mvp.md`, `-2`, `-3` with fixes, and **`verification-report-g-mvp-4.md`, 2026-12-20, tree `c71080b`, signed by maldun: verdict *verified with accepted deviations***, on two conditions: B-1 (retroactive approval record for the changed protected checks) and B-2 (SysML review of the OMG ports) are closed; 0 Blocker, 0 High, 9 Medium, 11 Low findings, listed in the report). B-1 is closed by A-46 and B-2 by A-49 (both signed 2026-12-20); `done` on maldun's request, 2026-12-20. The Medium findings M-1 to M-9 stay open as listed in the report |
 | Commit | done | `goal/mvp` merged into `main` as `245e71d` (2026-12-21) and tagged `v0.1.0`, both pushed; merge gate PASS on `8601edf` (local stage logs, no CI), approved by maldun |
 | Deploy | empty | nothing users can reach alone; the release `v0.1.0` is a checkout of the repository (see G-MVP) |
-| Validate | open | |
+| Validate | done | accepted by maldun 2026-12-22: manual tests M-A to M-D ticked (M-C without the pilot GUI, M-D in a container), VAL-001 to VAL-004 as in `test-spec.md` (A-64); the own-model test M-E is deferred to G-CONCEPT.OWN and the test on a real second machine to G-CONCEPT.DIST |
