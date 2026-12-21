@@ -12,13 +12,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (maldun, 2026-12-22): G-MVP has no artifact and no CI on purpose (v0.1.0 is a checkout of the repository; CI deferred 2026-12-21, `deploy/build.sh` not planned). The format is decided only after the concept goals have advanced, because they decide what is shipped (the core as one package, or modules from G-CONCEPT.SPLIT). Place in the order: after G-CONCEPT.SPLIT (agent's reading of maldun's words; maldun to confirm).
+- Deferred into this goal (maldun, 2026-12-22): the test of M-D in `manual-tests.md` on a real second machine. G-MVP accepted a container (Ubuntu 24.04, Python 3.12) as the second environment; OC-2 below is the real one.
 - Open questions for Explore (not decisions): wheel and sdist, a single file, a container image or a folder; what the reference check needs on the target (podman, the pilot download, `third_party/`); the stages `constants` and `node-borders` call scripts of the skills folder, so a runner needs them (vendored or fetched); host of the CI (GitHub Actions or other); signing and a DOI (Zenodo) for a release.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
 | OC-1 | Given a tagged commit, when the build is run on a clean checkout, then it produces one build artifact whose name carries the version, with its SHA-256 and a bill of materials, and a second build of the same commit gives the same artifact content | NFR-12 |
-| OC-2 | Given the artifact on a machine without the repository and without a network, when a person installs it and translates an example model, then the output equals the output of the checkout for the same model | NFR-12 |
+| OC-2 | Given the artifact on a machine without the repository and without a network, when a person installs it and translates an example model, then the output equals the output of the checkout for the same model (the real second machine of M-D in `manual-tests.md`, with the 14 example hashes) | NFR-12 |
 | OC-3 | Given a push or a merge request, when the CI pipeline runs, then it runs the stage ladder on exactly that commit, records every step with `ci: true`, and the merge gate accepts the record; a failing step blocks the merge | NFR-12 |
 
 ## Dependencies and bounds

@@ -89,7 +89,7 @@ Then check two SysML files of your own. VAL-001 also asks to compare with the pi
 (the Jupyter kernel of the OMG release). That GUI is **not set up here**; without it this test
 is only half done.
 
-- [ ] The verdicts are right and I trust them.
+- [X] The verdicts are right and I trust them. We did several tests with the OMG samples to confirm the trust.
 
 ## M-D  Same output on a second machine (OC-6)
 Copy the repository and `third_party/manual-tests/two-machines/expected.sha256` to the other
@@ -101,7 +101,16 @@ machine, then:
 
 Every line must say `OK` (13 files). Translating needs Python 3.12 only, no network.
 
-- [ ] A second machine gave identical files.
+- [X] A second machine (inside a container) gave identical files. 
+
+Run 2026-12-22 (agent, for maldun): all 14 examples of `examples/` give byte-identical files in the
+image `snakeoil-dev` (Ubuntu 24.04, Python 3.12.3, no network, a clean `git archive` of `HEAD`
+`c20d9b0`, mounted read-only) and on the host (Fedora, system Python 3.15.2). This is a second
+environment, not a second machine: same kernel and CPU. **Decided by maldun, 2026-12-22: the test
+on a real second machine is deferred to the goal G-CONCEPT.DIST** (where the artifact is installed
+on a machine without the repository, OC-2). Before it: write the 14 current hashes into
+`third_party/manual-tests/two-machines/expected.sha256` (it still lists the 13 files of before A-57)
+and change "13 files" above to 14.
 
 ## M-E  Your own models (VAL-003, VAL-004; descriptive, no pass or fail)
 Write a small model of something you know and translate it. Note every warning about a reserved
