@@ -128,6 +128,15 @@ def _trigger_fault(arguments: ast.arguments) -> str | None:
     return None
 
 
+def _dropped_by_machine(statement: ast.stmt) -> bool:
+    """A statement of a machine body that is read nowhere, so it is reported."""
+    return not (
+        isinstance(statement, ast.ClassDef)  # a state: see states()
+        or _loses_nothing(statement)
+        or _target(statement) == "subject"  # see subject()
+    )
+
+
 class StateReader:
     """Reads machine classes into state machines of the structure model."""
 
@@ -176,11 +185,7 @@ class StateReader:
                 found = self.method(statement, subject, names)
                 if found is not None:
                     machine.transitions.append(found)
-            elif not (
-                isinstance(statement, ast.ClassDef)  # a state: see states()
-                or _loses_nothing(statement)
-                or _target(statement) == "subject"  # see subject()
-            ):
+            elif _dropped_by_machine(statement):
                 self.lost(statement, f"state machine '{node.name}'", node.name)
 
     def lost(self, statement: ast.stmt, owner: str, name: str) -> None:
@@ -258,22 +263,29 @@ class StateReader:
     def states(self, node: ast.ClassDef, subject: str) -> list[StateDef]:
         states: list[StateDef] = []
         for statement in node.body:
-            if not isinstance(statement, ast.ClassDef):
-                continue
-            bases_only_state = _only_base(statement, "State", keywords=True)
-            if not bases_only_state or statement.keywords:
-                message = f"unsupported: '{statement.name}' in the state machine '{node.name}' must derive from State only{keyword_note(statement)}"
-                self.host.problem(statement, statement.name, message)
-                if bases_only_state:  # the state itself is still read (one error)
-                    states.append(self.state(statement, subject))
-            elif any(s.name == statement.name for s in states):
-                message = (
-                    f"the state '{statement.name}' is defined twice in '{node.name}'"
-                )
-                self.host.problem(statement, statement.name, message)
-            else:
-                states.append(self.state(statement, subject))
+            if isinstance(statement, ast.ClassDef):
+                self.read_state(statement, node.name, states, subject)
         return states
+
+    def read_state(
+        self,
+        statement: ast.ClassDef,
+        machine: str,
+        states: list[StateDef],
+        subject: str,
+    ) -> None:
+        """A class of a machine body: a state, or a problem."""
+        bases_only_state = _only_base(statement, "State", keywords=True)
+        if not bases_only_state or statement.keywords:
+            message = f"unsupported: '{statement.name}' in the state machine '{machine}' must derive from State only{keyword_note(statement)}"
+            self.host.problem(statement, statement.name, message)
+            if bases_only_state:  # the state itself is still read (one error)
+                states.append(self.state(statement, subject))
+        elif any(s.name == statement.name for s in states):
+            message = f"the state '{statement.name}' is defined twice in '{machine}'"
+            self.host.problem(statement, statement.name, message)
+        else:
+            states.append(self.state(statement, subject))
 
     def state(self, node: ast.ClassDef, subject: str) -> StateDef:
         initial = False
@@ -287,15 +299,8 @@ class StateReader:
                 self.check_initial_flag(node, statement, seen)
                 seen = True
                 initial = initial or value.value
-            elif isinstance(statement, ast.AsyncFunctionDef):
-                self.check_async(statement, ("on_entry", "on_exit"))
-            elif isinstance(statement, ast.FunctionDef):
-                self.action(node, statement, actions, subject)
-            elif isinstance(statement, ast.ClassDef):
-                message = f"unsupported: the state '{node.name}' holds the class '{statement.name}'"
-                self.host.problem(statement, statement.name, message)
-            elif not _loses_nothing(statement):
-                self.lost(statement, f"state '{node.name}'", node.name)
+            else:
+                self.state_statement(node, statement, actions, subject)
         return StateDef(
             node.name,
             initial,
@@ -303,6 +308,24 @@ class StateReader:
             node.lineno,
             doc_lines(ast.get_docstring(node, clean=False)),
         )
+
+    def state_statement(
+        self,
+        node: ast.ClassDef,
+        statement: ast.stmt,
+        actions: list[StateAction],
+        subject: str,
+    ) -> None:
+        """A statement of a state body other than `initial = ...`."""
+        if isinstance(statement, ast.AsyncFunctionDef):
+            self.check_async(statement, ("on_entry", "on_exit"))
+        elif isinstance(statement, ast.FunctionDef):
+            self.action(node, statement, actions, subject)
+        elif isinstance(statement, ast.ClassDef):
+            message = f"unsupported: the state '{node.name}' holds the class '{statement.name}'"
+            self.host.problem(statement, statement.name, message)
+        elif not _loses_nothing(statement):
+            self.lost(statement, f"state '{node.name}'", node.name)
 
     def check_initial_flag(
         self, node: ast.ClassDef, statement: ast.stmt, seen: bool
@@ -328,18 +351,7 @@ class StateReader:
             self.unmarked(function, ("on_entry", "on_exit"))
             return
         for d in function.decorator_list:
-            self.host.check_decorator(
-                d, function.name, ("on_entry", "on_exit", "staticmethod")
-            )
-            if (
-                _decorator_name(d) in ("on_entry", "on_exit")
-                and isinstance(d, ast.Call)
-                and (d.args or d.keywords)
-            ):
-                message = (
-                    f"'@{_decorator_name(d)}' takes no arguments ('{function.name}')"
-                )
-                self.host.problem(d, function.name, message)
+            self.check_action_decorator(d, function.name)
         self.check_signature(function, state.name, subject)
         for kind in ("entry", "exit"):
             if f"on_{kind}" not in kinds:
@@ -353,27 +365,36 @@ class StateReader:
             )
             actions.append(StateAction(function.name, kind, body, function.lineno))
 
+    def check_action_decorator(self, d: ast.expr, name: str) -> None:
+        """A decorator of an entry or exit action: known, and without arguments."""
+        self.host.check_decorator(d, name, ("on_entry", "on_exit", "staticmethod"))
+        if (
+            _decorator_name(d) in ("on_entry", "on_exit")
+            and isinstance(d, ast.Call)
+            and (d.args or d.keywords)
+        ):
+            message = f"'@{_decorator_name(d)}' takes no arguments ('{name}')"
+            self.host.problem(d, name, message)
+
+    def single_parameter(self, function: ast.FunctionDef, owner: str) -> bool:
+        """The action takes one plain parameter; False after reporting why not."""
+        a = function.args
+        others = a.vararg or a.kwarg or a.kwonlyargs or a.defaults
+        if len(a.posonlyargs) == 1 and not (a.args or others):
+            message = f"the action '{function.name}' must take the subject as a plain parameter, not positional-only"
+        elif len(a.args) != 1 or others or a.posonlyargs:
+            message = f"the action '{function.name}' of '{owner}' needs exactly one parameter (the subject), without a default"
+        else:
+            return True
+        self.host.problem(function, function.name, message)
+        return False
+
     def check_signature(
         self, function: ast.FunctionDef, owner: str, subject: str
     ) -> None:
         """An entry or exit action takes the subject (annotated or not) and returns None."""
         a = function.args
-        if len(a.posonlyargs) == 1 and not (
-            a.args or a.vararg or a.kwarg or a.kwonlyargs or a.defaults
-        ):
-            message = f"the action '{function.name}' must take the subject as a plain parameter, not positional-only"
-            self.host.problem(function, function.name, message)
-            return
-        if (
-            len(a.args) != 1
-            or a.vararg
-            or a.kwarg
-            or a.kwonlyargs
-            or a.posonlyargs
-            or a.defaults
-        ):
-            message = f"the action '{function.name}' of '{owner}' needs exactly one parameter (the subject), without a default"
-            self.host.problem(function, function.name, message)
+        if not self.single_parameter(function, owner):
             return
         annotation = a.args[0].annotation
         if annotation is not None and not (
