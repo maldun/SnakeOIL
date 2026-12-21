@@ -152,6 +152,34 @@ def declared_port_definition(definition: PortDefinition) -> list[str]:
     return lines
 
 
+def _nested_part_lines(
+    owner: str, member: NestedPart, pad: str, depth: int
+) -> list[str]:
+    """A nested part usage and its members, one step deeper."""
+    name = quote(usage_name(member.name))
+    inside = owner + member.name
+    inner = [
+        *doc_block(member.doc, pad + INDENT),
+        *(line for m in member.members for line in member_lines(inside, m, depth + 1)),
+    ]
+    return [f"{pad}part {name} {{", *inner, f"{pad}}}"]
+
+
+def _interface_lines(member: Interface, pad: str, name: str) -> list[str]:
+    """An interface that connects two ports, with its `perform` when it has one."""
+    (a_part, a_port), (b_part, b_port) = member.ends
+    a_end = f"{quote(usage_name(a_part))}.{quote(lower_camel(a_port))}"
+    b_end = f"{quote(usage_name(b_part))}.{quote(lower_camel(b_port))}"
+    line = f"{pad}interface {name} connect {a_end} to {b_end}"
+    if member.perform is None:
+        return [f"{line};"]
+    return [
+        f"{line} {{",
+        interface_perform_line(member.perform, pad + INDENT),
+        f"{pad}}}",
+    ]
+
+
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     if isinstance(member, Perform):
@@ -159,29 +187,9 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     pad = INDENT * depth
     name = quote(lower_camel(member.name))
     if isinstance(member, NestedPart):
-        name = quote(usage_name(member.name))
-        inside = owner + member.name
-        inner = [
-            *doc_block(member.doc, pad + INDENT),
-            *(
-                line
-                for m in member.members
-                for line in member_lines(inside, m, depth + 1)
-            ),
-        ]
-        return [f"{pad}part {name} {{", *inner, f"{pad}}}"]
+        return _nested_part_lines(owner, member, pad, depth)
     if isinstance(member, Interface):
-        (a_part, a_port), (b_part, b_port) = member.ends
-        a_end = f"{quote(usage_name(a_part))}.{quote(lower_camel(a_port))}"
-        b_end = f"{quote(usage_name(b_part))}.{quote(lower_camel(b_port))}"
-        line = f"{pad}interface {name} connect {a_end} to {b_end}"
-        if member.perform is None:
-            return [f"{line};"]
-        return [
-            f"{line} {{",
-            interface_perform_line(member.perform, pad + INDENT),
-            f"{pad}}}",
-        ]
+        return _interface_lines(member, pad, name)
     if isinstance(member, PortUsage):
         tilde = "~" if member.conjugated else ""
         return [f"{pad}port {name} : {tilde}{quote(member.type)};"]
