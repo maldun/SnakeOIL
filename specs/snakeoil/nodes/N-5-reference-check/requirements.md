@@ -195,8 +195,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-013
-- Status: Draft
-- History: A-52 proposed 2026-12-21
+- Status: Approved
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-CHK-014 – The examples archive is checked
 - Level: high   Subject: ReferenceCheck
