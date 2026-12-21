@@ -1,7 +1,5 @@
-# SPDX-License-Identifier: MPL-2.0
-"""Findings M-1 and M-2 of verification-report-a35.md: unnamed elements that differ
-only in their type, the order of their parameters, a colliding hash or a repeated place
-were `equal`; the same meaning inside an unnamed target was `different` (REQ-REF-012)."""
+"""Unnamed elements are told apart and the same meaning inside them is no difference
+(REQ-REF-012; TC-REF-021 and TC-REF-022, moved from tests/unit by amendment A-53)."""
 
 import shutil
 import sys
@@ -9,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from model_compare import compare
@@ -90,8 +88,8 @@ def found(tmp_path: Path, cases: dict[str, tuple[str, str]]) -> dict[str, list[s
 
 
 @pytest.mark.req("REQ-REF-012")
-def test_unnamed_elements_that_differ_are_told_apart(tmp_path: Path) -> None:
-    """Pairs that differ in the type, the parameters, a hash or the place of unnamed elements.
+def test_tc_ref_021_unnamed_elements_that_differ_are_told_apart(tmp_path: Path) -> None:
+    """TC-REF-021: pairs that differ in the type, the parameters, a hash or the place.
 
     Example: `action : A; then action : B;` against `action : B; then action : A;`.
     """
@@ -102,10 +100,10 @@ def test_unnamed_elements_that_differ_are_told_apart(tmp_path: Path) -> None:
 
 
 @pytest.mark.req("REQ-REF-012")
-def test_the_same_meaning_inside_an_unnamed_element_is_no_difference(
+def test_tc_ref_022_the_same_meaning_inside_an_unnamed_element_is_no_difference(
     tmp_path: Path,
 ) -> None:
-    """The layout of a text and the forms of a multiplicity count the same inside a target.
+    """TC-REF-022: the layout of a text and the forms of a multiplicity count the same.
 
     Example: `[1]` and `[1..1]` in a part of an unnamed action.
     """

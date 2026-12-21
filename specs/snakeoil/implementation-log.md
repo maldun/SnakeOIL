@@ -838,5 +838,5 @@ Approved by: maldun, 2026-11-2
 - Change: the two files move to `tests/acceptance/reference/` (same names), one function per scenario: `test_tc_ref_019_...` and `test_tc_ref_020_...` (A-34 findings), `test_tc_ref_021_...` and `test_tc_ref_022_...` (A-35 findings). The cases are unchanged; only the root path and the names differ. No requirement or test requirement changes; the stage `accept-pilot` runs them (`-m large`), `unit-pilot` no longer does. Staged in `staging/a53/`, installed by `install-a53.sh` (protected path, so maldun runs it).
 - Evidence: the four checks pass with the real pilot in a scratch copy (43 s); ruff format and check clean. Not run red: this is a move, and the cases were red before their fixes (A-34, A-35).
 - Not part of it: `tests/unit/test_library_features.py` (REQ-SWR-067, TC-SWR-090) stays unit; it was not in M-2 of this entry's scope.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21

@@ -1,7 +1,5 @@
-# SPDX-License-Identifier: MPL-2.0
-"""Findings M-1, M-2 and M-3 of verification-report-a34.md: what the comparison called
-`equal` for models that differ, what it called `different` for the same meaning, and the
-escape and layout rules no check looked at (REQ-REF-012)."""
+"""The comparison reports what it overlooked and accepts the same meaning in another form
+(REQ-REF-012; TC-REF-019 and TC-REF-020, moved from tests/unit by amendment A-53)."""
 
 import shutil
 import sys
@@ -9,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from model_compare import compare
@@ -61,8 +59,8 @@ def found(tmp_path: Path, cases: dict[str, tuple[str, str]]) -> dict[str, list[s
 
 
 @pytest.mark.req("REQ-REF-012")
-def test_models_that_differ_are_reported(tmp_path: Path) -> None:
-    """Every pair of files that differ gives a difference.
+def test_tc_ref_019_models_that_differ_are_reported(tmp_path: Path) -> None:
+    """TC-REF-019: every pair of files that differ gives a difference.
 
     Example: two unnamed actions of a succession with their documentation swapped.
     """
@@ -73,8 +71,10 @@ def test_models_that_differ_are_reported(tmp_path: Path) -> None:
 
 
 @pytest.mark.req("REQ-REF-012")
-def test_the_same_meaning_in_another_form_is_no_difference(tmp_path: Path) -> None:
-    """Pairs of files with the same meaning give no difference.
+def test_tc_ref_020_the_same_meaning_in_another_form_is_no_difference(
+    tmp_path: Path,
+) -> None:
+    """TC-REF-020: pairs of files with the same meaning give no difference.
 
     Example: `[0..*]` and `[*]`.
     """
