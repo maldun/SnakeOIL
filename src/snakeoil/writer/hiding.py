@@ -336,32 +336,46 @@ class Scopes:
         return scope
 
 
+def _report_captured_names(scope: Scope, diagnostics: Diagnostics, file: str) -> None:
+    """A library name that a place of the scope uses where the model's element is meant."""
+    for entry in scope.captured:
+        message = (
+            f"'{entry.written}' is used in {scope.label}, where it means the "
+            f"feature '{entry.name}' of the library, not your element: rename it"
+        )
+        diagnostics.report(
+            Problem(file, entry.line, 1, entry.written, "error", message)
+        )
+
+
+def _report_hiding_members(
+    scope: Scope, used: set[str], diagnostics: Diagnostics, file: str
+) -> None:
+    """A member whose name is used inside the scope for something else."""
+    for entry in [*scope.entries, *scope.inherited]:
+        if entry.name in used and entry.name != entry.own_type:
+            where = f" (inherited from '{entry.origin}')" if entry.origin else ""
+            message = (
+                f"member '{entry.written}'{where} of {scope.label} hides "
+                f"'{entry.name}', which is used inside it: rename the member"
+            )
+            problem = Problem(file, entry.line, 1, entry.written, "error", message)
+            diagnostics.report(problem)
+
+
+def _check_scope(scope: Scope, diagnostics: Diagnostics, file: str) -> set[str]:
+    """Report the problems of a scope and its inner scopes; the names used outside."""
+    _report_captured_names(scope, diagnostics, file)
+    used = set(scope.used)
+    for inner in scope.inner:
+        used |= _check_scope(inner, diagnostics, file)
+    _report_hiding_members(scope, used, diagnostics, file)
+    return set() if scope.local else used
+
+
 def report_hidden(
     model: StructureModel, spell: Spelling, diagnostics: Diagnostics, file: str
 ) -> None:
     """One error for each member that hides a name (REQ-STR-043)."""
-
-    def check(scope: Scope) -> set[str]:
-        for entry in scope.captured:
-            message = (
-                f"'{entry.written}' is used in {scope.label}, where it means the "
-                f"feature '{entry.name}' of the library, not your element: rename it"
-            )
-            problem = Problem(file, entry.line, 1, entry.written, "error", message)
-            diagnostics.report(problem)
-        used = set(scope.used)
-        for inner in scope.inner:
-            used |= check(inner)
-        for entry in [*scope.entries, *scope.inherited]:
-            if entry.name in used and entry.name != entry.own_type:
-                where = f" (inherited from '{entry.origin}')" if entry.origin else ""
-                message = (
-                    f"member '{entry.written}'{where} of {scope.label} hides "
-                    f"'{entry.name}', which is used inside it: rename the member"
-                )
-                problem = Problem(file, entry.line, 1, entry.written, "error", message)
-                diagnostics.report(problem)
-        return set() if scope.local else used
-
     for scope in Scopes(model, spell).all():
-        check(scope)
+        _check_scope(scope, diagnostics, file)

@@ -12,6 +12,7 @@ from snakeoil.model import (
     Const,
     Expr,
     Implies,
+    Member,
     Neg,
     Not,
     PartDef,
@@ -111,6 +112,13 @@ class Expressions:
             raise unsupported(node, "use of always: only around the whole constraint")
         raise unsupported(node, "call in a constraint: only implies and always")
 
+    def member_of(self, node: ast.Attribute, part: PartDef, name: str) -> Member:
+        """The member `name` of a part; a Stop if there is none."""
+        for member in part.members:
+            if not isinstance(member, Perform) and member.name == name:
+                return member
+        raise Stop(node, name, f"unknown member '{name}' of part '{part.name}'")
+
     def path(self, node: ast.Attribute) -> Path:
         names: list[str] = []
         current: ast.expr = node
@@ -122,17 +130,8 @@ class Expressions:
         names.reverse()
         part = self.subject
         for index, name in enumerate(names):
-            member = next(
-                (
-                    m
-                    for m in part.members
-                    if not isinstance(m, Perform) and m.name == name
-                ),
-                None,
-            )
+            member = self.member_of(node, part, name)
             last = index == len(names) - 1
-            if member is None:
-                raise Stop(node, name, f"unknown member '{name}' of part '{part.name}'")
             if isinstance(member, AttributeDef) and last:
                 break
             if isinstance(member, PartUsage) and not last:
