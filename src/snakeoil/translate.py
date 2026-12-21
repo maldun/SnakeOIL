@@ -88,27 +88,19 @@ def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str 
     return None
 
 
-def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
-    """Translate one model file; problems go to stderr, the text to stdout or a file."""
-    call = parse(argv)
-    if call is None:
-        print(USAGE, file=stderr)
-        return FAILED
-    path, output = call
+def usable(path: Path, output: Path | None, stderr: TextIO) -> bool:
+    """The model file exists and is not the file the output would overwrite."""
     if not path.exists():
         print(f"model file not found: {path}", file=stderr)
-        return FAILED
+        return False
     if output is not None and output.exists() and output.samefile(path):
         print(f"the output is the same file as the model: {path}", file=stderr)
-        return FAILED
-    diagnostics = Diagnostics()
-    text = read_and_write(path, diagnostics, stderr)
-    if text is None:
-        return FAILED
-    for problem in diagnostics.problems:
-        print(diagnostics.format(problem), file=stderr)
-    if diagnostics.has_errors:
-        return MODEL_ERROR
+        return False
+    return True
+
+
+def emit(text: str, output: Path | None, stdout: TextIO, stderr: TextIO) -> bool:
+    """Write the text to the standard output or to a file; False after a message."""
     try:
         data = text.encode("utf-8")
         if output is None:
@@ -118,5 +110,25 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
             write_file(output, data)
     except (OSError, UnicodeError) as error:
         print(f"cannot write the output: {error}", file=stderr)
+        return False
+    return True
+
+
+def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
+    """Translate one model file; problems go to stderr, the text to stdout or a file."""
+    call = parse(argv)
+    if call is None:
+        print(USAGE, file=stderr)
         return FAILED
-    return OK
+    path, output = call
+    if not usable(path, output, stderr):
+        return FAILED
+    diagnostics = Diagnostics()
+    text = read_and_write(path, diagnostics, stderr)
+    if text is None:
+        return FAILED
+    for problem in diagnostics.problems:
+        print(diagnostics.format(problem), file=stderr)
+    if diagnostics.has_errors:
+        return MODEL_ERROR
+    return OK if emit(text, output, stdout, stderr) else FAILED

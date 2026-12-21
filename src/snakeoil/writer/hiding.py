@@ -235,13 +235,7 @@ class Scopes:
             self.captured(scope, "ref", name, member.name, member.line)
             return
         if isinstance(member, Perform):
-            scope.used.add(self.spell.action(member.usage))
-            name = self.spell.action(member.usage)
-            self.captured(scope, "perform", name, member.usage, member.line)
-            for binding in member.bindings:
-                self.binding(
-                    scope, self.spell.member(binding.name), binding.port, member
-                )
+            self.perform(scope, member)
             return
         scope.used |= self.looked_up(port_owner, member)
         if isinstance(member, SatisfyDecl):
@@ -265,6 +259,14 @@ class Scopes:
             self.spell.member(member.name), member.name, member.line, own_type
         )
         scope.entries.append(entry)
+
+    def perform(self, scope: Scope, member: Perform) -> None:
+        """A `perform`: its action is used, and its bindings are looked up."""
+        scope.used.add(self.spell.action(member.usage))
+        name = self.spell.action(member.usage)
+        self.captured(scope, "perform", name, member.usage, member.line)
+        for binding in member.bindings:
+            self.binding(scope, self.spell.member(binding.name), binding.port, member)
 
     def captured(
         self, scope: Scope, place: str, name: str, written: str, line: int

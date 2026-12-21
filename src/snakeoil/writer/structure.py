@@ -561,6 +561,22 @@ def placed_others(
     file: str,
 ) -> list[Placed]:
     """The blocks of the requirements, derivation forms, aliases and comments."""
+    placed = _placed_definitions(model, diagnostics, file)
+    if requirements is not None:
+        written = fragments.requirement_blocks(requirements, diagnostics, file)
+        for requirement, block in zip(requirements.requirements, written, strict=True):
+            placed += _place(requirement, block)
+    for alias in model.aliases:
+        placed += _place(alias, alias_block(alias))
+    for comment in model.comments:
+        placed += _place(comment, comment_decl_block(comment))
+    return placed
+
+
+def _placed_definitions(
+    model: StructureModel, diagnostics: Diagnostics, file: str
+) -> list[Placed]:
+    """The blocks of the requirement and derivation definitions, usages and contexts."""
     placed: list[Placed] = []
     for declaration in model.requirement_defs:
         placed += _place(declaration, requirement_block(declaration))
@@ -570,14 +586,6 @@ def placed_others(
         placed += _place(usage, usage_lines(usage, 1))
     for context in model.contexts:
         placed += _place(context, *context_blocks(context, diagnostics, file))
-    if requirements is not None:
-        written = fragments.requirement_blocks(requirements, diagnostics, file)
-        for requirement, block in zip(requirements.requirements, written, strict=True):
-            placed += _place(requirement, block)
-    for alias in model.aliases:
-        placed += _place(alias, alias_block(alias))
-    for comment in model.comments:
-        placed += _place(comment, comment_decl_block(comment))
     return placed
 
 
