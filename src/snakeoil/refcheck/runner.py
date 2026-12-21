@@ -28,6 +28,12 @@ class PilotRunner(Protocol):
         ...
 
 
+def _mount(host: Path, target: str, read_only: bool, label: str) -> str:
+    """The `-v` value of one mount: `host:target`, with `ro` and the SELinux label."""
+    options = ",".join(o for o in ("ro" if read_only else "", label) if o)
+    return f"{host}:{target}" + (f":{options}" if options else "")
+
+
 class ContainerRunner:
     """Runs the pilot in the development container."""
 
@@ -80,8 +86,7 @@ class ContainerRunner:
         label = "z" if Path(engine).name == "podman" else ""
         command = [engine, "run", "--rm"]
         for host, target, read_only in mounts:
-            options = ",".join(o for o in ("ro" if read_only else "", label) if o)
-            command += ["-v", f"{host}:{target}" + (f":{options}" if options else "")]
+            command += ["-v", _mount(host, target, read_only, label)]
         done = subprocess.run(
             [*command, IMAGE, *args], check=False, capture_output=True, text=True
         )

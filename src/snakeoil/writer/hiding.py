@@ -319,14 +319,17 @@ class Scopes:
                     self.action(f"{owner}.{member.name}", member.members)
                 )
                 name = self.spell.action(member.name)
-                scope.entries.append(Entry(name, member.name, member.line))
             else:
-                if isinstance(member, ActionParam) and member.type:
-                    first = self.typed(scope, "type_action", member.type, member.line)
-                    scope.used.add(first)
+                self.parameter_type(scope, member)
                 name = self.spell.member(member.name)
-                scope.entries.append(Entry(name, member.name, member.line))
+            scope.entries.append(Entry(name, member.name, member.line))
         return scope
+
+    def parameter_type(self, scope: Scope, member: ActionMember) -> None:
+        """The type of an action parameter is used in the action."""
+        if isinstance(member, ActionParam) and member.type:
+            first = self.typed(scope, "type_action", member.type, member.line)
+            scope.used.add(first)
 
     def usage(self, usage: UsageDecl) -> Scope:
         scope = Scope(f"usage '{usage.name}'")

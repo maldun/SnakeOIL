@@ -37,6 +37,16 @@ def unsupported(node: ast.AST, what: str) -> Stop:
     return Stop(node, source_name(node), f"unsupported {what}")
 
 
+def _path_member(node: ast.Attribute, name: str, member: Member) -> Stop:
+    """The error for a member in a path that is no attribute (or a part not at the end)."""
+    kind = "part" if isinstance(member, PartUsage) else "port"
+    return Stop(
+        node,
+        name,
+        f"unsupported member '{name}' ({kind}) in a path: only attributes of parts",
+    )
+
+
 class Expressions:
     """Translation of one constraint expression."""
 
@@ -46,21 +56,22 @@ class Expressions:
         self.parameter, self.subject, self.parts = parameter, subject, parts
 
     def tree(self, node: ast.expr) -> Expr:
-        if isinstance(node, ast.Compare):
-            return self.compare(node)
-        if isinstance(node, ast.BoolOp):
-            op = "and" if isinstance(node.op, ast.And) else "or"
-            return BoolOp(op, [self.tree(v) for v in node.values])
-        if isinstance(node, ast.UnaryOp):
-            return self.unary(node)
-        if isinstance(node, ast.BinOp):
-            return self.binary(node)
-        if isinstance(node, ast.Constant):
-            return self.constant(node)
-        if isinstance(node, ast.Attribute):
-            return self.path(node)
-        if isinstance(node, ast.Call):
-            return self.call(node)
+        match node:
+            case ast.Compare():
+                return self.compare(node)
+            case ast.BoolOp():
+                op = "and" if isinstance(node.op, ast.And) else "or"
+                return BoolOp(op, [self.tree(v) for v in node.values])
+            case ast.UnaryOp():
+                return self.unary(node)
+            case ast.BinOp():
+                return self.binary(node)
+            case ast.Constant():
+                return self.constant(node)
+            case ast.Attribute():
+                return self.path(node)
+            case ast.Call():
+                return self.call(node)
         raise unsupported(node, f"construct {type(node).__name__} in a constraint")
 
     def binary(self, node: ast.BinOp) -> Expr:
@@ -83,15 +94,19 @@ class Expressions:
         if isinstance(node.op, ast.Not):
             return Not(self.tree(node.operand))
         if isinstance(node.op, ast.USub):
-            operand = node.operand
-            number = operand.value if isinstance(operand, ast.Constant) else None
-            if isinstance(number, bool):
-                raise unsupported(node, "negation of a bool: use not")
-            if isinstance(number, int | float) and not isinstance(number, bool):
-                negated = ast.Constant(value=-number)
-                return self.constant(ast.copy_location(negated, node))
-            return Neg(self.tree(operand))
+            return self.negation(node)
         raise unsupported(node, f"operator {type(node.op).__name__}")
+
+    def negation(self, node: ast.UnaryOp) -> Expr:
+        """`-x`: a negative number is one constant, `-True` is an error."""
+        operand = node.operand
+        number = operand.value if isinstance(operand, ast.Constant) else None
+        if isinstance(number, bool):
+            raise unsupported(node, "negation of a bool: use not")
+        if isinstance(number, int | float):
+            negated = ast.Constant(value=-number)
+            return self.constant(ast.copy_location(negated, node))
+        return Neg(self.tree(operand))
 
     def constant(self, node: ast.Constant) -> Const:
         value = node.value
@@ -123,6 +138,19 @@ class Expressions:
         raise Stop(node, name, f"unknown member '{name}' of part '{part.name}'")
 
     def path(self, node: ast.Attribute) -> Path:
+        names = self.path_names(node)
+        part = self.subject
+        for index, name in enumerate(names):
+            member = self.member_of(node, part, name)
+            last = index == len(names) - 1
+            if isinstance(member, PartUsage) and not last:
+                part = self.parts[member.type]
+            elif not (isinstance(member, AttributeDef) and last):
+                raise _path_member(node, name, member)
+        return Path(names)
+
+    def path_names(self, node: ast.Attribute) -> list[str]:
+        """The names of `parameter.a.b`, in order; an error if it does not start there."""
         names: list[str] = []
         current: ast.expr = node
         while isinstance(current, ast.Attribute):
@@ -131,19 +159,4 @@ class Expressions:
         if not (isinstance(current, ast.Name) and current.id == self.parameter):
             raise unsupported(node, "path: it must start at the parameter")
         names.reverse()
-        part = self.subject
-        for index, name in enumerate(names):
-            member = self.member_of(node, part, name)
-            last = index == len(names) - 1
-            if isinstance(member, AttributeDef) and last:
-                break
-            if isinstance(member, PartUsage) and not last:
-                part = self.parts[member.type]
-                continue
-            kind = "part" if isinstance(member, PartUsage) else "port"
-            raise Stop(
-                node,
-                name,
-                f"unsupported member '{name}' ({kind}) in a path: only attributes of parts",
-            )
-        return Path(names)
+        return names
