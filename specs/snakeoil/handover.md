@@ -14,7 +14,7 @@
 - **A-57 and A-58** (commit `55ef4d7`): names are written as they are, no snake-to-camel conversion; the translator derives no name except the subject reference `_SnakeGame`; `tools/model_names.py` converts the names for the comparison with the OMG originals (REQ-CHK-017). Details and numbers in `implementation-log.md`. Known issue: a module named like a library feature (`docs/deviations.md`).
 
 **Open, in the order I would take it (all maldun's to decide or sign).**
-1. `quality.md` is **Approved**. `threat-model.md` (**Draft**, nine threats) is next: walk and approve it, sign "Accepted by" on its out-of-scope items.
+1. `quality.md` is **Approved**. `threat-model.md` is **Approved**, with the out-of-scope items accepted (maldun, 2026-12-21).
 2. Open points of `threat-model.md`, all yours: a size limit for model files (THR-002); `trust: boundary` and `threats:` in `decomposition.yaml` (protected, needs an amendment); `Quality: security` lines on REQ-SYN-002, REQ-TRN-005 to 007, REQ-DGN-005 and 006 (an amendment). THR-006 is closed by A-60.
 3. M-7 rest: CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
 4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
