@@ -760,8 +760,8 @@
 - Whole-node: the ladder and the configuration are files of the repository root that no one node owns; checked on the whole tree (A-56)
 - Verified by: TC-REP-007
 - Quality: maintainability measure: gates of the code standard in the stage ladder that fail it on a finding; target: all seven gates (format, lint, types, pyright, ty, constants, complexity), limit 8, no `type: ignore`; context: src and tools, every run of the ladder
-- Status: Draft
-- History: A-56 proposed 2026-12-21
+- Status: Approved
+- History: A-56 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem

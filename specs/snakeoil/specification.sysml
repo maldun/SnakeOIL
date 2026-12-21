@@ -1064,8 +1064,8 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "the ladder and the configuration are files of the repository root that no one node owns; checked on the whole tree (A-56)";
             attribute 'Verified by' = "TC-REP-007";
             attribute 'Quality' = "maintainability measure: gates of the code standard in the stage ladder that fail it on a finding; target: all seven gates (format, lint, types, pyright, ty, constants, complexity), limit 8, no `type: ignore`; context: src and tools, every run of the ladder";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-56 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-56 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-REP-007:Parent:NFR-6' from 'REQ-REP-007' to 'NFR-6';
         dependency 'REQ-REP-007:Verified by:TC-REP-007' from 'REQ-REP-007' to 'TC-REP-007';
