@@ -150,10 +150,9 @@ package Spec_snakeoil_nodes_N_4_diagnostics {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Provisional' = "VAL-003 – further inherited names that clash in later models";
             attribute 'Verified by' = "TC-DIA-007";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; Provisional VAL-003 settled (confirmed for 0.1.0, A-65 2026-12-22): further inherited names found in real models come as feedback items, first from G-CONCEPT.OWN";
         }
         dependency 'REQ-DIA-007:Parent:REQ-DGN-004' from 'REQ-DIA-007' to 'REQ-DGN-004';
         dependency 'REQ-DIA-007:Verified by:TC-DIA-007' from 'REQ-DIA-007' to 'TC-DIA-007';

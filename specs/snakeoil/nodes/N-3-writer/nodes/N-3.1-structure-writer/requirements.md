@@ -185,10 +185,9 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Provisional: VAL-004 – the list of SysML keywords (123 words rejected by pilot 2026-09.1 as names, listed in the test spec)
 - Verified by: TC-SWR-013
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; Provisional VAL-004 settled (confirmed for 0.1.0, A-65 2026-12-22): further keywords found in real models come as feedback items, first from G-CONCEPT.OWN
 
 ### REQ-SWR-014 – Camel case rule (withdrawn)
 - Level: low   Subject: StructureWriter
