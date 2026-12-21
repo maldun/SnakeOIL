@@ -131,7 +131,9 @@ def test_tc_int_007_the_real_pilot_accepts_the_example(
     # Given the translated example
     target = tmp_path / f"{name}.sysml"
     assert (
-        translate(str(ROOT / "examples" / f"{name}.pyoil"), "-o", str(target)).returncode
+        translate(
+            str(ROOT / "examples" / f"{name}.pyoil"), "-o", str(target)
+        ).returncode
         == 0
     )
 

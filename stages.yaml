@@ -9,6 +9,10 @@ steps:
   - {id: format,   stage: 0, cmd: ".venv/bin/ruff format --check src tools tests", needs: []}
   - {id: lint,     stage: 1, cmd: ".venv/bin/ruff check src tools tests", needs: []}
   - {id: types,    stage: 1, cmd: ".venv/bin/mypy src tools", needs: []}
+  - {id: pyright,  stage: 1, cmd: ".venv/bin/pyright", needs: []}   # pyrightconfig.json: src and tools, standard mode
+  - {id: ty,       stage: 1, cmd: ".venv/bin/ty check src tools", needs: []}
+  - {id: constants, stage: 1, cmd: 'python3 "${SKILLS_DIR:-$HOME/.claude/skills}/dev-workflow/scripts/constants_check.py" --src src', needs: []}   # constants live in constants modules (A-54)
+  - {id: complexity, stage: 1, cmd: ".venv/bin/complexipy src --max-complexity-allowed 8 --failed --plain", needs: []}   # cognitive complexity 8 (ruff C901 limit 8 is in ruff.toml)
   - {id: node-borders, stage: 1, cmd: 'python3 "${SKILLS_DIR:-$HOME/.claude/skills}/decomposition/scripts/node_boundary_check.py" --record specs/snakeoil/decomposition.yaml --root .', needs: []}   # the imports follow the node borders of decomposition.yaml (B1-B4); needs PyYAML in the system python and the skills folder (SKILLS_DIR)
   - {id: unit,     stage: 1, cmd: ".venv/bin/pytest tests/unit -q", needs: []}
   - {id: unit-pilot, stage: 3, cmd: ".venv/bin/python tools/no_skips.py tests/unit -q -m large", needs: [unit]}

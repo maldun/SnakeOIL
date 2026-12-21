@@ -9,7 +9,9 @@ from snakeoil.model import PortDecl, SignaturePort, StructureModel
 from snakeoil.reader import read_model
 from tests.helpers.mocks.if_002_structure_model import example_model
 
-EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "thermostat_structure.pyoil"
+EXAMPLE = (
+    Path(__file__).resolve().parents[3] / "examples" / "thermostat_structure.pyoil"
+)
 
 
 def provider(name: str) -> StructureModel:
