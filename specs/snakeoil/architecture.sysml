@@ -235,6 +235,8 @@ package SnakeOILArchitecture {
     satisfy reqRep005 by system;
     requirement reqRep006 : Spec_snakeoil::requirements::ReqRep006;
     satisfy reqRep006 by system;
+    requirement reqRep007 : Spec_snakeoil::requirements::ReqRep007;
+    satisfy reqRep007 by system;
     requirement reqRef001 : Spec_snakeoil::requirements::ReqRef001;
     satisfy reqRef001 by system.referenceCheck;
     requirement reqRef002 : Spec_snakeoil::requirements::ReqRef002;

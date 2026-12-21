@@ -14,7 +14,7 @@
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
 | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006 |
+| 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -608,8 +608,9 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-001
+- Quality: interaction capability measure: errors of the diagnostic test set that name file, line and element; target: every error; context: an author reading the message in the terminal or the editor
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-DGN-002 – Undefined types
 - Level: top   Subject: SnakeOILSystem
@@ -660,8 +661,9 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-DGN-005
+- Quality: reliability measure: SysML files written for a model that has an error; target: none; context: every model of the diagnostic test set
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -673,8 +675,9 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-001
+- Quality: reliability measure: pairs of translations of one model whose output differs by one byte; target: none; context: two runs, two machines, different Python patch versions
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-REP-002 – Offline operation
 - Level: top   Subject: SnakeOILSystem
@@ -686,8 +689,9 @@
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Verified by: TC-REP-002
+- Quality: security measure: network accesses during a translation; target: none; the translation works with the network off; context: the translator on a developer machine (NFR-7)
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-REP-003 – One command per check
 - Level: top   Subject: SnakeOILSystem
@@ -740,8 +744,24 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)
 - Verified by: TC-REP-006
+- Quality: security measure: packages, downloads and images missing from sbom.cdx.json; target: none; context: every commit (`make_sbom.py --check`)
 - Status: Approved
-- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
+
+### REQ-REP-007 – Code standard gates
+- Level: top   Subject: SnakeOILSystem
+- Group: Reproducibility and environment
+- Text: The SnakeOILSystem shall check its code in the stage ladder with a formatter check, ruff with the complexity limit 8 and the security rules, mypy, pyright, ty, the constants check and `complexipy` with the limit 8, over `src` and `tools`, and shall leave no `type: ignore` in them.
+- Rationale: NFR-6 and A-54: the code follows the standard of its language and the tools enforce it; a failed check is fixed in the code, not by loosening the configuration.
+- Parent: NFR-6
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: the ladder and the configuration are files of the repository root that no one node owns; checked on the whole tree (A-56)
+- Verified by: TC-REP-007
+- Quality: maintainability measure: gates of the code standard in the stage ladder that fail it on a finding; target: all seven gates (format, lint, types, pyright, ty, constants, complexity), limit 8, no `type: ignore`; context: src and tools, every run of the ladder
+- Status: Draft
+- History: A-56 proposed 2026-12-21
 
 ### REQ-REF-001 – Run the pilot
 - Level: top   Subject: SnakeOILSystem
@@ -754,8 +774,9 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-001
+- Quality: compatibility measure: translated models that the pilot implementation accepts; target: all models of the nine OMG ports; context: the pilot release pinned in tools/pins.toml, run in the container
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-REF-002 – Fetch the examples
 - Level: top   Subject: SnakeOILSystem
@@ -782,8 +803,9 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-REF-003
+- Quality: functional suitability measure: example files of the corpus that get a verdict, accepted or rejected; target: every file of the corpus; context: the OMG examples archive pinned in tools/pins.toml
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-REF-004 – Flashlight acceptance
 - Level: top   Subject: SnakeOILSystem
@@ -851,8 +873,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-TRN-002
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Quality: interaction capability measure: runs whose exit code (0, 1, 2) matches the outcome; target: every run of the test set; context: scripts and coding agents that read the exit code
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
 ### REQ-TRN-003 – Missing model file
 - Level: top   Subject: SnakeOILSystem
@@ -1790,6 +1813,7 @@
 | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
 | REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
 | REQ-REP-006 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-006 | Draft |
+| REQ-REP-007 | top | NFR-6 | SnakeOILSystem | – | – | TC-REP-007 | Draft |
 | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
 | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
 | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |

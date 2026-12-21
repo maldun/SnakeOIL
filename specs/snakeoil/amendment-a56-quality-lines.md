@@ -72,5 +72,5 @@ Taken on 2026-12-21 in the conversation (recommendations of this file): Quality 
 requirements above; Maintainability is a requirement (REQ-REP-007); the four `not now` reasons
 and the satisfaction target stay as drafted. Your signature below is for the amendment as written.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21

@@ -6,7 +6,7 @@ Sign with: M-x requirement-sign
 
 **Status:** Draft
 
-Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the requirements and the results of A-52 and A-54. maldun walks it; nothing here is decided until the status is `Approved`. A requirement named in the table must carry a `Quality:` line in `requirements.md`; none does yet, so the checker reports them (see "Open points").
+Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the requirements and the results of A-52 and A-54. maldun walks it; nothing here is decided until the status is `Approved`. A requirement named in the table carries a `Quality:` line in `requirements.md` (A-56).
 
 ## Context of use
 - Users: Python programmers of the project group who have never written SysML, and coding agents that read the documentation
@@ -17,13 +17,13 @@ Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the require
 ## Characteristics
 | Characteristic | Requirements (IDs) or `not now` | Reason for `not now` | Step-up path (security, safety only) |
 |---|---|---|---|
-| Functional suitability | REQ-REF-001, REQ-REF-003 | | |
+| Functional suitability | REQ-REF-003 | | |
 | Performance efficiency | not now | the owner decided on 2026-11-16 that there is no hard bound (high-level spec, section on bounds); translation time is only watched by the fast checks (about 10 s for 1209 checks) | |
 | Compatibility | REQ-REF-001 | | |
 | Interaction capability | REQ-DGN-001, REQ-TRN-002 | | |
 | Reliability | REQ-REP-001, REQ-DGN-005 | | |
 | Security | REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-REP-006, REQ-REP-002 | | |
-| Maintainability | not now | the code standard of A-54 (ruff, mypy strict, pyright, ty, complexity 8, constants modules) is enforced by the stage ladder but has no requirement of its own; a requirement for it is an open point | |
+| Maintainability | REQ-REP-007 | | |
 | Flexibility | not now | one language dialect and one output format are the whole scope of the first goals; other targets are listed as out of scope in the top-level spec | |
 | Safety | not now | the tool writes text files from text files; no person or plant depends on its output | if a translated model is ever used to release or certify a system, qualify the tool per the standard of that domain before use |
 
@@ -46,6 +46,5 @@ Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the require
 | Stage ladder | stage 1 PASS for all steps, run by maldun on 2026-12-21 (node-borders, unit, accept, integrate, lint, types, pyright, ty, constants, complexity). The pilot stages (accept-pilot, integrate-pilot, smoke, unit-pilot) passed on `e11d08f`; the run on the current tree is in progress and its result is entered here when it ends |
 
 ## Open points
-- No requirement carries a `Quality:` line. Adding them to approved requirements is an amendment; until then the checker reports Q4 for each ID in the table.
-- Maintainability: a requirement that names the code standard, or a written `not now` that maldun accepts.
 - Targets of quality in use are maldun's to set in Validate.
+- The four `not now` reasons and the satisfaction target are accepted for now (maldun, 2026-12-21).

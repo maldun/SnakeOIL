@@ -383,7 +383,7 @@ decomposition:
     order:
     - child: N-6
       test: tests/integration/N-0/step_01
-      decides: [REQ-REP-005, REQ-REP-006]
+      decides: [REQ-REP-005, REQ-REP-006, REQ-REP-007]
       reason: 'MVP speed: environment first, everything else runs in it'
     - child: N-5
       test: tests/integration/N-0/step_02

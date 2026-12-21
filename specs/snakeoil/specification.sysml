@@ -32,7 +32,7 @@ package Spec_snakeoil {
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
         //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
-        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006 |
+        //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
         //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
@@ -856,8 +856,9 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-001";
+            attribute 'Quality' = "interaction capability measure: errors of the diagnostic test set that name file, line and element; target: every error; context: an author reading the message in the terminal or the editor";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-DGN-001:Parent:FR-13' from 'REQ-DGN-001' to 'FR-13';
         dependency 'REQ-DGN-001:Verified by:TC-DGN-001' from 'REQ-DGN-001' to 'TC-DGN-001';
@@ -929,8 +930,9 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-DGN-005";
+            attribute 'Quality' = "reliability measure: SysML files written for a model that has an error; target: none; context: every model of the diagnostic test set";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-DGN-005:Parent:NFR-3' from 'REQ-DGN-005' to 'NFR-3';
         dependency 'REQ-DGN-005:Verified by:TC-DGN-005' from 'REQ-DGN-005' to 'TC-DGN-005';
@@ -947,8 +949,9 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-001";
+            attribute 'Quality' = "reliability measure: pairs of translations of one model whose output differs by one byte; target: none; context: two runs, two machines, different Python patch versions";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-REP-001:Parent:NFR-2' from 'REQ-REP-001' to 'NFR-2';
         dependency 'REQ-REP-001:Verified by:TC-REP-001' from 'REQ-REP-001' to 'TC-REP-001';
@@ -965,8 +968,9 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Verified by' = "TC-REP-002";
+            attribute 'Quality' = "security measure: network accesses during a translation; target: none; the translation works with the network off; context: the translator on a developer machine (NFR-7)";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-REP-002:Parent:NFR-7' from 'REQ-REP-002' to 'NFR-7';
         dependency 'REQ-REP-002:Verified by:TC-REP-002' from 'REQ-REP-002' to 'TC-REP-002';
@@ -1039,11 +1043,32 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "the bill covers files of the repository (lock file, pin file, container recipe) that no one node owns; checked on the whole tree (A-52)";
             attribute 'Verified by' = "TC-REP-006";
+            attribute 'Quality' = "security measure: packages, downloads and images missing from sbom.cdx.json; target: none; context: every commit (`make_sbom.py --check`)";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-REP-006:Parent:HR-004' from 'REQ-REP-006' to 'HR-004';
         dependency 'REQ-REP-006:Verified by:TC-REP-006' from 'REQ-REP-006' to 'TC-REP-006';
+        requirement def <'REQ-REP-007'> ReqRep007 {
+            doc /* The SnakeOILSystem shall check its code in the stage ladder with a formatter check, ruff with the complexity limit 8 and the security rules, mypy, pyright, ty, the constants check and `complexipy` with the limit 8, over `src` and `tools`, and shall leave no `type: ignore` in them. */
+            attribute '@Title' = "Code standard gates";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reproducibility and environment";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "NFR-6 and A-54: the code follows the standard of its language and the tools enforce it; a failed check is fixed in the code, not by loosening the configuration.";
+            attribute 'Parent' = "NFR-6";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "the ladder and the configuration are files of the repository root that no one node owns; checked on the whole tree (A-56)";
+            attribute 'Verified by' = "TC-REP-007";
+            attribute 'Quality' = "maintainability measure: gates of the code standard in the stage ladder that fail it on a finding; target: all seven gates (format, lint, types, pyright, ty, constants, complexity), limit 8, no `type: ignore`; context: src and tools, every run of the ladder";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-56 proposed 2026-12-21";
+        }
+        dependency 'REQ-REP-007:Parent:NFR-6' from 'REQ-REP-007' to 'NFR-6';
+        dependency 'REQ-REP-007:Verified by:TC-REP-007' from 'REQ-REP-007' to 'TC-REP-007';
         requirement def <'REQ-REF-001'> ReqRef001 {
             doc /* When a SysML file is checked, the SnakeOILSystem shall run the OMG pilot implementation on the file and report accepted or rejected with the pilot's messages. */
             attribute '@Title' = "Run the pilot";
@@ -1058,8 +1083,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-001";
+            attribute 'Quality' = "compatibility measure: translated models that the pilot implementation accepts; target: all models of the nine OMG ports; context: the pilot release pinned in tools/pins.toml, run in the container";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-REF-001:Parent:HR-002' from 'REQ-REF-001' to 'HR-002';
         dependency 'REQ-REF-001:Parent:FR-10' from 'REQ-REF-001' to 'FR-10';
@@ -1098,8 +1124,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-REF-003";
+            attribute 'Quality' = "functional suitability measure: example files of the corpus that get a verdict, accepted or rejected; target: every file of the corpus; context: the OMG examples archive pinned in tools/pins.toml";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-REF-003:Parent:FR-10' from 'REQ-REF-003' to 'FR-10';
         dependency 'REQ-REF-003:Verified by:TC-REF-003' from 'REQ-REF-003' to 'TC-REF-003';
@@ -1195,8 +1222,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-TRN-002";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Quality' = "interaction capability measure: runs whose exit code (0, 1, 2) matches the outcome; target: every run of the test set; context: scripts and coding agents that read the exit code";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21";
         }
         dependency 'REQ-TRN-002:Parent:FR-13' from 'REQ-TRN-002' to 'FR-13';
         dependency 'REQ-TRN-002:Parent:NFR-3' from 'REQ-TRN-002' to 'NFR-3';
@@ -2567,6 +2595,7 @@ package Spec_snakeoil {
         //| | REQ-REP-004 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-004 | Draft |
         //| | REQ-REP-005 | top | HR-003 | SnakeOILSystem | – | – | TC-REP-005 | Draft |
         //| | REQ-REP-006 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-006 | Draft |
+        //| | REQ-REP-007 | top | NFR-6 | SnakeOILSystem | – | – | TC-REP-007 | Draft |
         //| | REQ-REF-001 | top | HR-002, FR-10 | SnakeOILSystem | – | – | TC-REF-001 | Draft |
         //| | REQ-REF-002 | top | FR-10, HR-003 | SnakeOILSystem | – | – | TC-REF-002 | Draft |
         //| | REQ-REF-003 | top | FR-10 | SnakeOILSystem | – | – | TC-REF-003 | Draft |
@@ -2669,7 +2698,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4878,7 +4907,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A52-001:Applies to:TC-ENV-009' from 'TR-A52-001' to 'TC-ENV-009';
         dependency 'TR-A52-001:Applies to:TC-ENV-010' from 'TR-A52-001' to 'TC-ENV-010';
@@ -4886,6 +4914,22 @@ package Spec_snakeoil {
         dependency 'TR-A52-001:Applies to:TC-CHK-014' from 'TR-A52-001' to 'TC-CHK-014';
         dependency 'TR-A52-001:Applies to:TC-REP-006' from 'TR-A52-001' to 'TC-REP-006';
         dependency 'TR-A52-001:Requirement:REQ-ENV-009' from 'TR-A52-001' to 'REQ-ENV-009';
+        requirement def <'TR-A56-001'> TrA56001 {
+            doc /* The gates, the limit 8 and the rules shall come from the standard of the workflow (`CLAUDE.md`, `language-standards.md`), not from a run of the tools; the check shall be shown to fail on a ladder whose complexity limit is raised, on a ladder without the step `ty`, and on a file of `src` or `tools` with `type: ignore`. */
+            attribute '@Title' = "A-56 the code standard check has its expectations from the standard and can fail";
+            attribute 'Applies to' = "TC-REP-007";
+            attribute 'Requirement' = "REQ-REP-007";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that reads its expectations from the file it guards passes whatever the file says.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A56-001:Applies to:TC-REP-007' from 'TR-A56-001' to 'TC-REP-007';
+        dependency 'TR-A56-001:Requirement:REQ-REP-007' from 'TR-A56-001' to 'REQ-REP-007';
     }
     // file: test-spec.md
     package test_spec {
@@ -9447,6 +9491,16 @@ package Spec_snakeoil {
             attribute 'c6' = "the file equals what the program makes from the sources; every lock package is a component with version and hashes; the downloads and the image are listed; a changed lock file changes the components";
             attribute 'c7' = "exact (stage 0)";
         }
+        verification def <'TC-REP-007'> TcRep007 {
+            // style: row
+            attribute 'c1' = "TC-REP-007";
+            attribute 'c2' = "REQ-REP-007";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "0";
+            attribute 'c5' = "`stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `src` and `tools`";
+            attribute 'c6' = "the ladder has the seven gates over src and tools with the limit 8; ruff.toml has complexity 8 and the rules C901 and S; no `type: ignore`; a ladder with limit 12, one without `ty` and a file with `type: ignore` are reported";
+            attribute 'c7' = "exact (stage 0)";
+        }
         verification def <'TC-REF-001'> TcRef001 {
             // style: row
             attribute 'c1' = "TC-REF-001";
@@ -13500,9 +13554,20 @@ package Spec_snakeoil {
             attribute 'Then' = "it equals the committed file";
             attribute 'And' = "every package of the lock file is a component with its version and hashes; the two OMG downloads and the base image are listed";
             attribute 'And#2' = "a changed version in the lock file changes the components"; // repeat
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REP-006'; }
+        }
+        verification def <'TC-REP-007#scenario'> TcRep007Scenario {
+            attribute '@Title' = "The code standard is a gate of the ladder";
+            attribute 'Verifies' = "REQ-REP-007";
+            attribute 'Given' = "`stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `src` and `tools`";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "the steps format, lint, types, pyright, ty, constants and complexity are there and name src and tools, and complexity has `--max-complexity-allowed 8`";
+            attribute 'And' = "ruff.toml has `max-complexity = 8` and selects C901 and S; pyright includes src and tools; no file has `type: ignore`";
+            attribute 'And#2' = "a ladder with the limit 12, a ladder without the step `ty` and a file with `type: ignore` are reported"; // repeat
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-REP-007'; }
         }
         verification def <'TC-REF-001#scenario'> TcRef001Scenario {
             attribute '@Title' = "A file is checked and the verdict reported";

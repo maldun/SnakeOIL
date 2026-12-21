@@ -464,6 +464,7 @@
 | TC-REP-004 | REQ-REP-004 | unit | 0 | The container recipe: `containers/Containerfile` and `requirements-dev.lock` | the recipe names Python 3.12 and a Java 21 JDK and installs from the lock; every line of the lock is `name==version` and pytest, ruff and mypy are among them | exact (stage 0) |
 | TC-REP-005 | REQ-REP-005 | unit | 0 | the files of `src/`, `examples/` and `tools/`, `LICENSE`, `pyproject.toml` and the README, and three small files made by the check | every file names MPL-2.0 in its first lines; the scan reports the file without the line and the file with another identifier; `LICENSE` is the MPL-2.0 text and the project and README name it | exact (stage 0) |
 | TC-REP-006 | REQ-REP-006 | unit | 0 | `sbom.cdx.json`, `tools/make_sbom.py`, the lock file, the pin file and the recipe | the file equals what the program makes from the sources; every lock package is a component with version and hashes; the downloads and the image are listed; a changed lock file changes the components | exact (stage 0) |
+| TC-REP-007 | REQ-REP-007 | unit | 0 | `stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `src` and `tools` | the ladder has the seven gates over src and tools with the limit 8; ruff.toml has complexity 8 and the rules C901 and S; no `type: ignore`; a ladder with limit 12, one without `ty` and a file with `type: ignore` are reported | exact (stage 0) |
 | TC-REF-001 | REQ-REF-001 | component | 1 | A file is checked and the verdict reported: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken` | the runner gets the file; `ACCEPTED` and exit code 0; `REJECTED`, all 5 messages and exit code 1 | exact (stage 1) |
 | TC-REF-002 | REQ-REF-002 | component | 1 | The examples are fetched into an untracked folder: a temporary root with the pin file and a fake downloader | the example lies under `third_party/omg-examples/<tag>/`; the repository's `.gitignore` excludes `/third_party/` | exact (stage 1) |
 | TC-REF-003 | REQ-REF-003 | component | 1 | The corpus run reports each file: a list of two existing files and a fake runner answering accepted, then rejected | one verdict line per file with its name, the last line `1 accepted, 1 rejected`, exit code 1 | exact (stage 1) |
@@ -3049,6 +3050,14 @@ package Snake {
 - Then: it equals the committed file
 - And: every package of the lock file is a component with its version and hashes; the two OMG downloads and the base image are listed
 - And: a changed version in the lock file changes the components
+
+### TC-REP-007 – The code standard is a gate of the ladder
+- Verifies: REQ-REP-007
+- Given: `stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `src` and `tools`
+- When: they are read
+- Then: the steps format, lint, types, pyright, ty, constants and complexity are there and name src and tools, and complexity has `--max-complexity-allowed 8`
+- And: ruff.toml has `max-complexity = 8` and selects C901 and S; pyright includes src and tools; no file has `type: ignore`
+- And: a ladder with the limit 12, a ladder without the step `ty` and a file with `type: ignore` are reported
 ### TC-REF-001 – A file is checked and the verdict reported
 - Verifies: REQ-REF-001
 - Given: an existing SysML file and a fake runner with the recorded transcripts `accepted_clean` and `rejected_broken`

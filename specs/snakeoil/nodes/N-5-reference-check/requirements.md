@@ -195,8 +195,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-013
+- Quality: security measure: pilot archives unpacked whose SHA-256 differs from the pin; target: none; context: the first run of the pilot check on a machine
 - Status: Approved
-- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
 
 ### REQ-CHK-014 – The examples archive is checked
 - Level: high   Subject: ReferenceCheck
@@ -209,8 +210,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
 - Verified by: TC-CHK-014
+- Quality: security measure: examples archives unpacked whose SHA-256 differs from the pin; target: none; context: the fetch of the OMG examples
 - Status: Approved
-- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
 
 ## Assumptions
 
