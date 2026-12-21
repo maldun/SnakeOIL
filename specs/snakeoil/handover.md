@@ -2,17 +2,18 @@
 
 ## Start here (end of the session of 2026-12-21, second part)
 
-**State.** Branch `goal/mvp`, 488 commits ahead of `main`, 13 not pushed to `origin/goal/mvp`; no CI. Verified with accepted deviations (`verification-report-g-mvp-4.md`). Model files now end in **`.pyoil`** (another session renamed `.pyio`; use `.pyoil` in anything new). Last full ladder: all 15 steps PASS on `2a39c9f` (local, clean tree, not CI evidence; accept-pilot 306 s, integrate-pilot 64 s, smoke 77 s, unit-pilot 228 s); 1212 fast checks. Results are also in `quality.md`.
+**State.** Branch `goal/mvp`, 488 commits ahead of `main`, 13 not pushed to `origin/goal/mvp`; no CI. Verified with accepted deviations (`verification-report-g-mvp-4.md`). Model files now end in **`.pyoil`** (another session renamed `.pyio`; use `.pyoil` in anything new). Last full ladder: all 15 steps PASS on `2a39c9f` (local, clean tree, not CI evidence; accept-pilot 306 s, integrate-pilot 64 s, smoke 77 s, unit-pilot 228 s); 1218 fast checks (ladder run before A-59). Results are also in `quality.md`.
 
 **Closed since the part below (all signed by maldun, installed, headings approved).**
 - M-1: REQ-CHK-013 approved (A-52 complete). M-2: A-53 moved the evidence of REQ-REF-012 into protected acceptance checks (TC-REF-019 to 022).
 - M-5, code standard: **A-54**. `src` and `tools` pass ruff (complexity 8, bandit rules `S`), strict mypy, pyright (standard mode), ty, `complexipy` 8 and `constants_check`; constants live in constants modules (`support/` holds the reader and writer ones because of the node borders); `ruff.toml` and `pyrightconfig.json` hold the configuration; `CLAUDE.md` names the standard; the lock has 16 packages with hashes (`complexipy`, `pyright`, `ty`, `nodeenv` added; `sbom.cdx.json` 19 components). `stages.yaml` has the gates `pyright`, `ty`, `constants`, `complexity`. `pip-audit` on the lock: no known vulnerabilities (tool in `~/.cache/snakeoil-tools/v312`, not in the lock).
+- M-6 and L-7: **A-59**: REQ-TRN-004 to 008 (output UTF-8, written into, failed write, output is not the model, model file encoding) and REQ-DGN-006 and 007 (integer range, cut at 40 characters), approved; TC-TRN-014 to 018, TC-DGN-006 and 007; the unit checks moved into protected acceptance checks (`test_output_a59.py`, `test_output_encoding_a59.py`, `test_input_a59.py`, `test_numbers_a59.py`, `test_long_names_a59.py`); 1218 fast checks.
 - M-7 in part: `quality.md` drafted, **Status `Draft`**; **A-56** gave 12 requirements a `Quality:` line and added REQ-REP-007 (code standard gates, TC-REP-007, protected check `test_code_standard_a56.py`). `quality_check`: 0 errors.
 
 **Open, in the order I would take it (all maldun's to decide or sign).**
 1. Walk `quality.md` and set it `Approved`; targets of quality in use are yours to set in Validate. The reasons for the four `not now` rows and the satisfaction target were accepted "for now" on 2026-12-21.
-2. M-6 (behaviour that no requirement states): see the newest amendment file, if one exists (`amendment-a59-*`); until it is signed nothing about it is installed.
-3. M-7 rest: `threat-model.md`, CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
+2. `threat-model.md` is drafted (**Status `Draft`**, nine threats; its open points are your decisions: `--network none` for the container, `trust: boundary` in `decomposition.yaml`, a size limit, `Quality: security` lines).
+3. M-7 rest: CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
 4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
 5. `Accepted by` of the four goals (CORE, SNAKE, CORPUS, G-MVP), signed together at the merge.
 6. A copy of `third_party/` on another disk.
