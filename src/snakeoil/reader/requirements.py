@@ -298,10 +298,7 @@ class _Reader:
                 f"requirement '{node.name}' has more than one constraint",
             )
         if not members:
-            unconstrained = (
-                f"{subject.name[:1].lower()}{subject.name[1:]}_unconstrained"
-            )
-            return unconstrained, None, False
+            return f"{subject.name}_unconstrained", None, False
         member = members[0]
         if isinstance(member, ast.FunctionDef | ast.AsyncFunctionDef):
             return self.function(self.plain_staticmethod(member, node.name), subject)

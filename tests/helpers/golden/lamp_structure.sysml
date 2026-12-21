@@ -1,4 +1,4 @@
-package LampStructure {
+package lamp_structure {
     doc /*
      * A person switches a lamp that lights a wall: an original example model of SnakeOIL.
      *
@@ -28,16 +28,16 @@ package LampStructure {
 
     part def Room {
         doc /* The person, the lamp and the wall. */
-        part person {
-            port requestPort : RequestPort;
+        part Person {
+            port request_port : RequestPort;
         }
-        part lamp {
-            port requestPort : ~RequestPort;
-            port glowPort : GlowPort;
+        part Lamp {
+            port request_port : ~RequestPort;
+            port glow_port : GlowPort;
         }
-        part wall {
-            port glowPort : ~GlowPort;
+        part Wall {
+            port glow_port : ~GlowPort;
         }
-        interface personToLamp connect person.requestPort to lamp.requestPort;
+        interface person_to_lamp connect Person.request_port to Lamp.request_port;
     }
 }

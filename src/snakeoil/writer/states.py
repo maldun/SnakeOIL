@@ -16,12 +16,12 @@ from snakeoil.model import (
 from snakeoil.support.names import quote
 from snakeoil.support.rendering import render
 from snakeoil.support.writer_constants import INDENT
-from snakeoil.writer.actions import action_usage_name, subject_name
+from snakeoil.writer.actions import subject_name
 from snakeoil.writer.packages import doc_block
 
 
 def _name(name: str) -> str:
-    return quote(action_usage_name(name))
+    return quote(name)
 
 
 def _comment(action: StateAction) -> str:

@@ -332,11 +332,11 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
-### REQ-STR-007 – Names in SysML style
+### REQ-STR-007 – Names as written
 - Level: top   Subject: SnakeOILSystem
 - Group: Structure translation
-- Text: The SnakeOILSystem shall write member names in lower camel case and type names unchanged.
-- Rationale: Python snake_case becomes SysML lowerCamelCase: `max_safe` gives `maxSafe`. Keeps PEP 8 in the model and SysML conventions in the output.
+- Text: The SnakeOILSystem shall write member names and type names exactly as they are in the model.
+- Rationale: A-57: no conversion of names; `max_safe` stays `max_safe`, so a SysML text can be turned back into the same model. The comparison with the OMG originals converts the names (REQ-CHK-017).
 - Parent: FR-2
 - Priority: Must
 - Verification method: Test
@@ -344,7 +344,7 @@
 - Verified by: TC-STR-007
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-24
+- History: Approved in batch in Emacs on 2026-11-24; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-STR-008 – Declarative ports
 - Level: top   Subject: SnakeOILSystem

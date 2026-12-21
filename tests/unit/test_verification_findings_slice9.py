@@ -89,17 +89,16 @@ def test_f2_a_derivation_end_name_is_used_once() -> None:
 
 
 def test_f2_a_nested_usage_name_is_used_once() -> None:
-    """F-2: `A(a=A(), Aa=A())`-like repeats, also by case, are errors.
+    """F-2 (A-57): nested usages that differ in case are two names, no error.
 
-    Example: `y = A(brakes=A(), Brakes=A())` gives two `part brakes`.
+    Example: `y = A(brakes=A(), Brakes=A())` gives `part brakes` and `part Brakes`.
     """
-    # Given a usage with two nested usages of one SysML name
+    # Given a usage with two nested usages that differ only in case
     model, problems = read("y = A(brakes=A(), Brakes=A())\n")
 
-    # Then one error naming the usage; y is not in the model
-    (error,) = kinds(problems, "error")
-    assert "'y'" in error.message and "brakes" in error.message.lower()
-    assert [u.name for u in model.usages] == ["x"]
+    # Then there is no error and both are kept
+    assert kinds(problems, "error") == []
+    assert [u.name for u in model.usages][-1:] == ["y"]
 
 
 def test_f2_a_derivation_end_is_bound_once() -> None:
@@ -296,14 +295,14 @@ def test_f6_module_usage_connect_is_still_reported_as_connect() -> None:
 def test_f6_a_usage_with_a_part_type_that_needs_quotes() -> None:
     """F-6: the type of a usage is quoted.
 
-    Example: a part class named `part` is not possible, a usage type `Ref` is fine; quote only
-    if the SysML name needs it.
+    Example: a part class named `part` is not possible, a context named `ref` is quoted, `Ref` would not be
+    (A-57: names are not changed).
     """
     # Given a hand-made model with a usage typed by a keyword and a context named like one
     model = StructureModel(
         "m",
         usages=[UsageDecl("a", "end", 1)],
-        contexts=[UsageContext("Ref", 2, [])],
+        contexts=[UsageContext("ref", 2, [])],
     )
 
     # When it is written

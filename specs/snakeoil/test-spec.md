@@ -30,6 +30,7 @@
 | TC-CHK-014 | REQ-CHK-014 | component | pin file with `examples_sha256`, a downloader that serves the tar compressed two ways, and another tar | both compressions are unpacked; the other tar: exit 2, both hashes named, `third_party/omg-examples` absent; the committed pin file has a SHA-256 | exact (stage 1) |
 | TC-CHK-015 | REQ-CHK-015 | component | a recording engine, a project with a pilot that is not compiled | the compile step and the check each have `--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp` before the image name; the pilot folder is writable in the compile step only; a command without an option and a check with a writable pilot are reported | exact (stage 1) |
 | TC-CHK-016 | REQ-CHK-015 | large | the real engine and the image `snakeoil-dev` | from inside a container started by the runner no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can | exact (stage 3) |
+| TC-CHK-017 | REQ-CHK-017 | unit | 1 | texts with names as written | the names are converted; `_SnakeGame`, `Lamp` as a usage and its references give the style of the originals; types, comments and strings are kept | exact (stage 1) |
 | SMOKE-ENV-001 | REQ-ENV-001 | smoke | real engine on the owner's machine | image builds; python3.12 and javac 21 inside | exit 0 (stage 3) |
 | SMOKE-CHK-001 | REQ-CHK-001 | smoke | real pilot, pinned release, Flashlight example fetched | ACCEPTED | verdict (stage 3) |
 | SMOKE-CHK-002 | REQ-CHK-002 | smoke | real pilot, deliberately broken file | REJECTED with a line and column | verdict (stage 3) |
@@ -76,7 +77,7 @@
 | TC-SWR-004 | REQ-SWR-004 | unit | one part Heater | part def Heater | exact (stage 1) |
 | TC-SWR-005 | REQ-SWR-005 | unit | part usage sensor of type Sensor | part usage line | exact (stage 1) |
 | TC-SWR-006 | REQ-SWR-006 | unit | attributes with defaults of each kind | literal rules | exact (stage 1) |
-| TC-SWR-007 | REQ-SWR-007 | unit | member max_safe | maxSafe | exact (stage 1) |
+| TC-SWR-007 | REQ-SWR-007 | unit | member max_safe | max_safe | exact (stage 1) |
 | TC-SWR-008 | REQ-SWR-008 | unit | port power_on of Heater, In bool | port def and usage | exact (stage 1) |
 | TC-SWR-009 | REQ-SWR-009 | unit | signature port status(setpoint: Celsius) -> Celsius | in and out features | exact (stage 1) |
 | TC-SWR-010 | REQ-SWR-010 | unit | unit type Celsius(float) | attribute def | exact (stage 1) |
@@ -95,7 +96,7 @@
 
 | TC-SWR-013 | REQ-SWR-013 | unit | 1 | the 123 recorded keywords as member names | each written in single quotes | exact (stage 1) |
 | TC-SWR-016 | REQ-SWR-013 | unit | 1 | odd names and package names | quoted exactly where needed | exact (stage 1) |
-| TC-SWR-014 | REQ-SWR-014 | unit | 1 | thirteen member names | camel case rule | exact (stage 1) |
+| TC-SWR-014 | REQ-SWR-014 | unit | 1 | thirteen member names | the same names, not converted | exact (stage 1) |
 | TC-SWR-015 | REQ-SWR-015 | unit | 1 | four collisions | one error each naming both | exact (stage 1) |
 | TC-SRD-013 | REQ-SRD-013 | unit | 1 | float defaults 1e999 and 1e-5 | only the infinite one reported | exact (stage 1) |
 
@@ -127,7 +128,7 @@
 | TC-RQR-017 | REQ-RQR-017 | unit | 1 | an empty or repeated id is an error naming the id and the lines | as in the scenario | exact (stage 1) |
 | TC-RQR-018 | REQ-RQR-018 | unit | 1 | a requirement without constraint gives a warning, exit code 0 | as in the scenario | exact (stage 1) |
 | TC-RQR-019 | REQ-RQR-019 | unit | 1 | a second constraint member is an error at its line | as in the scenario | exact (stage 1) |
-| TC-RQR-020 | REQ-RQR-020 | unit | 1 | a requirement without constraint has a parameter named after the part and _unconstrained | as in the scenario | exact (stage 1) |
+| TC-RQR-020 | REQ-RQR-020 | unit | 1 | a requirement without constraint has a parameter named after the part as written and _unconstrained | as in the scenario | exact (stage 1) |
 | TC-RQR-021 | REQ-RQR-021 | unit | 1 | arithmetic negation of a bool literal is unsupported; not True is fine | as in the scenario | exact (stage 1) |
 | TC-RQR-022 | REQ-RQR-022 | unit | 1 | a requirement class in a function or in a class is an error naming it | as in the scenario | exact (stage 1) |
 | TC-RQR-023 | REQ-RQR-023 | unit | 1 | a subject not written as subject = Part is an error that shows the form | as in the scenario | exact (stage 1) |
@@ -154,7 +155,7 @@
 | TC-RQW-008 | REQ-RQW-008 | unit | 1 | numbers as written, bool as true/false, str in double quotes | as in the scenario | exact (stage 1) |
 | TC-RQW-009 | REQ-RQW-009 | unit | 1 | the implication of b by a is `a implies b` | as in the scenario | exact (stage 1) |
 | TC-RQW-010 | REQ-RQW-010 | unit | 1 | parentheses by binding strength; not and negation parenthesize operations | as in the scenario | exact (stage 1) |
-| TC-RQW-011 | REQ-RQW-011 | unit | 1 | `t.maxSafe`, `t.sensor.limitX` | as in the scenario | exact (stage 1) |
+| TC-RQW-011 | REQ-RQW-011 | unit | 1 | `t.max_safe`, `t.sensor.limit_x` | as in the scenario | exact (stage 1) |
 | TC-RQW-012 | REQ-RQW-012 | unit | 1 | one line of prose becomes `doc /* text */` | as in the scenario | exact (stage 1) |
 | TC-RQW-013 | REQ-RQW-013 | unit | 1 | one warning per requirement with prose; none without | as in the scenario | exact (stage 1) |
 | TC-RQW-014 | REQ-RQW-014 | unit | 1 | prose of several lines is a block comment with one line per prose line | as in the scenario | exact (stage 1) |
@@ -239,7 +240,7 @@
 | TC-SWR-037 | REQ-SWR-033 | unit | 1 | the scenario of transitions with conditions | transition lines with the condition from the trigger and the guard joined with `and` | exact (stage 1) |
 | TC-SWR-038 | REQ-SWR-034 | unit | 1 | the scenario of order of state definitions | state definitions at the place of their lines | exact (stage 1) |
 | TC-SWR-039 | REQ-SWR-035 | unit | 1 | the scenario of names in state machines | one error per collision and one warning for a reserved name | exact (stage 1) |
-| TC-SWR-040 | REQ-SWR-036 | unit | 1 | a machine on the part `gadget` (lower camel case), and one on the part `do` | one error naming the machine and the subject; no text is presented as valid | exact (stage 1) |
+| TC-SWR-040 | REQ-SWR-036 | unit | 1 | a machine on the part `gadget`, on the part `Gadget` and on the part `do` | no error; `ref _gadget : gadget;`, `ref _Gadget : Gadget;` and `ref _do : 'do';` | exact (stage 1) |
 | TC-WRT-006 | REQ-WRT-006 | component | 1 | the structure model of the lamp example (stand-in) | the text equals the golden text of TC-TRN-004 | exact (stage 1) |
 | TC-TRN-004 | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 | component | 1 | translate `examples/lamp_structure.pyoil` | exit 0 and the text of the scenario | exact (stage 1) |
 | TC-LIB-018 | REQ-LIB-018 | unit | 1 | a class derived from Action with a nested class derived from Action | both are valid classes; `Action` is importable from `snakeoil` | exact (stage 1) |
@@ -420,7 +421,7 @@
 | TC-SWR-068 | REQ-SWR-062 | unit | 1 | a model with elements of all four kinds in mixed source order, and a model with the usages Sys1 and sys1 | the order requirement definitions, derivation definitions, usages, contexts; one error naming sys1 for the collision | exact (stage 1) |
 | TC-SWR-069 | REQ-SWR-063 | component | 1 | the model of TC-SRD-131, once marked usage and once not | the two texts differ only in `part context {` for `part def Context {` | exact (stage 1) |
 | TC-SWR-070 | REQ-SWR-063 | component | 1 | the model of TC-SRD-132 | the satisfy line, the nested part and the `ref :>>` line in this order | exact (stage 1) |
-| TC-SWR-071 | REQ-SWR-064 | component | 1 | a context with the members `max_safe` and `maxSafe` | one error naming both | exact (stage 1) |
+| TC-SWR-071 | REQ-SWR-064 | component | 1 | a context with the members `max_safe` and `maxSafe` | no error, both written | exact (stage 1) |
 | TC-SWR-072 | REQ-SWR-065 | component | 1 | a model that mixes comments, parts, an alias, a requirement, an attribute definition, a state machine and a signature port | the elements in the order of the file, the port definition before its part | exact (stage 1) |
 | TC-SWR-073 | REQ-SWR-065 | component | 1 | a machine with a state, a transition, a state and a transition | the reference and the entry first, then the four in file order | exact (stage 1) |
 | TC-SWR-074 | REQ-SWR-066 | component | 1 | a context member named like the start of a one-step and of a two-step `by` path | one error naming the member | exact (stage 1) |
@@ -428,7 +429,7 @@
 | TC-SWR-076 | REQ-SWR-066 | component | 1 | a `ref` used by a path and a member named like an element not used there | no problem | exact (stage 1) |
 | TC-SWR-077 | REQ-SWR-064 | component | 1 | a member `start` in a part class and in a context | one warning each | exact (stage 1) |
 | TC-SWR-078 | REQ-SWR-063 | component | 1 | a context with a `@port` method | the port definition once, before the context | exact (stage 1) |
-| TC-SWR-079 | REQ-SWR-064 | component | 1 | `max_safe` and `maxSafe` in a nested part of a context | one error naming both | exact (stage 1) |
+| TC-SWR-079 | REQ-SWR-064 | component | 1 | `max_safe` and `maxSafe` in a nested part of a context | no error | exact (stage 1) |
 | TC-SWR-080 | REQ-SRD-101 | component | 1 | a context member with `subsets` of a sibling and of an unknown name | the clause written; an error for the unknown name | exact (stage 1) |
 | TC-SWR-081 | REQ-SWR-066 | component | 1 | a satisfy member named like its path or a requirement, a derivation member named like its definition | one error each | exact (stage 1) |
 | TC-SWR-082 | REQ-SWR-066 | component | 1 | members named Real, ISQ, like a generated port definition, and an inherited member named like a type | one error each | exact (stage 1) |
@@ -447,7 +448,7 @@
 | TC-SYN-002 | REQ-SYN-002 | component | 1 | Model code is not executed: a model with `os.system("touch ran")` and `open("ran2", "w")` at module level, run in an empty folder | exit code 0; neither `ran` nor `ran2` exists | exact (stage 1) |
 | TC-SYN-003 | REQ-SYN-003 | component | 1 | Features without a type annotation are reported: three models: a part member `on = 1`; a port function parameter `setpoint` without annotation; a constraint parameter `l` without annotation | exit code 1 and an error at the line of the feature naming `on`, `setpoint` and `l` | exact (stage 1) |
 | TC-SYN-006 | REQ-SYN-006 | component | 1 | A state machine is a class with nested states: a part Lamp and `class LampFlow(StateMachine)` with `subject = Lamp` and the nested states Off (initial) and On | the text has `state def LampFlow` with `state off;` and `state on;` and `entry; then off;` | exact (stage 1) |
-| TC-SYN-007 | REQ-SYN-007 | component | 1 | A declarative port is read: lamp.pyoil | the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;` | exact (stage 1) |
+| TC-SYN-007 | REQ-SYN-007 | component | 1 | A declarative port is read: lamp.pyoil | the text has a port usage `power_on` whose definition holds `in power_on : Boolean;` | exact (stage 1) |
 | TC-SYN-009 | REQ-SYN-009 | component | 1 | Unit types of the four base types: classes derived from int, float, bool and str with the body `pass`, and a part attribute typed by the int one | `attribute def` Count :> Integer, Ratio :> Real, Flag :> Boolean, Tag :> String; the attribute is typed Count | exact (stage 1) |
 | TC-SYN-010 | REQ-SYN-010 | component | 1 | A signature port is read: lamp.pyoil | the definition of the port `status` holds `in setpoint : Celsius;` and `out result : Celsius;` | exact (stage 1) |
 | TC-STR-001 | REQ-STR-001 | component | 1 | One package named after the module: lamp.pyoil | the text has exactly one `package`, `package Lamp {`, and its closing brace is the last line | exact (stage 1) |
@@ -456,8 +457,8 @@
 | TC-STR-004 | REQ-STR-004 | component | 1 | Part classes are part definitions: lamp.pyoil | `part def Sensor` and `part def Heater`, and no other part definition | exact (stage 1) |
 | TC-STR-005 | REQ-STR-005 | component | 1 | A member typed by a part is a part usage: lamp.pyoil | `part sensor : Sensor;` inside Heater | exact (stage 1) |
 | TC-STR-006 | REQ-STR-006 | component | 1 | Scalar and unit members are attributes: lamp.pyoil | `attribute maxValue : Celsius;` inside Sensor and `attribute count : Integer;` inside Heater | exact (stage 1) |
-| TC-STR-007 | REQ-STR-007 | component | 1 | Member names in lower camel case, type names unchanged: lamp.pyoil | `max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names | exact (stage 1) |
-| TC-STR-008 | REQ-STR-008 | component | 1 | A declarative port: lamp.pyoil | `port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater | exact (stage 1) |
+| TC-STR-007 | REQ-STR-007 | component | 1 | Member and type names are written as they are: lamp.pyoil | `max_value` stays `max_value` and `power_on` stays `power_on`; Celsius, Sensor and Heater keep their names | exact (stage 1) |
+| TC-STR-008 | REQ-STR-008 | component | 1 | A declarative port: lamp.pyoil | `port def Heater_power_on_Port` with exactly `in power_on : Boolean;`; `port power_on : Heater_power_on_Port;` inside Heater | exact (stage 1) |
 | TC-STR-009 | REQ-STR-009 | component | 1 | A signature port: lamp.pyoil | `port def HeaterStatusPort` with `in setpoint : Celsius;` then `out result : Celsius;`; `port status : HeaterStatusPort;` inside Heater | exact (stage 1) |
 | TC-STR-010 | REQ-STR-010 | component | 1 | Unit types are attribute definitions: lamp.pyoil | `attribute def Celsius :> Real;` | exact (stage 1) |
 | TC-DGN-001 | REQ-DGN-001 | component | 1 | A problem names file, line and element: `undef.pyoil` with `level: Brightness` at line 5 | exit code 1 and a message with `undef.pyoil`, line 5 and `Brightness` | exact (stage 1) |
@@ -924,17 +925,17 @@ none in slice 1 (no performance bound; HR decision).
 - When: It is written.
 - Then: The lines are `attribute width : Integer = 20;`, `attribute gain : Real = -1.5;`, `attribute ok : Boolean = true;` and `attribute name : String = "a\"b";`.
 
-### TC-SWR-007 – MaxSafe
+### TC-SWR-007 – Member names as written
 - Verifies: REQ-SWR-007
-- Given: A part with the member max_safe and one with already camel-cased name Speed.
+- Given: A part with the member max_safe and one with the name Speed.
 - When: It is written.
-- Then: `max_safe` is written `maxSafe`; type names are unchanged.
+- Then: `max_safe` is written `max_safe` and `Speed` is written `Speed`; type names are unchanged.
 
 ### TC-SWR-008 – Port def and usage
 - Verifies: REQ-SWR-008
 - Given: A part Heater with the declarative port power_on, In, bool.
 - When: It is written.
-- Then: The text has `port def HeaterPowerOnPort {` with `in powerOn : Boolean;` and the usage `port powerOn : HeaterPowerOnPort;`; the port definition comes before `part def Heater`.
+- Then: The text has `port def Heater_power_on_Port {` with `in power_on : Boolean;` and the usage `port power_on : Heater_power_on_Port;`; the port definition comes before `part def Heater`.
 
 ### TC-SWR-009 – In and out features
 - Verifies: REQ-SWR-009
@@ -1039,17 +1040,17 @@ none in slice 1 (no performance bound; HR decision).
 - When: Each model is written.
 - Then: `größe` and `Größe` are in single quotes; `plainX` is not; the packages are `'1model'`, `'My-model'` and `'It\'s'`.
 
-### TC-SWR-014 – Camel case rule
+### TC-SWR-014 – Names are not converted
 - Verifies: REQ-SWR-014
 - Given: Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.
 - When: They are written.
-- Then: The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd, plain, r1_1, a1__2, v1_2_3, x1Y and a1.
+- Then: The SysML names are max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.
 
-### TC-SWR-015 – One error each naming both
+### TC-SWR-015 – One error each naming the name
 - Verifies: REQ-SWR-015
-- Given: (1) members max_safe and maxSafe in one part; (2) ports p_q and pQ in one part; (3) a signature port with a parameter result and an output; (4) a part HPowerPort and a part H with a port power.
+- Given: (1) the member max_safe twice in one part; (2) the port p_q twice in one part; (3) a signature port with a parameter result and an output; (4) a part H_power_Port and a part H with a port power.
 - When: Each model is written.
-- Then: Each gives exactly one error, naming both names (for (3) the name result, for (4) the name HPowerPort).
+- Then: Each gives exactly one error, naming the name (for (3) the name result, for (4) the name H_power_Port).
 
 ### TC-SRD-013 – Only the infinite one reported
 - Verifies: REQ-SRD-013
@@ -1237,7 +1238,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-RQR-020
 - Given: a requirement on subject T without constraint
 - When: it is read
-- Then: its parameter is `t_unconstrained`; for a part named Thermostat it would be `thermostat_unconstrained`
+- Then: its parameter is `T_unconstrained`; for a part named Thermostat it would be `Thermostat_unconstrained`
 
 ### TC-RQR-021 – Arithmetic negation of a bool literal is unsupported
 - Verifies: REQ-RQR-021
@@ -1402,11 +1403,11 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is written
 - Then: the text has parentheses exactly where the rule asks for them
 
-### TC-RQW-011 – `t.maxSafe`, `t.sensor.limitX`
+### TC-RQW-011 – `t.max_safe`, `t.sensor.limit_x`
 - Verifies: REQ-RQW-011
 - Given: paths with underscores
 - When: they are written
-- Then: the members are in lower camel case, separated by dots
+- Then: the members are as written, separated by dots
 
 ### TC-RQW-012 – One line of prose becomes `doc /* text */`
 - Verifies: REQ-RQW-012
@@ -1968,11 +1969,11 @@ none in slice 1 (no performance bound; HR decision).
 - When: it is written
 - Then: one error naming `my_state` and `myState`, one naming the machine and the part SnakeGame, and one warning for `start` (reserved name) at line 9; no text is presented as valid
 
-### TC-SWR-040 – A subject named like its reference is an error
+### TC-SWR-040 – The subject reference has a leading underscore
 - Verifies: REQ-SWR-036
-- Given: the part `gadget` and the machine M at line 3 with subject gadget, and the same with the part `do`
+- Given: the part `gadget`, the part `Gadget` and the part `do`, each with a machine on it
 - When: it is written
-- Then: one error naming M at line 3 and the subject; no text is presented as valid
+- Then: no error; the references are `ref _gadget : gadget;`, `ref _Gadget : Gadget;` and `ref _do : 'do';`
 
 ### TC-WRT-006 – The lamp example is written as the golden text
 - Verifies: REQ-WRT-006
@@ -3110,6 +3111,15 @@ package Snake {
 - Given: the real engine and the image of the development environment
 - When: a command is started the way the runner starts its commands
 - Then: no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can
+
+### TC-CHK-017 – Names of a translation in the style of the originals
+- Verifies: REQ-CHK-017
+- Given: texts with names such as `max_safe`, `a__b`, `r1_1`, `a_1`
+- When: the names are converted by `tools/model_names.py`
+- Then: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `r1_1` stays, `a_1` gives `a1`
+- And: a package `my_model` gives `MyModel`; a usage `part Lamp` and its references give `lamp`, a type `: Lamp` and `part def Lamp` stay; `_SnakeGame` gives `snakeGame`
+- And: `Heater_Coil_power_on_Port` gives `HeaterCoilPowerOnPort`
+- And: the translations of the OMG ports equal their originals after the conversion (TC-REF-010, TC-REF-011, TC-REF-014, TC-REF-023, stage 3)
 ### TC-REP-006 – The bill of materials matches its sources
 - Verifies: REQ-REP-006
 - Given: `sbom.cdx.json`, `tools/make_sbom.py`, the lock file, `tools/pins.toml` and the Containerfile

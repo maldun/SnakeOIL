@@ -1,4 +1,4 @@
-package CorpusComments {
+package corpus_comments {
     doc /* Comments: an original example model of SnakeOIL (the forms of OMG training lesson 01, Comment Example). */
     private import ScalarValues::*;
 

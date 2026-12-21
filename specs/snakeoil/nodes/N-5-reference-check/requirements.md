@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
 | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
-| 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
+| 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012, REQ-CHK-017 |
 | 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013, REQ-CHK-015 |
 | 5 | Interface contracts | What the node hands to others | IF-005 |
 
@@ -228,6 +228,19 @@
 - Status: Approved
 - History: A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
+### REQ-CHK-017 – Names of a translation in the style of the originals
+- Level: high   Subject: ReferenceCheck
+- Group: Check the corpus
+- Text: When the ReferenceCheck compares the translation of a port with its OMG original, it shall first convert the names of the translation into the style of the original: an underscore between two letters or digits, unless both are digits, is removed and the next character capitalized; the package name starts with a capital; a usage that is declared with a capital first letter gets a lower-case first letter, in its declaration and in its references, but not where a name stands for a type; one leading underscore is removed.
+- Rationale: A-57, A-58: the translator writes names as they are (`max_safe`, `part Lamp`), the OMG originals use camel case and small first letters (`maxSafe`, `part lamp`). The conversion is the rule of the withdrawn camel case conversion, now in `tools/model_names.py`, and the only place that knows the style of the originals. Example: `flashlight.pyoil` still equals the OMG `Flashlight.sysml` after the conversion.
+- Parent: REQ-REF-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CHK-017
+- Status: Draft
+- History: A-57 and A-58 proposed 2026-12-21
+
 ## Assumptions
 
 ### ASM-003 – Pilot release available
@@ -253,6 +266,7 @@
 | REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
 | REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
 | REQ-CHK-015 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-015, TC-CHK-016 | Draft |
+| REQ-CHK-017 | high | REQ-REF-013 | ReferenceCheck | – | – | TC-CHK-017 | Draft |
 
 ### IF-005 – Check report interface
 - Level: high   Subject: ReferenceCheck

@@ -1,4 +1,4 @@
-package CorpusSubsetting {
+package corpus_subsetting {
     doc /*
      * Subsetting: an original example model of SnakeOIL (the forms of OMG training lesson 04).
      *

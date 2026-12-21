@@ -285,10 +285,9 @@ class DerivationReader:
         """One `name=Part()` of a usage call, or the text of what is wrong with it."""
         if keyword.arg is None or not isinstance(keyword.value, ast.Call):
             return "a nested usage is written `name=Part()`"
-        lowered = keyword.arg[:1].lower() + keyword.arg[1:]
-        if lowered in seen:
-            return f"the nested usage name '{lowered}' is used twice"
-        seen.add(lowered)
+        if keyword.arg in seen:
+            return f"the nested usage name '{keyword.arg}' is used twice"
+        seen.add(keyword.arg)
         return self.nested(keyword.arg, keyword.value)
 
     def wrong_type(self, type_name: str | None, call: ast.Call) -> str | None:

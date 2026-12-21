@@ -1,4 +1,4 @@
-package CorpusDocumentation {
+package corpus_documentation {
     doc /* Documentation: an original example model of SnakeOIL (the forms of OMG training lesson 01, Documentation Example). */
     private import ScalarValues::*;
 

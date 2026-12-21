@@ -88,10 +88,10 @@ def test_an_interface_and_a_part_type_hide_what_a_perform_hides() -> None:
         ("type_port", "start", False),
         ("type_attribute", "self", True),
         ("type_attribute", "start", False),
-        ("type_action", "actors", True),
+        ("type_action", "actors", False),  # one file at a time: accepted (A-57)
         ("subject_name", "result", True),
         ("subject_name", "start", False),
-        ("subject_type", "parts", True),
+        ("subject_type", "parts", False),  # one file at a time: accepted (A-57)
         ("subject_type", "start", False),
     ],
 )

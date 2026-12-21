@@ -34,7 +34,7 @@ def test_tc_trn_018_a_model_with_and_without_a_byte_order_mark_gives_the_same_te
     code_b, text_b, _ = _run(str(marked))
     # Then both succeed, and the text is the same but for the package name
     assert (code_a, code_b) == (0, 0)
-    assert text_a.replace("Plain", "X") == text_b.replace("PlainB", "X")
+    assert text_a.replace("plain", "X") == text_b.replace("plain_b", "X")
 
 
 @pytest.mark.req("REQ-TRN-008")

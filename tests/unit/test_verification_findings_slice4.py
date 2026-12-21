@@ -65,7 +65,9 @@ def test_f2_colliding_features_of_a_port_definition_are_an_error() -> None:
     Example: `my_x` at line 5 and `myX` at line 6 of the model.
     """
     # Given a port definition with two features that become myX
-    body = "class Pp(PortDef):\n    my_x: Port[Out, float]\n    myX: Port[Out, float]\n"
+    body = (
+        "class Pp(PortDef):\n    my_x: Port[Out, float]\n    my_x: Port[Out, float]\n"
+    )
 
     # When it is translated
     _, problems = translate(body)
@@ -73,7 +75,7 @@ def test_f2_colliding_features_of_a_port_definition_are_an_error() -> None:
     # Then one error names both features
     (problem,) = problems
     assert (problem.kind, problem.line) == ("error", 6)
-    assert "Pp.my_x" in problem.message and "myX" in problem.message
+    assert "Pp.my_x" in problem.message and "my_x" in problem.message
 
 
 @pytest.mark.req("REQ-SWR-012")

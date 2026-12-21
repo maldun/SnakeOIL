@@ -298,16 +298,16 @@ def test_tc_rqw_010_parentheses_only_where_the_meaning_needs_them(
 
 
 @pytest.mark.req("REQ-RQW-011")
-def test_tc_rqw_011_paths_are_the_parameter_and_camel_case_members() -> None:
-    """TC-RQW-011: `t.maxSafe`, `t.sensor.limitX`.
+def test_tc_rqw_011_paths_are_the_parameter_and_the_members_as_written() -> None:
+    """TC-RQW-011: `t.max_safe`, `t.sensor.limit_x` (A-57: no camel case).
 
-    Example: max_safe becomes maxSafe.
+    Example: `max_safe` stays `max_safe`.
     """
     # Given paths with underscores
     # When they are written
-    # Then the members are in lower camel case, separated by dots
-    assert expression(P(["max_safe"])) == "t.maxSafe"
-    assert expression(P(["sensor", "limit_x"])) == "t.sensor.limitX"
+    # Then the members are as written, separated by dots
+    assert expression(P(["max_safe"])) == "t.max_safe"
+    assert expression(P(["sensor", "limit_x"])) == "t.sensor.limit_x"
 
 
 @pytest.mark.req("REQ-RQW-012")

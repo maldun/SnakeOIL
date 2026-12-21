@@ -28,8 +28,9 @@ def test_tc_swr_023_port_definitions_of_nested_ports_and_usage_names() -> None:
     # Then definition, use and usage names are as in the scenario
     assert diagnostics.problems == []
     assert (
-        "    port def HeaterCoilPowerOnPort {\n        in powerOn : Boolean;\n" in text
+        "    port def Heater_Coil_power_on_Port {\n        in power_on : Boolean;\n"
+        in text
     )
-    assert "            port powerOn : HeaterCoilPowerOnPort;\n" in text
-    assert "        part coil {\n" in text
-    assert "        part spot {\n" in text
+    assert "            port power_on : Heater_Coil_power_on_Port;\n" in text
+    assert "        part Coil {\n" in text
+    assert "        part Spot {\n" in text

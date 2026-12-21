@@ -1,4 +1,4 @@
-package CorpusRedefinition {
+package corpus_redefinition {
     doc /*
      * Redefinition: an original example model of SnakeOIL (the forms of OMG training lesson 05).
      *
@@ -18,12 +18,12 @@ package CorpusRedefinition {
 
     part def SmallEngine :> Engine {
         doc /* An engine with four cylinders. */
-        part smallCyl : Cylinder[4] redefines cyl;
+        part small_cyl : Cylinder[4] redefines cyl;
     }
 
     part def BigEngine :> Engine {
         doc /* An engine with six cylinders. */
-        part bigCyl : Cylinder[6] redefines cyl;
+        part big_cyl : Cylinder[6] redefines cyl;
     }
 
     part def Vehicle {
@@ -33,11 +33,11 @@ package CorpusRedefinition {
 
     part def SmallVehicle :> Vehicle {
         doc /* A vehicle with a small engine. */
-        part smallEng : SmallEngine redefines eng;
+        part small_eng : SmallEngine redefines eng;
     }
 
     part def BigVehicle :> Vehicle {
         doc /* A vehicle with a big engine. */
-        part bigEng : BigEngine redefines eng;
+        part big_eng : BigEngine redefines eng;
     }
 }

@@ -37,12 +37,11 @@ from snakeoil.model import (
     UnitType,
     UsageContext,
 )
-from snakeoil.support.names import literal, lower_camel, quote, upper_camel
+from snakeoil.support.names import literal, quote, written
 from snakeoil.support.writer_constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.actions import (
     action_block,
     action_usage_line,
-    action_usage_name,
     interface_perform_line,
     perform_lines,
     subject_name,
@@ -56,7 +55,6 @@ from snakeoil.writer.derivations import (
     requirement_block,
     usage_lines,
 )
-from snakeoil.writer.derivations import usage_name as derived_name
 from snakeoil.writer.hiding import Spelling, report_hidden
 from snakeoil.writer.packages import (
     alias_block,
@@ -75,7 +73,7 @@ def sysml_type(name: str) -> str:
 
 def port_definition_name(owner: str, port: PortDecl | SignaturePort) -> str:
     """`owner` is the part name, plus the names of the nested parts around the port."""
-    return f"{owner}{upper_camel(port.name)}Port"
+    return f"{owner}_{port.name}_Port"
 
 
 def generated_ports(
@@ -87,7 +85,7 @@ def generated_ports(
         if isinstance(member, PortDecl | SignaturePort):
             found.append((owner, member))
         elif isinstance(member, NestedPart):
-            found += generated_ports(owner + member.name, member.members)
+            found += generated_ports(f"{owner}_{member.name}", member.members)
     return found
 
 
@@ -101,13 +99,11 @@ def unit_type(unit: UnitType) -> list[str]:
 def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
     lines = [f"{INDENT}port def {quote(port_definition_name(owner, port))} {{"]
     if isinstance(port, PortDecl):
-        feature = f"{port.direction} {quote(lower_camel(port.name))} : {sysml_type(port.type)};"
+        feature = f"{port.direction} {quote(port.name)} : {sysml_type(port.type)};"
         lines.append(f"{INDENT * 2}{feature}")
     else:
         for argument, argument_type in port.inputs:
-            feature = (
-                f"in {quote(lower_camel(argument))} : {sysml_type(argument_type)};"
-            )
+            feature = f"in {quote(argument)} : {sysml_type(argument_type)};"
             lines.append(f"{INDENT * 2}{feature}")
         if port.output is not None:
             lines.append(f"{INDENT * 2}out result : {sysml_type(port.output)};")
@@ -115,20 +111,10 @@ def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
     return lines
 
 
-def usage_name(name: str) -> str:
-    """A nested part class name as a usage name: `ReflectingSource` gives `reflectingSource`."""
-    result = lower_camel(name)
-    return result[:1].lower() + result[1:]
-
-
 def member_name(member: Member) -> str:
     if isinstance(member, Perform):
         return ""  # a perform has no name
-    return (
-        usage_name(member.name)
-        if isinstance(member, NestedPart)
-        else lower_camel(member.name)
-    )
+    return member.name
 
 
 def attribute_definition(definition: AttributeType) -> list[str]:
@@ -146,7 +132,9 @@ def declared_port_definition(definition: PortDefinition) -> list[str]:
     head = f"{INDENT}{visibility_prefix(definition.visibility)}port def {quote(definition.name)}"
     lines = [f"{head} {{", *doc_block(definition.doc, INDENT * 2)]
     for feature in definition.features:
-        text = f"{feature.direction} {quote(lower_camel(feature.name))} : {sysml_type(feature.type)};"
+        text = (
+            f"{feature.direction} {quote(feature.name)} : {sysml_type(feature.type)};"
+        )
         lines.append(f"{INDENT * 2}{text}")
     lines.append(f"{INDENT}}}")
     return lines
@@ -156,8 +144,8 @@ def _nested_part_lines(
     owner: str, member: NestedPart, pad: str, depth: int
 ) -> list[str]:
     """A nested part usage and its members, one step deeper."""
-    name = quote(usage_name(member.name))
-    inside = owner + member.name
+    name = quote(member.name)
+    inside = f"{owner}_{member.name}"
     inner = [
         *doc_block(member.doc, pad + INDENT),
         *(line for m in member.members for line in member_lines(inside, m, depth + 1)),
@@ -168,8 +156,8 @@ def _nested_part_lines(
 def _interface_lines(member: Interface, pad: str, name: str) -> list[str]:
     """An interface that connects two ports, with its `perform` when it has one."""
     (a_part, a_port), (b_part, b_port) = member.ends
-    a_end = f"{quote(usage_name(a_part))}.{quote(lower_camel(a_port))}"
-    b_end = f"{quote(usage_name(b_part))}.{quote(lower_camel(b_port))}"
+    a_end = f"{quote(a_part)}.{quote(a_port)}"
+    b_end = f"{quote(b_part)}.{quote(b_port)}"
     line = f"{pad}interface {name} connect {a_end} to {b_end}"
     if member.perform is None:
         return [f"{line};"]
@@ -185,7 +173,7 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     if isinstance(member, Perform):
         return perform_lines(member, INDENT * depth)
     pad = INDENT * depth
-    name = quote(lower_camel(member.name))
+    name = quote(member.name)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
     if isinstance(member, Interface):
@@ -223,9 +211,9 @@ def part_usage(name: str, usage: PartUsage) -> str:
     keyword = "ref part" if usage.reference else "part"
     text = f"{keyword} {name} : {sysml_type(usage.type)}{multiplicity(usage)}"
     if usage.subsets is not None:
-        text += f" subsets {quote(lower_camel(usage.subsets))}"
+        text += f" subsets {quote(usage.subsets)}"
     if usage.redefines is not None:
-        text += f" redefines {quote(lower_camel(usage.redefines))}"
+        text += f" redefines {quote(usage.redefines)}"
     return text
 
 
@@ -280,10 +268,7 @@ class _Collisions:
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
             + [(p.name, p.name, p.line) for p in self.model.parts]
             + [(d.name, d.name, d.line) for d in self.model.action_defs]
-            + [
-                (action_usage_name(u.name), u.name, u.line)
-                for u in self.model.action_usages
-            ]
+            + [(u.name, u.name, u.line) for u in self.model.action_usages]
             + [(m.name, m.name, m.line) for m in self.model.state_machines]
             + [(a.name, a.name, a.line) for a in self.model.aliases]
             + self.derivation_names()
@@ -293,7 +278,7 @@ class _Collisions:
         for definition in self.model.port_defs:
             self.within(
                 [
-                    (lower_camel(f.name), f"{definition.name}.{f.name}", f.line)
+                    (f.name, f"{definition.name}.{f.name}", f.line)
                     for f in definition.features
                 ],
                 f"port definition '{definition.name}'",
@@ -301,7 +286,7 @@ class _Collisions:
         for attribute_type in self.model.attribute_types:
             self.within(
                 [
-                    (lower_camel(m.name), f"{attribute_type.name}.{m.name}", m.line)
+                    (m.name, f"{attribute_type.name}.{m.name}", m.line)
                     for m in attribute_type.members
                 ],
                 f"attribute definition '{attribute_type.name}'",
@@ -324,14 +309,13 @@ class _Collisions:
         return (
             [(r.name, r.name, r.line) for r in m.requirement_defs]
             + [(d.name, d.name, d.line) for d in m.derivation_defs]
-            + [(usage_name(u.name), u.name, u.line) for u in m.usages]
-            + [(usage_name(c.name), c.name, c.line) for c in m.contexts]
+            + [(u.name, u.name, u.line) for u in m.usages]
+            + [(c.name, c.name, c.line) for c in m.contexts]
         )
 
     def machines(self) -> None:
         """Check the members of each state machine (REQ-SWR-035)."""
         for machine in self.model.state_machines:
-            self.same_name_as_subject(machine)
             self.within(
                 [
                     (
@@ -340,39 +324,20 @@ class _Collisions:
                         machine.line,
                     )
                 ]
+                + [(s.name, f"{machine.name}.{s.name}", s.line) for s in machine.states]
                 + [
-                    (action_usage_name(s.name), f"{machine.name}.{s.name}", s.line)
-                    for s in machine.states
-                ]
-                + [
-                    (lower_camel(t.name), f"{machine.name}.{t.name}", t.line)
+                    (t.name, f"{machine.name}.{t.name}", t.line)
                     for t in machine.transitions
                 ],
                 f"state machine '{machine.name}'",
             )
-
-    def same_name_as_subject(self, machine: StateMachineDef) -> None:
-        """The reference to the subject must not be named like its type (F-1, A-17)."""
-        if subject_name(machine) == machine.subject:
-            message = (
-                f"state machine '{machine.name}': the reference to its subject "
-                f"'{machine.subject}' would have the same name as the part; "
-                "write the part class in upper camel case"
-            )
-            problem = Problem(
-                self.file, machine.line, 1, machine.name, "error", message
-            )
-            self.diagnostics.report(problem)
 
     def actions(self) -> None:
         """Check the members of each action and the action usages (REQ-SWR-029)."""
         for definition in self.model.action_defs:
             self.action_members(definition.name, definition.members)
         self.within(
-            [
-                (action_usage_name(u.name), u.name, u.line)
-                for u in self.model.action_usages
-            ],
+            [(u.name, u.name, u.line) for u in self.model.action_usages],
             "the action usages",
         )
 
@@ -408,7 +373,7 @@ class _Collisions:
                     f"nested part '{member.name}'",
                 )
             elif isinstance(member, SignaturePort):
-                features = [(lower_camel(n), n, member.line) for n, _ in member.inputs]
+                features = [(n, n, member.line) for n, _ in member.inputs]
                 if member.output is not None:
                     features.append(
                         ("result", f"{owner}.{member.name}.result", member.line)
@@ -441,8 +406,8 @@ class _Collisions:
 
 def _action_member_name(member: ActionMember) -> str:
     if isinstance(member, NestedAction):
-        return action_usage_name(member.name)
-    return lower_camel(member.name)
+        return member.name
+    return member.name
 
 
 def source_label(owner: str, member: Member) -> str:
@@ -501,9 +466,9 @@ def library_name(name: str) -> str | None:
 
 _SPELLING = Spelling(
     type_name=sysml_type,
-    member=lower_camel,
-    usage=derived_name,
-    action=action_usage_name,
+    member=written,
+    usage=written,
+    action=written,
     port_definition=port_definition_name,
     library=library_name,
 )
@@ -630,7 +595,7 @@ def write_structure(
     placed = placed_definitions(model, fragments, diagnostics, file)
     placed += placed_others(model, fragments, requirements, diagnostics, file)
     blocks = in_file_order(placed)
-    package = quote(upper_camel(model.module))
+    package = quote(model.module)
     lines = [f"package {package} {{", *doc_block(model.doc, INDENT)]
     lines.append(f"{INDENT}private import ScalarValues::*;")
     if needs_import(model):

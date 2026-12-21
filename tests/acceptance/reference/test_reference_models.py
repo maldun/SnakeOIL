@@ -15,8 +15,8 @@ from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-
 from model_compare import compare
+from model_names import to_original_style
 
 pytestmark = [
     pytest.mark.large,
@@ -51,6 +51,7 @@ def test_tc_ref_011_every_translation_equals_its_reference(tmp_path: Path) -> No
             stderr=io.StringIO(),
         )
         assert status == 0, name
+        translated.write_text(to_original_style(translated.read_text("utf-8")), "utf-8")
         pairs.append((REFERENCES / f"{name}.sysml", translated))
 
     # When each is compared with its reference

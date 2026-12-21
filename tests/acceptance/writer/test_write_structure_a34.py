@@ -91,8 +91,8 @@ def test_tc_swr_081_a_satisfy_or_derivation_member_may_not_hide(
             "ISQ",
         ),
         (
-            "class Room(Part):\n    RoomPPort: attribute[int]\n    p: Port[In, int]\n",
-            "RoomPPort",
+            "class Room(Part):\n    Room_p_Port: attribute[int]\n    p: Port[In, int]\n",
+            "Room_p_Port",
         ),
     ],
     ids=["scalar type", "inherited", "library", "generated port"],

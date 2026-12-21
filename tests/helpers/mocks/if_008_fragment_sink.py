@@ -24,9 +24,9 @@ def structure_block() -> list[str]:
     return [
         "    part def SnakeGame {",
         "        doc /* The game: knows the last key pressed and whether the snake has hit something. */",
-        "        attribute keyIn : String;",
-        "        attribute wallHit : Boolean;",
-        "        attribute selfHit : Boolean;",
+        "        attribute key_in : String;",
+        "        attribute wall_hit : Boolean;",
+        "        attribute self_hit : Boolean;",
         "    }",
     ]
 
@@ -36,16 +36,16 @@ def behavior_block() -> list[str]:
     return [
         "    state def GameFlow {",
         "        doc /* Idle until space is pressed, running until the snake hits a wall or itself. */",
-        "        ref snakeGame : SnakeGame;",
-        "        entry; then idle;",
-        "        state idle;",
-        "        state running {",
-        "            entry action resetScore; // ...",
-        "            exit action saveHighscore; // ...",
+        "        ref _SnakeGame : SnakeGame;",
+        "        entry; then Idle;",
+        "        state Idle;",
+        "        state Running {",
+        "            entry action reset_score; // ...",
+        "            exit action save_highscore; // ...",
         "        }",
-        "        state over;",
-        '        transition begin first idle if snakeGame.keyIn == "space" then running;',
-        "        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;",
+        "        state Over;",
+        '        transition begin first Idle if _SnakeGame.key_in == "space" then Running;',
+        "        transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;",
         "    }",
     ]
 

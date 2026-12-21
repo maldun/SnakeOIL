@@ -49,7 +49,7 @@ def test_tc_wrt_001_example_is_written_as_a_package_with_part_definitions() -> N
     text, _ = write(example_model())
 
     # Then the text starts with the package line and defines every part
-    assert text.startswith("package ThermostatStructure {")
+    assert text.startswith("package thermostat_structure {")
     for part in ("TemperatureSensor", "Heater", "Thermostat"):
         assert f"    part def {part} {{" in text
 
@@ -85,7 +85,7 @@ def test_tc_swr_001_package_is_named_after_the_module() -> None:
     text, _ = write(model)
 
     # Then the first line is the package line
-    assert text.splitlines()[0] == "package ThermostatStructure {"
+    assert text.splitlines()[0] == "package thermostat_structure {"
 
 
 @pytest.mark.req("REQ-SWR-002")
@@ -202,8 +202,8 @@ def test_tc_swr_007_member_names_are_lower_camel_case_type_names_unchanged() -> 
 
     # Then the member names are camel case and the type name is unchanged
     lines = text.splitlines()
-    assert "        attribute maxSafe : Integer;" in lines
-    assert "        part theSpeed : Speed;" in lines
+    assert "        attribute max_safe : Integer;" in lines
+    assert "        part the_speed : Speed;" in lines
 
 
 @pytest.mark.req("REQ-SWR-008")
@@ -220,11 +220,11 @@ def test_tc_swr_008_declarative_port_becomes_port_definition_and_usage() -> None
 
     # Then the port definition, its feature and the usage are written
     lines = text.splitlines()
-    assert "    port def HeaterPowerOnPort {" in lines
-    assert "        in powerOn : Boolean;" in lines
-    assert "        port powerOn : HeaterPowerOnPort;" in lines
+    assert "    port def Heater_power_on_Port {" in lines
+    assert "        in power_on : Boolean;" in lines
+    assert "        port power_on : Heater_power_on_Port;" in lines
     # And the port definition comes before the part definition
-    assert lines.index("    port def HeaterPowerOnPort {") < lines.index(
+    assert lines.index("    port def Heater_power_on_Port {") < lines.index(
         "    part def Heater {"
     )
 
@@ -243,14 +243,14 @@ def test_tc_swr_009_signature_port_has_in_features_and_one_out_feature() -> None
 
     # Then the port definition has the in feature and the out feature
     lines = text.splitlines()
-    start = lines.index("    port def HeaterStatusPort {")
+    start = lines.index("    port def Heater_status_Port {")
     assert lines[start + 1 : start + 4] == [
         "        in setpoint : Celsius;",
         "        out result : Celsius;",
         "    }",
     ]
     # And the part has the port usage
-    assert "        port status : HeaterStatusPort;" in lines
+    assert "        port status : Heater_status_Port;" in lines
 
 
 @pytest.mark.req("REQ-SWR-010")

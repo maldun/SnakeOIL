@@ -20,7 +20,7 @@ from snakeoil.model import (
 from snakeoil.writer import write_structure
 
 EXPECTED = """\
-package M {
+package m {
     private import ScalarValues::*;
 
     attribute def Celsius :> Real {
@@ -28,7 +28,7 @@ package M {
     }
 
     part def Room {
-        part lamp {
+        part Lamp {
             doc /* The lamp. */
         }
     }
@@ -38,19 +38,19 @@ package M {
          * Shines,
          *   then stops.
          */
-        action glow {
+        action Glow {
             doc /* Gives light. */
         }
     }
 
     state def Flow {
         doc /* The flow. */
-        ref room : Room;
-        entry; then off;
-        state off {
+        ref _Room : Room;
+        entry; then Off;
+        state Off {
             doc /* Dark. */
         }
-        state on;
+        state On;
     }
 }
 """

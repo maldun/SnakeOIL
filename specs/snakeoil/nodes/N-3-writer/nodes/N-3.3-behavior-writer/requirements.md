@@ -15,15 +15,15 @@
 ### REQ-SWR-030 – State definitions
 - Level: low   Subject: BehaviorWriter
 - Group: State machine elements
-- Text: The BehaviorWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref <subject> : <Part>;` named after the camel-cased class name of the subject.
-- Rationale: REQ-BEH-001, REQ-BEH-006 (A-16). Example: `state def GameFlow { ref snakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28.
+- Text: The BehaviorWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref _<Part> : <Part>;` named with a leading underscore and the class name of the subject.
+- Rationale: REQ-BEH-001, REQ-BEH-006 (A-16, A-58). Example: `state def GameFlow { ref _SnakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28; the pilot accepts the name with the underscore (A-58, dry run).
 - Parent: REQ-WRT-008
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-034
 - Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-031 – States and the entry transition
 - Level: low   Subject: BehaviorWriter
@@ -80,7 +80,7 @@
 ### REQ-SWR-035 – Names in state machines
 - Level: low   Subject: BehaviorWriter
 - Group: State machine layout and problems
-- Text: If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name after camel-casing, then the BehaviorWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012.
+- Text: If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name, then the BehaviorWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012.
 - Rationale: Applies REQ-SWR-012 to REQ-SWR-015 to state machines. Example: a transition named `start` clashes with an inherited name (round 03), `begin` does not.
 - Parent: REQ-SWR-015, REQ-WRT-008
 - Priority: Must
@@ -89,13 +89,13 @@
 - Frozen: G-MVP
 - Verified by: TC-SWR-039
 - Status: Approved
-- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)
+- History: slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
-### REQ-SWR-036 – Subject reference named like its part
+### REQ-SWR-036 – Subject reference
 - Level: low   Subject: BehaviorWriter
 - Group: State machine layout and problems
-- Text: If the reference to the subject of a machine would get the same name as the subject part, then the BehaviorWriter shall report an error naming the machine.
-- Rationale: The reference is the camel-cased class name of the subject; for a part written in lower camel case (`class gadget(Part)`) it equals the type name and the pilot rejects `ref gadget : gadget;` (verification finding F-1 of slice 6, A-17).
+- Text: The BehaviorWriter shall name the reference to the subject of a machine with a leading underscore and the class name of the subject.
+- Rationale: A-58. The pilot rejects a reference with the name of its type (`ref gadget : gadget;`, F-1 of slice 6, A-17); the underscore means that this never happens, so the error case of A-17 is gone. Example: `class gadget(Part)` gives `ref _gadget : gadget;`.
 - Parent: REQ-SWR-015, REQ-WRT-008
 - Priority: Must
 - Verification method: Test
@@ -103,4 +103,4 @@
 - Frozen: G-MVP
 - Verified by: TC-SWR-040
 - Status: Approved
-- History: slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05
+- History: slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)

@@ -58,7 +58,7 @@ def test_tc_swr_048_imports_follow_the_standard_import_in_source_order() -> None
 
     # Then the three import lines follow each other under the package line
     assert lines[:5] == [
-        "package M {",
+        "package m {",
         "    private import ScalarValues::*;",
         "    private import ISQ::TorqueValue;",
         "    private import ScalarValues::Integer;",

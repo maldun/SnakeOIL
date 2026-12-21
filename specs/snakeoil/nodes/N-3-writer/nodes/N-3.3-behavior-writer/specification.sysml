@@ -31,20 +31,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
         //| ## Requirements
         //|
         requirement def <'REQ-SWR-030'> ReqSwr030 {
-            doc /* The BehaviorWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref <subject> : <Part>;` named after the camel-cased class name of the subject. */
+            doc /* The BehaviorWriter shall write each state machine as a state definition with the name of the class, containing the reference `ref _<Part> : <Part>;` named with a leading underscore and the class name of the subject. */
             attribute '@Title' = "State definitions";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorWriter"; // joined
             attribute 'Group' = "State machine elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-006 (A-16). Example: `state def GameFlow { ref snakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28.";
+            attribute 'Rationale' = "REQ-BEH-001, REQ-BEH-006 (A-16, A-58). Example: `state def GameFlow { ref _SnakeGame : SnakeGame; ... }`. Pilot spike 2026-11-28; the pilot accepts the name with the underscore (A-58, dry run).";
             attribute 'Parent' = "REQ-WRT-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-034";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved)";
+            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-030:Parent:REQ-WRT-008' from 'REQ-SWR-030' to 'REQ-WRT-008';
         dependency 'REQ-SWR-030:Verified by:TC-SWR-034' from 'REQ-SWR-030' to 'TC-SWR-034';
@@ -121,7 +121,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
         dependency 'REQ-SWR-034:Parent:REQ-WRT-002' from 'REQ-SWR-034' to 'REQ-WRT-002';
         dependency 'REQ-SWR-034:Verified by:TC-SWR-038' from 'REQ-SWR-034' to 'TC-SWR-038';
         requirement def <'REQ-SWR-035'> ReqSwr035 {
-            doc /* If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name after camel-casing, then the BehaviorWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012. */
+            doc /* If two members of one state machine (states, transitions, the subject reference), or a state definition and another definition of the package, get the same name, then the BehaviorWriter shall report an error naming both, and a name that is a reserved word shall be written as in REQ-SWR-013 and give the warning of REQ-SWR-012. */
             attribute '@Title' = "Names in state machines";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorWriter"; // joined
@@ -135,19 +135,19 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SWR-039";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up)";
+            attribute 'History' = "slice 6 draft, 2026-11-28; Approved in batch in Emacs on 2026-11-28; A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-035:Parent:REQ-SWR-015' from 'REQ-SWR-035' to 'REQ-SWR-015';
         dependency 'REQ-SWR-035:Parent:REQ-WRT-008' from 'REQ-SWR-035' to 'REQ-WRT-008';
         dependency 'REQ-SWR-035:Verified by:TC-SWR-039' from 'REQ-SWR-035' to 'TC-SWR-039';
         requirement def <'REQ-SWR-036'> ReqSwr036 {
-            doc /* If the reference to the subject of a machine would get the same name as the subject part, then the BehaviorWriter shall report an error naming the machine. */
-            attribute '@Title' = "Subject reference named like its part";
+            doc /* The BehaviorWriter shall name the reference to the subject of a machine with a leading underscore and the class name of the subject. */
+            attribute '@Title' = "Subject reference";
             attribute 'Level' = "low";
             attribute 'Subject' = "BehaviorWriter"; // joined
             attribute 'Group' = "State machine layout and problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The reference is the camel-cased class name of the subject; for a part written in lower camel case (`class gadget(Part)`) it equals the type name and the pilot rejects `ref gadget : gadget;` (verification finding F-1 of slice 6, A-17).";
+            attribute 'Rationale' = "A-58. The pilot rejects a reference with the name of its type (`ref gadget : gadget;`, F-1 of slice 6, A-17); the underscore means that this never happens, so the error case of A-17 is gone. Example: `class gadget(Part)` gives `ref _gadget : gadget;`.";
             attribute 'Parent' = "REQ-SWR-015, REQ-WRT-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -155,7 +155,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_3_behavior_writer {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SWR-040";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05";
+            attribute 'History' = "slice 6 verification finding, 2026-11-28 (A-17); A-23 proposed 2026-12-05: moved from N-3.1, subject BehaviorWriter (was Approved); A-23 proposed 2026-12-05: parent REQ-WRT-008 added (one level up); Approved in batch in Emacs on 2026-12-05; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
             // blank-after: 0
         }
         dependency 'REQ-SWR-036:Parent:REQ-SWR-015' from 'REQ-SWR-036' to 'REQ-SWR-015';

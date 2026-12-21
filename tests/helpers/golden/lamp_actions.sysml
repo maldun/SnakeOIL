@@ -1,4 +1,4 @@
-package LampActions {
+package lamp_actions {
     doc /*
      * A person switches a lamp that lights a wall, with the actions behind it: an original example.
      *
@@ -29,48 +29,48 @@ package LampActions {
 
     action def Illuminate {
         doc /* Switch on, shine, and light the wall. */
-        action press {
+        action Press {
             out request : Request;
         }
-        action radiate {
+        action Radiate {
             in request;
             out glow : Glow;
         }
-        action receive {
+        action Receive {
             in glow : Glow;
         }
-        succession flow requestFlow from press.request to radiate.request;
-        succession flow glowFlow from radiate.glow to receive.glow;
+        succession flow request_flow from Press.request to Radiate.request;
+        succession flow glow_flow from Radiate.glow to Receive.glow;
     }
     action illuminate : Illuminate;
 
     part def Room {
         doc /* The person, the lamp and the wall. */
-        part person {
-            port requestPort : RequestPort;
-            perform illuminate.press {
-                out request = requestPort.request;
+        part Person {
+            port request_port : RequestPort;
+            perform illuminate.Press {
+                out request = request_port.request;
             }
         }
-        part lamp {
-            port requestPort : ~RequestPort;
-            port glowPort : GlowPort;
-            perform illuminate.radiate {
-                in request = requestPort.request;
-                out glow = glowPort.glow;
+        part Lamp {
+            port request_port : ~RequestPort;
+            port glow_port : GlowPort;
+            perform illuminate.Radiate {
+                in request = request_port.request;
+                out glow = glow_port.glow;
             }
         }
-        part wall {
-            port glowPort : ~GlowPort;
-            perform illuminate.receive {
-                in glow = glowPort.glow;
+        part Wall {
+            port glow_port : ~GlowPort;
+            perform illuminate.Receive {
+                in glow = glow_port.glow;
             }
         }
-        interface personToLamp connect person.requestPort to lamp.requestPort {
-            perform illuminate.requestFlow;
+        interface person_to_lamp connect Person.request_port to Lamp.request_port {
+            perform illuminate.request_flow;
         }
-        interface lampToWall connect lamp.glowPort to wall.glowPort {
-            perform illuminate.glowFlow;
+        interface lamp_to_wall connect Lamp.glow_port to Wall.glow_port {
+            perform illuminate.glow_flow;
         }
     }
 }

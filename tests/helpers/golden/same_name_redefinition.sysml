@@ -1,4 +1,4 @@
-package SameNameRedefinition {
+package same_name_redefinition {
     private import ScalarValues::*;
 
     part def Cylinder {

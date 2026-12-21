@@ -152,9 +152,6 @@ SYSML_KEYWORDS: Final[frozenset[str]] = frozenset(
 
 PLAIN_NAME: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
-# Underscores between two letters or digits; `_joined` decides what becomes of them.
-SEPARATOR: Final = re.compile(r"(?<=[^\W_])_+([^\W_])")
-
 MAX_INTEGER: Final = (
     2**31 - 1
 )  # the pilot reads an integer literal as 32 bit, without its sign

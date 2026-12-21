@@ -264,15 +264,15 @@
 ### REQ-RQR-020 – Name without constraint
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part, with a lower case first letter and the suffix _unconstrained.
-- Rationale: Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. Example: subject `Thermostat` gives `thermostat_unconstrained`.
+- Text: When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained.
+- Rationale: Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. A-58: the name of the part stays as written. Example: subject `Thermostat` gives `Thermostat_unconstrained`.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-020
 - Status: Approved
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-RQR-021 – Negated bool
 - Level: low   Subject: RequirementReader

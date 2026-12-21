@@ -12,7 +12,7 @@ from snakeoil.model import (
     RequirementDef,
     RequirementModel,
 )
-from snakeoil.support.names import lower_camel, quote
+from snakeoil.support.names import quote
 from snakeoil.support.rendering import prose_lines, render
 from snakeoil.support.writer_constants import CONSTRAINT_DEPTH, INDENT
 from snakeoil.writer.library_constants import PLACES
@@ -24,7 +24,7 @@ def requirement_block(requirement: RequirementDef) -> list[str]:
     lines = [f"{INDENT}requirement def <'{short}'> {quote(requirement.name)} {{"]
     if requirement.prose and requirement.prose.strip():
         lines.extend(prose_lines(requirement.prose, INDENT * 2))
-    subject = quote(lower_camel(requirement.parameter))
+    subject = quote(requirement.parameter)
     lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
     if requirement.constraint is not None:
         if requirement.always:
@@ -59,7 +59,7 @@ def report_captured(
 ) -> None:
     """The subject and its type may not be named like a feature a requirement inherits."""
     found = [
-        ("subject_name", lower_camel(requirement.parameter), requirement.parameter),
+        ("subject_name", requirement.parameter, requirement.parameter),
         ("subject_type", requirement.subject, requirement.subject),
     ]
     for place, name, written in found:

@@ -8,7 +8,7 @@
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -1000,6 +1000,17 @@
 - Kind: unit
 - Text: The five options (`--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp`) shall come from the documents of the engines, not from a run of the code under test; the fast check shall be shown to fail on a command without `--network none` and on a check that mounts the pilot folder read-write, and the large check shall show with the real engine that no connection can be made and that `/` cannot be written.
 - Rationale: A check that reads its options from the constant under test passes whatever the constant says; only the real engine shows that the options do what they promise.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft
+
+### TR-A57-001 – A-57 the conversion into the style of the originals has outside expectations and can fail
+- Applies to: TC-CHK-017
+- Requirement: REQ-CHK-017
+- Group: Known answers
+- Kind: unit
+- Text: The expected names shall come from the OMG originals (their camel case names) and from the rules of the withdrawn conversion of the writer, not from a run of `tools/model_names.py`; the check shall be shown to fail on a planted change: a conversion that lowers the first letter of a type, that removes the underscore between two digits, or that keeps the leading underscore of `_SnakeGame`.
+- Rationale: A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).
 - Credibility aspect: reference accuracy
 - Verified by: known answer
 - Status: Draft

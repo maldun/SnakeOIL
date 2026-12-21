@@ -23,15 +23,15 @@
 ### REQ-SWR-001 – Package name
 - Level: low   Subject: StructureWriter
 - Group: Package and types
-- Text: The StructureWriter shall name the package after the model module in upper camel case.
-- Rationale: Example: module `thermostat_structure` gives `package ThermostatStructure`.
+- Text: The StructureWriter shall name the package after the model module as it is written.
+- Rationale: Example: module `thermostat_structure` gives `package thermostat_structure`.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-001
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-002 – Scalar import
 - Level: low   Subject: StructureWriter
@@ -101,28 +101,28 @@
 ### REQ-SWR-007 – Member names
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write member names in lower camel case.
-- Rationale: REQ-STR-007. Example: `max_safe` gives `maxSafe`.
+- Text: The StructureWriter shall write member names as they are in the model.
+- Rationale: REQ-STR-007. Example: `max_safe` stays `max_safe`.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-007
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-008 – Declarative port definitions
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
 - Text: The StructureWriter shall write a declarative port as a port definition named after its owner and the port, with one directed feature, and a port usage typed by it.
-- Rationale: REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; the port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`; the same port in the nested part Coil of Heater gives `port def HeaterCoilPowerOnPort`. The same rule holds for signature ports (REQ-SWR-009).
+- Rationale: REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; owner, nested parts and port name are joined with underscores and end in `_Port` (A-57). Example: port power_on of Heater gives `port def Heater_power_on_Port { in power_on : Boolean; }` and `port power_on : Heater_power_on_Port;`; the same port in the nested part Coil of Heater gives `port def Heater_Coil_power_on_Port`. The same rule holds for signature ports (REQ-SWR-009).
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-008, TC-SWR-023
 - Status: Approved
-- History: A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
+- History: A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-009 – Signature port definitions
 - Level: low   Subject: StructureWriter
@@ -190,31 +190,31 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-27
 
-### REQ-SWR-014 – Camel case rule
+### REQ-SWR-014 – Names are not converted
 - Level: low   Subject: StructureWriter
 - Group: Names
-- Text: The StructureWriter shall remove underscores that stand between two letters or digits, unless both of these are digits, capitalize the character after them, and keep every other underscore.
-- Rationale: Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`, `r1_1` stays `r1_1`, `x1_y` gives `x1Y`, `a_1` gives `a1`. A-22 (verification of G-MVP, F-2): the underscore between two digits is kept, because `r1_1` of the OMG derivation example became `r11`, the name of another thing.
+- Text: The StructureWriter shall write every name exactly as it is in the model: it shall neither remove nor add an underscore and shall not change the case of a letter.
+- Rationale: A-57 replaces the camel case rule (F-5, A-22). Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-014
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)
+- History: Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-015 – Name collisions
 - Level: low   Subject: StructureWriter
 - Group: Names
 - Text: If two definitions of the package, two members of a part or two features of a port definition get the same SysML name, then the StructureWriter shall report an error naming both.
-- Rationale: Found by the slice 2 verification (F-6): `max_safe` and `maxSafe`, port `p_q` and `pQ` and a signature parameter called `result` all collide; the pilot only warns. Example: error naming `max_safe` and `maxSafe`.
+- Rationale: Found by the slice 2 verification (F-6); since A-57 names are not converted, so only a name that is used twice collides. Example: error naming `max_safe` for two members `max_safe`.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-015
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-016 – Attribute definitions
 - Level: low   Subject: StructureWriter
@@ -258,15 +258,15 @@
 ### REQ-SWR-019 – Nested part usages
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in camel case with a lower-case first letter.
-- Rationale: Example: `ReflectingSource` gives `part reflectingSource {`. The first letter is lower-cased also if the class name has no underscore.
+- Text: The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name as written.
+- Rationale: Example: `ReflectingSource` gives `part ReflectingSource {` (A-58: the translator derives no name; the comparison lowers the first letter).
 - Parent: REQ-WRT-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-020, TC-SWR-023
 - Status: Approved
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-020 – Interfaces
 - Level: low   Subject: StructureWriter
@@ -298,14 +298,14 @@
 - Level: low   Subject: StructureWriter
 - Group: Action elements
 - Text: The StructureWriter shall write an action definition as `action def Name { ... }` and a nested action as `action name { ... }`, with the members one indentation step deeper.
-- Rationale: The nested name is in camel case with a lower-case first letter (REQ-SWR-019). Example: `action sendOnOffCmd {`.
+- Rationale: The nested name is written as it is (REQ-SWR-019, A-58). Example: `action SendOnOffCmd {`.
 - Parent: REQ-WRT-007
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-024
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-023 – Parameters
 - Level: low   Subject: StructureWriter
@@ -336,15 +336,15 @@
 ### REQ-SWR-025 – Action usages
 - Level: low   Subject: StructureWriter
 - Group: Action elements
-- Text: The StructureWriter shall write an action usage as `action name : Type;` with its name in camel case with a lower-case first letter.
-- Rationale: Example: `illuminate_region` gives `action illuminateRegion : IlluminateRegion;`.
+- Text: The StructureWriter shall write an action usage as `action name : Type;` with its name as written.
+- Rationale: Example: `illuminate_region` gives `action illuminate_region : IlluminateRegion;`.
 - Parent: REQ-WRT-007
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-027
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-026 – Performs
 - Level: low   Subject: StructureWriter
@@ -388,28 +388,28 @@
 ### REQ-SWR-029 – Name collisions in actions
 - Level: low   Subject: StructureWriter
 - Group: Action layout and problems
-- Text: If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both.
-- Rationale: Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.
+- Text: If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name, then the StructureWriter shall report an error naming both.
+- Rationale: Applies the collision rule of REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: the usage `glow` and the attribute definition `glow`.
 - Parent: REQ-SWR-015, REQ-WRT-007
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-031, TC-SWR-032
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-037 – Attribute definition members
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write each member of an attribute definition as an attribute usage with its camel case name and its type inside the attribute definition.
-- Rationale: Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.
+- Text: The StructureWriter shall write each member of an attribute definition as an attribute usage with its name as written and its type inside the attribute definition.
+- Rationale: Example: `attribute def VehicleStatus { attribute gear_setting : Integer; }`.
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-041
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-038 – Reference part usages
 - Level: low   Subject: StructureWriter
@@ -466,7 +466,7 @@
 ### REQ-SWR-042 – Subsets
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its camel case name after the type.
+- Text: The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its name as written after the type.
 - Rationale: Example: `part eng : Engine subsets parts;`.
 - Parent: REQ-WRT-009
 - Priority: Must
@@ -474,20 +474,20 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-046
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-043 – Redefines
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its camel case name after the type.
-- Rationale: Example: `part smallEng : SmallEngine redefines eng;`.
+- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type.
+- Rationale: Example: `part small_eng : SmallEngine redefines eng;`.
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-047
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SWR-044 – Imports
 - Level: low   Subject: StructureWriter

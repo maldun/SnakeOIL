@@ -13,9 +13,9 @@ from .test_read_requirements import read
 
 @pytest.mark.req("REQ-RQR-020")
 def test_tc_rqr_020_no_constraint_names_the_parameter_after_the_part() -> None:
-    """TC-RQR-020: the parameter is the part name with a lower case first letter and _unconstrained.
+    """TC-RQR-020: the parameter is the part name as written and _unconstrained (A-58).
 
-    Example: subject `T` gives `t_unconstrained`, subject `Sensor` gives `sensor_unconstrained`.
+    Example: subject `T` gives `T_unconstrained`, subject `Sensor` gives `Sensor_unconstrained`.
     """
     # Given two requirements without constraint, on T and on Sensor
     body = (
@@ -28,8 +28,8 @@ def test_tc_rqr_020_no_constraint_names_the_parameter_after_the_part() -> None:
 
     # Then the parameters are named after the parts, and there is no constraint
     assert [(r.parameter, r.constraint) for r in model.requirements] == [
-        ("t_unconstrained", None),
-        ("sensor_unconstrained", None),
+        ("T_unconstrained", None),
+        ("Sensor_unconstrained", None),
     ]
 
 

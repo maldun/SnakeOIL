@@ -164,8 +164,8 @@ def test_tc_swr_019_typed_and_conjugated_port_usages_are_written() -> None:
     text = write(StructureModel("m", [], [part]))
 
     # Then both lines are in the part
-    assert "        port requestPort : RequestPort;" in lines_of(text)
-    assert "        port glowPort : ~GlowPort;" in lines_of(text)
+    assert "        port request_port : RequestPort;" in lines_of(text)
+    assert "        port glow_port : ~GlowPort;" in lines_of(text)
 
 
 @pytest.mark.req("REQ-SWR-019")
@@ -186,9 +186,9 @@ def test_tc_swr_020_nested_parts_are_written_one_step_deeper() -> None:
     # Then the nesting shows in the indentation
     assert (
         "    part def Room {\n"
-        "        part reflectingSource {\n"
-        "            port glowPort : ~GlowPort;\n"
-        "            part spot {\n"
+        "        part ReflectingSource {\n"
+        "            port glow_port : ~GlowPort;\n"
+        "            part Spot {\n"
         "                attribute size : Real;\n"
         "            }\n"
         "        }\n"
@@ -211,7 +211,7 @@ def test_tc_swr_021_an_interface_is_written_with_its_two_ends() -> None:
 
     # Then the line is in the part
     assert (
-        "        interface personToLamp connect person.requestPort to lamp.requestPort;"
+        "        interface person_to_lamp connect Person.request_port to Lamp.request_port;"
         in lines_of(text)
     )
 

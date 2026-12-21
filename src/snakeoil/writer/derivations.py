@@ -12,7 +12,6 @@ from snakeoil.model import (
     DerivationDef,
     DerivationUse,
     Member,
-    NestedPart,
     Perform,
     RequirementDecl,
     SatisfyDecl,
@@ -20,15 +19,9 @@ from snakeoil.model import (
     UsageContext,
     UsageDecl,
 )
-from snakeoil.support.names import lower_camel, quote
+from snakeoil.support.names import quote
 from snakeoil.support.writer_constants import INDENT
 from snakeoil.writer.packages import doc_block
-
-
-def usage_name(name: str) -> str:
-    """A usage or context name: `SafetyCase` gives `safetyCase`, `Sys1` gives `sys1`."""
-    result = lower_camel(name)
-    return result[:1].lower() + result[1:]
 
 
 def needs_import(model: StructureModel) -> bool:
@@ -52,14 +45,14 @@ def derivation_block(definition: DerivationDef) -> list[str]:
     ]
     for end in definition.ends:
         mark = "#original" if end.kind == "original" else "#derive"
-        name = quote(lower_camel(end.name))
+        name = quote(end.name)
         lines.append(f"{INDENT * 2}end {mark} {name} : {quote(end.type)};")
     return [*lines, f"{INDENT}}}"]
 
 
 def usage_lines(usage: UsageDecl, depth: int) -> list[str]:
     pad = INDENT * depth
-    head = f"{pad}part {quote(usage_name(usage.name))} : {quote(usage.type)}"
+    head = f"{pad}part {quote(usage.name)} : {quote(usage.type)}"
     if not usage.usages:
         return [f"{head};"]
     inner = [line for u in usage.usages for line in usage_lines(u, depth + 1)]
@@ -67,19 +60,19 @@ def usage_lines(usage: UsageDecl, depth: int) -> list[str]:
 
 
 def _satisfy(declaration: SatisfyDecl, pad: str) -> str:
-    name = quote(lower_camel(declaration.name))
-    path = ".".join(quote(usage_name(p)) for p in declaration.path)
+    name = quote(declaration.name)
+    path = ".".join(quote(p) for p in declaration.path)
     requirement = quote(declaration.requirement)
     return f"{pad}satisfy requirement {name} : {requirement} by {path};"
 
 
 def _derivation_use(use: DerivationUse, pad: str) -> list[str]:
     """The bindings come in the order of the call (REQ-SWR-060)."""
-    name = f" {quote(lower_camel(use.name))}" if use.name else ""
+    name = f" {quote(use.name)}" if use.name else ""
     lines = [f"{pad}#derivation connection{name} : {quote(use.definition)} {{"]
     for end, declaration in use.bindings:
-        target = quote(lower_camel(declaration))
-        lines.append(f"{pad}{INDENT}end {quote(lower_camel(end))} ::> {target};")
+        target = quote(declaration)
+        lines.append(f"{pad}{INDENT}end {quote(end)} ::> {target};")
     return [*lines, f"{pad}}}"]
 
 
@@ -98,12 +91,12 @@ def part_members(context: UsageContext) -> list[Member]:
 def context_block(context: UsageContext, member_lines: MemberLines) -> list[str]:
     pad = INDENT * 2
     lines = [
-        f"{INDENT}part {quote(usage_name(context.name))} {{",
+        f"{INDENT}part {quote(context.name)} {{",
         *doc_block(context.doc, pad),
     ]
     for member in context.members:
         if isinstance(member, ContextRef):
-            lines.append(f"{pad}ref :>> {quote(usage_name(member.name))};")
+            lines.append(f"{pad}ref :>> {quote(member.name)};")
         elif isinstance(member, SatisfyDecl):
             lines.append(_satisfy(member, pad))
         elif isinstance(member, DerivationUse):
@@ -122,6 +115,5 @@ def context_names(context: UsageContext) -> list[tuple[str, str, int]]:
 def _member_entry(owner: str, member: ContextMember) -> tuple[str, str, int] | None:
     if isinstance(member, Perform) or member.name is None:
         return None
-    lowered = isinstance(member, ContextRef | NestedPart)
-    name = usage_name(member.name) if lowered else lower_camel(member.name)
+    name = member.name
     return name, f"{owner}.{member.name}", member.line

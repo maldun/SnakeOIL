@@ -377,20 +377,20 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-019:Parent:REQ-RDR-009' from 'REQ-RQR-019' to 'REQ-RDR-009';
         dependency 'REQ-RQR-019:Verified by:TC-RQR-019' from 'REQ-RQR-019' to 'TC-RQR-019';
         requirement def <'REQ-RQR-020'> ReqRqr020 {
-            doc /* When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part, with a lower case first letter and the suffix _unconstrained. */
+            doc /* When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained. */
             attribute '@Title' = "Name without constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. Example: subject `Thermostat` gives `thermostat_unconstrained`.";
+            attribute 'Rationale' = "Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. A-58: the name of the part stays as written. Example: subject `Thermostat` gives `Thermostat_unconstrained`.";
             attribute 'Parent' = "REQ-RDR-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-020";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-RQR-020:Parent:REQ-RDR-009' from 'REQ-RQR-020' to 'REQ-RDR-009';
         dependency 'REQ-RQR-020:Verified by:TC-RQR-020' from 'REQ-RQR-020' to 'TC-RQR-020';

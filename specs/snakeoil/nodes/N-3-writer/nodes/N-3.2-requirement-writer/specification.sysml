@@ -212,20 +212,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-010:Parent:REQ-WRT-004' from 'REQ-RQW-010' to 'REQ-WRT-004';
         dependency 'REQ-RQW-010:Verified by:TC-RQW-010' from 'REQ-RQW-010' to 'TC-RQW-010';
         requirement def <'REQ-RQW-011'> ReqRqw011 {
-            doc /* The RequirementWriter shall write an attribute path as the parameter name followed by the member names in lower camel case, separated by dots. */
+            doc /* The RequirementWriter shall write an attribute path as the parameter name followed by the member names as written, separated by dots. */
             attribute '@Title' = "Attribute paths";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
             attribute 'Group' = "Expressions";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `t.maxSafe`, `t.sensor.limit`.";
+            attribute 'Rationale' = "Example: `t.max_safe`, `t.sensor.limit`.";
             attribute 'Parent' = "REQ-WRT-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-011";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-RQW-011:Parent:REQ-WRT-004' from 'REQ-RQW-011' to 'REQ-WRT-004';
         dependency 'REQ-RQW-011:Verified by:TC-RQW-011' from 'REQ-RQW-011' to 'TC-RQW-011';

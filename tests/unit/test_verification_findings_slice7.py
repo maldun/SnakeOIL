@@ -270,8 +270,8 @@ def test_f4_targets_are_written_in_lower_camel_case() -> None:
 
     # Then the written targets are lower camel case
     assert errors == []
-    assert "part myEng : B[2] redefines myEng;" in text
-    assert "part other : B[*] subsets myEng;" in text
+    assert "part my_eng : B[2] redefines my_eng;" in text
+    assert "part other : B[*] subsets my_eng;" in text
 
 
 @pytest.mark.req("REQ-SRD-059")
@@ -279,16 +279,16 @@ def test_f4_attribute_member_collision_is_an_error() -> None:
     """F-4 (e): `my_x` and `myX` in an attribute definition both become `myX`: an error.
 
     Example: an attribute definition with `my_x` and `myX` gives one error whose message
-    says "both become 'myX'".
+    says "both become 'my_x'" (A-57: one name twice).
     """
     # Given two members with the same lower camel case name
     _, errors = written(
-        "class L(Attribute):\n    my_x: attribute[int]\n    myX: attribute[int]\n"
+        "class L(Attribute):\n    my_x: attribute[int]\n    my_x: attribute[int]\n"
     )
 
     # Then the writer reports it
     assert len(errors) == 1
-    assert "both become 'myX'" in errors[0].message
+    assert "both become 'my_x'" in errors[0].message
 
 
 @pytest.mark.req("REQ-SWR-041")

@@ -93,19 +93,19 @@ def test_f1_usage_names_are_the_same_in_the_declaration_and_in_performs() -> Non
     # Then the usage has one name everywhere
     assert diagnostics.problems == []
     lines = text.splitlines()
-    assert "    action region : Act;" in lines
+    assert "    action Region : Act;" in lines
     assert (
-        "        perform region.a;" not in lines
+        "        perform Region.A;" not in lines
     )  # inside the part the indent is deeper
-    assert "            perform region.a;" in lines
-    assert "            perform region.theFlow;" in lines
-    assert not any("Region" in line and "perform" in line for line in lines)
+    assert "            perform Region.A;" in lines
+    assert "            perform Region.the_flow;" in lines
+    assert not any("region" in line.lower() and "Region" not in line for line in lines)
 
 
 def test_f1_all_capital_usage_names_agree_too() -> None:
     """F-1: a usage written `REGION` gives one name in the declaration and the perform.
 
-    Example: both lines use `rEGION`.
+    Example: both lines use `REGION`.
     """
     # Given a usage REGION and a perform of it
     model = StructureModel(
@@ -125,7 +125,7 @@ def test_f1_all_capital_usage_names_agree_too() -> None:
         x for x in text.splitlines() if x.startswith("    action ") and ": Act" in x
     )
     name = declared.split()[1]
-    assert f"perform {name}.a;" in text
+    assert f"perform {name}.A;" in text
 
 
 PART = (

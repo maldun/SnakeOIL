@@ -17,6 +17,9 @@ from snakeoil.refcheck.cli import main as refcheck
 from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+from model_names import to_original_style
+
 PORTS = ROOT / "third_party" / "omg-ports"
 pytestmark = [
     pytest.mark.large,
@@ -118,7 +121,7 @@ def test_tc_ref_010_the_omg_example_is_translated_and_accepted(
         [str(port(name)), "-o", str(target)], stdout=io.StringIO(), stderr=err
     )
     assert code == 0, err.getvalue()
-    text = target.read_text()
+    text = to_original_style(target.read_text())
 
     # When the file is checked with the reference check
     out = io.StringIO()

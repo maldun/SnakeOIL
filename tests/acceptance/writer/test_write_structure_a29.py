@@ -63,7 +63,7 @@ def test_tc_swr_069_a_context_is_written_like_a_part_definition() -> None:
 
     # Then the texts differ in the header line only
     assert "part def Context {" in part_text
-    assert usage_text == part_text.replace("part def Context {", "part context {")
+    assert usage_text == part_text.replace("part def Context {", "part Context {")
 
 
 @pytest.mark.req("REQ-SWR-063")
@@ -87,27 +87,26 @@ def test_tc_swr_070_mixed_members_are_written_in_source_order() -> None:
 
     # Then the three appear in this order inside the context
     assert problems == []
-    inside = text[text.index("part context {") :]
+    inside = text[text.index("part Context {") :]
     places = [
         inside.index(s)
-        for s in ("satisfy requirement stop", "part user", "ref :>> lamp;")
+        for s in ("satisfy requirement stop", "part User", "ref :>> lamp;")
     ]
     assert places == sorted(places)
 
 
 @pytest.mark.req("REQ-SWR-064")
-def test_tc_swr_071_colliding_members_of_a_context_are_an_error() -> None:
-    """TC-SWR-071: two members with one SysML name are reported.
+def test_tc_swr_071_members_of_a_context_with_different_names_are_two_members() -> None:
+    """TC-SWR-071: names that differ in the model stay two names (A-57).
 
-    Example: `max_safe` and `maxSafe`.
+    Example: `max_safe` and `maxSafe` in one context are two members, no error.
     """
-    # Given a context with two names that become one
+    # Given a context with two names that differ only in the use of underscores
     body = "@usage\nclass Context(Part):\n    max_safe: attribute[int]\n    maxSafe: attribute[int]\n"
 
     # When it is written
-    _, problems = write(body)
+    text, problems = write(body)
 
-    # Then one error naming both
-    (error,) = [p for p in problems if p.kind == "error"]
-    assert "max_safe" in error.message
-    assert "maxSafe" in error.message
+    # Then there is no error and both names are written
+    assert [p for p in problems if p.kind == "error"] == []
+    assert "max_safe" in text and "maxSafe" in text

@@ -146,15 +146,15 @@
 ### REQ-RQW-011 – Attribute paths
 - Level: low   Subject: RequirementWriter
 - Group: Expressions
-- Text: The RequirementWriter shall write an attribute path as the parameter name followed by the member names in lower camel case, separated by dots.
-- Rationale: Example: `t.maxSafe`, `t.sensor.limit`.
+- Text: The RequirementWriter shall write an attribute path as the parameter name followed by the member names as written, separated by dots.
+- Rationale: Example: `t.max_safe`, `t.sensor.limit`.
 - Parent: REQ-WRT-004
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-011
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-RQW-012 – Prose as documentation
 - Level: low   Subject: RequirementWriter

@@ -30,7 +30,7 @@ from snakeoil.support.constants import (
     SUM,
     UNARY,
 )
-from snakeoil.support.names import literal, lower_camel, quote
+from snakeoil.support.names import literal, quote
 
 
 def level(expression: Expr) -> int:
@@ -73,9 +73,7 @@ def render(expression: Expr, parameter: str) -> str:
         case Const(value=value):
             return literal(value)
         case Path(names=names):
-            return ".".join(
-                [quote(lower_camel(parameter)), *[quote(lower_camel(n)) for n in names]]
-            )
+            return ".".join([quote(parameter), *[quote(n) for n in names]])
         case (
             Compare(op=op, left=left, right=right)
             | BinOp(op=op, left=left, right=right)

@@ -5,9 +5,9 @@ Needed for OC-2 (every example construct is either expressible or on this list).
 | ID | Example text | What the language does instead | Why |
 |---|---|---|---|
 | D-1 | (removed by A-29: `@usage class Context(Part)` is written `part context { ... }`, as in the original) | | |
-| D-2 | camel-case names (`onOffCmdPort`) | snake-case names (`on_off_cmd_port`), written back in camel case; an underscore between two digits stays (`r1_1`) (REQ-SWR-014) | style rules of the host language (ruff, mypy) |
+| D-2 | (removed by A-57: names are written as they are; the comparison with the originals converts them, REQ-CHK-017) | | |
 | D-3 | (replaced by D-7, D-8 and D-9 in slice 5) | | |
-| D-4 | spaces in names (`package 'Flashlight Example'`) | the package name comes from the file name (`flashlight_structure` gives `FlashlightStructure`) | a Python module name has no spaces |
+| D-4 | spaces in names (`package 'Flashlight Example'`) | the package name comes from the file name (`flashlight_structure` gives `package flashlight_structure`) | a Python module name has no spaces |
 | D-5 | `connect` ends written as paths (`user.onOffCmdPort`) | `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)` with the nested classes | `Conjugate[P]` and `connect(...)` are the forms mypy accepts (`~P` is rejected) |
 | D-6 | a path through nested parts as an interface end (`user.arm.port`) | only a direct nested part and its port: `connect(A.p, B.q)`; a deeper path is an error | limit of slice 4 (REQ-SRD-020); planned if a corpus example needs it |
 | D-7 | `action illuminateRegion { ... }` at package level (an action usage with its own members) | `class IlluminateRegion(Action)` is written as `action def IlluminateRegion`, and the statement `illuminate_region = IlluminateRegion()` as the usage `action illuminateRegion : IlluminateRegion;` | the pilot rejects `perform` through a definition: the path needs a usage (spike 2026-11-25, PRT-09); the owner chose class plus instance (2026-11-25) |

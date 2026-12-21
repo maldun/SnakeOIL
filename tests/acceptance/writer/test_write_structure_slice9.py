@@ -163,7 +163,7 @@ def test_tc_swr_064_a_context_has_documentation_then_the_reference() -> None:
 
     # Then the lines come in this order
     assert (
-        "\n\n    part safetyCase {\n"
+        "\n\n    part SafetyCase {\n"
         "        doc /* The satisfaction. */\n"
         "        ref :>> vehicle;\n"
         "    }\n"
@@ -185,13 +185,13 @@ def test_tc_swr_065_satisfy_declarations() -> None:
     lines = write(model).splitlines()
 
     # Then three satisfy lines, names in lower camel case, paths with dots
-    assert "        satisfy requirement stopInTime : StopInTime by vehicle;" in lines
+    assert "        satisfy requirement stop_in_time : StopInTime by vehicle;" in lines
     assert (
-        "        satisfy requirement brakeForce : BrakeForce by vehicle.brakes;"
+        "        satisfy requirement brake_force : BrakeForce by vehicle.brakes;"
         in lines
     )
     assert (
-        "        satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;"
+        "        satisfy requirement brake_response : BrakeResponse by vehicle.controller;"
         in lines
     )
 
@@ -225,15 +225,15 @@ def test_tc_swr_066_derivation_usages_keep_the_order_of_their_bindings() -> None
 
     # Then both heads and, for each, the three end lines in the order of its bindings
     ends = (
-        "            end stop ::> stopInTime;\n"
-        "            end force ::> brakeForce;\n"
-        "            end response ::> brakeResponse;\n"
+        "            end stop ::> stop_in_time;\n"
+        "            end force ::> brake_force;\n"
+        "            end response ::> brake_response;\n"
         "        }\n"
     )
     first = (
-        "            end response ::> brakeResponse;\n"
-        "            end stop ::> stopInTime;\n"
-        "            end force ::> brakeForce;\n"
+        "            end response ::> brake_response;\n"
+        "            end stop ::> stop_in_time;\n"
+        "            end force ::> brake_force;\n"
         "        }\n"
     )
     assert "        #derivation connection : StopDerivation {\n" + first in text
@@ -274,7 +274,7 @@ def test_tc_swr_067_the_derivation_library_is_imported_when_needed() -> None:
 def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None:
     """TC-SWR-068: parts, requirement definitions, derivation definitions, usages, contexts.
 
-    Example: the usages `Sys1` and `sys1` collide.
+    Example: the usage `Sys1` twice collides (A-57: `Sys1` and `sys1` are two names).
     """
     # Given elements of all four kinds and a part definition
     model = StructureModel(
@@ -288,14 +288,14 @@ def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None
     clash = StructureModel(
         "m",
         parts=[PartDef("Vehicle", 1)],
-        usages=[UsageDecl("Sys1", "Vehicle", 5), UsageDecl("sys1", "Vehicle", 6)],
+        usages=[UsageDecl("Sys1", "Vehicle", 5), UsageDecl("Sys1", "Vehicle", 6)],
     )
 
     # When they are written
     text = write(model)
     errors = write_with_errors(clash)
 
-    # Then the blocks follow in the fixed order, and the clash is one error naming sys1
+    # Then the blocks follow in the fixed order, and the clash is one error naming Sys1
     positions = [
         text.index(marker)
         for marker in (
@@ -303,12 +303,12 @@ def test_tc_swr_068_blocks_come_in_a_fixed_order_and_names_must_differ() -> None
             "requirement def StopInTime",
             "#derivation connection def StopDerivation",
             "part vehicle : Vehicle",
-            "part safetyCase",
+            "part SafetyCase",
         )
     ]
     assert positions == sorted(positions)
     assert len(errors) == 1
-    assert "sys1" in errors[0].message
+    assert "Sys1" in errors[0].message
 
 
 @pytest.mark.req("REQ-WRT-011")

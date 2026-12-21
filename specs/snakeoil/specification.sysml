@@ -473,13 +473,13 @@ package Spec_snakeoil {
         dependency 'REQ-STR-006:Parent:FR-3' from 'REQ-STR-006' to 'FR-3';
         dependency 'REQ-STR-006:Verified by:TC-STR-006' from 'REQ-STR-006' to 'TC-STR-006';
         requirement def <'REQ-STR-007'> ReqStr007 {
-            doc /* The SnakeOILSystem shall write member names in lower camel case and type names unchanged. */
-            attribute '@Title' = "Names in SysML style";
+            doc /* The SnakeOILSystem shall write member names and type names exactly as they are in the model. */
+            attribute '@Title' = "Names as written";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Structure translation";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Python snake_case becomes SysML lowerCamelCase: `max_safe` gives `maxSafe`. Keeps PEP 8 in the model and SysML conventions in the output.";
+            attribute 'Rationale' = "A-57: no conversion of names; `max_safe` stays `max_safe`, so a SysML text can be turned back into the same model. The comparison with the OMG originals converts the names (REQ-CHK-017).";
             attribute 'Parent' = "FR-2";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -487,7 +487,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-STR-007";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-24; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-STR-007:Parent:FR-2' from 'REQ-STR-007' to 'FR-2';
         dependency 'REQ-STR-007:Verified by:TC-STR-007' from 'REQ-STR-007' to 'TC-STR-007';
@@ -2840,7 +2840,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -5104,11 +5104,26 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A60-001:Applies to:TC-CHK-015' from 'TR-A60-001' to 'TC-CHK-015';
         dependency 'TR-A60-001:Applies to:TC-CHK-016' from 'TR-A60-001' to 'TC-CHK-016';
         dependency 'TR-A60-001:Requirement:REQ-CHK-015' from 'TR-A60-001' to 'REQ-CHK-015';
+        requirement def <'TR-A57-001'> TrA57001 {
+            doc /* The expected names shall come from the OMG originals (their camel case names) and from the rules of the withdrawn conversion of the writer, not from a run of `tools/model_names.py`; the check shall be shown to fail on a planted change: a conversion that lowers the first letter of a type, that removes the underscore between two digits, or that keeps the leading underscore of `_SnakeGame`. */
+            attribute '@Title' = "A-57 the conversion into the style of the originals has outside expectations and can fail";
+            attribute 'Applies to' = "TC-CHK-017";
+            attribute 'Requirement' = "REQ-CHK-017";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A57-001:Applies to:TC-CHK-017' from 'TR-A57-001' to 'TC-CHK-017';
+        dependency 'TR-A57-001:Requirement:REQ-CHK-017' from 'TR-A57-001' to 'REQ-CHK-017';
     }
     // file: test-spec.md
     package test_spec {
@@ -5406,6 +5421,16 @@ package Spec_snakeoil {
             attribute 'Limit / tolerance' = "exact (stage 3)";
             // derived
             objective { verify requirement : 'REQ-CHK-015'; }
+        }
+        verification def <'TC-CHK-017'> TcChk017 {
+            // style: row
+            attribute 'c1' = "TC-CHK-017";
+            attribute 'c2' = "REQ-CHK-017";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "texts with names as written";
+            attribute 'c6' = "the names are converted; `_SnakeGame`, `Lamp` as a usage and its references give the style of the originals; types, comments and strings are kept";
+            attribute 'c7' = "exact (stage 1)";
         }
         verification def <'SMOKE-ENV-001'> SmokeEnv001 {
             // style: row
@@ -5827,7 +5852,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-007";
             attribute 'c3' = "unit";
             attribute 'c4' = "member max_safe";
-            attribute 'c5' = "maxSafe";
+            attribute 'c5' = "max_safe";
             attribute 'c6' = "exact (stage 1)";
         }
         verification def <'TC-SWR-008'> TcSwr008 {
@@ -5993,7 +6018,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "thirteen member names";
-            attribute 'c6' = "camel case rule";
+            attribute 'c6' = "the same names, not converted";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-015'> TcSwr015 {
@@ -6303,7 +6328,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQR-020";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a requirement without constraint has a parameter named after the part and _unconstrained";
+            attribute 'c5' = "a requirement without constraint has a parameter named after the part as written and _unconstrained";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -6573,7 +6598,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQW-011";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`t.maxSafe`, `t.sensor.limitX`";
+            attribute 'c5' = "`t.max_safe`, `t.sensor.limit_x`";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -7423,8 +7448,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SWR-036";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a machine on the part `gadget` (lower camel case), and one on the part `do`";
-            attribute 'c6' = "one error naming the machine and the subject; no text is presented as valid";
+            attribute 'c5' = "a machine on the part `gadget`, on the part `Gadget` and on the part `do`";
+            attribute 'c6' = "no error; `ref _gadget : gadget;`, `ref _Gadget : Gadget;` and `ref _do : 'do';`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-WRT-006'> TcWrt006 {
@@ -9234,7 +9259,7 @@ package Spec_snakeoil {
             attribute 'c3' = "component";
             attribute 'c4' = "1";
             attribute 'c5' = "a context with the members `max_safe` and `maxSafe`";
-            attribute 'c6' = "one error naming both";
+            attribute 'c6' = "no error, both written";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-072'> TcSwr072 {
@@ -9314,7 +9339,7 @@ package Spec_snakeoil {
             attribute 'c3' = "component";
             attribute 'c4' = "1";
             attribute 'c5' = "`max_safe` and `maxSafe` in a nested part of a context";
-            attribute 'c6' = "one error naming both";
+            attribute 'c6' = "no error";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SWR-080'> TcSwr080 {
@@ -9504,7 +9529,7 @@ package Spec_snakeoil {
             attribute 'c3' = "component";
             attribute 'c4' = "1";
             attribute 'c5' = "A declarative port is read: lamp.pyoil";
-            attribute 'c6' = "the text has a port usage `powerOn` whose definition holds `in powerOn : Boolean;`";
+            attribute 'c6' = "the text has a port usage `power_on` whose definition holds `in power_on : Boolean;`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SYN-009'> TcSyn009 {
@@ -9593,8 +9618,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-007";
             attribute 'c3' = "component";
             attribute 'c4' = "1";
-            attribute 'c5' = "Member names in lower camel case, type names unchanged: lamp.pyoil";
-            attribute 'c6' = "`max_value` is written `maxValue` and `power_on` is written `powerOn`; Celsius, Sensor and Heater keep their names";
+            attribute 'c5' = "Member and type names are written as they are: lamp.pyoil";
+            attribute 'c6' = "`max_value` stays `max_value` and `power_on` stays `power_on`; Celsius, Sensor and Heater keep their names";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-STR-008'> TcStr008 {
@@ -9604,7 +9629,7 @@ package Spec_snakeoil {
             attribute 'c3' = "component";
             attribute 'c4' = "1";
             attribute 'c5' = "A declarative port: lamp.pyoil";
-            attribute 'c6' = "`port def HeaterPowerOnPort` with exactly `in powerOn : Boolean;`; `port powerOn : HeaterPowerOnPort;` inside Heater";
+            attribute 'c6' = "`port def Heater_power_on_Port` with exactly `in power_on : Boolean;`; `port power_on : Heater_power_on_Port;` inside Heater";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-STR-009'> TcStr009 {
@@ -10704,11 +10729,11 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-SWR-006'; }
         }
         verification def <'TC-SWR-007#scenario'> TcSwr007Scenario {
-            attribute '@Title' = "MaxSafe";
+            attribute '@Title' = "Member names as written";
             attribute 'Verifies' = "REQ-SWR-007";
-            attribute 'Given' = "A part with the member max_safe and one with already camel-cased name Speed.";
+            attribute 'Given' = "A part with the member max_safe and one with the name Speed.";
             attribute 'When' = "It is written.";
-            attribute 'Then' = "`max_safe` is written `maxSafe`; type names are unchanged.";
+            attribute 'Then' = "`max_safe` is written `max_safe` and `Speed` is written `Speed`; type names are unchanged.";
             // derived
             objective { verify requirement : 'REQ-SWR-007'; }
         }
@@ -10717,7 +10742,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-008";
             attribute 'Given' = "A part Heater with the declarative port power_on, In, bool.";
             attribute 'When' = "It is written.";
-            attribute 'Then' = "The text has `port def HeaterPowerOnPort {` with `in powerOn : Boolean;` and the usage `port powerOn : HeaterPowerOnPort;`; the port definition comes before `part def Heater`.";
+            attribute 'Then' = "The text has `port def Heater_power_on_Port {` with `in power_on : Boolean;` and the usage `port power_on : Heater_power_on_Port;`; the port definition comes before `part def Heater`.";
             // derived
             objective { verify requirement : 'REQ-SWR-008'; }
         }
@@ -10878,20 +10903,20 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-SWR-013'; }
         }
         verification def <'TC-SWR-014#scenario'> TcSwr014Scenario {
-            attribute '@Title' = "Camel case rule";
+            attribute '@Title' = "Names are not converted";
             attribute 'Verifies' = "REQ-SWR-014";
             attribute 'Given' = "Members named max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.";
             attribute 'When' = "They are written.";
-            attribute 'Then' = "The SysML names are maxSafe, aB, _x, _, x_, __x__, my2nd, plain, r1_1, a1__2, v1_2_3, x1Y and a1.";
+            attribute 'Then' = "The SysML names are max_safe, a__b, _x, _, x_, __x__, my_2nd, plain, r1_1, a1__2, v1_2_3, x1_y and a_1.";
             // derived
             objective { verify requirement : 'REQ-SWR-014'; }
         }
         verification def <'TC-SWR-015#scenario'> TcSwr015Scenario {
-            attribute '@Title' = "One error each naming both";
+            attribute '@Title' = "One error each naming the name";
             attribute 'Verifies' = "REQ-SWR-015";
-            attribute 'Given' = "(1) members max_safe and maxSafe in one part; (2) ports p_q and pQ in one part; (3) a signature port with a parameter result and an output; (4) a part HPowerPort and a part H with a port power.";
+            attribute 'Given' = "(1) the member max_safe twice in one part; (2) the port p_q twice in one part; (3) a signature port with a parameter result and an output; (4) a part H_power_Port and a part H with a port power.";
             attribute 'When' = "Each model is written.";
-            attribute 'Then' = "Each gives exactly one error, naming both names (for (3) the name result, for (4) the name HPowerPort).";
+            attribute 'Then' = "Each gives exactly one error, naming the name (for (3) the name result, for (4) the name H_power_Port).";
             // derived
             objective { verify requirement : 'REQ-SWR-015'; }
         }
@@ -11169,7 +11194,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-RQR-020";
             attribute 'Given' = "a requirement on subject T without constraint";
             attribute 'When' = "it is read";
-            attribute 'Then' = "its parameter is `t_unconstrained`; for a part named Thermostat it would be `thermostat_unconstrained`";
+            attribute 'Then' = "its parameter is `T_unconstrained`; for a part named Thermostat it would be `Thermostat_unconstrained`";
             // derived
             objective { verify requirement : 'REQ-RQR-020'; }
         }
@@ -11418,11 +11443,11 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-RQW-010'; }
         }
         verification def <'TC-RQW-011#scenario'> TcRqw011Scenario {
-            attribute '@Title' = "`t.maxSafe`, `t.sensor.limitX`";
+            attribute '@Title' = "`t.max_safe`, `t.sensor.limit_x`";
             attribute 'Verifies' = "REQ-RQW-011";
             attribute 'Given' = "paths with underscores";
             attribute 'When' = "they are written";
-            attribute 'Then' = "the members are in lower camel case, separated by dots";
+            attribute 'Then' = "the members are as written, separated by dots";
             // derived
             objective { verify requirement : 'REQ-RQW-011'; }
         }
@@ -12266,11 +12291,11 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-SWR-035'; }
         }
         verification def <'TC-SWR-040#scenario'> TcSwr040Scenario {
-            attribute '@Title' = "A subject named like its reference is an error";
+            attribute '@Title' = "The subject reference has a leading underscore";
             attribute 'Verifies' = "REQ-SWR-036";
-            attribute 'Given' = "the part `gadget` and the machine M at line 3 with subject gadget, and the same with the part `do`";
+            attribute 'Given' = "the part `gadget`, the part `Gadget` and the part `do`, each with a machine on it";
             attribute 'When' = "it is written";
-            attribute 'Then' = "one error naming M at line 3 and the subject; no text is presented as valid";
+            attribute 'Then' = "no error; the references are `ref _gadget : gadget;`, `ref _Gadget : Gadget;` and `ref _do : 'do';`";
             // derived
             objective { verify requirement : 'REQ-SWR-036'; }
         }
@@ -13899,9 +13924,21 @@ package Spec_snakeoil {
             attribute 'Given' = "the real engine and the image of the development environment";
             attribute 'When' = "a command is started the way the runner starts its commands";
             attribute 'Then' = "no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-CHK-015'; }
+        }
+        verification def <'TC-CHK-017#scenario'> TcChk017Scenario {
+            attribute '@Title' = "Names of a translation in the style of the originals";
+            attribute 'Verifies' = "REQ-CHK-017";
+            attribute 'Given' = "texts with names such as `max_safe`, `a__b`, `r1_1`, `a_1`";
+            attribute 'When' = "the names are converted by `tools/model_names.py`";
+            attribute 'Then' = "`max_safe` gives `maxSafe`, `a__b` gives `aB`, `r1_1` stays, `a_1` gives `a1`";
+            attribute 'And' = "a package `my_model` gives `MyModel`; a usage `part Lamp` and its references give `lamp`, a type `: Lamp` and `part def Lamp` stay; `_SnakeGame` gives `snakeGame`";
+            attribute 'And#2' = "`Heater_Coil_power_on_Port` gives `HeaterCoilPowerOnPort`"; // repeat
+            attribute 'And#3' = "the translations of the OMG ports equal their originals after the conversion (TC-REF-010, TC-REF-011, TC-REF-014, TC-REF-023, stage 3)"; // repeat
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-CHK-017'; }
         }
         verification def <'TC-REP-006#scenario'> TcRep006Scenario {
             attribute '@Title' = "The bill of materials matches its sources";

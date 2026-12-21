@@ -27,7 +27,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| |---|---|---|---|
         //| | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
         //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
-        //| | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
+        //| | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012, REQ-CHK-017 |
         //| | 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013, REQ-CHK-015 |
         //| | 5 | Interface contracts | What the node hands to others | IF-005 |
         //|
@@ -329,6 +329,24 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         dependency 'REQ-CHK-015:Parent:REQ-REF-001' from 'REQ-CHK-015' to 'REQ-REF-001';
         dependency 'REQ-CHK-015:Verified by:TC-CHK-015' from 'REQ-CHK-015' to 'TC-CHK-015';
         dependency 'REQ-CHK-015:Verified by:TC-CHK-016' from 'REQ-CHK-015' to 'TC-CHK-016';
+        requirement def <'REQ-CHK-017'> ReqChk017 {
+            doc /* When the ReferenceCheck compares the translation of a port with its OMG original, it shall first convert the names of the translation into the style of the original: an underscore between two letters or digits, unless both are digits, is removed and the next character capitalized; the package name starts with a capital; a usage that is declared with a capital first letter gets a lower-case first letter, in its declaration and in its references, but not where a name stands for a type; one leading underscore is removed. */
+            attribute '@Title' = "Names of a translation in the style of the originals";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Check the corpus";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A-57, A-58: the translator writes names as they are (`max_safe`, `part Lamp`), the OMG originals use camel case and small first letters (`maxSafe`, `part lamp`). The conversion is the rule of the withdrawn camel case conversion, now in `tools/model_names.py`, and the only place that knows the style of the originals. Example: `flashlight.pyoil` still equals the OMG `Flashlight.sysml` after the conversion.";
+            attribute 'Parent' = "REQ-REF-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CHK-017";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-57 and A-58 proposed 2026-12-21";
+        }
+        dependency 'REQ-CHK-017:Parent:REQ-REF-013' from 'REQ-CHK-017' to 'REQ-REF-013';
+        dependency 'REQ-CHK-017:Verified by:TC-CHK-017' from 'REQ-CHK-017' to 'TC-CHK-017';
         //| ## Assumptions
         //|
         requirement def <'ASM-003'> Asm003 {
@@ -356,6 +374,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
         //| | REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
         //| | REQ-CHK-015 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-015, TC-CHK-016 | Draft |
+        //| | REQ-CHK-017 | high | REQ-REF-013 | ReferenceCheck | – | – | TC-CHK-017 | Draft |
         //|
         requirement def <'IF-005'> If005 {
             doc /* The ReferenceCheck shall provide the result of a check as a report with the verdict accepted or rejected and each pilot message with its severity, text, line and column. */

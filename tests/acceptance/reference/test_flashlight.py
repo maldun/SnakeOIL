@@ -6,6 +6,7 @@ owner decision 2026-11-16). Without a port the check is skipped, not passed (TR-
 
 import io
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,9 @@ from snakeoil.refcheck.cli import main as refcheck
 from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+from model_names import to_original_style
+
 PORTS = ROOT / "third_party" / "omg-ports"
 PORT = PORTS / "flashlight_structure.pyoil"
 FULL_PORT = PORTS / "flashlight.pyoil"
@@ -76,7 +80,7 @@ def test_tc_ref_004_the_full_flashlight_example_is_accepted_by_the_real_pilot(
     # Then the verdict is ACCEPTED, with the action elements of the example in the text
     assert "ACCEPTED" in out.getvalue()
     assert verdict == 0
-    text = target.read_text()
+    text = to_original_style(target.read_text())
     assert "action illuminateRegion : IlluminateRegion;" in text
     assert "succession flow onOffCmdFlow" in text
     assert "perform illuminateRegion.onOffCmdFlow;" in text

@@ -55,7 +55,7 @@ class PackageReader:
         self.comment_names: set[str] = set()
         # part usages and contexts whose SysML name is written in lower case: no target
         self.hidden: set[str] = set()
-        self.lowered: set[str] = set()
+        self.usage_names: set[str] = set()
 
     # --- which statements belong here (the structure reader skips them) -----------------
 
@@ -105,7 +105,7 @@ class PackageReader:
             in (
                 self.names | set(self.imported) | set(self.aliases) | self.comment_names
             )
-            or (name[:1].lower() + name[1:]) in self.lowered
+            or name in self.usage_names
         )
 
     def report_hidden(self, statement: ast.stmt, name: str, what: str) -> bool:

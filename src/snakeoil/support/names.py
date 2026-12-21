@@ -1,35 +1,21 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Names in the SysML text: camel case and quoting (REQ-SWR-007, SWR-013, SWR-014)."""
+"""Names in the SysML text: as written, quoting, the first-letter rule (A-57, SWR-013)."""
 
-import re
-
-from snakeoil.support.constants import PLAIN_NAME, SEPARATOR, SYSML_KEYWORDS
+from snakeoil.support.constants import PLAIN_NAME, SYSML_KEYWORDS
 
 
-def camel(name: str) -> str:
-    """`max_safe` gives `maxSafe`, `a__b` gives `aB`; other underscores stay."""
-    return SEPARATOR.sub(_joined, name)
+def derived(name: str) -> str:
+    """The subject reference of a state machine: `SnakeGame` gives `_SnakeGame` (A-58).
+
+    The only name the writer derives. A reference named like its type is rejected by the
+    pilot; the prefix keeps the mapping one-to-one.
+    """
+    return "_" + name
 
 
-def _joined(match: re.Match[str]) -> str:
-    """The underscores are removed and the next character is capitalized, but between
-    two digits they stay: `r1_1` and `r11` are different names (REQ-SWR-014)."""
-    before = match.string[match.start() - 1]
-    if before.isdigit() and match[1].isdigit():
-        return match[0]
-    return match[1].upper()
-
-
-def lower_camel(name: str) -> str:
-    """Camel case with a lower-case first letter if an underscore was removed."""
-    result = camel(name)
-    return result[:1].lower() + result[1:] if result != name else name
-
-
-def upper_camel(name: str) -> str:
-    """Camel case with an upper-case first letter: `thermostat_structure`."""
-    result = camel(name)
-    return result[:1].upper() + result[1:]
+def written(name: str) -> str:
+    """A name as it is written in the model (A-57)."""
+    return name
 
 
 def quote(name: str) -> str:

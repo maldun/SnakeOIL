@@ -402,14 +402,14 @@
 - Level: low   Subject: StructureReader
 - Group: Action reading
 - Text: The StructureReader shall read each class nested in an action class, whose only base is Action, as an action usage with its own parameters in source order.
-- Rationale: Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name in lower camel case.
+- Rationale: Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name as written (A-58).
 - Parent: REQ-RDR-012
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-030
 - Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
 
 ### REQ-SRD-031 – Action parameters
 - Level: low   Subject: StructureReader

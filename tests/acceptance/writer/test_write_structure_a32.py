@@ -50,7 +50,7 @@ def one_error(body: str, *names: str) -> None:
         ('    lamp: Lamp\n    stop = satisfy(Stop, by="lamp")\n', "lamp"),
         (
             (
-                "    class Holder(Part):\n        lamp_b: Lamp\n\n"
+                "    class holder(Part):\n        lamp_b: Lamp\n\n"
                 '    stop = satisfy(Stop, by="holder.sub")\n'
             ),
             "holder",
@@ -146,24 +146,28 @@ def test_tc_swr_078_a_port_method_in_a_context_gets_its_definition() -> None:
 
     # Then the definition comes before the usage that names it
     assert problems == []
-    assert text.count("port def ContextTurnPort") == 1
-    assert text.index("port def ContextTurnPort") < text.index("part context {")
+    assert text.count("port def Context_turn_Port") == 1
+    assert text.index("port def Context_turn_Port") < text.index("part Context {")
 
 
 @pytest.mark.req("REQ-SWR-064")
-def test_tc_swr_079_nested_members_of_a_context_are_name_checked() -> None:
-    """TC-SWR-079: two nested members with one SysML name are an error.
+def test_tc_swr_079_nested_members_of_a_context_with_different_names_are_two_members() -> (
+    None
+):
+    """TC-SWR-079: the nested members of a context are checked like those of a part.
 
-    Example: `max_safe` and `maxSafe` in a nested part.
+    Example: `max_safe` and `maxSafe` in a nested part are two names, no error (A-57).
     """
-    # Given a context with a nested part whose two members get one SysML name
+    # Given a context with a nested part whose members differ in the use of underscores
     body = CONTEXT + (
         "    class Inner(Part):\n        max_safe: Lamp\n        maxSafe: Lamp\n"
     )
 
     # When it is written
-    # Then there is one error that names both members
-    one_error(body, "max_safe", "maxSafe")
+    _, problems = write(body)
+
+    # Then there is no error
+    assert [p for p in problems if p.kind == "error"] == []
 
 
 @pytest.mark.req("REQ-SRD-101")

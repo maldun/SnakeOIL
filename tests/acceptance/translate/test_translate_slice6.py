@@ -65,10 +65,10 @@ def test_tc_beh_006_the_subject_is_declared_and_guards_read_from_it(
     # the transition reads from it, and no feature is declared for the guard
     text = out.getvalue()
     assert code == 0
-    assert "    state def GameFlow {\n        ref snakeGame : SnakeGame;\n" in text
+    assert "    state def GameFlow {\n        ref _SnakeGame : SnakeGame;\n" in text
     assert (
-        'transition begin first idle if snakeGame.keyIn == "space" '
-        "and not snakeGame.over then running;"
+        'transition begin first Idle if _SnakeGame.key_in == "space" '
+        "and not _SnakeGame.over then Running;"
     ) in text
     body = text[text.index("state def GameFlow") :]
     assert "attribute" not in body

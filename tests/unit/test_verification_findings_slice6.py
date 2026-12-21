@@ -121,15 +121,16 @@ def test_tc_srd_058_an_annotated_initial_is_seen() -> None:
 
 
 @pytest.mark.req("REQ-SWR-036")
-@pytest.mark.parametrize("subject", ["gadget", "do"])
-def test_tc_swr_040_a_subject_named_like_its_reference_is_an_error(
+@pytest.mark.parametrize("subject", ["gadget", "do", "Gadget"])
+def test_tc_swr_040_the_subject_reference_has_a_leading_underscore(
     subject: str,
 ) -> None:
-    """TC-SWR-040: a part in lower camel case gives a reference with the name of its type.
+    """TC-SWR-040 (A-58): the reference to the subject is `_` and the class name.
 
-    Example: `class gadget(Part)` would give `ref gadget : gadget;`, which the pilot rejects.
+    Example: `class gadget(Part)` gives `ref _gadget : gadget;`, which the pilot accepts, where
+    `ref gadget : gadget;` is rejected.
     """
-    # Given a part written in lower camel case and a machine on it
+    # Given a part and a machine on it
     model = StructureModel(
         "m",
         parts=[PartDef(subject, 1, [])],
@@ -140,9 +141,9 @@ def test_tc_swr_040_a_subject_named_like_its_reference_is_an_error(
 
     # When it is written
     diagnostics = Diagnostics()
-    write_structure(model, diagnostics)
+    text = write_structure(model, diagnostics)
 
-    # Then there is one error naming the machine and the subject, at the line of the machine
-    errors = [p for p in diagnostics.problems if p.kind == "error"]
-    assert [(p.name, p.line) for p in errors] == [("M", 3)]
-    assert subject in errors[0].message
+    # Then there is no problem and the reference is written with the underscore
+    assert [p for p in diagnostics.problems if p.kind == "error"] == []
+    quoted = "'do'" if subject == "do" else subject
+    assert f"ref _{subject} : {quoted};" in text

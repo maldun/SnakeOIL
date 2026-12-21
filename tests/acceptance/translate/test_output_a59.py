@@ -94,14 +94,14 @@ def _translate_limited(model: Path, output: Path) -> subprocess.CompletedProcess
 def test_a_file_name_with_umlauts_gives_the_same_package(
     tmp_path: Path, environment: dict[str, str]
 ) -> None:
-    """Example: `grün.pyoil` is `package 'Grün'` in every locale."""
+    """Example: `grün.pyoil` is `package 'grün'` in every locale (A-57: the module name as it is)."""
     # Given a model whose file name is UTF-8, and a locale that is not
     path = _model(tmp_path, "grün.pyoil")
     # When it is translated to standard output
     done = _run([str(path)], environment, stdout=subprocess.PIPE)
     # Then the package is named as in a UTF-8 locale
     assert done.returncode == 0, done.stderr
-    assert done.stdout.decode("utf-8").startswith("package 'Grün' {")
+    assert done.stdout.decode("utf-8").startswith("package 'grün' {")
 
 
 @pytest.mark.req("REQ-TRN-006")
@@ -134,7 +134,7 @@ def test_the_output_keeps_its_mode_and_a_link_stays_a_link(tmp_path: Path) -> No
     # Then the target holds the text, with its mode, and the link is still one
     assert code == 0
     assert link.is_symlink()
-    assert target.read_text().startswith("package M {")
+    assert target.read_text().startswith("package m {")
     assert stat.S_IMODE(target.stat().st_mode) == 0o640
 
 
@@ -169,7 +169,7 @@ def test_an_output_that_is_no_regular_file_is_written_into(tmp_path: Path) -> No
     reader.join(timeout=10)
     # Then the reader gets the text and the pipe is still a pipe
     assert done.returncode == 0, done.stderr
-    assert received and received[0].startswith("package M {")
+    assert received and received[0].startswith("package m {")
     assert fifo.is_fifo()
 
 
@@ -187,7 +187,7 @@ def test_the_output_file_is_written_into_not_replaced(tmp_path: Path) -> None:
     code = main(arguments, stdout=io.StringIO(), stderr=io.StringIO())
     # Then both names give the new text
     assert code == 0
-    assert other.read_text().startswith("package M {")
+    assert other.read_text().startswith("package m {")
 
 
 @pytest.mark.req("REQ-TRN-005")
@@ -202,7 +202,7 @@ def test_dev_stdout_redirected_to_a_log_keeps_what_follows(tmp_path: Path) -> No
         stream.write(b"AFTER\n")
     # Then the file holds both
     assert done.returncode == 0, done.stderr
-    assert log.read_text().startswith("package M {")
+    assert log.read_text().startswith("package m {")
     assert log.read_text().endswith("AFTER\n")
 
 

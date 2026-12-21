@@ -1,4 +1,4 @@
-package CorpusDerivation {
+package corpus_derivation {
     doc /*
      * Requirement derivation: an original example model of SnakeOIL (the forms of the OMG RequirementDerivationExample).
      *
@@ -35,16 +35,16 @@ package CorpusDerivation {
         part controller : Controller;
     }
 
-    part safetyCase {
+    part SafetyCase {
         doc /* The satisfaction of the requirements. */
         ref :>> vehicle;
-        satisfy requirement stopInTime : StopInTime by vehicle;
-        satisfy requirement brakeForce : BrakeForce by vehicle.brakes;
-        satisfy requirement brakeResponse : BrakeResponse by vehicle.controller;
+        satisfy requirement stop_in_time : StopInTime by vehicle;
+        satisfy requirement brake_force : BrakeForce by vehicle.brakes;
+        satisfy requirement brake_response : BrakeResponse by vehicle.controller;
         #derivation connection : StopDerivation {
-            end stop ::> stopInTime;
-            end force ::> brakeForce;
-            end response ::> brakeResponse;
+            end stop ::> stop_in_time;
+            end force ::> brake_force;
+            end response ::> brake_response;
         }
     }
 }

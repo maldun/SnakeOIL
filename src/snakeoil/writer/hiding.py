@@ -69,7 +69,7 @@ class Spelling:
     """How the writer spells names; passed in, so that the rule follows the writer."""
 
     type_name: Spell
-    member: Spell  # lower camel case
+    member: Spell  # the name as written
     usage: Spell  # a usage named after a class
     action: Spell
     port_definition: Callable[[str, PortDecl | SignaturePort], str]

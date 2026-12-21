@@ -1,4 +1,4 @@
-package Thermostat {
+package thermostat {
     doc /* Room thermostat with requirements: an original example model of SnakeOIL. */
     private import ScalarValues::*;
 
@@ -6,29 +6,29 @@ package Thermostat {
         doc /* Temperature in degrees Celsius. */
     }
 
-    port def TemperatureSensorReadingPort {
+    port def TemperatureSensor_reading_Port {
         out reading : Celsius;
     }
 
     part def TemperatureSensor {
         doc /* Measures the room temperature. */
         attribute limit : Real = 30.0;
-        port reading : TemperatureSensorReadingPort;
+        port reading : TemperatureSensor_reading_Port;
     }
 
-    port def HeaterPowerOnPort {
-        in powerOn : Boolean;
+    port def Heater_power_on_Port {
+        in power_on : Boolean;
     }
 
-    port def HeaterStatusPort {
+    port def Heater_status_Port {
         in setpoint : Celsius;
         out result : Celsius;
     }
 
     part def Heater {
         doc /* Heats the room when switched on. */
-        port powerOn : HeaterPowerOnPort;
-        port status : HeaterStatusPort;
+        port power_on : Heater_power_on_Port;
+        port status : Heater_status_Port;
     }
 
     part def Thermostat {

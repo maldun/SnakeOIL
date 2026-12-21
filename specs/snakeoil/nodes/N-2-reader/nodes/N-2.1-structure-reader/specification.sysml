@@ -571,14 +571,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Action reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name in lower camel case.";
+            attribute 'Rationale' = "Example: `SendOnOffCmd` inside `IlluminateRegion`; the usage name is the class name as written (A-58).";
             attribute 'Parent' = "REQ-RDR-012";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-030";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SRD-030:Parent:REQ-RDR-012' from 'REQ-SRD-030' to 'REQ-RDR-012';
         dependency 'REQ-SRD-030:Verified by:TC-SRD-030' from 'REQ-SRD-030' to 'TC-SRD-030';

@@ -46,7 +46,7 @@ def test_tc_trn_012_a_context_with_parts_is_translated(tmp_path: Path) -> None:
     # Then exit code 0, nothing reported, a usage with the parts and no definition
     assert (code, err.getvalue()) == (0, "")
     text = out.getvalue()
-    assert "part context {" in text
+    assert "part Context {" in text
     assert "part def Context" not in text
-    assert "part user {" in text
-    assert "interface link connect user.cmdPort to device.cmdPort" in text
+    assert "part User {" in text
+    assert "interface link connect User.cmd_port to Device.cmd_port" in text

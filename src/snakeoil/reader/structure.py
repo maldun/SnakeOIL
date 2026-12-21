@@ -236,7 +236,7 @@ class _Reader:
         classes = [n for n in tree.body if isinstance(n, ast.ClassDef)]
         self.check_import_clashes([c for c in classes if id(c) not in mine])
         usage_names = {c.name for c in model.contexts} | {u.name for u in model.usages}
-        self.packages.lowered = {n[:1].lower() + n[1:] for n in usage_names}
+        self.packages.usage_names = usage_names
         self.packages.hidden = {c.name for c in model.contexts} | {
             u.name for u in model.usages if u.name[:1].isupper()
         }

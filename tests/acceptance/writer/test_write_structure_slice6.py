@@ -116,7 +116,7 @@ def test_tc_swr_034_a_state_definition_declares_the_subject() -> None:
 
     # Then the state definition has the reference one step deeper
     assert (
-        "    state def GameFlow {\n        ref snakeGame : SnakeGame;\n    }\n"
+        "    state def GameFlow {\n        ref _SnakeGame : SnakeGame;\n    }\n"
     ) in text
 
 
@@ -137,11 +137,11 @@ def test_tc_swr_035_states_follow_the_entry_transition() -> None:
     # Then the lines are in this order, one step deeper than the state definition
     assert (
         "    state def GameFlow {\n"
-        "        ref snakeGame : SnakeGame;\n"
-        "        entry; then idle;\n"
-        "        state idle;\n"
-        "        state running;\n"
-        "        state over;\n"
+        "        ref _SnakeGame : SnakeGame;\n"
+        "        entry; then Idle;\n"
+        "        state Idle;\n"
+        "        state Running;\n"
+        "        state Over;\n"
         "    }\n"
     ) in text
 
@@ -172,9 +172,9 @@ def test_tc_swr_036_entry_and_exit_actions_carry_the_body_as_a_comment() -> None
 
     # Then the state has a block with the two actions one step deeper
     assert (
-        "        state running {\n"
-        "            entry action resetScore; // g.score = 0\n"
-        "            exit action saveHighscore; // ...\n"
+        "        state Running {\n"
+        "            entry action reset_score; // g.score = 0\n"
+        "            exit action save_highscore; // ...\n"
         "        }\n"
     ) in text
 
@@ -207,9 +207,9 @@ def test_tc_swr_037_transitions_have_one_condition() -> None:
 
     # Then each transition is one line with its condition
     assert (
-        '        transition begin first idle if snakeGame.keyIn == "space" then running;\n'
-        "        transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;\n"
-        '        transition both first idle if snakeGame.keyIn == "q" and snakeGame.wallHit then over;\n'
+        '        transition begin first Idle if _SnakeGame.key_in == "space" then Running;\n'
+        "        transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;\n"
+        '        transition both first Idle if _SnakeGame.key_in == "q" and _SnakeGame.wall_hit then Over;\n'
     ) in text
 
 
@@ -242,14 +242,14 @@ def test_tc_swr_038_state_definitions_keep_their_place() -> None:
 def test_tc_swr_039_names_in_state_machines() -> None:
     """TC-SWR-039: colliding names are errors; a reserved transition name is a warning.
 
-    Example: states my_state and myState; a machine named like the part SnakeGame; `start`.
+    Example: the state my_state twice; a machine named like the part SnakeGame; `start`.
     """
     # Given a machine with colliding states and a transition named start, and a second machine
     # named like the part
     states = [
         StateDef("Idle", True, [], 3),
         StateDef("my_state", False, [], 4),
-        StateDef("myState", False, [], 5),
+        StateDef("my_state", False, [], 5),
     ]
     first = StateMachineDef(
         "GameFlow",
@@ -272,7 +272,7 @@ def test_tc_swr_039_names_in_state_machines() -> None:
     warnings = [p for p in diagnostics.problems if p.kind == "warning"]
     texts = [p.message for p in errors]
     assert len(errors) == 2
-    assert any("my_state" in t and "myState" in t for t in texts)
+    assert any("my_state" in t for t in texts)
     assert any("SnakeGame" in t for t in texts)
     assert [(w.name, w.line) for w in warnings] == [("start", 9)]
 

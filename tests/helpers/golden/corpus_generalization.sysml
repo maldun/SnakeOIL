@@ -1,4 +1,4 @@
-package CorpusGeneralization {
+package corpus_generalization {
     doc /*
      * Generalization: an original example model of SnakeOIL (the forms of OMG training lesson 03).
      *

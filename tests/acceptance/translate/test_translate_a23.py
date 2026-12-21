@@ -128,7 +128,7 @@ def test_tc_syn_006_a_state_machine_is_a_class_with_states(tmp_path: Path) -> No
     # Then the state definition has both states and the entry transition
     assert code == 0, messages
     inner = block(text, "state def LampFlow")
-    assert {"entry; then off;", "state off;", "state on;"} <= set(inner)
+    assert {"entry; then Off;", "state Off;", "state On;"} <= set(inner)
 
 
 @pytest.mark.req("REQ-SYN-007")
@@ -141,8 +141,8 @@ def test_tc_syn_007_a_declarative_port_is_read(tmp_path: Path) -> None:
     text = lamp(tmp_path)
 
     # Then the port usage and the feature of its definition are written
-    assert "port powerOn : HeaterPowerOnPort;" in block(text, "part def Heater")
-    assert "in powerOn : Boolean;" in block(text, "port def HeaterPowerOnPort")
+    assert "port power_on : Heater_power_on_Port;" in block(text, "part def Heater")
+    assert "in power_on : Boolean;" in block(text, "port def Heater_power_on_Port")
 
 
 @pytest.mark.req("REQ-SYN-009")
@@ -184,7 +184,7 @@ def test_tc_syn_010_a_signature_port_is_read(tmp_path: Path) -> None:
     text = lamp(tmp_path)
 
     # Then the definition of status holds the input and the output
-    assert block(text, "port def HeaterStatusPort") == [
+    assert block(text, "port def Heater_status_Port") == [
         "in setpoint : Celsius;",
         "out result : Celsius;",
     ]
@@ -200,8 +200,8 @@ def test_tc_str_001_one_package_named_after_the_module(tmp_path: Path) -> None:
     lines = lamp(tmp_path).splitlines()
 
     # Then there is one package and its brace closes the text
-    assert [x for x in lines if x.startswith("package ")] == ["package Lamp {"]
-    assert lines[0] == "package Lamp {" and lines[-1] == "}"
+    assert [x for x in lines if x.startswith("package ")] == ["package lamp {"]
+    assert lines[0] == "package lamp {" and lines[-1] == "}"
 
 
 @pytest.mark.req("REQ-STR-002")
@@ -279,22 +279,22 @@ def test_tc_str_006_scalar_and_unit_members_are_attributes(tmp_path: Path) -> No
     text = lamp(tmp_path)
 
     # Then both kinds are attributes
-    assert block(text, "part def Sensor") == ["attribute maxValue : Celsius;"]
+    assert block(text, "part def Sensor") == ["attribute max_value : Celsius;"]
     assert "attribute count : Integer;" in block(text, "part def Heater")
 
 
 @pytest.mark.req("REQ-STR-007")
-def test_tc_str_007_member_names_in_lower_camel_case(tmp_path: Path) -> None:
-    """TC-STR-007: member names are converted, type names are kept.
+def test_tc_str_007_member_names_are_written_as_they_are(tmp_path: Path) -> None:
+    """TC-STR-007: member and type names are written as they are (A-57).
 
-    Example: `power_on` gives `powerOn`.
+    Example: `power_on` stays `power_on`.
     """
     # Given the lamp model / When it is translated
     text = lamp(tmp_path)
 
-    # Then the member names are in lower camel case
-    assert "maxValue" in text and "max_value" not in text
-    assert "powerOn" in text and "power_on" not in text
+    # Then the member names are as written, not converted to camel case
+    assert "max_value" in text and "maxValue" not in text
+    assert "power_on" in text and "powerOn" not in text
     # And the type names are unchanged
     for line in (
         "attribute def Celsius :> Real;",
@@ -314,8 +314,8 @@ def test_tc_str_008_a_declarative_port(tmp_path: Path) -> None:
     text = lamp(tmp_path)
 
     # Then definition and usage are written
-    assert block(text, "port def HeaterPowerOnPort") == ["in powerOn : Boolean;"]
-    assert "port powerOn : HeaterPowerOnPort;" in block(text, "part def Heater")
+    assert block(text, "port def Heater_power_on_Port") == ["in power_on : Boolean;"]
+    assert "port power_on : Heater_power_on_Port;" in block(text, "part def Heater")
 
 
 @pytest.mark.req("REQ-STR-009")
@@ -328,11 +328,11 @@ def test_tc_str_009_a_signature_port(tmp_path: Path) -> None:
     text = lamp(tmp_path)
 
     # Then definition and usage are written
-    assert block(text, "port def HeaterStatusPort") == [
+    assert block(text, "port def Heater_status_Port") == [
         "in setpoint : Celsius;",
         "out result : Celsius;",
     ]
-    assert "port status : HeaterStatusPort;" in block(text, "part def Heater")
+    assert "port status : Heater_status_Port;" in block(text, "part def Heater")
 
 
 @pytest.mark.req("REQ-STR-010")

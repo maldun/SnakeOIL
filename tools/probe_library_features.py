@@ -179,11 +179,16 @@ def rejected(pilot: Pilot, tag: str, names: list[str], make: Probe) -> set[str]:
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         files = []
-        for name in names:
-            text = translate(make(name), work, name)
+        probes: dict[str, str] = {}
+        for index, name in enumerate(names):
+            # A neutral file name: the module name is the package, and a package named
+            # like a library feature would change the verdict (A-57).
+            key = f"P{index}"
+            text = translate(make(name), work, key)
             if text is None:
                 continue
-            file = work / f"{name}.sysml"
+            probes[key] = name
+            file = work / f"{key}.sysml"
             file.write_text(text, "utf-8")
             files.append(file)
         if not files:
@@ -194,7 +199,7 @@ def rejected(pilot: Pilot, tag: str, names: list[str], make: Probe) -> set[str]:
     found = re.findall(r"== /work/(\w+)\.sysml -> (\w+)", output)
     if len(found) != len(files):
         raise PilotUnavailable(f"{len(found)} verdicts for {len(files)} probes")
-    return {n for n, verdict in found if verdict == "REJECTED"}
+    return {probes[key] for key, verdict in found if verdict == "REJECTED"}
 
 
 def resolved(pilot: Pilot, tag: str, names: list[str], place: str) -> set[str]:

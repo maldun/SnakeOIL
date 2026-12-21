@@ -39,20 +39,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| ## Requirements
         //|
         requirement def <'REQ-SWR-001'> ReqSwr001 {
-            doc /* The StructureWriter shall name the package after the model module in upper camel case. */
+            doc /* The StructureWriter shall name the package after the model module as it is written. */
             attribute '@Title' = "Package name";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Package and types";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: module `thermostat_structure` gives `package ThermostatStructure`.";
+            attribute 'Rationale' = "Example: module `thermostat_structure` gives `package thermostat_structure`.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-001";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-001:Parent:REQ-WRT-001' from 'REQ-SWR-001' to 'REQ-WRT-001';
         dependency 'REQ-SWR-001:Verified by:TC-SWR-001' from 'REQ-SWR-001' to 'TC-SWR-001';
@@ -147,20 +147,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-006:Parent:REQ-WRT-001' from 'REQ-SWR-006' to 'REQ-WRT-001';
         dependency 'REQ-SWR-006:Verified by:TC-SWR-006' from 'REQ-SWR-006' to 'TC-SWR-006';
         requirement def <'REQ-SWR-007'> ReqSwr007 {
-            doc /* The StructureWriter shall write member names in lower camel case. */
+            doc /* The StructureWriter shall write member names as they are in the model. */
             attribute '@Title' = "Member names";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-STR-007. Example: `max_safe` gives `maxSafe`.";
+            attribute 'Rationale' = "REQ-STR-007. Example: `max_safe` stays `max_safe`.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-007";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-007:Parent:REQ-WRT-001' from 'REQ-SWR-007' to 'REQ-WRT-001';
         dependency 'REQ-SWR-007:Verified by:TC-SWR-007' from 'REQ-SWR-007' to 'TC-SWR-007';
@@ -171,14 +171,14 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; the port name is written in upper camel case. Example: port power_on of Heater gives `port def HeaterPowerOnPort { in powerOn : Boolean; }` and `port powerOn : HeaterPowerOnPort;`; the same port in the nested part Coil of Heater gives `port def HeaterCoilPowerOnPort`. The same rule holds for signature ports (REQ-SWR-009).";
+            attribute 'Rationale' = "REQ-STR-008. The owner is the part, followed by the names of the nested parts around the port; owner, nested parts and port name are joined with underscores and end in `_Port` (A-57). Example: port power_on of Heater gives `port def Heater_power_on_Port { in power_on : Boolean; }` and `port power_on : Heater_power_on_Port;`; the same port in the nested part Coil of Heater gives `port def Heater_Coil_power_on_Port`. The same rule holds for signature ports (REQ-SWR-009).";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-008, TC-SWR-023";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-008:Parent:REQ-WRT-001' from 'REQ-SWR-008' to 'REQ-WRT-001';
         dependency 'REQ-SWR-008:Verified by:TC-SWR-008' from 'REQ-SWR-008' to 'TC-SWR-008';
@@ -276,20 +276,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-013:Parent:REQ-WRT-001' from 'REQ-SWR-013' to 'REQ-WRT-001';
         dependency 'REQ-SWR-013:Verified by:TC-SWR-013' from 'REQ-SWR-013' to 'TC-SWR-013';
         requirement def <'REQ-SWR-014'> ReqSwr014 {
-            doc /* The StructureWriter shall remove underscores that stand between two letters or digits, unless both of these are digits, capitalize the character after them, and keep every other underscore. */
-            attribute '@Title' = "Camel case rule";
+            doc /* The StructureWriter shall write every name exactly as it is in the model: it shall neither remove nor add an underscore and shall not change the case of a letter. */
+            attribute '@Title' = "Names are not converted";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Names";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Replaces the reading of REQ-SWR-007 for odd names (F-5). Examples: `max_safe` gives `maxSafe`, `a__b` gives `aB`, `_x` and `_` stay as they are, `x_` stays `x_`, `r1_1` stays `r1_1`, `x1_y` gives `x1Y`, `a_1` gives `a1`. A-22 (verification of G-MVP, F-2): the underscore between two digits is kept, because `r1_1` of the OMG derivation example became `r11`, the name of another thing.";
+            attribute 'Rationale' = "A-57 replaces the camel case rule (F-5, A-22). Examples: `max_safe`, `a__b`, `_x`, `x_`, `r1_1` and `a_1` stay as they are. The old conversion lives on in the comparison with the originals (REQ-CHK-017).";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-014";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits)";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-22 proposed 2026-12-05 (digits); A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-014:Parent:REQ-WRT-001' from 'REQ-SWR-014' to 'REQ-WRT-001';
         dependency 'REQ-SWR-014:Verified by:TC-SWR-014' from 'REQ-SWR-014' to 'TC-SWR-014';
@@ -300,14 +300,14 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Names";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Found by the slice 2 verification (F-6): `max_safe` and `maxSafe`, port `p_q` and `pQ` and a signature parameter called `result` all collide; the pilot only warns. Example: error naming `max_safe` and `maxSafe`.";
+            attribute 'Rationale' = "Found by the slice 2 verification (F-6); since A-57 names are not converted, so only a name that is used twice collides. Example: error naming `max_safe` for two members `max_safe`.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-015";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-015:Parent:REQ-WRT-001' from 'REQ-SWR-015' to 'REQ-WRT-001';
         dependency 'REQ-SWR-015:Verified by:TC-SWR-015' from 'REQ-SWR-015' to 'TC-SWR-015';
@@ -366,20 +366,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-018:Parent:REQ-WRT-006' from 'REQ-SWR-018' to 'REQ-WRT-006';
         dependency 'REQ-SWR-018:Verified by:TC-SWR-019' from 'REQ-SWR-018' to 'TC-SWR-019';
         requirement def <'REQ-SWR-019'> ReqSwr019 {
-            doc /* The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name in camel case with a lower-case first letter. */
+            doc /* The StructureWriter shall write a nested part as `part name { ... }` with its members inside, one indentation step deeper, and its name as written. */
             attribute '@Title' = "Nested part usages";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `ReflectingSource` gives `part reflectingSource {`. The first letter is lower-cased also if the class name has no underscore.";
+            attribute 'Rationale' = "Example: `ReflectingSource` gives `part ReflectingSource {` (A-58: the translator derives no name; the comparison lowers the first letter).";
             attribute 'Parent' = "REQ-WRT-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-020, TC-SWR-023";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-019:Parent:REQ-WRT-006' from 'REQ-SWR-019' to 'REQ-WRT-006';
         dependency 'REQ-SWR-019:Verified by:TC-SWR-020' from 'REQ-SWR-019' to 'TC-SWR-020';
@@ -427,14 +427,14 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Action elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The nested name is in camel case with a lower-case first letter (REQ-SWR-019). Example: `action sendOnOffCmd {`.";
+            attribute 'Rationale' = "The nested name is written as it is (REQ-SWR-019, A-58). Example: `action SendOnOffCmd {`.";
             attribute 'Parent' = "REQ-WRT-007";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-024";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-022:Parent:REQ-WRT-007' from 'REQ-SWR-022' to 'REQ-WRT-007';
         dependency 'REQ-SWR-022:Verified by:TC-SWR-024' from 'REQ-SWR-022' to 'TC-SWR-024';
@@ -475,20 +475,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-024:Parent:REQ-WRT-007' from 'REQ-SWR-024' to 'REQ-WRT-007';
         dependency 'REQ-SWR-024:Verified by:TC-SWR-026' from 'REQ-SWR-024' to 'TC-SWR-026';
         requirement def <'REQ-SWR-025'> ReqSwr025 {
-            doc /* The StructureWriter shall write an action usage as `action name : Type;` with its name in camel case with a lower-case first letter. */
+            doc /* The StructureWriter shall write an action usage as `action name : Type;` with its name as written. */
             attribute '@Title' = "Action usages";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Action elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `illuminate_region` gives `action illuminateRegion : IlluminateRegion;`.";
+            attribute 'Rationale' = "Example: `illuminate_region` gives `action illuminate_region : IlluminateRegion;`.";
             attribute 'Parent' = "REQ-WRT-007";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-027";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-025:Parent:REQ-WRT-007' from 'REQ-SWR-025' to 'REQ-WRT-007';
         dependency 'REQ-SWR-025:Verified by:TC-SWR-027' from 'REQ-SWR-025' to 'TC-SWR-027';
@@ -547,40 +547,40 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-028:Parent:REQ-WRT-002' from 'REQ-SWR-028' to 'REQ-WRT-002';
         dependency 'REQ-SWR-028:Verified by:TC-SWR-030' from 'REQ-SWR-028' to 'TC-SWR-030';
         requirement def <'REQ-SWR-029'> ReqSwr029 {
-            doc /* If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name after camel-casing, then the StructureWriter shall report an error naming both. */
+            doc /* If two members of one action (parameters, nested actions or flows), two action usages, or an action usage and a definition of the package, get the same name, then the StructureWriter shall report an error naming both. */
             attribute '@Title' = "Name collisions in actions";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Action layout and problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Applies the collision rule of REQ-SWR-014 and REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: `my_x` and `myX`; the usage `glow` and the attribute definition `glow`.";
+            attribute 'Rationale' = "Applies the collision rule of REQ-SWR-015 to the members of an action and to action usages; the members of one action share one namespace, and the action usages share the package namespace with the definitions (A-13). Example: the usage `glow` and the attribute definition `glow`.";
             attribute 'Parent' = "REQ-SWR-015, REQ-WRT-007";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-031, TC-SWR-032";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-11-27; A-13 approved 2026-11-28 (maldun), wording follows the implemented behavior; A-23 proposed 2026-12-05: parent REQ-WRT-007 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-029:Parent:REQ-SWR-015' from 'REQ-SWR-029' to 'REQ-SWR-015';
         dependency 'REQ-SWR-029:Parent:REQ-WRT-007' from 'REQ-SWR-029' to 'REQ-WRT-007';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-031' from 'REQ-SWR-029' to 'TC-SWR-031';
         dependency 'REQ-SWR-029:Verified by:TC-SWR-032' from 'REQ-SWR-029' to 'TC-SWR-032';
         requirement def <'REQ-SWR-037'> ReqSwr037 {
-            doc /* The StructureWriter shall write each member of an attribute definition as an attribute usage with its camel case name and its type inside the attribute definition. */
+            doc /* The StructureWriter shall write each member of an attribute definition as an attribute usage with its name as written and its type inside the attribute definition. */
             attribute '@Title' = "Attribute definition members";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.";
+            attribute 'Rationale' = "Example: `attribute def VehicleStatus { attribute gear_setting : Integer; }`.";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-041";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-037:Parent:REQ-WRT-009' from 'REQ-SWR-037' to 'REQ-WRT-009';
         dependency 'REQ-SWR-037:Verified by:TC-SWR-041' from 'REQ-SWR-037' to 'TC-SWR-041';
@@ -657,7 +657,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-041:Parent:REQ-WRT-009' from 'REQ-SWR-041' to 'REQ-WRT-009';
         dependency 'REQ-SWR-041:Verified by:TC-SWR-045' from 'REQ-SWR-041' to 'TC-SWR-045';
         requirement def <'REQ-SWR-042'> ReqSwr042 {
-            doc /* The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its camel case name after the type. */
+            doc /* The StructureWriter shall write the subsetted member of a part usage as the keyword subsets and its name as written after the type. */
             attribute '@Title' = "Subsets";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -670,25 +670,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-046";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-042:Parent:REQ-WRT-009' from 'REQ-SWR-042' to 'REQ-WRT-009';
         dependency 'REQ-SWR-042:Verified by:TC-SWR-046' from 'REQ-SWR-042' to 'TC-SWR-046';
         requirement def <'REQ-SWR-043'> ReqSwr043 {
-            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its camel case name after the type. */
+            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type. */
             attribute '@Title' = "Redefines";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part smallEng : SmallEngine redefines eng;`.";
+            attribute 'Rationale' = "Example: `part small_eng : SmallEngine redefines eng;`.";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-047";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';

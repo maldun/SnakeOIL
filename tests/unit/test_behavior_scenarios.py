@@ -34,7 +34,7 @@ def test_tc_beh_001_a_machine_and_its_states_are_a_state_definition() -> None:
     # Then the state definition holds exactly the three states
     states = [s.strip() for s in lines if s.strip().startswith("state ")]
     assert states[0] == "state def GameFlow {"
-    assert states[1:] == ["state idle;", "state running {", "state over;"]
+    assert states[1:] == ["state Idle;", "state Running {", "state Over;"]
 
 
 @pytest.mark.req("REQ-BEH-002")
@@ -48,8 +48,8 @@ def test_tc_beh_002_the_initial_state_is_the_target_of_the_entry_transition() ->
 
     # Then the entry transition comes after the reference and before the states
     start = next(i for i, line in enumerate(lines) if line.startswith("ref "))
-    assert lines[start + 1] == "entry; then idle;"
-    assert lines[start + 2].startswith("state idle")
+    assert lines[start + 1] == "entry; then Idle;"
+    assert lines[start + 2].startswith("state Idle")
 
 
 @pytest.mark.req("REQ-BEH-003")
@@ -63,9 +63,9 @@ def test_tc_beh_003_entry_and_exit_actions() -> None:
 
     # Then only the state running has the two action lines
     assert (
-        "        state running {\n"
-        "            entry action resetScore; // ...\n"
-        "            exit action saveHighscore; // ...\n"
+        "        state Running {\n"
+        "            entry action reset_score; // ...\n"
+        "            exit action save_highscore; // ...\n"
         "        }\n"
     ) in text
     assert text.count("action ") == 2
@@ -83,10 +83,10 @@ def test_tc_beh_004_transitions() -> None:
     # Then the two transitions follow the states, in this order
     transitions = [s for s in lines if s.startswith("transition ")]
     assert transitions == [
-        'transition begin first idle if snakeGame.keyIn == "space" then running;',
-        "transition crash first running if snakeGame.wallHit or snakeGame.selfHit then over;",
+        'transition begin first Idle if _SnakeGame.key_in == "space" then Running;',
+        "transition crash first Running if _SnakeGame.wall_hit or _SnakeGame.self_hit then Over;",
     ]
-    assert lines.index(transitions[0]) > lines.index("state over;")
+    assert lines.index(transitions[0]) > lines.index("state Over;")
 
 
 @pytest.mark.req("REQ-BEH-005")
@@ -118,7 +118,7 @@ def test_tc_beh_005_trigger_and_guard_are_one_condition(tmp_path: Path) -> None:
 
     # Then the first condition joins both with `and`, the second is the guard alone
     assert (
-        'transition begin first idle if snakeGame.keyIn == "space" '
-        "and not snakeGame.over then running;"
+        'transition begin first Idle if _SnakeGame.key_in == "space" '
+        "and not _SnakeGame.over then Running;"
     ) in text
-    assert "transition crash first running if snakeGame.over then over;" in text
+    assert "transition crash first Running if _SnakeGame.over then Over;" in text

@@ -20,9 +20,9 @@ from snakeoil.translate import main as translate
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-
 import model_graph
 from model_compare import ModelRunner
+from model_names import to_original_style
 
 pytestmark = [
     pytest.mark.large,
@@ -86,6 +86,7 @@ def port_and_original(name: str, folder: Path) -> tuple[Path, Path]:
         [str(port), "-o", str(translated)], stdout=io.StringIO(), stderr=io.StringIO()
     )
     assert status == 0
+    translated.write_text(to_original_style(translated.read_text("utf-8")), "utf-8")
     return original, translated
 
 

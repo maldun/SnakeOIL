@@ -124,11 +124,11 @@ def test_tc_swr_073_states_and_transitions_keep_their_order() -> None:
     found = places(
         MACHINE,
         [
-            "ref lamp : Lamp;",
-            "entry; then off;",
-            "state off;",
+            "ref _Lamp : Lamp;",
+            "entry; then Off;",
+            "state Off;",
             "transition stay",
-            "state lit;",
+            "state Lit;",
             "transition back",
         ],
     )

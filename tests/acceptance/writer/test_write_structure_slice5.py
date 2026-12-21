@@ -197,8 +197,8 @@ def test_tc_swr_024_an_action_definition_has_nested_actions_one_step_deeper() ->
     # Then the blocks are as expected
     assert (
         "    action def IlluminateRegion {\n"
-        "        action sendOnOffCmd {\n"
-        "            out onOffCmd : OnOffCmd;\n"
+        "        action SendOnOffCmd {\n"
+        "            out on_off_cmd : OnOffCmd;\n"
         "        }\n"
         "    }\n"
     ) in text
@@ -235,7 +235,7 @@ def test_tc_swr_025_parameters_are_typed_or_untyped() -> None:
 
     # Then both lines are there
     assert "            out light : Light;" in lines
-    assert "            in onOffCmd;" in lines
+    assert "            in on_off_cmd;" in lines
 
 
 @pytest.mark.req("REQ-SWR-024")
@@ -261,7 +261,7 @@ def test_tc_swr_026_a_succession_flow_is_written_in_its_action() -> None:
     lines = lines_of(write(model))
 
     # Then the flow line is inside the action definition
-    flow = "        succession flow lightFlow from produceDirectedLight.light to reflectLight.light;"
+    flow = "        succession flow light_flow from ProduceDirectedLight.light to ReflectLight.light;"
     assert flow in lines
     assert lines.index("    action def A {") < lines.index(flow) < lines.index("    }")
 
@@ -283,7 +283,7 @@ def test_tc_swr_027_an_action_usage_follows_its_definition() -> None:
     lines = lines_of(write(model))
 
     # Then the usage line is right after the closing brace
-    at = lines.index("    action illuminateRegion : IlluminateRegion;")
+    at = lines.index("    action illuminate_region : IlluminateRegion;")
     assert lines[at - 1] == "    }"
 
 
@@ -298,7 +298,7 @@ def part_model(*members: object) -> StructureModel:
 def test_tc_swr_028_performs_with_and_without_bindings() -> None:
     """TC-SWR-028: a perform with an out binding is a block, one without a binding is a line.
 
-    Example: `perform illuminateRegion.sendOnOffCmd {` with `out onOffCmd = onOffCmdPort.onOffCmd;`.
+    Example: `perform illuminate_region.SendOnOffCmd {` with `out on_off_cmd = on_off_cmd_port.on_off_cmd;`.
     """
     # Given a part with a port and two performs
     model = part_model(
@@ -317,11 +317,11 @@ def test_tc_swr_028_performs_with_and_without_bindings() -> None:
 
     # Then the block and the line are as expected
     assert (
-        "        perform illuminateRegion.sendOnOffCmd {\n"
-        "            out onOffCmd = onOffCmdPort.onOffCmd;\n"
+        "        perform illuminate_region.SendOnOffCmd {\n"
+        "            out on_off_cmd = on_off_cmd_port.on_off_cmd;\n"
         "        }\n"
     ) in text
-    assert "        perform illuminateRegion.reflectLight;" in lines_of(text)
+    assert "        perform illuminate_region.ReflectLight;" in lines_of(text)
 
 
 @pytest.mark.req("REQ-SWR-027")
@@ -347,8 +347,8 @@ def test_tc_swr_029_an_interface_with_a_perform_has_a_block() -> None:
 
     # Then the block is as expected
     assert (
-        "        interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort {\n"
-        "            perform illuminateRegion.onOffCmdFlow;\n"
+        "        interface user_to_flashlight connect User.on_off_cmd_port to Flashlight.on_off_cmd_port {\n"
+        "            perform illuminate_region.on_off_cmd_flow;\n"
         "        }\n"
     ) in text
 
@@ -375,7 +375,7 @@ def test_tc_swr_030_definitions_and_usages_keep_their_order() -> None:
     marks = [
         "part def Context",
         "action def IlluminateRegion",
-        "action illuminateRegion : IlluminateRegion;",
+        "action illuminate_region : IlluminateRegion;",
         "port def OnOffCmdPort",
     ]
     positions = [text.index(m) for m in marks]
@@ -384,7 +384,7 @@ def test_tc_swr_030_definitions_and_usages_keep_their_order() -> None:
 
 @pytest.mark.req("REQ-SWR-029")
 def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
-    """TC-SWR-031: parameters my_x and myX, and usages my_use and myUse collide.
+    """TC-SWR-031: parameters my_x twice, and usages my_use twice collide.
 
     Example: one error naming my_x and myX and one naming my_use and myUse.
     """
@@ -395,12 +395,15 @@ def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
             ActionDef(
                 "A",
                 1,
-                [ActionParam("my_x", "in", None, 2), ActionParam("myX", "in", None, 3)],
+                [
+                    ActionParam("my_x", "in", None, 2),
+                    ActionParam("my_x", "in", None, 3),
+                ],
             )
         ],
         action_usages=[
             ActionUsage("my_use", "A", 4),
-            ActionUsage("myUse", "A", 5),
+            ActionUsage("my_use", "A", 5),
         ],
     )
 
@@ -412,8 +415,8 @@ def test_tc_swr_031_name_collisions_in_actions_are_errors() -> None:
     errors = [p for p in diagnostics.problems if p.kind == "error"]
     assert len(errors) == 2
     texts = [p.message for p in errors]
-    assert any("my_x" in t and "myX" in t for t in texts)
-    assert any("my_use" in t and "myUse" in t for t in texts)
+    assert any("my_x" in t for t in texts)
+    assert any("my_use" in t for t in texts)
 
 
 @pytest.mark.req("REQ-WRT-007")

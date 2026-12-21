@@ -98,7 +98,7 @@ def test_tc_srd_026_a_port_connected_to_itself() -> None:
 
     # Then one warning and the interface in the text
     assert found(diagnostics) == [("warning", "echo", 12)]
-    assert "interface echo connect a.p to a.p;" in text
+    assert "interface echo connect A.p to A.p;" in text
 
 
 @pytest.mark.req("REQ-SRD-026")

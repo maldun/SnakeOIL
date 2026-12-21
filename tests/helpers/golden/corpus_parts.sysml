@@ -1,4 +1,4 @@
-package CorpusParts {
+package corpus_parts {
     doc /*
      * Part definitions: an original example model of SnakeOIL (the forms of OMG training lesson 02).
      *
@@ -8,8 +8,8 @@ package CorpusParts {
 
     attribute def VehicleStatus {
         doc /* The state of the drive. */
-        attribute gearSetting : Integer;
-        attribute acceleratorPosition : Real;
+        attribute gear_setting : Integer;
+        attribute accelerator_position : Real;
     }
 
     part def Engine {

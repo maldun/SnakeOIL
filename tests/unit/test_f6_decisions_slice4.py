@@ -35,7 +35,7 @@ def test_f6_a_port_connected_to_itself_is_accepted_with_a_warning() -> None:
     (problem,) = diagnostics.problems
     assert (problem.kind, problem.name, problem.line) == ("warning", "echo", 12)
     assert "same port" in problem.message
-    assert "interface echo connect a.p to a.p;" in text
+    assert "interface echo connect A.p to A.p;" in text
 
 
 @pytest.mark.req("REQ-SRD-026")
@@ -161,8 +161,9 @@ def test_f6_port_definitions_of_nested_ports_are_named_by_the_owner_path() -> No
     # Then the definition, its use and the usage names are as in the scenario
     assert diagnostics.problems == []
     assert (
-        "    port def HeaterCoilPowerOnPort {\n        in powerOn : Boolean;\n" in text
+        "    port def Heater_Coil_power_on_Port {\n        in power_on : Boolean;\n"
+        in text
     )
-    assert "            port powerOn : HeaterCoilPowerOnPort;\n" in text
-    assert "        part coil {\n" in text
-    assert "        part spot {\n" in text
+    assert "            port power_on : Heater_Coil_power_on_Port;\n" in text
+    assert "        part Coil {\n" in text
+    assert "        part Spot {\n" in text

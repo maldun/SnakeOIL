@@ -59,8 +59,8 @@ def test_tc_swr_041_attribute_definition_members() -> None:
     # Then the members stand one step deeper, in order
     assert (
         "    attribute def VehicleStatus {\n"
-        "        attribute gearSetting : Integer;\n"
-        "        attribute acceleratorPosition : Real;\n"
+        "        attribute gear_setting : Integer;\n"
+        "        attribute accelerator_position : Real;\n"
         "    }\n"
     ) in text
 
@@ -235,7 +235,7 @@ def test_tc_swr_047_redefines() -> None:
     text = write(model)
 
     # Then the lines are as in the example
-    assert "        part smallEng : SmallEngine redefines eng;\n" in text
+    assert "        part small_eng : SmallEngine redefines eng;\n" in text
     assert "        part cyl : Cylinder[4] redefines cyl;\n" in text
 
 

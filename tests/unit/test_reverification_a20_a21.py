@@ -64,10 +64,10 @@ def test_f1_a_comment_about_a_context_is_an_error() -> None:
     assert model.comments == []
 
 
-def test_f2_a_comment_name_is_compared_after_lowering() -> None:
-    """F-2: `c = comment(...)` and the context `C` both become `c`.
+def test_f2_a_comment_name_and_a_context_name_that_differ_are_two_names() -> None:
+    """F-2 (A-57): `c = comment(...)` and the context `C` are two names, no clash.
 
-    Example: the pilot warns about a duplicate member name.
+    Example: names are written as they are, so `c` and `C` do not meet.
     """
     # Given a context C and a named comment c
     # When it is read
@@ -75,10 +75,9 @@ def test_f2_a_comment_name_is_compared_after_lowering() -> None:
         '@usage\nclass C(Part):\n    x = ref(x)\n\n\nc = comment("n")\n'
     )
 
-    # Then one error naming c and no comment
-    (error,) = errors(problems)
-    assert "'c'" in error.message
-    assert model.comments == []
+    # Then there is no error and the comment is kept
+    assert errors(problems) == []
+    assert len(model.comments) == 1
 
 
 def test_f3_an_import_and_a_definition_of_one_name_is_an_error() -> None:
