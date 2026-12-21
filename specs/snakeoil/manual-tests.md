@@ -117,6 +117,8 @@ Write a small model of something you know and translate it. Note every warning a
 name, every rejection by the pilot, every construct you missed, and every message you did not
 understand.
 
+**Deferred by maldun, 2026-12-22, to the goal G-CONCEPT.OWN** (`goals/G-CONCEPT.OWN/goal.md`): maldun writes the model from scratch there; this table stays empty.
+
 | Model | What happened |
 |---|---|
 | | |
