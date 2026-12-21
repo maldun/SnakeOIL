@@ -895,5 +895,5 @@ Approved by: maldun, 2026-11-2
 ## Amendment A-61 (proposed 2026-12-21): Quality lines for the mitigations of the threat model
 - Source: `threat-model.md` (approved 2026-12-21), open point "no `Quality: security` line on the mitigations". Text, table of the five lines and three decisions: `amendment-a61-quality-lines-threats.md`.
 - Draft only: `Quality:` lines on REQ-SYN-002, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007 and REQ-DGN-006 (REQ-DGN-005 keeps its line) and the changes of `quality.md` and `threat-model.md` are proposed in the file; the staging package follows your decision. No source, test or protected file changes.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
