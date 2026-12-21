@@ -54,8 +54,9 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Frozen: G-MVP
 - Verified by: TC-SYN-002
+- Quality: security measure: statements of a model that run during a translation; target: none; context: model files from anybody, for instance a call to `open` at top level
 - Status: Approved
-- History: Approved confirmed in Emacs on 2026-11-24
+- History: Approved confirmed in Emacs on 2026-11-24; A-61 Quality line added 2026-12-21
 
 ### REQ-SYN-003 – Type annotation on every feature
 - Level: top   Subject: SnakeOILSystem
@@ -676,8 +677,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-DGN-006
+- Quality: functional suitability measure: integers outside the range of the pilot that give exit 0; target: none; context: attribute defaults, constraints, guards and triggers
 - Status: Approved
-- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21
 
 ### REQ-DGN-007 – Long names in messages
 - Level: top   Subject: SnakeOILSystem
@@ -944,8 +946,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-015
+- Quality: security measure: output files that lose owner, mode or link when they are written; target: none; context: an existing output file, a link, a device
 - Status: Approved
-- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21
 
 ### REQ-TRN-006 – Failed write
 - Level: top   Subject: SnakeOILSystem
@@ -958,8 +961,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-016
+- Quality: reliability measure: failed writes that leave the old output lost or damaged without a message; target: none; context: a full disk, a read-only file, a text that cannot be encoded
 - Status: Approved
-- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21
 
 ### REQ-TRN-007 – Output is not the model
 - Level: top   Subject: SnakeOILSystem
@@ -972,8 +976,9 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-017
+- Quality: security measure: translations that overwrite their own model; target: none; context: the output path is the model or a link to it
 - Status: Approved
-- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21
 
 ### REQ-TRN-008 – Model file encoding
 - Level: top   Subject: SnakeOILSystem

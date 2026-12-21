@@ -35,7 +35,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Category: Elevation of privilege
 - Abuse case: someone gives a developer a model file that has `open('/etc/passwd')` or an import with a side effect at top level; a tool that runs the model would run it.
 - Impact: code of a stranger runs with the rights of the user.
-- Mitigation: REQ-SYN-002 (read without executing; DR-5, the reader uses `ast` only); REQ-REP-002 (no network during translation).
+- Mitigation: REQ-SYN-002 (security: read without executing; DR-5, the reader uses `ast` only); REQ-REP-002 (no network during translation).
 - Negative tests: TC-SYN-002 (a model with a call to `open` is read, not run).
 - Residual risk: low; no `exec`, `eval` or `import` of model text in `src` (grep on 2026-12-21).
 - Status: Draft
@@ -55,7 +55,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Category: Tampering
 - Abuse case: a script or an agent calls `translate m.pyoil -o X` where X is the model, a link to it or a file that must not change; a failed write destroys the old content.
 - Impact: the model or another file is lost or replaced.
-- Mitigation: REQ-TRN-007 (never the model, also by a link), REQ-TRN-005 (write into, links stay), REQ-TRN-006 (old content back after a failed write, exit 2).
+- Mitigation: REQ-TRN-007 (security: never the model, also by a link), REQ-TRN-005 (security: write into, links stay), REQ-TRN-006 (reliability: old content back after a failed write, exit 2).
 - Negative tests: TC-TRN-017, TC-TRN-015, TC-TRN-016 (the protected checks of A-59).
 - Residual risk: the user can still name any file they may write; a process killed during the write can leave part of the text (stated in `write_file`).
 - Status: Draft
@@ -65,7 +65,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Category: Tampering
 - Abuse case: a model uses a construct the translator does not support, or an integer the pilot cannot read; a partial result is taken for a complete one.
 - Impact: a wrong SysML model enters a later tool chain.
-- Mitigation: REQ-DGN-003 (unsupported is reported), REQ-DGN-005 (no output on error), REQ-DGN-006 (integer range), REQ-REF-001 and REQ-REF-003 (the pilot decides about the output).
+- Mitigation: REQ-DGN-003 (unsupported is reported), REQ-DGN-005 (reliability: no output on error), REQ-DGN-006 (functional suitability: integer range), REQ-REF-001 and REQ-REF-003 (the pilot decides about the output).
 - Negative tests: TC-DGN-003, TC-DGN-005, TC-DGN-006, TC-REF-001.
 - Residual risk: the pilot accepts what the pilot accepts; the translation is compared with the OMG originals only for the nine ports (A-48).
 - Status: Draft
@@ -121,7 +121,6 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Status: Draft
 
 ## Open points
-- **No `Quality: security` line** on REQ-SYN-002, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-DGN-005 or REQ-DGN-006, though they are the mitigations of THR-001, THR-003 and THR-004 (the template asks for it; A-56 gave the lines only to the supply-chain and offline requirements). A later amendment can add them, with the matching rows of `quality.md`.
 - THR-006 is handled by A-60 (REQ-CHK-015).
 - **Interfaces:** `decomposition.yaml` has no interface marked `trust: boundary` and no `threats:` list. The entry points are not IF-nnn interfaces; if you want them modelled, I stage an amendment that adds them (protected file).
 - **THR-002:** a limit on the size of a model file is a decision for you.

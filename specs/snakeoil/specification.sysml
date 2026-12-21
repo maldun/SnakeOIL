@@ -81,8 +81,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SYN-002";
+            attribute 'Quality' = "security measure: statements of a model that run during a translation; target: none; context: model files from anybody, for instance a call to `open` at top level";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved confirmed in Emacs on 2026-11-24";
+            attribute 'History' = "Approved confirmed in Emacs on 2026-11-24; A-61 Quality line added 2026-12-21";
         }
         dependency 'REQ-SYN-002:Parent:HR-001' from 'REQ-SYN-002' to 'HR-001';
         dependency 'REQ-SYN-002:Verified by:TC-SYN-002' from 'REQ-SYN-002' to 'TC-SYN-002';
@@ -950,8 +951,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-DGN-006";
+            attribute 'Quality' = "functional suitability measure: integers outside the range of the pilot that give exit 0; target: none; context: attribute defaults, constraints, guards and triggers";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21";
         }
         dependency 'REQ-DGN-006:Parent:NFR-3' from 'REQ-DGN-006' to 'NFR-3';
         dependency 'REQ-DGN-006:Parent:FR-13' from 'REQ-DGN-006' to 'FR-13';
@@ -1321,8 +1323,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-015";
+            attribute 'Quality' = "security measure: output files that lose owner, mode or link when they are written; target: none; context: an existing output file, a link, a device";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21";
         }
         dependency 'REQ-TRN-005:Parent:FR-2' from 'REQ-TRN-005' to 'FR-2';
         dependency 'REQ-TRN-005:Verified by:TC-TRN-015' from 'REQ-TRN-005' to 'TC-TRN-015';
@@ -1340,8 +1343,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-016";
+            attribute 'Quality' = "reliability measure: failed writes that leave the old output lost or damaged without a message; target: none; context: a full disk, a read-only file, a text that cannot be encoded";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21";
         }
         dependency 'REQ-TRN-006:Parent:FR-2' from 'REQ-TRN-006' to 'FR-2';
         dependency 'REQ-TRN-006:Verified by:TC-TRN-016' from 'REQ-TRN-006' to 'TC-TRN-016';
@@ -1359,8 +1363,9 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-017";
+            attribute 'Quality' = "security measure: translations that overwrite their own model; target: none; context: the output path is the model or a link to it";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-61 Quality line added 2026-12-21";
         }
         dependency 'REQ-TRN-007:Parent:FR-2' from 'REQ-TRN-007' to 'FR-2';
         dependency 'REQ-TRN-007:Verified by:TC-TRN-017' from 'REQ-TRN-007' to 'TC-TRN-017';

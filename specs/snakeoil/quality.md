@@ -17,12 +17,12 @@ Draft written from the top-level spec (NFR-1 to NFR-7, section 3.5), the require
 ## Characteristics
 | Characteristic | Requirements (IDs) or `not now` | Reason for `not now` | Step-up path (security, safety only) |
 |---|---|---|---|
-| Functional suitability | REQ-REF-003 | | |
+| Functional suitability | REQ-REF-003, REQ-DGN-006 | | |
 | Performance efficiency | not now | the owner decided on 2026-11-16 that there is no hard bound (high-level spec, section on bounds); translation time is only watched by the fast checks (about 10 s for 1209 checks) | |
 | Compatibility | REQ-REF-001 | | |
 | Interaction capability | REQ-DGN-001, REQ-TRN-002 | | |
-| Reliability | REQ-REP-001, REQ-DGN-005 | | |
-| Security | REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-CHK-015, REQ-REP-006, REQ-REP-002 | | |
+| Reliability | REQ-REP-001, REQ-DGN-005, REQ-TRN-006 | | |
+| Security | REQ-SYN-002, REQ-TRN-005, REQ-TRN-007, REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-CHK-015, REQ-REP-006, REQ-REP-002 | | |
 | Maintainability | REQ-REP-007 | | |
 | Flexibility | not now | one language dialect and one output format are the whole scope of the first goals; other targets are listed as out of scope in the top-level spec | |
 | Safety | not now | the tool writes text files from text files; no person or plant depends on its output | if a translated model is ever used to release or certify a system, qualify the tool per the standard of that domain before use |
