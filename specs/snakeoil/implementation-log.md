@@ -910,5 +910,5 @@ Approved by: maldun, 2026-11-2
 - Change in `stages.yaml`: `unit-pilot`, `integrate-pilot`, `accept-pilot` and `smoke` move from stage 3 to stage 4 and get `paths` (`src/*`, `tools/*`, `tests/*`, `examples/*`, `docs/*`, `containers/*`, `requirements-dev.lock`, `pyproject.toml`, `ruff.toml`, `pyrightconfig.json`); `required_for_merge` is `[1, 3, 4]` and stage 4 has a budget of 1800 s. The commands are unchanged. `merge_gate.py` reuses a pass of an earlier commit (not older than 7 days, clean tree, CI or `--allow-local`) if no file of `paths` changed since; else it blocks and says which file.
 - Not in `paths`: `stages.yaml` and `specs/`. A change of a command in `stages.yaml` does not trigger the rerun by itself; run the stage by hand then. No large check reads `specs/`.
 - Installed by `staging/a63/install-a63.sh`.
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
