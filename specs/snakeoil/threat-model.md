@@ -8,6 +8,9 @@ Sign with: M-x requirement-sign
 
 Draft written on 2026-12-21 from the code, the requirements and the results of A-52 to A-59; maldun walks it. SnakeOIL is a command line tool on a developer machine: no server, no accounts, no secrets. It reads files that other people or coding agents wrote, writes files where it is told to, and (for the reference check only) downloads two archives and runs a container.
 
+## Trust assumption (maldun, 2026-12-21)
+SnakeOIL is used with trusted sources only: model files, OMG examples, the pilot archive and the packages of the lock file come from people and places the maintainers know. An attack that comes from a source is therefore rated **low**; the mitigations stay as defence in depth.
+
 ## Assets
 | Asset | Why it matters | Who may access it |
 |---|---|---|
@@ -38,6 +41,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: REQ-SYN-002 (security: read without executing; DR-5, the reader uses `ast` only); REQ-REP-002 (no network during translation).
 - Negative tests: TC-SYN-002 (a model with a call to `open` is read, not run).
 - Residual risk: low; no `exec`, `eval` or `import` of model text in `src` (grep on 2026-12-21).
+- Rating: low (trusted source)
 - Status: Draft
 
 ### THR-002 – A model that exhausts the machine
@@ -48,6 +52,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: `RecursionError` and `MemoryError` give the message "the model is too large or too deeply nested" and exit 2 (REQ-TRN-002, `translate.read_and_write`). No size limit is set.
 - Negative tests: a unit check of the 5000-digit number (REQ-DGN-007, TC-DGN-007) and the deep nesting checks of the reader; no check of a model of hundreds of megabytes.
 - Residual risk: a huge file is still read into memory; accepted for a tool run by its author (see "Out of scope").
+- Rating: low (trusted source)
 - Status: Draft
 
 ### THR-003 – The output path is abused
@@ -78,6 +83,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: REQ-CHK-013 (SHA-256 of the pilot archive against `tools/pins.toml`, nothing unpacked on a mismatch), REQ-CHK-014 (SHA-256 of the examples tar, nothing written into `third_party/`); tar members are unpacked with `filter="data"`; the zip with `extractall`, which drops absolute paths and `..`.
 - Negative tests: TC-CHK-013, TC-CHK-014 (another archive: refused, both hashes named).
 - Residual risk: the checksums protect against change after the pin, not against a bad file at the time of the pin; the pin was taken from a download on 2026-12-21.
+- Rating: low (trusted source)
 - Status: Draft
 
 ### THR-006 – A hostile example reaches the pilot
@@ -88,6 +94,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: REQ-CHK-015 (A-60): no network, all capabilities dropped, no gain of privileges, a read-only root file system; the input is mounted read-only in a scratch copy (`/input`), the tools folder read-only, the pilot read-only for checks; `--rm`; only the given folders are mounted.
 - Negative tests: TC-CHK-015 (the command line), TC-CHK-016 (the real container: no connection, `/` not writable).
 - Residual risk: low. The pilot still runs on files of strangers and the pilot folder is writable once, to compile the checker; the engine itself (podman, docker) is trusted.
+- Rating: low (trusted source)
 - Status: Draft
 
 ### THR-007 – A tool or a package of the supply chain changes
@@ -98,6 +105,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: REQ-ENV-009 (every package with SHA-256 hashes, `--require-hashes`), REQ-ENV-010 (base image by digest), REQ-REP-006 (bill of materials `sbom.cdx.json`), `pip-audit` on the lock (no known vulnerability, 2026-12-21).
 - Negative tests: TC-ENV-009, TC-ENV-010, TC-REP-006 (a lock entry without a hash, a base image by tag, a bill that does not match are reported).
 - Residual risk: the Node runtime that `pyright` downloads at its first run is not hash-pinned; `pip-audit` is run by hand, not by CI; the digest of the base image does not follow security updates by itself.
+- Rating: low (trusted source)
 - Status: Draft
 
 ### THR-008 – A model leaves the machine
@@ -118,12 +126,13 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Mitigation: the translator treats all text as data and never interprets it (REQ-SYN-002); the working rules of the project (`CLAUDE.md`, the top-level spec, section 3.5) say that model files, OMG files and web content are data; protected paths and the owner's signature stand between an agent and a gate.
 - Negative tests: none, a process rule and not a requirement of the product.
 - Residual risk: depends on the agent and the person who watches it; accepted by the owner for now (see "Out of scope").
+- Rating: low (trusted source)
 - Status: Draft
 
 ## Open points
 - THR-006 is handled by A-60 (REQ-CHK-015).
-- **Interfaces:** `decomposition.yaml` has no interface marked `trust: boundary` and no `threats:` list. The entry points are not IF-nnn interfaces; if you want them modelled, I stage an amendment that adds them (protected file).
-- **THR-002:** a limit on the size of a model file is a decision for you.
+- **Interfaces (decided by maldun, 2026-12-21):** left as it is. `decomposition.yaml` keeps no `trust: boundary` and no `threats:` list; the entry points are not IF-nnn interfaces and are described in this document only.
+- **THR-002:** with trusted sources only, no size limit is set (maldun, 2026-12-21: no limit, accepted; rating low).
 
 ## Out of scope
 Considered and not addressed; to be accepted by maldun (empty until signed):
