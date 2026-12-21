@@ -223,6 +223,10 @@ package SnakeOILArchitecture {
     satisfy reqDgn004 by system.diagnostics;
     requirement reqDgn005 : Spec_snakeoil::requirements::ReqDgn005;
     satisfy reqDgn005 by system.diagnostics;
+    requirement reqDgn006 : Spec_snakeoil::requirements::ReqDgn006;
+    satisfy reqDgn006 by system.diagnostics;
+    requirement reqDgn007 : Spec_snakeoil::requirements::ReqDgn007;
+    satisfy reqDgn007 by system.diagnostics;
     requirement reqRep001 : Spec_snakeoil::requirements::ReqRep001;
     satisfy reqRep001 by system.writer;
     requirement reqRep002 : Spec_snakeoil::requirements::ReqRep002;
@@ -401,6 +405,16 @@ package SnakeOILArchitecture {
     satisfy reqTrn002 by system;
     requirement reqTrn003 : Spec_snakeoil::requirements::ReqTrn003;
     satisfy reqTrn003 by system;
+    requirement reqTrn004 : Spec_snakeoil::requirements::ReqTrn004;
+    satisfy reqTrn004 by system;
+    requirement reqTrn005 : Spec_snakeoil::requirements::ReqTrn005;
+    satisfy reqTrn005 by system;
+    requirement reqTrn006 : Spec_snakeoil::requirements::ReqTrn006;
+    satisfy reqTrn006 by system;
+    requirement reqTrn007 : Spec_snakeoil::requirements::ReqTrn007;
+    satisfy reqTrn007 by system;
+    requirement reqTrn008 : Spec_snakeoil::requirements::ReqTrn008;
+    satisfy reqTrn008 by system;
 
     // interface requirements IF-001, 003, 005, 007, 008 (A-23)
     requirement if001 : Spec_snakeoil_nodes_N_1_language_lib::requirements::If001;

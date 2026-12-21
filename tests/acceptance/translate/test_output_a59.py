@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Findings N-1, N-3, N-4 and N-6 of verification-report-g-mvp-3-fixes.md and W-1 to W-4,
-W-8 and W-9 of verification-report-g-mvp-3-fixes-2.md."""
+"""A-59: the output of the translate command (REQ-TRN-002, 004, 005, 006).
+
+Moved from tests/unit/test_output_findings.py (findings N-1, N-3, N-4, N-6, W-1 to W-4, W-8 and W-9
+of verification-report-g-mvp-3-fixes.md and -fixes-2.md).
+"""
 
 import io
 import os
@@ -9,15 +12,14 @@ import subprocess
 import sys
 import threading
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from snakeoil.diagnostics import Diagnostics
-from snakeoil.reader import read_requirements, read_source
 from snakeoil.support.source import module_name
 from snakeoil.translate import main
 
-SRC = Path(__file__).resolve().parents[2] / "src"
+SRC = Path(__file__).resolve().parents[3] / "src"
 MODEL = "from snakeoil import Part\n\n\nclass Box(Part):\n    pass\n"
 ASCII = {"LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}
 LATIN = {"LC_ALL": "en_US.ISO-8859-1", "PYTHONUTF8": "0"}
@@ -36,14 +38,14 @@ def _has_latin_1() -> bool:
 
 
 def _run(
-    arguments: list[str], environment: dict[str, str], **options: object
+    arguments: list[str], environment: dict[str, str], **options: Any
 ) -> subprocess.CompletedProcess[bytes]:
     return subprocess.run(
         [sys.executable, "-m", "snakeoil", "translate", *arguments],
         stderr=subprocess.PIPE,
         check=False,
         env={**os.environ, **environment, "PYTHONPATH": str(SRC)},
-        **options,  # type: ignore[call-overload]
+        **options,
     )
 
 
@@ -102,7 +104,7 @@ def test_a_file_name_with_umlauts_gives_the_same_package(
     assert done.stdout.decode("utf-8").startswith("package 'Grün' {")
 
 
-@pytest.mark.req("REQ-TRN-002")
+@pytest.mark.req("REQ-TRN-006")
 def test_a_write_that_fails_half_way_leaves_the_output_file(tmp_path: Path) -> None:
     """Example: a file size limit below the size of the output."""
     # Given a large model, an existing output file and a limit of 1024 bytes
@@ -117,7 +119,7 @@ def test_a_write_that_fails_half_way_leaves_the_output_file(tmp_path: Path) -> N
     assert sorted(p.name for p in tmp_path.iterdir()) == ["m.pyoil", "out.sysml"]
 
 
-@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.req("REQ-TRN-005")
 def test_the_output_keeps_its_mode_and_a_link_stays_a_link(tmp_path: Path) -> None:
     """Example: `-o link.sysml` where the target has mode 640."""
     # Given an output that is a link to a file with its own mode
@@ -136,7 +138,7 @@ def test_the_output_keeps_its_mode_and_a_link_stays_a_link(tmp_path: Path) -> No
     assert stat.S_IMODE(target.stat().st_mode) == 0o640
 
 
-@pytest.mark.req("REQ-TRN-002")
+@pytest.mark.req("REQ-TRN-006")
 @pytest.mark.skipif(os.geteuid() == 0, reason="root may write every file")
 def test_a_read_only_output_file_is_not_replaced(tmp_path: Path) -> None:
     """Example: `-o out.sysml` with mode 444."""
@@ -152,7 +154,7 @@ def test_a_read_only_output_file_is_not_replaced(tmp_path: Path) -> None:
     assert output.read_text() == "old"
 
 
-@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.req("REQ-TRN-005")
 def test_an_output_that_is_no_regular_file_is_written_into(tmp_path: Path) -> None:
     """Example: `-o` on a named pipe writes into the pipe, which stays one."""
     # Given a named pipe as the output, with a reader
@@ -171,7 +173,7 @@ def test_an_output_that_is_no_regular_file_is_written_into(tmp_path: Path) -> No
     assert fifo.is_fifo()
 
 
-@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.req("REQ-TRN-005")
 def test_the_output_file_is_written_into_not_replaced(tmp_path: Path) -> None:
     """Example: a second name of the output sees the new text (W-2)."""
     # Given an output file with a second name: replacing it would leave that one behind,
@@ -188,7 +190,7 @@ def test_the_output_file_is_written_into_not_replaced(tmp_path: Path) -> None:
     assert other.read_text().startswith("package M {")
 
 
-@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.req("REQ-TRN-005")
 @pytest.mark.skipif(not Path("/dev/stdout").exists(), reason="no /dev/stdout")
 def test_dev_stdout_redirected_to_a_log_keeps_what_follows(tmp_path: Path) -> None:
     """Example: `{ translate -o /dev/stdout; echo AFTER; } >> log` (W-3)."""
@@ -204,7 +206,7 @@ def test_dev_stdout_redirected_to_a_log_keeps_what_follows(tmp_path: Path) -> No
     assert log.read_text().endswith("AFTER\n")
 
 
-@pytest.mark.req("REQ-TRN-002")
+@pytest.mark.req("REQ-TRN-006")
 def test_a_link_loop_as_output_is_a_failure_of_the_translator(tmp_path: Path) -> None:
     """Example: `-o a` where a links to b and b to a (W-4)."""
     # Given two links to each other
@@ -244,7 +246,7 @@ def test_a_closed_standard_output(tmp_path: Path, to_file: bool, code: int) -> N
     assert b"Traceback" not in done.stderr
 
 
-@pytest.mark.req("REQ-TRN-002")
+@pytest.mark.req("REQ-TRN-006")
 def test_old_content_that_cannot_be_put_back_is_said(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -267,7 +269,7 @@ def test_old_content_that_cannot_be_put_back_is_said(
     assert "the old content could not be put back" in errors.getvalue()
 
 
-@pytest.mark.req("REQ-TRN-002")
+@pytest.mark.req("REQ-TRN-006")
 def test_a_failed_write_leaves_no_new_file(tmp_path: Path) -> None:
     """Example: a file size limit, and no output file before."""
     # Given a large model and a limit of 1024 bytes, but no output file
@@ -280,7 +282,7 @@ def test_a_failed_write_leaves_no_new_file(tmp_path: Path) -> None:
     assert not output.exists()
 
 
-@pytest.mark.req("REQ-TRN-001")
+@pytest.mark.req("REQ-TRN-004")
 def test_a_file_name_that_is_not_utf_8_is_kept_as_it_is() -> None:
     """Example: the byte 0xff in a name stays as the locale decoded it."""
     # Given such a name, when the module name is taken from it
@@ -301,43 +303,3 @@ def test_a_full_standard_output_is_a_failure_of_the_translator(tmp_path: Path) -
     assert done.returncode == 2, done.stderr
     assert b"cannot write the output" in done.stderr
     assert b"Exception ignored" not in done.stderr
-
-
-@pytest.mark.req("REQ-DGN-003")
-def test_a_number_too_long_to_print_is_named_as_a_number() -> None:
-    """Example: a hexadecimal literal of 5000 digits was reported as `Constant`."""
-    # Given a constraint with such a literal
-    source = (
-        "from snakeoil import Part, attribute, requirement\n\n\n"
-        "class Lamp(Part):\n    level: attribute[int]\n\n\n"
-        '@requirement(id="R")\nclass Low:\n    subject = Lamp\n'
-        f"    constraint = lambda lamp: lamp.level < 0x{'F' * 5000}\n"
-    )
-    diagnostics = Diagnostics()
-    # When it is read
-    model = read_source(source, "m.pyoil", diagnostics)
-    read_requirements(source, "m.pyoil", model, diagnostics)
-    # Then the error names it as a number
-    names = [p.name for p in diagnostics.problems]
-    assert names == ["a very long number"], names
-
-
-@pytest.mark.req("REQ-SRD-051")
-@pytest.mark.parametrize("trigger", ["False", "0", "''", "...", "something"])
-def test_only_none_means_no_trigger(trigger: str) -> None:
-    """Example: `trigger=False` is an error, not a missing trigger."""
-    # Given a trigger that is no lambda and not None
-    source = (
-        "from snakeoil import Part, State, StateMachine, transition\n\n\n"
-        "class Lamp(Part):\n    pass\n\n\n"
-        "class Flow(StateMachine):\n    subject = Lamp\n\n"
-        "    class Off(State):\n        initial = True\n\n"
-        f"    @transition(Off, Off, trigger={trigger})\n    @staticmethod\n"
-        "    def go(lamp):\n        return True\n"
-    )
-    diagnostics = Diagnostics()
-    # When it is read
-    read_source(source, "m.pyoil", diagnostics)
-    # Then there is one error about the trigger
-    messages = [p.message for p in diagnostics.problems if p.kind == "error"]
-    assert len(messages) == 1 and "trigger must be a lambda" in messages[0]

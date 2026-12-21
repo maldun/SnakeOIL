@@ -83,6 +83,11 @@
 | TC-TRN-001 | REQ-TRN-001 | component | translate the example to stdout and with -o | same text as the golden file | exact (stage 1) |
 | TC-TRN-002 | REQ-TRN-002 | component | clean model, model with an error, unreadable file | 0, 1, 2 | exact (stage 1) |
 | TC-TRN-003 | REQ-TRN-003 | component | missing model file | path named, exit 2 | exact (stage 1) |
+| TC-TRN-014 | REQ-TRN-004 | component | a model with umlauts in the file name and in a docstring, an ASCII and a Latin-1 locale | the file and standard output are UTF-8 in both locales; the package is `Grün` | exact (stage 1) |
+| TC-TRN-015 | REQ-TRN-005 | component | an existing output file with a mode and a link, a device, a log behind `/dev/stdout` | the file keeps its mode, a link stays a link, a device and the log are written into and not replaced | exact (stage 1) |
+| TC-TRN-016 | REQ-TRN-006 | component | a write that fails (a size limit, a read-only file, a link loop, an unencodable text) | old content back, no new file, exit 2; if the old content cannot be put back the message says so | exact (stage 1) |
+| TC-TRN-017 | REQ-TRN-007 | component | the model as its own output, and a link to it | nothing written, the file named, exit 2, the model unchanged | exact (stage 1) |
+| TC-TRN-018 | REQ-TRN-008 | component | a model with and without `EF BB BF`, a model with the byte 0xff | the same text for the first two; for the third a message that the file is not valid UTF-8, exit 2, no output | exact (stage 1) |
 | TC-IFC-002 | IF-002 | contract | fake structure model and the real reader | same invariants | exact (stage 1) |
 | TC-IFC-004 | IF-004 | contract | fake problem sink and the real Diagnostics | same invariants | exact (stage 1) |
 
@@ -458,6 +463,8 @@
 | TC-DGN-003 | REQ-DGN-003 | component | 1 | Unsupported constructs are reported: models with, one each: a part member without annotation; a class without a base; a top-level statement `y = 5` | a message at the line of the construct for each: an error for the first two, a warning for the third | exact (stage 1) |
 | TC-DGN-004 | REQ-DGN-004 | component | 1 | Reserved names are reported: a part with the attribute `start` at line 5 | exit code 0 and a warning at line 5 naming `start` as used by the SysML libraries | exact (stage 1) |
 | TC-DGN-005 | REQ-DGN-005 | component | 1 | No output when there is an error: the model of TC-DGN-001 | nothing on standard output; the output file is not created | exact (stage 1) |
+| TC-DGN-006 | REQ-DGN-006 | component | 1 | integer defaults, constraints, guards and triggers at 2147483647, 2147483648, -2147483647, -2147483648 and 10^26; a float 1e300 | the first and the third and the float are read; each of the others is one error naming the place and the range | exact (stage 1) |
+| TC-DGN-007 | REQ-DGN-007 | component | 1 | an unsupported statement of 41 and one of 40 characters; a hexadecimal literal of 5000 digits | the first is named with 37 characters and `...`, the second whole; the literal is named "a very long number" | exact (stage 1) |
 | TC-REP-001 | REQ-REP-001 | component | 1 | Identical output: `examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders | the two outputs of each model are equal byte for byte | exact (stage 1) |
 | TC-REP-002 | REQ-REP-002 | component | 1 | Translation needs no network: `examples/thermostat.pyoil` and a process in which creating a socket raises | exit code 0 and the text equals that of a normal run | exact (stage 1) |
 | TC-REP-003 | REQ-REP-003 | component | 1 | One command per check: DEV_MODE=local | exit code 0 each, printing `pytest tests`, `ruff check src tests` and `mypy src` | exact (stage 1) |
@@ -969,6 +976,37 @@ none in slice 1 (no performance bound; HR decision).
 - When: `translate nope.pyoil` is run.
 - Then: The path nope.pyoil is named and the exit code is 2.
 
+
+### TC-TRN-014 – The output is UTF-8 in every locale
+- Verifies: REQ-TRN-004
+- Given: a model whose file name and docstring have umlauts, and a locale that cannot write them (ASCII, Latin-1)
+- When: the model is translated into a file and to standard output
+- Then: both are UTF-8; the package is named `Grün` in every locale
+
+### TC-TRN-015 – An existing output is written into
+- Verifies: REQ-TRN-005
+- Given: an output file with a mode and a link to it, a device, and a log that `/dev/stdout` is redirected to
+- When: a model is translated into each
+- Then: the file keeps its mode; the link stays a link; the device and the log are written into and what follows in the log is kept
+
+### TC-TRN-016 – A failed write leaves the old output
+- Verifies: REQ-TRN-006
+- Given: an output file with content, and a write that fails (a size limit, a read-only file, a link loop, a text that no encoding can write)
+- When: the model is translated into it
+- Then: the exit code is 2, the old content is back and no new file is left
+- And: if the old content cannot be put back, the message says so
+
+### TC-TRN-017 – The model is never the output
+- Verifies: REQ-TRN-007
+- Given: a model, and the model itself or a link to it as the output
+- When: `translate m.pyoil -o m.pyoil` is run
+- Then: the file is named, the exit code is 2 and the model is unchanged
+
+### TC-TRN-018 – The model file is read as UTF-8
+- Verifies: REQ-TRN-008
+- Given: a model with and without a byte order mark, and a model with the byte 0xff
+- When: each is translated
+- Then: the first two give the same text; the third gives "the file is not valid UTF-8", exit code 2 and no output
 ### TC-IFC-002 – Same invariants
 - Verifies: IF-002
 - Given: The fake structure-model builder (the stand-in of IF-002) and the real reader reading the example.
@@ -2978,6 +3016,19 @@ package Snake {
 - Then: nothing on standard output
 - And: the output file is not created
 
+
+### TC-DGN-006 – An integer outside the range is an error
+- Verifies: REQ-DGN-006
+- Given: integers 2147483647, -2147483647, 2147483648, -2147483648 and 10^26 as attribute defaults and in a constraint, a guard and a trigger
+- When: the model is read
+- Then: the first two are read; each of the others is one error that names the place and the range
+- And: a float of 1e300 is read
+
+### TC-DGN-007 – Long names are cut
+- Verifies: REQ-DGN-007
+- Given: an unsupported statement of 41 characters, one of 40 characters and a hexadecimal literal of 5000 digits in a constraint
+- When: the model is read
+- Then: the first is named with its first 37 characters and `...`, the second whole, the literal as "a very long number"
 ### TC-REP-001 – Identical output
 - Verifies: REQ-REP-001
 - Given: `examples/snake.pyoil` and `examples/thermostat.pyoil`, each copied into two different folders

@@ -31,10 +31,10 @@ package Spec_snakeoil {
         //| | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
         //| | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
         //| | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
-        //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
+        //| | 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007 |
         //| | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
         //| | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
-        //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
+        //| | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008 |
         //| | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
         //| | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
         //| | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
@@ -936,6 +936,46 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-005:Parent:NFR-3' from 'REQ-DGN-005' to 'NFR-3';
         dependency 'REQ-DGN-005:Verified by:TC-DGN-005' from 'REQ-DGN-005' to 'TC-DGN-005';
+        requirement def <'REQ-DGN-006'> ReqDgn006 {
+            doc /* If an integer in an attribute default, a constraint, a guard or a trigger is outside -2147483647 to 2147483647, then the SnakeOILSystem shall report an error that names the place and the range, and shall read the limits themselves. */
+            attribute '@Title' = "Integer range";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Problems and diagnostics";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-2 of report 3, M-6 of report 4: the pilot implementation cannot read a larger integer, so a translation with exit 0 would be a file the pilot rejects (NFR-3).";
+            attribute 'Parent' = "NFR-3, FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-DGN-006";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-DGN-006:Parent:NFR-3' from 'REQ-DGN-006' to 'NFR-3';
+        dependency 'REQ-DGN-006:Parent:FR-13' from 'REQ-DGN-006' to 'FR-13';
+        dependency 'REQ-DGN-006:Verified by:TC-DGN-006' from 'REQ-DGN-006' to 'TC-DGN-006';
+        requirement def <'REQ-DGN-007'> ReqDgn007 {
+            doc /* If a message names source text longer than 40 characters, then the SnakeOILSystem shall cut it to 37 characters and end it with `...`, and shall name an integer too long to print "a very long number". */
+            attribute '@Title' = "Long names in messages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Problems and diagnostics";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "L-7 of report 4: a message that quotes a whole statement is unreadable; a literal of 5000 digits was once reported as `Constant`.";
+            attribute 'Parent' = "NFR-3, FR-13";
+            attribute 'Priority' = "Should";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-DGN-007";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-DGN-007:Parent:NFR-3' from 'REQ-DGN-007' to 'NFR-3';
+        dependency 'REQ-DGN-007:Parent:FR-13' from 'REQ-DGN-007' to 'FR-13';
+        dependency 'REQ-DGN-007:Verified by:TC-DGN-007' from 'REQ-DGN-007' to 'TC-DGN-007';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";
@@ -1248,6 +1288,101 @@ package Spec_snakeoil {
         }
         dependency 'REQ-TRN-003:Parent:FR-13' from 'REQ-TRN-003' to 'FR-13';
         dependency 'REQ-TRN-003:Verified by:TC-TRN-003' from 'REQ-TRN-003' to 'TC-TRN-003';
+        requirement def <'REQ-TRN-004'> ReqTrn004 {
+            doc /* The SnakeOILSystem shall write the SysML text as UTF-8, to a file and to standard output, whatever the locale, and shall name the package after the file name in the same way in every locale. */
+            attribute '@Title' = "Output encoding";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-6 of report 4 (H-1 of report 3): the output was written in the encoding of the locale, and `grün.pyoil` gave another package name in a Latin-1 locale. A model must give the same text on every machine (NFR-2).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-TRN-014";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-TRN-004:Parent:FR-2' from 'REQ-TRN-004' to 'FR-2';
+        dependency 'REQ-TRN-004:Verified by:TC-TRN-014' from 'REQ-TRN-004' to 'TC-TRN-014';
+        requirement def <'REQ-TRN-005'> ReqTrn005 {
+            doc /* When the output path names an existing file or a device, the SnakeOILSystem shall write into it and shall not replace it, so that its owner, mode and links stay. */
+            attribute '@Title' = "Output written into";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-6 of report 4: a new file in place of the old one loses the owner, the mode and the access lists, turns a link into a file and breaks `-o /dev/stdout` in a log.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-TRN-015";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-TRN-005:Parent:FR-2' from 'REQ-TRN-005' to 'FR-2';
+        dependency 'REQ-TRN-005:Verified by:TC-TRN-015' from 'REQ-TRN-005' to 'TC-TRN-015';
+        requirement def <'REQ-TRN-006'> ReqTrn006 {
+            doc /* If writing the output fails, then the SnakeOILSystem shall put the old content back, shall leave no new file, shall say so if the old content cannot be put back, and shall end with exit code 2. */
+            attribute '@Title' = "Failed write";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-6 of report 4: a full disk or a text that cannot be encoded must not destroy the last good output; exit code 2 as in REQ-TRN-002.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-TRN-016";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-TRN-006:Parent:FR-2' from 'REQ-TRN-006' to 'FR-2';
+        dependency 'REQ-TRN-006:Verified by:TC-TRN-016' from 'REQ-TRN-006' to 'TC-TRN-016';
+        requirement def <'REQ-TRN-007'> ReqTrn007 {
+            doc /* If the output path is the model file, then the SnakeOILSystem shall write nothing, name the file in a message and end with exit code 2. */
+            attribute '@Title' = "Output is not the model";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-6 of report 4: `translate m.pyoil -o m.pyoil` would replace the model by its translation. A link to the model is the model.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-TRN-017";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-TRN-007:Parent:FR-2' from 'REQ-TRN-007' to 'FR-2';
+        dependency 'REQ-TRN-007:Verified by:TC-TRN-017' from 'REQ-TRN-007' to 'TC-TRN-017';
+        requirement def <'REQ-TRN-008'> ReqTrn008 {
+            doc /* The SnakeOILSystem shall read the model file as UTF-8 with or without a byte order mark and, if it is not valid UTF-8, shall say so and end with exit code 2. */
+            attribute '@Title' = "Model file encoding";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation command";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "M-6 of report 4: editors on some systems write the mark; a model with a byte that is no UTF-8 is a failure of the call, not an error of the model, and not a stack trace.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Verified by' = "TC-TRN-018";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-59 proposed 2026-12-21";
+        }
+        dependency 'REQ-TRN-008:Parent:FR-2' from 'REQ-TRN-008' to 'FR-2';
+        dependency 'REQ-TRN-008:Verified by:TC-TRN-018' from 'REQ-TRN-008' to 'TC-TRN-018';
         requirement def <'REQ-SYN-017'> ReqSyn017 {
             doc /* The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows. */
             attribute '@Title' = "Action definition class";
@@ -2589,6 +2724,8 @@ package Spec_snakeoil {
         //| | REQ-DGN-003 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-003 | Draft |
         //| | REQ-DGN-004 | top | FR-13 | SnakeOILSystem | – | – | TC-DGN-004 | Draft |
         //| | REQ-DGN-005 | top | NFR-3 | SnakeOILSystem | – | – | TC-DGN-005 | Draft |
+        //| | REQ-DGN-006 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-006 | Draft |
+        //| | REQ-DGN-007 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-007 | Draft |
         //| | REQ-REP-001 | top | NFR-2 | SnakeOILSystem | – | – | TC-REP-001 | Draft |
         //| | REQ-REP-002 | top | NFR-7 | SnakeOILSystem | – | – | TC-REP-002 | Draft |
         //| | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
@@ -2605,6 +2742,11 @@ package Spec_snakeoil {
         //| | REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
         //| | REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
         //| | REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
+        //| | REQ-TRN-004 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-014 | Draft |
+        //| | REQ-TRN-005 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-015 | Draft |
+        //| | REQ-TRN-006 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-016 | Draft |
+        //| | REQ-TRN-007 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-017 | Draft |
+        //| | REQ-TRN-008 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-018 | Draft |
         //| | REQ-SYN-017 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-030, TC-LIB-018 | Draft |
         //| | REQ-SYN-018 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-033 | Draft |
         //| | REQ-SYN-019 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-031, TC-LIB-019 | Draft |
@@ -2698,7 +2840,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -4926,10 +5068,31 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A56-001:Applies to:TC-REP-007' from 'TR-A56-001' to 'TC-REP-007';
         dependency 'TR-A56-001:Requirement:REQ-REP-007' from 'TR-A56-001' to 'REQ-REP-007';
+        requirement def <'TR-A59-001'> TrA59001 {
+            doc /* The expected values shall come from the documents, not from a run of the translator: UTF-8 and its byte order mark (`EF BB BF`), the integers the pilot reads (-2147483647 to 2147483647), the exit code 2 of REQ-TRN-002, the cut at 40 characters of REQ-DGN-007; each check shall be shown to fail on a planted change: a locale encoding for the output, an output replaced by a new file, an old output lost after a failed write, an output equal to the model written, a model with a byte order mark refused, an integer at the limit rejected, a text of 40 characters cut. */
+            attribute '@Title' = "A-59 the checks of the translate command come from the documents and can fail";
+            attribute 'Applies to' = "TC-TRN-014, TC-TRN-015, TC-TRN-016, TC-TRN-017, TC-TRN-018, TC-DGN-006, TC-DGN-007";
+            attribute 'Requirement' = "REQ-TRN-004";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check whose expected values are read from the code under test passes whatever the code does, and these seven behaviours had no requirement until A-59.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A59-001:Applies to:TC-TRN-014' from 'TR-A59-001' to 'TC-TRN-014';
+        dependency 'TR-A59-001:Applies to:TC-TRN-015' from 'TR-A59-001' to 'TC-TRN-015';
+        dependency 'TR-A59-001:Applies to:TC-TRN-016' from 'TR-A59-001' to 'TC-TRN-016';
+        dependency 'TR-A59-001:Applies to:TC-TRN-017' from 'TR-A59-001' to 'TC-TRN-017';
+        dependency 'TR-A59-001:Applies to:TC-TRN-018' from 'TR-A59-001' to 'TC-TRN-018';
+        dependency 'TR-A59-001:Applies to:TC-DGN-006' from 'TR-A59-001' to 'TC-DGN-006';
+        dependency 'TR-A59-001:Applies to:TC-DGN-007' from 'TR-A59-001' to 'TC-DGN-007';
+        dependency 'TR-A59-001:Requirement:REQ-TRN-004' from 'TR-A59-001' to 'REQ-TRN-004';
     }
     // file: test-spec.md
     package test_spec {
@@ -5699,6 +5862,51 @@ package Spec_snakeoil {
             attribute 'c3' = "component";
             attribute 'c4' = "missing model file";
             attribute 'c5' = "path named, exit 2";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-014'> TcTrn014 {
+            // style: row
+            attribute 'c1' = "TC-TRN-014";
+            attribute 'c2' = "REQ-TRN-004";
+            attribute 'c3' = "component";
+            attribute 'c4' = "a model with umlauts in the file name and in a docstring, an ASCII and a Latin-1 locale";
+            attribute 'c5' = "the file and standard output are UTF-8 in both locales; the package is `Grün`";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-015'> TcTrn015 {
+            // style: row
+            attribute 'c1' = "TC-TRN-015";
+            attribute 'c2' = "REQ-TRN-005";
+            attribute 'c3' = "component";
+            attribute 'c4' = "an existing output file with a mode and a link, a device, a log behind `/dev/stdout`";
+            attribute 'c5' = "the file keeps its mode, a link stays a link, a device and the log are written into and not replaced";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-016'> TcTrn016 {
+            // style: row
+            attribute 'c1' = "TC-TRN-016";
+            attribute 'c2' = "REQ-TRN-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "a write that fails (a size limit, a read-only file, a link loop, an unencodable text)";
+            attribute 'c5' = "old content back, no new file, exit 2; if the old content cannot be put back the message says so";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-017'> TcTrn017 {
+            // style: row
+            attribute 'c1' = "TC-TRN-017";
+            attribute 'c2' = "REQ-TRN-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "the model as its own output, and a link to it";
+            attribute 'c5' = "nothing written, the file named, exit 2, the model unchanged";
+            attribute 'c6' = "exact (stage 1)";
+        }
+        verification def <'TC-TRN-018'> TcTrn018 {
+            // style: row
+            attribute 'c1' = "TC-TRN-018";
+            attribute 'c2' = "REQ-TRN-008";
+            attribute 'c3' = "component";
+            attribute 'c4' = "a model with and without `EF BB BF`, a model with the byte 0xff";
+            attribute 'c5' = "the same text for the first two; for the third a message that the file is not valid UTF-8, exit 2, no output";
             attribute 'c6' = "exact (stage 1)";
         }
         verification def <'TC-IFC-002'> TcIfc002 {
@@ -9431,6 +9639,26 @@ package Spec_snakeoil {
             attribute 'c6' = "nothing on standard output; the output file is not created";
             attribute 'c7' = "exact (stage 1)";
         }
+        verification def <'TC-DGN-006'> TcDgn006 {
+            // style: row
+            attribute 'c1' = "TC-DGN-006";
+            attribute 'c2' = "REQ-DGN-006";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "integer defaults, constraints, guards and triggers at 2147483647, 2147483648, -2147483647, -2147483648 and 10^26; a float 1e300";
+            attribute 'c6' = "the first and the third and the float are read; each of the others is one error naming the place and the range";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-DGN-007'> TcDgn007 {
+            // style: row
+            attribute 'c1' = "TC-DGN-007";
+            attribute 'c2' = "REQ-DGN-007";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an unsupported statement of 41 and one of 40 characters; a hexadecimal literal of 5000 digits";
+            attribute 'c6' = "the first is named with 37 characters and `...`, the second whole; the literal is named \"a very long number\"";
+            attribute 'c7' = "exact (stage 1)";
+        }
         verification def <'TC-REP-001'> TcRep001 {
             // style: row
             attribute 'c1' = "TC-REP-001";
@@ -10515,8 +10743,56 @@ package Spec_snakeoil {
             attribute 'Given' = "No file nope.pyoil.";
             attribute 'When' = "`translate nope.pyoil` is run.";
             attribute 'Then' = "The path nope.pyoil is named and the exit code is 2.";
+            // blank-after: 2
             // derived
             objective { verify requirement : 'REQ-TRN-003'; }
+        }
+        verification def <'TC-TRN-014#scenario'> TcTrn014Scenario {
+            attribute '@Title' = "The output is UTF-8 in every locale";
+            attribute 'Verifies' = "REQ-TRN-004";
+            attribute 'Given' = "a model whose file name and docstring have umlauts, and a locale that cannot write them (ASCII, Latin-1)";
+            attribute 'When' = "the model is translated into a file and to standard output";
+            attribute 'Then' = "both are UTF-8; the package is named `Grün` in every locale";
+            // derived
+            objective { verify requirement : 'REQ-TRN-004'; }
+        }
+        verification def <'TC-TRN-015#scenario'> TcTrn015Scenario {
+            attribute '@Title' = "An existing output is written into";
+            attribute 'Verifies' = "REQ-TRN-005";
+            attribute 'Given' = "an output file with a mode and a link to it, a device, and a log that `/dev/stdout` is redirected to";
+            attribute 'When' = "a model is translated into each";
+            attribute 'Then' = "the file keeps its mode; the link stays a link; the device and the log are written into and what follows in the log is kept";
+            // derived
+            objective { verify requirement : 'REQ-TRN-005'; }
+        }
+        verification def <'TC-TRN-016#scenario'> TcTrn016Scenario {
+            attribute '@Title' = "A failed write leaves the old output";
+            attribute 'Verifies' = "REQ-TRN-006";
+            attribute 'Given' = "an output file with content, and a write that fails (a size limit, a read-only file, a link loop, a text that no encoding can write)";
+            attribute 'When' = "the model is translated into it";
+            attribute 'Then' = "the exit code is 2, the old content is back and no new file is left";
+            attribute 'And' = "if the old content cannot be put back, the message says so";
+            // derived
+            objective { verify requirement : 'REQ-TRN-006'; }
+        }
+        verification def <'TC-TRN-017#scenario'> TcTrn017Scenario {
+            attribute '@Title' = "The model is never the output";
+            attribute 'Verifies' = "REQ-TRN-007";
+            attribute 'Given' = "a model, and the model itself or a link to it as the output";
+            attribute 'When' = "`translate m.pyoil -o m.pyoil` is run";
+            attribute 'Then' = "the file is named, the exit code is 2 and the model is unchanged";
+            // derived
+            objective { verify requirement : 'REQ-TRN-007'; }
+        }
+        verification def <'TC-TRN-018#scenario'> TcTrn018Scenario {
+            attribute '@Title' = "The model file is read as UTF-8";
+            attribute 'Verifies' = "REQ-TRN-008";
+            attribute 'Given' = "a model with and without a byte order mark, and a model with the byte 0xff";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first two give the same text; the third gives \"the file is not valid UTF-8\", exit code 2 and no output";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-TRN-008'; }
         }
         verification def <'TC-IFC-002#scenario'> TcIfc002Scenario {
             attribute '@Title' = "Same invariants";
@@ -13451,8 +13727,29 @@ package Spec_snakeoil {
             attribute 'When' = "it is translated without -o, and with -o to a path that does not exist";
             attribute 'Then' = "nothing on standard output";
             attribute 'And' = "the output file is not created";
+            // blank-after: 2
             // derived
             objective { verify requirement : 'REQ-DGN-005'; }
+        }
+        verification def <'TC-DGN-006#scenario'> TcDgn006Scenario {
+            attribute '@Title' = "An integer outside the range is an error";
+            attribute 'Verifies' = "REQ-DGN-006";
+            attribute 'Given' = "integers 2147483647, -2147483647, 2147483648, -2147483648 and 10^26 as attribute defaults and in a constraint, a guard and a trigger";
+            attribute 'When' = "the model is read";
+            attribute 'Then' = "the first two are read; each of the others is one error that names the place and the range";
+            attribute 'And' = "a float of 1e300 is read";
+            // derived
+            objective { verify requirement : 'REQ-DGN-006'; }
+        }
+        verification def <'TC-DGN-007#scenario'> TcDgn007Scenario {
+            attribute '@Title' = "Long names are cut";
+            attribute 'Verifies' = "REQ-DGN-007";
+            attribute 'Given' = "an unsupported statement of 41 characters, one of 40 characters and a hexadecimal literal of 5000 digits in a constraint";
+            attribute 'When' = "the model is read";
+            attribute 'Then' = "the first is named with its first 37 characters and `...`, the second whole, the literal as \"a very long number\"";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-DGN-007'; }
         }
         verification def <'TC-REP-001#scenario'> TcRep001Scenario {
             attribute '@Title' = "Identical output";

@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Finding M-2 of verification-report-g-mvp-3.md: an integer beyond the pilot's range gave
-exit 0 and a file the pilot rejects."""
+"""A-59: an integer outside the range of the pilot is an error (REQ-DGN-006).
+
+Moved from tests/unit/test_number_limits.py (finding M-2 of verification-report-g-mvp-3.md).
+"""
 
 import pytest
 
@@ -27,7 +29,7 @@ def _line_of(source: str, text: str) -> int:
     return next(i for i, line in enumerate(source.splitlines(), 1) if text in line)
 
 
-@pytest.mark.req("REQ-DGN-003")
+@pytest.mark.req("REQ-DGN-006")
 @pytest.mark.parametrize(
     "value", ["2147483648", "-2147483648", "100000000000000000000000000"]
 )
@@ -66,7 +68,7 @@ TRIGGER = MACHINE + (
 )
 
 
-@pytest.mark.req("REQ-DGN-003")
+@pytest.mark.req("REQ-DGN-006")
 @pytest.mark.parametrize("number", ["2147483648", "-2147483648"])
 @pytest.mark.parametrize(
     ("template", "reported_at"),
@@ -92,7 +94,7 @@ def test_a_literal_outside_the_range_in_an_expression_is_an_error(
     assert f"outside {RANGE}" in errors[0][1]
 
 
-@pytest.mark.req("REQ-DGN-003")
+@pytest.mark.req("REQ-DGN-006")
 def test_the_limits_themselves_and_large_floats_are_read() -> None:
     """Given the largest integers and a large float,
     When the model is read,

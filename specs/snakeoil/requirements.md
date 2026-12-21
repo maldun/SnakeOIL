@@ -13,10 +13,10 @@
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
-| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005 |
+| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
-| 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003 |
+| 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008 |
 | 11 | Structure definitions and nesting | Attribute and port definitions, conjugated ports, nested parts and interfaces (Flashlight structure, slice 4) | REQ-STR-011, REQ-STR-012, REQ-STR-013, REQ-STR-014, REQ-STR-015 |
 | 12 | Action translation | Actions, succession flows and performs become SysML (Flashlight actions, slice 5) | REQ-STR-016, REQ-STR-017, REQ-STR-018, REQ-STR-019, REQ-STR-020 |
 | 13 | Action forms | Action, parameter, flow and perform forms (Flashlight actions, slice 5) | REQ-SYN-017, REQ-SYN-018, REQ-SYN-019, REQ-SYN-020, REQ-SYN-021, REQ-SYN-022 |
@@ -665,6 +665,34 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24; A-56 Quality line added 2026-12-21
 
+### REQ-DGN-006 – Integer range
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If an integer in an attribute default, a constraint, a guard or a trigger is outside -2147483647 to 2147483647, then the SnakeOILSystem shall report an error that names the place and the range, and shall read the limits themselves.
+- Rationale: M-2 of report 3, M-6 of report 4: the pilot implementation cannot read a larger integer, so a translation with exit 0 would be a file the pilot rejects (NFR-3).
+- Parent: NFR-3, FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-DGN-006
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
+### REQ-DGN-007 – Long names in messages
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a message names source text longer than 40 characters, then the SnakeOILSystem shall cut it to 37 characters and end it with `...`, and shall name an integer too long to print "a very long number".
+- Rationale: L-7 of report 4: a message that quotes a whole statement is unreadable; a literal of 5000 digits was once reported as `Constant`.
+- Parent: NFR-3, FR-13
+- Priority: Should
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-DGN-007
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
 - Group: Reproducibility and environment
@@ -890,6 +918,76 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
+
+### REQ-TRN-004 – Output encoding
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: The SnakeOILSystem shall write the SysML text as UTF-8, to a file and to standard output, whatever the locale, and shall name the package after the file name in the same way in every locale.
+- Rationale: M-6 of report 4 (H-1 of report 3): the output was written in the encoding of the locale, and `grün.pyoil` gave another package name in a Latin-1 locale. A model must give the same text on every machine (NFR-2).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-TRN-014
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
+### REQ-TRN-005 – Output written into
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: When the output path names an existing file or a device, the SnakeOILSystem shall write into it and shall not replace it, so that its owner, mode and links stay.
+- Rationale: M-6 of report 4: a new file in place of the old one loses the owner, the mode and the access lists, turns a link into a file and breaks `-o /dev/stdout` in a log.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-TRN-015
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
+### REQ-TRN-006 – Failed write
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: If writing the output fails, then the SnakeOILSystem shall put the old content back, shall leave no new file, shall say so if the old content cannot be put back, and shall end with exit code 2.
+- Rationale: M-6 of report 4: a full disk or a text that cannot be encoded must not destroy the last good output; exit code 2 as in REQ-TRN-002.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-TRN-016
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
+### REQ-TRN-007 – Output is not the model
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: If the output path is the model file, then the SnakeOILSystem shall write nothing, name the file in a message and end with exit code 2.
+- Rationale: M-6 of report 4: `translate m.pyoil -o m.pyoil` would replace the model by its translation. A link to the model is the model.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-TRN-017
+- Status: Draft
+- History: A-59 proposed 2026-12-21
+
+### REQ-TRN-008 – Model file encoding
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation command
+- Text: The SnakeOILSystem shall read the model file as UTF-8 with or without a byte order mark and, if it is not valid UTF-8, shall say so and end with exit code 2.
+- Rationale: M-6 of report 4: editors on some systems write the mark; a model with a byte that is no UTF-8 is a failure of the call, not an error of the model, and not a stack trace.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Verified by: TC-TRN-018
+- Status: Draft
+- History: A-59 proposed 2026-12-21
 
 ### REQ-SYN-017 – Action definition class
 - Level: top   Subject: SnakeOILSystem
@@ -1807,6 +1905,8 @@
 | REQ-DGN-003 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-003 | Draft |
 | REQ-DGN-004 | top | FR-13 | SnakeOILSystem | – | – | TC-DGN-004 | Draft |
 | REQ-DGN-005 | top | NFR-3 | SnakeOILSystem | – | – | TC-DGN-005 | Draft |
+| REQ-DGN-006 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-006 | Draft |
+| REQ-DGN-007 | top | NFR-3, FR-13 | SnakeOILSystem | – | – | TC-DGN-007 | Draft |
 | REQ-REP-001 | top | NFR-2 | SnakeOILSystem | – | – | TC-REP-001 | Draft |
 | REQ-REP-002 | top | NFR-7 | SnakeOILSystem | – | – | TC-REP-002 | Draft |
 | REQ-REP-003 | top | HR-004 | SnakeOILSystem | – | – | TC-REP-003 | Draft |
@@ -1823,6 +1923,11 @@
 | REQ-TRN-001 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-001 | Draft |
 | REQ-TRN-002 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-002 | Draft |
 | REQ-TRN-003 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-003 | Draft |
+| REQ-TRN-004 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-014 | Draft |
+| REQ-TRN-005 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-015 | Draft |
+| REQ-TRN-006 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-016 | Draft |
+| REQ-TRN-007 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-017 | Draft |
+| REQ-TRN-008 | top | FR-2 | SnakeOILSystem | – | – | TC-TRN-018 | Draft |
 | REQ-SYN-017 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-030, TC-LIB-018 | Draft |
 | REQ-SYN-018 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-033 | Draft |
 | REQ-SYN-019 | top | FR-3, HR-001 | SnakeOILSystem | – | – | TC-SRD-031, TC-LIB-019 | Draft |
