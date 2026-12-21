@@ -920,7 +920,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22
 
-## Amendment A-65 (proposed 2026-12-22, drafted 2026-12-22): REQ-DIA-007 and REQ-SWR-013 are settled for 0.1.0 (GL7)
+## Amendment A-65 (approved 2026-12-22, drafted 2026-12-22): REQ-DIA-007 and REQ-SWR-013 are settled for 0.1.0 (GL7)
 - Source: `goal_check` after G-MVP and its subgoals were closed (2026-12-22): GL7, REQ-DIA-007 (`Provisional: VAL-003`, further inherited names) and REQ-SWR-013 (`Provisional: VAL-004`, the keyword list) are provisional while their goals are closed. Both were to be settled by test M-E (your own models), which is deferred to G-CONCEPT.OWN.
 - Change: the two `Provisional:` lines are removed and the History of each says the mark is confirmed for 0.1.0 and that further names and keywords found in real models come as feedback items, first from G-CONCEPT.OWN. The texts, the status and the checks of both requirements stay. VAL-003 and VAL-004 stay in `test-spec.md` as descriptive criteria.
 - Installed by `staging/a65/install-a65.sh`; the mirrors follow by `model_sync --write`.
