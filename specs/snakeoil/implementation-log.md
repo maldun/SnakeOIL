@@ -898,9 +898,17 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
 
-## Amendment A-62 (proposed 2026-12-21, drafted 2026-12-21): REQ-CHK-015 and REQ-CHK-017 are frozen in G-MVP
+## Amendment A-62 (approved 2026-12-21, drafted 2026-12-21): REQ-CHK-015 and REQ-CHK-017 are frozen in G-MVP
 - Source: `goal_check` (2026-12-21): GL5 on REQ-CHK-015 (A-60) and REQ-CHK-017 (A-57, A-58), both in the scope of G-MVP.CORE and G-MVP.CORPUS and not frozen. REQ-CHK-012 to 014 were frozen the same way.
 - Change: `- Frozen: G-MVP` on both requirements and two rows in the Frozen requirements table of `goals/G-MVP/goal.md`. No text, status or check changes.
 - Installed by `staging/a62/install-a62.sh`.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
+
+## Amendment A-63 (proposed 2026-12-21, drafted 2026-12-21): the pilot steps are long runs (stage 4) that the merge gate can reuse
+- Source: the merge gate counts a step only on the exact commit, so every docs commit (A-62, the goal acceptances) meant a new 12 minute run of all 15 steps.
+- Change in `stages.yaml`: `unit-pilot`, `integrate-pilot`, `accept-pilot` and `smoke` move from stage 3 to stage 4 and get `paths` (`src/*`, `tools/*`, `tests/*`, `examples/*`, `docs/*`, `containers/*`, `requirements-dev.lock`, `pyproject.toml`, `ruff.toml`, `pyrightconfig.json`); `required_for_merge` is `[1, 3, 4]` and stage 4 has a budget of 1800 s. The commands are unchanged. `merge_gate.py` reuses a pass of an earlier commit (not older than 7 days, clean tree, CI or `--allow-local`) if no file of `paths` changed since; else it blocks and says which file.
+- Not in `paths`: `stages.yaml` and `specs/`. A change of a command in `stages.yaml` does not trigger the rerun by itself; run the stage by hand then. No large check reads `specs/`.
+- Installed by `staging/a63/install-a63.sh`.
+- Decided by:
+- Date:
