@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: Draft
+Status: Approved
 
 Draft for maldun. This file changes nothing. After your decision I stage the package
 (`staging/a61/`: one install script) and a dry run on a copy of the repository, as for A-56.
@@ -61,5 +61,5 @@ behaviour of the translator changes.
    line (it protects THR-004 only).
 3. `quality.md` and `threat-model.md` change in the same install (recommended), or you edit them.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-21
