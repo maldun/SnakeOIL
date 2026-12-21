@@ -913,7 +913,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
 
-## Amendment A-64 (proposed 2026-12-22, drafted 2026-12-22): one meaning for VAL-001 to VAL-004 (M-4 d)
+## Amendment A-64 (approved 2026-12-22, drafted 2026-12-22): one meaning for VAL-001 to VAL-004 (M-4 d)
 - Source: report 4, M-4 (d): the Exit criterion of G-MVP named VAL-001 (the Flashlight and six OMG examples) and VAL-002 (the Snake model), while `test-spec.md` defined VAL-001 as the trust in the pilot verdict (manual test M-C) and had no VAL-002. The manual tests M-A to M-E and your ticks use the numbers of `test-spec.md`.
 - Change: `test-spec.md` gets VAL-002 (the OMG ports and the Snake model say the same as the originals or the intended model, and the pilot accepts them; checked by M-A, the graph comparison and the acceptance checks); VAL-001, VAL-003 and VAL-004 stay as they are. The Exit criterion of G-MVP names OC-1 to OC-6 and VAL-001 to VAL-004 of `test-spec.md`; CORE, SNAKE and CORPUS name their VAL-IDs there. The words "proposed" go. No requirement, check or status changes.
 - Installed by `staging/a64/install-a64.sh`.
