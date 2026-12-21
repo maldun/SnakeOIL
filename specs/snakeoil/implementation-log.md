@@ -854,3 +854,10 @@ Approved by: maldun, 2026-11-2
 - Step 4: `ruff.toml` (limit 8, bandit rules `S` on, `S101` off for asserts that narrow types, all `S` off in `tests/`), `pyrightconfig.json` (standard mode, `src` and `tools`), `CLAUDE.md`, the lock with `complexipy`, `pyright`, `ty` and `nodeenv` (hashes; `sbom.cdx.json` 19 components), four steps for `stages.yaml` (staged, `install-a54-step4.sh`).
 - Reasons of the suppressions (for maldun to approve with the heading): `S101` off in `ruff.toml` (asserts only narrow types for mypy; the reader never runs a model); `S310` in `refcheck/fetch.py` (an https URL from `RELEASE_URL`); `S603` in `refcheck/runner.py` and `tools/no_skips.py` (the engine and arguments are ours, no shell); `S314` in `tools/no_skips.py` (the XML is the report pytest has just written); `S324` in `tools/model_graph.py` is fixed with `usedforsecurity=False`.
 - Found on the way: the rename `.pyio` to `.pyoil` made two protected test files unformatted (a line became longer); `install-a54-step4.sh` runs `ruff format` on exactly these two.
+
+## Amendment A-56 (proposed 2026-12-21): Quality lines and a requirement for the code standard (M-7, F-12)
+- Source: `quality.md` (draft `5c0b206`; the checker reports 13 errors of rule Q4 because no requirement has a `Quality:` line). Text, table of the lines, dry run: `amendment-a56-quality-lines.md`.
+- Staged, not installed: `staging/a56/install-a56.sh` adds a `Quality:` line to 12 approved requirements (REQ-REF-001, REQ-REF-003, REQ-DGN-001, REQ-TRN-002, REQ-REP-001, REQ-DGN-005, REQ-REP-002, REQ-ENV-009, REQ-ENV-010, REQ-CHK-013, REQ-CHK-014, REQ-REP-006; status stays Approved), the new requirement REQ-REP-007 (code standard gates, Draft) with TC-REP-007, TR-A56-001 and the protected check `test_code_standard_a56.py`, and updates `quality.md`.
+- Decisions taken by maldun in the conversation on 2026-12-21: add the lines; Maintainability is a requirement; the four `not now` reasons and the satisfaction target are accepted for now.
+- Decided by:
+- Date:
