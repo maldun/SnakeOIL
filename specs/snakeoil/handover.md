@@ -17,7 +17,7 @@
 **Open, in the order I would take it (all maldun's to decide or sign).**
 1. Full ladder on `HEAD` (see State), then the evidence table of `quality.md`.
 2. Two open points of `threat-model.md`, both yours: a size limit for model files (THR-002; none today); `trust: boundary` and `threats:` on the entry points in `decomposition.yaml` (protected: an amendment with an install script). THR-006 is closed by A-60, the Quality lines by A-61.
-3. M-7 rest: CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
+3. M-7 rest: `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. **CI is deferred (maldun, 2026-12-21):** no artifacts are built yet and the stage logs (`.stages/log.jsonl`) hold the evidence; revisit with the first artifact. Until then `merge_gate.py` needs `--allow-local` on a clean tree (the run of `5c28c54` was dirty: `input/Concept.md` and the autosave file were modified). M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
 4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
 5. `Accepted by` of the four goals (CORE, SNAKE, CORPUS, G-MVP), signed together at the merge.
 6. A copy of `third_party/` on another disk.
