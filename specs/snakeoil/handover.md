@@ -2,25 +2,28 @@
 
 ## Start here (end of the session of 2026-12-21, second part)
 
-**State.** Branch `goal/mvp`, 488 commits ahead of `main`, 13 not pushed to `origin/goal/mvp`; no CI. Verified with accepted deviations (`verification-report-g-mvp-4.md`). Model files now end in **`.pyoil`** (another session renamed `.pyio`; use `.pyoil` in anything new). Last full ladder: all 15 steps PASS on `2a39c9f` (local, clean tree, not CI evidence; accept-pilot 306 s, integrate-pilot 64 s, smoke 77 s, unit-pilot 228 s); 1218 fast checks (ladder run before A-59). Results are also in `quality.md`.
+**State.** Branch `goal/mvp`, 510 commits ahead of `main`, 35 not pushed to `origin/goal/mvp`; no CI. Verified with accepted deviations (`verification-report-g-mvp-4.md`). Model files now end in **`.pyoil`** (another session renamed `.pyio`; use `.pyoil` in anything new). Last full ladder: all 15 steps PASS on `eb8af7f` (2026-12-21, local, not CI evidence; accept-pilot 56 checks 324 s, integrate-pilot 13, smoke 18, unit-pilot 2 re-run on a clean export because another session changed the tree during that step); 1220 fast checks. Results are in `quality.md` (**Approved** by maldun).
 
 **Closed since the part below (all signed by maldun, installed, headings approved).**
 - M-1: REQ-CHK-013 approved (A-52 complete). M-2: A-53 moved the evidence of REQ-REF-012 into protected acceptance checks (TC-REF-019 to 022).
 - M-5, code standard: **A-54**. `src` and `tools` pass ruff (complexity 8, bandit rules `S`), strict mypy, pyright (standard mode), ty, `complexipy` 8 and `constants_check`; constants live in constants modules (`support/` holds the reader and writer ones because of the node borders); `ruff.toml` and `pyrightconfig.json` hold the configuration; `CLAUDE.md` names the standard; the lock has 16 packages with hashes (`complexipy`, `pyright`, `ty`, `nodeenv` added; `sbom.cdx.json` 19 components). `stages.yaml` has the gates `pyright`, `ty`, `constants`, `complexity`. `pip-audit` on the lock: no known vulnerabilities (tool in `~/.cache/snakeoil-tools/v312`, not in the lock).
 - M-6 and L-7: **A-59**: REQ-TRN-004 to 008 (output UTF-8, written into, failed write, output is not the model, model file encoding) and REQ-DGN-006 and 007 (integer range, cut at 40 characters), approved; TC-TRN-014 to 018, TC-DGN-006 and 007; the unit checks moved into protected acceptance checks (`test_output_a59.py`, `test_output_encoding_a59.py`, `test_input_a59.py`, `test_numbers_a59.py`, `test_long_names_a59.py`); 1218 fast checks.
+- **A-60** (container of the reference check): REQ-CHK-015, no network, all capabilities dropped, no gain of privileges, a read-only root file system and a writable `/tmp` (`CONTAINER_OPTIONS` in `refcheck/constants.py`, TC-CHK-015 fast and TC-CHK-016 large with the real engine); verdicts of the pilot unchanged. THR-006 of `threat-model.md` is closed (residual risk low).
 - M-7 in part: `quality.md` drafted, **Status `Draft`**; **A-56** gave 12 requirements a `Quality:` line and added REQ-REP-007 (code standard gates, TC-REP-007, protected check `test_code_standard_a56.py`). `quality_check`: 0 errors.
 
 - **A-57 and A-58** (commit `55ef4d7`): names are written as they are, no snake-to-camel conversion; the translator derives no name except the subject reference `_SnakeGame`; `tools/model_names.py` converts the names for the comparison with the OMG originals (REQ-CHK-017). Details and numbers in `implementation-log.md`. Known issue: a module named like a library feature (`docs/deviations.md`).
 
 **Open, in the order I would take it (all maldun's to decide or sign).**
-1. Walk `quality.md` and set it `Approved`; targets of quality in use are yours to set in Validate. The reasons for the four `not now` rows and the satisfaction target were accepted "for now" on 2026-12-21.
-2. `threat-model.md` is drafted (**Status `Draft`**, nine threats; its open points are your decisions: `--network none` for the container, `trust: boundary` in `decomposition.yaml`, a size limit, `Quality: security` lines).
+1. `quality.md` is **Approved**. `threat-model.md` (**Draft**, nine threats) is next: walk and approve it, sign "Accepted by" on its out-of-scope items.
+2. Open points of `threat-model.md`, all yours: a size limit for model files (THR-002); `trust: boundary` and `threats:` in `decomposition.yaml` (protected, needs an amendment); `Quality: security` lines on REQ-SYN-002, REQ-TRN-005 to 007, REQ-DGN-005 and 006 (an amendment). THR-006 is closed by A-60.
 3. M-7 rest: CI, `decomp-baseline` tag, `deploy/build.sh`, version `0.0.0` in `pyproject.toml`. M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7).
 4. CI decision (`merge_gate.py` counts only CI runs), then push, then merge `goal/mvp` into `main`.
 5. `Accepted by` of the four goals (CORE, SNAKE, CORPUS, G-MVP), signed together at the merge.
 6. A copy of `third_party/` on another disk.
 7. A-57 and A-58 are done (REQ-CHK-017 and TR-A57-001 approved, REQ-SWR-014 withdrawn into REQ-SWR-007, A-55 updated and committed). Next: the hardening of the core, then steps 2 to 4 of A-55 and the reverse translator (G-REVERSE).
 - `pyright` downloads Node at its first run; that download is not hash-pinned (noted in the lock header).
+- **Idea, not planned:** importing parts and other objects from another `.pyoil` file does not work today (warning, then "undefined type"); see `ideas/cross-file-imports-notes.md`.
+- **Uncommitted work of another session** (A-57 and A-58, names as written): about 70 modified `src`, golden and protected test files and an untracked `tests/unit/test_model_names.py` were in the tree at 20:41 on 2026-12-21; the fast suite there gives 1232, not 1220. Commit or set it aside before any ladder counts as evidence.
 - Other sessions work in this repository: untracked `amendment-a55-*` (a draft: its derived-name rows are gone with A-57/A-58 and need an update, and it still waits for the hardening), `staging/a55/`, `staging/poc/`, `specs/mia/` and the files in `input/` (maldun's work in progress: `snake_oil.pyoil`, the corrected copy) are not part of the commits; do not commit them with other changes.
 
 ## Earlier in the session of 2026-12-21 (first part)
