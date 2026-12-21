@@ -1,6 +1,6 @@
 [project]
 name = "snakeoil"
-version = "0.0.0"
+version = "0.1.0"
 description = "SnakeOIL: a Python dialect that compiles into SysML v2"
 requires-python = ">=3.12"
 license = "MPL-2.0"
