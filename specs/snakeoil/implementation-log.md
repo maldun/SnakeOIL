@@ -833,7 +833,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-21
 
-## Amendment A-53 (proposed 2026-12-21): the evidence of REQ-REF-012 moves into the protected acceptance checks (M-2)
+## Amendment A-53 (approved 2026-12-21, drafted 2026-12-21): the evidence of REQ-REF-012 moves into the protected acceptance checks (M-2)
 - Source: `verification-report-g-mvp-4.md`, M-2: TC-REF-019 to 022 (and TR-A34-002, TR-A36-003) are named in the test spec, but the checks that carry them sat in `tests/unit/test_model_compare_a34_findings.py` and `test_model_compare_a35_findings.py`, which are not protected; weakening them needed no amendment, and no test function carried the IDs.
 - Change: the two files move to `tests/acceptance/reference/` (same names), one function per scenario: `test_tc_ref_019_...` and `test_tc_ref_020_...` (A-34 findings), `test_tc_ref_021_...` and `test_tc_ref_022_...` (A-35 findings). The cases are unchanged; only the root path and the names differ. No requirement or test requirement changes; the stage `accept-pilot` runs them (`-m large`), `unit-pilot` no longer does. Staged in `staging/a53/`, installed by `install-a53.sh` (protected path, so maldun runs it).
 - Evidence: the four checks pass with the real pilot in a scratch copy (43 s); ruff format and check clean. Not run red: this is a move, and the cases were red before their fixes (A-34, A-35).
