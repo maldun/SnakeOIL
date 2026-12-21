@@ -9,7 +9,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/concept
-- Subgoals: G-CONCEPT.TL, G-CONCEPT.SPLIT (after TL), G-CONCEPT.PROOF (last)
+- Subgoals: G-CONCEPT.TL, G-CONCEPT.SPLIT (after TL), G-CONCEPT.DIST (after SPLIT), G-CONCEPT.PROOF (last)
 - Status: Proposed
 - Note (maldun, 2026-12-21): `input/snake_oil.pyoil` is a very rough draft with no clear measurable target; focus stays on the core language. The components it names (reader and interface, pre-processor, module library, development procedure) are closer to nodes than to goals; they are listed under "Not goals" and become goals only with a target of their own. The core component is the one part whose place in the architecture is certain.
 
@@ -33,6 +33,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Components of `snake_oil.pyoil` as subgoals (core both directions, reader and interface, pre-processor, module library, development procedure) | not goals | maldun: closer to nodes than targets; each becomes a goal only with its own measurable target | 2026-12-21 |
 | G-CONCEPT.SPLIT: each component of the core is described self-contained and its interfaces are defined, so it can be split into modules | split, after TL | maldun: measurable (extract a component alone and run its checks); long-run aim is that SnakeOIL one day replaces the current way of working with skills | 2026-12-21 |
 | G-CONCEPT.PROOF (first example: Tetris, a fresh game; the snake game was dropped because its model exists already; maldun 2026-12-21): one example system is built once the current way (skills) and once from its SnakeOIL description; same acceptance checks written beforehand; succeeded if both pass the same checks and the SnakeOIL way took less development time, the writing of the description included | proposed, last | maldun: measurable form of the long-run aim (NFR-11, draft). Open: the example, how time is measured (people time, agent time, tokens, gates), order effect between the two builds, who writes the checks | 2026-12-21 |
+| G-CONCEPT.DIST: the distribution of SnakeOIL is defined; a build artifact and a CI pipeline exist and are checked | split, after SPLIT | maldun 2026-12-22: the format is decided after the concept goals have advanced; measurable: a build artifact and a CI pipeline (OC-1 to OC-3 of the subgoal) | 2026-12-22 |
 | Imports | own goal G-IMPORT | maldun 2026-12-21 | 2026-12-21 |
 
 ## Not goals (nodes named in the concept draft, for later)
@@ -48,6 +49,7 @@ Core in both directions (candidate G-REVERSE), reader and interface, pre-process
 | FR-5 | in | Mirrored by the model file of the core, not changed |
 | NFR-10 | in | Addendum draft: modularity (G-CONCEPT.SPLIT) |
 | NFR-11 | in | Addendum draft: productivity (G-CONCEPT.PROOF) |
+| NFR-12 | in | Addendum draft: distribution (G-CONCEPT.DIST) |
 | FR-6 | out | Outside the core (proposal, maldun to confirm) |
 | FR-7 | out | Outside the core (proposal, maldun to confirm) |
 | FR-8 | in | Mirrored by the model file of the core, not changed |
