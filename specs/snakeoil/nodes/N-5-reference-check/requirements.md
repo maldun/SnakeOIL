@@ -225,8 +225,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CHK-015, TC-CHK-016
 - Quality: security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus
-- Status: Draft
-- History: A-60 proposed 2026-12-21
+- Status: Approved
+- History: A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ## Assumptions
 

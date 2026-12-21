@@ -323,8 +323,8 @@ package Spec_snakeoil_nodes_N_5_reference_check {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CHK-015, TC-CHK-016";
             attribute 'Quality' = "security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-60 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-60 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-CHK-015:Parent:REQ-REF-001' from 'REQ-CHK-015' to 'REQ-REF-001';
         dependency 'REQ-CHK-015:Verified by:TC-CHK-015' from 'REQ-CHK-015' to 'TC-CHK-015';
