@@ -2840,7 +2840,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -5083,7 +5083,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Draft";
-            // blank-after: 0
         }
         dependency 'TR-A59-001:Applies to:TC-TRN-014' from 'TR-A59-001' to 'TC-TRN-014';
         dependency 'TR-A59-001:Applies to:TC-TRN-015' from 'TR-A59-001' to 'TC-TRN-015';
@@ -5093,6 +5092,23 @@ package Spec_snakeoil {
         dependency 'TR-A59-001:Applies to:TC-DGN-006' from 'TR-A59-001' to 'TC-DGN-006';
         dependency 'TR-A59-001:Applies to:TC-DGN-007' from 'TR-A59-001' to 'TC-DGN-007';
         dependency 'TR-A59-001:Requirement:REQ-TRN-004' from 'TR-A59-001' to 'REQ-TRN-004';
+        requirement def <'TR-A60-001'> TrA60001 {
+            doc /* The five options (`--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp`) shall come from the documents of the engines, not from a run of the code under test; the fast check shall be shown to fail on a command without `--network none` and on a check that mounts the pilot folder read-write, and the large check shall show with the real engine that no connection can be made and that `/` cannot be written. */
+            attribute '@Title' = "A-60 the container check has its expectations from the engine documents and can fail";
+            attribute 'Applies to' = "TC-CHK-015, TC-CHK-016";
+            attribute 'Requirement' = "REQ-CHK-015";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that reads its options from the constant under test passes whatever the constant says; only the real engine shows that the options do what they promise.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-A60-001:Applies to:TC-CHK-015' from 'TR-A60-001' to 'TC-CHK-015';
+        dependency 'TR-A60-001:Applies to:TC-CHK-016' from 'TR-A60-001' to 'TC-CHK-016';
+        dependency 'TR-A60-001:Requirement:REQ-CHK-015' from 'TR-A60-001' to 'REQ-CHK-015';
     }
     // file: test-spec.md
     package test_spec {
@@ -5368,6 +5384,28 @@ package Spec_snakeoil {
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-CHK-014'; }
+        }
+        verification def <'TC-CHK-015'> TcChk015 {
+            // style: row
+            attribute 'Test ID' = "TC-CHK-015";
+            attribute 'Verifies' = "REQ-CHK-015";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a recording engine, a project with a pilot that is not compiled";
+            attribute 'Expected result' = "the compile step and the check each have `--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp` before the image name; the pilot folder is writable in the compile step only; a command without an option and a check with a writable pilot are reported";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-CHK-015'; }
+        }
+        verification def <'TC-CHK-016'> TcChk016 {
+            // style: row
+            attribute 'Test ID' = "TC-CHK-016";
+            attribute 'Verifies' = "REQ-CHK-015";
+            attribute 'Level' = "large";
+            attribute 'Setup / inputs' = "the real engine and the image `snakeoil-dev`";
+            attribute 'Expected result' = "from inside a container started by the runner no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can";
+            attribute 'Limit / tolerance' = "exact (stage 3)";
+            // derived
+            objective { verify requirement : 'REQ-CHK-015'; }
         }
         verification def <'SMOKE-ENV-001'> SmokeEnv001 {
             // style: row
@@ -13840,8 +13878,30 @@ package Spec_snakeoil {
             attribute 'Then' = "both compressions are unpacked and the exit code is 0";
             attribute 'And' = "the other tar gives exit code 2, a message with both hashes, and no `third_party/omg-examples` folder";
             attribute 'And#2' = "the committed `tools/pins.toml` has a SHA-256 for the examples"; // repeat
+            // blank-after: 2
             // derived
             objective { verify requirement : 'REQ-CHK-014'; }
+        }
+        verification def <'TC-CHK-015#scenario'> TcChk015Scenario {
+            attribute '@Title' = "Every container command has the five options";
+            attribute 'Verifies' = "REQ-CHK-015";
+            attribute 'Given' = "a recording engine and a project with a pilot that is not compiled";
+            attribute 'When' = "the runner checks one file";
+            attribute 'Then' = "the compile step and the check each carry `--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only` and `--tmpfs /tmp` before the image name";
+            attribute 'And' = "the pilot folder is mounted writable in the compile step and read-only in the check";
+            attribute 'And#2' = "a command without `--network none` and a check with a writable pilot are reported"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-CHK-015'; }
+        }
+        verification def <'TC-CHK-016#scenario'> TcChk016Scenario {
+            attribute '@Title' = "The real container is closed";
+            attribute 'Verifies' = "REQ-CHK-015";
+            attribute 'Given' = "the real engine and the image of the development environment";
+            attribute 'When' = "a command is started the way the runner starts its commands";
+            attribute 'Then' = "no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-CHK-015'; }
         }
         verification def <'TC-REP-006#scenario'> TcRep006Scenario {
             attribute '@Title' = "The bill of materials matches its sources";

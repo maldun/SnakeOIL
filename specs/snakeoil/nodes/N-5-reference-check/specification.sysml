@@ -28,7 +28,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
         //| | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
         //| | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
-        //| | 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013 |
+        //| | 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013, REQ-CHK-015 |
         //| | 5 | Interface contracts | What the node hands to others | IF-005 |
         //|
         //| ## Requirements
@@ -309,6 +309,26 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         }
         dependency 'REQ-CHK-014:Parent:REQ-REF-002' from 'REQ-CHK-014' to 'REQ-REF-002';
         dependency 'REQ-CHK-014:Verified by:TC-CHK-014' from 'REQ-CHK-014' to 'TC-CHK-014';
+        requirement def <'REQ-CHK-015'> ReqChk015 {
+            doc /* The ReferenceCheck shall run every container command with no network, with all capabilities dropped, without a gain of privileges and with a read-only root file system and a writable `/tmp`, and shall mount the folder of the pilot read-write only to compile the checker. */
+            attribute '@Title' = "Container without network and extra rights";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "ReferenceCheck"; // joined
+            attribute 'Group' = "Environment";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "THR-006 and THR-008 of `threat-model.md`: the container ran with the network and the default capabilities while it read files of strangers and held the files of the user; the Java pilot needs neither (measured with the real pilot on 2026-12-21).";
+            attribute 'Parent' = "REQ-REF-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CHK-015, TC-CHK-016";
+            attribute 'Quality' = "security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "A-60 proposed 2026-12-21";
+        }
+        dependency 'REQ-CHK-015:Parent:REQ-REF-001' from 'REQ-CHK-015' to 'REQ-REF-001';
+        dependency 'REQ-CHK-015:Verified by:TC-CHK-015' from 'REQ-CHK-015' to 'TC-CHK-015';
+        dependency 'REQ-CHK-015:Verified by:TC-CHK-016' from 'REQ-CHK-015' to 'TC-CHK-016';
         //| ## Assumptions
         //|
         requirement def <'ASM-003'> Asm003 {
@@ -335,6 +355,7 @@ package Spec_snakeoil_nodes_N_5_reference_check {
         //| | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
         //| | REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
         //| | REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
+        //| | REQ-CHK-015 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-015, TC-CHK-016 | Draft |
         //|
         requirement def <'IF-005'> If005 {
             doc /* The ReferenceCheck shall provide the result of a check as a report with the verdict accepted or rejected and each pilot message with its severity, text, line and column. */

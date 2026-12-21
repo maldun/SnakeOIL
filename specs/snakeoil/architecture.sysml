@@ -281,6 +281,8 @@ package SnakeOILArchitecture {
     satisfy reqChk013Node by system.referenceCheck;
     requirement reqChk014Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk014;
     satisfy reqChk014Node by system.referenceCheck;
+    requirement reqChk015Node : Spec_snakeoil_nodes_N_5_reference_check::requirements::ReqChk015;
+    satisfy reqChk015Node by system.referenceCheck;
     requirement reqEnv001Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv001;
     satisfy reqEnv001Node by system.devEnvironment;
     requirement reqEnv002Node : Spec_snakeoil_nodes_N_6_dev_environment::requirements::ReqEnv002;

@@ -28,6 +28,8 @@
 | TC-CHK-011 | REQ-CHK-011 | component | pin file with `pilot_tag` T1 | runner receives tag T1 | exact (stage 1) |
 | TC-CHK-013 | REQ-CHK-013 | component | pin file with `kernel_sha256`, a downloader that serves the right or another zip | the other zip: PilotUnavailable naming both hashes and nothing unpacked; the right one unpacked; the committed pin file has a SHA-256 | exact (stage 1) |
 | TC-CHK-014 | REQ-CHK-014 | component | pin file with `examples_sha256`, a downloader that serves the tar compressed two ways, and another tar | both compressions are unpacked; the other tar: exit 2, both hashes named, `third_party/omg-examples` absent; the committed pin file has a SHA-256 | exact (stage 1) |
+| TC-CHK-015 | REQ-CHK-015 | component | a recording engine, a project with a pilot that is not compiled | the compile step and the check each have `--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only`, `--tmpfs /tmp` before the image name; the pilot folder is writable in the compile step only; a command without an option and a check with a writable pilot are reported | exact (stage 1) |
+| TC-CHK-016 | REQ-CHK-015 | large | the real engine and the image `snakeoil-dev` | from inside a container started by the runner no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can | exact (stage 3) |
 | SMOKE-ENV-001 | REQ-ENV-001 | smoke | real engine on the owner's machine | image builds; python3.12 and javac 21 inside | exit 0 (stage 3) |
 | SMOKE-CHK-001 | REQ-CHK-001 | smoke | real pilot, pinned release, Flashlight example fetched | ACCEPTED | verdict (stage 3) |
 | SMOKE-CHK-002 | REQ-CHK-002 | smoke | real pilot, deliberately broken file | REJECTED with a line and column | verdict (stage 3) |
@@ -3094,6 +3096,20 @@ package Snake {
 - And: the other tar gives exit code 2, a message with both hashes, and no `third_party/omg-examples` folder
 - And: the committed `tools/pins.toml` has a SHA-256 for the examples
 
+
+### TC-CHK-015 – Every container command has the five options
+- Verifies: REQ-CHK-015
+- Given: a recording engine and a project with a pilot that is not compiled
+- When: the runner checks one file
+- Then: the compile step and the check each carry `--network none`, `--cap-drop all`, `--security-opt no-new-privileges`, `--read-only` and `--tmpfs /tmp` before the image name
+- And: the pilot folder is mounted writable in the compile step and read-only in the check
+- And: a command without `--network none` and a check with a writable pilot are reported
+
+### TC-CHK-016 – The real container is closed
+- Verifies: REQ-CHK-015
+- Given: the real engine and the image of the development environment
+- When: a command is started the way the runner starts its commands
+- Then: no connection to `1.1.1.1:53` opens, `/` cannot be written and `/tmp` can
 ### TC-REP-006 – The bill of materials matches its sources
 - Verifies: REQ-REP-006
 - Given: `sbom.cdx.json`, `tools/make_sbom.py`, the lock file, `tools/pins.toml` and the Containerfile

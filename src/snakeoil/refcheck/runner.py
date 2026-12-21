@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Protocol
 
 from snakeoil.refcheck.checksum import verify_sha256
-from snakeoil.refcheck.constants import IMAGE, KERNEL_URL
+from snakeoil.refcheck.constants import CONTAINER_OPTIONS, IMAGE, KERNEL_URL
 from snakeoil.refcheck.errors import DownloadError, PilotUnavailable
 from snakeoil.refcheck.fetch import Downloader, UrlDownloader
 from snakeoil.refcheck.pins import read_pins
@@ -84,7 +84,7 @@ class ContainerRunner:
         runs then broke each other (verification findings of slices 1 and 2).
         """
         label = "z" if Path(engine).name == "podman" else ""
-        command = [engine, "run", "--rm"]
+        command = [engine, "run", "--rm", *CONTAINER_OPTIONS]
         for host, target, read_only in mounts:
             command += ["-v", _mount(host, target, read_only, label)]
         done = subprocess.run(  # noqa: S603 - the engine and the arguments are ours

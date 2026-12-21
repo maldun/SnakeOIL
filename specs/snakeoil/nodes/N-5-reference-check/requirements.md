@@ -10,7 +10,7 @@
 | 1 | Check one file | Run the pilot on one SysML file | REQ-CHK-001, REQ-CHK-002, REQ-CHK-003, REQ-CHK-004, REQ-CHK-005 |
 | 2 | Fetch the examples | Download the OMG examples | REQ-CHK-006, REQ-CHK-007, REQ-CHK-008, REQ-CHK-014 |
 | 3 | Check the corpus | Run the pilot on many files, compare models | REQ-CHK-009, REQ-CHK-010, REQ-CHK-012 |
-| 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013 |
+| 4 | Environment | Pinned release and library | REQ-CHK-011, REQ-CHK-013, REQ-CHK-015 |
 | 5 | Interface contracts | What the node hands to others | IF-005 |
 
 ## Requirements
@@ -214,6 +214,20 @@
 - Status: Approved
 - History: A-52 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21; A-56 Quality line added 2026-12-21
 
+### REQ-CHK-015 – Container without network and extra rights
+- Level: high   Subject: ReferenceCheck
+- Group: Environment
+- Text: The ReferenceCheck shall run every container command with no network, with all capabilities dropped, without a gain of privileges and with a read-only root file system and a writable `/tmp`, and shall mount the folder of the pilot read-write only to compile the checker.
+- Rationale: THR-006 and THR-008 of `threat-model.md`: the container ran with the network and the default capabilities while it read files of strangers and held the files of the user; the Java pilot needs neither (measured with the real pilot on 2026-12-21).
+- Parent: REQ-REF-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CHK-015, TC-CHK-016
+- Quality: security measure: container commands that can reach the network or hold a capability; target: none; context: the check of one file and of the corpus
+- Status: Draft
+- History: A-60 proposed 2026-12-21
+
 ## Assumptions
 
 ### ASM-003 – Pilot release available
@@ -238,6 +252,7 @@
 | REQ-CHK-011 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-011 | Draft |
 | REQ-CHK-013 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-013 | Draft |
 | REQ-CHK-014 | high | REQ-REF-002 | ReferenceCheck | – | – | TC-CHK-014 | Draft |
+| REQ-CHK-015 | high | REQ-REF-001 | ReferenceCheck | – | – | TC-CHK-015, TC-CHK-016 | Draft |
 
 ### IF-005 – Check report interface
 - Level: high   Subject: ReferenceCheck

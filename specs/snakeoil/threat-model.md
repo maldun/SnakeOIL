@@ -85,9 +85,9 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Category: Elevation of privilege
 - Abuse case: an example file or a pilot that was changed is run in the container and tries to reach the host or the network.
 - Impact: the container is a Java program on untrusted input; a flaw in it or in the engine reaches the files that are mounted.
-- Mitigation: the input is mounted read-only in a scratch copy (`/input`), the tools folder read-only, the pilot read-only for checks; `--rm`; only the given folders are mounted.
-- Negative tests: none. No check shows that a container cannot write to its read-only mounts.
-- Residual risk: **medium.** The container is started without `--network none` and without a dropped capability set. Proposal: run the check with `--network none` (the pilot needs no network) and add a requirement and a check; see "Open points".
+- Mitigation: REQ-CHK-015 (A-60): no network, all capabilities dropped, no gain of privileges, a read-only root file system; the input is mounted read-only in a scratch copy (`/input`), the tools folder read-only, the pilot read-only for checks; `--rm`; only the given folders are mounted.
+- Negative tests: TC-CHK-015 (the command line), TC-CHK-016 (the real container: no connection, `/` not writable).
+- Residual risk: low. The pilot still runs on files of strangers and the pilot folder is writable once, to compile the checker; the engine itself (podman, docker) is trusted.
 - Status: Draft
 
 ### THR-007 – A tool or a package of the supply chain changes
@@ -107,7 +107,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 - Impact: a model that is not public is disclosed.
 - Mitigation: REQ-REP-002 (translation without network); the only network use is the download of the two archives (no model content in the request).
 - Negative tests: TC-REP-002 (the translation works with the network switched off).
-- Residual risk: the reference check runs in a container with network (THR-006); the files it checks are mounted there. Models of third parties should be checked with the network off until THR-006 is closed.
+- Residual risk: the files that the reference check reads are mounted into a container. The container has no network (REQ-CHK-015, TC-CHK-016).
 - Status: Draft
 
 ### THR-009 – A coding agent follows text in a model or an example
@@ -122,7 +122,7 @@ Draft written on 2026-12-21 from the code, the requirements and the results of A
 
 ## Open points
 - **No `Quality: security` line** on REQ-SYN-002, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-DGN-005 or REQ-DGN-006, though they are the mitigations of THR-001, THR-003 and THR-004 (the template asks for it; A-56 gave the lines only to the supply-chain and offline requirements). A later amendment can add them, with the matching rows of `quality.md`.
-- **THR-006:** a requirement and a check for `--network none` (and no extra capabilities) for the container of the reference check; it changes `runner.py` and a protected check, so it needs your decision and an amendment.
+- THR-006 is handled by A-60 (REQ-CHK-015).
 - **Interfaces:** `decomposition.yaml` has no interface marked `trust: boundary` and no `threats:` list. The entry points are not IF-nnn interfaces; if you want them modelled, I stage an amendment that adds them (protected file).
 - **THR-002:** a limit on the size of a model file is a decision for you.
 
