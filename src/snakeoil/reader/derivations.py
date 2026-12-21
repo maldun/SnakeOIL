@@ -76,6 +76,52 @@ def _func_name(call: ast.Call) -> str:
     return call.func.id if isinstance(call.func, ast.Name) else ""
 
 
+def _statement_name(statement: ast.stmt, mine: set[int]) -> str | None:
+    """The name a class, function or one of our assignments takes in the file."""
+    name = getattr(statement, "name", None)
+    if isinstance(statement, ast.Assign) and id(statement) in mine:
+        target = statement.targets[0]
+        name = target.id if isinstance(target, ast.Name) else None
+    return name if isinstance(name, str) else None
+
+
+def _end_problems(ends: list[DerivationEnd], found_before: bool) -> list[str]:
+    """Used-twice ends, and (if nothing else is wrong) the Original and Derived rule."""
+    names = [e.name for e in ends]
+    problems = [
+        f"the end '{n}' is used twice"
+        for n in dict.fromkeys(names)
+        if names.count(n) > 1
+    ]
+    if found_before or problems:
+        return problems
+    kinds = [e.kind for e in ends]
+    if kinds.count("original") != 1:
+        problems.append("it needs exactly one Original end")
+    elif "derived" not in kinds:
+        problems.append("it needs at least one Derived end")
+    return problems
+
+
+def _end_problem(
+    keyword: ast.keyword,
+    given: dict[str, str],
+    definition: str,
+    names: set[str],
+    declared: set[str],
+) -> str | None:
+    """What is wrong with `end=declaration` in a derivation call, if anything."""
+    if keyword.arg in given:
+        return f"the end '{keyword.arg}' is bound twice"
+    if keyword.arg is None or keyword.arg not in names:
+        return f"'{keyword.arg}' is no end of '{definition}'"
+    if not (isinstance(keyword.value, ast.Name) and keyword.value.id in declared):
+        return (
+            f"the end '{keyword.arg}' must name a satisfy declaration of this context"
+        )
+    return None
+
+
 class DerivationReader:
     """Reads the derivation forms of one file; problems go to the host."""
 
@@ -127,11 +173,8 @@ class DerivationReader:
         """
         taken: set[int] = set()
         for statement in tree.body:
-            name = getattr(statement, "name", None)
-            if isinstance(statement, ast.Assign) and id(statement) in mine:
-                target = statement.targets[0]
-                name = target.id if isinstance(target, ast.Name) else None
-            if not isinstance(name, str):
+            name = _statement_name(statement, mine)
+            if name is None:
                 continue
             if name not in first:
                 first[name] = statement.lineno
@@ -171,17 +214,7 @@ class DerivationReader:
             end = self.end(statement, problems)
             if end is not None:
                 ends.append(end)
-        names = [e.name for e in ends]
-        problems += [
-            f"the end '{n}' is used twice"
-            for n in dict.fromkeys(names)
-            if names.count(n) > 1
-        ]
-        kinds = [e.kind for e in ends]
-        if not problems and kinds.count("original") != 1:
-            problems.append("it needs exactly one Original end")
-        if not problems and "derived" not in kinds:
-            problems.append("it needs at least one Derived end")
+        problems += _end_problems(ends, bool(problems))
         if problems:
             message = f"derivation '{node.name}': " + "; ".join(problems)
             self.host.problem(node, node.name, message)
@@ -242,17 +275,21 @@ class DerivationReader:
         inner: list[UsageDecl] = []
         seen: set[str] = set()
         for keyword in call.keywords:
-            if keyword.arg is None or not isinstance(keyword.value, ast.Call):
-                return "a nested usage is written `name=Part()`"
-            lowered = keyword.arg[:1].lower() + keyword.arg[1:]
-            if lowered in seen:
-                return f"the nested usage name '{lowered}' is used twice"
-            seen.add(lowered)
-            found = self.nested(keyword.arg, keyword.value)
+            found = self.nested_keyword(keyword, seen)
             if isinstance(found, str):
                 return found
             inner.append(found)
         return UsageDecl(name, type_name, call.lineno, inner)
+
+    def nested_keyword(self, keyword: ast.keyword, seen: set[str]) -> UsageDecl | str:
+        """One `name=Part()` of a usage call, or the text of what is wrong with it."""
+        if keyword.arg is None or not isinstance(keyword.value, ast.Call):
+            return "a nested usage is written `name=Part()`"
+        lowered = keyword.arg[:1].lower() + keyword.arg[1:]
+        if lowered in seen:
+            return f"the nested usage name '{lowered}' is used twice"
+        seen.add(lowered)
+        return self.nested(keyword.arg, keyword.value)
 
     def wrong_type(self, type_name: str | None, call: ast.Call) -> str | None:
         """What is wrong with the type or the arguments of a usage call, if anything."""
@@ -414,16 +451,12 @@ class DerivationReader:
             problem = "ends are keywords: `end=declaration`"
         names = {e.name for e in definition.ends}
         for keyword in call.keywords:
-            if keyword.arg in given:
-                problem = f"the end '{keyword.arg}' is bound twice"
-            elif keyword.arg is None or keyword.arg not in names:
-                problem = f"'{keyword.arg}' is no end of '{definition.name}'"
-            elif not (
-                isinstance(keyword.value, ast.Name) and keyword.value.id in declared
-            ):
-                problem = f"the end '{keyword.arg}' must name a satisfy declaration of this context"
-            else:
+            wrong = _end_problem(keyword, given, definition.name, names, declared)
+            if wrong is None:
+                assert keyword.arg is not None and isinstance(keyword.value, ast.Name)
                 given[keyword.arg] = keyword.value.id
+            else:
+                problem = wrong
         return given, problem
 
     def derive(
