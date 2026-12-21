@@ -169,7 +169,7 @@ decomposition:
     - src/snakeoil/writer/packages.py
     - src/snakeoil/writer/derivations.py
     - src/snakeoil/writer/hiding.py
-    - src/snakeoil/writer/library_features.py
+    - src/snakeoil/writer/library_constants.py
     folder: specs/snakeoil/nodes/N-3-writer/nodes/N-3.1-structure-writer
     status: Planned
     children: []
