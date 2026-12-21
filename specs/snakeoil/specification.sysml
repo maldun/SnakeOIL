@@ -950,8 +950,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-DGN-006";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-DGN-006:Parent:NFR-3' from 'REQ-DGN-006' to 'NFR-3';
         dependency 'REQ-DGN-006:Parent:FR-13' from 'REQ-DGN-006' to 'FR-13';
@@ -970,8 +970,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-DGN-007";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-DGN-007:Parent:NFR-3' from 'REQ-DGN-007' to 'NFR-3';
         dependency 'REQ-DGN-007:Parent:FR-13' from 'REQ-DGN-007' to 'FR-13';
@@ -1302,8 +1302,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-014";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-TRN-004:Parent:FR-2' from 'REQ-TRN-004' to 'FR-2';
         dependency 'REQ-TRN-004:Verified by:TC-TRN-014' from 'REQ-TRN-004' to 'TC-TRN-014';
@@ -1321,8 +1321,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-015";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-TRN-005:Parent:FR-2' from 'REQ-TRN-005' to 'FR-2';
         dependency 'REQ-TRN-005:Verified by:TC-TRN-015' from 'REQ-TRN-005' to 'TC-TRN-015';
@@ -1340,8 +1340,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-016";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-TRN-006:Parent:FR-2' from 'REQ-TRN-006' to 'FR-2';
         dependency 'REQ-TRN-006:Verified by:TC-TRN-016' from 'REQ-TRN-006' to 'TC-TRN-016';
@@ -1359,8 +1359,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-017";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-TRN-007:Parent:FR-2' from 'REQ-TRN-007' to 'FR-2';
         dependency 'REQ-TRN-007:Verified by:TC-TRN-017' from 'REQ-TRN-007' to 'TC-TRN-017';
@@ -1378,8 +1378,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Verified by' = "TC-TRN-018";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "A-59 proposed 2026-12-21";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21";
         }
         dependency 'REQ-TRN-008:Parent:FR-2' from 'REQ-TRN-008' to 'FR-2';
         dependency 'REQ-TRN-008:Verified by:TC-TRN-018' from 'REQ-TRN-008' to 'TC-TRN-018';

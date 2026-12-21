@@ -676,8 +676,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-DGN-006
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-DGN-007 – Long names in messages
 - Level: top   Subject: SnakeOILSystem
@@ -690,8 +690,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-DGN-007
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -930,8 +930,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-014
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-TRN-005 – Output written into
 - Level: top   Subject: SnakeOILSystem
@@ -944,8 +944,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-015
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-TRN-006 – Failed write
 - Level: top   Subject: SnakeOILSystem
@@ -958,8 +958,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-016
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-TRN-007 – Output is not the model
 - Level: top   Subject: SnakeOILSystem
@@ -972,8 +972,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-017
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-TRN-008 – Model file encoding
 - Level: top   Subject: SnakeOILSystem
@@ -986,8 +986,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Verified by: TC-TRN-018
-- Status: Draft
-- History: A-59 proposed 2026-12-21
+- Status: Approved
+- History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
 
 ### REQ-SYN-017 – Action definition class
 - Level: top   Subject: SnakeOILSystem
