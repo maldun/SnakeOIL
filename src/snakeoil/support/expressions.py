@@ -54,10 +54,7 @@ class Expressions:
         if isinstance(node, ast.UnaryOp):
             return self.unary(node)
         if isinstance(node, ast.BinOp):
-            symbol = ARITHMETIC_OPS.get(type(node.op))
-            if symbol is None:
-                raise unsupported(node, f"operator {type(node.op).__name__}")
-            return BinOp(symbol, self.tree(node.left), self.tree(node.right))
+            return self.binary(node)
         if isinstance(node, ast.Constant):
             return self.constant(node)
         if isinstance(node, ast.Attribute):
@@ -65,6 +62,12 @@ class Expressions:
         if isinstance(node, ast.Call):
             return self.call(node)
         raise unsupported(node, f"construct {type(node).__name__} in a constraint")
+
+    def binary(self, node: ast.BinOp) -> Expr:
+        symbol = ARITHMETIC_OPS.get(type(node.op))
+        if symbol is None:
+            raise unsupported(node, f"operator {type(node.op).__name__}")
+        return BinOp(symbol, self.tree(node.left), self.tree(node.right))
 
     def compare(self, node: ast.Compare) -> Expr:
         operands = [self.tree(node.left), *[self.tree(c) for c in node.comparators]]

@@ -42,14 +42,10 @@ def level(expression: Expr) -> int:
             return OR
         case BoolOp():
             return AND
-        case Compare(op="==" | "!="):
-            return EQUALITY
-        case Compare():
-            return ORDER
-        case BinOp(op="+" | "-"):
-            return SUM
-        case BinOp():
-            return PRODUCT
+        case Compare(op=op):
+            return EQUALITY if op in ("==", "!=") else ORDER
+        case BinOp(op=op):
+            return SUM if op in ("+", "-") else PRODUCT
         case Not() | Neg():
             return UNARY
         case Const(value=value) if (
@@ -80,14 +76,10 @@ def render(expression: Expr, parameter: str) -> str:
             return ".".join(
                 [quote(lower_camel(parameter)), *[quote(lower_camel(n)) for n in names]]
             )
-        case Compare(op=op, left=left, right=right):
-            here = level(expression)
-            parts = [
-                wrap(left, here, right=False, strict=False, parameter=parameter),
-                wrap(right, here, right=True, strict=False, parameter=parameter),
-            ]
-            return f"{parts[0]} {op} {parts[1]}"
-        case BinOp(op=op, left=left, right=right):
+        case (
+            Compare(op=op, left=left, right=right)
+            | BinOp(op=op, left=left, right=right)
+        ):
             here = level(expression)
             parts = [
                 wrap(left, here, right=False, strict=False, parameter=parameter),

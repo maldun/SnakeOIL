@@ -188,22 +188,7 @@ class _Reader:
                 derived[kind].append(node)
             if kind == "machine":
                 machines.append(node)
-            if kind == "part":
-                model.parts.append(self.part(node))
-            elif kind == "unit":
-                model.unit_types.append(
-                    UnitType(
-                        node.name,
-                        _base_names(node)[0],
-                        node.lineno,
-                        self.documentation(node),
-                    )
-                )
-                self.check_unit_body(node)
-            elif kind == "attribute":
-                model.attribute_types.append(self.attribute_definition(node))
-            elif kind == "portdef":
-                model.port_defs.append(self.port_definition(node))
+            self.read_definition(kind, node, model)
         self.read_derivations(tree, model, derived)
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
@@ -674,9 +659,25 @@ class _Reader:
             node.name, node.lineno, self.members(node), self.documentation(node)
         )
 
-    def interface(
-        self, statement: ast.Assign, before: list[Member]
-    ) -> Interface | None:
+    def read_definition(
+        self, kind: str, node: ast.ClassDef, model: StructureModel
+    ) -> None:
+        """A class that is a part, unit type, attribute or port definition."""
+        if kind == "part":
+            model.parts.append(self.part(node))
+        elif kind == "unit":
+            unit = UnitType(
+                node.name, _base_names(node)[0], node.lineno, self.documentation(node)
+            )
+            model.unit_types.append(unit)
+            self.check_unit_body(node)
+        elif kind == "attribute":
+            model.attribute_types.append(self.attribute_definition(node))
+        elif kind == "portdef":
+            model.port_defs.append(self.port_definition(node))
+
+    def connect_header(self, statement: ast.Assign) -> tuple[ast.Call, str] | None:
+        """The call and the name of `name = connect(...)`; None after reporting a problem."""
         call = statement.value
         target = statement.targets[0]
         if not (
@@ -688,14 +689,22 @@ class _Reader:
                 statement, "connect", "assign connect(...) to exactly one name"
             )
             return None
-        name = target.id
         if not isinstance(call.func, ast.Name):
             self.problem(
                 statement,
-                name,
-                f"write connect(...) with the imported name, in '{name}'",
+                target.id,
+                f"write connect(...) with the imported name, in '{target.id}'",
             )
             return None
+        return call, target.id
+
+    def interface(
+        self, statement: ast.Assign, before: list[Member]
+    ) -> Interface | None:
+        header = self.connect_header(statement)
+        if header is None:
+            return None
+        call, name = header
         performs = [k for k in call.keywords if k.arg == "perform"]
         if len(call.args) != 2 or len(performs) != len(call.keywords):
             self.problem(statement, name, f"connect of '{name}' needs two ports")
