@@ -14,7 +14,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 | FR-17 | Case 5: `engine.pyoil` lies only in the folder `elsewhere` | | | |
 | FR-19 | Cases 1 to 4: missing file, wrong name, cycle, file name `my-engine`; are file, line, reason and chain clear, is nothing written? | | | |
 | FR-23 | The car written with `e.Engine` and `so.Part`, compared with the one of FR-14. Case 6 (a wrong name through the module) follows with the wrong cases | Both results identical | met | Belongs to the overlay (below) |
-| NFR-8 | Part D: the pair copied to another folder, identical to A? | | | |
+| NFR-8 | The pair copied to a folder with another name and translated there | Both results identical byte for byte; a second machine was not tried | partly | Second machine: with G-CONCEPT.DIST |
 
 ## Beyond the outcomes
 Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to ASM-7), above all:
