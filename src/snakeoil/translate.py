@@ -30,6 +30,7 @@ from snakeoil.model_set import (
 from snakeoil.reader import read_requirements, read_source
 from snakeoil.support.imports import ParsedFile
 from snakeoil.support.source import module_name
+from snakeoil.support.stamp import notes
 from snakeoil.writer import write_structure
 
 OK, MODEL_ERROR, FAILED = 0, 1, 2
@@ -100,7 +101,15 @@ def load(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> list[ModelFile
         diagnostics.report(stop.problem)
     except ImportStopped as stop:
         print(f"stopped at an error in an imported file{stop.chain}", file=stderr)
+    say_notes([f.path for f in files.files.values()] or [path], stderr)
     return [] if diagnostics.has_errors else list(files.files.values())
+
+
+def say_notes(paths: list[Path], stderr: TextIO) -> None:
+    """Warn about a plain model that is outdated or was edited (rules 5 and 6)."""
+    for path in paths:
+        for note in notes(path):
+            print(f"{path}: warning: {note}", file=stderr)
 
 
 def read_and_write_set(

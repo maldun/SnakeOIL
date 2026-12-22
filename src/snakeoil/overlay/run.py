@@ -18,7 +18,7 @@ from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from types import ModuleType
+from types import CodeType, ModuleType
 
 import snakeoil
 from snakeoil import vocabulary
@@ -120,6 +120,15 @@ def model_file(folder: Path, module: str) -> Path:
     return pure if pure.is_file() else folder / f"{module}{SUFFIX}"
 
 
+class _FromSource(importlib.machinery.SourceFileLoader):
+    """Loads a model file from what is written: a compiled file that lies beside it
+    could hold other code, and nobody would see it."""
+
+    def get_code(self, fullname: str) -> CodeType:
+        source = self.get_data(self.path)
+        return compile(source, self.path, "exec", dont_inherit=True)
+
+
 class _Finder(importlib.abc.MetaPathFinder):
     """Imports the model files of one folder while a model runs."""
 
@@ -137,7 +146,7 @@ class _Finder(importlib.abc.MetaPathFinder):
         if "." in fullname or not file.is_file():
             return None
         self.loaded.add(fullname)
-        loader = importlib.machinery.SourceFileLoader(fullname, str(file))
+        loader = _FromSource(fullname, str(file))
         return importlib.util.spec_from_loader(fullname, loader, origin=str(file))
 
 

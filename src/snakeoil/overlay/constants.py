@@ -5,13 +5,16 @@ import builtins
 from typing import Final
 
 import snakeoil
+from snakeoil.support.constants import HEADER_START
 
-USAGE: Final = "usage: python -m snakeoil.overlay [--pdb] MODEL.pyoil"
-
-HEADER: Final = (
-    "# Made by the SnakeOIL overlay from {source}. Do not edit: run it again.\n"
+USAGE: Final = "usage: python -P -m snakeoil.overlay [--pdb] MODEL.pyoil"
+NO_BOX: Final = (
+    "the overlay runs the code of a model only in a box that the operating system "
+    "makes, and there is none here (it needs Linux and the program bwrap): "
+    "nothing was run"
 )
-HEADER_START: Final = "# Made by the SnakeOIL overlay from "
+
+HEADER: Final = HEADER_START + "{source}. Do not edit: run it again.\n"
 
 # names a built definition must not take: it would hide what the plain model needs
 TAKEN: Final = frozenset(snakeoil.__all__) | frozenset(dir(builtins))
@@ -33,3 +36,70 @@ LANGUAGE_CALLS: Final = (
     "satisfy",
     "ref",
 )
+
+# --- the box in which the code of a model runs (NFR-13) -------------------------------
+
+SEPARATOR: Final = "bwrap"
+MODEL_PLACE: Final = "/model"  # the folder of the model, at the same place for all
+CODE_PLACE: Final = "/snakeoil-src"
+CHILD_MODULE: Final = "snakeoil.overlay.child"
+# no network, no other processes, no terminal, nothing of the environment
+BOX_OPTIONS: Final = (
+    "--unshare-all",
+    "--unshare-user",
+    "--disable-userns",
+    "--new-session",
+    "--die-with-parent",
+    "--clearenv",
+)
+BOX_ENVIRONMENT: Final = (
+    ("PYTHONPATH", CODE_PLACE),
+    ("PYTHONHASHSEED", "0"),  # the order of a set of texts stays (rule 4)
+    ("PYTHONUNBUFFERED", "1"),
+    ("LANG", "C.UTF-8"),
+)
+BOX_PYTHON: Final = ("-S", "-s", "-B", "-P")
+CHUNK: Final = 4096
+
+# --- what the check inside says (the box does the stopping) ---------------------------
+
+IMPORTING: Final = "<frozen importlib"  # the frames of Python's own import
+READ_PLACES: Final = ("/usr", CODE_PLACE, "/dev/null")
+
+# events of Python's audit, by the start of their name, and what they mean
+FORBIDDEN_EVENTS: Final = (
+    (("socket.",), "uses the network (rule 3)"),
+    (
+        ("subprocess.", "os.system", "os.exec", "os.posix_spawn", "os.spawn")
+        + ("os.fork", "pty.spawn"),
+        "starts a program (rule 2)",
+    ),
+    (("ctypes.",), "uses ctypes, which gets around the rules"),
+    (("_thread.start",), "starts a thread, which the rules cannot watch (rule 4)"),
+    (("sys.setprofile",), "switches off the watch on time and chance (rule 4)"),
+)
+DELETES: Final = frozenset({"os.remove", "os.rmdir", "shutil.rmtree"})
+CHANGES: Final = frozenset(
+    {"os.rename", "os.mkdir", "os.chmod", "os.chown", "os.utime", "os.truncate"}
+    | {"os.link", "os.symlink", "os.setxattr", "os.removexattr", "shutil.move"}
+    | {"shutil.copyfile", "shutil.copytree", "shutil.make_archive"}
+)
+LISTS: Final = frozenset({"os.listdir", "os.scandir"})
+
+CLOCKS: Final = frozenset(
+    {"time", "time_ns", "monotonic", "monotonic_ns", "perf_counter"}
+    | {"perf_counter_ns", "process_time", "process_time_ns", "thread_time"}
+    | {"thread_time_ns", "clock_gettime", "clock_gettime_ns", "localtime"}
+    | {"gmtime", "ctime", "asctime", "strftime"}
+)
+TODAY: Final = frozenset({"now", "utcnow", "today"})
+SYSTEM_CHANCE: Final = frozenset({"urandom", "getrandom", "times"})
+
+# `breakpoint()` in a model; "0" ignores it, in the second run, which only compares
+BREAKPOINT: Final = f"{CHILD_MODULE}.at_breakpoint"
+NO_BREAKPOINT: Final = "0"
+
+# how the box is to run the model
+NORMAL: Final = "run"
+DEBUG: Final = "pdb"  # the debugger after a failure
+QUIET: Final = "quiet"  # the second run: no debugger, its messages are not shown

@@ -79,3 +79,7 @@ def report(error: OverlayError) -> str:
     if isinstance(error, ModelCodeError) and cause is not None:
         return _python(cause, Path(error.file).parent)
     return _calls(error) + _refusal(error)
+
+
+class ForbiddenError(OverlayError):
+    """The code of the model tried what the rules do not allow (NFR-13)."""

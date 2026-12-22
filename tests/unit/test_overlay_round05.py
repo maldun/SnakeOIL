@@ -5,7 +5,6 @@ import io
 import json
 import shutil
 from pathlib import Path
-from types import TracebackType
 
 import pytest
 
@@ -242,29 +241,28 @@ def test_a_refusal_names_its_exception(tmp_path: Path, case: str, name: str) -> 
     assert f"\n{name}" in plain(tmp_path, WRONG[case][0])[1]
 
 
+def debugged(model: Path, commands: str) -> str:
+    """The overlay with --pdb and these commands typed; what it printed."""
+    typed = model.with_name("typed.txt")
+    typed.write_text(commands)
+    stderr = io.StringIO()
+    with typed.open() as stdin:
+        assert main(["--pdb", str(model)], stderr=stderr, stdin=stdin) == 1
+    return stderr.getvalue()
+
+
 def test_pdb_starts_in_the_frame_of_the_model(tmp_path: Path) -> None:
     model = tmp_path / "m.pyoil"
     model.write_text(
         "def f():\n    wanted = 1\n    raise ValueError(wanted)\n\n\nf()\n"
     )
-    seen: list[str] = []
-
-    def debugger(frames: TracebackType) -> None:
-        while frames.tb_next:
-            frames = frames.tb_next
-        seen.append(f"{frames.tb_frame.f_code.co_name} {frames.tb_frame.f_locals}")
-
-    stderr = io.StringIO()
-    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=debugger) == 1
-    assert seen == ["f {'wanted': 1}"]
+    assert "(Pdb) 11\n" in debugged(model, "p wanted * 11\nq\n")
 
 
 def test_pdb_says_when_there_is_nothing_to_debug(tmp_path: Path) -> None:
     model = tmp_path / "m.pyoil"
     model.write_text(HEAD + WRONG["bad name"][0])
-    stderr = io.StringIO()
-    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=pytest.fail) == 1
-    assert "no model code was running" in stderr.getvalue()
+    assert "no model code was running" in debugged(model, "")
 
 
 LOOP = "for n in [80, 6]:\n    add(f'R{n}', lambda t: t.level <= n)\n"
@@ -294,17 +292,8 @@ def test_a_rule_error_has_a_traceback_and_pdb_sees_the_values(tmp_path: Path) ->
     model = tmp_path / "m.pyoil"
     body = "def build(limit):\n    add('R', lambda t: t.level < limit)\nbuild([1])\n"
     model.write_text(HEAD + body)
-    seen: list[object] = []
-
-    def debugger(frames: TracebackType) -> None:
-        step: TracebackType | None = frames
-        while step:
-            seen.append(step.tb_frame.f_code.co_name)
-            step = step.tb_next
-
-    stderr = io.StringIO()
-    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=debugger) == 1
-    assert stderr.getvalue().startswith("Traceback (most recent call last):")
-    assert "in build\n" in stderr.getvalue()
-    assert "\nRuleError: " in stderr.getvalue()
-    assert seen == ["<module>", "build", "add"]
+    said = debugged(model, "w\nq\n")
+    assert said.startswith("Traceback (most recent call last):")
+    assert "in build\n" in said
+    assert "\nRuleError: " in said
+    assert "add()" in said.split("(Pdb)", 1)[1]
