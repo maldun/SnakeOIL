@@ -27,3 +27,5 @@ Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to AS
 ## What this changes
 | Finding | Goes to | Change |
 |---|---|---|
+| Visibility (maldun, 2026-12-22, chat): as Python namespaces work; what stands outside a class is public, what stands inside a class is not | TLS proposal for FR-15; G-IMPORT.HIDING; ASM-3 | FR-15 says only what is marked public can be seen; its text and example have to change, maldun approves the wording |
+| Strict core and an overlay for Python features (maldun, 2026-12-22, chat) | `ideas/overlay-notes.md` (on `goal/behavior`); ASM-6; the proposed change of FR-19 | A goal of its own; the core compiles `.pyoil` to SysML strictly |
