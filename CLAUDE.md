@@ -34,9 +34,11 @@ denied to agent edits. A change is staged in `specs/snakeoil/staging/<name>/` wi
 that maldun runs from the repository root. Approved, Verified and Validated are set by people only.
 
 ## Working rules
-- Models (maldun, 2026-12-22): the Explore phase (research, discussion, drafting goals and top-level items)
-  runs on Opus; building code runs on Sonnet, prototype runs included, and so do all other phases. An agent started for a phase gets that model; the session's own model is switched
-  by maldun with `/model`, so say so when a phase change needs it.
+- Models (maldun, 2026-12-22): **thinking on Opus, implementing on Sonnet.** Opus: Explore (research,
+  discussion, goals, top-level items), Plan (specs, architecture, test design), the judgement in Verify,
+  and Validate. Sonnet: all building of code, prototype runs included, typing out decided tests, Commit
+  and Deploy. An agent started for a piece of work gets that model; the session's own model is switched
+  by maldun with `/model`, so say so when a change of work needs it.
 - Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
 - Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
 - No `git stash` or `git checkout` in the working tree.
