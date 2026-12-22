@@ -49,6 +49,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
 | SELF: maldun describes a different app by model and by prompt, weak builders, blind comparison | split, after EFFECT to UNSAFE | maldun: a double blind experiment; the structure must help a weak builder more than a prompt does | 2026-12-22 |
+| Fully blind test with a fresh example, no name yet | later subgoal, after the language is specified more clearly | maldun: the alarm clock of SELF is used openly to develop the language, so it can no longer be blind | 2026-12-22 |
 | MINISIM: maldun writes a very simple simulation, all steps slowly and together | split, alongside the others | maldun: the deeper experiment; numbers, time steps and repetition are not covered by the pomodoro | 2026-12-22 |
 | 1. EFFECT: the step "close" alone, with the current task and the fixed choice open/closed (OC-1, part of OC-3) | split, first | The central risk in its smallest form | 2026-12-22 |
 | 2. EVENT: the whole flow of the pomodoro with timers and choices (OC-2) | split | Builds on 1; needs no list yet if one task is given | 2026-12-22 |

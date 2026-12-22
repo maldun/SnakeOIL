@@ -8,6 +8,10 @@
 - Setters: no, not for now. An assignment could then change several things unseen; they can be added later without breaking models.
 - Limits on a value are stated as a rule, `always(...)`, which holds for every change.
 
+- Rules about a machine stand **in the model**, not in a file beside it (gap 11). Draft forms: `prototype/proof/alarm_clock_with_rules.pyoil`.
+- Two forms of a requirement: a **function** with `@so.requirement(id="...")` for simple ones, a **class** for more complex ones, with `def constraint(self, u: Usage) -> bool`: `self` is the requirement with its own values, `u` is what it is about. First idea of maldun: `class MyReq(subject_class)` with `self` as the subject; not taken, because it says "is a clock", because an own value hides one of the subject without a message, and because the base class is needed for stricter versions.
+- The alarm clock is no longer a blind test (`goals/G-BEHAVIOR.SELF/goal.md`).
+
 ## Something is lost without a message (most urgent)
 - **An example run disappears.** A function at the top level such as `one_use` is dropped: exit code 0, no warning, nothing in the SysML. Tried with a small part and a run, in the core (`goal/behavior` and `prototype/overlay`) and in the overlay (round 06). It contradicts NFR-3. The silence was decided on 2026-11-24 (REQ-SRD-027), before there were example runs. Regression test: `tests/unit/test_example_runs.py` (red). Fix proposed in `amendment-a66-example-runs.md`: an error until runs have a meaning (RUNS).
 
@@ -24,6 +28,11 @@
 | 8 | In which states a method of the part may be called | Not settled; the sketch has the same question for `add` | EVENT |
 | 9 | A value calculated from others (getter, `@property`) | Core refuses `@property` and also `a - b` as a default value. SysML has `attribute x = a - b;` | EFFECT |
 | 10 | The language of example runs: `wait`, `state`, sending events, calling methods of the subject | Used in the sketch, defined nowhere | RUNS |
+| 11 | A rule about the active state or the time passed ("in `Alarm` the alarm is on") | `always(...)` sees only the attributes of the subject. Found while proving the alarm clock (`prototype/proof/README.md`) | EVENT, later the formal checks |
+| 12 | What an event does in a state that does not name it | Open question of G-BEHAVIOR; four cases in the alarm clock | EVENT |
+| 13 | A rule shared by several requirements: `def upper(x, bound): return so.always(x <= bound)`, then `constraint = lambda u: upper(u.elapsed, 5)` | Question of maldun. Core and overlay refuse the call. The proof prototype puts the text of the function in place of the call. Without `lambda`, `upper(Clock.elapsed, 5)` is worked out at once from the start values and only `True` is left | Overlay: it writes the finished rule into the plain model |
+| 14 | A requirement as a function: `@so.requirement(id="...")` on `def never_both_on(u: Usage) -> bool:` with a text and one `return` | Decided, see above. Works in the proof prototype only. mypy finds a misspelt name in it, in a `lambda` it does not. The core has to tell it from an example run (REQ-SRD-127) | The requirement forms of the core |
+| 15 | A requirement as a class with `def constraint(self, u: Usage) -> bool`, values of its own (`self.longest`) and stricter versions by inheritance | Decided, see above. Works in the proof prototype only; the core says "has no subject". In SysML the value has to be written `default =`: the pilot refuses a stricter version of a value written with `=` | The requirement forms of the core |
 
 Names through a module (`so.Part`, FR-23) are no gap: the overlay prototype turns them into plain names.
 

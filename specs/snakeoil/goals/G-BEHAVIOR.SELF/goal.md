@@ -13,6 +13,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Proposed
 - Note (maldun, 2026-12-22): corrected from a first draft that used the pomodoro again; a different app makes it a double blind experiment. The language is developed on the pomodoro, so this app cannot have shaped it. The agent does not write into maldun's model file. Proposed place: `input/self/`. Not to be confused with the candidate goal G-SELF (the compiler described in its own language).
 
+- Note (maldun, 2026-12-22): the alarm clock is **not a blind test**. The language needs a clearer specification first, so the helping agent may see, discuss and extend this model. Results of builds from it count as experiments on the language, not as evidence for OC-1 to OC-3 and OC-5. A fully blind test follows as a later subgoal with a fresh example.
+
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|

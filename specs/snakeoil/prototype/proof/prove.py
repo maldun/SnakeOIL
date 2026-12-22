@@ -1,0 +1,582 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Prototype PROOF: read a state machine from a .pyoil file and prove rules about it with z3.
+
+Throwaway, see README.md. Shares no code with src/. Needs the program `z3` on the PATH.
+Run: python3 prove.py MODEL.pyoil
+"""
+
+import ast
+import copy
+import re
+import subprocess
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+Env = dict[str, str]  # name of an attribute or parameter -> SMT term
+OPS = {ast.Eq: "=", ast.Is: "=", ast.Lt: "<", ast.LtE: "<=", ast.Gt: ">", ast.GtE: ">="}
+MATH = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*"}
+
+
+class ModelError(Exception):
+    def __init__(self, node: ast.AST, text: str) -> None:
+        super().__init__(f"line {getattr(node, 'lineno', 0)}: {text}")
+
+
+@dataclass
+class Transition:
+    name: str
+    event: str | None  # None: a timer
+    limit: ast.expr | None
+    source: str
+    target: str
+    params: list[str]
+    needs: list[ast.expr]  # asserts about what the step is given: else it does not happen
+    body: list[ast.stmt]
+
+
+@dataclass
+class Rule:
+    id: str
+    text: str
+    kind: str  # always, at, leads_to
+    step: str  # only for `at`
+    parts: list[ast.expr]
+
+
+@dataclass
+class Model:
+    enums: dict[str, list[str]] = field(default_factory=dict)
+    attributes: dict[str, tuple[str, ast.expr]] = field(default_factory=dict)
+    states: list[str] = field(default_factory=list)
+    initial: str = ""
+    transitions: list[Transition] = field(default_factory=list)
+    rules: list[Rule] = field(default_factory=list)
+    runs: list[ast.FunctionDef] = field(default_factory=list)
+
+
+def last(node: ast.expr) -> str:
+    """`Part` for `so.Part` and for `Part`."""
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    if isinstance(node, ast.Name):
+        return node.id
+    raise ModelError(node, "a name is needed")
+
+
+# --- reading -------------------------------------------------------------------------------
+def read(source: str) -> Model:
+    model = Model()
+    tree = ast.parse(source)
+    classes: Classes = {}
+    shared = {f.name: f for f in tree.body if isinstance(f, ast.FunctionDef) and not f.decorator_list and returned(f)}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef | ast.ClassDef) and node.decorator_list:
+            model.rules.append(read_rule(node, shared, classes))
+            if isinstance(node, ast.ClassDef):
+                classes[node.name] = node
+        elif isinstance(node, ast.FunctionDef):
+            if node.name not in shared:
+                model.runs.append(node)
+        elif isinstance(node, ast.ClassDef) and (not node.bases or last(node.bases[0]) not in READERS):
+            raise ModelError(node, f"class '{node.name}' needs a base (Part, StateMachine, Enum) or @so.requirement(...)")
+        elif isinstance(node, ast.ClassDef):
+            READERS[last(node.bases[0])](node, model)
+        elif not isinstance(node, ast.Import | ast.ImportFrom | ast.Expr):
+            raise ModelError(node, "not supported")
+    check_rules(model)
+    return model
+
+
+def check_rules(model: Model) -> None:
+    """A rule that would be left out or replaced in silence is an error."""
+    ids = [r.id for r in model.rules]
+    steps = {t.name for t in model.transitions}
+    for r in model.rules:
+        if ids.count(r.id) > 1:
+            raise ModelError(r.parts[0], f"the id {r.id} is used more than once")
+        if r.kind == "at" and r.step not in steps:
+            raise ModelError(r.parts[0], f"{r.id}: there is no step '{r.step}', only {', '.join(sorted(steps))}")
+        if len(r.parts) != (2 if r.kind == "leads_to" else 1):
+            raise ModelError(r.parts[0], f"{r.id}: wrong number of conditions in {r.kind}(...)")
+
+
+def returned(function: ast.FunctionDef) -> ast.expr | None:
+    """What a function gives back if it does nothing else: such a function can be shared by rules."""
+    body = function.body[1:] if ast.get_docstring(function) else function.body
+    return body[0].value if len(body) == 1 and isinstance(body[0], ast.Return) else None
+
+
+class Inline(ast.NodeTransformer):
+    """Put the text of a shared function in the place of its call."""
+
+    def __init__(self, shared: dict[str, ast.FunctionDef], open_: tuple[str, ...] = ()) -> None:
+        self.shared, self.open = shared, open_
+
+    def visit_Call(self, node: ast.Call) -> ast.expr:
+        self.generic_visit(node)
+        if not isinstance(node.func, ast.Name) or node.func.id not in self.shared:
+            return node
+        function = self.shared[node.func.id]
+        names = [a.arg for a in function.args.args]
+        given = dict(zip(names, node.args, strict=False)) | {k.arg: k.value for k in node.keywords}
+        if function.name in self.open:
+            raise ModelError(node, f"'{function.name}' calls itself")
+        if len(node.args) > len(names) or set(given) != set(names) or len(names) != len(node.args) + len(node.keywords):
+            raise ModelError(node, f"'{function.name}' needs exactly: {', '.join(names)}")
+        body = Fill(given).visit(copy.deepcopy(returned(function)))
+        return Inline(self.shared, (*self.open, function.name)).visit(body)
+
+
+class Fill(ast.NodeTransformer):
+    def __init__(self, given: dict[str, ast.expr]) -> None:
+        self.given = given
+
+    def visit_Name(self, node: ast.Name) -> ast.expr:
+        return copy.deepcopy(self.given.get(node.id, node))
+
+
+Classes = dict[str, ast.ClassDef]  # the requirements written as classes so far
+
+
+def line_of_classes(node: ast.ClassDef, classes: Classes) -> list[ast.ClassDef]:
+    """The class and the requirements it is a version of, the nearest first."""
+    if not node.bases or [last(b) for b in node.bases] == ["Requirement"]:
+        return [node]
+    if len(node.bases) > 1 or last(node.bases[0]) not in classes:
+        raise ModelError(node, f"requirement '{node.name}' can only be a version of one other requirement above it")
+    return [node, *line_of_classes(classes[last(node.bases[0])], classes)]
+
+
+def own_values(line: list[ast.ClassDef]) -> dict[str, ast.expr]:
+    """`longest = seconds(60)` of a requirement; the nearest class wins."""
+    values: dict[str, ast.expr] = {}
+    for node in reversed(line):
+        for s in node.body:
+            target = s.targets[0] if isinstance(s, ast.Assign) else s.target if isinstance(s, ast.AnnAssign) else None
+            if target is not None and s.value is not None and last(target) not in ("subject", "constraint"):
+                values[last(target)] = Fill(values).visit(copy.deepcopy(s.value))
+    return values
+
+
+class FillSelf(ast.NodeTransformer):
+    """Put the requirement's own values in the place of `self.name`."""
+
+    def __init__(self, me: str, values: dict[str, ast.expr]) -> None:
+        self.me, self.values = me, values
+
+    def visit_Attribute(self, node: ast.Attribute) -> ast.expr:
+        if isinstance(node.value, ast.Name) and node.value.id == self.me:
+            if node.attr not in self.values:
+                raise ModelError(node, f"the requirement has no '{node.attr}' of its own, only: {', '.join(self.values) or 'nothing'}")
+            return copy.deepcopy(self.values[node.attr])
+        self.generic_visit(node)
+        return node
+
+
+def condition(node: ast.ClassDef | ast.FunctionDef, classes: Classes) -> ast.expr:
+    """The condition of a rule: a function, or a class with a `constraint`."""
+    if isinstance(node, ast.FunctionDef):
+        return body_of(node, 1)
+    line = line_of_classes(node, classes)
+    for one in line:
+        found = [s for s in one.body if isinstance(s, ast.FunctionDef)]
+        found += [s.value for s in one.body if isinstance(s, ast.Assign) and isinstance(s.value, ast.Lambda)]
+        if len(found) > 1 or any(isinstance(f, ast.FunctionDef) and f.name != "constraint" for f in found):
+            raise ModelError(found[-1], "a requirement has one `constraint` and no other function")
+        if found:
+            break
+    else:
+        raise ModelError(node, "the requirement has no `constraint`")
+    rule = found[0]
+    if isinstance(rule, ast.Lambda) or [last(d) for d in rule.decorator_list] == ["staticmethod"]:
+        return body_of(rule, 1)
+    if rule.decorator_list:
+        raise ModelError(rule, "`constraint` takes no other decorator than @staticmethod")
+    return FillSelf(rule.args.args[0].arg if rule.args.args else "", own_values(line)).visit(copy.deepcopy(body_of(rule, 2)))
+
+
+def body_of(rule: ast.FunctionDef | ast.Lambda, size: int) -> ast.expr:
+    if len(rule.args.args) != size:
+        raise ModelError(rule, "write `def constraint(self, u: Usage)`" if size == 2 else "a rule takes one thing: the machine")
+    body = rule.body if isinstance(rule, ast.Lambda) else returned(rule)
+    if body is None:
+        raise ModelError(rule, "a rule holds only a text and one `return`")
+    return body
+
+
+def read_rule(node: ast.ClassDef | ast.FunctionDef, shared: dict[str, ast.FunctionDef], classes: Classes) -> Rule:
+    mark = node.decorator_list[0]
+    if not isinstance(mark, ast.Call) or last(mark.func) != "requirement":
+        raise ModelError(node, '@so.requirement(id="...") is needed')
+    call = Inline(shared).visit(copy.deepcopy(condition(node, classes)))
+    if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):
+        raise ModelError(call, "always(...), at(...) or leads_to(...) is needed")
+    kind, args = last(call.func), call.args
+    if not mark.keywords or len(args) < (1 if kind == "always" else 2):
+        raise ModelError(node, 'id="..." is missing, or a condition in the rule')
+    step = last(args[0]) if kind == "at" else ""
+    text = (ast.get_docstring(node) or node.name).splitlines()[0]
+    return Rule(ast.literal_eval(mark.keywords[0].value), text, kind, step, args[1:] if step else args)
+
+
+def read_enum(node: ast.ClassDef, model: Model) -> None:
+    model.enums[node.name] = [last(s.targets[0]) for s in node.body if isinstance(s, ast.Assign)]
+
+
+def read_part(node: ast.ClassDef, model: Model) -> None:
+    for s in node.body:
+        if not isinstance(s, ast.AnnAssign) or not isinstance(s.annotation, ast.Subscript) or s.value is None:
+            raise ModelError(s, "only `name: attribute[type] = value` is supported in a part")
+        kind = last(s.annotation.slice)
+        if kind != "seconds" and kind not in model.enums:
+            raise ModelError(s, f"unsupported type '{kind}'")
+        model.attributes[last(s.target)] = (kind, s.value)
+
+
+def read_machine(node: ast.ClassDef, model: Model) -> None:
+    for s in node.body:
+        if isinstance(s, ast.ClassDef):
+            model.states.append(s.name)
+            if any(isinstance(x, ast.Assign) and last(x.targets[0]) == "initial" for x in s.body):
+                model.initial = s.name
+        elif isinstance(s, ast.FunctionDef):
+            model.transitions.append(read_transition(s))
+        elif not (isinstance(s, ast.Assign) and last(s.targets[0]) == "subject"):
+            raise ModelError(s, "not supported in a machine")
+
+
+def read_transition(f: ast.FunctionDef) -> Transition:
+    if [last(d) for d in f.decorator_list[1:]] != ["effect"] or not isinstance(f.decorator_list[0], ast.Call):
+        raise ModelError(f, "@on(...) or @after(...) and then @effect are needed")
+    call = f.decorator_list[0]
+    first, source, target = call.args
+    event = first.value if last(call.func) == "on" and isinstance(first, ast.Constant) else None
+    limit = first if last(call.func) == "after" else None
+    if (event is None) == (limit is None):
+        raise ModelError(f, "unsupported trigger")
+    params = [a.arg for a in f.args.args[1:]]
+    needs = [s.test for s in f.body if isinstance(s, ast.Assert) and names_in(s) & set(params)]
+    body = [s for s in f.body if not (isinstance(s, ast.Assert) and s.test in needs)]
+    return Transition(f.name, event, limit, last(source), last(target), params, needs, body)
+
+
+def names_in(node: ast.AST) -> set[str]:
+    return {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+
+
+READERS = {"Enum": read_enum, "Part": read_part, "StateMachine": read_machine}
+
+
+# --- expressions and effects as SMT terms ----------------------------------------------------
+def term(node: ast.expr, env: Env) -> str:
+    match node:
+        case ast.Constant(value=bool(v)):
+            return str(v).lower()
+        case ast.Constant(value=int() | float() as v):
+            return f"{float(v):.6f}"
+        case ast.UnaryOp(op=ast.Not(), operand=x):
+            return f"(not {term(x, env)})"
+        case ast.UnaryOp(op=ast.USub(), operand=x):
+            return f"(- {term(x, env)})"
+        case ast.BinOp(left=a, op=op, right=b) if type(op) in MATH:
+            return f"({MATH[type(op)]} {term(a, env)} {term(b, env)})"
+        case ast.BoolOp(op=op, values=xs):
+            word = "and" if isinstance(op, ast.And) else "or"
+            return f"({word} {' '.join(term(x, env) for x in xs)})"
+        case ast.Compare(left=a, ops=ops, comparators=bs):
+            sides = [term(x, env) for x in [a, *bs]]
+            parts = [compare(node, o, x, y) for o, x, y in zip(ops, sides, sides[1:], strict=False)]
+            return f"(and {' '.join(parts)})"
+        case ast.Call(func=f, args=[a, b]) if last(f) == "implies":
+            return f"(=> {term(a, env)} {term(b, env)})"
+        case ast.Call(func=f, args=[a]) if last(f) == "seconds":
+            return term(a, env)
+        case ast.Name(id=n) if n in env:
+            return env[n]
+        case ast.Attribute(value=ast.Call(func=f, args=[step]), attr=n) if last(f) == "last":
+            whole = f"last.{last(step)}.{n}"
+            return env[whole] if whole in env else unknown(node)
+        case ast.Attribute(value=ast.Name(id=owner)) if f"{owner}." in env.get("enums", "") and ast.unparse(node) not in env:
+            raise ModelError(node, f"'{owner}' has no value '{node.attr}'")
+        case ast.Attribute(attr=n):
+            whole = ast.unparse(node)
+            return env[whole] if whole in env else env[n] if n in env else unknown(node)
+    return unknown(node)
+
+
+def unknown(node: ast.expr) -> str:
+    raise ModelError(node, f"cannot be proved about: {ast.unparse(node)}")
+
+
+def compare(node: ast.expr, op: ast.cmpop, a: str, b: str) -> str:
+    if isinstance(op, ast.NotEq | ast.IsNot):
+        return f"(not (= {a} {b}))"
+    if type(op) not in OPS:
+        unknown(node)
+    return f"({OPS[type(op)]} {a} {b})"
+
+
+@dataclass
+class After:
+    env: Env
+    asserts: list[str]
+
+
+def execute(body: list[ast.stmt], env: Env) -> After:
+    """The values after a step; what it does not mention stays the same."""
+    env, asserts = dict(env), []
+    for s in body:
+        match s:
+            case ast.Assign(targets=[ast.Attribute(attr=n)], value=v) if n in env:
+                env[n] = term(v, env)
+            case ast.Assert(test=t):
+                asserts.append(term(t, env))
+            case ast.If(test=t, body=a, orelse=b):
+                c, x, y = term(t, env), execute(a, env), execute(b, env)
+                asserts += [f"(=> {c} {q})" for q in x.asserts] + [f"(=> (not {c}) {q})" for q in y.asserts]
+                env = {k: v if v == y.env[k] else f"(ite {c} {v} {y.env[k]})" for k, v in x.env.items()}
+            case ast.Expr(value=ast.Constant()) | ast.Pass():
+                pass
+            case _:
+                raise ModelError(s, "not supported in a step")
+    return After(env, asserts)
+
+
+# --- the solver --------------------------------------------------------------------------------
+class Prover:
+    def __init__(self, model: Model) -> None:
+        self.model = model
+        self.ghosts = {f"last.{t.name}.{p}": (t.name, p) for t in model.transitions for p in t.params}
+        self.names = {f"{e}.{v}": f"|{e}.{v}|" for e, vs in model.enums.items() for v in vs}
+        self.names |= {s: f"|State.{s}|" for s in model.states}
+        self.names["enums"] = " ".join(f"{e}." for e in model.enums)
+        self.sorts = {n: "Real" if k == "seconds" else k for n, (k, _) in model.attributes.items()}
+        self.sorts |= {"state": "State", "elapsed": "Real"} | dict.fromkeys(self.ghosts, "Real")
+        params = sorted({p for t in model.transitions for p in t.params})
+        kinds = {"State": [f"State.{s}" for s in model.states]}
+        kinds |= {e: [f"{e}.{v}" for v in vs] for e, vs in model.enums.items()}
+        lines = [f"(declare-datatypes (({k} 0)) (({' '.join(f'(|{v}|)' for v in vs)})))" for k, vs in kinds.items()]
+        lines += [f"(declare-const |{n}| {s})" for n, s in self.sorts.items()]
+        lines += [f"(declare-const p_{p} Real)" for p in params] + ["(declare-const d Real)"]
+        self.head = "\n".join(lines)
+        self.now: Env = self.names | {n: f"|{n}|" for n in self.sorts}
+        self.params = {p: f"p_{p}" for p in params}
+
+    def ask(self, facts: list[str], goal: str) -> str | None:
+        """None if the goal follows from the facts, else a counterexample."""
+        show = " ".join([*(f"|{n}|" for n in self.sorts), *self.params.values(), "d"])
+        asserts = "\n".join(f"(assert {f})" for f in [*facts, f"(not {goal})"])
+        text = f"{self.head}\n{asserts}\n(check-sat)\n(get-value ({show}))\n"
+        out = subprocess.run(["z3", "-in", "-T:20"], input=text, capture_output=True, text=True, check=False).stdout
+        verdict, _, values = out.partition("\n")
+        if verdict == "unsat":
+            return None
+        if verdict != "sat":
+            raise RuntimeError(f"z3 gave no answer: {out}\n{text}")
+        return " ".join(values.replace("|", "").split())
+
+    def start_env(self) -> Env:
+        env = self.names | {n: term(v, self.names) for n, (_, v) in self.model.attributes.items()}
+        # nothing is known about the last value before the first step
+        return env | {"state": self.names[self.model.initial], "elapsed": "0.0"} | {g: f"|{g}|" for g in self.ghosts}
+
+    def limits(self, env: Env) -> list[tuple[str, str]]:
+        """For every timer: the condition that its state is active, and its limit."""
+        return [(f"(= {env['state']} {self.names[t.source]})", term(t.limit, env))
+                for t in self.model.transitions if t.limit is not None]
+
+    def enabled(self, t: Transition, env: Env) -> str:
+        here = f"(= {env['state']} {self.names[t.source]})"
+        return here if t.limit is None else f"(and {here} (>= {env['elapsed']} {term(t.limit, env)}))"
+
+    def can_wait(self, env: Env, d: str) -> str:
+        """Time passes only up to the end of a timer; then the timer comes first."""
+        return "(and true " + " ".join(f"(=> {a} (<= (+ {env['elapsed']} {d}) {b}))" for a, b in self.limits(env)) + ")"
+
+    def needs(self, t: Transition, env: Env, given: Env) -> list[str]:
+        return [term(n, env | given) for n in t.needs]
+
+    def fire(self, t: Transition, env: Env, given: Env | None = None) -> After:
+        given = self.params if given is None else given
+        after = execute(t.body, env | given)
+        after.env |= {"state": self.names[t.target], "elapsed": "0.0"}
+        after.env |= {g: given[p] for g, (step, p) in self.ghosts.items() if step == t.name}
+        return after
+
+
+@dataclass
+class Report:
+    """UNPROVED: false, or true but not provable from the other rules alone (see README.md)."""
+
+    failed: int = 0
+
+    def say(self, what: str, bad: str | None) -> None:
+        self.failed += bad is not None
+        print(f"  {'PROVED  ' if bad is None else 'UNPROVED'}  {what}" + (f"\n           counterexample: {bad}" if bad else ""))
+
+
+HELPER = "helper: "
+
+
+def helpers(model: Model) -> dict[str, ast.expr]:
+    """Simple facts for every state, tried like rules. Those that fail are left out and never shown."""
+    enums = [f"{n} == {k}.{v}" for n, (k, _) in model.attributes.items() if k in model.enums for v in model.enums[k]]
+    given = [f"last({t.name}).{p}" for t in model.transitions for p in t.params]
+    times = [f"{n} == {g}" for n, (k, _) in model.attributes.items() if k == "seconds" for g in given]
+    needs = []
+    for t in model.transitions:
+        for x in t.needs:
+            whole = ast.unparse(x)
+            for p in t.params:
+                whole = re.sub(rf"\b{p}\b", f"last({t.name}).{p}", whole)
+            needs.append(whole)
+    facts = [f"implies(state == {s}, {f})" for s in model.states for f in [*enums, *times, *needs]]
+    facts += [f"implies(state == {t.source}, elapsed <= {ast.unparse(t.limit)})" for t in model.transitions if t.limit]
+    return {HELPER + f: ast.parse(f, mode="eval").body for f in facts}
+
+
+def prove(model: Model, report: Report) -> None:
+    p = Prover(model)
+    always = {f"{r.id} {r.text}": r.parts[0] for r in model.rules if r.kind == "always"}
+    always |= helpers(model)
+    inv = {name: term(x, p.now) for name, x in always.items()}
+    first = p.start_env()
+    steps = [("time passes", ["(> d 0.0)", p.can_wait(p.now, "d")], p.now | {"elapsed": "(+ elapsed d)"})]
+    steps += [(t.name, [p.enabled(t, p.now), *p.needs(t, p.now, p.params)], p.fire(t, p.now).env) for t in model.transitions]
+
+    def broken(name: str, known: list[str]) -> str | None:
+        """Where the rule fails if only the known rules may be used."""
+        if p.ask([], term(always[name], first)):
+            return "fails at the start, with the values the attributes begin with"
+        for step, when, env in steps:
+            if bad := p.ask([*known, *when], term(always[name], env)):
+                return f"fails after '{step}': {bad}"
+        return None
+
+    # A rule that fails must not help to prove another one: leave it out and try the rest again.
+    failed: dict[str, str] = {}
+    while True:
+        facts = [t for n, t in inv.items() if n not in failed] + ["(>= elapsed 0.0)"]
+        new = {n: bad for n in inv if n not in failed and (bad := broken(n, facts))}
+        if not new:
+            break
+        failed |= new
+    print("Rules that hold at every moment (at the start, and kept by every step)")
+    for name in inv:
+        if not name.startswith(HELPER):
+            report.say(name, failed.get(name))
+    found = [n for n in inv if n.startswith(HELPER) and n not in failed]
+    print(f"  (used on the way: {len(found)} helper facts that the prover guessed and proved itself)")
+    for step, when, _ in steps:
+        if p.ask([*facts, *when], "false") is None:  # else its proofs would say nothing
+            report.say(f"'{step}' can happen", "it never can")
+
+    print("Rules at one step")
+    for t in model.transitions:
+        when = [*facts, p.enabled(t, p.now), *p.needs(t, p.now, p.params)]
+        for i, a in enumerate(p.fire(t, p.now).asserts, 1):
+            report.say(f"assert {i} of '{t.name}' never fails", p.ask(when, a))
+        for r in model.rules:
+            if r.kind == "at" and r.step == t.name:
+                report.say(f"{r.id} {r.text}", p.ask(when, term(r.parts[0], p.now)))
+    for r in model.rules:
+        if r.kind == "leads_to":
+            print(f"  SKIPPED  {r.id} {r.text}  (z3 sees one step at a time: tla.py)")
+
+    print("The machine as a whole")
+    ways = [p.enabled(t, p.now) for t in model.transitions]
+    room = "(and true " + " ".join(f"(=> {a} (< elapsed {b}))" for a, b in p.limits(p.now)) + ")"
+    report.say("it is never stuck: time can pass or a step can happen", p.ask(facts, f"(or {room} {' '.join(ways)})"))
+    for a, b in p.limits(p.now):
+        report.say("a running timer always reaches its end", p.ask([*facts, a], f"(>= (- {b} elapsed) 0.0)"))
+    for s in model.states:
+        out = any(t.source == s for t in model.transitions)
+        report.say(f"'{s}' can be reached and left", None if out and s in reached(model) else "no way in or out")
+    seen = [(t.source, t.event) for t in model.transitions if t.event]
+    report.say("one event never has two answers in a state", None if len(seen) == len(set(seen)) else str(seen))
+    for run in model.runs:
+        report.say(f"the example run '{run.name}' works", replay(p, run))
+
+
+def reached(model: Model) -> set[str]:
+    """By the graph: enough here, because an event has no condition and a timer always ends."""
+    found, size = {model.initial}, 0
+    while size != len(found):
+        size = len(found)
+        found |= {t.target for t in model.transitions if t.source in found}
+    return found
+
+
+def replay(p: Prover, run: ast.FunctionDef) -> str | None:
+    """Run an example run on the model; None if every assert in it holds."""
+    env = p.start_env()
+    for s in run.body:
+        match s:
+            case ast.Expr(value=ast.Constant()):
+                continue
+            case ast.Expr(value=ast.Call(func=ast.Attribute(attr="wait"), args=[time])):
+                env = wait(p, env, term(time, env))
+            case ast.Expr(value=ast.Call(func=ast.Attribute(attr=event), args=args)):
+                found = [t for t in p.model.transitions if t.event == event and p.ask([], p.enabled(t, env)) is None]
+                if not found:
+                    return f"line {s.lineno}: no event '{event}' in state {env['state']}"
+                given = {n: term(a, env) for n, a in zip(found[0].params, args, strict=True)}
+                if any(p.ask([], n) for n in p.needs(found[0], env, given)):
+                    return f"line {s.lineno}: '{event}' is refused, its assert does not hold"
+                env = p.fire(found[0], env, given).env
+            case ast.Assert(test=t):
+                bad = p.ask([], term(t, env))
+                if bad:
+                    return f"line {s.lineno}: {ast.unparse(t)} is false, state {env['state']}"
+            case _:
+                raise ModelError(s, "not supported in an example run")
+    return None
+
+
+def wait(p: Prover, env: Env, time: str) -> Env:
+    """Let time pass; every timer that ends on the way fires, the rest of the time goes on."""
+    for _ in range(100):
+        due = [t for t in p.model.transitions if t.limit is not None
+               and p.ask([], f"(and {p.enabled(t, env | {'elapsed': f'(+ {env['elapsed']} {time})'})})") is None]
+        if not due:
+            return env | {"elapsed": f"(+ {env['elapsed']} {time})"}
+        time = f"(- {time} (- {term(due[0].limit, env)} {env['elapsed']}))"
+        env = p.fire(due[0], env).env
+    raise RuntimeError("more than 100 timers in one wait")
+
+
+def open_points(model: Model) -> None:
+    print("Not said by the model")
+    events = sorted({t.event for t in model.transitions if t.event})
+    for s in model.states:
+        for e in events:
+            if not any(t.source == s and t.event == e for t in model.transitions):
+                print(f"  OPEN     what happens on '{e}' in state '{s}'?")
+
+
+def guarded(main: Callable[[], int]) -> int:
+    """Say a mistake in the model in one line instead of a traceback."""
+    try:
+        return main()
+    except ModelError as error:
+        print(f"{sys.argv[1]}: {error}")
+    except SyntaxError as error:
+        print(f"{sys.argv[1]}: line {error.lineno}: {error.msg}")
+    except RuntimeError as error:
+        print(f"the solver did not accept a rule, probably two things of different kinds are compared:\n{str(error).splitlines()[0]}")
+    return 2
+
+
+def main() -> int:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        model = read(f.read())
+    report = Report()
+    prove(model, report)
+    open_points(model)
+    print(f"{report.failed} not proved")
+    return int(report.failed > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(guarded(main))

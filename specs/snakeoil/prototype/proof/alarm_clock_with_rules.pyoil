@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: MPL-2.0
+"""
+This is a simple alarm clock app. It has a timer that can be set. The timer counts down
+and raises an alarm.
+"""
+
+from enum import Enum
+
+import snakeoil as so
+
+class Status(Enum):
+    OPEN = "active"
+    CLOSED = "inactive"
+
+class AlarmClock(so.Part):
+    run_time: so.attribute[so.seconds] = so.seconds(10)
+    clock: so.attribute[Status] = Status.CLOSED
+    alarm: so.attribute[Status] = Status.CLOSED
+
+    
+class Usage(so.StateMachine):
+    subject = AlarmClock
+
+    class Idle(so.State):
+        initial = True
+
+    class CountDown(so.State):
+        """The Alarm Clock Counts down"""
+
+    class Alarm(so.State):
+        """The Alarm clock sounds the alarm"""
+
+    @so.on("start", Idle, CountDown)
+    @so.effect
+    def start(ac: AlarmClock, time: so.seconds)  -> None:
+        assert time > 0  # GUESS: not in maldun's model; 0 would work too
+        ac.clock = Status.OPEN
+        ac.run_time = time
+
+    @so.after(AlarmClock.run_time, CountDown, Alarm)
+    @so.effect
+    def sound(ac: AlarmClock)  -> None:
+        ac.clock = Status.CLOSED
+        ac.alarm = Status.OPEN
+
+    @so.on("close",Alarm, Idle)
+    @so.effect
+    def close(ac: AlarmClock)  -> None:
+        assert ac.clock == Status.CLOSED
+        ac.alarm = Status.CLOSED
+
+
+# --- Rules: DRAFT forms, the language has none of them yet (gap 11) -------------------------
+# u.state       the active state
+# u.elapsed     the time since that state was entered
+# so.last(x).y  the value y that the latest step x was given
+# so.at(x, r)   the rule r holds whenever step x happens
+# so.leads_to   after the first, the second always comes sooner or later
+
+
+@so.requirement(id="REQ-AC-001")
+class IdleIsOff:
+    """In Idle, clock and alarm are off."""
+
+    subject = Usage
+    constraint = lambda u: so.always(
+        so.implies(
+            u.state is Usage.Idle,
+            u.subject.clock is Status.CLOSED and u.subject.alarm is Status.CLOSED,
+        )
+    )
+
+
+@so.requirement(id="REQ-AC-002")
+class OnlyTheClockRuns:
+    """In CountDown, the clock is on and the alarm is off."""
+
+    subject = Usage
+    constraint = lambda u: so.always(
+        so.implies(
+            u.state is Usage.CountDown,
+            u.subject.clock is Status.OPEN and u.subject.alarm is Status.CLOSED,
+        )
+    )
+
+
+@so.requirement(id="REQ-AC-003")
+class OnlyTheAlarmRings:
+    """In Alarm, the clock is off and the alarm is on."""
+
+    subject = Usage
+    constraint = lambda u: so.always(
+        so.implies(
+            u.state is Usage.Alarm,
+            u.subject.clock is Status.CLOSED and u.subject.alarm is Status.OPEN,
+        )
+    )
+
+
+@so.requirement(id="REQ-AC-004")
+class CountsTheAskedTime:
+    """It counts down the time that start was given."""
+
+    subject = Usage
+    constraint = lambda u: so.always(
+        so.implies(
+            u.state is Usage.CountDown,
+            u.subject.run_time == so.last(Usage.start).time,
+        )
+    )
+
+
+@so.requirement(id="REQ-AC-005")
+class NeverLate:
+    """The countdown never runs past its time."""
+
+    subject = Usage
+    constraint = lambda u: so.always(
+        so.implies(u.state is Usage.CountDown, u.elapsed <= u.subject.run_time)
+    )
+
+
+@so.requirement(id="REQ-AC-006")
+class RingsOnTime:
+    """When the alarm starts, exactly the asked time has passed."""
+
+    subject = Usage
+    constraint = lambda u: so.at(
+        Usage.sound, u.elapsed == so.last(Usage.start).time
+    )
+
+
+@so.requirement(id="REQ-AC-007")
+class RingsInTheEnd:
+    """Once the clock counts down, the alarm rings sooner or later."""
+
+    subject = Usage
+    constraint = lambda u: so.leads_to(
+        u.state is Usage.CountDown, u.state is Usage.Alarm
+    )
+
+
+def one_use(use: Usage) -> None:
+    """Use the alarm clock"""
+    use.start(so.seconds(5))
+    use.wait(so.seconds(5))
+    assert use.state is Usage.Alarm
+    use.close()
+    assert use.state is Usage.Idle
