@@ -1,6 +1,29 @@
 # Handover: SnakeOIL
 
-## Start here (end of the session of 2026-12-22)
+## Start here (2026-12-22, second session: G-BEHAVIOR)
+
+**Branch.** Work goes on **`goal/behavior`** (created from `9908e07`). `goal/mvp` belongs to the closed G-MVP: no new commits there. It also holds `5d94c80` to `9908e07` of this session, which stay (removing them would need a force push). `main` has none of this.
+
+**Goal.** **G-BEHAVIOR** (Proposed, `goals/G-BEHAVIOR/goal.md`): a model says what happens, not only what exists. It goes first; G-SNAKE (set back to Proposed, its language outcomes moved here), G-IMPORT and G-CONCEPT wait (maldun). Subgoals: EFFECT, EVENT, LIST, UNSAFE, RUNS on the pomodoro app; SELF and MINISIM written by maldun. The split is decided in chat, the Agreement tables are not signed.
+
+**Decided by maldun.**
+- Code in a model is allowed but marked: `@effect` is the checkable part, `@effect(unsafe=True, changes=..., ensures=...)` may hold any Python. A missing promise is an error. FR-21 and FR-22 are approved and merged into `top-level-spec.md`.
+- SELF: maldun describes an app of their own (not the pomodoro) by model and by prompt; weak builders (a local model, Haiku), blind comparison. "Better" is at least 20 points more sealed example runs passed, and builds that behave the same at least as often (the exact form of this second condition is the agent's proposal). **Do not ask what the SELF app is**, and do not comment on what it should do.
+
+**Done.** Throwaway prototype `prototype/effect/` (README has the findings): assignments, `+=`, `if`/`else` and preconditions become SysML actions, the pilot accepts them. Findings: steps fit best as methods of the part; values that change need `:=` and not `=`; the pilot accepts wrong types, so mypy must be part of the rules. The two corrected SysML forms still need a SysML reader. `ideas/pomodoro-sketch.pyoil` shows the wished language; it does not translate, and its steps still sit in the state machine.
+
+**Next.**
+1. **MINISIM, step 1 (maldun):** pick a very simple simulation with a known answer and write only what exists (things, quantities, start values) in `input/minisim/`. The agent then shows what it becomes in SysML, and does not write into maldun's file. The next step starts only when maldun agrees.
+2. The lines marked GUESS in the pomodoro sketch and the open questions of G-BEHAVIOR (what silence means, events nobody expects, how much of a list can be checked).
+3. EVENT prototype (timers and choices), then Plan for EFFECT.
+
+**`goal_check`: 310 errors.** Most (284) are existing requirements shared by several subgoals of G-BEHAVIOR; they are frozen in Plan, as in A-42. G-SNAKE does not yet mark the import and concept items in or out (12).
+
+**Careful with.** `C-c C-t` on a goal passes through Verified and Validated and writes each into the History. Status lines are not edited by hand; the status tool does not know goal files.
+
+The sections "How we publish" and "How we run the checks" below still hold, with `goal/behavior` in place of `goal/mvp`.
+
+## Earlier on 2026-12-22 (G-MVP closed; the section above goes first where they differ)
 
 **State.** **G-MVP and its subgoals CORE, SNAKE and CORPUS are closed** (Status `Closed`, Validate `done`; `Accepted by` signed 2026-12-21). `goal/mvp` is merged into `main` (`245e71d`) and tagged `v0.1.0`; `main` is at `a97b267` and `goal/mvp` at `154a4d7`, both pushed. Gate: `merge_gate.py --allow-local` PASS on `8601edf` (approved by maldun); the clean ladder (15 steps) ran on `b2b32d3`, the pilot steps are reused by the gate since A-63. No CI and no artifact for G-MVP (decided): distribution is the proposed subgoal G-CONCEPT.DIST. `goal_check`: GL5 and GL7 are gone for G-MVP; the rest (26 errors) belongs to `G-CONCEPT*`, `G-IMPORT` and G-SNAKE (open iteration goals, NFR-8 to NFR-12 and FR-14 to FR-19 not yet in `top-level-spec.md`).
 
