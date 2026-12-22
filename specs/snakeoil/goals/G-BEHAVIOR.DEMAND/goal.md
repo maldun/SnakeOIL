@@ -7,7 +7,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Statement: A programmer states what a requirement demands in ordinary Python, in a short form for simple demands and a longer one for demands with values, cases and stricter versions of their own.
 - Exit criterion: OC-1 to OC-6 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
-- Accepted by: Mal'Dun Finsterschreck, 2026-12-22
+- Accepted by:
 - Line of work: goal/behavior.demand
 - Subgoals: –
 - Status: Agreed

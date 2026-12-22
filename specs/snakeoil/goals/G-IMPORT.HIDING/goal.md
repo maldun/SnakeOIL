@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (maldun, 2026-12-21): example no. 2 of five, in this order. Living prototype: the next free round number (needs the approved TLS and a `run.md` filled by a person). Own risk: what hidden means for each kind of element. Decided: hidden requirements still count in the importer's traces (OQ-11). Changed 2026-12-22 (maldun, with the new text of FR-15): public unless private; private is written with the `__` prefix as in Python, or with `@private` as the alternative; `Engine.Valve` reaches what stands inside a class (`ideas/visibility-notes.md`).
+- Note (2026-12-22, agreed by maldun in chat): a requirement can be a function after G-BEHAVIOR.DEMAND; Plan has to say how such a requirement is private.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

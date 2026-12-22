@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-22): split decided by maldun, text drafted by the agent. Prototype `prototype/effect/` (2026-12-22): works for assignments and conditions.
+- Note (2026-12-22, agreed by maldun in chat): also takes fixed choices (`Enum`) and values calculated from others (`@property`), gaps 1 and 9 of `ideas/alarm-clock-gaps.md`.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

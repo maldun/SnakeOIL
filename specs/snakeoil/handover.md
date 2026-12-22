@@ -10,10 +10,25 @@
 - Section 5 of the same file: approved requirements that need an amendment (REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-RQR-002 only for group B), partly with protected tests.
 - Every decision with its reason: `ideas/alarm-clock-gaps.md`.
 
+**Order of the goals (agreed by maldun, 2026-12-22): two lines side by side.** The rows show the order, not equal time. If approvals become the bottleneck, line 1 goes first. At most two goals at once, each in its own session and worktree.
+
+| Step | Line 1: language | Line 2: files |
+|---|---|---|
+| 1 | G-BEHAVIOR.DEMAND | G-IMPORT.PAIR |
+| 2 | G-CONCEPT.JOIN | G-OVERLAY.PLAIN (recommended) or G-IMPORT.PACKAGES |
+| 3 | G-BEHAVIOR.EFFECT | G-IMPORT.HIDING |
+| 4 | G-BEHAVIOR.EVENT, then reading example runs | G-IMPORT.CONCEPT, G-IMPORT.OMG |
+| 5 | G-CHECK, G-BEHAVIOR.UNSAFE | G-IMPORT.PROMISE (needs UNSAFE and G-CHECK) |
+
+- G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
+- **No goal owns reading example runs yet:** G-BEHAVIOR.RUNS builds the pomodoro twice and assumes they work. Proposed as a small subgoal after EVENT; not drafted. Without it the alarm clock does not translate (REQ-SRD-127).
+- LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet.
+- Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
+
 **Decided by maldun in this session, easy to get wrong.**
 - The author writes `return True`; the decorator only marks the function and never changes what it returns.
 - "Always" is understood. `b if a else False` and any other written `False` as a result gives a **warning**, not an error; an ordinary comparison gives none.
-- Group B (rules about a machine: `state`, `current_step`, `last_step`, `next_state`, `None` with `pass`) comes after EVENT, group C (shared functions, short names) with G-OVERLAY.PLAIN.
+- Group B (rules about a machine) is built within EVENT, `next_state` and `leads_to` with G-CHECK; group C with G-OVERLAY.PLAIN.
 
 **Done.**
 - A-66 is installed: an example run at the top level is an error until G-BEHAVIOR.RUNS.
@@ -26,7 +41,6 @@
 
 **Waiting for maldun.**
 - Extending the alarm clock specification for a coder is on hold; no agent writes the app until maldun says so.
-- `Accepted by` in the DEMAND goal is already filled in, although it is due at the merge; to confirm or to empty.
 
 **`goal_check`: 1586 errors.** 92 came with DEMAND: requirements shared with LIST that are not frozen yet, settled in Plan as in A-42.
 

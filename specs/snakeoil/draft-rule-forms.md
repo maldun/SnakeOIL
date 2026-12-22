@@ -459,6 +459,17 @@ Seen on the way: a step called `start` gives a warning, because every SysML stat
 
 Signing below accepts the recommendations; write any other choice behind its number first.
 
+## 8. Where each group is built (agreed by maldun in chat, 2026-12-22, after the signature)
+| Requirements | Goal | Why |
+|---|---|---|
+| Group A: all 17 | G-BEHAVIOR.DEMAND | Needs no states and no events |
+| REQ-SYN-058, REQ-DGN-014, REQ-DGN-015 (`None`, events not mentioned) | G-BEHAVIOR.EVENT | Its OC-2 asks for this |
+| REQ-SYN-051 to 055, REQ-RQT-009, REQ-RQT-010, REQ-DGN-013, REQ-DGN-016 | G-BEHAVIOR.EVENT | Need its steps and times |
+| REQ-SYN-056, REQ-SYN-057 (`next_state`, `leads_to`) | G-CHECK (no goal file yet) | Only text in the result until something checks them |
+| Group C: REQ-SYN-059, REQ-SYN-060 | G-OVERLAY.PLAIN | It replaces names already |
+
+This makes decision 2 more exact: group B is built within EVENT and G-CHECK, not in a goal of its own.
+
 ## Decision
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22

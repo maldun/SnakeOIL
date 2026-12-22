@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-22): step 3 of four, order decided by maldun. Needs amendments: REQ-SYN-002 wording for the overlay, TC-SYN-002 (`import os` becomes an error).
+- Note (2026-12-22, agreed by maldun in chat): also takes shared rule functions and short names (REQ-SYN-059 and 060 in `draft-rule-forms.md`).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

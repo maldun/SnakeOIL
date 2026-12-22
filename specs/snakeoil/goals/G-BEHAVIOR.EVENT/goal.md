@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-22): split decided by maldun, text drafted by the agent.
+- Note (2026-12-22, agreed by maldun in chat): takes 12 draft requirements of group B, listed in `draft-rule-forms.md`, section 8. Look for a split in Plan: the steps first, then the rules about them.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
