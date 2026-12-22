@@ -52,6 +52,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | out | Draft in `tls-addendum-promises.md`; marked code itself: G-BEHAVIOR |
 | FR-22 | in | Draft in `tls-addendum-promises.md` (G-IMPORT.PROMISE) |
 | FR-23 | in | Addendum `tls-addendum-module-aliases.md`; built by G-IMPORT.PAIR (maldun, 2026-12-22) |
+| FR-24 | out | G-OVERLAY |
+| FR-25 | out | G-OVERLAY |
+| FR-26 | out | G-OVERLAY |
+| FR-27 | out | G-OVERLAY |
+| NFR-13 | out | G-OVERLAY |
 | NFR-10 | out | Goal G-CONCEPT.SPLIT |
 | NFR-11 | out | Goal G-CONCEPT.PROOF |
 | FR-1 | out | Not touched by this goal; unchanged |

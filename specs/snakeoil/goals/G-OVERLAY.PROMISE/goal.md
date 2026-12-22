@@ -16,8 +16,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given a step that uses a square root from a foreign module, when no promise is stated for it, then the user is told the function, file and line, and nothing is written | FR-21, FR-13 (draft FR-26) |
-| OC-2 | Given the same step with the promise, when it is processed and translated, then the result shows the function with its promise, listed as not proven | FR-21 (draft FR-26) |
+| OC-1 | Given a step that uses a square root from a foreign module, when no promise is stated for it, then the user is told the function, file and line, and nothing is written | FR-21, FR-13, FR-26 |
+| OC-2 | Given the same step with the promise, when it is processed and translated, then the result shows the function with its promise, listed as not proven | FR-21, FR-26 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -55,6 +55,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | in | partly: the promise of a function of a foreign module |
 | FR-22 | out | Not part of this subgoal |
 | FR-23 | out | Not part of this subgoal |
+| FR-24 | out | Not part of this subgoal |
+| FR-25 | out | Not part of this subgoal |
+| FR-26 | in | Own item of this subgoal |
+| FR-27 | out | Not part of this subgoal |
+| NFR-13 | out | Not part of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
 | NFR-3 | out | Not part of this subgoal |

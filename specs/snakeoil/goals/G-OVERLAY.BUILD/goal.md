@@ -16,8 +16,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given a data file with three sensors (name, unit, limit) and a model that builds a part and a requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result | FR-1, FR-2 (draft FR-25) |
-| OC-2 | Given a fourth sensor in the data file, when the model is processed again, then the plain model has it too and the model was not changed | FR-2 (draft FR-25) |
+| OC-1 | Given a data file with three sensors (name, unit, limit) and a model that builds a part and a requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result | FR-1, FR-2, FR-25 |
+| OC-2 | Given a fourth sensor in the data file, when the model is processed again, then the plain model has it too and the model was not changed | FR-2, FR-25 |
 | OC-3 | Given code in the model that fails, or a rule that cannot be read back, when it is processed, then the user is told file, line and reason, and nothing is written | NFR-3, FR-13 |
 
 ## Dependencies and bounds
@@ -55,6 +55,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | out | Not part of this subgoal |
 | FR-22 | out | Not part of this subgoal |
 | FR-23 | out | Not part of this subgoal |
+| FR-24 | in | partly: the plain model is written and translated; names through a module are in PLAIN |
+| FR-25 | in | Own item of this subgoal |
+| FR-26 | out | Not part of this subgoal |
+| FR-27 | out | Not part of this subgoal |
+| NFR-13 | out | Not part of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
 | NFR-3 | in | Nothing written on a failure |
@@ -85,7 +90,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | open | |
+| Explore | in progress | `prototype/rounds/05/run.md`, waits for authorization |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |

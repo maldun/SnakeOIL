@@ -88,6 +88,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | in | Code that cannot be checked, with its promise; draft in `tls-addendum-promises.md` |
 | FR-22 | out | G-IMPORT.PROMISE |
 | FR-23 | out | G-IMPORT |
+| FR-24 | out | G-OVERLAY |
+| FR-25 | out | G-OVERLAY |
+| FR-26 | out | G-OVERLAY |
+| FR-27 | out | G-OVERLAY |
+| NFR-13 | out | G-OVERLAY |
 | NFR-1 | in | New forms must be readable for a Python programmer |
 | NFR-2 | in | Holds for every new form |
 | NFR-3 | in | Nothing is turned silently into a comment any more |

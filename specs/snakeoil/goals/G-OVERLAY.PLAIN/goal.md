@@ -16,9 +16,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given the engine and car pair written with names through a module, when it is processed, then the plain models name the engine directly and give the same result as the pair written with single names | FR-23, FR-2 (draft FR-24) |
-| OC-2 | Given a plain model that still imports a foreign module or builds parts in a loop, when it is translated, then it is refused with file, line and the hint that it needs the overlay, and nothing of it has run | NFR-3, FR-13 (draft FR-27) |
-| OC-3 | Given a model that was already plain, when it is translated under its old name, then the result is the same as before | FR-2 (draft FR-27) |
+| OC-1 | Given the engine and car pair written with names through a module, when it is processed, then the plain models name the engine directly and give the same result as the pair written with single names | FR-23, FR-2, FR-24 |
+| OC-2 | Given a plain model that still imports a foreign module or builds parts in a loop, when it is translated, then it is refused with file, line and the hint that it needs the overlay, and nothing of it has run | NFR-3, FR-13, FR-27 |
+| OC-3 | Given a model that was already plain, when it is translated under its old name, then the result is the same as before | FR-2, FR-27 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -55,6 +55,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | out | Not part of this subgoal |
 | FR-22 | out | Not part of this subgoal |
 | FR-23 | in | Moves here from G-IMPORT.PAIR |
+| FR-24 | in | Names through a module |
+| FR-25 | out | Not part of this subgoal |
+| FR-26 | out | Not part of this subgoal |
+| FR-27 | in | Own item of this subgoal |
+| NFR-13 | out | Not part of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
 | NFR-3 | in | Refuses instead of losing something |

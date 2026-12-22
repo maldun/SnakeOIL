@@ -11,7 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/import.packages
 - Subgoals: –
 - Status: Proposed
-- Note (maldun, 2026-12-21): example no. 3 of five, in this order. Living prototype: round 06 (proposed number; needs the approved TLS and a `run.md` filled by a person). Folder and path rules as in Python (`__init__.pyoil`, a path variable); exact names are decided in Plan.
+- Note (maldun, 2026-12-21): example no. 3 of five, in this order. Living prototype: round 07 (proposed number, 05 went to G-OVERLAY.BUILD; needs the approved TLS and a `run.md` filled by a person). Folder and path rules as in Python (`__init__.pyoil`, a path variable); exact names are decided in Plan.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

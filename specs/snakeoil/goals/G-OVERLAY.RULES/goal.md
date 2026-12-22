@@ -16,9 +16,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given code that tries to read a file outside the project, to delete a file, to reach the network, or to use time or chance, when it is processed, then it is stopped with a message naming the place, no plain model is written, and nothing outside has changed | NFR-3, NFR-7, NFR-9 (draft NFR-12) |
-| OC-2 | Given the same model and data, when it is processed twice and in two different folders, then both plain models are identical | NFR-2 (draft NFR-12) |
-| OC-3 | Given a plain model whose source or data has changed since, when it is translated, then the user is told it is outdated; and given a plain model edited by hand, when the overlay runs, then it is not overwritten and the user is told | NFR-3 (draft NFR-12) |
+| OC-1 | Given code that tries to read a file outside the project, to delete a file, to reach the network, or to use time or chance, when it is processed, then it is stopped with a message naming the place, no plain model is written, and nothing outside has changed | NFR-3, NFR-7, NFR-9, NFR-13 |
+| OC-2 | Given the same model and data, when it is processed twice and in two different folders, then both plain models are identical | NFR-2, NFR-13 |
+| OC-3 | Given a plain model whose source or data has changed since, when it is translated, then the user is told it is outdated; and given a plain model edited by hand, when the overlay runs, then it is not overwritten and the user is told | NFR-3, NFR-13 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -55,6 +55,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | out | Not part of this subgoal |
 | FR-22 | out | Not part of this subgoal |
 | FR-23 | out | Not part of this subgoal |
+| FR-24 | out | Not part of this subgoal |
+| FR-25 | out | Not part of this subgoal |
+| FR-26 | out | Not part of this subgoal |
+| FR-27 | out | Not part of this subgoal |
+| NFR-13 | in | Own item of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | in | Same input, same plain model |
 | NFR-3 | in | Nothing written when a rule is broken |

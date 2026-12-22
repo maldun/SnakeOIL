@@ -8,6 +8,8 @@ Sign with: M-x requirement-sign
 
 Approved by: owner
 
+Merged into `top-level-spec.md` on 2026-12-22. **NFR-12 of this file is NFR-13 there**: the number 12 was already planned for distribution (G-CONCEPT.DIST). This file stays as the record, for the rules of section 3 and for the notes of sections 4 and 6.
+
 ## 1. Context
 The language gets two parts. The **overlay** lets a programmer use Python freely, for example to build definitions from a data file. It writes a **plain model**. The **core** turns plain models into SysML and does nothing else. Only the plain model has to be found again when SysML is translated back (FR-8).
 

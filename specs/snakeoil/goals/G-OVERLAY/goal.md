@@ -11,16 +11,16 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/overlay
 - Subgoals: G-OVERLAY.BUILD, G-OVERLAY.RULES, G-OVERLAY.PLAIN, G-OVERLAY.PROMISE
 - Status: Proposed
-- Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-12 are drafts in `tls-addendum-overlay.md`; the scope table names them when they are in the top-level spec.
+- Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-13 come from `tls-addendum-overlay.md` (approved 2026-12-22, NFR-12 there).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given the engine and car pair written with names through a module, when it is processed, then the plain models name the engine directly and give the same result as the pair written with single names | FR-23, FR-2 (draft FR-24) |
-| OC-2 | Given a data file with three sensors and a model that builds a part and a requirement for each, when it is processed, then the plain model holds all six with the numbers of the data file and a person can read it; a fourth sensor needs no change to the model | FR-1, FR-2 (draft FR-25) |
-| OC-3 | Given code that tries to read outside the project, delete a file, reach the network, or use time or chance, when it is processed, then it is stopped with a message naming the place, nothing is written, and nothing outside has changed; and processing the same model twice gives the same plain model | NFR-2, NFR-3, NFR-7, NFR-9 (draft NFR-12) |
-| OC-4 | Given a step that uses a function of a Python module, when its promise is missing, then the user is told where; with the promise, the result shows it as not proven | FR-21, FR-13 (draft FR-26) |
-| OC-5 | Given a plain model that still contains a Python feature, when it is translated, then it is refused with file and line, and nothing of it has run | NFR-3, FR-13 (draft FR-27) |
+| OC-1 | Given the engine and car pair written with names through a module, when it is processed, then the plain models name the engine directly and give the same result as the pair written with single names | FR-23, FR-2, FR-24 |
+| OC-2 | Given a data file with three sensors and a model that builds a part and a requirement for each, when it is processed, then the plain model holds all six with the numbers of the data file and a person can read it; a fourth sensor needs no change to the model | FR-1, FR-2, FR-25 |
+| OC-3 | Given code that tries to read outside the project, delete a file, reach the network, or use time or chance, when it is processed, then it is stopped with a message naming the place, nothing is written, and nothing outside has changed; and processing the same model twice gives the same plain model | NFR-2, NFR-3, NFR-7, NFR-9, NFR-13 |
+| OC-4 | Given a step that uses a function of a Python module, when its promise is missing, then the user is told where; with the promise, the result shows it as not proven | FR-21, FR-13, FR-26 |
+| OC-5 | Given a plain model that still contains a Python feature, when it is translated, then it is refused with file and line, and nothing of it has run | NFR-3, FR-13, FR-27 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -59,6 +59,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-21 | in | partly: the promise for functions of Python modules; marked code itself is built by G-BEHAVIOR.UNSAFE |
 | FR-22 | out | Not needed for this goal |
 | FR-23 | in | Moves here from G-IMPORT.PAIR when this goal is agreed |
+| FR-24 | in | Subgoals BUILD and PLAIN |
+| FR-25 | in | Subgoal BUILD |
+| FR-26 | in | Subgoal PROMISE |
+| FR-27 | in | Subgoal PLAIN |
+| NFR-13 | in | Subgoal RULES |
 | NFR-1 | out | Not needed for this goal |
 | NFR-2 | in | Same model and data, same plain model |
 | NFR-3 | in | Nothing is written when a rule is broken |
@@ -89,7 +94,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | `tls-addendum-overlay.md` (draft), `ideas/overlay-notes.md` |
+| Explore | in progress | `tls-addendum-overlay.md`, `ideas/overlay-notes.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |
