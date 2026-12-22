@@ -50,11 +50,23 @@ SO = "import snakeoil as so\nimport engine as e\n\n\nclass Car(so.Part):\n    mo
 @pytest.mark.parametrize(
     ("files", "place", "words"),
     [
-        ({"car": CAR}, "car.pyoil:1:", ["engine.pyoil", "not found"]),
+        (
+            {"car": CAR},
+            "car.pyoil:1:",
+            ["engine.pyoil", "not found in the folder of", "car.pyoil'"],
+        ),
+        (
+            {
+                "car": CAR.replace("Engine", "Valve"),
+                "engine": ENGINE.replace("pass", "class Valve(Part):\n        pass"),
+            },
+            "car.pyoil:1:",
+            ["'Valve' stands inside the class 'Engine'", "outside"],
+        ),
         (
             {"car": CAR.replace("Engine", "Motor"), "engine": ENGINE},
             "car.pyoil:1:",
-            ["no name 'Motor'", "engine"],
+            ["no name 'Motor'", "it has: Engine"],
         ),
         (
             {"car": CAR, "engine": "import car\n" + ENGINE},
@@ -85,7 +97,7 @@ SO = "import snakeoil as so\nimport engine as e\n\n\nclass Car(so.Part):\n    mo
         (
             {"car": SO + "e.Motor\n", "engine": ENGINE},
             "car.pyoil:6:",
-            ["no name 'Motor'", "engine"],
+            ["no name 'Motor'", "it has: Engine"],
         ),
         (
             {"car": SO + "so.Wheel\n", "engine": ENGINE},

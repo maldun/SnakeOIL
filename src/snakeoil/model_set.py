@@ -43,7 +43,7 @@ class ModelFile:
     model: StructureModel
     requirements: RequirementModel
     imports: FileImports
-    class_names: set[str]
+    class_names: dict[str, str]  # every class -> the class it stands in, or ""
 
 
 class ImportProblem(Exception):
@@ -114,10 +114,9 @@ class ModelSet:
             tree = ast.parse(source, filename=str(path))
         except SyntaxError as error:
             self.check_module_syntax(source, error)
-            parsed, class_names = None, set[str]()
+            parsed, class_names = None, dict[str, str]()
         else:
-            classes = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef)]
-            class_names = {n.name for n in classes}
+            class_names = _class_names(tree)
             parsed = self.resolve(tree, class_names)
         if self.diagnostics.has_errors:
             return None
@@ -159,7 +158,7 @@ class ModelSet:
         )
         raise self.stop(place, module, message)
 
-    def resolve(self, tree: ast.Module, class_names: set[str]) -> ParsedFile:
+    def resolve(self, tree: ast.Module, class_names: dict[str, str]) -> ParsedFile:
         """Follow the imports of the file and replace the names through modules."""
         found = _File()
         for index, statement in enumerate(tree.body):
@@ -186,7 +185,11 @@ class ModelSet:
         return parts
 
     def use(
-        self, node: ast.Attribute, module: str, class_names: set[str], found: _File
+        self,
+        node: ast.Attribute,
+        module: str,
+        class_names: dict[str, str],
+        found: _File,
     ) -> None:
         """Check `e.Engine` and note its use; a wrong name stops the run."""
         if node.attr in class_names:
@@ -267,7 +270,7 @@ class ModelSet:
             )
             raise ImportProblem(problem)
         if not path.is_file():
-            message = f"the model file '{module}{SUFFIX}' was not found in the folder '{self.folder}'"
+            message = f"the model file '{module}{SUFFIX}' was not found in the folder of '{self.steps[-1].path}'"
             raise self.stop(statement, module, message + self.hint(module))
         depth = len(self.steps)
         if self.load(path) is None:
@@ -304,9 +307,13 @@ class ModelSet:
         for imported in loaded.imports.names:
             if imported.name == name:
                 return f"'{name}' is not defined in the module '{module}' ({loaded.path}): import it from '{imported.module}'"
-        if name in loaded.class_names:
+        owner = loaded.class_names.get(name)
+        if owner:
+            return f"'{name}' stands inside the class '{owner}' of the module '{module}' ({loaded.path}), so it is not public: put it outside the class to import it"
+        if owner is not None:
             return f"'{name}' of the module '{module}' ({loaded.path}) cannot be imported: only parts, attribute and port definitions and unit types can"
-        return f"the module '{module}' ({loaded.path}) has no name '{name}'"
+        offered = ", ".join(sorted(definitions(loaded.model))) or "nothing to import"
+        return f"the module '{module}' ({loaded.path}) has no name '{name}'; it has: {offered}"
 
     def check_language_name(self, node: ast.Attribute) -> None:
         if node.attr not in snakeoil.__all__:
@@ -337,6 +344,16 @@ class ImportStopped(Exception):
     def __init__(self, chain: str) -> None:
         super().__init__(chain)
         self.chain = chain
+
+
+def _class_names(tree: ast.Module) -> dict[str, str]:
+    """Every class of the file -> the class it stands in; "" for one outside of all."""
+    names: dict[str, str] = {}
+    for owner in (n for n in ast.walk(tree) if isinstance(n, ast.ClassDef)):
+        for node in owner.body:
+            if isinstance(node, ast.ClassDef):
+                names.setdefault(node.name, owner.name)
+    return names | {n.name: "" for n in tree.body if isinstance(n, ast.ClassDef)}
 
 
 def _nothing(statement: ast.stmt) -> ast.stmt:

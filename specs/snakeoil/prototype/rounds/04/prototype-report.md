@@ -24,7 +24,7 @@ Can two model files be translated into results that the OMG pilot accepts togeth
 - `src/snakeoil/module_names.py`: turns `so.Part` and `e.Engine` into plain names before the readers run.
 - `src/snakeoil/support/imports.py`: what a file gets from other files (data only).
 - Small changes in the readers (imported names count like those of the library), `translate.py` (one result per file) and `refcheck` (`check --together`, new file `together.py`).
-- Example `examples/import_pair/` (both forms), wrong cases in `rounds/04/try/`, 20 tests in `tests/unit/test_import_pair_round04.py`.
+- Example `examples/import_pair/` (both forms), wrong cases in `rounds/04/try/`, 21 tests in `tests/unit/test_import_pair_round04.py`.
 
 Try it: `rounds/04/try/try.sh`. All parts are `working`, none is `real`.
 
@@ -68,9 +68,9 @@ No high-level spec, requirement or architecture drafts were written in this run;
 ## Prototype tests
 | Question | Command (repeatable) | Result |
 |---|---|---|
-| FR-14, FR-17, FR-19, FR-23, NFR-8 | `PYTHONPATH=src .venv/bin/python -m pytest -q tests/unit/test_import_pair_round04.py` | pass, 20 tests, 2026-12-22 |
+| FR-14, FR-17, FR-19, FR-23, NFR-8 | `PYTHONPATH=src .venv/bin/python -m pytest -q tests/unit/test_import_pair_round04.py` | pass, 21 tests, 2026-12-22 |
 | R-14, the pair on the real pilot | `rounds/04/try/try.sh`, part B | pass, both ACCEPTED, 2026-12-22 |
-| Nothing old broke, fast | `PYTHONPATH=src .venv/bin/python -m pytest -q` | pass, 1252, 2026-12-22 |
+| Nothing old broke, fast | `PYTHONPATH=src .venv/bin/python -m pytest -q` | pass, 1253, 2026-12-22 |
 | Nothing old broke, real pilot | `PYTHONPATH=src .venv/bin/python -m pytest -q -m large` | pass, 89, 2026-12-22 (run in four parts) |
 
 ## Carry-over (the developer decides)

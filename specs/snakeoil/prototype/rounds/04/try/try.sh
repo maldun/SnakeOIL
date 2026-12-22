@@ -22,7 +22,7 @@ elsewhere="$(mktemp -d)"
 cp examples/import_pair/singly/*.pyoil "${elsewhere}/"
 "${python}" -m snakeoil translate "${elsewhere}/car.pyoil" -o "${out}/copy/car.sysml"
 diff -r "${out}/singly" "${out}/copy" && echo "IDENTICAL to A"
-for case in "${here}"/[1-7]-*; do
+for case in "${here}"/[1-8]-*; do
   echo "== $(basename "${case}") (FR-17, FR-19, FR-23)"
   "${python}" -m snakeoil translate "${case#"${root}/"}/car.pyoil" -o "${out}/wrong/car.sysml"
   echo "exit code $?, results written: $(find "${out}/wrong" -type f | wc -l)"
