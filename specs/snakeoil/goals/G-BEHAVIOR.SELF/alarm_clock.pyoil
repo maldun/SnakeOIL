@@ -50,6 +50,22 @@ class Usage(so.StateMachine):
         assert ac.clock == Status.CLOSED
         ac.alarm = Status.CLOSED
 
+      
+    @so.on("close", CountDown, Idle)
+    @so.effect
+    def cancel(ac: AlarmClock) -> None:
+        ac.clock = Status.CLOSED
+
+    @so.on("start", CountDown, None)
+    @so.on("start", Alarm, None)
+    def already_running(ac: AlarmClock) -> None:
+        """To set a new time, press close first."""
+        pass
+     
+    @so.on("close", Idle, None)
+    def nothing_to_close(ac: AlarmClock) -> None:
+        pass
+
 ####################
 # Requirements     #
 ####################
@@ -107,10 +123,8 @@ def time_always_non_negative(use: Usage) -> bool:
 @so.requirement(id="REQ-AC-006")
 def counter_never_runs_past_its_time(use: Usage)->bool:
     """Counter is not allowed to go past its time"""
-    if use.state == Usage.CountDown:
-        assert use.elapsed <= use.subject.run_time
-    return True
-
+    return use.elapsed <= use.subject.run_time if use.state == Usage.CountDown else True
+    
 @so.requirement(id="REQ-AC-007")
 def alarm_rings_on_time(use: Usage)->bool:
     """The alarm has to ring on time"""
@@ -120,12 +134,17 @@ def alarm_rings_on_time(use: Usage)->bool:
 
 @so.requirement(id="REQ-AC-008")
 class RingsInTheEnd:
-    """Once the clock counts down, the alarm rings sooner or later."""
+    """The countdown ends with the alarm or is cancelled."""
     subject = Usage
-    constraint = lambda use: so.leads_to(
-        use.state is Usage.CountDown,
-        use.state is Usage.Alarm or use.state is Usage.Idle
-    )
+    # Alternative form: 
+    # constraint = lambda use: so.leads_to(
+    #     use.state is Usage.CountDown,
+    #     use.state is Usage.Alarm or use.state is Usage.Idle
+    # )
+    def constraint(self, use: Usage)->bool:
+        if use.state is Usage.CountDown:
+            assert use.next_state in (Usage.Alarm, Usage.Idle)
+        return True
 
 def one_use(use: Usage) -> None:
     """Use the alarm clock"""
