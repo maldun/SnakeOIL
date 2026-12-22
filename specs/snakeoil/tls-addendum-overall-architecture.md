@@ -156,4 +156,4 @@ package SnakeOILOverall {
 | A number on a requirement without a formula, such as `FR-24`, that can be satisfied | `'…' is no requirement definition` | Numbers in the text |
 | A flow between parts that names only the information | `flow` exists only between steps of an action | A port definition for each item, 8 in all |
 
-The first two are needed before a `.pyoil` file can supersede this architecture; the first weighs most, because the assignment of requirements to parts is half of it.
+The first three go into G-CONCEPT.JOIN (maldun, 2026-12-22). The first two are needed before a `.pyoil` file can supersede this architecture; the first weighs most, because the assignment of requirements to parts is half of it.
