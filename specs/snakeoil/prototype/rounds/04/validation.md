@@ -21,6 +21,8 @@ Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to AS
 - ASM-1: the engine's result is written beside the car's.
 - ASM-3: everything not marked `@private` can be imported now; G-IMPORT.HIDING would turn this round.
 - Things noticed:
+  - maldun, 2026-12-22 (chat): "We want to import Python for snakeoil as well. But maybe we move this to an overlay". Not decided; affects ASM-6 (`import os` is ignored with a warning) and the proposed change of FR-19.
+  - maldun, 2026-12-22 (chat): the try-out script does not say what each part is meant to show.
 
 ## What this changes
 | Finding | Goes to | Change |
