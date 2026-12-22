@@ -51,6 +51,7 @@ class Model:
     states: list[str] = field(default_factory=list)
     initial: str = ""
     transitions: list[Transition] = field(default_factory=list)
+    ignored: set[tuple[str, str]] = field(default_factory=set)  # (state, event) where the model says: nothing happens
     rules: list[Rule] = field(default_factory=list)
     runs: list[ast.FunctionDef] = field(default_factory=list)
 
@@ -364,9 +365,34 @@ def read_machine(node: ast.ClassDef, model: Model) -> None:
             if any(isinstance(x, ast.Assign) and last(x.targets[0]) == "initial" for x in s.body):
                 model.initial = s.name
         elif isinstance(s, ast.FunctionDef):
-            model.transitions.append(read_transition(s))
+            if any(isinstance(d, ast.Call) and d.args and is_none(d.args[-1]) for d in s.decorator_list):
+                read_ignored(s, model)
+            else:
+                model.transitions.append(read_transition(s))
         elif not (isinstance(s, ast.Assign) and last(s.targets[0]) == "subject"):
             raise ModelError(s, "not supported in a machine")
+    for state, event in model.ignored:
+        if state not in model.states:
+            raise ModelError(node, f"there is no state '{state}'")
+        if any((t.source, t.event) == (state, event) for t in model.transitions):
+            raise ModelError(node, f"'{event}' in state '{state}' is ignored and also does something")
+
+
+def is_none(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and node.value is None
+
+
+def read_ignored(f: ast.FunctionDef, model: Model) -> None:
+    """`@on("start", CountDown, None)` with `pass`: nothing happens, the state stays and the time goes on."""
+    for d in f.decorator_list:
+        match d:
+            case ast.Call(func=on, args=[ast.Constant(value=str(event)), source, target]) if last(on) == "on" and is_none(target):
+                model.ignored.add((last(source), event))
+            case _:
+                raise ModelError(f, "with None as the target only @on(event, state, None) is possible, without @effect")
+    body = f.body[1:] if ast.get_docstring(f) else f.body
+    if not all(isinstance(s, ast.Pass) for s in body):
+        raise ModelError(f, "with None as the target nothing happens: only `pass` can stand here")
 
 
 def read_transition(f: ast.FunctionDef) -> Transition:
@@ -650,6 +676,8 @@ def replay(p: Prover, run: ast.FunctionDef) -> str | None:
                 env = wait(p, env, term(time, env))
             case ast.Expr(value=ast.Call(func=ast.Attribute(attr=event), args=args)):
                 found = [t for t in p.model.transitions if t.event == event and p.ask([], p.enabled(t, env)) is None]
+                if any(e == event and p.ask([], f"(= {env['state']} State.{state})") is None for state, e in p.model.ignored):
+                    continue
                 if not found:
                     return f"line {s.lineno}: no event '{event}' in state {env['state']}"
                 given = {n: term(a, env) for n, a in zip(found[0].params, args, strict=True)}
@@ -678,12 +706,15 @@ def wait(p: Prover, env: Env, time: str) -> Env:
 
 
 def open_points(model: Model) -> None:
-    print("Not said by the model")
+    """Warn about every event that a state does not mention: the provers take it as "nothing happens", which may be a mistake."""
+    count = 0
     events = sorted({t.event for t in model.transitions if t.event})
     for s in model.states:
         for e in events:
-            if not any(t.source == s and t.event == e for t in model.transitions):
-                print(f"  OPEN     what happens on '{e}' in state '{s}'?")
+            if (s, e) not in model.ignored and not any(t.source == s and t.event == e for t in model.transitions):
+                print(f"  WARNING  the model does not say what '{e}' does in state '{s}'. If nothing: @so.on(\"{e}\", {s}, None) and `pass`")
+                count += 1
+    print(f"{count} warnings")
 
 
 def guarded(main: Callable[[], int]) -> int:

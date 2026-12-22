@@ -42,6 +42,8 @@ A rule says what it demands with `if` and `assert` and ends with `return True`, 
 
 The words in a rule are drafts: `u.state`, `u.elapsed`, `u.last_step(Usage.start).time`, `so.at(Usage.sound, ...)`, `so.leads_to(..., ...)`, and `subject = Usage` (a machine; today only a part). In an `assert` that names a parameter the prototype sees a condition on the caller (else the step does not happen); in any other it sees something to be proved. maldun decided that rules stand in the model and the two forms of a requirement, not these words.
 
+An event that a state does not mention gives a warning. `@so.on("start", CountDown, None)` with `pass` says that nothing happens there (gap 12, decided by maldun).
+
 `if use.state is Usage.A: assert use.next_state is Usage.B` (or `in (Usage.B, Usage.C)`) says that A is left sooner or later, and only to B (gap 20, decided by maldun as the normal form; `leads_to` stays for the rest).
 
 `if use.current_step is Usage.sound: assert ...` says the same as `return so.at(Usage.sound, ...)` (gap 19, decided by maldun; `==` is read too). `so.at(step, ...)` looks at the moment just **before** the step: in `so.at(Usage.start, ...)`, `u.last_step(Usage.start).time` is the time of the start before.
