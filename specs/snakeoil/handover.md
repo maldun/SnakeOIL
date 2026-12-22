@@ -17,11 +17,11 @@
 | 1 | G-BEHAVIOR.DEMAND | G-IMPORT.PAIR |
 | 2 | G-CONCEPT.JOIN | G-OVERLAY.PLAIN (recommended) or G-IMPORT.PACKAGES |
 | 3 | G-BEHAVIOR.EFFECT | G-IMPORT.HIDING |
-| 4 | G-BEHAVIOR.EVENT, then reading example runs | G-IMPORT.CONCEPT, G-IMPORT.OMG |
+| 4 | G-BEHAVIOR.EVENT, then G-BEHAVIOR.REPLAY | G-IMPORT.CONCEPT, G-IMPORT.OMG |
 | 5 | G-CHECK, G-BEHAVIOR.UNSAFE | G-IMPORT.PROMISE (needs UNSAFE and G-CHECK) |
 
 - G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
-- **No goal owns reading example runs yet:** G-BEHAVIOR.RUNS builds the pomodoro twice and assumes they work. Proposed as a small subgoal after EVENT; not drafted. Without it the alarm clock does not translate (REQ-SRD-127).
+- Reading example runs is G-BEHAVIOR.REPLAY (Agreed; runs are also replayed against the model), after EVENT and before RUNS. Without it the alarm clock does not translate (REQ-SRD-127).
 - LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet.
 - Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
 

@@ -9,7 +9,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/behavior
-- Subgoals: G-BEHAVIOR.EFFECT, G-BEHAVIOR.EVENT, G-BEHAVIOR.LIST, G-BEHAVIOR.UNSAFE, G-BEHAVIOR.RUNS, G-BEHAVIOR.SELF, G-BEHAVIOR.MINISIM, G-BEHAVIOR.DEMAND
+- Subgoals: G-BEHAVIOR.EFFECT, G-BEHAVIOR.EVENT, G-BEHAVIOR.LIST, G-BEHAVIOR.UNSAFE, G-BEHAVIOR.RUNS, G-BEHAVIOR.SELF, G-BEHAVIOR.MINISIM, G-BEHAVIOR.DEMAND, G-BEHAVIOR.REPLAY
 - Status: Proposed
 - Note (2026-12-22): drafted by the agent at maldun's request, from the discussion of `ideas/pomodoro-sketch.pyoil`. FR-21 is a draft item in `tls-addendum-promises.md`. Order (maldun, 2026-12-22): this iteration goal goes first; G-SNAKE and G-CONCEPT wait. Changed later the same day: G-IMPORT runs in parallel, starting with G-IMPORT.PAIR.
 
@@ -51,6 +51,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | SELF: maldun describes a different app by model and by prompt, weak builders, blind comparison | split, after EFFECT to UNSAFE | maldun: a double blind experiment; the structure must help a weak builder more than a prompt does | 2026-12-22 |
 | Fully blind test with a fresh example, no name yet | later subgoal, after the language is specified more clearly | maldun: the alarm clock of SELF is used openly to develop the language, so it can no longer be blind | 2026-12-22 |
 | DEMAND: how a requirement states its demand (function, class, `if` and `assert`), for parts only | split, before EFFECT | maldun: signed in `draft-rule-forms.md`, decision 2; needs no states and no events | 2026-12-22 |
+| REPLAY: example runs are read and agree with the model | split, after EVENT, before RUNS | maldun, in chat: no goal owned it, and the alarm clock needs it | 2026-12-22 |
 | MINISIM: maldun writes a very simple simulation, all steps slowly and together | split, alongside the others | maldun: the deeper experiment; numbers, time steps and repetition are not covered by the pomodoro | 2026-12-22 |
 | 1. EFFECT: the step "close" alone, with the current task and the fixed choice open/closed (OC-1, part of OC-3) | split, first | The central risk in its smallest form | 2026-12-22 |
 | 2. EVENT: the whole flow of the pomodoro with timers and choices (OC-2) | split | Builds on 1; needs no list yet if one task is given | 2026-12-22 |
@@ -128,6 +129,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | G-BEHAVIOR.SELF | | |
 | G-BEHAVIOR.MINISIM | | |
 | G-BEHAVIOR.DEMAND | | |
+| G-BEHAVIOR.REPLAY | | |
 
 ## Phases
 | Phase | State | Record or reason |
