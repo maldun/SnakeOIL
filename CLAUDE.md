@@ -35,12 +35,15 @@ that maldun runs from the repository root. Approved, Verified and Validated are 
 
 ## Working rules
 - Models (maldun, 2026-12-22): **thinking on Opus, implementing on Sonnet**, and Opus sparingly.
-  Opus: Explore (research, discussion, goals, top-level spec), the architecture in Plan, the judgement
-  in Verify, and Validate. Sonnet: the rest of Plan (high-level spec, low-level spec, test spec, tests,
-  task plan), all building of code, prototype runs included, Commit and Deploy. An agent started for a
-  piece of work gets that model; the session's own model is switched by maldun with `/model`, so say so
-  when a change of work needs it.
+  Opus: Explore (research, discussion, goals, top-level spec, overall architecture), the judgement in
+  Verify, and Validate. Sonnet: all of Plan (high-level spec, low-level spec, detailed architecture,
+  tests, task plan), all building of code, prototype runs included, Commit and Deploy. An agent started
+  for a piece of work gets that model; the session's own model is switched by maldun with `/model`, so
+  say so when a change of work needs it.
 - Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
 - Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
 - No `git stash` or `git checkout` in the working tree.
+- Worktrees go under `.claude/worktrees/<name>` (ignored by git), never beside the project folder
+  (maldun, 2026-12-22). Start the session inside the worktree: from the project root the deny rule for
+  `.claude/**` also covers the files of a worktree.
 - Use `.pyoil` for model files (not `.pyio`).

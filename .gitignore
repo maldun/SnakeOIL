@@ -5,3 +5,5 @@
 __pycache__/
 .venv/
 .stages/
+# Worktrees of prototype runs
+/.claude/worktrees/
