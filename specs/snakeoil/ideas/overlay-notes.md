@@ -15,5 +15,7 @@ Decided in direction by maldun on 2026-12-22 (chat, during the try-out of G-IMPO
 
 ## Open questions
 1. RESOLVED 2026-12-22 by maldun: names through a module (FR-23) belong to the overlay. Open: FR-23 is in the scope of G-IMPORT.PAIR; it moves when the overlay has a goal.
-2. What may a model do with a Python module: call its functions, or describe what it offers?
-3. Does the overlay only rewrite text, or does it run Python code? DR-5 says a model is never executed.
+2. RESOLVED 2026-12-22 by maldun: both. Modules written in SnakeOIL are described, modules written in Python need promises.
+3. RESOLVED 2026-12-22 by maldun: it runs Python code, with rules, so that a model can for example build classes from JSON files. Its output is a stricter file for the compiler, suggested name `.pure.pyoil`.
+
+Next: `tls-addendum-overlay.md` (draft requirements and rules) and `goals/G-OVERLAY/goal.md`.

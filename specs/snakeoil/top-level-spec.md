@@ -36,6 +36,7 @@ All items of section 3, also those for later iterations. The current iteration i
 | G-SNAKELIB (later, own goal) | A programmer finds a module by function and maturity and imports it | FR-20 | Needs the import to be stable first; separate product part (database, trust rating) |
 | G-CONCEPT: the core in its own language (subgoals TL, SPLIT, PROOF) | The top-level spec and architecture of the core are mirrored in `snake_oil_core.pyoil`; the core can be split into modules; a fresh game (Tetris) built both ways shows whether SnakeOIL needs less development time | NFR-10, NFR-11 (and the items mirrored) | Measurable targets chosen by maldun; goal records in `goals/G-CONCEPT*/` |
 | G-BEHAVIOR: a model says what happens (subgoals EFFECT, EVENT, LIST, UNSAFE, RUNS, SELF, MINISIM) | Events, time and changes of the data are stated so that nothing is left to guess unless marked as open; developed on a pomodoro app, tried on an app and a simulation written by maldun | FR-1 to FR-5, FR-9, FR-13, FR-21 | Goes first, in parallel with G-IMPORT (maldun, 2026-12-22); G-SNAKE and G-IMPORT.PROMISE need it; goal records in `goals/G-BEHAVIOR*/` |
+| G-OVERLAY: Python builds the model, the core translates it (subgoals BUILD, RULES, PLAIN, PROMISE) | A programmer uses Python to build a model, also from data files, and gets a plain model that people can read and that the core translates without running anything | FR-23 to FR-27, NFR-13 | Keeps the core strict, so that translating back stays possible; goal records in `goals/G-OVERLAY*/` |
 G-MVP is split by the owner into the two subgoals above (shared requirements FR-1, FR-2, FR-4 are frozen at G-MVP and agreed by both subgoals in Plan). Owner's decision 2026-11-16: the first prototype only needs to compile one OMG example; the full expression and function language follows in later goals.
 
 ## 3. Top-level requirements
@@ -87,6 +88,14 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
   - Outcome: Given a module whose countdown was verified and whose save step is only promised, when another model uses both, then its rules are checked against the two promises, the report shows the countdown as checked earlier and the save step as only stated, and after any change to the module the countdown no longer counts as checked until it is verified again.
 - FR-23: The system shall let a model import a module as a whole, under its own name or a name the model chooses, and use everything it may import from that module through that name, with the same meaning as when the single name is imported.
   - Outcome: Given one model written with names imported singly, and the same model written with the language's own building blocks and another model file's definitions reached through a module name (`so.Part`, `e.Engine`), when both are translated, then the results are identical; and given a name the module does not have or does not publish, then the user is told the module, the name, the file and the line, and no result is written.
+- FR-24: The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model.
+  - Outcome: Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same.
+- FR-25: The system shall let a model build its definitions by running Python code, also from data files of the project.
+  - Outcome: Given a data file with three sensors (name, unit, limit) and a model that builds one part and one requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result; and given a fourth sensor in the data file, then processing again adds it without a change to the model.
+- FR-26: The system shall let the behavior of a model use a function of a Python module only together with its promise (FR-21), and shall keep that promise in the plain model.
+  - Outcome: Given a step that uses a square root from a Python module, when no promise is stated for it, then the user is told the function, the file and the line, and nothing is written; given the promise, then the result shows the function with its promise, listed as not proven.
+- FR-27: The system shall translate a plain model without running anything in it, and shall refuse whatever has no place in the result.
+  - Outcome: Given a plain model with an import of a Python module or a loop that builds parts, when it is translated, then the user is told file, line and that this needs the overlay, no result is written, and nothing of the model has run.
 
 ### 3.2 Non-functional requirements
 - NFR-1 (Usability): A programmer who knows Python and has never written SysML can write a small model.
@@ -113,6 +122,9 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
 
 - NFR-11 (Productivity, draft, maldun 2026-12-21): A system described in SnakeOIL is built with less development time than the same system built the current way of working (with skills), and does the same.
   - Outcome: Given one chosen example system, when it is built once the current way and once from its SnakeOIL description, each with the same acceptance checks written beforehand, then both programs pass the same checks and the SnakeOIL way took less development time, the time of writing the description included. If so, the aim of replacing the current way of working has succeeded for this example. First example: a fresh game, Tetris (maldun, 2026-12-21; the snake game was considered and dropped, because its model already exists and would not be a fresh build for both ways); more examples may follow for a firmer proof, by the same procedure.
+
+- NFR-13 (Safety, reproducibility): Python code of a model runs only by the six rules in section 3 of `tls-addendum-overlay.md`.
+  - Outcome: Given a model whose code tries to read a file outside the project, to delete a file, to reach the network, or to use the time of day or chance, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.
 
 ### 3.3 Given constraints
 | Constraint | Source | Why it cannot be changed |
@@ -181,6 +193,10 @@ Greenfield. See `research.md`.
 | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
 | OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-22 by maldun: G-IMPORT.PAIR; so PAIR covers named imports and names through a module (changes the default of OQ-7) |
 | OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
+| R-16: A rule built by running code gives back only its source text, not the finished rule | High: FR-25 | Prototype of G-OVERLAY.BUILD |
+| R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
+| OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
+| OQ-19: Are plain models kept under version control? | Low | Yes, they are what is reviewed and translated |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
@@ -191,6 +207,7 @@ Greenfield. See `research.md`.
 | Demonstrators (FR-11, FR-12) | not needed | later goals, each decides its own prototype |
 | Behaviour of the reference tooling for dependent files (R-14) | not needed | Answered by a throwaway spike 2026-12-21, `ideas/cross-file-imports-notes.md` (feasibility only) |
 | Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Not started: it needs the approved TLS and a `run.md` filled by a person (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
+| Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md` (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
 
 ## 7. References
 - Research notes: specs/snakeoil/research.md
@@ -210,3 +227,5 @@ The items FR-21 and FR-22, the questions OQ-12 to OQ-15 and the candidate goals 
 The item FR-23 and the questions OQ-16 and OQ-17 were merged from `tls-addendum-module-aliases.md` (Status Approved) on 2026-12-22 at maldun's request. The existing items are unchanged.
 
 FR-15 has a new text, approved by maldun on 2026-12-22 (chat, walkthrough of prototype round 04): everything a module defines can be used unless it is private; before, only what was marked public. The agent brought its outcome, AC-3 and the G-IMPORT.HIDING row in line with it. Reasons and pilot results: `ideas/visibility-notes.md`.
+
+The items FR-24 to FR-27 and NFR-13, the candidate goal G-OVERLAY, the risks R-16 and R-17, the questions OQ-18 and OQ-19 and the prototype decision for the overlay were merged from `tls-addendum-overlay.md`, which maldun approved on 2026-12-22. NFR-13 has the number 12 in the addendum, which was already planned for distribution (G-CONCEPT.DIST). FR-23 stays with G-IMPORT.PAIR until G-OVERLAY is agreed. The existing items are unchanged.

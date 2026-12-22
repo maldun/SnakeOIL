@@ -11,7 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/import.concept
 - Subgoals: –
 - Status: Proposed
-- Note (maldun, 2026-12-21): example no. 4 of five, in this order. Living prototype: round 07 (proposed number; needs the approved TLS and a `run.md` filled by a person). The concept is an artifact for discussion, not a target of its own (G-CONCEPT note); the example only has to be a real, larger model. Use the corrected copy `input/snake_oil_corrected.pyoil` as the base, once it translates.
+- Note (maldun, 2026-12-21): example no. 4 of five, in this order. Living prototype: round 08 (proposed number, 05 went to G-OVERLAY.BUILD; needs the approved TLS and a `run.md` filled by a person). The concept is an artifact for discussion, not a target of its own (G-CONCEPT note); the example only has to be a real, larger model. Use the corrected copy `input/snake_oil_corrected.pyoil` as the base, once it translates.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
