@@ -72,7 +72,7 @@ def read(source: str) -> Model:
     shared = {f.name: f for f in tree.body if isinstance(f, ast.FunctionDef) and not f.decorator_list and returned(f)}
     for node in tree.body:
         if isinstance(node, ast.FunctionDef | ast.ClassDef) and node.decorator_list:
-            new = read_rule(node, shared, classes)
+            new = with_next_state(read_rule(node, shared, classes), model)
             if {x.id.split(":")[0] for x in new} & {x.id.split(":")[0] for x in model.rules}:
                 raise ModelError(node, f"the id {new[0].id.split(':')[0]} is used more than once")
             model.rules += new
@@ -255,6 +255,43 @@ def step_of(node: ast.AST) -> ast.expr | None:
     return None
 
 
+def named_states(node: ast.AST, attribute: str) -> list[ast.expr]:
+    """The states in `use.next_state is Usage.Alarm` or `use.next_state in (Usage.Alarm, Usage.Idle)`."""
+    match node:
+        case ast.Compare(left=ast.Attribute(value=ast.Name(), attr=name), ops=[ast.Is() | ast.Eq()], comparators=[state]) if name == attribute:
+            return [state]
+        case ast.Compare(left=ast.Attribute(value=ast.Name(), attr=name), ops=[ast.In()], comparators=[ast.Tuple(elts=states)]) if name == attribute:
+            return states
+    return []
+
+
+def next_state(test: ast.expr, when: list[ast.expr]) -> ast.expr:
+    """`if use.state is A: assert use.next_state is B`, kept as next_state(A, B, ...) until the steps are known."""
+    here = named_states(when[0], "state") if len(when) == 1 else []
+    after = named_states(test, "next_state")
+    if len(here) != 1 or not after or last(here[0]) in map(last, after):
+        raise ModelError(test, "next_state is used like this: if use.state is Usage.A: assert use.next_state is Usage.B")
+    return ast.copy_location(ast.Call(ast.Name("next_state", ast.Load()), [*here, *after], []), test)
+
+
+def with_next_state(rules: list[Rule], model: Model) -> list[Rule]:
+    """next_state(A, B): A is left sooner or later, and no step leads from A to anywhere but B."""
+    done: list[Rule] = []
+    for r in rules:
+        if r.kind != "next_state":
+            done.append(r)
+            continue
+        here, *after = r.parts
+        state = ast.Name("state", ast.Load())
+        first, *others = [ast.copy_location(ast.Compare(state, [ast.Is()], [x]), here) for x in r.parts]
+        done.append(Rule(r.id, r.text, "leads_to", "", [first, ast.copy_location(ast.BoolOp(ast.Or(), [*others, *others[:1]]), here)]))
+        never = ast.copy_location(ast.Compare(state, [ast.IsNot()], [here]), here)
+        for t in model.transitions:
+            if t.source == last(here) and t.target not in [last(here), *map(last, after)]:
+                done.append(Rule(f"{r.id}:{t.name}", f"'{t.name}' leads to {t.target}", "at", t.name, [never]))
+    return done
+
+
 def demands(body: list[ast.stmt], when: list[ast.expr]) -> list[ast.expr]:
     """`if a: assert b` is always(implies(a, b)); what stands under `else` holds if a does not."""
     found: list[ast.expr] = []
@@ -262,6 +299,8 @@ def demands(body: list[ast.stmt], when: list[ast.expr]) -> list[ast.expr]:
         match s:
             case ast.Assert(test=ast.Tuple()):
                 raise ModelError(s, "an assert with parentheses and a comma is always true: use `and`")
+            case ast.Assert(test=test) if "next_state" in ast.unparse(test):
+                found.append(next_state(test, when))
             case ast.Assert(test=test):
                 steps = [step for x in when if (step := step_of(x))]
                 if len(steps) > 1:
@@ -293,10 +332,10 @@ def read_rule(node: ast.ClassDef | ast.FunctionDef, shared: dict[str, ast.Functi
     for call in calls:
         if isinstance(call, ast.Constant):
             raise ModelError(call, "the rule demands nothing: a condition is needed")
-        if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):  # `return condition`: always
+        if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to", "next_state"):  # `return condition`: always
             call = ast.copy_location(ast.Call(ast.Name("always", ast.Load()), [call], []), call)
         kind, args = last(call.func), call.args
-        if len(args) != (1 if kind == "always" else 2):
+        if kind != "next_state" and len(args) != (1 if kind == "always" else 2):
             raise ModelError(call, f"wrong number of conditions in {kind}(...)")
         whole = name if len(calls) == 1 else f"{name}:{call.lineno}"  # several asserts: one answer for each line
         step = last(args[0]) if kind == "at" else ""
@@ -572,6 +611,8 @@ def prove(model: Model, report: Report) -> None:
                 report.say(f"{r.id} {r.text}", p.ask(when, term(r.parts[0], p.now)))
     for r in model.rules:
         if r.kind == "leads_to":
+            for x in r.parts:  # not proved here, but a wrong name is still an error
+                term(x, p.now)
             print(f"  SKIPPED  {r.id} {r.text}  (z3 sees one step at a time: tla.py)")
 
     print("The machine as a whole")
