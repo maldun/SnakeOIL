@@ -14,6 +14,6 @@ Decided in direction by maldun on 2026-12-22 (chat, during the try-out of G-IMPO
 - High-level spec DR-6 (a preparser is an escape hatch, unused) would change.
 
 ## Open questions
-1. Does FR-23 belong to the core or to the overlay?
+1. RESOLVED 2026-12-22 by maldun: names through a module (FR-23) belong to the overlay. Open: FR-23 is in the scope of G-IMPORT.PAIR; it moves when the overlay has a goal.
 2. What may a model do with a Python module: call its functions, or describe what it offers?
 3. Does the overlay only rewrite text, or does it run Python code? DR-5 says a model is never executed.
