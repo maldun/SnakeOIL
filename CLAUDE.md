@@ -43,4 +43,7 @@ that maldun runs from the repository root. Approved, Verified and Validated are 
 - Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
 - Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
 - No `git stash` or `git checkout` in the working tree.
+- Worktrees go under `.claude/worktrees/<name>` (ignored by git), never beside the project folder
+  (maldun, 2026-12-22). Start the session inside the worktree: from the project root the deny rule for
+  `.claude/**` also covers the files of a worktree.
 - Use `.pyoil` for model files (not `.pyio`).
