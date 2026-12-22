@@ -16,6 +16,10 @@ Decided by maldun (2026-12-22, chat):
 - Modules written in SnakeOIL are described (they are models, as in FR-14); modules written in Python need promises.
 - The overlay's output is a file the core can process. Its name is maldun's suggestion: `engine.pyoil` gives `engine.pure.pyoil`, so there is no additional file type.
 - Names through a module (FR-23) belong to the overlay.
+- The six rules of section 3 are right.
+- Only functions used in the behavior of the modelled system need a promise; functions that only help to build the model need none.
+- A model that is already plain keeps its name and goes straight to the core.
+- The goal is split into four subgoals: BUILD, RULES, PLAIN, PROMISE.
 
 ## 2. Top-level requirements
 - FR-24: The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model.
@@ -29,7 +33,7 @@ Decided by maldun (2026-12-22, chat):
 - NFR-12 (Safety, reproducibility): Python code of a model runs only by the rules of section 3.
   - Outcome: Given a model whose code tries to read a file outside the project, to delete a file, to reach the network, or to use the time of day or chance, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.
 
-## 3. Proposed rules for running Python (to be decided by maldun)
+## 3. Rules for running Python (decided by maldun, 2026-12-22)
 | # | Rule | Reason |
 |---|---|---|
 | 1 | Code runs only when the user asks for the overlay; translating a plain model never runs anything | A model from someone else can be translated without risk (DR-5 stays true for the core) |
@@ -54,9 +58,8 @@ Rules 2 and 3 cannot be enforced by Python itself: code that runs in Python can 
 ## 5. Open questions
 | Question | Impact | Default until decided |
 |---|---|---|
-| Are the six rules right? | High | As proposed |
-| Does FR-26 mean the behavior of the modelled system, while functions that only help to build the model (reading the data file) need no promise? | High | Yes: they leave no trace in the plain model except their result |
-| Must a hand-written strict `engine.pyoil` be renamed to `engine.pure.pyoil`? | Medium | No: the core accepts every plain model, whatever its name |
+| Does FR-26 mean the behavior of the modelled system, while functions that only help to build the model (reading the data file) need no promise? | High | RESOLVED 2026-12-22 by maldun: yes, they leave no trace in the plain model except their result |
+| Must a hand-written strict `engine.pyoil` be renamed to `engine.pure.pyoil`? | Medium | RESOLVED 2026-12-22 by maldun: no, the core accepts every plain model, whatever its name |
 | If `engine.pyoil` and `engine.pure.pyoil` both exist, which one does an import of `engine` mean? | Medium | For the core the plain one; it is reported if it is outdated |
 | Are plain models kept under version control? | Low | Yes, they are what is reviewed and translated |
 

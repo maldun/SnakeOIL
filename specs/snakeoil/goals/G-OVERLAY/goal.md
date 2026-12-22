@@ -9,9 +9,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/overlay
-- Subgoals: –
+- Subgoals: G-OVERLAY.BUILD, G-OVERLAY.RULES, G-OVERLAY.PLAIN, G-OVERLAY.PROMISE
 - Status: Proposed
-- Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-12 are drafts in `tls-addendum-overlay.md`; the scope table names them when they are in the top-level spec. Subgoals are proposed in the split check.
+- Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-12 are drafts in `tls-addendum-overlay.md`; the scope table names them when they are in the top-level spec.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -31,7 +31,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
-| Four subgoals in this order: BUILD (sensors from a data file, OC-2), RULES (OC-3), PLAIN (strict core and names through a module, OC-1 and OC-5), PROMISE (OC-4) | | BUILD first because it holds the main risk: getting finished rules out of running code. PROMISE last because it needs G-BEHAVIOR.UNSAFE. Until RULES is done, only our own models are processed | |
+| Four subgoals in this order: BUILD (sensors from a data file, OC-2), RULES (OC-3), PLAIN (strict core and names through a module, OC-1 and OC-5), PROMISE (OC-4) | split (maldun) | BUILD first because it holds the main risk: getting finished rules out of running code. PROMISE last because it needs G-BEHAVIOR.UNSAFE. Until RULES is done, only our own models are processed | 2026-12-22 |
 
 ## Scope
 | Item | In/Out | Reason |
