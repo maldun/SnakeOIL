@@ -76,10 +76,10 @@ No high-level spec, requirement or architecture drafts were written in this run;
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Model set, module names, joint check | `src/snakeoil/` | | |
-| Messages for wrong imports | `model_set.py` | | |
-| Example pair and wrong cases | `examples/import_pair/`, `rounds/04/try/` | | |
-| Choices ASM-1 to ASM-7 | above | | |
+| Model set, module names, joint check | `src/snakeoil/` | adapt | Works; module names move to the overlay, and two classes of the same name in different files can be mixed up |
+| Messages for wrong imports | `model_set.py` | adopt | Read one by one by maldun, clear after two improvements |
+| Example pair and wrong cases | `examples/import_pair/`, `rounds/04/try/` | adopt | Can become the accepted cases |
+| Choices ASM-1 to ASM-7 | above | adapt | ASM-1 and ASM-3 agreed; ASM-6 (`import os`) depends on the overlay; the rest is reviewed in Plan |
 
 **Decided by:**
 **Date:**
