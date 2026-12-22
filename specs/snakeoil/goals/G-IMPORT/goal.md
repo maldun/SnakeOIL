@@ -11,7 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/import
 - Subgoals: G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE
 - Status: Proposed
-- Order (maldun, 2026-12-22): waits until G-BEHAVIOR is done.
+- Order (maldun, 2026-12-22, later the same day): runs in parallel with G-BEHAVIOR, starting with G-IMPORT.PAIR; this replaces "waits until G-BEHAVIOR is done". Only G-IMPORT.PROMISE still waits (it needs G-BEHAVIOR.UNSAFE).
 - Note (maldun, 2026-12-21): split into subgoals, one per example, in this order; the living prototype is built up from them round by round. Facts: `ideas/cross-file-imports-notes.md`. The draft items (FR-14 to FR-19, NFR-8, NFR-9, STAB-1) are in `tls-addendum-model-imports.md` and move into `top-level-spec.md` when approved.
 
 ## Outcome criteria
@@ -51,7 +51,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | STAB-1 | in | Addendum `tls-addendum-model-imports.md` |
 | FR-21 | out | Draft in `tls-addendum-promises.md`; marked code itself: G-BEHAVIOR |
 | FR-22 | in | Draft in `tls-addendum-promises.md` (G-IMPORT.PROMISE) |
-| FR-23 | in | Addendum `tls-addendum-module-aliases.md`; subgoal open, proposed G-IMPORT.PAIR |
+| FR-23 | in | Addendum `tls-addendum-module-aliases.md`; built by G-IMPORT.PAIR (maldun, 2026-12-22) |
 | NFR-10 | out | Goal G-CONCEPT.SPLIT |
 | NFR-11 | out | Goal G-CONCEPT.PROOF |
 | FR-1 | out | Not touched by this goal; unchanged |

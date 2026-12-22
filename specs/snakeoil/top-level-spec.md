@@ -35,7 +35,7 @@ All items of section 3, also those for later iterations. The current iteration i
 | G-IMPORT.PROMISE (last) | A model uses a definition of another module by its promise and sees whether that promise was checked | FR-22, FR-14 | Needs marked code with a promise (FR-21) and the import itself |
 | G-SNAKELIB (later, own goal) | A programmer finds a module by function and maturity and imports it | FR-20 | Needs the import to be stable first; separate product part (database, trust rating) |
 | G-CONCEPT: the core in its own language (subgoals TL, SPLIT, PROOF) | The top-level spec and architecture of the core are mirrored in `snake_oil_core.pyoil`; the core can be split into modules; a fresh game (Tetris) built both ways shows whether SnakeOIL needs less development time | NFR-10, NFR-11 (and the items mirrored) | Measurable targets chosen by maldun; goal records in `goals/G-CONCEPT*/` |
-| G-BEHAVIOR: a model says what happens (subgoals EFFECT, EVENT, LIST, UNSAFE, RUNS, SELF, MINISIM) | Events, time and changes of the data are stated so that nothing is left to guess unless marked as open; developed on a pomodoro app, tried on an app and a simulation written by maldun | FR-1 to FR-5, FR-9, FR-13, FR-21 | Goes first (maldun, 2026-12-22); G-SNAKE and G-IMPORT.PROMISE need it; goal records in `goals/G-BEHAVIOR*/` |
+| G-BEHAVIOR: a model says what happens (subgoals EFFECT, EVENT, LIST, UNSAFE, RUNS, SELF, MINISIM) | Events, time and changes of the data are stated so that nothing is left to guess unless marked as open; developed on a pomodoro app, tried on an app and a simulation written by maldun | FR-1 to FR-5, FR-9, FR-13, FR-21 | Goes first, in parallel with G-IMPORT (maldun, 2026-12-22); G-SNAKE and G-IMPORT.PROMISE need it; goal records in `goals/G-BEHAVIOR*/` |
 G-MVP is split by the owner into the two subgoals above (shared requirements FR-1, FR-2, FR-4 are frozen at G-MVP and agreed by both subgoals in Plan). Owner's decision 2026-11-16: the first prototype only needs to compile one OMG example; the full expression and function language follows in later goals.
 
 ## 3. Top-level requirements
@@ -179,7 +179,7 @@ Greenfield. See `research.md`.
 | OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
 | OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
 | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
-| OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | Proposed: G-IMPORT.PAIR; this changes the default of OQ-7 (only named imports in PAIR) |
+| OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-22 by maldun: G-IMPORT.PAIR; so PAIR covers named imports and names through a module (changes the default of OQ-7) |
 | OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
 
 ### Prototype decisions
