@@ -11,10 +11,10 @@ import snakeoil as so
 class Solver(so.Part):
     """Looks for the number whose square is `a`."""
 
-    a: float = 2.0
-    tol: float = 1e-9
-    x: float = 2.0
-    steps: int = 0
+    a: so.attribute[float] = 2.0
+    tol: so.attribute[float] = 1e-9
+    x: so.attribute[float] = 2.0
+    steps: so.attribute[int] = 0
 
 
 def next_guess(a: float, x: float) -> float:

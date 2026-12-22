@@ -52,6 +52,44 @@ steps with the tolerance missed, because neighbouring floats lie too far apart. 
 steps. So the tolerance has to fit the size of the numbers (relative, not absolute), and no proof with exact numbers
 shows this.
 
+### Direction (maldun, in chat, 2026-12-22)
+- SnakeOIL is a proof of concept. Proving **well-known convergence results** is therefore worth doing: it demonstrates
+  the method and what the language can express. A citation of the textbook is not a substitute for that.
+- Possible future work: as with the proven models, an extension of Mathlib for the use cases of SnakeOIL would be an
+  interesting side effect. No goal yet.
+- Lean 4 is not fixed. It has the largest library; another tool may suit the purpose better.
+- `newton-sketch.pyoil` stays as an example to explore later and to find gaps of the language.
+
+## Gaps found with `newton-sketch.pyoil` (translator of 2026-12-22, each layer tried alone)
+| # | Layer | Today | Possible home |
+|---|---|---|---|
+| 1 | Part with its values | Translates | – |
+| 2 | Formula `next_guess` | **Dropped without a message**; the result is the same as without it. Approved behavior (REQ-SRD-027: it may be a helper), decided before formulas were a topic | open, no goal; direction below |
+| 3 | Procedure `solve` | Error: `snakeoil` has no name `effect` | G-BEHAVIOR.EFFECT; the loop has no goal |
+| 4 | Promise `good_enough` | Error, but with the wrong reason: "example runs are not supported yet" | G-BEHAVIOR.DEMAND (REQ-SRD-127 is on its list of amendments) |
+| 5 | Link from promise to method | No form says which procedure a promise is about | open |
+
+### Direction for helpers (maldun, in chat, 2026-12-22)
+The silence was accepted to get the MVP going; the gap has to be closed. Helpers stay allowed, because not every
+project needs full verification. They are to be treated as planned for imports: marked as unsafe with a decorator,
+with a promise expected, or explicitly marked as a function that is going to be formally verified.
+
+Open (points of the agent, not decided):
+- What an unmarked function gives: a warning or an error. Today's silence is checked by the protected TC-SRD-028, so
+  either one needs an amendment of REQ-SRD-027.
+- Whether unsafe without a promise is allowed for a helper. For `@effect(unsafe=True)` a missing promise is an error.
+- The mark can only say "is to be verified". Whether it is proved has to come from the checking tool, never from the
+  author's mark.
+- Names of the decorators, and the goal (near G-BEHAVIOR.UNSAFE, which owns the form of a promise).
+
+### Tools for the proof (from general knowledge, not looked up or tried, except Lean and z3 above)
+| Tool | Strength for this purpose | Weakness |
+|---|---|---|
+| Lean 4 | Largest library (Mathlib) | Less material on rounded numbers |
+| Rocq (Coq) | Rounded numbers: Flocq, Gappa, Interval | Its libraries are more scattered |
+| Isabelle/HOL | Strong automatic search; its archive has work on differential equations and one-step methods | Own world, far from Python |
+| Why3, Dafny | Close to programs with loops; hand the work to solvers such as z3 | Little ready-made analysis |
+
 ## Open questions
 | Question | Note |
 |---|---|
