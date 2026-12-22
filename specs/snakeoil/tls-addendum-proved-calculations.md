@@ -6,7 +6,7 @@ Sign with: M-x requirement-sign
 **Owner:** maldun   **Date:** 2026-12-23
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new item FR-28. The rules come from maldun's answers in chat on 2026-12-22, the wording is the agent's. After the signature it is merged into `top-level-spec.md`. Merged on 2026-12-23.
 
-Approved by:
+Approved by: owner
 
 ## 1. New text
 - FR-28: The system shall let people state what a calculation guarantees, and shall show for each such claim whether it was proved by a proof that a machine has checked.
