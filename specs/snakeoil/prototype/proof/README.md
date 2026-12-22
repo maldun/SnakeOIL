@@ -38,11 +38,11 @@ The one difference is no contradiction. z3 looks at one step from any situation 
 ## Draft forms of rules (gap 11)
 A requirement is a function, or a class with `def constraint(self, u: Usage)` that may have values of its own and stricter versions (both decided by maldun, gaps 14 and 15); `lambda` and `@staticmethod` work too. A function without decorator that only returns something can be shared by rules.
 
-A rule says what it demands with `if` and `assert` and ends with `return True`, or with one `return so.always(...)`, where `b if a else True` is possible (gap 18). `return True` has to be written; nothing supplies it. Short names, `from snakeoil import always as T` (gap 17), are read too. A rule with several asserts is reported by line: `REQ-AC-001:60`.
+A rule says what it demands with `if` and `assert` and ends with `return True`, or with one `return condition`, where `b if a else True` is possible (gap 18). Both mean "always"; `so.always(...)` may be written but is not needed. `return True` has to be written; nothing supplies it. Short names, `from snakeoil import always as T` (gap 17), are read too. A rule with several asserts is reported by line: `REQ-AC-001:60`.
 
-The words in a rule are drafts: `u.state`, `u.elapsed`, `so.last(Usage.start).time`, `so.at(Usage.sound, ...)`, `so.leads_to(..., ...)`, and `subject = Usage` (a machine; today only a part). In an `assert` that names a parameter the prototype sees a condition on the caller (else the step does not happen); in any other it sees something to be proved. maldun decided that rules stand in the model and the two forms of a requirement, not these words.
+The words in a rule are drafts: `u.state`, `u.elapsed`, `u.last_step(Usage.start).time`, `so.at(Usage.sound, ...)`, `so.leads_to(..., ...)`, and `subject = Usage` (a machine; today only a part). In an `assert` that names a parameter the prototype sees a condition on the caller (else the step does not happen); in any other it sees something to be proved. maldun decided that rules stand in the model and the two forms of a requirement, not these words.
 
-`so.at(step, ...)` looks at the moment just **before** the step: in `so.at(Usage.start, ...)`, `so.last(Usage.start).time` is the time of the start before.
+`if use.current_step is Usage.sound: assert ...` says the same as `return so.at(Usage.sound, ...)` (gap 19, decided by maldun; `==` is read too). `so.at(step, ...)` looks at the moment just **before** the step: in `so.at(Usage.start, ...)`, `u.last_step(Usage.start).time` is the time of the start before.
 
 ## What the result rests on
 1. The seven rules were read by the agent from the texts of the model. maldun has not confirmed them.

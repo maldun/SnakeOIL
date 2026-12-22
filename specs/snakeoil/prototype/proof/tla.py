@@ -48,7 +48,7 @@ def term(node: ast.expr, env: Env) -> str:
             return f"({term(a, env)} => {term(b, env)})"
         case ast.Call(func=f, args=[a]) if last(f) == "seconds":
             return term(a, env)
-        case ast.Attribute(value=ast.Call(func=f, args=[step]), attr=n) if last(f) == "last":
+        case ast.Attribute(value=ast.Call(func=f, args=[step]), attr=n) if last(f) == "last_step":
             return f"last_{last(step)}_{n}"
         case ast.Name(id=n) if n in env:
             return env[n]

@@ -237,10 +237,22 @@ def body_of(rule: ast.FunctionDef | ast.Lambda, size: int) -> list[ast.expr]:
     ended = isinstance(end, ast.Return) and isinstance(end.value, ast.Constant) and end.value.value is True
     found = [Fill(values).visit(x) for x in demands(body[:-1] if ended else body, [])]
     if not found:
-        raise ModelError(rule, "the rule demands nothing: `assert ...` or `return so.always(...)` is needed")
+        raise ModelError(rule, "the rule demands nothing: `assert ...` or `return condition` is needed")
     if not ended:  # nobody adds it: the decorator only marks the function
         raise ModelError(end, "`return True` is missing at the end of the rule, outside the `if`")
     return found
+
+
+def step_of(node: ast.AST) -> ast.expr | None:
+    """The step in `use.current_step is Usage.sound` (also `==`) or in `so.at(Usage.sound)`: it is about to happen."""
+    match node:
+        case ast.Compare(left=ast.Attribute(value=ast.Name(id=machine), attr="current_step"), ops=[ast.Is() | ast.Eq()], comparators=[step]):
+            if isinstance(step, ast.Attribute) and ast.unparse(step.value) == machine:
+                raise ModelError(step, f"in Python this is never true: write the class, Usage.{step.attr}, not {ast.unparse(step)}")
+            return step
+        case ast.Call(func=f, args=[step]) if last(f) == "at":
+            return step
+    return None
 
 
 def demands(body: list[ast.stmt], when: list[ast.expr]) -> list[ast.expr]:
@@ -251,10 +263,15 @@ def demands(body: list[ast.stmt], when: list[ast.expr]) -> list[ast.expr]:
             case ast.Assert(test=ast.Tuple()):
                 raise ModelError(s, "an assert with parentheses and a comma is always true: use `and`")
             case ast.Assert(test=test):
+                steps = [step for x in when if (step := step_of(x))]
+                if len(steps) > 1:
+                    raise ModelError(s, "only one step happens at a time: one `if use.current_step is ...` is enough")
                 whole = test
-                for one in reversed(when):
+                for one in reversed([x for x in when if not step_of(x)]):
                     whole = ast.Call(ast.Name("implies", ast.Load()), [one, whole], [])
-                call = ast.copy_location(ast.Call(ast.Name("always", ast.Load()), [whole], []), s)
+                if any(step_of(x) for x in ast.walk(whole)):
+                    raise ModelError(s, "the step stands alone behind an `if`, without `else`: if use.current_step is Usage.sound: assert ...")
+                call = ast.copy_location(ast.Call(ast.Name("at" if steps else "always", ast.Load()), [*steps, whole], []), s)
                 found.append(copy.deepcopy(ast.fix_missing_locations(call)))
             case ast.If(test=test, body=yes, orelse=no):
                 found += demands(yes, [*when, test])
@@ -274,8 +291,10 @@ def read_rule(node: ast.ClassDef | ast.FunctionDef, shared: dict[str, ast.Functi
     calls = [Inline(shared).visit(copy.deepcopy(x)) for x in condition(node, classes)]
     rules = []
     for call in calls:
-        if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):
-            raise ModelError(call, "always(...), at(...) or leads_to(...) is needed")
+        if isinstance(call, ast.Constant):
+            raise ModelError(call, "the rule demands nothing: a condition is needed")
+        if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):  # `return condition`: always
+            call = ast.copy_location(ast.Call(ast.Name("always", ast.Load()), [call], []), call)
         kind, args = last(call.func), call.args
         if len(args) != (1 if kind == "always" else 2):
             raise ModelError(call, f"wrong number of conditions in {kind}(...)")
@@ -362,6 +381,10 @@ def term(node: ast.expr, env: Env) -> str:
         case ast.Name(id=n) if n in env:
             return env[n]
         case ast.Attribute(value=ast.Call(func=f, args=[step]), attr=n) if last(f) == "last":
+            raise ModelError(node, f"`last` is now called `last_step` and belongs to the machine: use.last_step({ast.unparse(step)}).{n}")
+        case ast.Attribute(value=ast.Call(func=ast.Name() | ast.Attribute(value=ast.Name(id="so" | "snakeoil")) as f, args=[step]), attr=n) if last(f) == "last_step":
+            raise ModelError(node, f"`last_step` belongs to the machine: use.last_step({ast.unparse(step)}).{n}")
+        case ast.Attribute(value=ast.Call(func=ast.Attribute(attr="last_step"), args=[step]), attr=n):
             whole = f"last.{last(step)}.{n}"
             return env[whole] if whole in env else unknown(node)
         case ast.Attribute(value=ast.Name(id=owner)) if f"{owner}." in env.get("enums", "") and ast.unparse(node) not in env:
@@ -489,14 +512,14 @@ HELPER = "helper: "
 def helpers(model: Model) -> dict[str, ast.expr]:
     """Simple facts for every state, tried like rules. Those that fail are left out and never shown."""
     enums = [f"{n} == {k}.{v}" for n, (k, _) in model.attributes.items() if k in model.enums for v in model.enums[k]]
-    given = [f"last({t.name}).{p}" for t in model.transitions for p in t.params]
+    given = [f"use.last_step({t.name}).{p}" for t in model.transitions for p in t.params]
     times = [f"{n} == {g}" for n, (k, _) in model.attributes.items() if k == "seconds" for g in given]
     needs = []
     for t in model.transitions:
         for x in t.needs:
             whole = ast.unparse(x)
             for p in t.params:
-                whole = re.sub(rf"\b{p}\b", f"last({t.name}).{p}", whole)
+                whole = re.sub(rf"\b{p}\b", f"use.last_step({t.name}).{p}", whole)
             needs.append(whole)
     facts = [f"implies(state == {s}, {f})" for s in model.states for f in [*enums, *times, *needs]]
     facts += [f"implies(state == {t.source}, elapsed <= {ast.unparse(t.limit)})" for t in model.transitions if t.limit]
