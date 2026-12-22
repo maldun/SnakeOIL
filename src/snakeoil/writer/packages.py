@@ -27,7 +27,7 @@ def name_of(name: str) -> str:
 
 def import_line(declaration: ImportDecl) -> str:
     keyword = "public" if declaration.public else "private"
-    return f"{INDENT}{keyword} import {declaration.package}::{declaration.name};"
+    return f"{INDENT}{keyword} import {declaration.package}::{quote(declaration.name)};"
 
 
 def visibility_prefix(visibility: str | None) -> str:

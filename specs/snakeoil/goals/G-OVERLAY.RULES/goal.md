@@ -89,7 +89,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | open | |
+| Explore | in progress | `prototype/rounds/06/run.md`, authorized by maldun 2026-12-22 |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |

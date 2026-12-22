@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MPL-2.0
+"""An engine."""
+
+from fuel import Fuel
+from snakeoil import Part
+
+
+class Engine(Part):
+    """Turns fuel into motion."""

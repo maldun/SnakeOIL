@@ -22,10 +22,10 @@ Sign with: M-x requirement-sign
 Stop at the budget, when an outcome looks unreachable, or when something not allowed above is needed. Write the report either way.
 
 ## TLS fingerprint (the protected part)
-| Fingerprint | Reason | Decided by | Date |
-|---|---|---|---|
-| c64652edba27 | run authorized (see Authorized by above) | – | 2026-12-22 |
-| 342c5e506a4f | FR-15 has a new text (public unless private), approved by maldun in chat | [ ] | |
+| Fingerprint  | Reason                                                                   | Decided by |       Date |
+|--------------|--------------------------------------------------------------------------|------------|------------|
+| c64652edba27 | run authorized (see Authorized by above)                                 | –          | 2026-12-22 |
+| 342c5e506a4f | FR-15 has a new text (public unless private), approved by maldun in chat | [x] Mal'Dun Finsterschreck | 2026-12-22 |
 
 ## Validation plan
 maldun tries the prototype with `validation.md` (one row per top-level item in scope). Findings go to the next run or to Plan.

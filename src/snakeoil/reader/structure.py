@@ -18,6 +18,7 @@ from snakeoil.model import (
     ActionUsage,
     AttributeDef,
     AttributeType,
+    ImportDecl,
     Interface,
     Member,
     NestedPart,
@@ -39,6 +40,8 @@ from snakeoil.reader.actions import (
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
+from snakeoil.support.imports import FileImports, ParsedFile
+from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
 from snakeoil.support.source import (
@@ -111,9 +114,14 @@ class _Reader:
     """Reads one model file; problems go to the diagnostics."""
 
     def __init__(
-        self, file: str, diagnostics: Diagnostics, machines: MachineFactory
+        self,
+        file: str,
+        diagnostics: Diagnostics,
+        machines: MachineFactory,
+        imports: FileImports,
     ) -> None:
         self.file = file
+        self.imports = imports
         self.machines = machines
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
@@ -165,19 +173,26 @@ class _Reader:
         self.late_strings(tree.body)
         self.type_parameters(tree)
         self.packages.read_imports(tree, model)
+        self.read_file_imports(model)
         self.packages.scan_aliases(tree)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
-        part_names = _part_names([c for c in classes if not _is_context(c)])
+        part_names = _part_names(
+            [c for c in classes if not _is_context(c)], self.imports.of(PartDef)
+        )
         self.actions.part_names = part_names
         self.part_names = part_names
         machine_names = {c.name for c in classes if has_machine_base(c)}
-        self.run_subjects = _part_names(classes) | machine_names
+        self.run_subjects = (
+            _part_names(classes, self.imports.of(PartDef)) | machine_names
+        )
         self.derivations = DerivationReader(
             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
         )
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
-        self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
+        self.port_defs = {
+            c.name for c in classes if _only_base(c, "PortDef")
+        } | self.imports.of(PortDefinition)
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         ) | set(self.packages.imported)
@@ -211,6 +226,18 @@ class _Reader:
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def read_file_imports(self, model: StructureModel) -> None:
+        """Names of other model files are imports like those of the library (FR-14)."""
+        for imported in self.imports.names:
+            declaration = ImportDecl(
+                quote(imported.module), imported.name, imported.line
+            )
+            model.imports.append(declaration)
+            self.packages.imported[imported.name] = declaration
+            if isinstance(imported.definition, PortDefinition):
+                features = {f.name for f in imported.definition.features}
+                self.actions.port_features[imported.name] = features
 
     def read_top_level(self, tree: ast.Module, model: StructureModel) -> None:
         """Check every statement of the module; collect the action usages."""
@@ -269,7 +296,9 @@ class _Reader:
 
     def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
         """Read the state machines after the parts: their guards read the subject's features."""
-        reader = self.machines(self, {p.name: p for p in model.parts})
+        reader = self.machines(
+            self, self.imports.parts | {p.name: p for p in model.parts}
+        )
         for node in nodes:
             machine = reader.machine(node)
             if machine is not None:
@@ -880,7 +909,7 @@ class _Reader:
 
     def resolve_marks(self, model: StructureModel) -> None:
         """Check subsets and redefines against the members of the model (REQ-SRD-068, 070)."""
-        parts = {p.name: p for p in model.parts}
+        parts = self.imports.parts | {p.name: p for p in model.parts}
         for pending in self.pending:
             mark = pending.mark
             if mark.kind == "subsets":
@@ -1161,12 +1190,12 @@ def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[s
     return [name for annotation in types for name in _names_in(annotation)]
 
 
-def _part_names(classes: list[ast.ClassDef]) -> set[str]:
-    """Classes derived from Part, or only from such classes, at any depth."""
+def _part_names(classes: list[ast.ClassDef], imported: set[str]) -> set[str]:
+    """Imported parts, and classes derived from Part or only from parts, at any depth."""
     bases = {
         c.name: _base_names(c) for c in classes if len(_base_names(c)) == len(c.bases)
     }
-    names: set[str] = set()
+    names = set(imported)
     changed = True
     while changed:
         changed = False
@@ -1242,13 +1271,23 @@ def _is_docstring(statement: ast.stmt) -> bool:
 
 
 def read_source(
-    source: str, file: str, diagnostics: Diagnostics, *, machines: MachineFactory
+    source: str,
+    file: str,
+    diagnostics: Diagnostics,
+    *,
+    machines: MachineFactory,
+    parsed: ParsedFile | None = None,
 ) -> StructureModel:
     """Read model source text into a structure model.
+
+    `parsed` is the file with its imports of other model files resolved, if it is known.
 
     A source that is not valid Python gives an error at the first syntax error
     and an empty model; other problems are reported while the rest is still read.
     """
+    if parsed is not None:
+        reader = _Reader(file, diagnostics, machines, parsed.imports)
+        return reader.read(parsed.tree)
     try:
         tree = ast.parse(source, filename=file)
     except SyntaxError as error:
@@ -1257,7 +1296,7 @@ def read_source(
         )
         diagnostics.report(problem)
         return StructureModel(module=module_name(file))
-    return _Reader(file, diagnostics, machines).read(tree)
+    return _Reader(file, diagnostics, machines, FileImports()).read(tree)
 
 
 def read_model(

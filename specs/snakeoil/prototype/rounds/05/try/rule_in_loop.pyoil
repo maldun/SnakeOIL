@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Sensors from a data file: a part and a requirement for each."""
+
+import json
+from pathlib import Path
+
+from snakeoil import Part, attribute, requirement
+
+DATA = Path(__file__).with_name("sensors.json")
+
+
+for row in json.loads(DATA.read_text(encoding="utf-8")):
+    sensor = type(row["name"], (Part,), {"__annotations__": {"value": attribute[float]}})
+    check = type(
+        f"{row['name']}WithinLimit",
+        (),
+        {
+            "subject": sensor,
+            "constraint": staticmethod(lambda s: s.value <= row["limit"]),
+        },
+    )
+    globals()[row["name"]] = sensor
+    globals()[check.__name__] = requirement(id=f"R-{row['name']}")(check)

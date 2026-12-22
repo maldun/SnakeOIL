@@ -186,3 +186,13 @@ LIBRARY_PACKAGES: Final = MappingProxyType(
         "scalar_values": "ScalarValues",
     }
 )
+
+# a plain model made by the overlay is `<module>.pure.pyoil`
+PURE: Final = ".pure"
+
+# the head of a plain model made by the overlay, and its fingerprints (rules 5 and 6)
+HEADER_START: Final = "# Made by the SnakeOIL overlay from "
+INPUT_LINE: Final = "# overlay-input: "  # then fingerprint and name of one file read
+BODY_LINE: Final = "# overlay-body: "  # then the fingerprint of what follows
+LISTING: Final = "."  # the name under which the folder's own list of files is noted
+DIGEST_LENGTH: Final = 32

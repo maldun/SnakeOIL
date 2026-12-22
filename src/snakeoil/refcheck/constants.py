@@ -3,7 +3,7 @@
 
 from typing import Final
 
-USAGE: Final = "usage: python -m snakeoil.refcheck check FILE... | corpus LIST | fetch"
+USAGE: Final = "usage: python -m snakeoil.refcheck check [--together] FILE... | corpus LIST | fetch"
 
 RELEASE_URL: Final = "https://github.com/Systems-Modeling/SysML-v2-Release/archive/refs/tags/{tag}.tar.gz"
 

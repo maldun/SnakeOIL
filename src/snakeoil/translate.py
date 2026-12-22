@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: MPL-2.0
 """The translate command: model file in, SysML v2 text out (REQ-TRN-001 to 003).
 
+A model that imports other files of its folder gives one result per file (FR-14): the
+results of the imported files go next to the output file, as `<module>.sysml`. Without
+`-o` only the result of the named file is printed.
+
     python -m snakeoil translate MODEL.pyoil [-o OUT.sysml]
 
 Exit code 0: no error. 1: the model has an error, nothing is written.
@@ -15,7 +19,18 @@ from typing import TextIO
 
 from snakeoil.constants import USAGE
 from snakeoil.diagnostics import Diagnostics
+from snakeoil.model import RequirementModel, StructureModel
+from snakeoil.model_set import (
+    ImportProblem,
+    ImportStopped,
+    ModelFile,
+    ModelSet,
+    UnreadableFile,
+)
 from snakeoil.reader import read_requirements, read_source
+from snakeoil.support.imports import ParsedFile
+from snakeoil.support.source import module_name
+from snakeoil.support.stamp import notes
 from snakeoil.writer import write_structure
 
 OK, MODEL_ERROR, FAILED = 0, 1, 2
@@ -69,23 +84,58 @@ def _put_back(output: Path, old: bytes) -> bool:
     return True
 
 
-def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str | None:
-    """The SysML text of the model, or None after a message when it cannot be read."""
+def read_file(
+    source: str, file: str, parsed: ParsedFile | None, diagnostics: Diagnostics
+) -> tuple[StructureModel, RequirementModel]:
+    """Read one file of the set: its structure, then its requirements."""
+    model = read_source(source, file, diagnostics, parsed=parsed)
+    return model, read_requirements(source, file, model, diagnostics, parsed=parsed)
+
+
+def load(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> list[ModelFile]:
+    """The file after the files it imports; empty after an error in the diagnostics."""
+    files = ModelSet(path.parent, read_file, diagnostics)
     try:
-        source = path.read_text(encoding="utf-8-sig")
-        model = read_source(source, str(path), diagnostics)
-        requirements = read_requirements(source, str(path), model, diagnostics)
-        if diagnostics.has_errors:
-            return ""
-        return write_structure(model, diagnostics, requirements, str(path))
-    except UnicodeDecodeError as error:
-        reason = f"the file is not valid UTF-8 ({error.reason})"
+        files.load(path)
+    except ImportProblem as stop:
+        diagnostics.report(stop.problem)
+    except ImportStopped as stop:
+        print(f"stopped at an error in an imported file{stop.chain}", file=stderr)
+    say_notes([f.path for f in files.files.values()] or [path], stderr)
+    return [] if diagnostics.has_errors else list(files.files.values())
+
+
+def say_notes(paths: list[Path], stderr: TextIO) -> None:
+    """Warn about a plain model that is outdated or was edited (rules 5 and 6)."""
+    for path in paths:
+        for note in notes(path):
+            print(f"{path}: warning: {note}", file=stderr)
+
+
+def read_and_write_set(
+    path: Path, diagnostics: Diagnostics, stderr: TextIO
+) -> list[tuple[ModelFile, str]] | None:
+    """The SysML text of each file, the named one last; None after a message when a
+    file cannot be read."""
+    try:
+        return [
+            (f, write_structure(f.model, diagnostics, f.requirements, str(f.path)))
+            for f in load(path, diagnostics, stderr)
+        ]
+    except UnreadableFile as error:
+        print(f"cannot read {error.path}: {error.reason}{error.chain}", file=stderr)
     except (RecursionError, MemoryError):
         reason = "the model is too large or too deeply nested"
-    except OSError as error:
-        reason = str(error)
-    print(f"cannot read {path}: {reason}", file=stderr)
+        print(f"cannot read {path}: {reason}", file=stderr)
     return None
+
+
+def read_and_write(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> str | None:
+    """The SysML text of the named file alone, "" after an error in the model."""
+    results = read_and_write_set(path, diagnostics, stderr)
+    if results is None:
+        return None
+    return results[-1][1] if results else ""
 
 
 def usable(path: Path, output: Path | None, stderr: TextIO) -> bool:
@@ -114,6 +164,47 @@ def emit(text: str, output: Path | None, stdout: TextIO, stderr: TextIO) -> bool
     return True
 
 
+def targets(
+    results: list[tuple[ModelFile, str]], output: Path | None, stderr: TextIO
+) -> list[tuple[Path | None, str]] | None:
+    """Where each result goes, the named file last; None after a message."""
+    *imported, (_, text) = results
+    if output is None:
+        if imported:
+            names = ", ".join(str(f.path) for f, _ in imported)
+            message = f"only the result of the named file is shown; use -o to write those of {names} too"
+            print(message, file=stderr)
+        return [(None, text)]
+    places: list[tuple[Path | None, str]] = [
+        (output.parent / f"{module_name(str(f.path))}.sysml", t) for f, t in imported
+    ]
+    if output in [place for place, _ in places]:
+        message = f"the output {output} is also the result of an imported file"
+        print(message, file=stderr)
+        return None
+    if not all(usable(f.path, output, stderr) for f, _ in imported):
+        return None
+    return [*places, (output, text)]
+
+
+def emit_all(
+    results: list[tuple[ModelFile, str]],
+    output: Path | None,
+    stdout: TextIO,
+    stderr: TextIO,
+) -> bool:
+    """Write every result; the names of the files are told when there are several."""
+    places = targets(results, output, stderr)
+    if places is None:
+        return False
+    for place, text in places:
+        if not emit(text, place, stdout, stderr):
+            return False
+        if len(places) > 1:
+            print(f"wrote {place}", file=stderr)
+    return True
+
+
 def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     """Translate one model file; problems go to stderr, the text to stdout or a file."""
     call = parse(argv)
@@ -124,11 +215,11 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     if not usable(path, output, stderr):
         return FAILED
     diagnostics = Diagnostics()
-    text = read_and_write(path, diagnostics, stderr)
-    if text is None:
+    results = read_and_write_set(path, diagnostics, stderr)
+    if results is None:
         return FAILED
     for problem in diagnostics.problems:
         print(diagnostics.format(problem), file=stderr)
     if diagnostics.has_errors:
         return MODEL_ERROR
-    return OK if emit(text, output, stdout, stderr) else FAILED
+    return OK if emit_all(results, output, stdout, stderr) else FAILED

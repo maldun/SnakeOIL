@@ -1,0 +1,365 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Run a model statement by statement and note what each statement defines.
+
+A statement is "kept" if the plain model can hold it as it is written, else it is
+"building" code, and the plain model holds what it built in its place.
+"""
+
+import ast
+import builtins
+import gc
+import importlib.abc
+import importlib.machinery
+import importlib.util
+import itertools
+import sys
+import traceback
+from collections.abc import Callable, Generator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from pathlib import Path
+from types import CodeType, ModuleType
+
+import snakeoil
+from snakeoil import vocabulary
+from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
+from snakeoil.overlay.constants import LANGUAGE_CALLS, UNSEEN_CALLS
+from snakeoil.overlay.problems import DefinitionError, ModelCodeError, OverlayError
+from snakeoil.overlay.rules import Rule, read_rule
+from snakeoil.support.constants import PURE
+
+_RUNS = itertools.count()
+
+_MODEL_BASES = (
+    vocabulary.Part,
+    vocabulary.Attribute,
+    vocabulary.PortDef,
+    vocabulary.Action,
+    vocabulary.StateMachine,
+    vocabulary.State,
+    vocabulary.Requirement,
+    vocabulary.Derivation,
+    int,
+    float,
+    str,
+)
+
+_USAGES = (
+    vocabulary.Part,
+    vocabulary.Interface,
+    vocabulary.Flow,
+    vocabulary.Requirement,
+    vocabulary.Derivation,
+)
+
+
+@dataclass
+class Step:
+    """One top-level statement after it ran."""
+
+    node: ast.stmt
+    kept: bool
+    classes: list[type] = field(default_factory=list)  # the definitions it made
+
+
+@dataclass
+class Run:
+    """A model that has run."""
+
+    path: Path
+    source: str
+    tree: ast.Module
+    namespace: dict[str, object]
+    steps: list[Step] = field(default_factory=list)
+    trees: dict[str, ast.Module] = field(default_factory=dict)
+    rules: dict[type, Rule] = field(default_factory=dict)
+
+
+@contextmanager
+def _reading_rules(run: Run) -> Generator[None]:
+    """`requirement(...)` reads the rule at once: with the values of that moment, and
+    with the code of the model still on the stack."""
+    original = vocabulary.requirement
+
+    def requirement(*, id: str) -> Callable[[type], type]:
+        mark = original(id=id)
+
+        def decorate(cls: type) -> type:
+            _read(run, mark(cls))
+            return cls
+
+        return decorate
+
+    places = [(vocabulary, "requirement"), (snakeoil, "requirement")]
+    for module, name in places:
+        setattr(module, name, requirement)
+    try:
+        yield
+    finally:
+        for module, name in places:
+            setattr(module, name, original)
+
+
+def _read(run: Run, cls: type) -> None:
+    """Note the finished rule of a requirement class of this model."""
+    if cls.__module__ != run.namespace["__name__"] or "constraint" not in vars(cls):
+        return
+    path = str(run.path)
+    lines = frozenset(
+        line
+        for frame, line in traceback.walk_stack(None)
+        if frame.f_code.co_filename == path
+    )
+    place = (path, max(lines, default=0))
+    run.rules[cls] = read_rule(vars(cls)["constraint"], run.trees, place, lines)
+
+
+def model_file(folder: Path, module: str) -> Path:
+    """The file of a model module; the plain one goes first."""
+    pure = folder / f"{module}{PURE}{SUFFIX}"
+    return pure if pure.is_file() else folder / f"{module}{SUFFIX}"
+
+
+class _FromSource(importlib.machinery.SourceFileLoader):
+    """Loads a model file from what is written: a compiled file that lies beside it
+    could hold other code, and nobody would see it."""
+
+    def get_code(self, fullname: str) -> CodeType:
+        source = self.get_data(self.path)
+        return compile(source, self.path, "exec", dont_inherit=True)
+
+
+class _Finder(importlib.abc.MetaPathFinder):
+    """Imports the model files of one folder while a model runs."""
+
+    def __init__(self, folder: Path) -> None:
+        self.folder = folder
+        self.loaded: set[str] = set()
+
+    def find_spec(
+        self,
+        fullname: str,
+        path: Sequence[str] | None,
+        target: ModuleType | None = None,
+    ) -> importlib.machinery.ModuleSpec | None:
+        file = model_file(self.folder, fullname)
+        if "." in fullname or not file.is_file():
+            return None
+        self.loaded.add(fullname)
+        loader = _FromSource(fullname, str(file))
+        return importlib.util.spec_from_loader(fullname, loader, origin=str(file))
+
+
+@contextmanager
+def running(path: Path, name: str) -> Generator[dict[str, object]]:
+    """The namespace of the model; nothing built is collected while it is used."""
+    module = ModuleType(name)
+    module.__dict__.update(__file__=str(path), __builtins__=builtins)
+    finder = _Finder(path.parent)
+    enabled, bytecode = gc.isenabled(), sys.dont_write_bytecode
+    gc.disable()
+    sys.dont_write_bytecode = True  # an import must not write into the project
+    sys.meta_path.insert(0, finder)
+    sys.modules[name] = module
+    try:
+        yield module.__dict__
+    finally:
+        sys.meta_path.remove(finder)
+        for loaded in [name, *finder.loaded]:
+            sys.modules.pop(loaded, None)
+        sys.dont_write_bytecode = bytecode
+        if enabled:
+            gc.enable()
+
+
+def new_name() -> str:
+    return f"_snakeoil_model_{next(_RUNS)}"
+
+
+def parse(path: Path, source: str) -> ast.Module:
+    try:
+        tree = ast.parse(source, filename=str(path))
+    except SyntaxError as error:
+        raise ModelCodeError(str(path), error.lineno or 0, str(error.msg)) from error
+    for first, second in itertools.pairwise(tree.body):
+        if second.lineno <= (first.end_lineno or 0):
+            reason = (
+                "the overlay needs each statement of the module on lines of its own"
+            )
+            raise DefinitionError(str(path), second.lineno, reason)
+    return tree
+
+
+def _failure(path: Path, node: ast.stmt, error: BaseException) -> ModelCodeError:
+    """The deepest place of the error that lies in the folder of the model."""
+    place = (str(path), node.lineno)
+    for frame in traceback.extract_tb(error.__traceback__):
+        if Path(frame.filename).parent == path.parent:
+            place = (frame.filename, frame.lineno or 0)
+    reason = f"the code of the model failed: {type(error).__name__}: {error}"
+    return ModelCodeError(*place, reason)
+
+
+def execute(run: Run, node: ast.stmt) -> None:
+    module = ast.Module(body=[node], type_ignores=[])
+    code = compile(module, str(run.path), "exec", dont_inherit=True)
+    try:
+        exec(code, run.namespace)  # noqa: S102 - running the model is the overlay's job (maldun)
+    except (KeyboardInterrupt, OverlayError):
+        raise
+    except BaseException as error:
+        raise _failure(run.path, node, error) from error
+
+
+def is_definition(value: object) -> bool:
+    """A class that says something in a model."""
+    return isinstance(value, type) and (
+        "__snakeoil_requirement__" in vars(value) or issubclass(value, _MODEL_BASES)
+    )
+
+
+def _defined(run: Run, seen: set[type]) -> list[type]:
+    """The definitions of this model that have got their name since the last call."""
+    own = run.namespace["__name__"]
+    found = [
+        value
+        for name, value in list(run.namespace.items())
+        if isinstance(value, type)
+        and is_definition(value)
+        and value.__module__ == own
+        and value.__name__ == name
+        and value not in seen
+    ]
+    seen.update(found)
+    return found
+
+
+def _called(run: Run, node: ast.expr) -> object:
+    """What a name or `module.name` stands for after the run of the statement."""
+    if isinstance(node, ast.Name):
+        return run.namespace.get(node.id)
+    if isinstance(node, ast.Attribute):
+        return getattr(_called(run, node.value), node.attr, None)
+    return None
+
+
+def _says_something(run: Run, value: ast.expr) -> bool:
+    """A call of the language or of a model class, or another name of a class."""
+    if not isinstance(value, ast.Call):
+        return is_definition(_called(run, value))
+    target = _called(run, value.func)
+    language = [getattr(vocabulary, n) for n in LANGUAGE_CALLS]
+    return is_definition(target) or target in language
+
+
+def _is_model_import(run: Run, node: ast.Import | ast.ImportFrom) -> bool:
+    if isinstance(node, ast.ImportFrom):
+        modules = [node.module or ""]
+    else:
+        modules = [a.name for a in node.names]
+    known = (LANGUAGE, *OTHER_MODULES)
+    return all(
+        m.split(".")[0] in known or model_file(run.path.parent, m).is_file()
+        for m in modules
+    )
+
+
+def _is_kept(run: Run, node: ast.stmt) -> bool:
+    match node:
+        case ast.ClassDef():
+            return is_definition(run.namespace.get(node.name))
+        case ast.Import() | ast.ImportFrom():
+            return _is_model_import(run, node)
+        case ast.Expr(value=ast.Constant(value=str())):
+            return True
+        case ast.Expr(value=value) | ast.Assign(value=value):
+            return _says_something(run, value)
+    return False
+
+
+def _unseen(run: Run, node: ast.stmt) -> None:
+    for call in ast.walk(node):
+        name = getattr(call.func, "id", "") if isinstance(call, ast.Call) else ""
+        if name in UNSEEN_CALLS:
+            reason = f"'{name}' inside building code would be lost: write it at the top level"
+            raise DefinitionError(str(run.path), getattr(call, "lineno", 0), reason)
+
+
+def _usages(run: Run, node: ast.stmt, before: set[str]) -> None:
+    for name in set(run.namespace) - before:
+        if isinstance(run.namespace[name], _USAGES):
+            reason = f"'{name}': part usages and the like cannot be built by code yet"
+            raise DefinitionError(str(run.path), node.lineno, reason)
+
+
+def _state(cls: type) -> list[tuple[str, str, int]]:
+    """What a class holds, to see later whether code has changed it."""
+    plain = [
+        (k, "member", id(v))
+        for k, v in vars(cls).items()
+        if k[:2] != "__" or k.startswith("__snakeoil_")  # marks count too
+    ]
+    notes = vars(cls).get("__annotations__", {})
+    doc = ("__doc__", "doc", id(vars(cls).get("__doc__")))
+    return [*plain, *[(k, "type", id(v)) for k, v in notes.items()], doc]
+
+
+def _step(run: Run, node: ast.stmt, seen: set[type]) -> Step:
+    before = set(run.namespace)
+    execute(run, node)
+    step = Step(node, _is_kept(run, node), _defined(run, seen))
+    if not step.kept:
+        _unseen(run, node)
+        _usages(run, node, before)
+    return step
+
+
+def _nameless(run: Run, seen: set[type], line: int, found: dict[type, int]) -> None:
+    """Note with the line each definition that has no name after a building statement."""
+    own = run.namespace["__name__"]
+    for value in gc.get_objects():
+        if not isinstance(value, type) or value.__module__ != own or value in seen:
+            continue
+        nested = "." in value.__qualname__ and "<locals>" not in value.__qualname__
+        if is_definition(value) and not nested:
+            found.setdefault(value, line)
+
+
+def _lost_classes(run: Run, seen: set[type], nameless: dict[type, int]) -> None:
+    """A definition that was built but has no name would be left out silently.
+
+    A later statement may still name it, so this is judged after the whole run.
+    """
+    for cls, line in nameless.items():
+        if cls not in seen:
+            reason = (
+                f"'{cls.__name__}' was built but has no name of its own in the module "
+                "(two with the same name, or not stored with globals()[name] = ...)"
+            )
+            raise DefinitionError(str(run.path), line, reason)
+
+
+def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
+    for step, cls, state in snapshots:
+        if run.namespace.get(cls.__name__) is not cls:
+            reason = f"the definition '{cls.__name__}' made here is replaced later: two with the same name?"
+            raise DefinitionError(str(run.path), step.node.lineno, reason)
+        if step.kept and _state(cls) != state:
+            reason = f"code changes '{cls.__name__}' after it is written here"
+            raise DefinitionError(str(run.path), step.node.lineno, reason)
+
+
+def run_steps(run: Run) -> None:
+    seen: set[type] = set()
+    snapshots: list[tuple[Step, type, object]] = []
+    nameless: dict[type, int] = {}
+    run.trees[str(run.path)] = run.tree
+    with _reading_rules(run):
+        for node in run.tree.body:
+            step = _step(run, node, seen)
+            if not step.kept:
+                _nameless(run, seen, node.lineno, nameless)
+            run.steps.append(step)
+            snapshots += [(step, cls, _state(cls)) for cls in step.classes]
+    _changes(run, snapshots)
+    _lost_classes(run, seen, nameless)

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MPL-2.0
+"""A car."""
+
+import engine as e
+import snakeoil as so
+
+
+class Car(so.Part):
+    """A car."""
+
+    motor: e.Motor

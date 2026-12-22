@@ -6,7 +6,7 @@ import inspect
 import os
 from pathlib import Path
 
-from snakeoil.support.constants import CLASS_MARKS, ELLIPSIS, LIMIT
+from snakeoil.support.constants import CLASS_MARKS, ELLIPSIS, LIMIT, PURE
 
 
 def module_name(file: str) -> str:
@@ -14,7 +14,7 @@ def module_name(file: str) -> str:
 
     A name that is not UTF-8 stays as the locale decoded it.
     """
-    stem = Path(file).stem
+    stem = Path(file).stem.removesuffix(PURE)
     try:
         return os.fsencode(stem).decode("utf-8")
     except UnicodeError:
