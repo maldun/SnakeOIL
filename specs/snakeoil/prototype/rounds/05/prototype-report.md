@@ -103,8 +103,8 @@ No high-level spec, requirement or architecture drafts were written in this run;
 | Sensor example and wrong cases | `examples/overlay_sensors/`, `rounds/05/try/` |  |  |
 | Choices ASM-1 to ASM-7 | above |  |  |
 
-**Decided by:**
-**Date:**
+**Decided by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 
 ## Effect on the TLS
 R-16 answered: the syntax tree with the captured values. The open question on FR-26 is not touched.
