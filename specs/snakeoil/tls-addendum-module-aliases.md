@@ -6,7 +6,9 @@ Sign with: M-x requirement-sign
 **Owner:** maldun   **Date:** 2026-12-22
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new top-level item FR-23, part of the goal G-IMPORT. On approval it moves into `top-level-spec.md`; until then this file is the draft. Drafted by the agent at maldun's request of 2026-12-22.
 
-Approved by:
+Merged into `top-level-spec.md` on 2026-12-22 (item, open questions). This file stays as the record and for section 4 (notes for Plan), which is not part of the top-level spec.
+
+Approved by: maldun
 
 ## 1. Context
 A Python programmer may import a module as a whole, often under a short name, and write its contents through that name: `import snakeoil as so`, then `so.Part`. Today only `from snakeoil import Part` works; `so.Part` and `snakeoil.Part` are rejected as base classes. A few class marks are known through the literal name `snakeoil`, and the library under `snakeoil.lib` has its own `as` form.

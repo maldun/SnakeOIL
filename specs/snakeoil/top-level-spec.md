@@ -26,7 +26,7 @@ All items of section 3, also those for later iterations. The current iteration i
 | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
 | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
 | G-REVERSE: reverse translation | SysML v2 text turns back into the language | FR-8 | Explicitly later per owner |
-| G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
+| G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, FR-23, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
 | G-IMPORT.PAIR (first) | `engine.pyoil` and `car.pyoil` in one folder: the car has an engine of the imported type. Translated, the pair gives a correct result that the reference tooling accepts together; a missing file, a wrong name and a cycle are each reported with file, line and reason | FR-14, FR-17 (same folder), FR-19, NFR-8 | The central risk: files that depend on each other pass the reference tooling in a stable order. Thin and end to end |
 | G-IMPORT.HIDING | The engine module with a requirement and an action, only the engine public: the car cannot name them, they still show in checks and traces | FR-15 | Own risk: what hidden means for each kind of element; maldun's decision on traces (OQ-11) is tested here |
 | G-IMPORT.PACKAGES | A `parts/` folder with a front-page file and a `piston` file below it, used by a model outside the folder; search folders named by the user | FR-16, FR-17 (search folders), NFR-9 | Folder and path rules, and the safety rule against reading outside the named places |
@@ -85,6 +85,8 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
   - Outcome: Given a model with a marked piece of code that lacks either half of the promise, when translated, then the user is told which half is missing, with file and line, and no result is written; given the full promise, then the model is accepted and the promise is listed as not proven.
 - FR-22: The system shall let a model rely on the promise of an imported definition without looking inside it, and shall show for each promise whether it was checked here, checked earlier in its own module, or only stated.
   - Outcome: Given a module whose countdown was verified and whose save step is only promised, when another model uses both, then its rules are checked against the two promises, the report shows the countdown as checked earlier and the save step as only stated, and after any change to the module the countdown no longer counts as checked until it is verified again.
+- FR-23: The system shall let a model import a module as a whole, under its own name or a name the model chooses, and use everything it may import from that module through that name, with the same meaning as when the single name is imported.
+  - Outcome: Given one model written with names imported singly, and the same model written with the language's own building blocks and another model file's definitions reached through a module name (`so.Part`, `e.Engine`), when both are translated, then the results are identical; and given a name the module does not have or does not publish, then the user is told the module, the name, the file and the line, and no result is written.
 
 ### 3.2 Non-functional requirements
 - NFR-1 (Usability): A programmer who knows Python and has never written SysML can write a small model.
@@ -177,6 +179,8 @@ Greenfield. See `research.md`.
 | OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
 | OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
 | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
+| OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | Proposed: G-IMPORT.PAIR; this changes the default of OQ-7 (only named imports in PAIR) |
+| OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
@@ -202,3 +206,5 @@ None (first iteration).
 The items FR-14 to FR-20, NFR-8 to NFR-11 and STAB-1, their constraints, scenarios AC-3 to AC-5, risks R-14, R-15 and OQ-7 to OQ-11, the prototype decision for imports and the candidate goals G-IMPORT and G-CONCEPT were merged from `tls-addendum-model-imports.md`, which maldun approved on 2026-12-21. FR-20 is later and out of scope for now. The existing items are unchanged.
 
 The items FR-21 and FR-22, the questions OQ-12 to OQ-15 and the candidate goals G-BEHAVIOR and G-IMPORT.PROMISE were merged from `tls-addendum-promises.md`, which maldun approved on 2026-12-22. The existing items are unchanged.
+
+The item FR-23 and the questions OQ-16 and OQ-17 were merged from `tls-addendum-module-aliases.md` (Status Approved) on 2026-12-22 at maldun's request. The existing items are unchanged.
