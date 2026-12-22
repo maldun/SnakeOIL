@@ -5,12 +5,13 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: iteration
 - Parent: –
 - Statement: A programmer can split a model into several files and use definitions of one file in another, with the rules they know from Python imports; the result is one checkable model set.
-- Exit criterion: OC-1 to OC-5 hold on the examples of the subgoals; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-6 hold on the examples of the subgoals; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/import
-- Subgoals: G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG
+- Subgoals: G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE
 - Status: Proposed
+- Order (maldun, 2026-12-22): waits until G-BEHAVIOR is done.
 - Note (maldun, 2026-12-21): split into subgoals, one per example, in this order; the living prototype is built up from them round by round. Facts: `ideas/cross-file-imports-notes.md`. The draft items (FR-14 to FR-19, NFR-8, NFR-9, STAB-1) are in `tls-addendum-model-imports.md` and move into `top-level-spec.md` when approved.
 
 ## Outcome criteria
@@ -21,6 +22,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-3 | Given a folder with a front page and a file below it, and named search folders, when a model uses the file, then the folder is an enclosing level of the result and nothing outside the named places is read | FR-16, FR-17, NFR-9 |
 | OC-4 | Given a set of files, when translated, then there is one result per file, or one combined result when asked, and both are accepted by the reference tooling | FR-18, STAB-1 |
 | OC-5 | Given an import that cannot be satisfied (missing file, name not in the module, name not public, a cycle, an unusable file name), when translated, then the run stops, names file, line, reason and the chain of files, and writes nothing | FR-19 |
+| OC-6 | Given a module with a verified and an only promised definition, when a model uses both, then it relies on their promises without looking inside, the user sees which promise was checked and which only stated, and a changed module no longer counts as checked | FR-22 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -31,6 +33,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
 | One subgoal per example, in the order PAIR, HIDING, PACKAGES, CONCEPT, OMG | split | maldun: examples are the subgoals; the living prototype grows from them | 2026-12-21 |
+| G-IMPORT.PROMISE: rely on the promise of an imported definition | split, last | maldun: verified descriptions can come from another package; needs marked code with a promise (FR-21, G-BEHAVIOR) | 2026-12-22 |
 | Module library (SnakeLib, FR-20) | own later goal | Needs the import to be stable first | 2026-12-21 |
 
 ## Scope
@@ -45,6 +48,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | NFR-8 | in | Addendum `tls-addendum-model-imports.md` |
 | NFR-9 | in | Addendum `tls-addendum-model-imports.md` |
 | STAB-1 | in | Addendum `tls-addendum-model-imports.md` |
+| FR-21 | out | Draft in `tls-addendum-promises.md`; marked code itself: G-BEHAVIOR |
+| FR-22 | in | Draft in `tls-addendum-promises.md` (G-IMPORT.PROMISE) |
 | NFR-10 | out | Goal G-CONCEPT.SPLIT |
 | NFR-11 | out | Goal G-CONCEPT.PROOF |
 | FR-1 | out | Not touched by this goal; unchanged |
@@ -77,9 +82,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Frozen requirements
 | Requirement | Shared by | Reason |
 |---|---|---|
-| FR-14 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Core of every example |
-| FR-19 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Failure rule of every example |
-| NFR-8 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Same result everywhere |
+| FR-14 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Core of every example |
+| FR-19 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Failure rule of every example |
+| NFR-8 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Same result everywhere |
 | FR-15 | G-IMPORT.HIDING, G-IMPORT.CONCEPT | Hiding rule |
 | FR-16 | G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Package rule |
 | FR-17 | G-IMPORT.PAIR, G-IMPORT.PACKAGES | Where files are found |
@@ -93,6 +98,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | G-IMPORT.PACKAGES | | |
 | G-IMPORT.CONCEPT | | |
 | G-IMPORT.OMG | | |
+| G-IMPORT.PROMISE | | |
 
 ## Phases
 | Phase | State | Record or reason |

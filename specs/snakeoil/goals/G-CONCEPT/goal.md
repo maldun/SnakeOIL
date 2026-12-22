@@ -11,6 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/concept
 - Subgoals: G-CONCEPT.TL, G-CONCEPT.SPLIT (after TL), G-CONCEPT.DIST (after SPLIT), G-CONCEPT.OWN (independent, any time), G-CONCEPT.PROOF (last)
 - Status: Proposed
+- Order (maldun, 2026-12-22): waits until G-BEHAVIOR is done.
 - Note (maldun, 2026-12-21): `input/snake_oil.pyoil` is a very rough draft with no clear measurable target; focus stays on the core language. The components it names (reader and interface, pre-processor, module library, development procedure) are closer to nodes than to goals; they are listed under "Not goals" and become goals only with a target of their own. The core component is the one part whose place in the architecture is certain.
 
 ## Outcome criteria
