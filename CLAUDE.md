@@ -1,6 +1,6 @@
 # SnakeOIL: notes for the coding assistant
 
-SnakeOIL is a Python dialect (`.pyoil` files) that compiles into SysML v2 text. The workflow is the
+SnakeOIL (Snake Outcome and Intent Language) is a Python dialect (`.pyoil` files) that compiles into SysML v2 text. The workflow is the
 seven-phase `dev-workflow` (plan first, test first, fresh-agent verification, the owner signs the
 gates). Start with `specs/snakeoil/handover.md`. The owner is called "maldun" in documents.
 

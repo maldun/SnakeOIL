@@ -2,7 +2,7 @@
 
 **Status:** Approved (2026-11-16, Stefan Reiterer)
 **Owner:** Stefan Reiterer   **Date:** 2026-11-16
-**Project / deliverable:** SnakeOIL, an agent-friendly modeling language: a Python dialect that translates into SysML v2. Source of ideas: `input/Concept.md`.
+**Project / deliverable:** SnakeOIL (Snake Outcome and Intent Language), an agent-friendly modeling language: a Python dialect that translates into SysML v2. Source of ideas: `input/Concept.md`.
 
 ## 1. Context and goal
 Python programmers should be able to write system models (architecture, requirements, behavior) in a language they already know, using their usual editors and style checkers, and get a standard SysML v2 model out of it. The model is written precisely enough that a coding agent can implement the program from it, and as much of the model as possible is checked formally before any code is written. Today SysML v2 is hard to reach for programmers, and models are rarely precise enough for an agent to work from.
