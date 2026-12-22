@@ -1,6 +1,36 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-22, second session: G-BEHAVIOR)
+## Start here (2026-12-22, third session: how a requirement states its demand)
+
+**Branch.** `goal/behavior`, last commits of this session `7869151` to `b79d659`. `goal/behavior` is about 70 commits ahead of `origin`, nothing of today is pushed.
+
+**Next: Plan for `G-BEHAVIOR.DEMAND`** (Agreed; Sonnet by the model rule; line of work `goal/behavior.demand`, branch not created yet). Input:
+- `goals/G-BEHAVIOR.DEMAND/goal.md`: six outcomes, parts only, no states and no events.
+- `draft-rule-forms.md`, group A: 17 draft requirements. The four decisions there are signed, the requirements stay Draft; in Plan they move into the proper requirements files and are approved there in small groups (one definition per ID). REQ-DGN-017 came after the signature, confirmed in chat.
+- Section 5 of the same file: approved requirements that need an amendment (REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-RQR-002 only for group B), partly with protected tests.
+- Every decision with its reason: `ideas/alarm-clock-gaps.md`.
+
+**Decided by maldun in this session, easy to get wrong.**
+- The author writes `return True`; the decorator only marks the function and never changes what it returns.
+- "Always" is understood. `b if a else False` and any other written `False` as a result gives a **warning**, not an error; an ordinary comparison gives none.
+- Group B (rules about a machine: `state`, `current_step`, `last_step`, `next_state`, `None` with `pass`) comes after EVENT, group C (shared functions, short names) with G-OVERLAY.PLAIN.
+
+**Done.**
+- A-66 is installed: an example run at the top level is an error until G-BEHAVIOR.RUNS.
+- `goals/G-BEHAVIOR.SELF/alarm_clock.pyoil` (maldun's model): eight requirements hold in the proof prototype, no warnings. The translator cannot read it yet: it needs groups A and B, EFFECT and EVENT. The agent does not write into this file.
+- `prototype/proof/`: z3 (`prove.py`) and TLA+ (`tla.py`, needs the git-ignored `third_party/tla/tla2tools.jar`) check the rules of a model. Throwaway; its README has the limits. `compare.py` plants 13 bugs.
+
+**Changed against the section below.** The alarm clock is the SELF app and is worked on openly; it is no blind test any more. A fully blind test with a fresh example comes later as its own subgoal.
+
+**Also on this branch since today:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. **Now due:** adopt the approved new texts of FR-2 and FR-24 from `tls-addendum-models-run-as-python.md`; `top-level-spec.md` still has the old FR-24.
+
+**Waiting for maldun.**
+- Extending the alarm clock specification for a coder is on hold; no agent writes the app until maldun says so.
+- `Accepted by` in the DEMAND goal is already filled in, although it is due at the merge; to confirm or to empty.
+
+**`goal_check`: 1586 errors.** 92 came with DEMAND: requirements shared with LIST that are not frozen yet, settled in Plan as in A-42.
+
+## Earlier on 2026-12-22 (second session: G-BEHAVIOR; the section above goes first where they differ)
 
 **Branch.** Work goes on **`goal/behavior`** (created from `9908e07`). `goal/mvp` belongs to the closed G-MVP: no new commits there. It also holds `5d94c80` to `9908e07` of this session, which stay (removing them would need a force push). `main` has none of this.
 
