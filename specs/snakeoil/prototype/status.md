@@ -36,6 +36,7 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Attribute forms of the class marks (A-25, N-2.1) | REQ-SRD-119 | real | T-51 | see git log | 2026-12-05 | `@snakeoil.abstract`, `private`, `public`, `usage` count as the plain marks |
 | Models that import files of the same folder (G-IMPORT.PAIR, round 04) | FR-14, FR-17, FR-19, NFR-8 | working | – | branch `prototype/import` | 2026-12-22 | `model_set.py`, `support/imports.py`, `refcheck check --together`; both results accepted by the real pilot; gaps in `rounds/04/prototype-report.md` |
 | Names through a module (G-IMPORT.PAIR, round 04) | FR-23 | working | – | branch `prototype/import` | 2026-12-22 | `module_names.py`; `so.Part`, `e.Engine` |
+| Models that build definitions with Python (G-OVERLAY.BUILD, round 05) | FR-25, FR-24 (part), FR-2, FR-13, NFR-3 | working | – | branch `prototype/overlay` | 2026-12-22 | `overlay/`, `examples/overlay_sensors/`; accepted by the real pilot; running code is not restricted (NFR-13); gaps in `rounds/05/prototype-report.md` |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.
