@@ -45,6 +45,8 @@ Decided by maldun (2026-12-22, chat):
 | 5 | The plain model says what it was made from, and an outdated one is reported | Otherwise an old plain model is translated unnoticed |
 | 6 | A plain model made by the overlay is not edited by hand; the overlay does not overwrite one that was | A hand edit would be lost silently |
 
+Note (2026-12-22, maldun, round 06): rule 4 no longer holds as written. Time and chance are allowed, and refused on request; see NFR-2 in `top-level-spec.md`.
+
 Rules 2 and 3 cannot be enforced by Python itself: code that runs in Python can get around checks made in Python. They need a separation provided by the operating system. How is a question for the prototype and for Plan.
 
 ## 4. What it touches

@@ -15037,9 +15037,9 @@ package Spec_snakeoil {
         }
         requirement def <'NFR-2'> Nfr2 {
             // style: bullet
-            doc /* Translating the same model twice gives identical results. */
+            doc /* Translating the same model twice gives identical results. Processing the same model with the same data and seed gives the same plain model, unless it read the clock or used chance that no seed repeats, which the plain model says; on request time and chance are refused. */
             attribute '@Label' = "Reproducibility";
-            attribute 'Outcome' = "Given one model, when translated twice, on two machines, then the SysML outputs are identical.";
+            attribute 'Outcome' = "Given one model, when translated twice, on two machines, then the SysML outputs are identical; given a model that uses chance, when it is processed again with the seed its plain model names, then the two plain models are identical; given a model that read the clock or used chance that no seed repeats, then its plain model says so; and given the request to refuse time and chance, when a model uses them, then the user is told what and where and no plain model is written.";
         }
         requirement def <'NFR-3'> Nfr3 {
             // style: bullet
@@ -15100,9 +15100,9 @@ package Spec_snakeoil {
         //|
         requirement def <'NFR-13'> Nfr13 {
             // style: bullet
-            doc /* Python code of a model runs only by the six rules in section 3 of `tls-addendum-overlay.md`. */
+            doc /* Python code of a model runs only by the rules 1 to 3, 5 and 6 in section 3 of `tls-addendum-overlay.md`; rule 4 (time and chance) is part of NFR-2. */
             attribute '@Label' = "Safety, reproducibility";
-            attribute 'Outcome' = "Given a model whose code tries to read a file outside the project, to delete a file, to reach the network, or to use the time of day or chance, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.";
+            attribute 'Outcome' = "Given a model whose code tries to read a file outside the project, to delete a file, or to reach the network, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.";
         }
         //|
         //| ### 3.3 Given constraints
@@ -15164,7 +15164,7 @@ package Spec_snakeoil {
         //|
         //| The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
         //|
-        //| **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the six rules, NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
+        //| **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the rules of NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
         //|
         //| **Later parts,** drawn when their goal starts: Model checking (FR-6, FR-7, FR-22) and Way back (FR-8, SysML to a plain model). The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
         //|
@@ -15256,6 +15256,8 @@ package Spec_snakeoil {
         //| The items FR-24 to FR-27 and NFR-13, the candidate goal G-OVERLAY, the risks R-16 and R-17, the questions OQ-18 and OQ-19 and the prototype decision for the overlay were merged from `tls-addendum-overlay.md`, which maldun approved on 2026-12-22. NFR-13 has the number 12 in the addendum, which was already planned for distribution (G-CONCEPT.DIST). FR-23 stays with G-IMPORT.PAIR until G-OVERLAY is agreed. The existing items are unchanged.
         //|
         //| Section 4.3 (overall architecture) was merged from `tls-addendum-overall-architecture.md`, which maldun approved on 2026-12-22. Requirements and outcomes are unchanged.
+        //|
+        //| NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat: "adopt the top-level-spec text"), from the validation of prototype round 06: time and chance are allowed, and refused on request. Rule 4 moved from NFR-13 to NFR-2. Reasons: `prototype/rounds/06/prototype-report.md`.
     }
     // file: high-level-spec.md
     package high_level_spec {
