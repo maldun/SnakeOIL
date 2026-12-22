@@ -42,6 +42,8 @@ def term(node: ast.expr, env: Env) -> str:
             sides = [term(x, env) for x in [a, *bs]]
             pairs = zip(ops, sides, sides[1:], strict=False)
             return "(" + " /\\ ".join(f"{x} {OPS[type(o)]} {y}" for o, x, y in pairs) + ")"
+        case ast.IfExp(test=a, body=b, orelse=c):
+            return f"(IF {term(a, env)} THEN {term(b, env)} ELSE {term(c, env)})"
         case ast.Call(func=f, args=[a, b]) if last(f) == "implies":
             return f"({term(a, env)} => {term(b, env)})"
         case ast.Call(func=f, args=[a]) if last(f) == "seconds":

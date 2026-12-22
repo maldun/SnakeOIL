@@ -67,12 +67,15 @@ def last(node: ast.expr) -> str:
 # --- reading -------------------------------------------------------------------------------
 def read(source: str) -> Model:
     model = Model()
-    tree = ast.parse(source)
+    tree = without_aliases(ast.parse(source))
     classes: Classes = {}
     shared = {f.name: f for f in tree.body if isinstance(f, ast.FunctionDef) and not f.decorator_list and returned(f)}
     for node in tree.body:
         if isinstance(node, ast.FunctionDef | ast.ClassDef) and node.decorator_list:
-            model.rules.append(read_rule(node, shared, classes))
+            new = read_rule(node, shared, classes)
+            if {x.id.split(":")[0] for x in new} & {x.id.split(":")[0] for x in model.rules}:
+                raise ModelError(node, f"the id {new[0].id.split(':')[0]} is used more than once")
+            model.rules += new
             if isinstance(node, ast.ClassDef):
                 classes[node.name] = node
         elif isinstance(node, ast.FunctionDef):
@@ -90,15 +93,10 @@ def read(source: str) -> Model:
 
 def check_rules(model: Model) -> None:
     """A rule that would be left out or replaced in silence is an error."""
-    ids = [r.id for r in model.rules]
     steps = {t.name for t in model.transitions}
     for r in model.rules:
-        if ids.count(r.id) > 1:
-            raise ModelError(r.parts[0], f"the id {r.id} is used more than once")
         if r.kind == "at" and r.step not in steps:
             raise ModelError(r.parts[0], f"{r.id}: there is no step '{r.step}', only {', '.join(sorted(steps))}")
-        if len(r.parts) != (2 if r.kind == "leads_to" else 1):
-            raise ModelError(r.parts[0], f"{r.id}: wrong number of conditions in {r.kind}(...)")
 
 
 def returned(function: ast.FunctionDef) -> ast.expr | None:
@@ -134,6 +132,28 @@ class Fill(ast.NodeTransformer):
 
     def visit_Name(self, node: ast.Name) -> ast.expr:
         return copy.deepcopy(self.given.get(node.id, node))
+
+
+def without_aliases(tree: ast.Module) -> ast.Module:
+    """`from snakeoil import always as T`: write `always` again wherever T stands."""
+    names: dict[str, ast.expr] = {}
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and node.module == "snakeoil":
+            names |= {a.asname: ast.Name(a.name, ast.Load()) for a in node.names if a.asname}
+    for node in ast.walk(tree):
+        bound = node.name if isinstance(node, ast.ClassDef | ast.FunctionDef) else node.arg if isinstance(node, ast.arg) else None
+        bound = node.id if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) else bound
+        if bound in names:
+            raise ModelError(node, f"'{bound}' is already the short name of '{last(names[bound])}'")
+    return Renamed(names).visit(tree)
+
+
+class Renamed(ast.NodeTransformer):
+    def __init__(self, names: dict[str, ast.expr]) -> None:
+        self.names = names
+
+    def visit_Name(self, node: ast.Name) -> ast.expr:
+        return ast.copy_location(copy.deepcopy(self.names.get(node.id, node)), node)
 
 
 Classes = dict[str, ast.ClassDef]  # the requirements written as classes so far
@@ -174,7 +194,7 @@ class FillSelf(ast.NodeTransformer):
         return node
 
 
-def condition(node: ast.ClassDef | ast.FunctionDef, classes: Classes) -> ast.expr:
+def condition(node: ast.ClassDef | ast.FunctionDef, classes: Classes) -> list[ast.expr]:
     """The condition of a rule: a function, or a class with a `constraint`."""
     if isinstance(node, ast.FunctionDef):
         return body_of(node, 1)
@@ -193,31 +213,76 @@ def condition(node: ast.ClassDef | ast.FunctionDef, classes: Classes) -> ast.exp
         return body_of(rule, 1)
     if rule.decorator_list:
         raise ModelError(rule, "`constraint` takes no other decorator than @staticmethod")
-    return FillSelf(rule.args.args[0].arg if rule.args.args else "", own_values(line)).visit(copy.deepcopy(body_of(rule, 2)))
+    me = FillSelf(rule.args.args[0].arg if rule.args.args else "", own_values(line))
+    return [me.visit(copy.deepcopy(x)) for x in body_of(rule, 2)]
 
 
-def body_of(rule: ast.FunctionDef | ast.Lambda, size: int) -> ast.expr:
+def body_of(rule: ast.FunctionDef | ast.Lambda, size: int) -> list[ast.expr]:
+    """The conditions of a rule: one from `return always(...)`, or one from every `assert`."""
     if len(rule.args.args) != size:
         raise ModelError(rule, "write `def constraint(self, u: Usage)`" if size == 2 else "a rule takes one thing: the machine")
-    body = rule.body if isinstance(rule, ast.Lambda) else returned(rule)
-    if body is None:
-        raise ModelError(rule, "a rule holds only a text and one `return`")
-    return body
+    if isinstance(rule, ast.Lambda):
+        return [rule.body]
+    body = rule.body[1:] if ast.get_docstring(rule) else rule.body
+    values: dict[str, ast.expr] = {}
+    while body and isinstance(body[0], ast.Assign | ast.AnnAssign):
+        target = body[0].targets[0] if isinstance(body[0], ast.Assign) else body[0].target
+        if not isinstance(target, ast.Name) or body[0].value is None or target.id in values:
+            raise ModelError(body[0], "a rule can name a value once: `name = value`")
+        values[target.id] = Fill(values).visit(copy.deepcopy(body[0].value))
+        body = body[1:]
+    if len(body) == 1 and isinstance(body[0], ast.Return) and body[0].value:
+        return [Fill(values).visit(copy.deepcopy(body[0].value))]
+    end = body[-1] if body else None
+    ended = isinstance(end, ast.Return) and isinstance(end.value, ast.Constant) and end.value.value is True
+    found = [Fill(values).visit(x) for x in demands(body[:-1] if ended else body, [])]
+    if not found:
+        raise ModelError(rule, "the rule demands nothing: `assert ...` or `return so.always(...)` is needed")
+    if not ended:  # nobody adds it: the decorator only marks the function
+        raise ModelError(end, "`return True` is missing at the end of the rule, outside the `if`")
+    return found
 
 
-def read_rule(node: ast.ClassDef | ast.FunctionDef, shared: dict[str, ast.FunctionDef], classes: Classes) -> Rule:
+def demands(body: list[ast.stmt], when: list[ast.expr]) -> list[ast.expr]:
+    """`if a: assert b` is always(implies(a, b)); what stands under `else` holds if a does not."""
+    found: list[ast.expr] = []
+    for s in body:
+        match s:
+            case ast.Assert(test=ast.Tuple()):
+                raise ModelError(s, "an assert with parentheses and a comma is always true: use `and`")
+            case ast.Assert(test=test):
+                whole = test
+                for one in reversed(when):
+                    whole = ast.Call(ast.Name("implies", ast.Load()), [one, whole], [])
+                call = ast.copy_location(ast.Call(ast.Name("always", ast.Load()), [whole], []), s)
+                found.append(copy.deepcopy(ast.fix_missing_locations(call)))
+            case ast.If(test=test, body=yes, orelse=no):
+                found += demands(yes, [*when, test])
+                found += demands(no, [*when, ast.copy_location(ast.UnaryOp(ast.Not(), test), test)])
+            case ast.Pass():
+                pass
+            case _:
+                raise ModelError(s, "a rule holds named values first, then `if` and `assert` with `return True` at the end, or one `return`")
+    return found
+
+
+def read_rule(node: ast.ClassDef | ast.FunctionDef, shared: dict[str, ast.FunctionDef], classes: Classes) -> list[Rule]:
     mark = node.decorator_list[0]
-    if not isinstance(mark, ast.Call) or last(mark.func) != "requirement":
+    if not isinstance(mark, ast.Call) or last(mark.func) != "requirement" or not mark.keywords:
         raise ModelError(node, '@so.requirement(id="...") is needed')
-    call = Inline(shared).visit(copy.deepcopy(condition(node, classes)))
-    if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):
-        raise ModelError(call, "always(...), at(...) or leads_to(...) is needed")
-    kind, args = last(call.func), call.args
-    if not mark.keywords or len(args) < (1 if kind == "always" else 2):
-        raise ModelError(node, 'id="..." is missing, or a condition in the rule')
-    step = last(args[0]) if kind == "at" else ""
-    text = (ast.get_docstring(node) or node.name).splitlines()[0]
-    return Rule(ast.literal_eval(mark.keywords[0].value), text, kind, step, args[1:] if step else args)
+    name, text = ast.literal_eval(mark.keywords[0].value), (ast.get_docstring(node) or node.name).splitlines()[0]
+    calls = [Inline(shared).visit(copy.deepcopy(x)) for x in condition(node, classes)]
+    rules = []
+    for call in calls:
+        if not isinstance(call, ast.Call) or last(call.func) not in ("always", "at", "leads_to"):
+            raise ModelError(call, "always(...), at(...) or leads_to(...) is needed")
+        kind, args = last(call.func), call.args
+        if len(args) != (1 if kind == "always" else 2):
+            raise ModelError(call, f"wrong number of conditions in {kind}(...)")
+        whole = name if len(calls) == 1 else f"{name}:{call.lineno}"  # several asserts: one answer for each line
+        step = last(args[0]) if kind == "at" else ""
+        rules.append(Rule(whole, text, kind, step, args[1:] if step else args))
+    return rules
 
 
 def read_enum(node: ast.ClassDef, model: Model) -> None:
@@ -288,6 +353,8 @@ def term(node: ast.expr, env: Env) -> str:
             sides = [term(x, env) for x in [a, *bs]]
             parts = [compare(node, o, x, y) for o, x, y in zip(ops, sides, sides[1:], strict=False)]
             return f"(and {' '.join(parts)})"
+        case ast.IfExp(test=a, body=b, orelse=c):
+            return f"(ite {term(a, env)} {term(b, env)} {term(c, env)})"
         case ast.Call(func=f, args=[a, b]) if last(f) == "implies":
             return f"(=> {term(a, env)} {term(b, env)})"
         case ast.Call(func=f, args=[a]) if last(f) == "seconds":

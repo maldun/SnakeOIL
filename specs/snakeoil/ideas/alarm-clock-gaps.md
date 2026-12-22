@@ -10,6 +10,7 @@
 
 - Rules about a machine stand **in the model**, not in a file beside it (gap 11). Draft forms: `prototype/proof/alarm_clock_with_rules.pyoil`.
 - Two forms of a requirement: a **function** with `@so.requirement(id="...")` for simple ones, a **class** for more complex ones, with `def constraint(self, u: Usage) -> bool`: `self` is the requirement with its own values, `u` is what it is about. First idea of maldun: `class MyReq(subject_class)` with `self` as the subject; not taken, because it says "is a clock", because an own value hides one of the subject without a message, and because the base class is needed for stricter versions.
+- "If a, then b" in a requirement (2026-12-22): the proper alternatives to `implies(a, b)` are `if a: assert b` followed by `return True` outside the `if`, and `b if a else True`. The author writes `return True`; the decorator does not supply it and does not change what the function returns, because that could have side effects in the long run.
 - The alarm clock is no longer a blind test (`goals/G-BEHAVIOR.SELF/goal.md`).
 
 ## Something is lost without a message (most urgent)
@@ -33,6 +34,9 @@
 | 13 | A rule shared by several requirements: `def upper(x, bound): return so.always(x <= bound)`, then `constraint = lambda u: upper(u.elapsed, 5)` | Question of maldun. Core and overlay refuse the call. The proof prototype puts the text of the function in place of the call. Without `lambda`, `upper(Clock.elapsed, 5)` is worked out at once from the start values and only `True` is left | Overlay: it writes the finished rule into the plain model |
 | 14 | A requirement as a function: `@so.requirement(id="...")` on `def never_both_on(u: Usage) -> bool:` with a text and one `return` | Decided, see above. Works in the proof prototype only. mypy finds a misspelt name in it, in a `lambda` it does not. The core has to tell it from an example run (REQ-SRD-127) | The requirement forms of the core |
 | 15 | A requirement as a class with `def constraint(self, u: Usage) -> bool`, values of its own (`self.longest`) and stricter versions by inheritance | Decided, see above. Works in the proof prototype only; the core says "has no subject". In SysML the value has to be written `default =`: the pilot refuses a stricter version of a value written with `=` | The requirement forms of the core |
+| 16 | Arrows on states for `implies`: `Usage.Idle >> (x)`, `Usage.Alarm << (x)` | **Dropped** 2026-12-22 in favour of gap 18: two traps with parentheses, and `>>` stays free for transitions | none |
+| 17 | Short names chosen by the user: `from snakeoil import always as T` | Idea of maldun, agreed 2026-12-22. Core and overlay refuse the name today; the proof prototype takes it | Overlay: writes the full name into the plain model, as it does for `so.always` |
+| 18 | "If a, then b" in plain Python instead of `implies(a, b)`: `if a: assert b` and then `return True` outside the `if`, or `b if a else True` in one line | Decided, see above. `else False` would mean `a and b` (both provers refute it). An assert that fails raises an error, the function never returns `False`; `python -O` switches asserts off. `at` and `leads_to` still need `return`. Works in the proof prototype | The requirement forms of the core, or the overlay (writes `always(implies(...))`) |
 
 Names through a module (`so.Part`, FR-23) are no gap: the overlay prototype turns them into plain names.
 
