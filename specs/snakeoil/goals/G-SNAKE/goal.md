@@ -11,7 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/snake
 - Subgoals: – (split to be checked after Explore)
 - Status: Proposed
-- History: Agreed confirmed in Emacs on 2026-12-20; 2026-12-22 (maldun, in chat): the language forms (former OC-3 to OC-5 with their scope items) moved to G-BEHAVIOR, which goes first; this goal waits for it; Verified confirmed in Emacs on 2026-12-22; Validated confirmed in Emacs on 2026-12-22
+- History: Agreed confirmed in Emacs on 2026-12-20; 2026-12-22 (maldun, in chat): the language forms (former OC-3 to OC-5 with their scope items) moved to G-BEHAVIOR, which goes first; this goal waits for it; set back to Proposed by maldun on 2026-12-22 (Verified and Validated were passed through while cycling back to Proposed, not verified or validated)
 - Order (maldun, 2026-12-22): set back to Proposed; to be revisited after G-BEHAVIOR.
 
 ## Outcome criteria
