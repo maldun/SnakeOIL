@@ -10,7 +10,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 ## Outcomes
 | Item | What the user tried (Given / When from the outcome) | What was observed | Result (met / partly / not met / not tried) | Finding |
 |---|---|---|---|---|
-| FR-14 | Parts A and B: the car with the engine of `engine.pyoil`; is the origin visible, are both results ACCEPTED? Then change `engine.pyoil` and translate again | | | |
+| FR-14 | Step by step with the agent: `car.pyoil`, `engine.pyoil` and both results read in Emacs; verdicts of the pilot shown by the agent. Changing `engine.pyoil` and translating again was not tried | `car.sysml` is what maldun expects, the origin is visible (`import engine::Engine`); the pilot accepts both together and rejects the car alone | met | – |
 | FR-17 | Case 5: `engine.pyoil` lies only in the folder `elsewhere` | | | |
 | FR-19 | Cases 1 to 4: missing file, wrong name, cycle, file name `my-engine`; are file, line, reason and chain clear, is nothing written? | | | |
 | FR-23 | Part C (`so.Part`, `e.Engine`): identical to A? Case 6: a wrong name through the module | | | |
@@ -18,7 +18,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 
 ## Beyond the outcomes
 Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to ASM-7), above all:
-- ASM-1: the engine's result is written beside the car's.
+- ASM-1: the engine's result is written beside the car's. **Agreed by maldun, 2026-12-22 (chat): write both files.**
 - ASM-3: everything not marked `@private` can be imported now; G-IMPORT.HIDING would turn this round.
 - Things noticed:
   - maldun, 2026-12-22 (chat): "We want to import Python for snakeoil as well. But maybe we move this to an overlay". Not decided; affects ASM-6 (`import os` is ignored with a warning) and the proposed change of FR-19.
