@@ -6,14 +6,14 @@ Status: Draft
 
 Written by the agent on 2026-12-22 at maldun's request. This file changes nothing: no approved
 requirement, no check, no code. It turns what was settled on the alarm clock
-(`ideas/alarm-clock-gaps.md`, gaps 11 to 20) into 32 draft requirements at the level of the whole system.
+(`ideas/alarm-clock-gaps.md`, gaps 11 to 20) into 33 draft requirements (REQ-DGN-017 was added after the signature) at the level of the whole system.
 The forms were settled with maldun; proposals of the agent are the sentences, the SysML forms, the groups,
 REQ-SYN-049 (from maldun's own model), REQ-SYN-053 and the errors REQ-DGN-009 to 012, 015 and 016.
 
 ## 1. Three groups
 | Group | Requirements | Needs | Suggestion |
 |---|---|---|---|
-| A. Requirement forms | 16 | No states or events: usable for rules about parts at once | Build first |
+| A. Requirement forms | 17 | No states or events: usable for rules about parts at once | Build first |
 | B. Rules about a machine | 14 | `on`, `after`, effects, durations, fixed choices (G-BEHAVIOR.EFFECT and EVENT) | After EVENT |
 | C. Overlay | 2 | The overlay (G-OVERLAY.PLAIN) | With G-OVERLAY.PLAIN |
 
@@ -216,6 +216,18 @@ Out of this draft: proving the rules (G-CHECK; the trial is `prototype/proof/`),
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Status: Draft
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`
+
+### REQ-DGN-017 – Requirement that can be False by its text
+- Level: top   Subject: SnakeOILSystem
+- Group: Requirement forms
+- Text: If a constraint has the constant False as one of its possible results, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line.
+- Rationale: Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Draft
+- History: 2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts
 
 ## 3. Group B: rules about a machine
 
