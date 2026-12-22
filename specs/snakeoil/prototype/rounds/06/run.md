@@ -37,6 +37,7 @@ Stop at the budget, when an outcome looks unreachable, or when something not all
 | Fingerprint | Reason | Decided by | Date |
 |---|---|---|---|
 | 978ad5f78f01 | state this run starts from (see Authorized by above) | – | 2026-12-22 |
+| d4bad4f25cb8 | NFR-2 and NFR-13 adopted after the round 06 validation; FR-2 and FR-24 new texts; FR-28 added   | Mal'Dun Finsterschreck | 2026-12-23 |
 
 ## Validation plan
 maldun goes through the results step by step with the agent: the sensor model, then one hostile model per forbidden act with the message and the proof that nothing changed, then the same model twice and in two folders, then an outdated and a hand-edited plain model. Verdicts go into `validation.md`, one row per top-level item in scope.
