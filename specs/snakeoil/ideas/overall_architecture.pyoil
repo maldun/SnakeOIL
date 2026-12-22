@@ -1,0 +1,188 @@
+# SPDX-License-Identifier: MPL-2.0
+"""The overall architecture of SnakeOIL, written in SnakeOIL.
+
+Counterpart of `tls-addendum-overall-architecture.md`, in the language as it is today. The
+long-run aim (maldun, 2026-12-22): a file like this one supersedes the written architecture.
+"""
+
+from snakeoil import (
+    Attribute,
+    Conjugate,
+    Out,
+    Part,
+    Port,
+    PortDef,
+    connect,
+)
+
+# --- What flows between the parts -----------------------------------------------------
+
+
+class Model(Attribute):
+    """What the author writes; it may use Python."""
+
+
+class DataFile(Attribute):
+    """Data of the project that a model is built from."""
+
+
+class PlainModel(Attribute):
+    """A model with nothing left to run."""
+
+
+class ModelSet(Attribute):
+    """The files that belong together, in order, and what each one offers."""
+
+
+class Words(Attribute):
+    """The names a model is written with."""
+
+
+class Result(Attribute):
+    """The SysML model."""
+
+
+class Problem(Attribute):
+    """The place in the model and what is wrong."""
+
+
+class Verdict(Attribute):
+    """Accepted or not, and why."""
+
+
+# --- The ports: each is named from the side that sends ---------------------------------
+
+
+class ModelPort(PortDef):
+    model: Port[Out, Model]
+
+
+class DataPort(PortDef):
+    data: Port[Out, DataFile]
+
+
+class PlainPort(PortDef):
+    plain: Port[Out, PlainModel]
+
+
+class SetPort(PortDef):
+    models: Port[Out, ModelSet]
+
+
+class WordsPort(PortDef):
+    words: Port[Out, Words]
+
+
+class ResultPort(PortDef):
+    result: Port[Out, Result]
+
+
+class ProblemPort(PortDef):
+    problem: Port[Out, Problem]
+
+
+class VerdictPort(PortDef):
+    verdict: Port[Out, Verdict]
+
+
+# --- The system in its surroundings, with its six parts --------------------------------
+
+
+class Surroundings(Part):
+    """SnakeOIL and who uses it."""
+
+    class Author(Part):
+        """A programmer or a coding agent who writes models."""
+
+        model: ModelPort
+        data: DataPort
+        messages: Conjugate[ProblemPort]
+
+    class CodingAgent(Part):
+        """Builds the program from the result."""
+
+        result: Conjugate[ResultPort]
+
+    class SnakeOIL(Part):
+        """Turns a model written close to Python into SysML."""
+
+        model: Conjugate[ModelPort]
+        data: Conjugate[DataPort]
+        result: ResultPort
+        messages_out: ProblemPort
+
+        class Vocabulary(Part):
+            """The words a model is written with.
+
+            Answers for: FR-1, FR-3, FR-4, FR-5.
+            """
+
+            words: WordsPort
+
+        class ModelFinding(Part):
+            """Finds the files of a model, orders them and knows what each one offers.
+
+            Answers for: FR-14 to FR-17, FR-19, NFR-8, NFR-9.
+            """
+
+            model: Conjugate[ModelPort]
+            plain: Conjugate[PlainPort]
+            sources: SetPort
+            plain_set: SetPort
+            problems: ProblemPort
+
+        class Overlay(Part):
+            """Turns a model that uses Python into a plain model; alone runs code of a model.
+
+            Answers for: FR-23 to FR-26, NFR-13.
+            """
+
+            words: Conjugate[WordsPort]
+            sources: Conjugate[SetPort]
+            data: Conjugate[DataPort]
+            plain: PlainPort
+            problems: ProblemPort
+
+        class Core(Part):
+            """Turns plain models into the result; never runs anything.
+
+            Answers for: FR-2, FR-18, FR-21, FR-27, NFR-2, NFR-5.
+            """
+
+            words: Conjugate[WordsPort]
+            models: Conjugate[SetPort]
+            result: ResultPort
+            problems: ProblemPort
+
+        class Messages(Part):
+            """Tells the author what is wrong and where.
+
+            Answers for: FR-13.
+            """
+
+            problems: Conjugate[ProblemPort]
+            shown: ProblemPort
+
+        class ReferenceCheck(Part):
+            """Asks the official tool whether it accepts the result.
+
+            Answers for: FR-10.
+            """
+
+            result: Conjugate[ResultPort]
+            verdict: VerdictPort
+
+        words_to_overlay = connect(Vocabulary.words, Overlay.words)
+        words_to_core = connect(Vocabulary.words, Core.words)
+        sources_to_overlay = connect(ModelFinding.sources, Overlay.sources)
+        plain_to_finding = connect(Overlay.plain, ModelFinding.plain)
+        plain_set_to_core = connect(ModelFinding.plain_set, Core.models)
+        result_to_check = connect(Core.result, ReferenceCheck.result)
+        finding_problems = connect(ModelFinding.problems, Messages.problems)
+        overlay_problems = connect(Overlay.problems, Messages.problems)
+        core_problems = connect(Core.problems, Messages.problems)
+
+    model_in = connect(Author.model, SnakeOIL.model)
+    data_in = connect(Author.data, SnakeOIL.data)
+    messages_to_author = connect(SnakeOIL.messages_out, Author.messages)
+    result_to_agent = connect(SnakeOIL.result, CodingAgent.result)

@@ -8,7 +8,9 @@ Sign with: M-x requirement-sign
 
 Approved by:
 
-> **Note (maldun, 2026-12-22): in the long run an architecture written in `.pyoil` supersedes this one, as proof of concept.** Until then this text and `architecture.sysml` are the source. The way there is G-CONCEPT.TL, which first mirrors the architecture in `snake_oil_core.pyoil`.
+> **Note (maldun, 2026-12-22): in the long run an architecture written in `.pyoil` supersedes this one, as proof of concept.** Until then this text and `architecture.sysml` are the source. The way there is G-CONCEPT.TL, which first mirrors the architecture in `snake_oil_core.pyoil`. How it looks in the language of today: `ideas/overall_architecture.pyoil` (section 6).
+
+Decided by maldun (2026-12-22, chat): both cuts of section 3 as recommended; G-CONCEPT.TL mirrors Vocabulary, Model finding, Core and Messages, not the overlay.
 
 ## 1. The parts
 No technology here: the picture stays the same if everything is built differently.
@@ -50,17 +52,16 @@ A model that is already plain goes from Model finding straight to the Core.
 Where two parts work on one item, the one named here answers for it. FR-24: the Overlay writes the plain model, the Core translates it. FR-26: the Overlay finds a missing promise, the Core keeps the promise in the result.
 
 ## 3. Alternatives
-| Cut | Easy | Hard | Proposal |
+| Cut | Easy | Hard | Decision |
 |---|---|---|---|
-| **Reading and writing together in one Core** | Core and overlay are the first thing one sees, as maldun described the language; the limit of 7 parts leaves room | The nodes N-2 and N-3 move one level down in Plan | **recommended** |
-| Reading and writing as two parts beside the overlay (the present nodes) | Nothing moves | With the two new parts and the development environment the tree has 8 nodes at the first level, one over the limit; the rule "never runs anything" has no single owner | no |
-| **Model finding as a part of its own** | One answer to "which file is meant", for overlay and core alike; one place for the safety rule on paths | One more border | **recommended** |
-| Model finding inside the Core, used by the overlay | One part less | The overlay depends on the inside of the Core | no |
+| **Reading and writing together in one Core** | Core and overlay are the first thing one sees, as maldun described the language; the limit of 7 parts leaves room | The nodes N-2 and N-3 move one level down in Plan | **chosen** (maldun, 2026-12-22) |
+| Reading and writing as two parts beside the overlay (the present nodes) | Nothing moves | With the two new parts and the development environment the tree has 8 nodes at the first level, one over the limit; the rule "never runs anything" has no single owner | not chosen |
+| **Model finding as a part of its own** | One answer to "which file is meant", for overlay and core alike; one place for the safety rule on paths | One more border | **chosen** (maldun, 2026-12-22) |
+| Model finding inside the Core, used by the overlay | One part less | The overlay depends on the inside of the Core | not chosen |
 
 ## 4. Open questions
 | Question | Impact | Default until decided |
 |---|---|---|
-| Does "core" in G-CONCEPT.TL mean this Core? There it is proposed as nodes N-1 to N-4, so also vocabulary and messages | Medium | TL mirrors Vocabulary, Core and Messages; Model finding is added, the overlay stays outside |
 | Who notices that a plain model is outdated (rule 5 of the overlay)? | Low | Model finding, because it chooses the file |
 | Does round 05 change a border? | Medium | Its report is read before this is merged |
 
@@ -144,3 +145,15 @@ package SnakeOILOverall {
     }
 }
 ```
+
+## 6. The same in `.pyoil`
+`ideas/overall_architecture.pyoil` says the same in the language of today: 188 lines, translated without an error, accepted by the reference tooling, clean under ruff and mypy (2026-12-22). What the language cannot say yet, and what stands there instead:
+
+| Missing | Seen as | Written instead |
+|---|---|---|
+| A part that is connected and also answers for a requirement: `connect` reaches only parts written as classes inside the system, `satisfy` only parts passed in a call (`SnakeOIL(core=Core())`) | `'Core' of the path 'system.Core' is no nested part usage` | "Answers for: FR-…" in the text of each part, which nothing checks |
+| Passing a port of the system on to a part inside it (the model the author sends reaches Model finding) | `an end of connect must be Part.port` | Both ports exist, the line between them is missing (4 of them: model, data, result, messages) |
+| A number on a requirement without a formula, such as `FR-24`, that can be satisfied | `'…' is no requirement definition` | Numbers in the text |
+| A flow between parts that names only the information | `flow` exists only between steps of an action | A port definition for each item, 8 in all |
+
+The first two are needed before a `.pyoil` file can supersede this architecture; the first weighs most, because the assignment of requirements to parts is half of it.
