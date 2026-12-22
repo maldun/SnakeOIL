@@ -2845,7 +2845,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001, TR-A66-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -5125,10 +5125,25 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A57-001:Applies to:TC-CHK-017' from 'TR-A57-001' to 'TC-CHK-017';
         dependency 'TR-A57-001:Requirement:REQ-CHK-017' from 'TR-A57-001' to 'REQ-CHK-017';
+        requirement def <'TR-A66-001'> TrA66001 {
+            doc /* The expected name and line shall be counted in the source text of the check, not taken from a run of the reader; the check shall be shown to fail on the reader before the change (every run dropped in silence) and on a reader that reports every top-level function. */
+            attribute '@Title' = "A-66 the checks of example runs come from the amendment and can fail";
+            attribute 'Applies to' = "TC-SRD-134";
+            attribute 'Requirement' = "REQ-SRD-127";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The run was dropped with exit code 0, so a check that only looks for a clean exit would pass; a rule that is too wide would refuse the helpers that REQ-SRD-027 allows.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+            // blank-after: 0
+        }
+        dependency 'TR-A66-001:Applies to:TC-SRD-134' from 'TR-A66-001' to 'TC-SRD-134';
+        dependency 'TR-A66-001:Requirement:REQ-SRD-127' from 'TR-A66-001' to 'REQ-SRD-127';
     }
     // file: test-spec.md
     package test_spec {
@@ -9055,6 +9070,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a nested part and a satisfy of one name, and a typed member beside a reference of its name";
             attribute 'c6' = "one error each, naming the name";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-134'> TcSrd134 {
+            // style: row
+            attribute 'c1' = "TC-SRD-134";
+            attribute 'c2' = "REQ-SRD-127";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter";
+            attribute 'c6' = "one error naming the function at its line for each of the six; nothing for the helpers";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-032'> TcRqr032 {
@@ -14442,6 +14467,16 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-SRD-126'; }
         }
+        verification def <'TC-SRD-134#scenario'> TcSrd134Scenario {
+            attribute '@Title' = "An example run is an error";
+            attribute 'Verifies' = "REQ-SRD-127";
+            attribute 'Given' = "a model with a part and a state machine, and a top-level function that takes one of them as a parameter";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names the function at its line";
+            attribute 'And' = "a function without a type, with a type outside the model, or with a class of the model only as its result gives nothing";
+            // derived
+            objective { verify requirement : 'REQ-SRD-127'; }
+        }
         verification def <'TC-SWR-069#scenario'> TcSwr069Scenario {
             attribute '@Title' = "A context is written like a part definition";
             attribute 'Verifies' = "REQ-SWR-063";
@@ -14840,14 +14875,17 @@ package Spec_snakeoil {
         //| | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
         //| | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
         //| | G-REVERSE: reverse translation | SysML v2 text turns back into the language | FR-8 | Explicitly later per owner |
-        //| | G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
+        //| | G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, FR-23, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
         //| | G-IMPORT.PAIR (first) | `engine.pyoil` and `car.pyoil` in one folder: the car has an engine of the imported type. Translated, the pair gives a correct result that the reference tooling accepts together; a missing file, a wrong name and a cycle are each reported with file, line and reason | FR-14, FR-17 (same folder), FR-19, NFR-8 | The central risk: files that depend on each other pass the reference tooling in a stable order. Thin and end to end |
-        //| | G-IMPORT.HIDING | The engine module with a requirement and an action, only the engine public: the car cannot name them, they still show in checks and traces | FR-15 | Own risk: what hidden means for each kind of element; maldun's decision on traces (OQ-11) is tested here |
+        //| | G-IMPORT.HIDING | The engine module with a private requirement and a private action: the car cannot name them, they still show in checks and traces | FR-15 | Own risk: what hidden means for each kind of element; maldun's decision on traces (OQ-11) is tested here |
         //| | G-IMPORT.PACKAGES | A `parts/` folder with a front-page file and a `piston` file below it, used by a model outside the folder; search folders named by the user | FR-16, FR-17 (search folders), NFR-9 | Folder and path rules, and the safety rule against reading outside the named places |
         //| | G-IMPORT.CONCEPT | maldun's own `input/snake_oil.pyoil` split into several files that belong together | FR-14, FR-15, FR-16, FR-18 (combined result), STAB-1 | A real model, not a toy: shows whether the rules are enough for the use that started this |
         //| | G-IMPORT.OMG | One public OMG example written as several files, compared with the original | FR-14, FR-16, FR-18 | Independent external reference, as G-MVP.CORE did |
+        //| | G-IMPORT.PROMISE (last) | A model uses a definition of another module by its promise and sees whether that promise was checked | FR-22, FR-14 | Needs marked code with a promise (FR-21) and the import itself |
         //| | G-SNAKELIB (later, own goal) | A programmer finds a module by function and maturity and imports it | FR-20 | Needs the import to be stable first; separate product part (database, trust rating) |
         //| | G-CONCEPT: the core in its own language (subgoals TL, SPLIT, PROOF) | The top-level spec and architecture of the core are mirrored in `snake_oil_core.pyoil`; the core can be split into modules; a fresh game (Tetris) built both ways shows whether SnakeOIL needs less development time | NFR-10, NFR-11 (and the items mirrored) | Measurable targets chosen by maldun; goal records in `goals/G-CONCEPT*/` |
+        //| | G-BEHAVIOR: a model says what happens (subgoals EFFECT, EVENT, LIST, UNSAFE, RUNS, SELF, MINISIM) | Events, time and changes of the data are stated so that nothing is left to guess unless marked as open; developed on a pomodoro app, tried on an app and a simulation written by maldun | FR-1 to FR-5, FR-9, FR-13, FR-21 | Goes first, in parallel with G-IMPORT (maldun, 2026-12-22); G-SNAKE and G-IMPORT.PROMISE need it; goal records in `goals/G-BEHAVIOR*/` |
+        //| | G-OVERLAY: Python builds the model, the core translates it (subgoals BUILD, RULES, PLAIN, PROMISE) | A programmer uses Python to build a model, also from data files, and gets a plain model that people can read and that the core translates without running anything | FR-23 to FR-27, NFR-13 | Keeps the core strict, so that translating back stays possible; goal records in `goals/G-OVERLAY*/` |
         //| G-MVP is split by the owner into the two subgoals above (shared requirements FR-1, FR-2, FR-4 are frozen at G-MVP and agreed by both subgoals in Plan). Owner's decision 2026-11-16: the first prototype only needs to compile one OMG example; the full expression and function language follows in later goals.
         //|
         //| ## 3. Top-level requirements
@@ -14925,8 +14963,8 @@ package Spec_snakeoil {
         }
         requirement def <'FR-15'> Fr15 {
             // style: bullet
-            doc /* The system shall let a module decide what other models may use, and an importing model shall see only what the module marks public; a module's requirements and actions stay hidden unless published, but still belong to the module and to every check and report of the whole model set. */
-            attribute 'Outcome' = "Given an engine module with a requirement and an action, neither marked public, when a car model tries to name that requirement, then the user is told it is not public (naming module, name and line); and when the whole set is checked, the engine's requirement is still checked, still listed, and still appears in the traces of the importing model (hidden means not nameable, not absent).";
+            doc /* The system shall let another model use what a module defines, and what stands inside a class through the name of that class, except what is private. What is private still belongs to the module and to every check and report of the whole model set. */
+            attribute 'Outcome' = "Given an engine module with a valve inside the engine, a private requirement and a private action, when a car model names the valve through the engine, then the result shows where it comes from; when it tries to name that requirement, then the user is told it is private (naming module, name and line); and when the whole set is checked, the engine's requirement is still checked, still listed, and still appears in the traces of the importing model (hidden means not nameable, not absent).";
         }
         requirement def <'FR-16'> Fr16 {
             // style: bullet
@@ -14953,6 +14991,41 @@ package Spec_snakeoil {
             doc /* The system shall let people find verified modules in a library by what they do and how mature and trusted they are, and import them like project modules. */
             attribute '@Label' = "later, not scoped here";
             attribute 'Outcome' = "Given a library with two engine modules of different maturity, when a programmer searches for \"engine\", then both are listed with their ratings, and an import of the chosen one works like FR-14.";
+        }
+        requirement def <'FR-21'> Fr21 {
+            // style: bullet
+            doc /* The system shall accept code it cannot check only where it is marked as such and states its promise: what it may change and what holds afterwards. */
+            attribute 'Outcome' = "Given a model with a marked piece of code that lacks either half of the promise, when translated, then the user is told which half is missing, with file and line, and no result is written; given the full promise, then the model is accepted and the promise is listed as not proven.";
+        }
+        requirement def <'FR-22'> Fr22 {
+            // style: bullet
+            doc /* The system shall let a model rely on the promise of an imported definition without looking inside it, and shall show for each promise whether it was checked here, checked earlier in its own module, or only stated. */
+            attribute 'Outcome' = "Given a module whose countdown was verified and whose save step is only promised, when another model uses both, then its rules are checked against the two promises, the report shows the countdown as checked earlier and the save step as only stated, and after any change to the module the countdown no longer counts as checked until it is verified again.";
+        }
+        requirement def <'FR-23'> Fr23 {
+            // style: bullet
+            doc /* The system shall let a model import a module as a whole, under its own name or a name the model chooses, and use everything it may import from that module through that name, with the same meaning as when the single name is imported. */
+            attribute 'Outcome' = "Given one model written with names imported singly, and the same model written with the language's own building blocks and another model file's definitions reached through a module name (`so.Part`, `e.Engine`), when both are translated, then the results are identical; and given a name the module does not have or does not publish, then the user is told the module, the name, the file and the line, and no result is written.";
+        }
+        requirement def <'FR-24'> Fr24 {
+            // style: bullet
+            doc /* The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model. */
+            attribute 'Outcome' = "Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same.";
+        }
+        requirement def <'FR-25'> Fr25 {
+            // style: bullet
+            doc /* The system shall let a model build its definitions by running Python code, also from data files of the project. */
+            attribute 'Outcome' = "Given a data file with three sensors (name, unit, limit) and a model that builds one part and one requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result; and given a fourth sensor in the data file, then processing again adds it without a change to the model.";
+        }
+        requirement def <'FR-26'> Fr26 {
+            // style: bullet
+            doc /* The system shall let the behavior of a model use a function of a Python module only together with its promise (FR-21), and shall keep that promise in the plain model. */
+            attribute 'Outcome' = "Given a step that uses a square root from a Python module, when no promise is stated for it, then the user is told the function, the file and the line, and nothing is written; given the promise, then the result shows the function with its promise, listed as not proven.";
+        }
+        requirement def <'FR-27'> Fr27 {
+            // style: bullet
+            doc /* The system shall translate a plain model without running anything in it, and shall refuse whatever has no place in the result. */
+            attribute 'Outcome' = "Given a plain model with an import of a Python module or a loop that builds parts, when it is translated, then the user is told file, line and that this needs the overlay, no result is written, and nothing of the model has run.";
         }
         //|
         //| ### 3.2 Non-functional requirements
@@ -15025,6 +15098,13 @@ package Spec_snakeoil {
             attribute 'Outcome' = "Given one chosen example system, when it is built once the current way and once from its SnakeOIL description, each with the same acceptance checks written beforehand, then both programs pass the same checks and the SnakeOIL way took less development time, the time of writing the description included. If so, the aim of replacing the current way of working has succeeded for this example. First example: a fresh game, Tetris (maldun, 2026-12-21; the snake game was considered and dropped, because its model already exists and would not be a fresh build for both ways); more examples may follow for a firmer proof, by the same procedure.";
         }
         //|
+        requirement def <'NFR-13'> Nfr13 {
+            // style: bullet
+            doc /* Python code of a model runs only by the six rules in section 3 of `tls-addendum-overlay.md`. */
+            attribute '@Label' = "Safety, reproducibility";
+            attribute 'Outcome' = "Given a model whose code tries to read a file outside the project, to delete a file, to reach the network, or to use the time of day or chance, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.";
+        }
+        //|
         //| ### 3.3 Given constraints
         //| | Constraint | Source | Why it cannot be changed |
         //| |---|---|---|
@@ -15053,18 +15133,64 @@ package Spec_snakeoil {
         //| - STAB-1: A model set ten times larger than the largest project we have still translates and checks with the same results, and a project moved to another folder or machine gives identical results.
         //|   - Outcome: Given a generated set of many files in several folders, when translated on two machines, then it finishes without a noticeable wait for one edited file (hard bound in the high-level spec) and the results are identical.
         //|
-        //| ## 4. Context view (technology independent)
+        //| ## 4. Context view and overall architecture (technology independent)
         //| ### 4.1 Overview
         //| The system takes a model from an author (programmer or agent), returns messages about problems, and delivers a SysML v2 model to a coding agent and to the official reference tooling, which answers with a check result.
         //| ### 4.2 SysML context model
         //| See `architecture.sysml` (system as one part, author, coding agent, reference validator, flows, FR-1..FR-3 with `satisfy`; the rest follows in Plan).
-        //| ### 4.3 Integration with the existing system
-        //| Greenfield. See `research.md`.
+        //| ### 4.3 Overall architecture
+        //| > In the long run an architecture written in `.pyoil` supersedes this one, as proof of concept (maldun, 2026-12-22). Until then this section and the package `SnakeOILOverall` in `architecture.sysml` are the source. First form in the language: `ideas/overall_architecture.pyoil`.
+        //|
+        //| No technology here: the picture stays the same if everything is built differently.
+        //|
+        //| | Part | Responsibility | Gets | Gives | State |
+        //| |---|---|---|---|---|
+        //| | Vocabulary | The words a model is written with | – | words | exists (`vocabulary.py`, `lib/`) |
+        //| | Model finding | Finds the files that belong to a model, puts them in order and knows what each one offers to others | model files, plain models | the set of files, problems | new (first form in prototype round 04, `model_set.py`) |
+        //| | Overlay | Turns a model that uses Python into a plain model; the only part that runs code of a model | words, set of files, data files, the Core's verdict on its draft | plain models, problems | new (first form in prototype round 05, `overlay/`) |
+        //| | Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models, drafts of the Overlay to check | result, problems | exists as `reader/` and `writer/`, becomes strict |
+        //| | Messages | Tells the author what is wrong and where | problems of the three parts above | messages | exists (`diagnostics.py`) |
+        //| | Reference check | Asks the official tool whether it accepts a result | result | verdict | exists (`refcheck/`), learns to check files together |
+        //|
+        //| ```text
+        //| author ── model ──> Model finding ── files ──> Overlay <── data files ── author
+        //|                       ^      |                    |
+        //|                       └──────┼── plain models ────┘
+        //|                              └── plain set ──> Core ── result ──> coding agent, Reference check
+        //| Vocabulary ── words ──> Overlay, Core          Model finding, Overlay, Core ── problems ──> Messages ──> author
+        //| ```
+        //|
+        //| A model that is already plain goes from Model finding straight to the Core.
+        //|
+        //| The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
+        //|
+        //| **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the six rules, NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
+        //|
+        //| **Later parts,** drawn when their goal starts: Model checking (FR-6, FR-7, FR-22) and Way back (FR-8, SysML to a plain model). The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
+        //|
+        //| **Which part answers for what**
+        //|
+        //| | Part | Requirements |
+        //| |---|---|
+        //| | Vocabulary | FR-1, FR-3, FR-4, FR-5 (what can be written) |
+        //| | Model finding | FR-14, FR-15, FR-16, FR-17, FR-19, NFR-8, NFR-9 |
+        //| | Overlay | FR-23, FR-24, FR-25, FR-26, NFR-13 |
+        //| | Core | FR-2, FR-18, FR-21, FR-27, NFR-2, NFR-5 |
+        //| | Messages | FR-13 |
+        //| | Reference check | FR-10 |
+        //| | The whole system | FR-9, FR-11, FR-12, NFR-1, NFR-3, NFR-4, NFR-6, NFR-7, NFR-10, NFR-11, STAB-1 |
+        //|
+        //| Where two parts work on one item, the one named here answers for it. FR-24: the Overlay writes the plain model, the Core translates it. FR-26: the Overlay finds a missing promise, the Core keeps the promise in the result.
+        //|
+        //| Decided cuts (maldun, 2026-12-22): reading and writing together in one Core; Model finding as a part of its own. Alternatives, open questions with their defaults and what is left to the high-level spec: `tls-addendum-overall-architecture.md`, sections 3 and 4.
+        //|
+        //| ### 4.4 Integration with the existing system
+        //| The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding and Overlay are new.
         //|
         //| ## 5. Acceptance scenarios (end to end)
         //| - AC-1: A Python programmer writes the model of the snake game: board, snake, a key input, a requirement "the game ends on hitting a wall" with a formal condition and a prose hint, and three states (idle, running, over). They translate it; they get SysML v2 text with all of these, a warning that the prose hint is unverified, and the reference tooling accepts it.
         //| - AC-2: The same model with the requirement's condition referring to an undefined part is translated; the programmer sees the line and the name of the undefined part and gets no SysML output.
-        //| - AC-3: A programmer writes `engine.pyoil` (an engine with a requirement and an action, only the engine itself public) and `car.pyoil` (a car with a motor of that type). They translate `car`; they get a result for the car that names the engine's origin, a result for the engine, and the reference tooling accepts both together. The engine's requirement is listed in the report of the set, though the car cannot name it.
+        //| - AC-3: A programmer writes `engine.pyoil` (an engine with a private requirement and a private action) and `car.pyoil` (a car with a motor of that type). They translate `car`; they get a result for the car that names the engine's origin, a result for the engine, and the reference tooling accepts both together. The engine's requirement is listed in the report of the set, though the car cannot name it.
         //| - AC-4: The same project with `engine.pyoil` importing `car.pyoil` back (a cycle) is translated; the programmer sees both files and the line of each import, is told it is a cycle, and no result file is written.
         //| - AC-5: A programmer moves the project to another folder and machine and translates again; the results are identical.
         //|
@@ -15086,6 +15212,16 @@ package Spec_snakeoil {
         //| | OQ-9: Cycles between files | Medium | RESOLVED 2026-12-21 by maldun: option A, any cycle is an error naming the files (FR-19). Allowing cycles is a possible later goal. |
         //| | OQ-10: Interplay with the reverse translation (G-REVERSE, amendment A-55): SysML result files must give back the files | Medium | Plan of G-REVERSE; keep one result per file as default |
         //| | OQ-11: What "hidden" means for a requirement the importer must satisfy or trace | Medium | RESOLVED 2026-12-21 by maldun: hidden requirements still count in the importer's traces (FR-15). Open for Plan: how a trace shows a requirement the importer cannot name |
+        //| | OQ-12: Which goal builds FR-21 (marked code)? | High | Proposed: G-BEHAVIOR.UNSAFE |
+        //| | OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
+        //| | OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
+        //| | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
+        //| | OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-22 by maldun: G-IMPORT.PAIR; so PAIR covers named imports and names through a module (changes the default of OQ-7) |
+        //| | OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
+        //| | R-16: A rule built by running code gives back only its source text, not the finished rule | High: FR-25 | Prototype of G-OVERLAY.BUILD |
+        //| | R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
+        //| | OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
+        //| | OQ-19: Are plain models kept under version control? | Low | Yes, they are what is reviewed and translated |
         //|
         //| ### Prototype decisions
         //| | Item | Decision | Report or reason |
@@ -15096,6 +15232,7 @@ package Spec_snakeoil {
         //| | Demonstrators (FR-11, FR-12) | not needed | later goals, each decides its own prototype |
         //| | Behaviour of the reference tooling for dependent files (R-14) | not needed | Answered by a throwaway spike 2026-12-21, `ideas/cross-file-imports-notes.md` (feasibility only) |
         //| | Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Not started: it needs the approved TLS and a `run.md` filled by a person (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
+        //| | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md` (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
         //|
         //| ## 7. References
         //| - Research notes: specs/snakeoil/research.md
@@ -15109,6 +15246,16 @@ package Spec_snakeoil {
         //|
         //| ### Change of 2026-12-22 (not a feedback iteration)
         //| The items FR-14 to FR-20, NFR-8 to NFR-11 and STAB-1, their constraints, scenarios AC-3 to AC-5, risks R-14, R-15 and OQ-7 to OQ-11, the prototype decision for imports and the candidate goals G-IMPORT and G-CONCEPT were merged from `tls-addendum-model-imports.md`, which maldun approved on 2026-12-21. FR-20 is later and out of scope for now. The existing items are unchanged.
+        //|
+        //| The items FR-21 and FR-22, the questions OQ-12 to OQ-15 and the candidate goals G-BEHAVIOR and G-IMPORT.PROMISE were merged from `tls-addendum-promises.md`, which maldun approved on 2026-12-22. The existing items are unchanged.
+        //|
+        //| The item FR-23 and the questions OQ-16 and OQ-17 were merged from `tls-addendum-module-aliases.md` (Status Approved) on 2026-12-22 at maldun's request. The existing items are unchanged.
+        //|
+        //| FR-15 has a new text, approved by maldun on 2026-12-22 (chat, walkthrough of prototype round 04): everything a module defines can be used unless it is private; before, only what was marked public. The agent brought its outcome, AC-3 and the G-IMPORT.HIDING row in line with it. Reasons and pilot results: `ideas/visibility-notes.md`.
+        //|
+        //| The items FR-24 to FR-27 and NFR-13, the candidate goal G-OVERLAY, the risks R-16 and R-17, the questions OQ-18 and OQ-19 and the prototype decision for the overlay were merged from `tls-addendum-overlay.md`, which maldun approved on 2026-12-22. NFR-13 has the number 12 in the addendum, which was already planned for distribution (G-CONCEPT.DIST). FR-23 stays with G-IMPORT.PAIR until G-OVERLAY is agreed. The existing items are unchanged.
+        //|
+        //| Section 4.3 (overall architecture) was merged from `tls-addendum-overall-architecture.md`, which maldun approved on 2026-12-22. Requirements and outcomes are unchanged.
     }
     // file: high-level-spec.md
     package high_level_spec {

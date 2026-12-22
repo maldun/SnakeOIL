@@ -154,13 +154,59 @@ Used by Python programmers and coding agents on developer machines (Linux in thi
 - STAB-1: A model set ten times larger than the largest project we have still translates and checks with the same results, and a project moved to another folder or machine gives identical results.
   - Outcome: Given a generated set of many files in several folders, when translated on two machines, then it finishes without a noticeable wait for one edited file (hard bound in the high-level spec) and the results are identical.
 
-## 4. Context view (technology independent)
+## 4. Context view and overall architecture (technology independent)
 ### 4.1 Overview
 The system takes a model from an author (programmer or agent), returns messages about problems, and delivers a SysML v2 model to a coding agent and to the official reference tooling, which answers with a check result.
 ### 4.2 SysML context model
 See `architecture.sysml` (system as one part, author, coding agent, reference validator, flows, FR-1..FR-3 with `satisfy`; the rest follows in Plan).
-### 4.3 Integration with the existing system
-Greenfield. See `research.md`.
+### 4.3 Overall architecture
+> In the long run an architecture written in `.pyoil` supersedes this one, as proof of concept (maldun, 2026-12-22). Until then this section and the package `SnakeOILOverall` in `architecture.sysml` are the source. First form in the language: `ideas/overall_architecture.pyoil`.
+
+No technology here: the picture stays the same if everything is built differently.
+
+| Part | Responsibility | Gets | Gives | State |
+|---|---|---|---|---|
+| Vocabulary | The words a model is written with | – | words | exists (`vocabulary.py`, `lib/`) |
+| Model finding | Finds the files that belong to a model, puts them in order and knows what each one offers to others | model files, plain models | the set of files, problems | new (first form in prototype round 04, `model_set.py`) |
+| Overlay | Turns a model that uses Python into a plain model; the only part that runs code of a model | words, set of files, data files, the Core's verdict on its draft | plain models, problems | new (first form in prototype round 05, `overlay/`) |
+| Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models, drafts of the Overlay to check | result, problems | exists as `reader/` and `writer/`, becomes strict |
+| Messages | Tells the author what is wrong and where | problems of the three parts above | messages | exists (`diagnostics.py`) |
+| Reference check | Asks the official tool whether it accepts a result | result | verdict | exists (`refcheck/`), learns to check files together |
+
+```text
+author ── model ──> Model finding ── files ──> Overlay <── data files ── author
+                      ^      |                    |
+                      └──────┼── plain models ────┘
+                             └── plain set ──> Core ── result ──> coding agent, Reference check
+Vocabulary ── words ──> Overlay, Core          Model finding, Overlay, Core ── problems ──> Messages ──> author
+```
+
+A model that is already plain goes from Model finding straight to the Core.
+
+The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
+
+**Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the six rules, NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
+
+**Later parts,** drawn when their goal starts: Model checking (FR-6, FR-7, FR-22) and Way back (FR-8, SysML to a plain model). The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
+
+**Which part answers for what**
+
+| Part | Requirements |
+|---|---|
+| Vocabulary | FR-1, FR-3, FR-4, FR-5 (what can be written) |
+| Model finding | FR-14, FR-15, FR-16, FR-17, FR-19, NFR-8, NFR-9 |
+| Overlay | FR-23, FR-24, FR-25, FR-26, NFR-13 |
+| Core | FR-2, FR-18, FR-21, FR-27, NFR-2, NFR-5 |
+| Messages | FR-13 |
+| Reference check | FR-10 |
+| The whole system | FR-9, FR-11, FR-12, NFR-1, NFR-3, NFR-4, NFR-6, NFR-7, NFR-10, NFR-11, STAB-1 |
+
+Where two parts work on one item, the one named here answers for it. FR-24: the Overlay writes the plain model, the Core translates it. FR-26: the Overlay finds a missing promise, the Core keeps the promise in the result.
+
+Decided cuts (maldun, 2026-12-22): reading and writing together in one Core; Model finding as a part of its own. Alternatives, open questions with their defaults and what is left to the high-level spec: `tls-addendum-overall-architecture.md`, sections 3 and 4.
+
+### 4.4 Integration with the existing system
+The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding and Overlay are new.
 
 ## 5. Acceptance scenarios (end to end)
 - AC-1: A Python programmer writes the model of the snake game: board, snake, a key input, a requirement "the game ends on hitting a wall" with a formal condition and a prose hint, and three states (idle, running, over). They translate it; they get SysML v2 text with all of these, a warning that the prose hint is unverified, and the reference tooling accepts it.
@@ -229,3 +275,5 @@ The item FR-23 and the questions OQ-16 and OQ-17 were merged from `tls-addendum-
 FR-15 has a new text, approved by maldun on 2026-12-22 (chat, walkthrough of prototype round 04): everything a module defines can be used unless it is private; before, only what was marked public. The agent brought its outcome, AC-3 and the G-IMPORT.HIDING row in line with it. Reasons and pilot results: `ideas/visibility-notes.md`.
 
 The items FR-24 to FR-27 and NFR-13, the candidate goal G-OVERLAY, the risks R-16 and R-17, the questions OQ-18 and OQ-19 and the prototype decision for the overlay were merged from `tls-addendum-overlay.md`, which maldun approved on 2026-12-22. NFR-13 has the number 12 in the addendum, which was already planned for distribution (G-CONCEPT.DIST). FR-23 stays with G-IMPORT.PAIR until G-OVERLAY is agreed. The existing items are unchanged.
+
+Section 4.3 (overall architecture) was merged from `tls-addendum-overall-architecture.md`, which maldun approved on 2026-12-22. Requirements and outcomes are unchanged.

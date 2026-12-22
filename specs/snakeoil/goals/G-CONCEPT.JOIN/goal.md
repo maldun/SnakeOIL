@@ -5,13 +5,15 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-CONCEPT
 - Statement: In one model a part can be connected and also answer for requirements, and what reaches the edge of a system can be passed on to a part inside it.
-- Exit criterion: OC-1 to OC-5 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-6 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/concept.join
 - Subgoals: –
-- Status: Proposed
-- Note (2026-12-22): drafted by the agent at maldun's request, from the first two gaps of `tls-addendum-overall-architecture.md`, section 6. Goes before G-CONCEPT.TL, which cannot mirror the architecture without it. Proposed: independent of G-BEHAVIOR and G-IMPORT, so it need not wait for the rest of G-CONCEPT; to decide by maldun.
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-22
+- Agreement confirmed by maldun on 2026-12-22 (chat) for the text as changed afterwards: OC-6, the chosen form, the start before G-BEHAVIOR (`e7a14d6`); recorded by the agent.
+- Note (2026-12-22): drafted by the agent at maldun's request, from the first three gaps of `tls-addendum-overall-architecture.md`, section 6. Goes before G-CONCEPT.TL, which cannot mirror the architecture without it. Decided by maldun (2026-12-22): it starts before G-BEHAVIOR is done, the rest of G-CONCEPT still waits; numbers on requirements (the third gap) belong to it.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -21,6 +23,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-3 | Given a line that passes on the wrong kind of thing, or in the wrong direction, or names a part, port or requirement that does not exist, when it is translated, then the user is told file, line and reason, and no result is written | FR-13, NFR-3 |
 | OC-4 | Given the overall architecture of SnakeOIL as a model, when its four missing lines and its 24 responsibilities are added, then it is translated, the reference tooling accepts it without a warning, and the responsibilities are the same as in the written architecture | FR-3, FR-4 |
 | OC-5 | Given the new forms, when a Python programmer opens the model, then the usual editor and style checks find no fault; and every model that worked before gives the same result as before | FR-1, FR-2 |
+| OC-6 | Given a requirement with a number and only a text, when a part answers for it, then the result shows the number, the text and the part | FR-4, FR-2 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -38,30 +41,44 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Python: `connect("model", ModelFinding.model)` | Clean in ruff, mypy and pyright. The editor does not notice a typing error in the string; the translator reports it |
 | Python: after the class, `connect(SnakeOIL.model, SnakeOIL.ModelFinding.model)` | Clean in all three, and names are checked by the editor; but the line stands outside the system it belongs to |
 | Python: `satisfy(FR24, by="ModelFinding")` inside the system | Clean in all three |
+| Python: the chosen form below, with variables | `connect` clean in ruff, mypy and pyright; a typing error (`SnakeOIL.modle`) is found by mypy and pyright; runs as real Python with the vocabulary of prototype round 05. `satisfy(..., by=SnakeOIL.ModelFinding)` needs a wider type of `by` (a string only today) |
+| The same in the translator of today | The variables are errors, but `connect` and `satisfy` outside a class are only warned about and ignored: they must not be lost any more |
 
-## Proposed forms (to decide by maldun)
+## Chosen form (maldun, 2026-12-22)
+"Option 3 is the solution one would do in actual Python. It is clean and explicit. Everything else is not consistent and needs guessing." So: real names, no strings, after the class; variables keep the lines short.
+
 ```python
+@requirement(id="FR-14")
+class UseOtherFiles(Requirement):
+    """A model uses definitions of another file."""
+
+
 class SnakeOIL(Part):
     model: Conjugate[ModelPort]
 
     class ModelFinding(Part):
         model: Conjugate[ModelPort]
 
-    model_on = connect("model", ModelFinding.model)   # the system's own port as a string, as in subsets("parts")
-    fr14 = satisfy(FR14, by="ModelFinding")           # as today, now also for a part written inside the system
+
+so_model = SnakeOIL.model
+finding_model = SnakeOIL.ModelFinding.model
+connect(so_model, finding_model)
+
+satisfy(UseOtherFiles, by=SnakeOIL.ModelFinding)
 ```
 
-## Open questions
+## Open questions (Plan)
 | Question | Proposal |
 |---|---|
-| A word of its own for passing on (`passes_on(...)`) instead of `connect`? | No: `connect` with a string; one word less to learn |
-| Is a number on such a requirement (`FR-24`, the third gap) part of this goal? | No, it was not asked for; it is small and would fit, because the SysML form is accepted |
-| Deeper paths (`Outer.Inner.port`, limit D-6)? | No: one level at a time |
+| Where does the line stand in the result, although it is written outside the class? | In the innermost part that holds both ends, here `SnakeOIL` |
+| Do the variables appear in the result? | No, they are only short names: the same model without them gives the same result. (`Car = Automobile` for a class stays an alias, as today) |
+| Do the forms of today stay valid (`connect` inside the class, `satisfy(..., by="system.sub1")`)? | Yes; `connect(Vocabulary.words, Core.words)` inside the class uses real names already. New examples use names, not strings |
+| How deep may a path be (limit D-6)? | As deep as the classes are nested, because the names exist anyway; to confirm in Plan |
 
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
-| Responsibility and passing on as two subgoals | | Proposed: keep together; both are small, and OC-4 needs both | |
+| Responsibility, passing on and numbers as subgoals of their own | | Proposed: keep together; all are small, and OC-4 needs the first two | |
 
 ## Scope
 | Item | In/Out | Reason |

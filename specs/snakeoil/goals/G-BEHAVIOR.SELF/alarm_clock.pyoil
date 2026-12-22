@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MPL-2.0
+"""
+This is a simple alarm clock app. It has a timer that can be set. The timer counts down
+and raises an alarm.
+"""
+
+from enum import Enum
+
+import snakeoil as so
+
+class Status(Enum):
+    OPEN = "active"
+    CLOSED = "inactive"
+
+class AlarmClock(so.Part):
+    run_time: so.attribute[so.seconds] = so.seconds(10)
+    clock: so.attribute[Status] = Status.CLOSED
+    alarm: so.attribute[Status] = Status.CLOSED
+
+    
+class Usage(so.StateMachine):
+    subject = AlarmClock
+
+    class Idle(so.State):
+        initial = True
+
+    class CountDown(so.State):
+        """The Alarm Clock Counts down"""
+
+    class Alarm(so.State):
+        """The Alarm clock sounds the alarm"""
+
+    @so.on("start", Idle, CountDown)
+    @so.effect
+    def start(ac: AlarmClock, time: so.seconds)  -> None:
+        ac.clock = Status.OPEN
+        ac.run_time = time
+
+    @so.after(AlarmClock.run_time, CountDown, Alarm)
+    @so.effect
+    def sound(ac: AlarmClock)  -> None:
+        ac.clock = Status.CLOSED
+        ac.alarm = Status.OPEN
+
+    @so.on("close",Alarm, Idle)
+    @so.effect
+    def close(ac: AlarmClock)  -> None:
+        assert ac.clock == Status.CLOSED
+        ac.alarm = Status.CLOSED
+
+
+def one_use(use: Usage) -> None:
+    """Use the alarm clock"""
+    use.start(so.seconds(5))
+    use.wait(so.seconds(5))
+    assert use.state is Usage.Alarm
+    use.close()
+    assert use.state is Usage.Idle

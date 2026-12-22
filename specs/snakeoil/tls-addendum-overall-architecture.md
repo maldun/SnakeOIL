@@ -2,11 +2,13 @@
 
 Sign with: M-x requirement-sign
 
-**Status:** Draft
+**Status:** Approved
 **Owner:** maldun   **Date:** 2026-12-22
-**Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new section 4.3, overall architecture. On approval it moves into `top-level-spec.md` and `architecture.sysml`, after prototype round 05 has ended (that round is tied to the present text). Drafted by the agent at maldun's request of 2026-12-22.
+**Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new section 4.3, overall architecture. On approval it moves into `top-level-spec.md` and `architecture.sysml`. Compared with the report of prototype round 05 on 2026-12-22 (section 7). Drafted by the agent at maldun's request of 2026-12-22.
 
-Approved by:
+Approved by: owner
+
+Merged into `top-level-spec.md` (section 4.3) and `architecture.sysml` (package `SnakeOILOverall`) on 2026-12-22. This file stays as the record, for sections 3, 4, 6 and 7.
 
 > **Note (maldun, 2026-12-22): in the long run an architecture written in `.pyoil` supersedes this one, as proof of concept.** Until then this text and `architecture.sysml` are the source. The way there is G-CONCEPT.TL, which first mirrors the architecture in `snake_oil_core.pyoil`. How it looks in the language of today: `ideas/overall_architecture.pyoil` (section 6).
 
@@ -19,8 +21,8 @@ No technology here: the picture stays the same if everything is built differentl
 |---|---|---|---|---|
 | Vocabulary | The words a model is written with | – | words | exists (`vocabulary.py`, `lib/`) |
 | Model finding | Finds the files that belong to a model, puts them in order and knows what each one offers to others | model files, plain models | the set of files, problems | new (first form in prototype round 04, `model_set.py`) |
-| Overlay | Turns a model that uses Python into a plain model; the only part that runs code of a model | words, set of files, data files | plain models, problems | new (prototype round 05) |
-| Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models | result, problems | exists as `reader/` and `writer/`, becomes strict |
+| Overlay | Turns a model that uses Python into a plain model; the only part that runs code of a model | words, set of files, data files, the Core's verdict on its draft | plain models, problems | new (first form in prototype round 05, `overlay/`) |
+| Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models, drafts of the Overlay to check | result, problems | exists as `reader/` and `writer/`, becomes strict |
 | Messages | Tells the author what is wrong and where | problems of the three parts above | messages | exists (`diagnostics.py`) |
 | Reference check | Asks the official tool whether it accepts a result | result | verdict | exists (`refcheck/`), learns to check files together |
 
@@ -33,6 +35,8 @@ Vocabulary ── words ──> Overlay, Core          Model finding, Overlay, C
 ```
 
 A model that is already plain goes from Model finding straight to the Core.
+
+The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
 
 **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the six rules, NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
 
@@ -63,7 +67,7 @@ Where two parts work on one item, the one named here answers for it. FR-24: the 
 | Question | Impact | Default until decided |
 |---|---|---|
 | Who notices that a plain model is outdated (rule 5 of the overlay)? | Low | Model finding, because it chooses the file |
-| Does round 05 change a border? | Medium | Its report is read before this is merged |
+| Who shows the problems of the Overlay? They look like Python's own (traceback), as maldun asked for in round 05, and the prototype prints them itself | Low | Messages shows them all; the Overlay hands over the course of calls with the problem. The debugger (`--pdb`) stays with the Overlay |
 
 Left to the high-level spec, because it depends on technology: how running code is separated from the rest (R-17), whether the parts are one program or several, and the development environment (node N-6), which is a tool of the project and not a part of the product.
 
@@ -86,6 +90,8 @@ package SnakeOILOverall {
         in item words : Words;
         in item sources : ModelSet;
         in item data : DataFile;
+        in item refused : Problem;
+        out item draft : PlainModel;
         out item plain : PlainModel;
         out item problems : Problem;
     }
@@ -99,6 +105,7 @@ package SnakeOILOverall {
     part def Core {
         in item words : Words;
         in item models : ModelSet;
+        in item draft : PlainModel;
         out item result : Result;
         out item problems : Problem;
     }
@@ -124,6 +131,8 @@ package SnakeOILOverall {
         flow of Words from vocabulary.words to overlay.words;
         flow of Words from vocabulary.words to core.words;
         flow of ModelSet from finding.sources to overlay.sources;
+        flow of PlainModel from overlay.draft to core.draft;
+        flow of Problem from core.problems to overlay.refused;
         flow of PlainModel from overlay.plain to finding.plainFiles;
         flow of ModelSet from finding.plainSet to core.models;
         flow of Result from core.result to referenceCheck.result;
@@ -147,7 +156,7 @@ package SnakeOILOverall {
 ```
 
 ## 6. The same in `.pyoil`
-`ideas/overall_architecture.pyoil` says the same in the language of today: 188 lines, translated without an error, accepted by the reference tooling, clean under ruff and mypy (2026-12-22). What the language cannot say yet, and what stands there instead:
+`ideas/overall_architecture.pyoil` says the same in the language of today: 193 lines, translated without an error, accepted by the reference tooling, clean under ruff and mypy (2026-12-22). What the language cannot say yet, and what stands there instead:
 
 | Missing | Seen as | Written instead |
 |---|---|---|
@@ -156,4 +165,15 @@ package SnakeOILOverall {
 | A number on a requirement without a formula, such as `FR-24`, that can be satisfied | `'…' is no requirement definition` | Numbers in the text |
 | A flow between parts that names only the information | `flow` exists only between steps of an action | A port definition for each item, 8 in all |
 
-The first two are needed before a `.pyoil` file can supersede this architecture; the first weighs most, because the assignment of requirements to parts is half of it.
+The first three go into G-CONCEPT.JOIN (maldun, 2026-12-22). The first two are needed before a `.pyoil` file can supersede this architecture; the first weighs most, because the assignment of requirements to parts is half of it.
+
+## 7. Compared with prototype round 05
+Read on 2026-12-22: the signed report and the code on `prototype/overlay`.
+
+| Seen | Effect here |
+|---|---|
+| The Overlay lets the Core check the plain model before it is written (`overlay/build.py`) | New arrow in both directions, added above |
+| The choice between `engine.pyoil` and `engine.pure.pyoil` is made where files are found (`model_set.py`) | Confirms Model finding as a part of its own |
+| Names of a part exist at run time (`vocabulary.py`), otherwise accepted models could not be run | No change of a border: Vocabulary also serves models that run |
+| The Overlay prints its problems itself (`overlay/problems.py`) | Open question in section 4 |
+| The Overlay uses file reading and writing of the translate command, and the writer of the Core | For Plan: both should go over the border, not into the inside of the Core |

@@ -11,7 +11,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Line of work: goal/concept
 - Subgoals: G-CONCEPT.JOIN (before TL), G-CONCEPT.TL, G-CONCEPT.SPLIT (after TL), G-CONCEPT.DIST (after SPLIT), G-CONCEPT.OWN (independent, any time), G-CONCEPT.PROOF (last)
 - Status: Proposed
-- Order (maldun, 2026-12-22): waits until G-BEHAVIOR is done.
+- Order (maldun, 2026-12-22): waits until G-BEHAVIOR is done, except G-CONCEPT.JOIN, which starts before.
 - Note (maldun, 2026-12-21): `input/snake_oil.pyoil` is a very rough draft with no clear measurable target; focus stays on the core language. The components it names (reader and interface, pre-processor, module library, development procedure) are closer to nodes than to goals; they are listed under "Not goals" and become goals only with a target of their own. The core component is the one part whose place in the architecture is certain.
 
 ## Outcome criteria
@@ -30,7 +30,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
-| G-CONCEPT.JOIN: parts that are connected also answer for requirements, and ports are passed on into a system | proposed, before TL | The overall architecture cannot be written fully in the language without it (tried 2026-12-22) | |
+| G-CONCEPT.JOIN: parts that are connected also answer for requirements, and ports are passed on into a system | split, before TL | The overall architecture cannot be written fully in the language without it (tried 2026-12-22); starts before G-BEHAVIOR is done (maldun) | 2026-12-22 |
 | G-CONCEPT.TL: `snake_oil_core.pyoil` mirrors the top-level spec and the top-level architecture of the core | split, first | maldun: measurable target; the core is the certain part | 2026-12-21 |
 | Components of `snake_oil.pyoil` as subgoals (core both directions, reader and interface, pre-processor, module library, development procedure) | not goals | maldun: closer to nodes than targets; each becomes a goal only with its own measurable target | 2026-12-21 |
 | G-CONCEPT.SPLIT: each component of the core is described self-contained and its interfaces are defined, so it can be split into modules | split, after TL | maldun: measurable (extract a component alone and run its checks); long-run aim is that SnakeOIL one day replaces the current way of working with skills | 2026-12-21 |

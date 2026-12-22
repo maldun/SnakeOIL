@@ -3,6 +3,8 @@
 // Every interface IF-nnn is one port def <'IF-nnn.port'>: the provider has the port, each consumer the
 // conjugate, and a connection in the closest common parent links them. A boundary interface of an
 // inner node is a port of that node, bound to the port of the child that realizes it.
+// The package SnakeOILOverall at the end is the overall architecture of the top-level spec (section 4.3);
+// Plan refines it into the node tree.
 // Checked by decomp_check.py (M1 to M7); node, code and module map: decomposition.yaml, A-23, F-15.
 package SnakeOILArchitecture {
     private import ScalarValues::*;
@@ -954,6 +956,8 @@ package SnakeOILArchitecture {
     satisfy reqSrd106Node by system.reader.structureReader;
     requirement reqSrd126Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd126;
     satisfy reqSrd126Node by system.reader.structureReader;
+    requirement reqSrd127Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd127;
+    satisfy reqSrd127Node by system.reader.structureReader;
     requirement reqSrd107Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd107;
     satisfy reqSrd107Node by system.reader.structureReader;
     requirement reqSrd108Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd108;
@@ -1120,4 +1124,84 @@ package SnakeOILArchitecture {
     satisfy reqRqw014Node by system.writer.requirementWriter;
     requirement reqRqw015Node : Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer::requirements::ReqRqw015;
     satisfy reqRqw015Node by system.writer.requirementWriter;
+}
+
+// Overall architecture, technology free: approved by maldun on 2026-12-22 (top-level-spec.md, 4.3).
+package SnakeOILOverall {
+    item def Model { doc /* what the author writes; may use Python */ }
+    item def DataFile { doc /* data of the project a model is built from */ }
+    item def PlainModel { doc /* a model with nothing left to run */ }
+    item def ModelSet { doc /* the files of a model that belong together, in order, and what each offers */ }
+    item def Words { doc /* the names a model is written with */ }
+    item def Result { doc /* the SysML model */ }
+    item def Problem { doc /* place in the model and what is wrong */ }
+    item def Verdict { doc /* accepted or not, and why */ }
+
+    part def Vocabulary { out item words : Words; }
+    part def Overlay {
+        in item words : Words;
+        in item sources : ModelSet;
+        in item data : DataFile;
+        in item refused : Problem;
+        out item draft : PlainModel;
+        out item plain : PlainModel;
+        out item problems : Problem;
+    }
+    part def ModelFinding {
+        in item files : Model;
+        in item plainFiles : PlainModel;
+        out item sources : ModelSet;
+        out item plainSet : ModelSet;
+        out item problems : Problem;
+    }
+    part def Core {
+        in item words : Words;
+        in item models : ModelSet;
+        in item draft : PlainModel;
+        out item result : Result;
+        out item problems : Problem;
+    }
+    part def Messages {
+        in item fromOverlay : Problem;
+        in item fromFinding : Problem;
+        in item fromCore : Problem;
+        out item shown : Problem;
+    }
+    part def ReferenceCheck {
+        in item result : Result;
+        out item verdict : Verdict;
+    }
+
+    part def SnakeOIL {
+        part vocabulary : Vocabulary;
+        part overlay : Overlay;
+        part finding : ModelFinding;
+        part core : Core;
+        part messages : Messages;
+        part referenceCheck : ReferenceCheck;
+
+        flow of Words from vocabulary.words to overlay.words;
+        flow of Words from vocabulary.words to core.words;
+        flow of ModelSet from finding.sources to overlay.sources;
+        flow of PlainModel from overlay.draft to core.draft;
+        flow of Problem from core.problems to overlay.refused;
+        flow of PlainModel from overlay.plain to finding.plainFiles;
+        flow of ModelSet from finding.plainSet to core.models;
+        flow of Result from core.result to referenceCheck.result;
+        flow of Problem from overlay.problems to messages.fromOverlay;
+        flow of Problem from finding.problems to messages.fromFinding;
+        flow of Problem from core.problems to messages.fromCore;
+    }
+
+    part def Author { out item model : Model; out item data : DataFile; in item problems : Problem; }
+    part def CodingAgent { in item result : Result; }
+    part context {
+        part author : Author;
+        part system : SnakeOIL;
+        part codingAgent : CodingAgent;
+        flow of Model from author.model to system.finding.files;
+        flow of DataFile from author.data to system.overlay.data;
+        flow of Problem from system.messages.shown to author.problems;
+        flow of Result from system.core.result to codingAgent.result;
+    }
 }
