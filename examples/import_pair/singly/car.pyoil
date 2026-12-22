@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MPL-2.0
+"""A car with an engine from another file."""
+
+from engine import Engine, Kilowatt
+from snakeoil import Part, attribute, requirement
+
+
+class Car(Part):
+    """A car."""
+
+    motor: Engine
+    needed: attribute[Kilowatt]
+
+
+@requirement(id="R-CAR-1")
+class StrongEnough:
+    """The motor is strong enough for the car."""
+
+    subject = Car
+    constraint = lambda c: c.motor.power >= c.needed  # noqa: E731

@@ -34,6 +34,8 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Fixes of A-22 (N-2.1, N-3.1) | REQ-SRD-108, REQ-SWR-014, REQ-REF-010 | real | T-49 | see git log | 2026-12-05 | a class without a base is an error; an underscore between two digits stays; the OMG training and derivation ports translate and the real pilot accepts them; D-15, D-16 |
 | Fixes of A-24 (N-2.1 to N-2.3) | REQ-SRD-109 to 118, REQ-RQR-030 to 033 | real | T-50 | see git log | 2026-12-05 | unsupported decorators, class keywords and members of classes, state machines and requirements are errors instead of being dropped; a late string in a requirement class warns |
 | Attribute forms of the class marks (A-25, N-2.1) | REQ-SRD-119 | real | T-51 | see git log | 2026-12-05 | `@snakeoil.abstract`, `private`, `public`, `usage` count as the plain marks |
+| Models that import files of the same folder (G-IMPORT.PAIR, round 04) | FR-14, FR-17, FR-19, NFR-8 | working | – | branch `prototype/import` | 2026-12-22 | `model_set.py`, `support/imports.py`, `refcheck check --together`; both results accepted by the real pilot; gaps in `rounds/04/prototype-report.md` |
+| Names through a module (G-IMPORT.PAIR, round 04) | FR-23 | working | – | branch `prototype/import` | 2026-12-22 | `module_names.py`; `so.Part`, `e.Engine` |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.

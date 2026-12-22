@@ -1,0 +1,27 @@
+# Prototype validation: G-IMPORT.PAIR, round 04
+
+Sign with: M-x requirement-sign
+
+**Validated by:**
+**Date:**
+
+Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOIL-prototype-import`; `specs/snakeoil/prototype/rounds/04/try/try.sh` runs parts A to D and the wrong cases 1 to 6
+
+## Outcomes
+| Item | What the user tried (Given / When from the outcome) | What was observed | Result (met / partly / not met / not tried) | Finding |
+|---|---|---|---|---|
+| FR-14 | Parts A and B: the car with the engine of `engine.pyoil`; is the origin visible, are both results ACCEPTED? Then change `engine.pyoil` and translate again | | | |
+| FR-17 | Case 5: `engine.pyoil` lies only in the folder `elsewhere` | | | |
+| FR-19 | Cases 1 to 4: missing file, wrong name, cycle, file name `my-engine`; are file, line, reason and chain clear, is nothing written? | | | |
+| FR-23 | Part C (`so.Part`, `e.Engine`): identical to A? Case 6: a wrong name through the module | | | |
+| NFR-8 | Part D: the pair copied to another folder, identical to A? | | | |
+
+## Beyond the outcomes
+Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to ASM-7), above all:
+- ASM-1: the engine's result is written beside the car's.
+- ASM-3: everything not marked `@private` can be imported now; G-IMPORT.HIDING would turn this round.
+- Things noticed:
+
+## What this changes
+| Finding | Goes to | Change |
+|---|---|---|

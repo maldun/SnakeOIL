@@ -12,6 +12,7 @@ from snakeoil.refcheck.corpus import run_corpus
 from snakeoil.refcheck.fetch import UrlDownloader, fetch_examples
 from snakeoil.refcheck.pins import read_pins
 from snakeoil.refcheck.runner import ContainerRunner
+from snakeoil.refcheck.together import check_together
 
 
 def pins_problem(project: Path, out: TextIO) -> bool:
@@ -38,10 +39,7 @@ def main(
     pilot = runner or ContainerRunner(project)
     match list(argv):
         case ["check", *files] if files:
-            if pins_problem(project, out):
-                return FAILED
-            tag = read_pins(project).pilot_tag
-            return combined_code([check_file(Path(f), pilot, tag, out) for f in files])
+            return _check(files, project, pilot, out)
         case ["corpus", listing]:
             if pins_problem(project, out):
                 return FAILED
@@ -51,6 +49,16 @@ def main(
         case _:
             print(USAGE, file=out)
             return FAILED
+
+
+def _check(files: Sequence[str], project: Path, pilot: Any, out: TextIO) -> int:
+    """The command `check`: each file alone, or all in one session."""
+    if pins_problem(project, out):
+        return FAILED
+    tag = read_pins(project).pilot_tag
+    if files[0] == "--together":
+        return check_together([Path(f) for f in files[1:]], pilot, tag, out)
+    return combined_code([check_file(Path(f), pilot, tag, out) for f in files])
 
 
 def _fetch(project: Path, downloader: Any, out: TextIO) -> int:

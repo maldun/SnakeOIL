@@ -10,3 +10,9 @@ RESERVED_NAMES: Final[frozenset[str]] = frozenset({"start", "self"})
 KINDS: Final = ("error", "warning")
 
 USAGE: Final = "usage: python -m snakeoil translate MODEL.pyoil [-o OUT.sysml]"
+
+SUFFIX: Final = ".pyoil"  # of a model file
+
+LANGUAGE: Final = "snakeoil"  # the module of the language itself
+
+OTHER_MODULES: Final = ("typing", "__future__")  # imports the readers know and skip

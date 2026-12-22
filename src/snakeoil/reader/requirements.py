@@ -17,6 +17,7 @@ from snakeoil.model import (
     StructureModel,
 )
 from snakeoil.support.expressions import Expressions, Stop, unsupported
+from snakeoil.support.imports import FileImports, ParsedFile
 from snakeoil.support.source import decorator_text, source_name, written_name
 
 
@@ -104,10 +105,14 @@ def _single_return(function: ast.FunctionDef) -> ast.expr:
 
 class _Reader:
     def __init__(
-        self, file: str, structure: StructureModel, diagnostics: Diagnostics
+        self,
+        file: str,
+        structure: StructureModel,
+        diagnostics: Diagnostics,
+        imports: FileImports,
     ) -> None:
         self.file = file
-        self.parts = {part.name: part for part in structure.parts}
+        self.parts = imports.parts | {part.name: part for part in structure.parts}
         self.diagnostics = diagnostics
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
@@ -430,14 +435,20 @@ def _decorator_problem(node: ast.ClassDef, at_top: bool) -> str | None:
 
 
 def read_requirements(
-    source: str, file: str, structure: StructureModel, diagnostics: Diagnostics
+    source: str,
+    file: str,
+    structure: StructureModel,
+    diagnostics: Diagnostics,
+    *,
+    parsed: ParsedFile | None = None,
 ) -> RequirementModel:
     """Read the requirement classes of a model; problems go to the diagnostics."""
     try:
-        tree = ast.parse(source, filename=file)
+        parsed = parsed or ParsedFile(ast.parse(source, filename=file))
     except SyntaxError:
         return RequirementModel()  # the structure reader has reported it
-    reader = _Reader(file, structure, diagnostics)
+    tree = parsed.tree
+    reader = _Reader(file, structure, diagnostics, parsed.imports)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
     classes = sorted(
