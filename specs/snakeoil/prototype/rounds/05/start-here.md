@@ -1,6 +1,6 @@
 # Start here: round 05, G-OVERLAY.BUILD
 
-For the agent of the fresh session. maldun runs this round on **Sonnet** (their decision of 2026-12-22, for this round; the rule in `CLAUDE.md` says Opus for Explore and stays).
+For the agent of the fresh session. This round runs on **Sonnet**: building code does, prototype runs included (maldun, 2026-12-22, `CLAUDE.md`).
 
 ## Read first, in this order
 1. `run.md` beside this file: what you may do, what not, when to stop. Signed by maldun.

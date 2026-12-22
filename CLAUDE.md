@@ -34,8 +34,8 @@ denied to agent edits. A change is staged in `specs/snakeoil/staging/<name>/` wi
 that maldun runs from the repository root. Approved, Verified and Validated are set by people only.
 
 ## Working rules
-- Models (maldun, 2026-12-22): the Explore phase (prototype runs included) runs on Opus, all other
-  phases on Sonnet. An agent started for a phase gets that model; the session's own model is switched
+- Models (maldun, 2026-12-22): the Explore phase (research, discussion, drafting goals and top-level items)
+  runs on Opus; building code runs on Sonnet, prototype runs included, and so do all other phases. An agent started for a phase gets that model; the session's own model is switched
   by maldun with `/model`, so say so when a phase change needs it.
 - Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
 - Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
