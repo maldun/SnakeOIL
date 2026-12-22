@@ -96,12 +96,14 @@ No high-level spec, requirement or architecture drafts were written in this run;
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Reading back rules from the syntax tree | `overlay/rules.py` |  |  |
-| Running, writing built classes, assembling | `overlay/` |  |  |
-| Members that exist at run time, recorded marks | `vocabulary.py` |  |  |
-| `.pure` in the core | `support/source.py`, `model_set.py`, `translate.py` |  |  |
-| Sensor example and wrong cases | `examples/overlay_sensors/`, `rounds/05/try/` |  |  |
-| Choices ASM-1 to ASM-7 | above |  |  |
+| Reading back rules from the syntax tree | `overlay/rules.py` | adapt | Works; a rule without source is refused, and Plan has to say which forms are accepted |
+| Running, writing built classes, assembling | `overlay/` | adapt | Works; only parts and requirements can be built, and running is not restricted (NFR-13) |
+| Members that exist at run time, recorded marks | `vocabulary.py` | adapt | Needed to run accepted models; a decision about the language |
+| `.pure` in the core | `support/source.py`, `model_set.py`, `translate.py` | adapt | Works; an outdated plain model is not yet reported |
+| Sensor example and wrong cases | `examples/overlay_sensors/`, `rounds/05/try/` | adopt | Can become the accepted cases |
+| Choices ASM-1 to ASM-7 | above | adapt | ASM-3 and ASM-5 decided; the others are reviewed in Plan |
+
+The table was filled after the signature, as the agent had suggested: maldun, 2026-12-22 (chat): "fill the carry-over table as you suggested".
 
 **Decided by:** Mal'Dun Finsterschreck
 **Date:** 2026-12-22

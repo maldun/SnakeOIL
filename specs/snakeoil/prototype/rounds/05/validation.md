@@ -2,8 +2,8 @@
 
 Sign with: M-x requirement-sign
 
-**Validated by:**
-**Date:**
+**Validated by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 
 Prototype state: branch `prototype/overlay` · Where it ran: worktree `../SnakeOIL-prototype-overlay`; `examples/overlay_sensors/` and the wrong cases in `specs/snakeoil/prototype/rounds/05/try/`
 
