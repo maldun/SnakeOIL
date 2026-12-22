@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Sketch: a square root by Newton's method, described in three layers.
+
+Example for `algorithms-notes.md`. Written by the agent, decides nothing, and does not translate yet:
+the loop, the formula and the requirement as a function are missing in the language.
+"""
+
+import snakeoil as so
+
+
+class Solver(so.Part):
+    """Looks for the number whose square is `a`."""
+
+    a: float = 2.0
+    tol: float = 1e-9
+    x: float = 2.0
+    steps: int = 0
+
+
+def next_guess(a: float, x: float) -> float:
+    """Formula: one step of Newton's method."""
+    return (x + a / x) / 2
+
+
+@so.effect
+def solve(s: Solver) -> None:
+    """Procedure: repeat the step until the result is good enough, at most 50 times."""
+    s.x = s.a
+    s.steps = 0
+    while abs(s.x * s.x - s.a) > s.tol and s.steps < 50:
+        s.x = next_guess(s.a, s.x)
+        s.steps += 1
+
+
+@so.requirement(id="REQ-ROOT-001")
+def good_enough(s: Solver) -> bool:
+    """Promise: a solver that stopped before the last allowed step is accurate enough."""
+    if 0 < s.steps < 50:
+        assert abs(s.x * s.x - s.a) <= s.tol
+    return True
