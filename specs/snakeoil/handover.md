@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-22, third session: how a requirement states its demand)
 
-**Branch.** `goal/behavior`, last commits of this session `7869151` to `b79d659`. `goal/behavior` is about 70 commits ahead of `origin`, nothing of today is pushed.
+**Branch.** `goal/behavior`, last commits of this session `7869151` to `b79d659`. `origin` is at `f7bc1ca` (this morning); about 70 commits since then are not pushed.
 
 **Next: Plan for `G-BEHAVIOR.DEMAND`** (Agreed; Sonnet by the model rule; line of work `goal/behavior.demand`, branch not created yet). Input:
 - `goals/G-BEHAVIOR.DEMAND/goal.md`: six outcomes, parts only, no states and no events.
