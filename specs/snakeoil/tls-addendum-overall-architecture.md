@@ -8,6 +8,8 @@ Sign with: M-x requirement-sign
 
 Approved by: owner
 
+Merged into `top-level-spec.md` (section 4.3) and `architecture.sysml` (package `SnakeOILOverall`) on 2026-12-22. This file stays as the record, for sections 3, 4, 6 and 7.
+
 > **Note (maldun, 2026-12-22): in the long run an architecture written in `.pyoil` supersedes this one, as proof of concept.** Until then this text and `architecture.sysml` are the source. The way there is G-CONCEPT.TL, which first mirrors the architecture in `snake_oil_core.pyoil`. How it looks in the language of today: `ideas/overall_architecture.pyoil` (section 6).
 
 Decided by maldun (2026-12-22, chat): both cuts of section 3 as recommended; G-CONCEPT.TL mirrors Vocabulary, Model finding, Core and Messages, not the overlay.
