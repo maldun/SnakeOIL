@@ -45,7 +45,7 @@ Try it: `rounds/04/try/try.sh`. All parts are `working`, none is `real`.
 |---|---|---|---|
 | ASM-1 | With `-o out/car.sysml` the engine's result goes beside it as `out/engine.sysml` | a folder option; one combined result (FR-18, later) | assumed |
 | ASM-2 | Without `-o` only the car's result is printed, with a note | print all | assumed |
-| ASM-3 | Everything importable can be imported unless marked `@private` | only what is marked `@public` (FR-15) | assumed; FR-15 belongs to G-IMPORT.HIDING, which would then refuse this example until `Engine` is marked `@public` |
+| ASM-3 | Everything importable can be imported unless marked `@private` | only what is marked `@public` (FR-15) | agreed by maldun 2026-12-22, FR-15 has a new text; the `__` prefix and `Engine.Valve` come with G-IMPORT.HIDING |
 | ASM-4 | Actions, requirements, state machines cannot be imported yet | all kinds at once (R-15) | assumed |
 | ASM-5 | `from m import *`, `import X as Y`, relative and dotted imports stop with a message | support them | OQ-7, OQ-17, G-IMPORT.PACKAGES |
 | ASM-6 | Python's own modules (`import os`) stay a warning | an error | TC-SYN-002 |

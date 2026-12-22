@@ -19,7 +19,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 ## Beyond the outcomes
 Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to ASM-7), above all:
 - ASM-1: the engine's result is written beside the car's. **Agreed by maldun, 2026-12-22 (chat): write both files.**
-- ASM-3: everything not marked `@private` can be imported now; G-IMPORT.HIDING would turn this round.
+- ASM-3: everything not marked `@private` can be imported. **Agreed by maldun, 2026-12-22 (chat), FR-15 has a new text.**
 - Things noticed:
   - maldun, 2026-12-22 (chat): "We want to import Python for snakeoil as well. But maybe we move this to an overlay". Not decided; affects ASM-6 (`import os` is ignored with a warning) and the proposed change of FR-19.
   - maldun, 2026-12-22 (chat): the try-out script does not say what each part is meant to show.
@@ -27,6 +27,6 @@ Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to AS
 ## What this changes
 | Finding | Goes to | Change |
 |---|---|---|
-| Visibility (maldun, 2026-12-22, chat): as Python namespaces work; what stands outside a class is public, what stands inside a class is not | TLS proposal for FR-15; G-IMPORT.HIDING; ASM-3 | FR-15 says only what is marked public can be seen; its text and example have to change, maldun approves the wording |
+| Visibility (maldun, 2026-12-22, chat): everything a module defines can be used unless it is private; `Engine.Valve` reaches what stands inside a class; private is `__` or `@private` | FR-15 (new text, approved); G-IMPORT.HIDING; `ideas/visibility-notes.md` | Nothing changes in this round: ASM-3 agrees with it |
 | Strict core and an overlay for Python features (maldun, 2026-12-22, chat) | `ideas/overlay-notes.md` (on `goal/behavior`); ASM-6; the proposed change of FR-19 | A goal of its own; the core compiles `.pyoil` to SysML strictly |
 | FR-23 belongs to the overlay, not to the core (maldun, 2026-12-22, chat) | `ideas/overlay-notes.md`; scope of G-IMPORT.PAIR; `module_names.py` | Moves to the goal of the overlay once there is one |
