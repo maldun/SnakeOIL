@@ -197,3 +197,25 @@ Tried with a throwaway generator and Lean 4.36, without Mathlib:
   but this statement was written by hand in Lean: a form for "after n steps" is missing.
 - Three planted bugs (two in the formula, one in the claim) were noticed: the old proofs failed.
 - `float` became exact fractions (`Rat`): nothing is said about rounding.
+
+### One class for a verified method, and "after n steps" (ideas of maldun, 2026-12-22, direction only)
+maldun: a verified function may need several theorems, so a class derived from `VerifiedSystem` keeps together the
+function, its typed inputs and outputs, and the theorems as methods. For "after n steps": `for ... else`, or closer
+to the matter, iterators and generators.
+
+Tried with `prototype/theorem/newton_class.pyoil`:
+- A generator is a sequence: `x = self.start; while True: yield x; x = self.next_guess(x)` became a recursive
+  function over the natural numbers. The loop without an end is no problem, because nobody runs it.
+- `for n, x in enumerate(self.guesses()): assert ...` reads as "for every n". With it, the convergence is no longer
+  written by hand: statement generated, proved with Lean, no Mathlib.
+- Changed versions (wrong formula, claim too strong, one assumption missing) were refused.
+- The class is ordinary Python, so its theorems can also be run for the first steps: with fractions both hold, with
+  floats `stays_above` fails for 2.0 and 3.0. A cheap test that shows rounding.
+
+Views of the agent, not decided:
+| Form | View |
+|---|---|
+| Generator plus `enumerate` | For theorems: "for every step" |
+| `next(...)` in a theorem | Rather not: each call gives another value, a formula has to give the same one. Fine in a program |
+| `for ... else` | For the procedure: Python runs `else` only if no `break` came, so it says what happens when the largest number of steps was not enough. Without `break` it always runs and adds nothing |
+| `assumptions` as one method | Conditions of all theorems in one place. Danger: conditions that contradict each other make every theorem true; z3 should look for an example that meets them |

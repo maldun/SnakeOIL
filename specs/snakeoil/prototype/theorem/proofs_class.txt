@@ -1,0 +1,55 @@
+== stays_above
+  have step : ∀ x : Rat, x > 0 → next_guess a start x > 0 ∧ next_guess a start x * next_guess a start x ≥ a := by
+    have ha : a > 0 := given.1
+    intro x hx
+    let y := next_guess a start x
+    have hy : 2 * x * y = x * x + a := by simp only [y, next_guess]; grind
+    have hxx : 0 < x * x := Rat.mul_pos hx hx
+    have hi : 0 < x⁻¹ := Rat.inv_pos.mpr hx
+    have key : y*y - a = ((x*x - a)*x⁻¹/2)*((x*x - a)*x⁻¹/2) := by grind
+    show y > 0 ∧ y * y ≥ a
+    constructor
+    · have : 0 < a * x⁻¹ := Rat.mul_pos ha hi
+      simp only [y, next_guess, Rat.div_def]; grind
+    · have sq : ∀ t : Rat, 0 ≤ t * t := by
+        intro t
+        rcases (Rat.le_total : 0 ≤ t ∨ t ≤ 0) with h | h
+        · exact Rat.mul_nonneg h h
+        · have := Rat.mul_nonneg (a := -t) (b := -t) (by grind) (by grind)
+          grind
+      have := sq ((x*x - a)*x⁻¹/2)
+      grind
+  induction n' with
+  | zero => exact ⟨given.2.1, given.2.2⟩
+  | succ n ih => exact step _ ih.1
+== converges
+  have shrinks : ∀ x : Rat, x > 0 → x * x ≥ a →
+      next_guess a start x * next_guess a start x - a ≤ (x * x - a) / 4 := by
+    have ha : a > 0 := given.1
+    intro x hx hxa
+    let y := next_guess a start x
+    have hy : 2 * x * y = x * x + a := by simp only [y, next_guess]; grind
+    show y * y - a ≤ (x * x - a) / 4
+    have key : (y*y - a) * (4*(x*x)) = (x*x - a)*(x*x - a) := by grind
+    have hxx : 0 < x * x := Rat.mul_pos hx hx
+    have h1 : (x*x - a)*(x*x - a) ≤ (x*x - a)*(x*x) := Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
+    have h2 : (y*y - a) * (4*(x*x)) ≤ ((x*x - a)/4) * (4*(x*x)) := by grind
+    exact Rat.le_of_mul_le_mul_right h2 (by grind)
+  induction n' with
+  | zero => simp only [guesses]; grind
+  | succ n h3 =>
+    have ih := stays_above a start given n
+    have s := shrinks _ ih.1 ih.2
+    have h4 : (0:Rat) ≤ 4^n := Rat.le_of_lt (Rat.pow_pos (by decide))
+    have m := Rat.mul_le_mul_of_nonneg_right s h4
+    simp only [guesses] at *
+    rw [Rat.pow_succ]
+    generalize next_guess a start (guesses a start n) = y at *
+    generalize guesses a start n = z at *
+    generalize (4:Rat)^n = q at *
+    have e1 : (y*y - a) * (q*4) = 4 * ((y*y - a) * q) := by grind
+    have e2 : 4 * ((z*z - a)/4 * q) = (z*z - a) * q := by grind
+    rw [e1]
+    have m4 := Rat.mul_le_mul_of_nonneg_left m (show (0:Rat) ≤ 4 by decide)
+    rw [e2] at m4
+    exact Rat.le_trans m4 h3
