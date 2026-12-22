@@ -2845,7 +2845,7 @@ package Spec_snakeoil {
         //| | 3 | Exit codes | – | TR-CHK-004 |
         //| | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
         //| | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
+        //| | 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001, TR-A66-001 |
         //| | 7 | Golden file | – | TR-SL2-004 |
         //| | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
         //| | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -5125,10 +5125,25 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A57-001:Applies to:TC-CHK-017' from 'TR-A57-001' to 'TC-CHK-017';
         dependency 'TR-A57-001:Requirement:REQ-CHK-017' from 'TR-A57-001' to 'REQ-CHK-017';
+        requirement def <'TR-A66-001'> TrA66001 {
+            doc /* The expected name and line shall be counted in the source text of the check, not taken from a run of the reader; the check shall be shown to fail on the reader before the change (every run dropped in silence) and on a reader that reports every top-level function. */
+            attribute '@Title' = "A-66 the checks of example runs come from the amendment and can fail";
+            attribute 'Applies to' = "TC-SRD-134";
+            attribute 'Requirement' = "REQ-SRD-127";
+            attribute 'Group' = "Known answers";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The run was dropped with exit code 0, so a check that only looks for a clean exit would pass; a rule that is too wide would refuse the helpers that REQ-SRD-027 allows.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+            // blank-after: 0
+        }
+        dependency 'TR-A66-001:Applies to:TC-SRD-134' from 'TR-A66-001' to 'TC-SRD-134';
+        dependency 'TR-A66-001:Requirement:REQ-SRD-127' from 'TR-A66-001' to 'REQ-SRD-127';
     }
     // file: test-spec.md
     package test_spec {
@@ -9055,6 +9070,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a nested part and a satisfy of one name, and a typed member beside a reference of its name";
             attribute 'c6' = "one error each, naming the name";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-SRD-134'> TcSrd134 {
+            // style: row
+            attribute 'c1' = "TC-SRD-134";
+            attribute 'c2' = "REQ-SRD-127";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter";
+            attribute 'c6' = "one error naming the function at its line for each of the six; nothing for the helpers";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-032'> TcRqr032 {
@@ -14441,6 +14466,16 @@ package Spec_snakeoil {
             attribute 'Then' = "one error each, naming the name";
             // derived
             objective { verify requirement : 'REQ-SRD-126'; }
+        }
+        verification def <'TC-SRD-134#scenario'> TcSrd134Scenario {
+            attribute '@Title' = "An example run is an error";
+            attribute 'Verifies' = "REQ-SRD-127";
+            attribute 'Given' = "a model with a part and a state machine, and a top-level function that takes one of them as a parameter";
+            attribute 'When' = "it is read";
+            attribute 'Then' = "one error names the function at its line";
+            attribute 'And' = "a function without a type, with a type outside the model, or with a class of the model only as its result gives nothing";
+            // derived
+            objective { verify requirement : 'REQ-SRD-127'; }
         }
         verification def <'TC-SWR-069#scenario'> TcSwr069Scenario {
             attribute '@Title' = "A context is written like a part definition";

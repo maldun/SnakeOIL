@@ -956,6 +956,8 @@ package SnakeOILArchitecture {
     satisfy reqSrd106Node by system.reader.structureReader;
     requirement reqSrd126Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd126;
     satisfy reqSrd126Node by system.reader.structureReader;
+    requirement reqSrd127Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd127;
+    satisfy reqSrd127Node by system.reader.structureReader;
     requirement reqSrd107Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd107;
     satisfy reqSrd107Node by system.reader.structureReader;
     requirement reqSrd108Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd108;

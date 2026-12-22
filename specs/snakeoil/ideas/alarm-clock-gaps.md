@@ -4,9 +4,12 @@
 
 ## Decided by maldun
 - The mark stays `@effect`, also for a method such as `set` that no event calls. Meaning (wording of the agent): it says *that* a step changes data; `@on` and `@after` say *when*. SysML uses "effect" only for what happens on a transition, so the documentation has to state this.
+- Getters: yes, as `@property` with a single `return`: a value calculated from others.
+- Setters: no, not for now. An assignment could then change several things unseen; they can be added later without breaking models.
+- Limits on a value are stated as a rule, `always(...)`, which holds for every change.
 
 ## Something is lost without a message (most urgent)
-- **An example run disappears.** A function at the top level such as `one_use` is dropped: exit code 0, no warning, nothing in the SysML. Tried with a small part and a run, in the core (`goal/behavior` and `prototype/overlay`) and in the overlay (round 06). It contradicts NFR-3. Needed first: a failing regression test, then an error until runs have a meaning (RUNS).
+- **An example run disappears.** A function at the top level such as `one_use` is dropped: exit code 0, no warning, nothing in the SysML. Tried with a small part and a run, in the core (`goal/behavior` and `prototype/overlay`) and in the overlay (round 06). It contradicts NFR-3. The silence was decided on 2026-11-24 (REQ-SRD-027), before there were example runs. Regression test: `tests/unit/test_example_runs.py` (red). Fix proposed in `amendment-a66-example-runs.md`: an error until runs have a meaning (RUNS).
 
 ## Gaps
 | # | Gap | State today | Proposed home |
@@ -24,9 +27,9 @@
 
 Names through a module (`so.Part`, FR-23) are no gap: the overlay prototype turns them into plain names.
 
-### To gap 9: getters and setters
-- Idea of maldun: getters and setters for attributes, as in Python.
-- Proposal of the agent: getters yes (one `return`, no change, nobody assigns to it). Setters not for now: an assignment could then change several things unseen, and `always(...)` already covers checking a value. **Open: maldun has not decided.**
+### To gap 9: getters
+- The idea of getters and setters came from maldun; decided above.
+- Details proposed by the agent: a getter changes nothing and nobody assigns to it.
 - For mypy `AlarmClock.remaining` on the class is a `property`, not a duration: `after(AlarmClock.remaining, ...)` needs care.
 
 ### To gap 10: what `wait` has to settle

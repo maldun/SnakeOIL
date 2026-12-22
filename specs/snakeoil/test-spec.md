@@ -401,6 +401,7 @@
 | TC-SRD-131 | REQ-SRD-101 | unit | 1 | a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not | the context members equal the members of the part class; no problem | exact (stage 1) |
 | TC-SRD-132 | REQ-SRD-101 | unit | 1 | a context with a satisfy, a nested part and a reference in this order | three members in source order; no problem | exact (stage 1) |
 | TC-SRD-133 | REQ-SRD-126 | unit | 1 | a nested part and a satisfy of one name, and a typed member beside a reference of its name | one error each, naming the name | exact (stage 1) |
+| TC-SRD-134 | REQ-SRD-127 | unit | 1 | six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter | one error naming the function at its line for each of the six; nothing for the helpers | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
@@ -3451,6 +3452,13 @@ package Snake {
 - Given: a nested part and a satisfy of one name, and a typed member beside a reference of its name
 - When: it is read
 - Then: one error each, naming the name
+
+### TC-SRD-134 – An example run is an error
+- Verifies: REQ-SRD-127
+- Given: a model with a part and a state machine, and a top-level function that takes one of them as a parameter
+- When: it is read
+- Then: one error names the function at its line
+- And: a function without a type, with a type outside the model, or with a class of the model only as its result gives nothing
 
 ### TC-SWR-069 – A context is written like a part definition
 - Verifies: REQ-SWR-063

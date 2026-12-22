@@ -926,3 +926,11 @@ Approved by: maldun, 2026-11-2
 - Installed by `staging/a65/install-a65.sh`; the mirrors follow by `model_sync --write`.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22
+
+## Amendment A-66 (proposed 2026-12-22, drafted 2026-12-22): an example run is an error, not dropped in silence (NFR-3)
+- Source: the alarm clock of G-BEHAVIOR.SELF (`ideas/alarm-clock-gaps.md`): `def one_use(use: Usage)` was dropped with exit code 0 and no message. Text and decisions: `amendment-a66-example-runs.md` (signed by maldun 2026-12-22).
+- Change: REQ-SRD-127, TC-SRD-134 and TR-A66-001 are new (Draft); the rationale of REQ-SRD-027 says which functions stay silent, its text stays; `reader/structure.py` reports a top-level function that takes a part or a state machine of the file. The regression test `tests/unit/test_example_runs.py` moved into the protected check `tests/acceptance/reader/test_example_runs_a66.py`.
+- Open: the overlay (`prototype/overlay`) drops such a function itself and needs its own error (G-OVERLAY.PLAIN).
+- Installed by `staging/a66/install-a66.sh`.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-22

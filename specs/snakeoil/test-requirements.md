@@ -8,7 +8,7 @@
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001, TR-A66-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
@@ -1011,6 +1011,17 @@
 - Kind: unit
 - Text: The expected names shall come from the OMG originals (their camel case names) and from the rules of the withdrawn conversion of the writer, not from a run of `tools/model_names.py`; the check shall be shown to fail on a planted change: a conversion that lowers the first letter of a type, that removes the underscore between two digits, or that keeps the leading underscore of `_SnakeGame`.
 - Rationale: A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-A66-001 – A-66 the checks of example runs come from the amendment and can fail
+- Applies to: TC-SRD-134
+- Requirement: REQ-SRD-127
+- Group: Known answers
+- Kind: unit
+- Text: The expected name and line shall be counted in the source text of the check, not taken from a run of the reader; the check shall be shown to fail on the reader before the change (every run dropped in silence) and on a reader that reports every top-level function.
+- Rationale: The run was dropped with exit code 0, so a check that only looks for a clean exit would pass; a rule that is too wide would refuse the helpers that REQ-SRD-027 allows.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
 - Status: Approved

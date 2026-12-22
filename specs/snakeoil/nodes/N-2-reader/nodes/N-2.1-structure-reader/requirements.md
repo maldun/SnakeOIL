@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108 |
+| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108, REQ-SRD-127 |
 | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
 | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
 | 5 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
@@ -363,14 +363,14 @@
 - Level: low   Subject: StructureReader
 - Group: Problems
 - Text: If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line.
-- Rationale: Owner decision 2026-11-24. Function definitions stay silent, because a function may hold a class that the requirement reader reports itself (TC-RQR-022). Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
+- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model stays silent, because it may be a helper or hold a class that the requirement reader reports itself (TC-RQR-022); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-028
 - Status: Approved
-- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22
 
 ### REQ-SRD-028 – Default on a port definition feature
 - Level: low   Subject: StructureReader
@@ -1333,6 +1333,19 @@
 - Status: Approved
 - History: A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
+### REQ-SRD-127 – Example run
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a function at the top level of a file has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
+- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and stays silent (REQ-SRD-027). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-134
+- Status: Approved
+- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22
+
 ## Assumptions
 
 none
@@ -1447,3 +1460,4 @@ none
 | REQ-SRD-110 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-115 | Draft |
 | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
 | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
+| REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
