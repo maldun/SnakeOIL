@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-22
+- Agreement confirmed by maldun on 2026-12-22 (chat) for the text as changed afterwards: OC-6, the chosen form, the start before G-BEHAVIOR (`e7a14d6`); recorded by the agent.
 - Note (2026-12-22): drafted by the agent at maldun's request, from the first three gaps of `tls-addendum-overall-architecture.md`, section 6. Goes before G-CONCEPT.TL, which cannot mirror the architecture without it. Decided by maldun (2026-12-22): it starts before G-BEHAVIOR is done, the rest of G-CONCEPT still waits; numbers on requirements (the third gap) belong to it.
 
 ## Outcome criteria
