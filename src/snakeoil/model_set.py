@@ -19,6 +19,7 @@ from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import PartDef, RequirementModel, StructureModel
 from snakeoil.module_names import ModuleNames
+from snakeoil.support.constants import PURE
 from snakeoil.support.imports import (
     FileImports,
     ImportedName,
@@ -251,7 +252,8 @@ class ModelSet:
         return self.file_of(module).is_file() or module not in sys.stdlib_module_names
 
     def file_of(self, module: str) -> Path:
-        return self.folder / f"{module}{SUFFIX}"
+        pure = self.folder / f"{module}{PURE}{SUFFIX}"
+        return pure if pure.is_file() else self.folder / f"{module}{SUFFIX}"
 
     def follow(self, statement: ast.stmt, module: str, found: _File) -> None:
         """Load the module once; a cycle or a missing file stops the run."""

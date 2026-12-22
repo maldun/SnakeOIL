@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Sensors from a data file: a part and a requirement for each."""
+
+import json
+from pathlib import Path
+
+from snakeoil import Part, attribute, requirement
+
+DATA = Path(__file__).with_name("sensors.json")
+
+
+def build(name: str, unit: str, limit: float) -> None:
+    """Make the part of one sensor and the requirement on its value."""
+    sensor = type(
+        name,
+        (Part,),
+        {
+            "__doc__": f"The sensor {name}.",
+            "__annotations__": {"value": attribute[float], "unit": attribute[str]},
+            "unit": unit,
+        },
+    )
+    check = type(
+        f"{name}WithinLimit",
+        (),
+        {
+            "__doc__": f"The value of {name} is at most its limit.",
+            "subject": sensor,
+            "constraint": staticmethod(lambda s: s.value <= limit),
+        },
+    )
+    globals()[name] = sensor
+    globals()[check.__name__] = requirement(id=f"R-{name}")(check)
+
+
+for row in json.loads(DATA.read_text(encoding="utf-8")):
+    build(row["name"], row["unit"], row["maximum"])

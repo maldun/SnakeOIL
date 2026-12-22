@@ -1,0 +1,5 @@
+[
+  {"name": "BoilerThermometer", "unit": "degC", "limit": 80.0},
+  {"name": "PipePressure", "unit": "bar", "limit": 6.0},
+  {"name": "TankLevel", "unit": "percent", "limit": 95}
+]

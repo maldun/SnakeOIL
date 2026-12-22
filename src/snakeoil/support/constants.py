@@ -186,3 +186,6 @@ LIBRARY_PACKAGES: Final = MappingProxyType(
         "scalar_values": "ScalarValues",
     }
 )
+
+# a plain model made by the overlay is `<module>.pure.pyoil`
+PURE: Final = ".pure"

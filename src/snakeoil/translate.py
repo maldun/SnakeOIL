@@ -29,6 +29,7 @@ from snakeoil.model_set import (
 )
 from snakeoil.reader import read_requirements, read_source
 from snakeoil.support.imports import ParsedFile
+from snakeoil.support.source import module_name
 from snakeoil.writer import write_structure
 
 OK, MODEL_ERROR, FAILED = 0, 1, 2
@@ -166,7 +167,7 @@ def targets(
             print(message, file=stderr)
         return [(None, text)]
     places: list[tuple[Path | None, str]] = [
-        (output.parent / f"{f.path.stem}.sysml", t) for f, t in imported
+        (output.parent / f"{module_name(str(f.path))}.sysml", t) for f, t in imported
     ]
     if output in [place for place, _ in places]:
         message = f"the output {output} is also the result of an imported file"

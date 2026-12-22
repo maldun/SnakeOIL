@@ -6,15 +6,54 @@ understand a model. The translator never runs a model; it reads its syntax
 tree, so nothing here has to do real work.
 """
 
+import inspect
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 # The lower-case name is part of the language: `attribute[int]` (REQ-LIB-002).
 type attribute[V] = V  # noqa: PYI042
 """Annotation of an attribute of a part: `max_safe: attribute[float]`."""
 
 
-class Part:
+class _Member:
+    """Stands for a member that is only annotated, when a model runs (overlay)."""
+
+    if not TYPE_CHECKING:  # a type checker must still see a wrong name as wrong
+
+        def __getattr__(self, name):
+            if name.startswith("__"):
+                raise AttributeError(name)
+            return _Member()
+
+
+class _Body(dict[str, object]):
+    """A class body in which `perform(x, a=port.f)` can name an annotated member."""
+
+    def __missing__(self, key: str) -> object:
+        notes = self.get("__annotations__")
+        if isinstance(notes, dict) and key in notes:
+            return _Member()
+        raise KeyError(key)
+
+
+class _Members(type):
+    """Lets `Person.request_port` exist at run time, as `connect` needs it."""
+
+    if not TYPE_CHECKING:
+
+        @classmethod
+        def __prepare__(mcs, name, bases, **keywords):
+            return _Body()
+
+        def __getattr__(cls, name):
+            for owner in cls.__mro__:
+                if name in inspect.get_annotations(owner):
+                    return _Member()
+            message = f"type object '{cls.__name__}' has no attribute '{name}'"
+            raise AttributeError(message)
+
+
+class Part(metaclass=_Members):
     """Base class of the parts of a model: `class Heater(Part)`.
 
     A call may take nested part usages as keywords: `System(sub1=Subsystem1())` (REQ-LIB-034).
@@ -36,11 +75,11 @@ class Port[D, T]:
     """Annotation of a declarative port: `power_on: Port[In, bool]`."""
 
 
-class Attribute:
+class Attribute(metaclass=_Members):
     """Base class of the definitions of attribute types: `class Light(Attribute)` (REQ-LIB-013)."""
 
 
-class PortDef:
+class PortDef(metaclass=_Members):
     """Base class of port definitions: `class LightPort(PortDef)` (REQ-LIB-014).
 
     Its members are annotated `Port[direction, T]`.
@@ -67,6 +106,7 @@ type Many[P, *Bounds] = P
 
 def abstract[C: type](cls: C) -> C:
     """Mark a part class as abstract: `@abstract class Vehicle(Part)`. Returned unchanged (REQ-LIB-026)."""
+    _mark(cls, "__snakeoil_abstract__", True)
     return cls
 
 
@@ -89,11 +129,13 @@ def redefines(member: object) -> Any:
 
 def private[C: type](cls: C) -> C:
     """Mark a definition class as private: `@private class Automobile(Part)`. Returned unchanged (REQ-LIB-031)."""
+    _mark(cls, "__snakeoil_private__", True)
     return cls
 
 
 def public[C: type](cls: C) -> C:
     """Mark a definition class as public: `@public class Automobile(Part)`. Returned unchanged (REQ-LIB-031)."""
+    _mark(cls, "__snakeoil_public__", True)
     return cls
 
 
@@ -140,6 +182,7 @@ class Derivation:
 
 def usage[C: type](cls: C) -> C:
     """Mark a part class as a part usage without a type: `@usage class Context(Part)` (REQ-LIB-034)."""
+    _mark(cls, "__snakeoil_usage__", True)
     return cls
 
 
@@ -171,7 +214,7 @@ def connect(first: object, second: object, *, perform: object = None) -> Interfa
     return Interface()
 
 
-class Action:
+class Action(metaclass=_Members):
     """Base class of the action definitions: `class IlluminateRegion(Action)` (REQ-LIB-018).
 
     A class nested in an action class is a nested action.
