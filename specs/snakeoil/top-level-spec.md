@@ -254,8 +254,9 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | Risk spikes R-2, R-3 (FR-2, FR-10, NFR-5) | accepted | `prototype/rounds/03/prototype-report.md` |
 | Demonstrators (FR-11, FR-12) | not needed | later goals, each decides its own prototype |
 | Behaviour of the reference tooling for dependent files (R-14) | not needed | Answered by a throwaway spike 2026-12-21, `ideas/cross-file-imports-notes.md` (feasibility only) |
-| Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Not started: it needs the approved TLS and a `run.md` filled by a person (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
-| Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md` (no report yet; path `prototype/rounds/<nn>/prototype-report.md`) |
+| Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Report: `prototype/rounds/04/prototype-report.md` |
+| Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
+| Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
 
 ## 7. References
 - Research notes: specs/snakeoil/research.md
