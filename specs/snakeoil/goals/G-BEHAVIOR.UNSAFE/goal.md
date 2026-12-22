@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-22): split decided by maldun, text drafted by the agent. The code itself must at least be valid; the reference tooling does not look at it.
+- Note (2026-12-22, decided by maldun in chat): also owns the marks for helper functions: unsafe, or with a promise. A publication that is cited counts as a promise, not as a proof. A helper that only calculates may be unsafe without a promise; for a step that changes data a missing promise stays an error. The warning for a function without a mark comes earlier, with G-BEHAVIOR.DEMAND. Functions marked as verified belong to G-CHECK. Outcome criteria for helpers are to be added in Explore; details in `ideas/algorithms-notes.md`.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

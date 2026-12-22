@@ -13,6 +13,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-22
 - Note (2026-12-22): group A of `draft-rule-forms.md` (16 draft requirements); order decided by maldun with the signature there, name agreed in chat, text drafted by the agent. Groups B (rules about a machine) and C (overlay) are not part of it.
+- Note (2026-12-22, added after the agreement with maldun's yes in chat): the goal also takes the warning for a function at the top level that has no mark and would be left out in silence. Needs an amendment of REQ-SRD-027 and of the protected TC-SRD-028, and a new requirement in Plan.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

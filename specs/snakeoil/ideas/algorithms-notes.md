@@ -64,7 +64,7 @@ shows this.
 | # | Layer | Today | Possible home |
 |---|---|---|---|
 | 1 | Part with its values | Translates | – |
-| 2 | Formula `next_guess` | **Dropped without a message**; the result is the same as without it. Approved behavior (REQ-SRD-027: it may be a helper), decided before formulas were a topic | open, no goal; direction below |
+| 2 | Formula `next_guess` | **Dropped without a message**; the result is the same as without it. Approved behavior (REQ-SRD-027: it may be a helper), decided before formulas were a topic | Warning: G-BEHAVIOR.DEMAND; marks: G-BEHAVIOR.UNSAFE; proof: G-CHECK |
 | 3 | Procedure `solve` | Error: `snakeoil` has no name `effect` | G-BEHAVIOR.EFFECT; the loop has no goal |
 | 4 | Promise `good_enough` | Error, but with the wrong reason: "example runs are not supported yet" | G-BEHAVIOR.DEMAND (REQ-SRD-127 is on its list of amendments) |
 | 5 | Link from promise to method | No form says which procedure a promise is about | open |
@@ -74,13 +74,15 @@ The silence was accepted to get the MVP going; the gap has to be closed. Helpers
 project needs full verification. They are to be treated as planned for imports: marked as unsafe with a decorator,
 with a promise expected, or explicitly marked as a function that is going to be formally verified.
 
-Open (points of the agent, not decided):
-- What an unmarked function gives: a warning or an error. Today's silence is checked by the protected TC-SRD-028, so
-  either one needs an amendment of REQ-SRD-027.
-- Whether unsafe without a promise is allowed for a helper. For `@effect(unsafe=True)` a missing promise is an error.
-- The mark can only say "is to be verified". Whether it is proved has to come from the checking tool, never from the
-  author's mark.
-- Names of the decorators, and the goal (near G-BEHAVIOR.UNSAFE, which owns the form of a promise).
+Decided by maldun (in chat, 2026-12-22):
+- A function without a mark gives a **warning**. The protected TC-SRD-028 asks for silence, so REQ-SRD-027 needs an
+  amendment.
+- Unsafe helpers and helpers with a promise belong to G-BEHAVIOR.UNSAFE; a cited publication is a promise.
+- `@verified` belongs to G-CHECK and needs a proof a machine can check: `formal-checks-goal-notes.md`, last section.
+
+- A helper that only calculates may be unsafe without a promise. For a step that changes data
+  (`@effect(unsafe=True)`) a missing promise stays an error.
+- The warning comes with G-BEHAVIOR.DEMAND, which amends the neighbour REQ-SRD-127; the marks with G-BEHAVIOR.UNSAFE.
 
 ### Tools for the proof (from general knowledge, not looked up or tried, except Lean and z3 above)
 | Tool | Strength for this purpose | Weakness |

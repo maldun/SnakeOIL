@@ -155,3 +155,45 @@ The body itself (a list of cells) stays unsafe. The safe part only sees length, 
 11. Ranges on attributes: required for layer 1 (complete answers), or optional (proofs by induction may need helper invariants)?
 12. Integer `/`: in Python it gives a real number; what it means in KerML is still to check. The two must agree before any Z3 translation.
 13. How this relates to decisions 2 and 5: if properties live in the model, layers 0 to 2 decide which TLA+ or Z3 forms the tool generates.
+
+## Functions marked as verified (added 2026-12-22)
+Decided by maldun in chat:
+- Proofs belong to this goal (G-CHECK); unsafe helpers and helpers with a promise to G-BEHAVIOR.UNSAFE.
+- A function can be marked `@verified`. The run stops with an error if no proof is delivered as code of a theorem
+  prover: either an existing proof, whose file name stands in the decorator, or one run by the verifier.
+- A well-known publication is a promise, as for any other helper: it is not as strict as a proof a machine can check.
+- The theorem prover is open; Lean 4 has the largest library.
+- Wish: an agent or a skill for a coder that does the theorem proving.
+
+Tried (Lean 4.36): the false claim `a = a + 1` ends with **exit code 0**, once with a gap (`sorry`, only a warning)
+and once with an assumption of its own (`axiom`, no message). `#print axioms` shows both.
+
+Proposed by the agent, not decided:
+| Point | Proposal |
+|---|---|
+| When is a proof accepted? | The prover ran it, without gaps, with no assumptions beyond an allowed list |
+| Does it prove the right thing? | SnakeOIL writes the statement from formula and promise; the file only supplies the proof. Otherwise a correct proof of something else would pass |
+| The formula changes later | The proof is checked again against the new statement, so an old proof fails |
+| Who runs the prover? | The verifier, a step of its own: the core translator runs nothing. A proof file is foreign code (Lean can run programs while it checks), so it runs in the box of G-OVERLAY.RULES |
+| What does the translator do without the verifier? | A missing file is an error; otherwise the result says "proof named, not checked" |
+| Rounded numbers | The result says whether the proof is about exact or rounded numbers |
+| The proving agent | May write the proof, never the statement, the formula or the allowed list; the prover decides, not the agent |
+
+### The theorem is written in SnakeOIL, the proof has to be found (idea of maldun, 2026-12-22)
+```python
+@so.theorem
+def error_shrinks(a: float, x: float) -> bool:
+    y = next_guess(a, x)
+    if a > 0 and x > 0 and x * x >= a:
+        assert y * y - a <= (x * x - a) / 4
+    return True
+```
+The settled forms are enough: the parameters read as "for all", `if` holds the conditions, `assert` the claim. New are
+only the mark (name open) and the call of a formula.
+
+Tried with a throwaway generator and Lean 4.36, without Mathlib:
+- Two theorems written this way became Lean statements and were proved (`error_shrinks`, `stays_above`).
+- From them follows the convergence: after n steps the error in `x*x` is at most the first one divided by `4^n`. Proved,
+  but this statement was written by hand in Lean: a form for "after n steps" is missing.
+- Three planted bugs (two in the formula, one in the claim) were noticed: the old proofs failed.
+- `float` became exact fractions (`Rat`): nothing is said about rounding.
