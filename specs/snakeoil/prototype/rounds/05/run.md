@@ -3,8 +3,8 @@
 Sign with: M-x requirement-sign
 
 **Kind:** prototype
-**Authorized by:**
-**Date:**
+**Authorized by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 **Level:** MVP
 **Scope:** G-OVERLAY.BUILD: FR-25, FR-24 (the plain model is written and translated; names through a module as far as round 04 has them), FR-1, FR-2, FR-13, NFR-3
 **Budget:** one agent session; the run stops there and reports
