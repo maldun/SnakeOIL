@@ -6,7 +6,7 @@ Sign with: M-x requirement-sign
 **Owner:** maldun   **Date:** 2026-12-22
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new texts of FR-2 and FR-24. Both proposals come from the report of prototype round 05; maldun agreed to them in chat on 2026-12-22, the exact wording below is the agent's. It is merged after prototype round 06 has ended, because that round is authorized for the present text.
 
-Approved by:
+Approved by: owner
 
 ## 1. New texts
 The present text stays; the words in bold are added.
