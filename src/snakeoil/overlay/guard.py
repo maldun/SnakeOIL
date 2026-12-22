@@ -17,13 +17,17 @@ from contextlib import contextmanager
 from types import FrameType
 
 from snakeoil.overlay.constants import (
+    CHANCE,
     CHANGES,
+    CLOCK,
     CLOCKS,
     DELETES,
     FORBIDDEN_EVENTS,
     IMPORTING,
     LISTS,
     READ_PLACES,
+    STRICT_EVENTS,
+    SYSTEM,
     SYSTEM_CHANCE,
     TODAY,
 )
@@ -47,25 +51,36 @@ def _path(value: object) -> str | None:
     return os.path.realpath(os.fsdecode(value))
 
 
-def _time_or_chance(function: object) -> str | None:
+def _clock(owner: object, name: str) -> str | None:
+    if owner is time and name in CLOCKS:
+        return f"uses the time, time.{name}"
+    if isinstance(owner, type) and issubclass(owner, datetime.date) and name in TODAY:
+        return f"uses the time of day, {owner.__name__}.{name}"
+    return None
+
+
+def _time_or_chance(function: object) -> tuple[str, str] | None:
+    """The kind and the words of a call of a built-in that touches rule 4."""
     owner = getattr(function, "__self__", None)
     name = getattr(function, "__name__", "")
     if isinstance(owner, _random.Random):
-        return "uses chance (rule 4)"
-    if owner is time and name in CLOCKS:
-        return f"uses the time, time.{name} (rule 4)"
-    if isinstance(owner, type) and issubclass(owner, datetime.date) and name in TODAY:
-        return f"uses the time of day, {owner.__name__}.{name} (rule 4)"
-    if getattr(function, "__module__", None) == "posix" and name in SYSTEM_CHANCE:
-        return f"uses chance or time, os.{name} (rule 4)"
-    return None
+        return CHANCE, "uses chance"
+    posix = getattr(function, "__module__", None) == "posix"
+    if posix and name in SYSTEM_CHANCE:
+        return SYSTEM, f"uses chance or time, os.{name}"
+    clock = _clock(owner, name) or (posix and name in CLOCKS and f"uses os.{name}")
+    return (CLOCK, clock) if clock else None
 
 
 class Guard:
     """Watches the code of the model in one folder and notes what it reads there."""
 
-    def __init__(self, folder: str, model: str) -> None:
+    def __init__(
+        self, folder: str, model: str, strict: bool = False, seeded: bool = False
+    ) -> None:
         self.folder = folder
+        self.strict, self.seeded = strict, seeded  # what the person asked for
+        self.used: set[str] = set()  # the kinds of time and chance that were met
         self.inputs = dict.fromkeys([model])  # names below the folder, in order
         self.broken: list[ForbiddenError] = []
         self.active = False
@@ -119,7 +134,8 @@ class Guard:
     def _audit(self, event: str, args: tuple[object, ...]) -> None:
         if not self.active:
             return
-        for starts, reason in FORBIDDEN_EVENTS:
+        rules = (*FORBIDDEN_EVENTS, *(STRICT_EVENTS if self.strict else ()))
+        for starts, reason in rules:
             if event.startswith(starts):
                 self._refuse(reason)
         self._files(event, args)
@@ -134,10 +150,22 @@ class Guard:
         return False
 
     def _profile(self, frame: FrameType, event: str, argument: object) -> None:
-        if event == "c_call":
-            reason = _time_or_chance(argument)
-            if reason and not self._loading(frame):
-                self._refuse(reason)
+        if event != "c_call":
+            return
+        met = _time_or_chance(argument)
+        if met and not self._loading(frame):
+            self._met(*met)
+
+    def _met(self, kind: str, words: str) -> None:
+        """Note what was used; with --strict refuse it."""
+        self.used.add(kind)
+        if not self.strict or (kind == CHANCE and self.seeded):
+            return
+        hint = {
+            CHANCE: "; --seed N allows it",
+            CLOCK: ", refused by --strict",
+        }.get(kind, ", --strict")
+        self._refuse(f"{words} (rule 4{hint})")
 
     @contextmanager
     def watching(self) -> Generator[None]:

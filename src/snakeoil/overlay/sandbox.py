@@ -30,8 +30,11 @@ from snakeoil.overlay.constants import (
     MODEL_PLACE,
     NO_BREAKPOINT,
     QUIET,
+    SEEDED,
     SEPARATOR,
+    STRICT,
 )
+from snakeoil.overlay.options import Options
 
 
 def command(folder: Path, bwrap: str, breakpoints: str = NO_BREAKPOINT) -> list[str]:
@@ -142,15 +145,24 @@ class _Relay:
             self.process.stdin.close()
 
 
+def _rules(options: Options) -> str:
+    words = [STRICT] if options.strict else []
+    if options.seed is not None:
+        words.append(SEEDED)
+    return ",".join(words)
+
+
 def run(
-    bwrap: str, path: Path, mode: str, out: TextIO, stdin: int | None
+    bwrap: str, options: Options, mode: str, seed: int, out: TextIO, stdin: int | None
 ) -> dict[str, object] | None:
     """Run the model in a box; what it gave back, or None if it gave nothing usable."""
     read_end, write_end = os.pipe()
+    path = options.model
     model = f"{MODEL_PLACE}/{path.name}"
     breakpoints = NO_BREAKPOINT if mode == QUIET else BREAKPOINT
     words = command(path.parent, bwrap, breakpoints)
-    words += ["-m", CHILD_MODULE, str(write_end), mode, model]
+    words += ["-m", CHILD_MODULE, str(write_end), mode, str(seed), _rules(options)]
+    words.append(model)
     try:
         with subprocess.Popen(  # noqa: S603 - bwrap, our arguments, no shell (maldun)
             words,

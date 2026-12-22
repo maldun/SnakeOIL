@@ -3,7 +3,8 @@
 
     .venv/bin/python -P specs/snakeoil/prototype/rounds/06/try/walkthrough.py STEP
 
-STEP: sensors, read, delete, network, time, chance, twice, outdated, edited, around.
+STEP: sensors, read, delete, network, time, chance, twice, outdated, edited, around,
+options.
 Everything is made in a new temporary folder, which is printed and left there to look
 at. The hostile models touch only the marker file and the listener made here.
 """
@@ -84,7 +85,8 @@ def hostile(step: str, folder: Path) -> None:
         body = HOSTILE[step].format(marker=str(marker), port=listener.getsockname()[1])
         (project / "m.pyoil").write_text(HEAD + body)
         show(project / "m.pyoil")
-        tool("snakeoil.overlay", str(project / "m.pyoil"))
+        strict = ["--strict"] if step in ("time", "chance", "around") else []
+        tool("snakeoil.overlay", *strict, str(project / "m.pyoil"))
         try:
             listener.accept()[0].close()
             reached = "YES"
@@ -131,14 +133,46 @@ def sensors(step: str, folder: Path) -> None:
         print(f"the hand edit is still there: {'90.0' in plain.read_text()}")
 
 
+DICE = """import random
+
+for _ in range(2):
+    make(f"Sensor{random.randint(100, 999)}")
+"""
+
+
+def options(step: str, folder: Path) -> None:
+    project = folder / "project"
+    project.mkdir()
+    (project / "m.pyoil").write_text(HEAD + DICE)
+    show(project / "m.pyoil")
+    model, plain = str(project / "m.pyoil"), project / "m.pure.pyoil"
+    print("\n(no option: chance is allowed, the chosen seed is noted)")
+    tool("snakeoil.overlay", model)
+    show(plain)
+    words = next(x for x in plain.read_text().splitlines() if "overlay-options" in x)
+    first = plain.read_bytes()
+    print("\n(the noted seed makes the same plain model again)")
+    tool("snakeoil.overlay", *words.split()[-2:], model)
+    print(f"identical: {first == plain.read_bytes()}")
+    print("\n(a series: one seed and one name each)")
+    for seed in ("1", "2"):
+        out = project / f"series_{seed}.pure.pyoil"
+        tool("snakeoil.overlay", "--seed", seed, "-o", str(out), model)
+        show(out)
+    print("\n(--strict, to test that a model gives the same result every time)")
+    tool("snakeoil.overlay", "--strict", model)
+
+
 def main(argv: list[str]) -> int:
-    steps = ["sensors", "twice", "outdated", "edited", *HOSTILE]
+    steps = ["sensors", "twice", "outdated", "edited", "options", *HOSTILE]
     if len(argv) != 1 or argv[0] not in steps:
         print(__doc__)
         return 2
     folder = Path(tempfile.mkdtemp(prefix="snakeoil-round06-"))
     print(f"folder of this step: {folder}")
-    (hostile if argv[0] in HOSTILE else sensors)(argv[0], folder)
+    step = argv[0]
+    other = options if step == "options" else sensors
+    (hostile if step in HOSTILE else other)(step, folder)
     return 0
 
 

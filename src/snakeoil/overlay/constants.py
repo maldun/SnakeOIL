@@ -7,7 +7,10 @@ from typing import Final
 import snakeoil
 from snakeoil.support.constants import HEADER_START
 
-USAGE: Final = "usage: python -P -m snakeoil.overlay [--pdb] MODEL.pyoil"
+USAGE: Final = (
+    "usage: python -P -m snakeoil.overlay [--pdb] [--seed N] [--strict] "
+    "[-o OUT.pure.pyoil] MODEL.pyoil"
+)
 NO_BOX: Final = (
     "the overlay runs the code of a model only in a box that the operating system "
     "makes, and there is none here (it needs Linux and the program bwrap): "
@@ -75,7 +78,10 @@ FORBIDDEN_EVENTS: Final = (
         "starts a program (rule 2)",
     ),
     (("ctypes.",), "uses ctypes, which gets around the rules"),
-    (("_thread.start",), "starts a thread, which the rules cannot watch (rule 4)"),
+)
+# refused only with --strict: they let time or chance go unseen
+STRICT_EVENTS: Final = (
+    (("_thread.start",), "starts a thread, which --strict cannot watch (rule 4)"),
     (("sys.setprofile",), "switches off the watch on time and chance (rule 4)"),
 )
 DELETES: Final = frozenset({"os.remove", "os.rmdir", "shutil.rmtree"})
@@ -90,10 +96,10 @@ CLOCKS: Final = frozenset(
     {"time", "time_ns", "monotonic", "monotonic_ns", "perf_counter"}
     | {"perf_counter_ns", "process_time", "process_time_ns", "thread_time"}
     | {"thread_time_ns", "clock_gettime", "clock_gettime_ns", "localtime"}
-    | {"gmtime", "ctime", "asctime", "strftime"}
+    | {"gmtime", "ctime", "asctime", "strftime", "times"}
 )
 TODAY: Final = frozenset({"now", "utcnow", "today"})
-SYSTEM_CHANCE: Final = frozenset({"urandom", "getrandom", "times"})
+SYSTEM_CHANCE: Final = frozenset({"urandom", "getrandom"})
 
 # `breakpoint()` in a model; "0" ignores it, in the second run, which only compares
 BREAKPOINT: Final = f"{CHILD_MODULE}.at_breakpoint"
@@ -103,3 +109,18 @@ NO_BREAKPOINT: Final = "0"
 NORMAL: Final = "run"
 DEBUG: Final = "pdb"  # the debugger after a failure
 QUIET: Final = "quiet"  # the second run: no debugger, its messages are not shown
+
+# in a plain model whose making read the clock or used chance
+OPTIONS_LINE: Final = "# overlay-options: "
+# what the run can tell that it used: kinds of time and chance
+CHANCE: Final = "chance"  # of `random`, which a seed repeats
+CLOCK: Final = "clock"
+SYSTEM: Final = "system"  # chance of the machine, which no seed repeats
+CLOCK_NOTE: Final = "the clock was read"
+UNREPEATABLE_NOTE: Final = "chance that no seed repeats"
+UNREPEATABLE: Final = (
+    "this plain model cannot be made again: it holds chance that no seed repeats"
+)
+SEED_RANGE: Final = 10**9
+STRICT: Final = "strict"  # words of the call of the child
+SEEDED: Final = "seeded"

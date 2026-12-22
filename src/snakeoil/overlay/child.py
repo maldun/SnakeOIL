@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """The part of the overlay that runs inside the box: it runs the model.
 
-    python -m snakeoil.overlay.child RESULT_FD MODE MODEL.pyoil
+    python -m snakeoil.overlay.child RESULT_FD MODE SEED RULES MODEL.pyoil
 
 It writes nothing but its messages and, to the file number RESULT_FD, the text of the
 plain model. The process outside does not trust that text.
@@ -9,12 +9,13 @@ plain model. The process outside does not trust that text.
 
 import json
 import pdb  # noqa: T100 - behind --pdb and breakpoint() (maldun)
+import random
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 from types import TracebackType
 
-from snakeoil.overlay.constants import DEBUG
+from snakeoil.overlay.constants import DEBUG, SEEDED, STRICT
 from snakeoil.overlay.guard import Guard
 from snakeoil.overlay.plain import Plain, plain_model
 from snakeoil.overlay.problems import ModelCodeError, OverlayError, report
@@ -77,8 +78,10 @@ def _refused(error: OverlayError, debug: bool) -> None:
     debugger.interaction(None, frames)
 
 
-def _result(path: Path, mode: str) -> dict[str, object]:
-    guard = Guard(str(path.parent), path.name)
+def _result(path: Path, mode: str, seed: str, rules: str) -> dict[str, object]:
+    words = rules.split(",")
+    guard = Guard(str(path.parent), path.name, STRICT in words, SEEDED in words)
+    random.seed(int(seed))
     try:
         plain = make(path, guard)
     except OverlayError as error:
@@ -96,14 +99,15 @@ def _result(path: Path, mode: str) -> dict[str, object]:
             "changed": plain.changed,
             "warnings": plain.warnings,
             "inputs": list(guard.inputs),
+            "used": sorted(guard.used),
         }
     return {"status": FAILED}
 
 
 def main(argv: Sequence[str]) -> None:
-    number, mode, model = argv
+    number, mode, seed, rules, model = argv
     with open(int(number), "w", encoding="utf-8") as channel:
-        json.dump(_result(Path(model), mode), channel)
+        json.dump(_result(Path(model), mode, seed, rules), channel)
 
 
 if __name__ == "__main__":

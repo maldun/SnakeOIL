@@ -9,19 +9,34 @@ The plain model is written only if the core accepts it.
 
 import io
 import itertools
+import secrets
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TextIO
 
-from snakeoil.constants import SUFFIX
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model_set import ImportProblem, ImportStopped, ModelSet, UnreadableFile
 from snakeoil.overlay import sandbox
-from snakeoil.overlay.constants import DEBUG, NO_BOX, NORMAL, QUIET, USAGE
+from snakeoil.overlay.constants import (
+    CHANCE,
+    CLOCK,
+    CLOCK_NOTE,
+    DEBUG,
+    NO_BOX,
+    NORMAL,
+    OPTIONS_LINE,
+    QUIET,
+    SEED_RANGE,
+    SYSTEM,
+    UNREPEATABLE,
+    UNREPEATABLE_NOTE,
+    USAGE,
+)
+from snakeoil.overlay.options import BadOutput, Options, parse
 from snakeoil.overlay.plain import Plain
 from snakeoil.overlay.problems import ForbiddenError, PlainModelError, report
-from snakeoil.support.constants import HEADER_START, PURE
+from snakeoil.support.constants import HEADER_START
 from snakeoil.support.stamp import edited, sign
 from snakeoil.translate import (
     FAILED,
@@ -121,25 +136,27 @@ def _plain_already(path: Path, stderr: TextIO) -> int:
     return OK
 
 
-def _arguments(argv: Sequence[str]) -> tuple[Path, bool] | None:
-    """The model and whether to debug; None for a bad call."""
-    names = [a for a in argv if a != "--pdb"]
-    if len(names) != 1:
-        return None
-    path = Path(names[0]).resolve()
-    plain = path.name.endswith(f"{PURE}{SUFFIX}")
-    if path.suffix != SUFFIX or plain:
-        return None
-    return path, len(names) != len(argv)
-
-
 def _lines(value: object) -> list[int] | None:
     if isinstance(value, list) and value and all(type(n) is int for n in value):
         return value
     return None
 
 
-def _given(result: dict[str, object]) -> tuple[Plain, list[str]] | None:
+@dataclass
+class _Given:
+    """What a run of the model gave."""
+
+    plain: Plain
+    inputs: list[str]
+    used: frozenset[str]  # kinds of time and chance
+
+
+def _used(value: object) -> frozenset[str]:
+    found = value if isinstance(value, list) else []
+    return frozenset(k for k in (CHANCE, CLOCK, SYSTEM) if k in found)
+
+
+def _given(result: dict[str, object]) -> _Given | None:
     """The result of the box, which is not trusted; None if it cannot be used."""
     if result.get("status") != OK:
         return None
@@ -154,7 +171,8 @@ def _given(result: dict[str, object]) -> tuple[Plain, list[str]] | None:
         return None
     said = [(w[0], w[1]) for w in warnings if _is_warning(w)]
     names = [n for n in inputs if isinstance(n, str) and n.isprintable()]
-    return Plain(text, origins, changed, said), names
+    plain = Plain(text, origins, changed, said)
+    return _Given(plain, names, _used(result.get("used")))
 
 
 def _is_warning(value: object) -> bool:
@@ -172,16 +190,17 @@ class _Call:
     """One call of the overlay."""
 
     bwrap: str
-    path: Path
+    options: Options
+    seed: int  # given or chosen
     stderr: TextIO
     stdin: int | None
 
-    def boxed(self, mode: str) -> tuple[int, tuple[Plain, list[str]] | None]:
+    def boxed(self, mode: str) -> tuple[int, _Given | None]:
         """Run the model in a box: the exit code so far and what the run gave."""
         quiet = mode == QUIET  # the second run is silent and takes no input
         out = io.StringIO() if quiet else self.stderr
         stdin = None if quiet else self.stdin
-        result = sandbox.run(self.bwrap, self.path, mode, out, stdin)
+        result = sandbox.run(self.bwrap, self.options, mode, self.seed, out, stdin)
         if result and result.get("status") == MODEL_ERROR:
             print("nothing was written", file=self.stderr)
             return MODEL_ERROR, None
@@ -209,25 +228,58 @@ def _differs(first: Plain, second: Plain, path: Path) -> str:
     return report(ForbiddenError(str(path), line, reason))
 
 
-def _process(call: _Call, debug: bool) -> int:
-    code, given = call.boxed(DEBUG if debug else NORMAL)
+def _again(call: _Call, first: _Given) -> tuple[int, bool]:
+    """A second run where it tells something: the exit code, and whether chance that
+    no seed repeats is in the plain model.
+
+    With --strict the two runs must agree. Else a model that used chance, and not the
+    clock, is run again to see that its seed makes it again.
+    """
+    strict = call.options.strict
+    repeatable = CHANCE in first.used and CLOCK not in first.used
+    unrepeatable = SYSTEM in first.used
+    if not strict and (unrepeatable or not repeatable):
+        return OK, unrepeatable
+    code, second = call.boxed(QUIET)
+    if second is None:
+        return code, False
+    if second.plain.text == first.plain.text:
+        return OK, False
+    if not strict:
+        return OK, True
+    print(_differs(first.plain, second.plain, call.options.model), file=call.stderr)
+    print("nothing was written", file=call.stderr)
+    return MODEL_ERROR, False
+
+
+def _noted(call: _Call, given: _Given, unrepeatable: bool) -> Plain:
+    """The plain model says what it needs to be made again, or that it cannot be."""
+    words = [f"--seed {call.seed}"] if CHANCE in given.used else []
+    if CLOCK in given.used:
+        words.append(CLOCK_NOTE)
+    if unrepeatable:
+        words.append(UNREPEATABLE_NOTE)
+        print(f"{call.options.model}: warning: {UNREPEATABLE}", file=call.stderr)
+    if not words:
+        return given.plain
+    line = f"{OPTIONS_LINE}{'; '.join(words)}\n"
+    return replace(given.plain, text=given.plain.text + line)
+
+
+def _process(call: _Call) -> int:
+    code, given = call.boxed(DEBUG if call.options.debug else NORMAL)
     if given is None:
         return code
-    plain, inputs = given
-    path = call.path
-    for line, warning in plain.warnings:
+    path = call.options.model
+    for line, warning in given.plain.warnings:
         print(f"{path}:{line}: warning: {warning}", file=call.stderr)
-    if not plain.changed:
+    if not given.plain.changed:
         return _plain_already(path, call.stderr)
-    code, again = call.boxed(QUIET)
-    if again is None:
+    code, unrepeatable = _again(call, given)
+    if code != OK:
         return code
-    if again[0].text != plain.text:
-        print(_differs(plain, again[0], path), file=call.stderr)
-        print("nothing was written", file=call.stderr)
-        return MODEL_ERROR
-    target = path.with_name(f"{path.stem}{PURE}{SUFFIX}")
-    return _write(plain, inputs, path, target, call.stderr)
+    plain = _noted(call, given, unrepeatable)
+    return _write(plain, given.inputs, path, call.options.target, call.stderr)
 
 
 def _number(stdin: TextIO | None) -> int | None:
@@ -238,20 +290,34 @@ def _number(stdin: TextIO | None) -> int | None:
         return None
 
 
-def main(argv: Sequence[str], *, stderr: TextIO, stdin: TextIO | None = None) -> int:
-    arguments = _arguments(argv)
-    if arguments is None:
+def _options(argv: Sequence[str], stderr: TextIO) -> Options | None:
+    """The call, or None after saying what is wrong with it."""
+    try:
+        options = parse(argv)
+    except BadOutput as error:
+        print(error, file=stderr)
+        return None
+    if options is None:
         print(USAGE, file=stderr)
+    return options
+
+
+def main(argv: Sequence[str], *, stderr: TextIO, stdin: TextIO | None = None) -> int:
+    options = _options(argv, stderr)
+    if options is None:
         return FAILED
-    path, debug = arguments
     bwrap = sandbox.separator()
     if bwrap is None:
         print(NO_BOX, file=stderr)
         return FAILED
+    path = options.model
     try:
         if not path.is_file():
             raise FileNotFoundError(f"no such model file: {path}")
-        return _process(_Call(bwrap, path, stderr, _number(stdin)), debug)
+        seed = options.seed
+        if seed is None:
+            seed = secrets.randbelow(SEED_RANGE)
+        return _process(_Call(bwrap, options, seed, stderr, _number(stdin)))
     except (OSError, UnicodeError) as error:
         print(f"cannot read or write: {error}", file=stderr)
     except (RecursionError, MemoryError):

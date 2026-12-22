@@ -138,6 +138,12 @@ FORBIDDEN = {
 }
 
 
+ONLY_STRICT = frozenset(
+    {"thread", "clock", "today", "now", "random", "seeded", "urandom", "uuid"}
+    | {"in a rule"}
+)
+
+
 @pytest.mark.req("NFR-13")
 @pytest.mark.parametrize("case", FORBIDDEN)
 def test_a_forbidden_act_is_told_with_its_place(
@@ -149,7 +155,7 @@ def test_a_forbidden_act_is_told_with_its_place(
         outside=str(place.outside),
         port=listener.getsockname()[1],
     )
-    code, messages = place.run(body)
+    code, messages = place.run(body, *(["--strict"] if case in ONLY_STRICT else []))
     assert code == 1, messages
     assert "ForbiddenError" in messages
     assert reason in messages
@@ -248,13 +254,13 @@ def test_ordinary_use_of_the_standard_library_is_not_refused(place: Place) -> No
         "        make(row['name'])\n"
     )
     (place.project / "d.csv").write_text("name\nOne\n")
-    code, messages = place.run(body)
+    code, messages = place.run(body, "--strict")
     assert code == 0, messages
 
 
 def test_a_module_of_the_folder_may_not_use_the_time_while_loaded(place: Place) -> None:
     (place.project / "helper.pyoil").write_text("import time\nT = time.time()\n")
-    code, messages = place.run("import helper\n")
+    code, messages = place.run("import helper\n", "--strict")
     assert code == 1
     assert "time.time" in messages
     assert "helper.pyoil" in messages
@@ -300,7 +306,7 @@ def test_the_order_of_a_set_and_the_folder_stay(place: Place) -> None:
 
 @pytest.mark.req("NFR-2")
 def test_what_changes_from_run_to_run_is_refused(place: Place) -> None:
-    code, messages = place.run("make('A' + str(id(object())))\n")
+    code, messages = place.run("make('A' + str(id(object())))\n", "--strict")
     assert code == 1
     assert "two runs of the model gave different plain models" in messages
     assert place.untouched()
@@ -380,3 +386,153 @@ def test_the_debugger_works_from_inside_the_box(
 ) -> None:
     _, messages = place.run(body, *flags, typed="p wanted * 11\nc\n")
     assert "(Pdb) 44" in messages, messages
+
+
+# --- time and chance are allowed; --strict refuses them (maldun) ----------------------
+
+DICE = "import random\nmake(f'Sensor{random.randint(1, 10**9)}')\n"
+YEAR = "import datetime\nmake(f'Built{datetime.date.today().year}')\n"
+NOTE = "# overlay-options: "
+
+
+def plain_text(place: Place, name: str = "m") -> str:
+    return (place.project / f"{name}.pure.pyoil").read_text(encoding="utf-8")
+
+
+def noted(place: Place) -> str:
+    lines = plain_text(place).splitlines()
+    return "".join(x.removeprefix(NOTE) for x in lines if x.startswith(NOTE))
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        DICE,
+        YEAR,
+        "import os\nmake('A' + os.urandom(4).hex())\n",
+        "import uuid\nmake('A' + uuid.uuid4().hex)\n",
+        "import threading\nt = threading.Thread(target=make, args=['A'])\nt.start()\nt.join()\n",
+    ],
+)
+def test_time_and_chance_are_allowed_by_default(place: Place, body: str) -> None:
+    code, messages = place.run(body)
+    assert code == 0, messages
+
+
+@pytest.mark.req("NFR-2")
+def test_the_chosen_seed_is_noted_and_makes_the_model_again(place: Place) -> None:
+    assert place.run(DICE)[0] == 0
+    first = plain_text(place)
+    words = noted(place).split()
+    assert words[0] == "--seed"
+    assert place.run(DICE)[0] == 0
+    assert plain_text(place) != first
+    assert place.run(DICE, *words)[0] == 0
+    assert plain_text(place) == first
+
+
+@pytest.mark.req("NFR-2")
+def test_the_same_seed_gives_the_same_plain_model(place: Place) -> None:
+    texts = []
+    for seed in ("7", "7", "8"):
+        code, messages = place.run(DICE, "--seed", seed)
+        assert code == 0, messages
+        texts.append(plain_text(place))
+    assert texts[0] == texts[1]
+    assert texts[0] != texts[2]
+    assert f"{NOTE}--seed 7\n" in texts[0]
+
+
+def test_a_model_without_chance_has_no_note(place: Place) -> None:
+    assert place.run("make('A')\n", "--seed", "3")[0] == 0
+    assert noted(place) == ""
+
+
+def test_the_clock_is_noted(place: Place) -> None:
+    assert place.run(YEAR)[0] == 0
+    assert noted(place) == "the clock was read"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "import os\nmake('A' + os.urandom(4).hex())\n",
+        "import random\nmake(f'A{random.Random().randint(1, 10**9)}')\n",
+    ],
+)
+def test_chance_that_no_seed_repeats_is_told(place: Place, body: str) -> None:
+    code, messages = place.run(body)
+    assert code == 0, messages
+    assert "cannot be made again" in messages
+    assert "no seed repeats" in noted(place)
+
+
+@pytest.mark.parametrize(
+    ("body", "flags", "reason"),
+    [
+        (DICE, ["--strict"], "--seed N allows it"),
+        (YEAR, ["--strict"], "refused by --strict"),
+        (YEAR, ["--strict", "--seed", "1"], "date.today"),
+        (
+            "import os\nos.urandom(2)\n",
+            ["--strict", "--seed", "1"],
+            "os.urandom",
+        ),
+        (
+            "import random\nmake(f'A{random.Random().randint(1, 10**9)}')\n",
+            ["--strict", "--seed", "1"],
+            "two runs of the model gave different plain models",
+        ),
+    ],
+)
+def test_strict_refuses_time_and_chance(
+    place: Place, body: str, flags: list[str], reason: str
+) -> None:
+    code, messages = place.run(body, *flags)
+    assert code == 1, messages
+    assert reason in messages
+    assert place.untouched()
+
+
+def test_strict_takes_a_seed(place: Place) -> None:
+    code, messages = place.run(DICE, "--strict", "--seed", "5")
+    assert code == 0, messages
+
+
+@pytest.mark.req("NFR-13")
+def test_no_option_opens_the_folder(place: Place) -> None:
+    body = f"open({str(place.marker)!r}).read()\n"
+    for flags in ([], ["--seed", "1"], ["--strict"]):
+        code, messages = place.run(body, *flags)
+        assert code == 1
+        assert "rule 2" in messages
+        assert place.untouched()
+
+
+def test_a_series_of_plain_models(place: Place) -> None:
+    for seed in ("1", "2"):
+        out = str(place.project / f"engine_{seed}.pure.pyoil")
+        code, messages = place.run(DICE, "--seed", seed, "-o", out)
+        assert code == 0, messages
+    assert not (place.project / "m.pure.pyoil").exists()
+    assert plain_text(place, "engine_1") != plain_text(place, "engine_2")
+    said = translated(place.project / "engine_1.pure.pyoil")
+    assert "outdated: " not in said
+
+
+@pytest.mark.parametrize("out", ["other.pyoil", "../outside/x.pure.pyoil"])
+def test_an_output_that_cannot_be_is_refused(place: Place, out: str) -> None:
+    code, messages = place.run("make('A')\n", "-o", str(place.project / out))
+    assert code == 2, messages
+    assert "-o" in messages
+    assert not (place.project / out).exists()
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [["--seed"], ["--seed", "x"], ["--seed", "-1"], ["-o"], ["--allow-time"]],
+)
+def test_a_bad_call_is_told_the_usage(place: Place, flags: list[str]) -> None:
+    code, messages = place.run("make('A')\n", *flags)
+    assert code == 2
+    assert messages.startswith("usage: ")
