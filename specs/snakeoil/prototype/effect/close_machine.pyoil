@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MPL-2.0
+"""One task and the step "close", the effect written as a function inside a state machine. Prototype, see README.md."""
+
+from enum import Enum
+
+from snakeoil import Part, StateMachine, attribute, effect
+
+
+class Status(Enum):
+    OPEN = "open"
+    CLOSED = "closed"
+
+
+class Task(Part):
+    title: attribute[str]
+    status: attribute[Status] = Status.OPEN
+
+
+class Pomodoro(Part):
+    current: Task | None = None
+    rounds: attribute[int] = 0
+
+
+class Session(StateMachine):
+    subject = Pomodoro
+
+    @effect
+    def close(p: Pomodoro) -> None:
+        assert p.current is not None
+        p.current.status = Status.CLOSED
+        p.current = None

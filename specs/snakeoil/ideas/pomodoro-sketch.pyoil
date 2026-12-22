@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Pomodoro: SKETCH of how SnakeOIL could read. It does NOT translate today.
+
+After snake_tomato. Lines marked GUESS are decisions the description left open.
+
+Code that changes something is an @effect:
+- `@effect` is the verifiable subset (assignments, adding to or removing from a list, `if`,
+  `assert` for a precondition). What it does not mention stays the same. Anything else is an
+  error.
+- `@effect(unsafe=True, changes=..., ensures=...)` may hold any Python. `changes` and `ensures`
+  are its promise; leaving one out is an ERROR (maldun, 2026-12-22). `changes=ANYTHING` is
+  allowed, because it is honest and can be searched for.
+"""
+
+from enum import Enum
+from pathlib import Path
+
+from snakeoil import (
+    Part,
+    State,
+    StateMachine,
+    after,
+    always,
+    attribute,
+    effect,
+    minutes,
+    on,
+    requirement,
+)
+
+
+class Status(Enum):
+    OPEN = "open"
+    CLOSED = "closed"
+
+
+class Task(Part):
+    title: attribute[str]
+    status: attribute[Status] = Status.OPEN
+
+
+class Pomodoro(Part):
+    tasks: list[Task]
+    current: Task | None = None  # the task being worked on
+    work_time = minutes(25)
+    pause_time = minutes(5)
+    file: attribute[str] = "scratch.txt"
+    saved_titles: list[str]  # stands for what is in the file
+
+    @effect
+    def add(self, title: str) -> None:  # GUESS: allowed in every state
+        self.tasks.append(Task(title=title))
+
+
+class Session(StateMachine):
+    subject = Pomodoro
+
+    class Idle(State):
+        initial = True
+
+    class Working(State):
+        """The work timer runs."""
+
+    class WorkOver(State):
+        """Shows "Make a pause"."""
+
+    class Pausing(State):
+        """The pause timer runs."""
+
+    class Deciding(State):
+        """Asks: close, continue or switch?"""
+
+    @on("start", Idle, Working)
+    @effect
+    def start(p: Pomodoro, task: Task) -> None:
+        assert task.status is Status.OPEN  # a precondition
+        p.current = task
+
+    work_done = after(Pomodoro.work_time, Working, WorkOver)
+    pause = on("ok", WorkOver, Pausing)  # GUESS: the pause waits for "ok"
+    pause_done = after(Pomodoro.pause_time, Pausing, Deciding)
+
+    @on("close", Deciding, Idle)  # GUESS: closing does not start the next task
+    @effect
+    def close(p: Pomodoro) -> None:
+        assert p.current is not None
+        p.current.status = Status.CLOSED  # GUESS: kept, not deleted
+        p.current = None
+
+    resume = on("continue", Deciding, Working)
+
+    @on("switch", Deciding, Working)  # GUESS: the new timer starts at once
+    @effect
+    def switch(p: Pomodoro, task: Task) -> None:
+        assert task.status is Status.OPEN and task is not p.current
+        p.current = task
+
+    # GUESS: "reset" stops either timer and keeps the task open
+    reset = on("reset", (Working, Pausing), Idle)
+
+    @on("save", Idle, Idle)  # GUESS: only from the list, and only open tasks are kept
+    @effect(
+        unsafe=True,
+        changes=lambda p: [p.saved_titles],
+        ensures=lambda p: (
+            p.saved_titles == [t.title for t in p.tasks if t.status is Status.OPEN]
+        ),
+    )
+    def save(p: Pomodoro) -> None:
+        titles = [t.title for t in p.tasks if t.status is Status.OPEN]
+        Path(p.file).write_text("\n".join(titles), encoding="utf-8")
+
+
+@requirement(id="REQ-P-001")
+class OnlyOpenTasks:
+    """The task being worked on is open."""
+
+    subject = Pomodoro
+    constraint = lambda p: always(p.current is None or p.current.status is Status.OPEN)
+
+
+def one_round(app: Session) -> None:
+    """Scenario: an example run that every implementation must reproduce."""
+    app.add("write report")
+    app.start(app.tasks[0])
+    app.wait(minutes(25))
+    assert app.state is Session.WorkOver
+    app.ok()
+    app.wait(minutes(5))
+    app.close()
+    assert app.tasks[0].status is Status.CLOSED
+    assert app.state is Session.Idle
