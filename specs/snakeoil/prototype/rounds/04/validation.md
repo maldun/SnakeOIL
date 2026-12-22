@@ -11,7 +11,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 | Item | What the user tried (Given / When from the outcome) | What was observed | Result (met / partly / not met / not tried) | Finding |
 |---|---|---|---|---|
 | FR-14 | Step by step with the agent: `car.pyoil`, `engine.pyoil` and both results read in Emacs; verdicts of the pilot shown by the agent. Changing `engine.pyoil` and translating again was not tried | `car.sysml` is what maldun expects, the origin is visible (`import engine::Engine`); the pilot accepts both together and rejects the car alone | met | – |
-| FR-17 | Case 5: `engine.pyoil` lies only in the folder `elsewhere` | | | |
+| FR-17 | `engine.pyoil` lies only in the folder `elsewhere`; the car is translated | Not found, the message names the folder of the car; the other file is not opened (test with a broken file there) | met | – |
 | FR-19 | Missing file, wrong name, cycle, file name `my-engine`, a missing file one step further down; the messages read one by one | Each stops with file, line and reason, the last one with the chain; no result is written | met | Two better messages asked for and made: the folder is named by its file, a wrong name lists what the file has |
 | FR-23 | The car written with `e.Engine` and `so.Part`, compared with the one of FR-14. Case 6 (a wrong name through the module) follows with the wrong cases | Both results identical | met | Belongs to the overlay (below) |
 | NFR-8 | The pair copied to a folder with another name and translated there | Both results identical byte for byte; a second machine was not tried | partly | Second machine: with G-CONCEPT.DIST |
