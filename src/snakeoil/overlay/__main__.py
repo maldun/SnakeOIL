@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Entry point: python -m snakeoil.overlay MODEL.pyoil"""
+"""Entry point: python -m snakeoil.overlay [--pdb] MODEL.pyoil"""
 
 import sys
 

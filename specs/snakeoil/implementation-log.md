@@ -926,3 +926,10 @@ Approved by: maldun, 2026-11-2
 - Installed by `staging/a65/install-a65.sh`; the mirrors follow by `model_sync --write`.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22
+
+## Suppressions approved for prototype round 05 (G-OVERLAY.BUILD)
+- `overlay/build.py`, `import pdb`, T100: the debugger behind `--pdb`, asked for by maldun.
+- `overlay/run.py`, `exec`, S102: running the code of the model is what the overlay is for.
+- `overlay/rules.py`, `eval`, S307: computing the values of a rule needs the model's own code.
+- Decided by: maldun (chat)
+- Date: 2026-12-22

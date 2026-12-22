@@ -14,16 +14,18 @@ import importlib.util
 import itertools
 import sys
 import traceback
-from collections.abc import Generator, Sequence
+from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
 
+import snakeoil
 from snakeoil import vocabulary
 from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
 from snakeoil.overlay.constants import LANGUAGE_CALLS, UNSEEN_CALLS
-from snakeoil.overlay.problems import Refused
+from snakeoil.overlay.problems import DefinitionError, ModelCodeError, OverlayError
+from snakeoil.overlay.rules import Rule, read_rule
 from snakeoil.support.constants import PURE
 
 _RUNS = itertools.count()
@@ -69,6 +71,47 @@ class Run:
     tree: ast.Module
     namespace: dict[str, object]
     steps: list[Step] = field(default_factory=list)
+    trees: dict[str, ast.Module] = field(default_factory=dict)
+    rules: dict[type, Rule] = field(default_factory=dict)
+
+
+@contextmanager
+def _reading_rules(run: Run) -> Generator[None]:
+    """`requirement(...)` reads the rule at once: with the values of that moment, and
+    with the code of the model still on the stack."""
+    original = vocabulary.requirement
+
+    def requirement(*, id: str) -> Callable[[type], type]:
+        mark = original(id=id)
+
+        def decorate(cls: type) -> type:
+            _read(run, mark(cls))
+            return cls
+
+        return decorate
+
+    places = [(vocabulary, "requirement"), (snakeoil, "requirement")]
+    for module, name in places:
+        setattr(module, name, requirement)
+    try:
+        yield
+    finally:
+        for module, name in places:
+            setattr(module, name, original)
+
+
+def _read(run: Run, cls: type) -> None:
+    """Note the finished rule of a requirement class of this model."""
+    if cls.__module__ != run.namespace["__name__"] or "constraint" not in vars(cls):
+        return
+    path = str(run.path)
+    lines = frozenset(
+        line
+        for frame, line in traceback.walk_stack(None)
+        if frame.f_code.co_filename == path
+    )
+    place = (path, max(lines, default=0))
+    run.rules[cls] = read_rule(vars(cls)["constraint"], run.trees, place, lines)
 
 
 def model_file(folder: Path, module: str) -> Path:
@@ -128,33 +171,32 @@ def parse(path: Path, source: str) -> ast.Module:
     try:
         tree = ast.parse(source, filename=str(path))
     except SyntaxError as error:
-        raise Refused(str(path), error.lineno or 0, str(error.msg)) from error
+        raise ModelCodeError(str(path), error.lineno or 0, str(error.msg)) from error
     for first, second in itertools.pairwise(tree.body):
         if second.lineno <= (first.end_lineno or 0):
             reason = (
                 "the overlay needs each statement of the module on lines of its own"
             )
-            raise Refused(str(path), second.lineno, reason)
+            raise DefinitionError(str(path), second.lineno, reason)
     return tree
 
 
-def _failure(path: Path, node: ast.stmt, error: BaseException) -> Refused:
+def _failure(path: Path, node: ast.stmt, error: BaseException) -> ModelCodeError:
     """The deepest place of the error that lies in the folder of the model."""
     place = (str(path), node.lineno)
     for frame in traceback.extract_tb(error.__traceback__):
         if Path(frame.filename).parent == path.parent:
             place = (frame.filename, frame.lineno or 0)
     reason = f"the code of the model failed: {type(error).__name__}: {error}"
-    return Refused(*place, reason)
+    return ModelCodeError(*place, reason)
 
 
 def execute(run: Run, node: ast.stmt) -> None:
     module = ast.Module(body=[node], type_ignores=[])
     code = compile(module, str(run.path), "exec", dont_inherit=True)
     try:
-        # running the code of the model is what the overlay is for
-        exec(code, run.namespace)  # noqa: S102
-    except KeyboardInterrupt:
+        exec(code, run.namespace)  # noqa: S102 - running the model is the overlay's job (maldun)
+    except (KeyboardInterrupt, OverlayError):
         raise
     except BaseException as error:
         raise _failure(run.path, node, error) from error
@@ -231,14 +273,14 @@ def _unseen(run: Run, node: ast.stmt) -> None:
         name = getattr(call.func, "id", "") if isinstance(call, ast.Call) else ""
         if name in UNSEEN_CALLS:
             reason = f"'{name}' inside building code would be lost: write it at the top level"
-            raise Refused(str(run.path), getattr(call, "lineno", 0), reason)
+            raise DefinitionError(str(run.path), getattr(call, "lineno", 0), reason)
 
 
 def _usages(run: Run, node: ast.stmt, before: set[str]) -> None:
     for name in set(run.namespace) - before:
         if isinstance(run.namespace[name], _USAGES):
             reason = f"'{name}': part usages and the like cannot be built by code yet"
-            raise Refused(str(run.path), node.lineno, reason)
+            raise DefinitionError(str(run.path), node.lineno, reason)
 
 
 def _state(cls: type) -> list[tuple[str, str, int]]:
@@ -285,28 +327,30 @@ def _lost_classes(run: Run, seen: set[type], nameless: dict[type, int]) -> None:
                 f"'{cls.__name__}' was built but has no name of its own in the module "
                 "(two with the same name, or not stored with globals()[name] = ...)"
             )
-            raise Refused(str(run.path), line, reason)
+            raise DefinitionError(str(run.path), line, reason)
 
 
 def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
     for step, cls, state in snapshots:
         if run.namespace.get(cls.__name__) is not cls:
             reason = f"the definition '{cls.__name__}' made here is replaced later: two with the same name?"
-            raise Refused(str(run.path), step.node.lineno, reason)
+            raise DefinitionError(str(run.path), step.node.lineno, reason)
         if step.kept and _state(cls) != state:
             reason = f"code changes '{cls.__name__}' after it is written here"
-            raise Refused(str(run.path), step.node.lineno, reason)
+            raise DefinitionError(str(run.path), step.node.lineno, reason)
 
 
 def run_steps(run: Run) -> None:
     seen: set[type] = set()
     snapshots: list[tuple[Step, type, object]] = []
     nameless: dict[type, int] = {}
-    for node in run.tree.body:
-        step = _step(run, node, seen)
-        if not step.kept:
-            _nameless(run, seen, node.lineno, nameless)
-        run.steps.append(step)
-        snapshots += [(step, cls, _state(cls)) for cls in step.classes]
+    run.trees[str(run.path)] = run.tree
+    with _reading_rules(run):
+        for node in run.tree.body:
+            step = _step(run, node, seen)
+            if not step.kept:
+                _nameless(run, seen, node.lineno, nameless)
+            run.steps.append(step)
+            snapshots += [(step, cls, _state(cls)) for cls in step.classes]
     _changes(run, snapshots)
     _lost_classes(run, seen, nameless)

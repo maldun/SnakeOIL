@@ -12,7 +12,7 @@ from typing import Literal, get_args, get_origin
 
 from snakeoil import vocabulary
 from snakeoil.overlay.constants import MARKS, SCALAR_TYPES, TAKEN
-from snakeoil.overlay.problems import Refused
+from snakeoil.overlay.problems import DefinitionError
 from snakeoil.overlay.rules import Rule, plain_value, read_rule
 
 _GENERIC = ("attribute", "Conjugate", "Ref", "Many", "Port")
@@ -30,15 +30,15 @@ class Emitter:
     """Writes built classes; `used` collects the names of the language they need."""
 
     def __init__(
-        self, namespace: dict[str, object], trees: dict[str, ast.Module], file: str
+        self, namespace: dict[str, object], rules: dict[type, Rule], file: str
     ) -> None:
-        self.namespace, self.trees, self.file = namespace, trees, file
+        self.namespace, self.rules, self.file = namespace, rules, file
         self.used: set[str] = set()
         self.line = 0
         self.rule_line: int | None = None  # of the class written last
 
-    def refuse(self, reason: str) -> Refused:
-        return Refused(self.file, self.line, reason)
+    def refuse(self, reason: str) -> DefinitionError:
+        return DefinitionError(self.file, self.line, reason)
 
     def text(self, cls: type, line: int) -> str:
         """The class as source text; `line` is the statement that built it."""
@@ -172,11 +172,15 @@ class Emitter:
         part = self.class_name(subject)
         lines.append(f"    subject = {part}")
         if "constraint" in members:
-            rule = read_rule(members["constraint"], self.trees, self.file, self.line)
+            rule = self.rules.get(cls) or self.unread(members["constraint"])
             lines += self.constraint(rule, part)
             if rule.file == self.file:
                 self.rule_line = rule.line
         return lines
+
+    def unread(self, constraint: object) -> Rule:
+        """A rule that `requirement(...)` of the run has not read: read it now."""
+        return read_rule(constraint, {}, (self.file, self.line))
 
     def constraint(self, rule: Rule, part: str) -> list[str]:
         for node in ast.walk(rule.body):

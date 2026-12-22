@@ -5,6 +5,7 @@ import io
 import json
 import shutil
 from pathlib import Path
+from types import TracebackType
 
 import pytest
 
@@ -110,10 +111,6 @@ def test_two_lambdas_on_one_line_are_told_apart(tmp_path: Path) -> None:
 
 
 WRONG = {
-    "loop variable": (
-        "for n in [1, 2]:\n    add(f'R{n}', lambda t: t.level < n)\n",
-        "the loop changes",
-    ),
     "isinstance": ("add('R', lambda t: isinstance(t.level, float))\n", "call"),
     "is None": ("add('R', lambda t: t.level is not None)\n", "not a finite"),
     "helper": ("def f(x):\n    return x\nadd('R', lambda t: f(t.level))\n", "call"),
@@ -145,7 +142,7 @@ def test_a_wrong_model_is_told_and_nothing_is_written(
     code, messages, text = plain(tmp_path, body)
     assert (code, text) == (1, ""), messages
     assert reason in messages
-    assert "m.pyoil:" in messages
+    assert 'm.pyoil", line ' in messages
 
 
 @pytest.mark.req("FR-13")
@@ -153,7 +150,7 @@ def test_the_line_is_the_one_of_the_model(tmp_path: Path) -> None:
     code, messages, _ = plain(tmp_path, "D = {}\nD['x']\n")
     line = HEAD.count("\n") + 2
     assert code == 1
-    assert f"m.pyoil:{line}: error" in messages
+    assert f'm.pyoil", line {line}' in messages
 
 
 def test_a_refused_rule_of_built_classes_is_told_once_at_the_rule(
@@ -164,7 +161,7 @@ def test_a_refused_rule_of_built_classes_is_told_once_at_the_rule(
     line = HEAD.count("\n") + 6
     assert code == 1
     assert messages.count("only implies and always") == 1
-    assert f"m.pyoil:{line}:1: error" in messages
+    assert f'm.pyoil", line {line}\n' in messages
 
 
 def test_a_mark_of_a_built_class_is_kept(tmp_path: Path) -> None:
@@ -221,3 +218,93 @@ def test_a_file_that_the_overlay_did_not_make_is_not_overwritten(
     target.write_text("# by hand\n")
     code, _, text = plain(tmp_path, "make('A')\n")
     assert (code, text) == (1, "# by hand\n")
+
+
+def test_failing_code_is_shown_as_a_python_traceback(tmp_path: Path) -> None:
+    body = "def f(row):\n    return row['x']\nf({})\n"
+    code, messages, _ = plain(tmp_path, body)
+    assert code == 1
+    assert messages.startswith("Traceback (most recent call last):")
+    assert "in f\n    return row['x']" in messages
+    assert "KeyError: 'x'" in messages
+    assert "snakeoil/overlay" not in messages
+
+
+@pytest.mark.parametrize(
+    ("case", "name"),
+    [
+        ("list", "RuleError: "),
+        ("bad name", "DefinitionError: "),
+        ("helper", "PlainModelError: "),
+    ],
+)
+def test_a_refusal_names_its_exception(tmp_path: Path, case: str, name: str) -> None:
+    assert f"\n{name}" in plain(tmp_path, WRONG[case][0])[1]
+
+
+def test_pdb_starts_in_the_frame_of_the_model(tmp_path: Path) -> None:
+    model = tmp_path / "m.pyoil"
+    model.write_text(
+        "def f():\n    wanted = 1\n    raise ValueError(wanted)\n\n\nf()\n"
+    )
+    seen: list[str] = []
+
+    def debugger(frames: TracebackType) -> None:
+        while frames.tb_next:
+            frames = frames.tb_next
+        seen.append(f"{frames.tb_frame.f_code.co_name} {frames.tb_frame.f_locals}")
+
+    stderr = io.StringIO()
+    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=debugger) == 1
+    assert seen == ["f {'wanted': 1}"]
+
+
+def test_pdb_says_when_there_is_nothing_to_debug(tmp_path: Path) -> None:
+    model = tmp_path / "m.pyoil"
+    model.write_text(HEAD + WRONG["bad name"][0])
+    stderr = io.StringIO()
+    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=pytest.fail) == 1
+    assert "no model code was running" in stderr.getvalue()
+
+
+LOOP = "for n in [80, 6]:\n    add(f'R{n}', lambda t: t.level <= n)\n"
+
+
+@pytest.mark.req("FR-2")
+def test_a_rule_takes_the_values_of_its_declaration(tmp_path: Path) -> None:
+    code, messages, text = plain(tmp_path, LOOP + "n = 1\n")
+    assert code == 0, messages
+    assert "t.level <= 80\n" in text
+    assert "t.level <= 6\n" in text
+    assert "loop that has ended" not in messages
+
+
+def test_a_rule_declared_after_its_loop_is_warned_about(tmp_path: Path) -> None:
+    body = (
+        "rules = []\nfor n in [80, 6]:\n    rules.append(lambda t: t.level <= n)\n"
+        "for i, r in enumerate(rules):\n    add(f'R{i}', r)\n"
+    )
+    code, messages, text = plain(tmp_path, body)
+    assert code == 0, messages
+    assert text.count("t.level <= 6\n") == 2
+    assert messages.count("loop that has ended") == 1
+
+
+def test_a_rule_error_has_a_traceback_and_pdb_sees_the_values(tmp_path: Path) -> None:
+    model = tmp_path / "m.pyoil"
+    body = "def build(limit):\n    add('R', lambda t: t.level < limit)\nbuild([1])\n"
+    model.write_text(HEAD + body)
+    seen: list[object] = []
+
+    def debugger(frames: TracebackType) -> None:
+        step: TracebackType | None = frames
+        while step:
+            seen.append(step.tb_frame.f_code.co_name)
+            step = step.tb_next
+
+    stderr = io.StringIO()
+    assert main(["--pdb", str(model)], stderr=stderr, post_mortem=debugger) == 1
+    assert stderr.getvalue().startswith("Traceback (most recent call last):")
+    assert "in build\n" in stderr.getvalue()
+    assert "\nRuleError: " in stderr.getvalue()
+    assert seen == ["<module>", "build", "add"]

@@ -6,7 +6,7 @@ from typing import Final
 
 import snakeoil
 
-USAGE: Final = "usage: python -m snakeoil.overlay MODEL.pyoil"
+USAGE: Final = "usage: python -m snakeoil.overlay [--pdb] MODEL.pyoil"
 
 HEADER: Final = (
     "# Made by the SnakeOIL overlay from {source}. Do not edit: run it again.\n"

@@ -8,14 +8,13 @@ Kept statements are copied as written; building code is replaced by what it buil
 import ast
 import copy
 import itertools
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from snakeoil.constants import LANGUAGE
 from snakeoil.module_names import ModuleNames
 from snakeoil.overlay.constants import HEADER
 from snakeoil.overlay.emit import Emitter
-from snakeoil.overlay.problems import Refused
-from snakeoil.overlay.rules import read_rule
+from snakeoil.overlay.problems import DefinitionError
 from snakeoil.overlay.run import Run, Step
 
 
@@ -24,6 +23,7 @@ class Plain:
     text: str
     origins: list[int]
     changed: bool  # False: the model is plain already
+    warnings: list[tuple[int, str]]  # line of the model, what is said
 
 
 @dataclass
@@ -59,7 +59,7 @@ class _Names:
         others = any(node.attr in n for m, n in self.imports.items() if m != module)
         if others or (here is not None and here is not there):
             reason = f"'{ast.unparse(node)}': the name '{node.attr}' means something else here too"
-            raise Refused(str(run.path), node.lineno, reason)
+            raise DefinitionError(str(run.path), node.lineno, reason)
         source.add(node.attr)
         self.uses.append(node)
 
@@ -99,8 +99,7 @@ class _Writer:
     def __init__(self, run: Run) -> None:
         self.run = run
         self.lines = run.source.split("\n")
-        self.trees = {str(run.path): run.tree}
-        self.emitter = Emitter(run.namespace, self.trees, str(run.path))
+        self.emitter = Emitter(run.namespace, run.rules, str(run.path))
         self.names = _names(run)
         self.changed = False
         self.language: set[str] = set()
@@ -128,17 +127,14 @@ class _Writer:
                     block.origins[index] = rule
         return block
 
-    def unfinished(self, cls: type, line: int) -> bool:
+    def unfinished(self, cls: type) -> bool:
         """A written requirement whose rule still uses values of the run."""
-        constraint = vars(cls).get("constraint")
-        if "__snakeoil_requirement__" not in vars(cls) or constraint is None:
-            return False
-        path = str(self.run.path)
-        return read_rule(constraint, self.trees, path, line).changed
+        rule = self.run.rules.get(cls)
+        return rule is not None and rule.changed
 
     def statement(self, step: Step) -> list[_Block]:
         node = step.node
-        if not step.kept or any(self.unfinished(c, node.lineno) for c in step.classes):
+        if not step.kept or any(self.unfinished(c) for c in step.classes):
             return self.built(step)
         if isinstance(node, ast.ImportFrom) and node.module == LANGUAGE:
             self.language |= {a.name for a in node.names}
@@ -189,7 +185,10 @@ class _Writer:
             (head if is_doc or is_future else body).extend(blocks)
         parts = [*head, *self.import_block(), *body]
         top = self.top_comments()
-        return _joined(top, parts, self.run.path.name, self.changed)
+        plain = _joined(top, parts, self.run.path.name, self.changed)
+        rules = self.run.rules.values()
+        said = sorted({(r.line, r.warning) for r in rules if r.warning})
+        return replace(plain, warnings=said)
 
     def top_comments(self) -> list[str]:
         """The comment lines at the head of the file, such as the licence line."""
@@ -208,7 +207,7 @@ def _joined(top: list[str], blocks: list[_Block], source: str, changed: bool) ->
         gap = 2 if first.startswith(("@", "class ")) else 1
         lines += [""] * gap + block.lines
         origins += [block.origins[0]] * gap + block.origins
-    return Plain("\n".join(lines) + "\n", origins, changed)
+    return Plain("\n".join(lines) + "\n", origins, changed, [])
 
 
 def plain_model(run: Run) -> Plain:

@@ -15,7 +15,7 @@ from pathlib import Path
 from types import CodeType, FunctionType
 
 from snakeoil import vocabulary
-from snakeoil.overlay.problems import Refused
+from snakeoil.overlay.problems import RuleError
 
 RuleNode = ast.Lambda | ast.FunctionDef
 
@@ -30,6 +30,7 @@ class Rule:
     changed: bool  # it differs from what is written
     file: str
     line: int
+    warning: str | None = None
 
 
 def _span(node: ast.AST) -> tuple[tuple[int, int], tuple[int, int]]:
@@ -90,8 +91,10 @@ class Refusal:
     file: str
     line: int
 
-    def __call__(self, reason: str) -> Refused:
-        return Refused(self.file, self.line, f"the rule cannot be read back: {reason}")
+    def __call__(self, reason: str) -> RuleError:
+        return RuleError(
+            self.file, self.line, f"the rule cannot be read back: {reason}"
+        )
 
 
 def _loop_names(loop: ast.AST) -> set[str]:
@@ -108,8 +111,13 @@ def _loop_names(loop: ast.AST) -> set[str]:
     }
 
 
-def _changed_by_loops(tree: ast.Module, rule: RuleNode) -> set[str]:
-    """The names that loops around the rule change, up to the next function."""
+def _ended_loop_names(
+    tree: ast.Module, rule: RuleNode, running: frozenset[int]
+) -> set[str]:
+    """The names changed by loops around the rule that are over when it is declared.
+
+    `running` are the lines of the file that are being executed at that moment.
+    """
     parents = {c: p for p in ast.walk(tree) for c in ast.iter_child_nodes(p)}
     names: set[str] = set()
     node: ast.AST = rule
@@ -117,7 +125,9 @@ def _changed_by_loops(tree: ast.Module, rule: RuleNode) -> set[str]:
         node = parents[node]
         if isinstance(node, ast.FunctionDef | ast.Lambda):
             break
-        names |= _loop_names(node)
+        (first, _), (last, _) = _span(node)
+        if not any(first <= line <= last for line in running):
+            names |= _loop_names(node)
     return names
 
 
@@ -153,8 +163,7 @@ class _Finisher:
     def compute(self, node: ast.expr) -> object:
         code = compile(ast.Expression(node), self.refuse.file, "eval")
         try:
-            # the overlay runs the code of the model; this is its purpose
-            return eval(code, self.values)  # noqa: S307
+            return eval(code, self.values)  # noqa: S307 - needs the model's code (maldun)
         except Exception as error:
             reason = f"'{ast.unparse(node)}' fails: {type(error).__name__}: {error}"
             raise self.refuse(reason) from error
@@ -222,44 +231,56 @@ def _subject_parameter(function: FunctionType, refuse: Refusal) -> str:
 
 
 def read_rule(
-    value: object, trees: dict[str, ast.Module], file: str, line: int
+    value: object,
+    trees: dict[str, ast.Module],
+    place: tuple[str, int],
+    running: frozenset[int] = frozenset(),
 ) -> Rule:
-    """The finished rule of a constraint; `file` and `line` name the requirement."""
+    """The finished rule of a constraint; `place` is file and line of the requirement."""
     function = value.__func__ if isinstance(value, staticmethod) else value
     if not isinstance(function, FunctionType):
-        raise Refusal(file, line)(f"'{value!r}' is no function written in a file")
+        raise Refusal(*place)(f"'{value!r}' is no function written in a file")
     code = function.__code__
     refuse = Refusal(code.co_filename, code.co_firstlineno)
     tree = _tree(code.co_filename, trees)
     node = _find(tree, code) if tree else None
     if tree is None or node is None:
-        raise Refusal(file, line)("its source cannot be found (made by exec or eval?)")
+        raise Refusal(*place)("its source cannot be found (made by exec or eval?)")
     parameter = _subject_parameter(function, refuse)
     written = _written(node, refuse)
-    _check_body(tree, node, written, refuse)
+    if any(isinstance(n, ast.NamedExpr) for n in ast.walk(written)):
+        raise refuse("':=' is not allowed in a rule")
     finisher = _Finisher(parameter, _values(function, node), refuse)
     body = finisher.finish(copy.deepcopy(written))
     changed = ast.dump(body) != ast.dump(written) or code.co_argcount > 1
     is_function = isinstance(node, ast.FunctionDef)
-    place = code.co_filename, code.co_firstlineno
-    return Rule(parameter, body, is_function, changed, *place)
+    warning = _late(tree, node, written, running)
+    return Rule(
+        parameter,
+        body,
+        is_function,
+        changed,
+        code.co_filename,
+        code.co_firstlineno,
+        warning,
+    )
 
 
-def _check_body(
-    tree: ast.Module, node: RuleNode, body: ast.expr, refuse: Refusal
-) -> None:
-    if any(isinstance(n, ast.NamedExpr) for n in ast.walk(body)):
-        raise refuse("':=' is not allowed in a rule")
+def _late(
+    tree: ast.Module, node: RuleNode, body: ast.expr, running: frozenset[int]
+) -> str | None:
+    """The warning for a rule that is declared after the loop that made it (Python's
+    late binding: it then has the last value of the loop)."""
     own = [*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs]
     read = {n.id for n in ast.walk(body) if isinstance(n, ast.Name)}
     read -= {a.arg for a in own}
-    late = sorted(read & _changed_by_loops(tree, node))
-    if late:
-        reason = (
-            f"it reads '{late[0]}', which the loop changes: every rule would see the "
-            "last value. Make the rule in a function, or bind the value as a default"
-        )
-        raise refuse(reason)
+    late = sorted(read & _ended_loop_names(tree, node, running))
+    if not late:
+        return None
+    return (
+        f"the rule reads '{late[0]}' of a loop that has ended: it has the last value "
+        "of the loop"
+    )
 
 
 def _tree(file: str, trees: dict[str, ast.Module]) -> ast.Module | None:

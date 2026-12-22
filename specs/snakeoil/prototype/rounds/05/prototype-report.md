@@ -24,9 +24,9 @@ Can Python code in a model build parts and requirements from a data file, and ca
 | Way | Holds? | Where it fails |
 |---|---|---|
 | Call the rule with a recording object | **no** | Silently wrong: `isinstance(s.value, float) or s.value < 1` came back as `s.value < 1`; `s.value is not None` as `True`; an f-string as the object's address. Refused: `and`, `not`, `0 <= x <= 5`, `in`, `abs()` |
-| Syntax tree of the rule, with the captured values put in | **yes** | Needs the source (a rule made by `eval` is refused). Two lambdas on one line are told apart by the column positions of the code. A loop variable read by the rule is refused, because every rule would see the last value |
+| Syntax tree of the rule, with the captured values put in | **yes** | Needs the source (a rule made by `eval` is refused). Two lambdas on one line are told apart by the column positions of the code |
 
-The second is built: every part of a rule that does not mention the subject is computed, the rest stays as written. `implies` and `always` must really be those of snakeoil.
+The second is built: every part of a rule that does not mention the subject is computed, the rest stays as written. The rule is read when `requirement(...)` is called (maldun, during the validation), so it takes the values of that moment and a rule made in a loop keeps the value of its round. `implies` and `always` must really be those of snakeoil.
 
 ## What was built
 - `src/snakeoil/overlay/` (command `python -m snakeoil.overlay MODEL.pyoil`): `run.py` runs the model statement by statement, `rules.py` finishes the rules, `emit.py` writes built classes, `plain.py` assembles the plain model, `build.py` has the command.
@@ -35,6 +35,9 @@ The second is built: every part of a rule that does not mention the subject is c
 - Changes in the core: `.pure` is left out of the module name; an import of `engine` takes `engine.pure.pyoil` if it is there.
 - Change in the language (`vocabulary.py`): the marks `abstract`, `private`, `public`, `usage` are now recorded on the class; members that are only annotated exist at run time (finding below).
 - Example `examples/overlay_sensors/`, three wrong cases in `rounds/05/try/`, tests in `tests/unit/test_overlay_round05.py`.
+
+- Added during the validation (maldun): failures read as in Python. Failing code of the model keeps its traceback; refusals are shown like a `SyntaxError` with the exception `RuleError`, `DefinitionError` or `PlainModelError` (all `OverlayError`, `overlay/problems.py`). `--pdb` starts the debugger in the frame of the model where its code failed; `breakpoint()` in a model works too. A refused rule is raised inside `requirement(...)`, so it has a traceback and `--pdb` shows the values at that line; refusals made after the run (a definition, the core's check) have none.
+- Changed during the validation (maldun): rules are read at `requirement(...)`. A rule that reads a loop variable is no longer refused; only one declared **after** its loop is warned about, since it has the last value of the loop. The messages of `translate` keep their old form.
 
 All parts are `working`, none is `real`.
 
@@ -46,7 +49,7 @@ All parts are `working`, none is `real`.
 
 ## Known gaps
 - **NFR-13 is not enforced.** The code of the model, and of the model files it imports, can do anything Python can. Only our own models may be processed.
-- A rule that reads a global value which is changed **later** sees the last value, as Python does; only loops are refused.
+- A rule has the values of the moment of `requirement(...)`. Model code that calls the rule later would see a later value, so there the two differ. Rules made in a loop and declared after it have the last value of the loop (warning).
 - Only parts and requirements can be built by code. Built attribute types, ports, actions, states and part usages are refused.
 - A name from the data must be a Python name: a sensor "Room Temperature" is refused.
 - A hand-written requirement whose rule uses a value is rewritten as a whole; comments inside it are lost. Comments between statements are not copied, those at the head of the file are.
@@ -59,7 +62,7 @@ All parts are `working`, none is `real`.
 |---|---|---|---|
 | ASM-1 | A definition belongs to the model if the module holds it under its own name (`globals()[name] = ...`) | the overlay collects every class that is created | assumed |
 | ASM-2 | A built definition without such a name is an error | leave it out | assumed |
-| ASM-3 | A rule that reads a loop variable is refused | take the value at that round; take the last value and warn | assumed |
+| ASM-3 | A rule takes the values at `requirement(...)`; declared after its loop, it is warned about | refuse a rule that reads a loop variable | decided by maldun (chat): read at `requirement()`; the warning is the agent's |
 | ASM-4 | Written statements are copied; only building code is replaced | write the whole plain model new from the run | tried: all examples come out unchanged |
 | ASM-5 | A model that is plain already is left alone and no file is written | write the plain model anyway | decided by maldun (addendum, section 1) |
 | ASM-6 | Names from data are used as they are, no rewriting | turn "Room Temperature" into `Room_Temperature`; quoted SysML names | assumed |
@@ -79,16 +82,16 @@ No high-level spec, requirement or architecture drafts were written in this run;
 | Item | Why | Proposal |
 |---|---|---|
 | FR-24 or a new item | Accepted models did not run as Python | State that every plain model is also valid to run as Python |
-| FR-2 | A rule in a loop means something else than it reads | Say that a rule whose value a loop changes is refused |
+| FR-2 | Python looks a value of a rule up late | Say that a rule takes the values it has when the requirement is declared |
 
 ## Prototype tests
 | Question | Command (repeatable) | Result |
 |---|---|---|
 | FR-25, FR-2, FR-13, NFR-3 | `PYTHONPATH=src .venv/bin/python -m pytest -q tests/unit/test_overlay_round05.py` | pass, 2026-12-22 |
 | The sensor result and a built imported engine on the real pilot | `refcheck check --together` | ACCEPTED, 2026-12-22 |
-| Nothing old broke, fast | `PYTHONPATH=src .venv/bin/python -m pytest -q` | pass, 1286, 2026-12-22 |
-| Nothing old broke, real pilot | `PYTHONPATH=src .venv/bin/python -m pytest -q -m large` | pass, 89, 2026-12-22 (one run; two later changes inside `overlay/`, which these tests do not use) |
-| Code standard | format, lint, mypy, pyright, ty, constants, complexity, node borders | pass, 2026-12-22 |
+| Nothing old broke, fast | `PYTHONPATH=src .venv/bin/python -m pytest -q` | pass, 1294, 2026-12-22 |
+| Nothing old broke, real pilot | `PYTHONPATH=src .venv/bin/python -m pytest -q -m large` | pass, 89, 2026-12-22 (one run; later changes inside `overlay/`, which these tests do not use) |
+| Code standard | format, lint, mypy, pyright, ty, constants, complexity, node borders | pass, with three suppressions approved by maldun (T100, S102, S307; `implementation-log.md`), 2026-12-22 |
 
 ## Carry-over (the developer decides)
 | Item | Where | Decision: adopt / adapt / drop / stand-in | Reason |

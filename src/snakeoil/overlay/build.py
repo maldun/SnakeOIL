@@ -7,9 +7,11 @@ Exit code 0: written, or the model is plain already. 1: refused, nothing is writ
 The plain model is written only if the core accepts it.
 """
 
-from collections.abc import Sequence
+import pdb  # noqa: T100 - the debugger behind --pdb (approved by maldun, 2026-12-22)
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from pathlib import Path
+from types import TracebackType
 from typing import TextIO
 
 from snakeoil.constants import SUFFIX
@@ -17,7 +19,12 @@ from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model_set import ImportProblem, ImportStopped, ModelSet, UnreadableFile
 from snakeoil.overlay.constants import HEADER_START, USAGE
 from snakeoil.overlay.plain import Plain, plain_model
-from snakeoil.overlay.problems import Refused
+from snakeoil.overlay.problems import (
+    ModelCodeError,
+    OverlayError,
+    PlainModelError,
+    report,
+)
 from snakeoil.overlay.run import Run, new_name, parse, run_steps, running
 from snakeoil.support.constants import PURE
 from snakeoil.translate import FAILED, MODEL_ERROR, OK, read_file, write_file
@@ -43,6 +50,14 @@ def _in_the_model(problem: Problem, plain: Plain, path: Path, target: Path) -> P
     return replace(problem, file=str(path), line=plain.origins[index], column=1)
 
 
+def _told(diagnostics: Diagnostics, problem: Problem) -> str:
+    """An error as an exception of the overlay, a warning as the core writes it."""
+    if problem.kind != "error":
+        return diagnostics.format(problem)
+    error = PlainModelError(problem.file, problem.line, problem.message)
+    return report(error)
+
+
 def check(plain: Plain, path: Path, target: Path, stderr: TextIO) -> bool:
     """The core accepts the plain model; its problems are told at the model."""
     diagnostics = Diagnostics()
@@ -57,7 +72,7 @@ def check(plain: Plain, path: Path, target: Path, stderr: TextIO) -> bool:
         print(f"stopped at an error in an imported file{stop.chain}", file=stderr)
     shown = [_in_the_model(p, plain, path, target) for p in diagnostics.problems]
     # one rule of the model can stand in many built classes: say each thing once
-    for line in dict.fromkeys(diagnostics.format(p) for p in shown):
+    for line in dict.fromkeys(_told(diagnostics, p) for p in shown):
         print(line, file=stderr)
     return not diagnostics.has_errors
 
@@ -95,7 +110,8 @@ def _write(plain: Plain, path: Path, target: Path, stderr: TextIO) -> int:
 def _plain_already(path: Path, stderr: TextIO) -> int:
     """Nothing to write; said only if the core accepts the model as it is."""
     text = path.read_text(encoding="utf-8-sig")
-    as_written = Plain(text, list(range(1, text.count("\n") + 2)), changed=False)
+    lines = list(range(1, text.count("\n") + 2))
+    as_written = Plain(text, lines, changed=False, warnings=[])
     if not check(as_written, path, path, stderr):
         print("nothing was written", file=stderr)
         return MODEL_ERROR
@@ -103,28 +119,82 @@ def _plain_already(path: Path, stderr: TextIO) -> int:
     return OK
 
 
-def _usable(argv: Sequence[str]) -> Path | None:
-    if len(argv) != 1:
+def _arguments(argv: Sequence[str]) -> tuple[Path, bool] | None:
+    """The model and whether to debug; None for a bad call."""
+    names = [a for a in argv if a != "--pdb"]
+    if len(names) != 1:
         return None
-    path = Path(argv[0]).resolve()
+    path = Path(names[0]).resolve()
     plain = path.name.endswith(f"{PURE}{SUFFIX}")
-    return path if path.suffix == SUFFIX and not plain else None
+    if path.suffix != SUFFIX or plain:
+        return None
+    return path, len(names) != len(argv)
 
 
-def main(argv: Sequence[str], *, stderr: TextIO) -> int:
-    path = _usable(argv)
-    if path is None:
+def _inside(error: OverlayError) -> TracebackType | None:
+    """The traceback for the debugger, from the first frame in the model's folder.
+
+    A failure of the model keeps its frames below, also those of libraries; a refusal
+    keeps only the frames of the model, not those of the overlay.
+    """
+    failed = isinstance(error, ModelCodeError)
+    source = error.__cause__ if failed else error
+    step = source.__traceback__ if source else None
+    folder = Path(error.file).parent
+    frames: list[TracebackType] = []
+    while step:
+        own = Path(step.tb_frame.f_code.co_filename).parent == folder
+        if own or (failed and frames):
+            frames.append(step)
+        step = step.tb_next
+    chain: TracebackType | None = None
+    for frame in reversed(frames):
+        chain = TracebackType(chain, frame.tb_frame, frame.tb_lasti, frame.tb_lineno)
+    return chain
+
+
+def _refused(
+    error: OverlayError,
+    debug: bool,
+    post_mortem: Callable[[TracebackType], None],
+    stderr: TextIO,
+) -> int:
+    print(f"{report(error)}\nnothing was written", file=stderr)
+    if debug:
+        frames = _inside(error)
+        if frames is None:
+            print("--pdb: no model code was running at this error", file=stderr)
+        else:
+            stderr.flush()
+            post_mortem(frames)
+    return MODEL_ERROR
+
+
+def _process(path: Path, stderr: TextIO) -> int:
+    plain = make(path, path.read_text(encoding="utf-8-sig"))
+    for line, warning in plain.warnings:
+        print(f"{path}:{line}: warning: {warning}", file=stderr)
+    if not plain.changed:
+        return _plain_already(path, stderr)
+    target = path.with_name(f"{path.stem}{PURE}{SUFFIX}")
+    return _write(plain, path, target, stderr)
+
+
+def main(
+    argv: Sequence[str],
+    *,
+    stderr: TextIO,
+    post_mortem: Callable[[TracebackType], None] = pdb.post_mortem,
+) -> int:
+    arguments = _arguments(argv)
+    if arguments is None:
         print(USAGE, file=stderr)
         return FAILED
-    target = path.with_name(f"{path.stem}{PURE}{SUFFIX}")
+    path, debug = arguments
     try:
-        plain = make(path, path.read_text(encoding="utf-8-sig"))
-        if not plain.changed:
-            return _plain_already(path, stderr)
-        return _write(plain, path, target, stderr)
-    except Refused as refusal:
-        print(f"{refusal}\nnothing was written", file=stderr)
-        return MODEL_ERROR
+        return _process(path, stderr)
+    except OverlayError as error:
+        return _refused(error, debug, post_mortem, stderr)
     except (OSError, UnicodeError) as error:
         print(f"cannot read or write: {error}", file=stderr)
     except (RecursionError, MemoryError):
