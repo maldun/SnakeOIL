@@ -4,21 +4,22 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 
 - Kind: subgoal
 - Parent: G-IMPORT
-- Statement: A module marks only some of its content public; another model sees only that, while the hidden requirement and action still belong to the module and to every check and trace of the whole set.
-- Exit criterion: OC-1 to OC-3 hold for the engine module with a requirement and an action that are not public; VAL-nnn to be set in Plan.
+- Statement: A module marks some of its content private; another model can use everything else, also what stands inside a class through the name of that class, while the private requirement and action still belong to the module and to every check and trace of the whole set.
+- Exit criterion: OC-1 to OC-4 hold for the engine module with a private requirement and a private action; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/import.hiding
 - Subgoals: –
 - Status: Proposed
-- Note (maldun, 2026-12-21): example no. 2 of five, in this order. Living prototype: round 05 (proposed number; needs the approved TLS and a `run.md` filled by a person). Own risk: what hidden means for each kind of element. Decided: hidden requirements still count in the importer's traces (OQ-11).
+- Note (maldun, 2026-12-21): example no. 2 of five, in this order. Living prototype: round 05 (proposed number; needs the approved TLS and a `run.md` filled by a person). Own risk: what hidden means for each kind of element. Decided: hidden requirements still count in the importer's traces (OQ-11). Changed 2026-12-22 (maldun, with the new text of FR-15): public unless private; private is written with the `__` prefix as in Python, or with `@private` as the alternative; `Engine.Valve` reaches what stands inside a class (`ideas/visibility-notes.md`).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
 |---|---|---|
-| OC-1 | Given an engine module with a requirement and an action, neither public, when a car model tries to name either, then it is told that it is not public, naming module, name and line | FR-15, FR-19 |
+| OC-1 | Given an engine module with a private requirement and a private action, when a car model tries to name either, then it is told that it is private, naming module, name and line | FR-15, FR-19 |
 | OC-2 | Given the same set, when it is checked as a whole, then the engine's requirement is checked and listed, and it appears in the traces of the importing model, though the car cannot name it | FR-15 |
-| OC-3 | Given the engine module with the requirement marked public, when the car names it, then it is accepted and the result shows where it comes from | FR-15, FR-14 |
+| OC-3 | Given the engine module whose requirement is not private, when the car names it, then it is accepted and the result shows where it comes from | FR-15, FR-14 |
+| OC-4 | Given an engine with a valve defined inside it, when the car uses the valve through the engine's name, then it is accepted and the result shows where it comes from; and given a private seat inside the engine, then the car is told that it is private | FR-15, FR-14 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
