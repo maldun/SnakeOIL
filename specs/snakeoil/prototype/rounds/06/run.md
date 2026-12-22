@@ -3,8 +3,8 @@
 Sign with: M-x requirement-sign
 
 **Kind:** prototype
-**Authorized by:**
-**Date:**
+**Authorized by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 **Level:** MVP
 **Scope:** G-OVERLAY.RULES: NFR-13, NFR-2, NFR-3, NFR-7, NFR-9, FR-13; FR-25 keeps working
 **Budget:** one agent session; the run stops there and reports
