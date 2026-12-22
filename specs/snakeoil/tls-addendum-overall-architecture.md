@@ -2,11 +2,11 @@
 
 Sign with: M-x requirement-sign
 
-**Status:** Draft
+**Status:** Approved
 **Owner:** maldun   **Date:** 2026-12-22
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new section 4.3, overall architecture. On approval it moves into `top-level-spec.md` and `architecture.sysml`. Compared with the report of prototype round 05 on 2026-12-22 (section 7). Drafted by the agent at maldun's request of 2026-12-22.
 
-Approved by:
+Approved by: owner
 
 > **Note (maldun, 2026-12-22): in the long run an architecture written in `.pyoil` supersedes this one, as proof of concept.** Until then this text and `architecture.sysml` are the source. The way there is G-CONCEPT.TL, which first mirrors the architecture in `snake_oil_core.pyoil`. How it looks in the language of today: `ideas/overall_architecture.pyoil` (section 6).
 
