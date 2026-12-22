@@ -18,7 +18,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | ID | Expected outcome | Derived from |
 |---|---|---|
 | OC-1 | Given a file that defines an engine and a file with a car that uses it, when the car is translated, then the result shows the engine's origin and the reference tooling accepts both files together | FR-14, NFR-8 |
-| OC-2 | Given a module whose requirement and action are not public, when another model tries to name them, then it is told they are not public; the whole set still checks and lists them, also in the importer's traces | FR-15 |
+| OC-2 | Given a module whose requirement and action are private, when another model tries to name them, then it is told they are private; the whole set still checks and lists them, also in the importer's traces | FR-15 |
 | OC-3 | Given a folder with a front page and a file below it, and named search folders, when a model uses the file, then the folder is an enclosing level of the result and nothing outside the named places is read | FR-16, FR-17, NFR-9 |
 | OC-4 | Given a set of files, when translated, then there is one result per file, or one combined result when asked, and both are accepted by the reference tooling | FR-18, STAB-1 |
 | OC-5 | Given an import that cannot be satisfied (missing file, name not in the module, name not public, a cycle, an unusable file name), when translated, then the run stops, names file, line, reason and the chain of files, and writes nothing | FR-19 |
