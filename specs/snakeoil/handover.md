@@ -22,6 +22,7 @@
 
 - G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
 - Reading example runs is G-BEHAVIOR.REPLAY (Agreed; runs are also replayed against the model), after EVENT and before RUNS. Without it the alarm clock does not translate (REQ-SRD-127).
+- G-CHECK has a goal file now (Proposed, a frame) and the subgoal G-CHECK.NEWTON (Agreed 2026-12-23): the square root by Newton's method, described and proved. It needs only DEMAND, for the procedure EFFECT as well. G-CHECK needs a new top-level item (FR-28, proposed in its goal file).
 - LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet.
 - Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
 
