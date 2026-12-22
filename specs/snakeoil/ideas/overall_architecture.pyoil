@@ -140,6 +140,8 @@ class Surroundings(Part):
             words: Conjugate[WordsPort]
             sources: Conjugate[SetPort]
             data: Conjugate[DataPort]
+            refused: Conjugate[ProblemPort]
+            draft: PlainPort
             plain: PlainPort
             problems: ProblemPort
 
@@ -151,6 +153,7 @@ class Surroundings(Part):
 
             words: Conjugate[WordsPort]
             models: Conjugate[SetPort]
+            draft: Conjugate[PlainPort]
             result: ResultPort
             problems: ProblemPort
 
@@ -175,6 +178,8 @@ class Surroundings(Part):
         words_to_overlay = connect(Vocabulary.words, Overlay.words)
         words_to_core = connect(Vocabulary.words, Core.words)
         sources_to_overlay = connect(ModelFinding.sources, Overlay.sources)
+        draft_to_core = connect(Overlay.draft, Core.draft)
+        refused_to_overlay = connect(Core.problems, Overlay.refused)
         plain_to_finding = connect(Overlay.plain, ModelFinding.plain)
         plain_set_to_core = connect(ModelFinding.plain_set, Core.models)
         result_to_check = connect(Core.result, ReferenceCheck.result)
