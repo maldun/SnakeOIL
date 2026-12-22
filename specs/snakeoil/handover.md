@@ -1,14 +1,17 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-22, third session: how a requirement states its demand)
+## Start here (2026-12-23, end of the third session: how a requirement states its demand, and proofs)
 
-**Branch.** `goal/behavior`, last commits of this session `7869151` to `b79d659`. `origin` is at `f7bc1ca` (this morning); about 70 commits since then are not pushed.
+**Branch.** `goal/behavior`, pushed up to `0b563ef`. No code in `src` is half done. Uncommitted files that belong to maldun, leave them alone: `input/Concept.md`, `input/snake_oil*`, `specs/mia/`, `specs/snakeoil/staging/poc/`, and the `#...#` and `~` files of the editor.
 
 **Next: Plan for `G-BEHAVIOR.DEMAND`** (Agreed; Sonnet by the model rule; line of work `goal/behavior.demand`, branch not created yet). Input:
 - `goals/G-BEHAVIOR.DEMAND/goal.md`: six outcomes, parts only, no states and no events.
 - `draft-rule-forms.md`, group A: 17 draft requirements. The four decisions there are signed, the requirements stay Draft; in Plan they move into the proper requirements files and are approved there in small groups (one definition per ID). REQ-DGN-017 came after the signature, confirmed in chat.
 - Section 5 of the same file: approved requirements that need an amendment (REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-RQR-002 only for group B), partly with protected tests.
+- **New after the agreement (maldun's yes in chat):** the goal also takes a warning for a function at the top level that has no mark; today it is left out in silence. This needs an amendment of REQ-SRD-027 and the protected TC-SRD-028, and a new requirement; it is in neither `draft-rule-forms.md` nor its section 5. **To ask maldun in Plan:** the marks come only with UNSAFE, so until then nobody can answer the warning. Either DEMAND brings the simplest mark (unsafe) as well, or the warning stays without an answer for a while.
+- A requirement written as a function runs into the example run error of A-66 today ("example runs are not supported yet"); the amendment of REQ-SRD-127 has to separate the two. Tried with `ideas/newton-sketch.pyoil`.
 - Every decision with its reason: `ideas/alarm-clock-gaps.md`.
+- First steps: skill `plan-phase`, own branch and worktree, next free amendment A-67; the first thing maldun sees is a small group of requirements, no code before that.
 
 **Order of the goals (agreed by maldun, 2026-12-22): two lines side by side.** The rows show the order, not equal time. If approvals become the bottleneck, line 1 goes first. At most two goals at once, each in its own session and worktree.
 
@@ -23,25 +26,33 @@
 - G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
 - Reading example runs is G-BEHAVIOR.REPLAY (Agreed; runs are also replayed against the model), after EVENT and before RUNS. Without it the alarm clock does not translate (REQ-SRD-127).
 - G-CHECK has a goal file now (Proposed, a frame) and the subgoal G-CHECK.NEWTON (Agreed 2026-12-23): the square root by Newton's method, described and proved. It needs only DEMAND, for the procedure EFFECT as well. Its top-level item FR-28 is approved and merged (2026-12-23).
-- LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet.
+- LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet. **MINISIM is explored in a fresh context (maldun):** do not read `ideas/algorithms-notes.md`, `prototype/theorem/` or the G-CHECK.NEWTON goal for it, and do not propose their forms there.
+- NEWTON can be explored at any time (Opus). First questions: how inputs and the result are marked in the class, and how a proof about the sequence reaches the loop that is built.
 - Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
 
 **Decided by maldun in this session, easy to get wrong.**
 - The author writes `return True`; the decorator only marks the function and never changes what it returns.
 - "Always" is understood. `b if a else False` and any other written `False` as a result gives a **warning**, not an error; an ordinary comparison gives none.
 - Group B (rules about a machine) is built within EVENT, `next_state` and `leads_to` with G-CHECK; group C with G-OVERLAY.PLAIN.
+- Helper functions stay allowed but are marked: unsafe, or with a promise (both G-BEHAVIOR.UNSAFE), or as verified (G-CHECK). A helper that only calculates may be unsafe without a promise; a step that changes data may not. No mark: a warning.
+- Verified means a proof that a machine has checked, otherwise the run stops with an error. A publication counts as a promise. The prover is open, Lean 4 is not fixed.
 
 **Done.**
-- A-66 is installed: an example run at the top level is an error until G-BEHAVIOR.RUNS.
+- A-66 is installed: an example run at the top level is an error until G-BEHAVIOR.REPLAY.
 - `goals/G-BEHAVIOR.SELF/alarm_clock.pyoil` (maldun's model): eight requirements hold in the proof prototype, no warnings. The translator cannot read it yet: it needs groups A and B, EFFECT and EVENT. The agent does not write into this file.
 - `prototype/proof/`: z3 (`prove.py`) and TLA+ (`tla.py`, needs the git-ignored `third_party/tla/tla2tools.jar`) check the rules of a model. Throwaway; its README has the limits. `compare.py` plants 13 bugs.
+- `prototype/theorem/`: claims written in the language, statements generated from them, proved with Lean 4.36 without Mathlib (convergence of Newton's square root). Throwaway. Findings: `ideas/formal-checks-goal-notes.md`, last three sections. A finished run of Lean is not enough: it ends with exit code 0 when a proof has a gap or assumes the claim.
+- The full name of the project is Snake Outcome and Intent Language.
 
 **Changed against the section below.** The alarm clock is the SELF app and is worked on openly; it is no blind test any more. A fully blind test with a fresh example comes later as its own subgoal.
 
-**Also on this branch since today:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. The new texts of FR-2 and FR-24 are merged into `top-level-spec.md` (2026-12-23).
+**Also on this branch since 2026-12-22:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. The new texts of FR-2 and FR-24 are merged into `top-level-spec.md` (2026-12-23).
 
 **Waiting for maldun.**
 - Extending the alarm clock specification for a coder is on hold; no agent writes the app until maldun says so.
+- Agreement rows for DEMAND, REPLAY (in G-BEHAVIOR) and NEWTON (in G-CHECK) are empty; `Approved by` in `tls-addendum-proved-calculations.md` is empty although its status is Approved.
+- `spec_check` PT9: the top-level spec changed after round 06; maldun enters the new fingerprint in `prototype/rounds/06/run.md`.
+- Wish of maldun: a skill or an agent that finds proofs. To be written from what NEWTON teaches.
 
 **`goal_check`: 1586 errors.** 92 came with DEMAND: requirements shared with LIST that are not frozen yet, settled in Plan as in A-42.
 
