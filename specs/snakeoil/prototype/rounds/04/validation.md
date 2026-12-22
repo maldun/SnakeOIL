@@ -13,7 +13,7 @@ Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOI
 | FR-14 | Step by step with the agent: `car.pyoil`, `engine.pyoil` and both results read in Emacs; verdicts of the pilot shown by the agent. Changing `engine.pyoil` and translating again was not tried | `car.sysml` is what maldun expects, the origin is visible (`import engine::Engine`); the pilot accepts both together and rejects the car alone | met | – |
 | FR-17 | Case 5: `engine.pyoil` lies only in the folder `elsewhere` | | | |
 | FR-19 | Cases 1 to 4: missing file, wrong name, cycle, file name `my-engine`; are file, line, reason and chain clear, is nothing written? | | | |
-| FR-23 | Part C (`so.Part`, `e.Engine`): identical to A? Case 6: a wrong name through the module | | | |
+| FR-23 | The car written with `e.Engine` and `so.Part`, compared with the one of FR-14. Case 6 (a wrong name through the module) follows with the wrong cases | Both results identical | met | Belongs to the overlay (below) |
 | NFR-8 | Part D: the pair copied to another folder, identical to A? | | | |
 
 ## Beyond the outcomes
@@ -29,3 +29,4 @@ Choices of the agent to agree with or change (`prototype-report.md`, ASM-1 to AS
 |---|---|---|
 | Visibility (maldun, 2026-12-22, chat): as Python namespaces work; what stands outside a class is public, what stands inside a class is not | TLS proposal for FR-15; G-IMPORT.HIDING; ASM-3 | FR-15 says only what is marked public can be seen; its text and example have to change, maldun approves the wording |
 | Strict core and an overlay for Python features (maldun, 2026-12-22, chat) | `ideas/overlay-notes.md` (on `goal/behavior`); ASM-6; the proposed change of FR-19 | A goal of its own; the core compiles `.pyoil` to SysML strictly |
+| FR-23 belongs to the overlay, not to the core (maldun, 2026-12-22, chat) | `ideas/overlay-notes.md`; scope of G-IMPORT.PAIR; `module_names.py` | Moves to the goal of the overlay once there is one |
