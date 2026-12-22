@@ -1,0 +1,102 @@
+# Goal G-OVERLAY – Python builds the model, the core translates it
+
+Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-x requirement-sign (`Accepted by`, at the merge)
+
+- Kind: iteration
+- Parent: –
+- Statement: A programmer uses Python to build a model, also from data files, and gets a plain model that people can read and that the core translates without running anything.
+- Exit criterion: OC-1 to OC-5 hold; VAL-nnn to be set in Plan.
+- Supervision: supervised
+- Accepted by:
+- Line of work: goal/overlay
+- Subgoals: –
+- Status: Proposed
+- Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-12 are drafts in `tls-addendum-overlay.md`; the scope table names them when they are in the top-level spec. Subgoals are proposed in the split check.
+
+## Outcome criteria
+| ID | Expected outcome | Derived from |
+|---|---|---|
+| OC-1 | Given the engine and car pair written with names through a module, when it is processed, then the plain models name the engine directly and give the same result as the pair written with single names | FR-23, FR-2 (draft FR-24) |
+| OC-2 | Given a data file with three sensors and a model that builds a part and a requirement for each, when it is processed, then the plain model holds all six with the numbers of the data file and a person can read it; a fourth sensor needs no change to the model | FR-1, FR-2 (draft FR-25) |
+| OC-3 | Given code that tries to read outside the project, delete a file, reach the network, or use time or chance, when it is processed, then it is stopped with a message naming the place, nothing is written, and nothing outside has changed; and processing the same model twice gives the same plain model | NFR-2, NFR-3, NFR-7, NFR-9 (draft NFR-12) |
+| OC-4 | Given a step that uses a function of a Python module, when its promise is missing, then the user is told where; with the promise, the result shows it as not proven | FR-21, FR-13 (draft FR-26) |
+| OC-5 | Given a plain model that still contains a Python feature, when it is translated, then it is refused with file and line, and nothing of it has run | NFR-3, FR-13 (draft FR-27) |
+
+## Dependencies and bounds
+| Item (DEP-n / HR-nnn) | Real or stand-in | Note |
+|---|---|---|
+| G-IMPORT.PAIR | real | Imports between plain models; `module_names.py` of prototype round 04 |
+| G-BEHAVIOR.UNSAFE | stand-in until built | Form of a promise (FR-21); only OC-4 needs it |
+
+## Split check
+| Suggestion | Decision (split / keep together) | Reason | Date |
+|---|---|---|---|
+| Four subgoals in this order: BUILD (sensors from a data file, OC-2), RULES (OC-3), PLAIN (strict core and names through a module, OC-1 and OC-5), PROMISE (OC-4) | | BUILD first because it holds the main risk: getting finished rules out of running code. PROMISE last because it needs G-BEHAVIOR.UNSAFE. Until RULES is done, only our own models are processed | |
+
+## Scope
+| Item | In/Out | Reason |
+|---|---|---|
+| FR-1 | in | partly: editors see definitions built at run time only in the plain model |
+| FR-2 | in | The plain model is what is translated |
+| FR-3 | out | Not needed for this goal |
+| FR-4 | out | Not needed for this goal |
+| FR-5 | out | Not needed for this goal |
+| FR-6 | out | Not needed for this goal |
+| FR-7 | out | Not needed for this goal |
+| FR-8 | out | Not needed for this goal |
+| FR-9 | out | Not needed for this goal |
+| FR-10 | out | Not needed for this goal |
+| FR-11 | out | Not needed for this goal |
+| FR-12 | out | Not needed for this goal |
+| FR-13 | in | Messages name the place in the model the programmer wrote |
+| FR-14 | out | Not needed for this goal |
+| FR-15 | out | Not needed for this goal |
+| FR-16 | out | Not needed for this goal |
+| FR-17 | out | Not needed for this goal |
+| FR-18 | out | Not needed for this goal |
+| FR-19 | out | Not needed for this goal |
+| FR-20 | out | Not needed for this goal |
+| FR-21 | in | partly: the promise for functions of Python modules; marked code itself is built by G-BEHAVIOR.UNSAFE |
+| FR-22 | out | Not needed for this goal |
+| FR-23 | in | Moves here from G-IMPORT.PAIR when this goal is agreed |
+| NFR-1 | out | Not needed for this goal |
+| NFR-2 | in | Same model and data, same plain model |
+| NFR-3 | in | Nothing is written when a rule is broken |
+| NFR-4 | out | Not needed for this goal |
+| NFR-5 | out | Not needed for this goal |
+| NFR-6 | out | Not needed for this goal |
+| NFR-7 | in | Code of a model has no network |
+| NFR-8 | out | Not needed for this goal |
+| NFR-9 | in | Code of a model reads only named places |
+| NFR-10 | out | Not needed for this goal |
+| NFR-11 | out | Not needed for this goal |
+| STAB-1 | out | Not needed for this goal |
+
+## Parts
+| Part | Real or stand-in | Notes |
+|---|---|---|
+| Overlay | real | New part |
+| Reader | real | Becomes strict |
+
+## Frozen requirements
+| Requirement | Shared by | Reason |
+|---|---|---|
+
+## Agreement
+| Subgoal | Agreed by | Date |
+|---|---|---|
+
+## Phases
+| Phase | State | Record or reason |
+|---|---|---|
+| Explore | in progress | `tls-addendum-overlay.md` (draft), `ideas/overlay-notes.md` |
+| Plan | open | |
+| Implement | open | |
+| Verify | open | |
+| Commit | open | |
+| Deploy | open | |
+| Validate | open | |
+
+## Joint amendments
+| ID | Requirement | Agreed by | Date |
+|---|---|---|---|
