@@ -2,8 +2,8 @@
 
 Sign with: M-x requirement-sign
 
-**Validated by:**
-**Date:**
+**Validated by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 
 Prototype state: branch `prototype/import` · Where it ran: worktree `../SnakeOIL-prototype-import`; `specs/snakeoil/prototype/rounds/04/try/try.sh` runs parts A to D and the wrong cases 1 to 6
 

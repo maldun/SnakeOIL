@@ -81,8 +81,8 @@ No high-level spec, requirement or architecture drafts were written in this run;
 | Example pair and wrong cases | `examples/import_pair/`, `rounds/04/try/` | adopt | Can become the accepted cases |
 | Choices ASM-1 to ASM-7 | above | adapt | ASM-1 and ASM-3 agreed; ASM-6 (`import os`) depends on the overlay; the rest is reviewed in Plan |
 
-**Decided by:**
-**Date:**
+**Decided by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-22
 
 ## Effect on the TLS
 R-14 answered. OQ-8 (a module reached twice) works as one module. OQ-7 stays as it was: no `*`, no renamed single name.
