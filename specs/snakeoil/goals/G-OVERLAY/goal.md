@@ -63,6 +63,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-25 | in | Subgoal BUILD |
 | FR-26 | in | Subgoal PROMISE |
 | FR-27 | in | Subgoal PLAIN |
+| FR-28 | out | G-CHECK |
 | NFR-13 | in | Subgoal RULES |
 | NFR-1 | out | Not needed for this goal |
 | NFR-2 | in | Same model and data, same plain model |

@@ -14870,7 +14870,7 @@ package Spec_snakeoil {
         //| |---|---|---|---|
         //| | G-MVP.CORE: compile an OMG example | A programmer takes the public OMG Flashlight example (chosen by the owner 2026-11-16), writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
         //| | G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
-        //| | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7 | Needs a stable core language; separate risk (formal methods) |
+        //| | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28 | Needs a stable core language; separate risk (formal methods) |
         //| | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
         //| | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
         //| | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
@@ -14898,8 +14898,8 @@ package Spec_snakeoil {
         }
         requirement def <'FR-2'> Fr2 {
             // style: bullet
-            doc /* The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. */
-            attribute 'Outcome' = "Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior.";
+            doc /* The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared. */
+            attribute 'Outcome' = "Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80.";
         }
         requirement def <'FR-3'> Fr3 {
             // style: bullet
@@ -15009,8 +15009,8 @@ package Spec_snakeoil {
         }
         requirement def <'FR-24'> Fr24 {
             // style: bullet
-            doc /* The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model. */
-            attribute 'Outcome' = "Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same.";
+            doc /* The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model. Every plain model can also be run as ordinary Python without an error. */
+            attribute 'Outcome' = "Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same. Given any plain model the system accepts, written by hand or by the overlay, when it is run with Python, then it ends without an error.";
         }
         requirement def <'FR-25'> Fr25 {
             // style: bullet
@@ -15026,6 +15026,11 @@ package Spec_snakeoil {
             // style: bullet
             doc /* The system shall translate a plain model without running anything in it, and shall refuse whatever has no place in the result. */
             attribute 'Outcome' = "Given a plain model with an import of a Python module or a loop that builds parts, when it is translated, then the user is told file, line and that this needs the overlay, no result is written, and nothing of the model has run.";
+        }
+        requirement def <'FR-28'> Fr28 {
+            // style: bullet
+            doc /* The system shall let people state what a calculation guarantees, and shall show for each such claim whether it was proved by a proof that a machine has checked. */
+            attribute 'Outcome' = "Given a method for the square root with the claim that its error shrinks with every step, when the model is checked together with a valid proof, then the claim is shown as proved, with everything that was assumed; given the same claim marked as proved but without a valid proof, then the run stops with a message that names the claim and the reason; and given a claim that only refers to a publication, then it is shown as stated, not as proved.";
         }
         //|
         //| ### 3.2 Non-functional requirements
@@ -15258,6 +15263,8 @@ package Spec_snakeoil {
         //| Section 4.3 (overall architecture) was merged from `tls-addendum-overall-architecture.md`, which maldun approved on 2026-12-22. Requirements and outcomes are unchanged.
         //|
         //| NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat: "adopt the top-level-spec text"), from the validation of prototype round 06: time and chance are allowed, and refused on request. Rule 4 moved from NFR-13 to NFR-2. Reasons: `prototype/rounds/06/prototype-report.md`.
+        //|
+        //| The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.
     }
     // file: high-level-spec.md
     package high_level_spec {

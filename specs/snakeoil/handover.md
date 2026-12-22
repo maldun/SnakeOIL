@@ -22,7 +22,7 @@
 
 - G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
 - Reading example runs is G-BEHAVIOR.REPLAY (Agreed; runs are also replayed against the model), after EVENT and before RUNS. Without it the alarm clock does not translate (REQ-SRD-127).
-- G-CHECK has a goal file now (Proposed, a frame) and the subgoal G-CHECK.NEWTON (Agreed 2026-12-23): the square root by Newton's method, described and proved. It needs only DEMAND, for the procedure EFFECT as well. G-CHECK needs a new top-level item (FR-28, proposed in its goal file).
+- G-CHECK has a goal file now (Proposed, a frame) and the subgoal G-CHECK.NEWTON (Agreed 2026-12-23): the square root by Newton's method, described and proved. It needs only DEMAND, for the procedure EFFECT as well. Its top-level item FR-28 is approved and merged (2026-12-23).
 - LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet.
 - Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
 
@@ -38,7 +38,7 @@
 
 **Changed against the section below.** The alarm clock is the SELF app and is worked on openly; it is no blind test any more. A fully blind test with a fresh example comes later as its own subgoal.
 
-**Also on this branch since today:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. **Now due:** adopt the approved new texts of FR-2 and FR-24 from `tls-addendum-models-run-as-python.md`; `top-level-spec.md` still has the old FR-24.
+**Also on this branch since today:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. The new texts of FR-2 and FR-24 are merged into `top-level-spec.md` (2026-12-23).
 
 **Waiting for maldun.**
 - Extending the alarm clock specification for a coder is on hold; no agent writes the app until maldun says so.

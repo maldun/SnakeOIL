@@ -63,6 +63,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-25 | out | G-OVERLAY |
 | FR-26 | out | G-OVERLAY |
 | FR-27 | out | G-OVERLAY |
+| FR-28 | out | G-CHECK |
 | NFR-13 | out | G-OVERLAY |
 | NFR-1 | out | Not part of this example |
 | NFR-2 | out | Not part of this example |

@@ -110,6 +110,7 @@ satisfy(UseOtherFiles, by=SnakeOIL.ModelFinding)
 | FR-25 | out | Not part of this subgoal |
 | FR-26 | out | Not part of this subgoal |
 | FR-27 | out | Not part of this subgoal |
+| FR-28 | out | G-CHECK |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
 | NFR-3 | in | Wrong ports are refused; the reference tooling only warns |

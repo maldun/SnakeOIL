@@ -21,7 +21,7 @@ All items of section 3, also those for later iterations. The current iteration i
 |---|---|---|---|
 | G-MVP.CORE: compile an OMG example | A programmer takes the public OMG Flashlight example (chosen by the owner 2026-11-16), writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
 | G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
-| G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7 | Needs a stable core language; separate risk (formal methods) |
+| G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28 | Needs a stable core language; separate risk (formal methods) |
 | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
 | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
 | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
@@ -44,8 +44,8 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
 ### 3.1 Functional requirements
 - FR-1: The system shall let people write models in a language that stays as close to Python as possible, so that standard Python editors and style checkers work on it.
   - Outcome: Given a model file, when a Python programmer opens it in an ordinary Python editor and runs the usual style check, then the file is highlighted and checked like Python code and any deviation from Python is limited to documented exceptions.
-- FR-2: The system shall translate a model written in the language into SysML v2 textual notation with the same meaning.
-  - Outcome: Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior.
+- FR-2: The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared.
+  - Outcome: Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80.
 - FR-3: The system shall let people state the architecture of a system (parts, their attributes, ports and connections).
   - Outcome: Given a described system (e.g. a game with board, snake and input), when the model is translated, then every part and connection appears in the SysML result.
 - FR-4: The system shall let people state functional and non-functional requirements with a formal statement, and allow explanatory prose that is clearly marked as not verifiable.
@@ -88,14 +88,16 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
   - Outcome: Given a module whose countdown was verified and whose save step is only promised, when another model uses both, then its rules are checked against the two promises, the report shows the countdown as checked earlier and the save step as only stated, and after any change to the module the countdown no longer counts as checked until it is verified again.
 - FR-23: The system shall let a model import a module as a whole, under its own name or a name the model chooses, and use everything it may import from that module through that name, with the same meaning as when the single name is imported.
   - Outcome: Given one model written with names imported singly, and the same model written with the language's own building blocks and another model file's definitions reached through a module name (`so.Part`, `e.Engine`), when both are translated, then the results are identical; and given a name the module does not have or does not publish, then the user is told the module, the name, the file and the line, and no result is written.
-- FR-24: The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model.
-  - Outcome: Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same.
+- FR-24: The system shall turn a model that uses Python features into a plain model that people can read, and shall translate exactly that plain model. Every plain model can also be run as ordinary Python without an error.
+  - Outcome: Given a car model that reaches the engine through a module name, when it is processed, then a plain model appears beside it that names the engine directly; and when only the plain models are handed to someone else and translated there, then the result is the same. Given any plain model the system accepts, written by hand or by the overlay, when it is run with Python, then it ends without an error.
 - FR-25: The system shall let a model build its definitions by running Python code, also from data files of the project.
   - Outcome: Given a data file with three sensors (name, unit, limit) and a model that builds one part and one requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result; and given a fourth sensor in the data file, then processing again adds it without a change to the model.
 - FR-26: The system shall let the behavior of a model use a function of a Python module only together with its promise (FR-21), and shall keep that promise in the plain model.
   - Outcome: Given a step that uses a square root from a Python module, when no promise is stated for it, then the user is told the function, the file and the line, and nothing is written; given the promise, then the result shows the function with its promise, listed as not proven.
 - FR-27: The system shall translate a plain model without running anything in it, and shall refuse whatever has no place in the result.
   - Outcome: Given a plain model with an import of a Python module or a loop that builds parts, when it is translated, then the user is told file, line and that this needs the overlay, no result is written, and nothing of the model has run.
+- FR-28: The system shall let people state what a calculation guarantees, and shall show for each such claim whether it was proved by a proof that a machine has checked.
+  - Outcome: Given a method for the square root with the claim that its error shrinks with every step, when the model is checked together with a valid proof, then the claim is shown as proved, with everything that was assumed; given the same claim marked as proved but without a valid proof, then the run stops with a message that names the claim and the reason; and given a claim that only refers to a publication, then it is shown as stated, not as proved.
 
 ### 3.2 Non-functional requirements
 - NFR-1 (Usability): A programmer who knows Python and has never written SysML can write a small model.
@@ -279,3 +281,5 @@ The items FR-24 to FR-27 and NFR-13, the candidate goal G-OVERLAY, the risks R-1
 Section 4.3 (overall architecture) was merged from `tls-addendum-overall-architecture.md`, which maldun approved on 2026-12-22. Requirements and outcomes are unchanged.
 
 NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat: "adopt the top-level-spec text"), from the validation of prototype round 06: time and chance are allowed, and refused on request. Rule 4 moved from NFR-13 to NFR-2. Reasons: `prototype/rounds/06/prototype-report.md`.
+
+The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.

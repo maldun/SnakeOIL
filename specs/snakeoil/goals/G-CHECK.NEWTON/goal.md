@@ -30,7 +30,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | G-BEHAVIOR.DEMAND | not built | `if`, `assert`, `return True` in a claim |
 | G-BEHAVIOR.EFFECT | not built | Only for the procedure; repetition is missing there |
 | Experiment `prototype/theorem/` | tried | Two claims proved from the class; shows that OC-2 can be reached |
-| FR-28 | proposed | Needs an addendum to the top-level spec, see G-CHECK |
+| FR-28 | approved 2026-12-23 | `tls-addendum-proved-calculations.md`, merged |
 
 ## Open questions (Explore)
 | Question | View of the agent |
@@ -58,7 +58,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-4 | in | partly: claims about a calculation |
 | FR-5 | out | Not part of this subgoal |
 | FR-6 | out | Not part of this subgoal |
-| FR-7 | in | partly, until FR-28 is approved |
+| FR-7 | out | It is about states; replaced by FR-28 on 2026-12-23 as announced |
 | FR-8 | out | Not part of this subgoal |
 | FR-9 | out | Not part of this subgoal |
 | FR-10 | out | Not part of this subgoal |
@@ -79,6 +79,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-25 | out | Not part of this subgoal |
 | FR-26 | out | Not part of this subgoal |
 | FR-27 | out | Not part of this subgoal |
+| FR-28 | in | Own item of this subgoal |
 | NFR-13 | out | Not part of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |

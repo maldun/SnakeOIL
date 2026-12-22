@@ -69,6 +69,7 @@ Core in both directions (candidate G-REVERSE), reader and interface, pre-process
 | FR-25 | out | G-OVERLAY |
 | FR-26 | out | G-OVERLAY |
 | FR-27 | out | G-OVERLAY |
+| FR-28 | out | G-CHECK |
 | NFR-13 | out | G-OVERLAY |
 | NFR-12 | in | Addendum draft: distribution (G-CONCEPT.DIST) |
 | FR-6 | out | Outside the core (proposal, maldun to confirm) |

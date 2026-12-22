@@ -18,10 +18,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | OC-1 | Given two rules that contradict each other, when the model is checked, then both are named; given rules that fit together, none is reported | FR-6 |
 | OC-2 | Given the alarm clock with its eight rules, when it is checked, then each is reported as proved; given a changed step that breaks one, then the rule is named with an example of how it comes to that | FR-7, FR-13 |
-| OC-3 | Given a numerical method with its claims, when it is checked, then the person sees for each claim whether it is proved, and a claim without a valid proof stops the run | FR-4, FR-13, and FR-28 once approved (see the open point) |
+| OC-3 | Given a numerical method with its claims, when it is checked, then the person sees for each claim whether it is proved, and a claim without a valid proof stops the run | FR-28, FR-4, FR-13 |
 | OC-4 | Given a claim that is only stated, when the result is read, then nobody can take it for proved | FR-21, NFR-3 |
-
-**Open point: the top-level spec has no item for OC-3.** FR-6 is about contradictions, FR-7 about states. Proposed text, to be approved as an addendum before Plan: "FR-28: The system shall let people state what a calculation guarantees, and shall show for each such claim whether it was proved by a proof that a machine has checked."
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -65,6 +63,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-25 | out | Not needed for this goal |
 | FR-26 | out | Not needed for this goal |
 | FR-27 | out | Not needed for this goal |
+| FR-28 | in | Own item of this goal |
 | NFR-13 | out | Not needed for this goal |
 | NFR-1 | out | Not needed for this goal |
 | NFR-2 | out | Not needed for this goal |
