@@ -32,8 +32,10 @@ All items of section 3, also those for later iterations. The current iteration i
 | G-IMPORT.PACKAGES | A `parts/` folder with a front-page file and a `piston` file below it, used by a model outside the folder; search folders named by the user | FR-16, FR-17 (search folders), NFR-9 | Folder and path rules, and the safety rule against reading outside the named places |
 | G-IMPORT.CONCEPT | maldun's own `input/snake_oil.pyoil` split into several files that belong together | FR-14, FR-15, FR-16, FR-18 (combined result), STAB-1 | A real model, not a toy: shows whether the rules are enough for the use that started this |
 | G-IMPORT.OMG | One public OMG example written as several files, compared with the original | FR-14, FR-16, FR-18 | Independent external reference, as G-MVP.CORE did |
+| G-IMPORT.PROMISE (last) | A model uses a definition of another module by its promise and sees whether that promise was checked | FR-22, FR-14 | Needs marked code with a promise (FR-21) and the import itself |
 | G-SNAKELIB (later, own goal) | A programmer finds a module by function and maturity and imports it | FR-20 | Needs the import to be stable first; separate product part (database, trust rating) |
 | G-CONCEPT: the core in its own language (subgoals TL, SPLIT, PROOF) | The top-level spec and architecture of the core are mirrored in `snake_oil_core.pyoil`; the core can be split into modules; a fresh game (Tetris) built both ways shows whether SnakeOIL needs less development time | NFR-10, NFR-11 (and the items mirrored) | Measurable targets chosen by maldun; goal records in `goals/G-CONCEPT*/` |
+| G-BEHAVIOR: a model says what happens (subgoals EFFECT, EVENT, LIST, UNSAFE, RUNS, SELF, MINISIM) | Events, time and changes of the data are stated so that nothing is left to guess unless marked as open; developed on a pomodoro app, tried on an app and a simulation written by maldun | FR-1 to FR-5, FR-9, FR-13, FR-21 | Goes first (maldun, 2026-12-22); G-SNAKE and G-IMPORT.PROMISE need it; goal records in `goals/G-BEHAVIOR*/` |
 G-MVP is split by the owner into the two subgoals above (shared requirements FR-1, FR-2, FR-4 are frozen at G-MVP and agreed by both subgoals in Plan). Owner's decision 2026-11-16: the first prototype only needs to compile one OMG example; the full expression and function language follows in later goals.
 
 ## 3. Top-level requirements
@@ -79,6 +81,10 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
   - Outcome: Given a car that imports the engine, which imports a missing file, when translated, then the user sees the engine file and line that is wrong and that the car asked for it, and no result file exists for either.
 - FR-20 (later, not scoped here): The system shall let people find verified modules in a library by what they do and how mature and trusted they are, and import them like project modules.
   - Outcome: Given a library with two engine modules of different maturity, when a programmer searches for "engine", then both are listed with their ratings, and an import of the chosen one works like FR-14.
+- FR-21: The system shall accept code it cannot check only where it is marked as such and states its promise: what it may change and what holds afterwards.
+  - Outcome: Given a model with a marked piece of code that lacks either half of the promise, when translated, then the user is told which half is missing, with file and line, and no result is written; given the full promise, then the model is accepted and the promise is listed as not proven.
+- FR-22: The system shall let a model rely on the promise of an imported definition without looking inside it, and shall show for each promise whether it was checked here, checked earlier in its own module, or only stated.
+  - Outcome: Given a module whose countdown was verified and whose save step is only promised, when another model uses both, then its rules are checked against the two promises, the report shows the countdown as checked earlier and the save step as only stated, and after any change to the module the countdown no longer counts as checked until it is verified again.
 
 ### 3.2 Non-functional requirements
 - NFR-1 (Usability): A programmer who knows Python and has never written SysML can write a small model.
@@ -167,6 +173,10 @@ Greenfield. See `research.md`.
 | OQ-9: Cycles between files | Medium | RESOLVED 2026-12-21 by maldun: option A, any cycle is an error naming the files (FR-19). Allowing cycles is a possible later goal. |
 | OQ-10: Interplay with the reverse translation (G-REVERSE, amendment A-55): SysML result files must give back the files | Medium | Plan of G-REVERSE; keep one result per file as default |
 | OQ-11: What "hidden" means for a requirement the importer must satisfy or trace | Medium | RESOLVED 2026-12-21 by maldun: hidden requirements still count in the importer's traces (FR-15). Open for Plan: how a trace shows a requirement the importer cannot name |
+| OQ-12: Which goal builds FR-21 (marked code)? | High | Proposed: G-BEHAVIOR.UNSAFE |
+| OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
+| OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
+| OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
@@ -190,3 +200,5 @@ None (first iteration).
 
 ### Change of 2026-12-22 (not a feedback iteration)
 The items FR-14 to FR-20, NFR-8 to NFR-11 and STAB-1, their constraints, scenarios AC-3 to AC-5, risks R-14, R-15 and OQ-7 to OQ-11, the prototype decision for imports and the candidate goals G-IMPORT and G-CONCEPT were merged from `tls-addendum-model-imports.md`, which maldun approved on 2026-12-21. FR-20 is later and out of scope for now. The existing items are unchanged.
+
+The items FR-21 and FR-22, the questions OQ-12 to OQ-15 and the candidate goals G-BEHAVIOR and G-IMPORT.PROMISE were merged from `tls-addendum-promises.md`, which maldun approved on 2026-12-22. The existing items are unchanged.

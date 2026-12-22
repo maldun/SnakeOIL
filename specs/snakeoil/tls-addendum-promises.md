@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-**Status:** Draft
+**Status:** Approved
 **Owner:** maldun   **Date:** 2026-12-22
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new top-level items FR-21 and FR-22. On approval they move into `top-level-spec.md`; until then this file is the draft. Drafted by the agent from the discussion of 2026-12-22.
 

@@ -10,8 +10,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Accepted by: –
 - Line of work: goal/snake
 - Subgoals: – (split to be checked after Explore)
-- Status: Agreed
-- History: Agreed confirmed in Emacs on 2026-12-20; 2026-12-22 (maldun, in chat): the language forms (former OC-3 to OC-5 with their scope items) moved to G-BEHAVIOR, which goes first; this goal waits for it
+- Status: Proposed
+- History: Agreed confirmed in Emacs on 2026-12-20; 2026-12-22 (maldun, in chat): the language forms (former OC-3 to OC-5 with their scope items) moved to G-BEHAVIOR, which goes first; this goal waits for it; Verified confirmed in Emacs on 2026-12-22; Validated confirmed in Emacs on 2026-12-22
+- Order (maldun, 2026-12-22): set back to Proposed; to be revisited after G-BEHAVIOR.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -48,6 +49,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-11 | partly | the game; compiler and sketch tool are other goals |
 | FR-12 | in | |
 | FR-13 | out | G-BEHAVIOR builds the forms, this goal uses them |
+| FR-21 | out | G-BEHAVIOR |
+| FR-22 | out | G-IMPORT.PROMISE |
 | NFR-1 | out | G-BEHAVIOR builds the forms, this goal uses them |
 | NFR-2 | out | G-BEHAVIOR builds the forms, this goal uses them |
 | NFR-3 | out | G-BEHAVIOR builds the forms, this goal uses them |

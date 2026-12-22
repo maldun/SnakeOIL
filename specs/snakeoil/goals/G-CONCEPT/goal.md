@@ -61,6 +61,8 @@ Core in both directions (candidate G-REVERSE), reader and interface, pre-process
 | NFR-9 | out | Goal G-IMPORT |
 | STAB-1 | out | Goal G-IMPORT |
 | FR-20 | out | Later: module library, not in this goal |
+| FR-21 | out | G-BEHAVIOR |
+| FR-22 | out | G-IMPORT.PROMISE |
 | NFR-12 | in | Addendum draft: distribution (G-CONCEPT.DIST) |
 | FR-6 | out | Outside the core (proposal, maldun to confirm) |
 | FR-7 | out | Outside the core (proposal, maldun to confirm) |
