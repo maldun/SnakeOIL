@@ -157,14 +157,24 @@ class _Writer:
         blocks = []
         imports = dict(self.names.imports)
         language = self.language | imports.pop(LANGUAGE, set()) | self.emitter.used
-        if "typing.Literal" in language:
-            language.remove("typing.Literal")
+        needed = "typing.Literal" in language
+        language.discard("typing.Literal")
+        if needed and not self.imports_literal():
             blocks.append(_block("from typing import Literal", 1))
         for module, names in [*sorted(imports.items()), (LANGUAGE, language)]:
             if names:
                 text = f"from {module} import {', '.join(sorted(names))}"
                 blocks.append(_block(text, 1))
         return blocks
+
+    def imports_literal(self) -> bool:
+        """A copied statement already says `from typing import Literal`."""
+        return any(
+            isinstance(s.node, ast.ImportFrom)
+            and s.node.module == "typing"
+            and any(a.name == "Literal" and not a.asname for a in s.node.names)
+            for s in self.run.steps
+        )
 
     def write(self) -> Plain:
         head: list[_Block] = []
