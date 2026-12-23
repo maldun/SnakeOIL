@@ -732,3 +732,8 @@
 | TC-RQR-022 | check | f322771b510b | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
 | TC-RQR-028 | check | c2339d37249f | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
 | TC-RQR-030 | check | cbad34461c22 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TR-DEM-001 | test requirement | e5cbc7ab8d91 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TR-DEM-002 | test requirement | f031349bb90f | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TR-DEM-003 | test requirement | c2f146356fb7 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TR-DEM-004 | test requirement | f8a3a250b149 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TR-DEM-005 | test requirement | 15ef183a8613 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |

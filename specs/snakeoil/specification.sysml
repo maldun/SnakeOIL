@@ -3364,6 +3364,7 @@ package Spec_snakeoil {
         //| | 10 | Smoke | – | TR-SL2-007 |
         //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
+        //| | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -5652,10 +5653,148 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A66-001:Applies to:TC-SRD-134' from 'TR-A66-001' to 'TC-SRD-134';
         dependency 'TR-A66-001:Requirement:REQ-SRD-127' from 'TR-A66-001' to 'REQ-SRD-127';
+        requirement def <'TR-DEM-001'> TrDem001 {
+            doc /* The expected blocks, attributes and model values shall be written by hand from the requirement texts and compared exactly, not taken from a run of the translator. */
+            attribute '@Title' = "Expected results of the demand forms come from the requirements";
+            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057";
+            attribute 'Requirement' = "REQ-RQT-006";
+            attribute 'Group' = "Demand checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The code exists before these checks (prototype run 07), so a copied output would pass whatever it says.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-DEM-001:Applies to:TC-SYN-043' from 'TR-DEM-001' to 'TC-SYN-043';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-044' from 'TR-DEM-001' to 'TC-SYN-044';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-045' from 'TR-DEM-001' to 'TC-SYN-045';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-046' from 'TR-DEM-001' to 'TC-SYN-046';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-047' from 'TR-DEM-001' to 'TC-SYN-047';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-048' from 'TR-DEM-001' to 'TC-SYN-048';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-049' from 'TR-DEM-001' to 'TC-SYN-049';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-050' from 'TR-DEM-001' to 'TC-SYN-050';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-061' from 'TR-DEM-001' to 'TC-SYN-061';
+        dependency 'TR-DEM-001:Applies to:TC-SYN-063' from 'TR-DEM-001' to 'TC-SYN-063';
+        dependency 'TR-DEM-001:Applies to:TC-RQT-006' from 'TR-DEM-001' to 'TC-RQT-006';
+        dependency 'TR-DEM-001:Applies to:TC-RQT-007' from 'TR-DEM-001' to 'TC-RQT-007';
+        dependency 'TR-DEM-001:Applies to:TC-IFC-009' from 'TR-DEM-001' to 'TC-IFC-009';
+        dependency 'TR-DEM-001:Applies to:TC-RQR-057' from 'TR-DEM-001' to 'TC-RQR-057';
+        dependency 'TR-DEM-001:Requirement:REQ-RQT-006' from 'TR-DEM-001' to 'REQ-RQT-006';
+        requirement def <'TR-DEM-002'> TrDem002 {
+            doc /* Each check shall assert the kind of the problem, its line counted in the source text of the check, the name it mentions, and that nothing is written after an error; a check of a problem shall have a counter-case that gives no problem. */
+            attribute '@Title' = "Problems are checked by kind, line, name and effect";
+            attribute 'Applies to' = "TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-RQR-055, TC-RQW-024";
+            attribute 'Requirement' = "REQ-DGN-008";
+            attribute 'Group' = "Demand checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that only asks for some error passes on the wrong one; a rule that is too wide passes without a counter-case.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-DEM-002:Applies to:TC-SYN-062' from 'TR-DEM-002' to 'TC-SYN-062';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-008' from 'TR-DEM-002' to 'TC-DGN-008';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-009' from 'TR-DEM-002' to 'TC-DGN-009';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-010' from 'TR-DEM-002' to 'TC-DGN-010';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-011' from 'TR-DEM-002' to 'TC-DGN-011';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-012' from 'TR-DEM-002' to 'TC-DGN-012';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-017' from 'TR-DEM-002' to 'TC-DGN-017';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-018' from 'TR-DEM-002' to 'TC-DGN-018';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-019' from 'TR-DEM-002' to 'TC-DGN-019';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-020' from 'TR-DEM-002' to 'TC-DGN-020';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-021' from 'TR-DEM-002' to 'TC-DGN-021';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-022' from 'TR-DEM-002' to 'TC-DGN-022';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-023' from 'TR-DEM-002' to 'TC-DGN-023';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-024' from 'TR-DEM-002' to 'TC-DGN-024';
+        dependency 'TR-DEM-002:Applies to:TC-RQR-055' from 'TR-DEM-002' to 'TC-RQR-055';
+        dependency 'TR-DEM-002:Applies to:TC-RQW-024' from 'TR-DEM-002' to 'TC-RQW-024';
+        dependency 'TR-DEM-002:Requirement:REQ-DGN-008' from 'TR-DEM-002' to 'REQ-DGN-008';
+        requirement def <'TR-DEM-003'> TrDem003 {
+            doc /* Each check shall be shown to fail on the source of commit `b63f62e`, or, where it passes there, on a planted change that breaks its requirement. */
+            attribute '@Title' = "The new checks can fail";
+            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039";
+            attribute 'Requirement' = "REQ-SYN-043";
+            attribute 'Group' = "Demand checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that passes on its first run proves nothing until it has failed once.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-DEM-003:Applies to:TC-SYN-043' from 'TR-DEM-003' to 'TC-SYN-043';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-044' from 'TR-DEM-003' to 'TC-SYN-044';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-045' from 'TR-DEM-003' to 'TC-SYN-045';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-046' from 'TR-DEM-003' to 'TC-SYN-046';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-047' from 'TR-DEM-003' to 'TC-SYN-047';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-048' from 'TR-DEM-003' to 'TC-SYN-048';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-049' from 'TR-DEM-003' to 'TC-SYN-049';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-050' from 'TR-DEM-003' to 'TC-SYN-050';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-061' from 'TR-DEM-003' to 'TC-SYN-061';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-062' from 'TR-DEM-003' to 'TC-SYN-062';
+        dependency 'TR-DEM-003:Applies to:TC-SYN-063' from 'TR-DEM-003' to 'TC-SYN-063';
+        dependency 'TR-DEM-003:Applies to:TC-RQT-006' from 'TR-DEM-003' to 'TC-RQT-006';
+        dependency 'TR-DEM-003:Applies to:TC-RQT-007' from 'TR-DEM-003' to 'TC-RQT-007';
+        dependency 'TR-DEM-003:Applies to:TC-RQT-008' from 'TR-DEM-003' to 'TC-RQT-008';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-008' from 'TR-DEM-003' to 'TC-DGN-008';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-009' from 'TR-DEM-003' to 'TC-DGN-009';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-010' from 'TR-DEM-003' to 'TC-DGN-010';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-011' from 'TR-DEM-003' to 'TC-DGN-011';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-012' from 'TR-DEM-003' to 'TC-DGN-012';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-017' from 'TR-DEM-003' to 'TC-DGN-017';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-018' from 'TR-DEM-003' to 'TC-DGN-018';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-019' from 'TR-DEM-003' to 'TC-DGN-019';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-020' from 'TR-DEM-003' to 'TC-DGN-020';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-021' from 'TR-DEM-003' to 'TC-DGN-021';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-022' from 'TR-DEM-003' to 'TC-DGN-022';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-023' from 'TR-DEM-003' to 'TC-DGN-023';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-024' from 'TR-DEM-003' to 'TC-DGN-024';
+        dependency 'TR-DEM-003:Applies to:TC-IFC-009' from 'TR-DEM-003' to 'TC-IFC-009';
+        dependency 'TR-DEM-003:Applies to:TC-RQR-055' from 'TR-DEM-003' to 'TC-RQR-055';
+        dependency 'TR-DEM-003:Applies to:TC-RQR-057' from 'TR-DEM-003' to 'TC-RQR-057';
+        dependency 'TR-DEM-003:Applies to:TC-WRT-015' from 'TR-DEM-003' to 'TC-WRT-015';
+        dependency 'TR-DEM-003:Applies to:TC-RQW-024' from 'TR-DEM-003' to 'TC-RQW-024';
+        dependency 'TR-DEM-003:Applies to:TC-LIB-038' from 'TR-DEM-003' to 'TC-LIB-038';
+        dependency 'TR-DEM-003:Applies to:TC-LIB-039' from 'TR-DEM-003' to 'TC-LIB-039';
+        dependency 'TR-DEM-003:Requirement:REQ-SYN-043' from 'TR-DEM-003' to 'REQ-SYN-043';
+        requirement def <'TR-DEM-004'> TrDem004 {
+            doc /* The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 3, and be shown to reject a version that overrides a value bound with `=`. */
+            attribute '@Title' = "Pilot checks of the demand forms";
+            attribute 'Applies to' = "TC-RQT-008, TC-WRT-015";
+            attribute 'Requirement' = "REQ-WRT-015";
+            attribute 'Group' = "Demand checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts some ambiguous models with a warning (run 07, F-1 and F-2); the rejected case is PRT-21.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-DEM-004:Applies to:TC-RQT-008' from 'TR-DEM-004' to 'TC-RQT-008';
+        dependency 'TR-DEM-004:Applies to:TC-WRT-015' from 'TR-DEM-004' to 'TC-WRT-015';
+        dependency 'TR-DEM-004:Requirement:REQ-WRT-015' from 'TR-DEM-004' to 'REQ-WRT-015';
+        requirement def <'TR-DEM-005'> TrDem005 {
+            doc /* The checks shall run strict mypy and `ruff check` with the project's `ruff.toml` at the versions of `requirements-dev.lock` on a copy of the model named `.py`, with `src` as the only added path; the misspelt member shall be asserted by its name and both lines. */
+            attribute '@Title' = "Checks of the language library with the usual tools";
+            attribute 'Applies to' = "TC-LIB-038, TC-LIB-039";
+            attribute 'Requirement' = "REQ-LIB-038";
+            attribute 'Group' = "Demand checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Other versions or settings give other findings; a failing tool call must not count as a finding.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+            // blank-after: 0
+        }
+        dependency 'TR-DEM-005:Applies to:TC-LIB-038' from 'TR-DEM-005' to 'TC-LIB-038';
+        dependency 'TR-DEM-005:Applies to:TC-LIB-039' from 'TR-DEM-005' to 'TC-LIB-039';
+        dependency 'TR-DEM-005:Requirement:REQ-LIB-038' from 'TR-DEM-005' to 'REQ-LIB-038';
     }
     // file: test-spec.md
     package test_spec {
@@ -7430,8 +7569,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-027";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`y = 5`, `print(\"hi\")` and a function at the top level";
-            attribute 'c6' = "warnings for the first two, none for the function";
+            attribute 'c5' = "`y = 5`, `print(\"hi\")` and a function without a mark at the top level";
+            attribute 'c6' = "a warning for each of the three";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SRD-029'> TcSrd029 {
@@ -9591,7 +9730,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter";
-            attribute 'c6' = "one error naming the function at its line for each of the six; nothing for the helpers";
+            attribute 'c6' = "one error naming the function at its line for each of the six; only the no-mark warning for the helpers";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-032'> TcRqr032 {
@@ -9600,7 +9739,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQR-030";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
+            attribute 'c5' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len(\"a\")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
             attribute 'c6' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -10564,6 +10703,438 @@ package Spec_snakeoil {
             attribute 'c6' = "the text equals the expected file of the Snake model; the pilot accepts it";
             attribute 'c7' = "verdict (stage 1 and 3)";
         }
+        //|
+        //| ## Test cases of G-BEHAVIOR.DEMAND
+        //|
+        //| All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Draft.
+        //|
+        //| | Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |
+        //| |---|---|---|---|---|---|
+        verification def <'TC-SYN-043'> TcSyn043 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-043";
+            attribute 'Verifies' = "REQ-SYN-043";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`@requirement(id=\"R1\") def positive(c: Clock) -> bool: return c.limit > 0.0`";
+            attribute 'Expected result' = "exit 0 and `requirement def <'R1'> positive` with `subject c : Clock;` and one `require constraint` holding `c.limit > 0.0`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-043'; }
+        }
+        verification def <'TC-SYN-044'> TcSyn044 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-044";
+            attribute 'Verifies' = "REQ-SYN-044";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a requirement class with `def constraint(self, c: Clock) -> bool: return c.limit > 0.0` and no `subject`";
+            attribute 'Expected result' = "`subject c : Clock;` and the block `c.limit > 0.0`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-044'; }
+        }
+        verification def <'TC-SYN-045'> TcSyn045 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-045";
+            attribute 'Verifies' = "REQ-SYN-045";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a requirement class with `longest = 60.0` whose constraint returns `c.elapsed <= self.longest`";
+            attribute 'Expected result' = "`attribute longest : Real default = 60.0;` and the block `c.elapsed <= longest`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-045'; }
+        }
+        verification def <'TC-SYN-046'> TcSyn046 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-046";
+            attribute 'Verifies' = "REQ-SYN-046";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "class `Long` (id R1, `longest = 60.0`) and `class Short(Long)` (id R2, `longest = 5.0`)";
+            attribute 'Expected result' = "`requirement def <'R2'> Short :> Long` with `attribute :>> longest default = 5.0;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-046'; }
+        }
+        verification def <'TC-SYN-047'> TcSyn047 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-047";
+            attribute 'Verifies' = "REQ-SYN-047";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint with `assert c.limit > 0.0` and then `return True`";
+            attribute 'Expected result' = "one `require constraint` holding `c.limit > 0.0`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-047'; }
+        }
+        verification def <'TC-SYN-048'> TcSyn048 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-048";
+            attribute 'Verifies' = "REQ-SYN-048";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0`";
+            attribute 'Expected result' = "the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-048'; }
+        }
+        verification def <'TC-SYN-049'> TcSyn049 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-049";
+            attribute 'Verifies' = "REQ-SYN-049";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late`";
+            attribute 'Expected result' = "the block `not (c.elapsed > c.limit)`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-049'; }
+        }
+        verification def <'TC-SYN-050'> TcSyn050 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-050";
+            attribute 'Verifies' = "REQ-SYN-050";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "the same condition once as `p` and once as `always(p)`";
+            attribute 'Expected result' = "the two blocks are equal";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-050'; }
+        }
+        verification def <'TC-SYN-061'> TcSyn061 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-061";
+            attribute 'Verifies' = "REQ-SYN-061";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a requirement function `limit_is_positive` with the docstring `The limit is above zero.`";
+            attribute 'Expected result' = "the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-061'; }
+        }
+        verification def <'TC-SYN-062'> TcSyn062 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-062";
+            attribute 'Verifies' = "REQ-SYN-062";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a top-level function `third` decorated with `unsafe` next to a part and a requirement";
+            attribute 'Expected result' = "one warning naming `third` and its line, saying unsafe code remains";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-062'; }
+        }
+        verification def <'TC-SYN-063'> TcSyn063 {
+            // style: row
+            attribute 'Test ID' = "TC-SYN-063";
+            attribute 'Verifies' = "REQ-SYN-063";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False`";
+            attribute 'Expected result' = "`default = 86400.0` with type `Real` and `default = true` with type `Boolean`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-063'; }
+        }
+        verification def <'TC-RQT-006'> TcRqt006 {
+            // style: row
+            attribute 'Test ID' = "TC-RQT-006";
+            attribute 'Verifies' = "REQ-RQT-006";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True`";
+            attribute 'Expected result' = "two `require constraint` blocks, in source order, one condition each";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-RQT-006'; }
+        }
+        verification def <'TC-RQT-007'> TcRqt007 {
+            // style: row
+            attribute 'Test ID' = "TC-RQT-007";
+            attribute 'Verifies' = "REQ-RQT-007";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing`";
+            attribute 'Expected result' = "the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-RQT-007'; }
+        }
+        verification def <'TC-RQT-008'> TcRqt008 {
+            // style: row
+            attribute 'Test ID' = "TC-RQT-008";
+            attribute 'Verifies' = "REQ-RQT-008";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0`";
+            attribute 'Expected result' = "`Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;`";
+            attribute 'Limit / tolerance' = "exact (stage 3)";
+            // derived
+            objective { verify requirement : 'REQ-RQT-008'; }
+        }
+        verification def <'TC-DGN-008'> TcDgn008 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-008";
+            attribute 'Verifies' = "REQ-DGN-008";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "requirement class `NoEnding` whose constraint ends with an `assert`";
+            attribute 'Expected result' = "one error naming `NoEnding` and the line of the constraint function";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-008'; }
+        }
+        verification def <'TC-DGN-009'> TcDgn009 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-009";
+            attribute 'Verifies' = "REQ-DGN-009";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint with a `for` loop, and one that assigns the local name `late` twice";
+            attribute 'Expected result' = "one error each, naming the statement and its line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-009'; }
+        }
+        verification def <'TC-DGN-010'> TcDgn010 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-010";
+            attribute 'Verifies' = "REQ-DGN-010";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a constraint that is only `return True`, and one with `assert (c.ringing, c.ringing)`";
+            attribute 'Expected result' = "one error each, naming the line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-010'; }
+        }
+        verification def <'TC-DGN-011'> TcDgn011 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-011";
+            attribute 'Verifies' = "REQ-DGN-011";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`subject = Clock` and a constraint parameter annotated `Lamp`";
+            attribute 'Expected result' = "one error naming `Clock` and `Lamp`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-011'; }
+        }
+        verification def <'TC-DGN-012'> TcDgn012 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-012";
+            attribute 'Verifies' = "REQ-DGN-012";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a value `longest` and a constraint using `self.longets`";
+            attribute 'Expected result' = "one error naming `longets` and its line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-012'; }
+        }
+        verification def <'TC-DGN-017'> TcDgn017 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-017";
+            attribute 'Verifies' = "REQ-DGN-017";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`";
+            attribute 'Expected result' = "a warning naming the first requirement and its line, none for the second";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-017'; }
+        }
+        verification def <'TC-DGN-018'> TcDgn018 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-018";
+            attribute 'Verifies' = "REQ-DGN-018";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`class Short(Long)` without a `requirement` decorator";
+            attribute 'Expected result' = "one error naming `Short`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-018'; }
+        }
+        verification def <'TC-DGN-019'> TcDgn019 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-019";
+            attribute 'Verifies' = "REQ-DGN-019";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a version that defines `constraint`";
+            attribute 'Expected result' = "one error naming the class and the line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-019'; }
+        }
+        verification def <'TC-DGN-020'> TcDgn020 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-020";
+            attribute 'Verifies' = "REQ-DGN-020";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a top-level function `half` without a mark";
+            attribute 'Expected result' = "one warning naming `half` and its line, saying it is left out";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-020'; }
+        }
+        verification def <'TC-DGN-021'> TcDgn021 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-021";
+            attribute 'Verifies' = "REQ-DGN-021";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`assert c.limit > 0.0, \"limit\"`";
+            attribute 'Expected result' = "one error naming the line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-021'; }
+        }
+        verification def <'TC-DGN-022'> TcDgn022 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-022";
+            attribute 'Verifies' = "REQ-DGN-022";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "each of the values `base * 2`, `math.sqrt(2.0)`, `2 ** 10`, `1 / 0`, `-True`, `1 or 2` and `not 5`";
+            attribute 'Expected result' = "one error each, naming the value and its line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-022'; }
+        }
+        verification def <'TC-DGN-023'> TcDgn023 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-023";
+            attribute 'Verifies' = "REQ-DGN-023";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it";
+            attribute 'Expected result' = "one error each, naming `c` and the line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-023'; }
+        }
+        verification def <'TC-DGN-024'> TcDgn024 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-024";
+            attribute 'Verifies' = "REQ-DGN-024";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5`";
+            attribute 'Expected result' = "an error naming `count` and its line for the first two";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-024'; }
+        }
+        verification def <'TC-IFC-009'> TcIfc009 {
+            // style: row
+            attribute 'Test ID' = "TC-IFC-009";
+            attribute 'Verifies' = "IF-006";
+            attribute 'Level' = "contract";
+            attribute 'Setup / inputs' = "a model with a requirement of two asserts (one `always`), a value, and a version of it";
+            attribute 'Expected result' = "`conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'IF-006'; }
+        }
+        verification def <'TC-RQR-055'> TcRqr055 {
+            // style: row
+            attribute 'Test ID' = "TC-RQR-055";
+            attribute 'Verifies' = "REQ-RQR-055";
+            attribute 'Level' = "unit";
+            attribute 'Setup / inputs' = "requirement functions with two parameters, with a default, and with `-> int`";
+            attribute 'Expected result' = "one error each, naming the function";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-RQR-055'; }
+        }
+        verification def <'TC-RQR-057'> TcRqr057 {
+            // style: row
+            attribute 'Test ID' = "TC-RQR-057";
+            attribute 'Verifies' = "REQ-RQR-057";
+            attribute 'Level' = "unit";
+            attribute 'Setup / inputs' = "`longest: float = 60`, and `longest = 5` in a version of it";
+            attribute 'Expected result' = "both values are the float 60.0 and 5.0";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-RQR-057'; }
+        }
+        verification def <'TC-WRT-015'> TcWrt015 {
+            // style: row
+            attribute 'Test ID' = "TC-WRT-015";
+            attribute 'Verifies' = "REQ-WRT-015";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a model with two conditions, a conditional inside `not`, values and a version of a version";
+            attribute 'Expected result' = "the pilot accepts the result";
+            attribute 'Limit / tolerance' = "exact (stage 3)";
+            // derived
+            objective { verify requirement : 'REQ-WRT-015'; }
+        }
+        verification def <'TC-RQW-024'> TcRqw024 {
+            // style: row
+            attribute 'Test ID' = "TC-RQW-024";
+            attribute 'Verifies' = "REQ-RQW-024";
+            attribute 'Level' = "unit";
+            attribute 'Setup / inputs' = "a requirement with the value `portions = 1`";
+            attribute 'Expected result' = "one error naming `portions`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-RQW-024'; }
+        }
+        verification def <'TC-LIB-038'> TcLib038 {
+            // style: row
+            attribute 'Test ID' = "TC-LIB-038";
+            attribute 'Verifies' = "REQ-LIB-038";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a model file using the forms of SYN-043 to SYN-046";
+            attribute 'Expected result' = "neither reports a finding";
+            attribute 'Limit / tolerance' = "exact (stage 2)";
+            // derived
+            objective { verify requirement : 'REQ-LIB-038'; }
+        }
+        verification def <'TC-LIB-039'> TcLib039 {
+            // style: row
+            attribute 'Test ID' = "TC-LIB-039";
+            attribute 'Verifies' = "REQ-LIB-039";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a requirement function and a method that use `c.limt` for `c.limit`";
+            attribute 'Expected result' = "it reports `limt` at both lines";
+            attribute 'Limit / tolerance' = "exact (stage 2)";
+            // derived
+            objective { verify requirement : 'REQ-LIB-039'; }
+        }
+        //|
+        //| ## Checks that change with G-BEHAVIOR.DEMAND
+        //|
+        //| Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
+        //|
+        //| | Check | File | Protected | New expectation | Amendment |
+        //| |---|---|---|---|---|
+        verification def <'TC-SRD-028#2'> TcSrd028_2 {
+            // style: row
+            attribute 'Check' = "TC-SRD-028";
+            attribute 'File' = "`test_read_structure_a23.py`";
+            attribute 'Protected' = "yes";
+            attribute 'New expectation' = "the unmarked function gets the warning of REQ-SRD-129";
+            attribute 'Amendment' = "A-67";
+        }
+        //| | TC-SRD-134 (3 cases) | `test_example_runs_a66.py` | yes | a helper without a mark gets the warning; nothing else changes | A-67, A-72 |
+        verification def <'TC-RQR-004#2'> TcRqr004_2 {
+            // style: row
+            attribute 'Check' = "TC-RQR-004";
+            attribute 'File' = "`test_read_requirements.py`";
+            attribute 'Protected' = "yes";
+            attribute 'New expectation' = "the second model is one with a `for` loop: a local name before the return is now read";
+            attribute 'Amendment' = "A-67";
+        }
+        //| | TC-RQR-015 (conditional) | `test_read_requirements.py` | yes | the case `conditional` leaves the list of unsupported expressions | A-67 |
+        //| | TC-RQR-032 (assignment) | `test_read_requirements_a24.py` | yes | an assignment in the class is a value; the case uses `x = len("a")`, which is no constant | A-67, A-71 |
+        verification def <'TC-RQR-022#2'> TcRqr022_2 {
+            // style: row
+            attribute 'Check' = "TC-RQR-022";
+            attribute 'File' = "`test_requirement_a06.py`";
+            attribute 'Protected' = "yes";
+            attribute 'New expectation' = "the warning for the helper function of the model is expected; the model stays as it is";
+            attribute 'Amendment' = "A-72";
+        }
+        verification def <'TC-RQR-028#2'> TcRqr028_2 {
+            // style: row
+            attribute 'Check' = "TC-RQR-028";
+            attribute 'File' = "`test_requirement_a07.py`";
+            attribute 'Protected' = "yes";
+            attribute 'New expectation' = "as TC-RQR-022";
+            attribute 'Amendment' = "A-72";
+        }
+        verification def <'TC-RQR-030#2'> TcRqr030_2 {
+            // style: row
+            attribute 'Check' = "TC-RQR-030";
+            attribute 'File' = "`test_requirement_a09.py`";
+            attribute 'Protected' = "yes";
+            attribute 'New expectation' = "as TC-RQR-022";
+            attribute 'Amendment' = "A-72";
+        }
+        //| | test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -11594,7 +12165,7 @@ package Spec_snakeoil {
             attribute '@Title' = "A static method with one parameter and one return is the constraint";
             attribute 'Verifies' = "REQ-RQR-004";
             attribute 'Given' = "a function constraint with a docstring and one return";
-            attribute 'And' = "one with a local variable before the return";
+            attribute 'And' = "one with a `for` loop before the return";
             attribute 'When' = "both are read";
             attribute 'Then' = "the first gives the comparison with parameter t";
             attribute 'And#2' = "the second is reported as unsupported"; // repeat
@@ -11763,6 +12334,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a requirement class inside a function and another inside a part class, each at line 23";
             attribute 'When' = "they are read";
             attribute 'Then' = "each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model";
+            attribute 'And' = "a helper function of the model gives the warning that it has no mark, and nothing else";
             // derived
             objective { verify requirement : 'REQ-RQR-022'; }
         }
@@ -11817,6 +12389,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a requirement without id at line 22, a requirement class in a function at line 29 and another requirement without id at line 35";
             attribute 'When' = "they are read";
             attribute 'Then' = "the three errors come in the order of lines 22, 29 and 35";
+            attribute 'And' = "a helper function of the model gives the warning that it has no mark, and nothing else";
             // derived
             objective { verify requirement : 'REQ-RQR-028'; }
         }
@@ -11835,6 +12408,7 @@ package Spec_snakeoil {
             attribute 'Given' = "id R2 on a class with two decorators (line 23), id R3 on a class in a function (line 36), id R4 on a class with an unknown form (line 46), each repeated by a later top-level class";
             attribute 'When' = "they are read";
             attribute 'Then' = "the repeats at lines 29, 41 and 51 are errors that name lines 23, 36 and 46";
+            attribute 'And' = "a helper function of the model gives the warning that it has no mark, and nothing else";
             // derived
             objective { verify requirement : 'REQ-RQR-017'; }
         }
@@ -12330,7 +12904,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SRD-027";
             attribute 'Given' = "a file with a docstring, two imports, `y = 5` at line 4, `print(\"hi\")` at line 5 and a function at line 6";
             attribute 'When' = "it is read";
-            attribute 'Then' = "two warnings, at lines 4 and 5, and none for the docstring, the imports and the function";
+            attribute 'Then' = "three warnings, at lines 4, 5 and 6, the third saying the function has no mark, and none for the docstring and the imports";
             // derived
             objective { verify requirement : 'REQ-SRD-027'; }
         }
@@ -14829,7 +15403,7 @@ package Spec_snakeoil {
         verification def <'TC-RQR-032#scenario'> TcRqr032Scenario {
             attribute '@Title' = "Another member in a requirement class is an error";
             attribute 'Verifies' = "REQ-RQR-030";
-            attribute 'Given' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
+            attribute 'Given' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len(\"a\")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
             attribute 'When' = "the structure and the requirements are read";
             attribute 'Then' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
             // derived
@@ -14985,7 +15559,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a model with a part and a state machine, and a top-level function that takes one of them as a parameter";
             attribute 'When' = "it is read";
             attribute 'Then' = "one error names the function at its line";
-            attribute 'And' = "a function without a type, with a type outside the model, or with a class of the model only as its result gives nothing";
+            attribute 'And' = "a function without a type, with a type outside the model, or with a class of the model only as its result gives no error, only the warning that it has no mark";
             // derived
             objective { verify requirement : 'REQ-SRD-127'; }
         }
@@ -15339,9 +15913,336 @@ package Spec_snakeoil {
             attribute 'When' = "the pilot resolves them and the graphs are compared with the model";
             attribute 'Then' = "no difference for either copy";
             attribute 'And' = "the names that differ between matching elements are listed";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-016'; }
+        }
+        verification def <'TC-SYN-043#scenario'> TcSyn043Scenario {
+            attribute '@Title' = "Requirement as a function";
+            attribute 'Verifies' = "REQ-SYN-043";
+            attribute 'Given' = "`@requirement(id=\"R1\") def positive(c: Clock) -> bool: return c.limit > 0.0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit 0 and `requirement def <'R1'> positive` with `subject c : Clock;` and one `require constraint` holding `c.limit > 0.0`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-043'; }
+        }
+        verification def <'TC-SYN-044#scenario'> TcSyn044Scenario {
+            attribute '@Title' = "Constraint method with self";
+            attribute 'Verifies' = "REQ-SYN-044";
+            attribute 'Given' = "a requirement class with `def constraint(self, c: Clock) -> bool: return c.limit > 0.0` and no `subject`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`subject c : Clock;` and the block `c.limit > 0.0`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-044'; }
+        }
+        verification def <'TC-SYN-045#scenario'> TcSyn045Scenario {
+            attribute '@Title' = "Values of a requirement";
+            attribute 'Verifies' = "REQ-SYN-045";
+            attribute 'Given' = "a requirement class with `longest = 60.0` whose constraint returns `c.elapsed <= self.longest`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute longest : Real default = 60.0;` and the block `c.elapsed <= longest`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-045'; }
+        }
+        verification def <'TC-SYN-046#scenario'> TcSyn046Scenario {
+            attribute '@Title' = "Version of a requirement";
+            attribute 'Verifies' = "REQ-SYN-046";
+            attribute 'Given' = "class `Long` (id R1, `longest = 60.0`) and `class Short(Long)` (id R2, `longest = 5.0`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`requirement def <'R2'> Short :> Long` with `attribute :>> longest default = 5.0;`";
+            attribute 'And' = "it writes no subject and no `require constraint`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-046'; }
+        }
+        verification def <'TC-SYN-047#scenario'> TcSyn047Scenario {
+            attribute '@Title' = "Assert as a demand";
+            attribute 'Verifies' = "REQ-SYN-047";
+            attribute 'Given' = "a constraint with `assert c.limit > 0.0` and then `return True`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one `require constraint` holding `c.limit > 0.0`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-047'; }
+        }
+        verification def <'TC-SYN-048#scenario'> TcSyn048Scenario {
+            attribute '@Title' = "Conditional expression";
+            attribute 'Verifies' = "REQ-SYN-048";
+            attribute 'Given' = "a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-048'; }
+        }
+        verification def <'TC-SYN-049#scenario'> TcSyn049Scenario {
+            attribute '@Title' = "Named values in a constraint function";
+            attribute 'Verifies' = "REQ-SYN-049";
+            attribute 'Given' = "a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the block `not (c.elapsed > c.limit)`";
+            attribute 'And' = "the name `late` is not in the result";
+            // derived
+            objective { verify requirement : 'REQ-SYN-049'; }
+        }
+        verification def <'TC-SYN-050#scenario'> TcSyn050Scenario {
+            attribute '@Title' = "Always is understood";
+            attribute 'Verifies' = "REQ-SYN-050";
+            attribute 'Given' = "the same condition once as `p` and once as `always(p)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the two blocks are equal";
+            attribute 'And' = "only the second has `// always` above it";
+            // derived
+            objective { verify requirement : 'REQ-SYN-050'; }
+        }
+        verification def <'TC-SYN-061#scenario'> TcSyn061Scenario {
+            attribute '@Title' = "Name and prose of a requirement function";
+            attribute 'Verifies' = "REQ-SYN-061";
+            attribute 'Given' = "a requirement function `limit_is_positive` with the docstring `The limit is above zero.`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */`";
+            attribute 'And' = "a warning says the prose is not verified";
+            // derived
+            objective { verify requirement : 'REQ-SYN-061'; }
+        }
+        verification def <'TC-SYN-062#scenario'> TcSyn062Scenario {
+            attribute '@Title' = "Unsafe mark";
+            attribute 'Verifies' = "REQ-SYN-062";
+            attribute 'Given' = "a top-level function `third` decorated with `unsafe` next to a part and a requirement";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one warning naming `third` and its line, saying unsafe code remains";
+            attribute 'And' = "`third` is not in the result, and the exit code is 0";
+            attribute 'And#2' = "calling `third(3.0)` in Python returns what the body returns"; // repeat
+            // derived
+            objective { verify requirement : 'REQ-SYN-062'; }
+        }
+        verification def <'TC-SYN-063#scenario'> TcSyn063Scenario {
+            attribute '@Title' = "Constant expression as a value";
+            attribute 'Verifies' = "REQ-SYN-063";
+            attribute 'Given' = "values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`default = 86400.0` with type `Real` and `default = true` with type `Boolean`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-063'; }
+        }
+        verification def <'TC-RQT-006#scenario'> TcRqt006Scenario {
+            attribute '@Title' = "One constraint for each assert";
+            attribute 'Verifies' = "REQ-RQT-006";
+            attribute 'Given' = "a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "two `require constraint` blocks, in source order, one condition each";
+            // derived
+            objective { verify requirement : 'REQ-RQT-006'; }
+        }
+        verification def <'TC-RQT-007#scenario'> TcRqt007Scenario {
+            attribute '@Title' = "Conditional expression in SysML";
+            attribute 'Verifies' = "REQ-RQT-007";
+            attribute 'Given' = "`assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing`";
+            // derived
+            objective { verify requirement : 'REQ-RQT-007'; }
+        }
+        verification def <'TC-RQT-008#scenario'> TcRqt008Scenario {
+            attribute '@Title' = "Values and versions in SysML";
+            attribute 'Verifies' = "REQ-RQT-008";
+            attribute 'Given' = "`Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;`";
+            attribute 'And' = "the pilot accepts the result";
+            // derived
+            objective { verify requirement : 'REQ-RQT-008'; }
+        }
+        verification def <'TC-DGN-008#scenario'> TcDgn008Scenario {
+            attribute '@Title' = "Missing return True";
+            attribute 'Verifies' = "REQ-DGN-008";
+            attribute 'Given' = "requirement class `NoEnding` whose constraint ends with an `assert`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming `NoEnding` and the line of the constraint function";
+            attribute 'And' = "exit code 1 and nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-008'; }
+        }
+        verification def <'TC-DGN-009#scenario'> TcDgn009Scenario {
+            attribute '@Title' = "Other statement in a constraint function";
+            attribute 'Verifies' = "REQ-DGN-009";
+            attribute 'Given' = "a constraint with a `for` loop, and one that assigns the local name `late` twice";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming the statement and its line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-009'; }
+        }
+        verification def <'TC-DGN-010#scenario'> TcDgn010Scenario {
+            attribute '@Title' = "Constraint that demands nothing";
+            attribute 'Verifies' = "REQ-DGN-010";
+            attribute 'Given' = "a constraint that is only `return True`, and one with `assert (c.ringing, c.ringing)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming the line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-010'; }
+        }
+        verification def <'TC-DGN-011#scenario'> TcDgn011Scenario {
+            attribute '@Title' = "Two different subjects";
+            attribute 'Verifies' = "REQ-DGN-011";
+            attribute 'Given' = "`subject = Clock` and a constraint parameter annotated `Lamp`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming `Clock` and `Lamp`";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-011'; }
+        }
+        verification def <'TC-DGN-012#scenario'> TcDgn012Scenario {
+            attribute '@Title' = "Unknown value of a requirement";
+            attribute 'Verifies' = "REQ-DGN-012";
+            attribute 'Given' = "a value `longest` and a constraint using `self.longets`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming `longets` and its line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-012'; }
+        }
+        verification def <'TC-DGN-017#scenario'> TcDgn017Scenario {
+            attribute '@Title' = "Requirement that can be False by its text";
+            attribute 'Verifies' = "REQ-DGN-017";
+            attribute 'Given' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "a warning naming the first requirement and its line, none for the second";
+            attribute 'And' = "the exit code is 0";
+            // derived
+            objective { verify requirement : 'REQ-DGN-017'; }
+        }
+        verification def <'TC-DGN-018#scenario'> TcDgn018Scenario {
+            attribute '@Title' = "Version without an id";
+            attribute 'Verifies' = "REQ-DGN-018";
+            attribute 'Given' = "`class Short(Long)` without a `requirement` decorator";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming `Short`";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-018'; }
+        }
+        verification def <'TC-DGN-019#scenario'> TcDgn019Scenario {
+            attribute '@Title' = "Version with a constraint of its own";
+            attribute 'Verifies' = "REQ-DGN-019";
+            attribute 'Given' = "a version that defines `constraint`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming the class and the line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-019'; }
+        }
+        verification def <'TC-DGN-020#scenario'> TcDgn020Scenario {
+            attribute '@Title' = "Function without a mark";
+            attribute 'Verifies' = "REQ-DGN-020";
+            attribute 'Given' = "a top-level function `half` without a mark";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one warning naming `half` and its line, saying it is left out";
+            attribute 'And' = "the exit code is 0";
+            // derived
+            objective { verify requirement : 'REQ-DGN-020'; }
+        }
+        verification def <'TC-DGN-021#scenario'> TcDgn021Scenario {
+            attribute '@Title' = "Assert with a message";
+            attribute 'Verifies' = "REQ-DGN-021";
+            attribute 'Given' = "`assert c.limit > 0.0, \"limit\"`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error naming the line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-021'; }
+        }
+        verification def <'TC-DGN-022#scenario'> TcDgn022Scenario {
+            attribute '@Title' = "Value that is not constant";
+            attribute 'Verifies' = "REQ-DGN-022";
+            attribute 'Given' = "each of the values `base * 2`, `math.sqrt(2.0)`, `2 ** 10`, `1 / 0`, `-True`, `1 or 2` and `not 5`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming the value and its line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-022'; }
+        }
+        verification def <'TC-DGN-023#scenario'> TcDgn023Scenario {
+            attribute '@Title' = "Value named like the parameter";
+            attribute 'Verifies' = "REQ-DGN-023";
+            attribute 'Given' = "a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming `c` and the line";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-023'; }
+        }
+        verification def <'TC-DGN-024#scenario'> TcDgn024Scenario {
+            attribute '@Title' = "Value of another type in a version";
+            attribute 'Verifies' = "REQ-DGN-024";
+            attribute 'Given' = "a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "an error naming `count` and its line for the first two";
+            attribute 'And' = "the third is accepted and writes `default = 5.0`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-024'; }
+        }
+        verification def <'TC-IFC-009#scenario'> TcIfc009Scenario {
+            attribute '@Title' = "Requirement model interface";
+            attribute 'Verifies' = "IF-006";
+            attribute 'Given' = "a model with a requirement of two asserts (one `always`), a value, and a version of it";
+            attribute 'When' = "the real requirement reader reads it";
+            attribute 'Then' = "`conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base";
+            attribute 'And' = "a requirement of the old form has empty `conditions` and `values` and `base` None";
+            // derived
+            objective { verify requirement : 'IF-006'; }
+        }
+        verification def <'TC-RQR-055#scenario'> TcRqr055Scenario {
+            attribute '@Title' = "Form of a requirement function";
+            attribute 'Verifies' = "REQ-RQR-055";
+            attribute 'Given' = "requirement functions with two parameters, with a default, and with `-> int`";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "one error each, naming the function";
+            // derived
+            objective { verify requirement : 'REQ-RQR-055'; }
+        }
+        verification def <'TC-RQR-057#scenario'> TcRqr057Scenario {
+            attribute '@Title' = "Float values";
+            attribute 'Verifies' = "REQ-RQR-057";
+            attribute 'Given' = "`longest: float = 60`, and `longest = 5` in a version of it";
+            attribute 'When' = "they are read";
+            attribute 'Then' = "both values are the float 60.0 and 5.0";
+            // derived
+            objective { verify requirement : 'REQ-RQR-057'; }
+        }
+        verification def <'TC-WRT-015#scenario'> TcWrt015Scenario {
+            attribute '@Title' = "Demand forms in SysML";
+            attribute 'Verifies' = "REQ-WRT-015";
+            attribute 'Given' = "a model with two conditions, a conditional inside `not`, values and a version of a version";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the pilot accepts the result";
+            // derived
+            objective { verify requirement : 'REQ-WRT-015'; }
+        }
+        verification def <'TC-RQW-024#scenario'> TcRqw024Scenario {
+            attribute '@Title' = "Value name of the library";
+            attribute 'Verifies' = "REQ-RQW-024";
+            attribute 'Given' = "a requirement with the value `portions = 1`";
+            attribute 'When' = "it is written";
+            attribute 'Then' = "one error naming `portions`";
+            // derived
+            objective { verify requirement : 'REQ-RQW-024'; }
+        }
+        verification def <'TC-LIB-038#scenario'> TcLib038Scenario {
+            attribute '@Title' = "Demand forms pass the checks";
+            attribute 'Verifies' = "REQ-LIB-038";
+            attribute 'Given' = "a model file using the forms of SYN-043 to SYN-046";
+            attribute 'When' = "strict mypy and ruff check it";
+            attribute 'Then' = "neither reports a finding";
+            // derived
+            objective { verify requirement : 'REQ-LIB-038'; }
+        }
+        verification def <'TC-LIB-039#scenario'> TcLib039Scenario {
+            attribute '@Title' = "Misspelt name found by the type check";
+            attribute 'Verifies' = "REQ-LIB-039";
+            attribute 'Given' = "a requirement function and a method that use `c.limt` for `c.limit`";
+            attribute 'When' = "strict mypy checks the file";
+            attribute 'Then' = "it reports `limt` at both lines";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-LIB-039'; }
         }
     }
     // file: top-level-spec.md
