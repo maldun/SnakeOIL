@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Reading demands: the mistakes found while implementing T-53."""
+
+import pytest
+
+from snakeoil.diagnostics import Diagnostics, Problem
+from snakeoil.model import RequirementModel
+from snakeoil.reader import read_source
+from snakeoil.reader.requirements import read_requirements
+
+_HEADER = (
+    "from snakeoil import Part, attribute, requirement\n\n\n"
+    "class Clock(Part):\n"
+    "    limit: attribute[float]\n\n\n"
+)
+_BASE = (
+    '@requirement(id="R1")\n'
+    "class Base:\n"
+    "    count = 3\n"
+    "    longest = 60.0\n\n"
+    "    def constraint(self, c: Clock) -> bool:\n"
+    "        return c.limit > 0.0\n\n\n"
+)
+
+
+def _read(body: str) -> tuple[RequirementModel, list[Problem]]:
+    """The requirement model of HEADER + body and the problems of the reader."""
+    source = _HEADER + body
+    structure = read_source(source, "m.pyoil", Diagnostics())
+    diagnostics = Diagnostics()
+    model = read_requirements(source, "m.pyoil", structure, diagnostics)
+    return model, diagnostics.problems
+
+
+def _line(body: str, snippet: str) -> int:
+    """The line of the snippet in HEADER + body."""
+    source = _HEADER + body
+    return source[: source.index(snippet)].count("\n") + 1
+
+
+def _version(line: str) -> str:
+    """A version of `Base` with one value line."""
+    return _BASE + f'@requirement(id="R2")\nclass Version(Base):\n    {line}\n'
+
+
+@pytest.mark.req("REQ-DGN-008")
+def test_the_missing_return_true_names_the_requirement() -> None:
+    """Example: class `NoEnding` whose constraint ends with an assert."""
+    # Given a constraint method without a final `return True`
+    body = (
+        '@requirement(id="R1")\nclass NoEnding:\n'
+        "    def constraint(self, c: Clock) -> bool:\n"
+        "        assert c.limit > 0.0\n"
+    )
+    # When it is read
+    _, problems = _read(body)
+    # Then the one error names the requirement at the line of the function
+    assert [(p.name, p.line) for p in problems] == [
+        ("NoEnding", _line(body, "def constraint"))
+    ]
+    assert "'NoEnding'" in problems[0].message
+
+
+@pytest.mark.req("REQ-DGN-009")
+def test_a_loop_before_the_final_return_is_reported_as_the_loop() -> None:
+    """Example: a `for` loop, then `return c.limit > 0.0`."""
+    # Given a loop before a final return that is not `return True`
+    body = (
+        '@requirement(id="R1")\ndef looped(c: Clock) -> bool:\n'
+        "    for _ in ():\n        pass\n"
+        "    return c.limit > 0.0\n"
+    )
+    # When it is read
+    _, problems = _read(body)
+    # Then the error is the loop, not the missing `return True`
+    assert [p.line for p in problems] == [_line(body, "for _")]
+    assert "unsupported statement" in problems[0].message
+
+
+@pytest.mark.req("REQ-SYN-063")
+def test_not_of_a_number_is_no_constant() -> None:
+    """Example: `flag = not 5`."""
+    # Given a value written as `not 5`
+    body = _BASE.replace("count = 3", "flag = not 5")
+    # When it is read
+    _, problems = _read(body)
+    # Then the value is an error
+    assert [(p.name, p.kind) for p in problems] == [("flag", "error")]
+
+
+@pytest.mark.req("REQ-RQR-058")
+@pytest.mark.parametrize(
+    "body",
+    [
+        _BASE.replace("count = 3", "c = 3.0"),
+        _version("c = 3.0"),
+        (
+            '@requirement(id="R1")\nclass Lam:\n    subject = Clock\n    c = 3.0\n'
+            "    constraint = lambda c: c.limit > 0.0\n"
+        ),
+    ],
+    ids=["method", "version", "lambda"],
+)
+def test_a_value_named_like_the_parameter_is_an_error(body: str) -> None:
+    """Example: `c = 3.0` with a parameter `c`."""
+    # Given a value with the name of the constraint parameter
+    # When it is read
+    _, problems = _read(body)
+    # Then one error names it at its line
+    assert [(p.name, p.line) for p in problems] == [("c", _line(body, "c = 3.0"))]
+
+
+@pytest.mark.req("REQ-RQR-059")
+@pytest.mark.parametrize("given", ["count = 4.5", "count = True", 'longest = "a"'])
+def test_a_version_keeps_the_type_of_a_value(given: str) -> None:
+    """Example: `count = True` where the base has `count = 3`."""
+    # Given a version with another value type
+    body = _version(given)
+    # When it is read
+    model, problems = _read(body)
+    # Then one error names the value and the version is left out
+    assert [p.name for p in problems] == [given.split()[0]]
+    assert [r.name for r in model.requirements] == ["Base"]
+
+
+@pytest.mark.req("REQ-RQR-057")
+def test_a_whole_number_over_a_float_is_a_float() -> None:
+    """Example: `longest = 5` where the base has `longest = 60.0`."""
+    # Given a version with a whole number for a float
+    # When it is read
+    model, problems = _read(_version("longest = 5"))
+    # Then there is no problem and the value is a float
+    assert problems == []
+    value = model.requirements[1].values[0].value.value
+    assert (value, type(value)) == (5.0, float)

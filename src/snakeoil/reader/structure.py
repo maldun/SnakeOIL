@@ -48,8 +48,10 @@ from snakeoil.support.source import (
     decorator_text,
     doc_lines,
     has_machine_base,
+    is_requirement_decorator,
     keyword_note,
     module_name,
+    requirement_classes,
     source_name,
     written_name,
 )
@@ -188,7 +190,7 @@ class _Reader:
         self.derivations = DerivationReader(
             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
         )
-        self.requirement_classes = _requirement_classes(classes)
+        self.requirement_classes = requirement_classes(classes)
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {
@@ -288,7 +290,7 @@ class _Reader:
         """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""
         for index, statement in enumerate(body):
             if isinstance(statement, ast.ClassDef) and not any(
-                _is_requirement_decorator(d) for d in statement.decorator_list
+                is_requirement_decorator(d) for d in statement.decorator_list
             ):
                 self.late_strings(statement.body)
             elif index > 0 and _is_docstring(statement):
@@ -366,7 +368,7 @@ class _Reader:
 
         A helper may hold a requirement class, which its reader reports (TC-RQR-022).
         """
-        if any(_is_requirement_decorator(d) for d in function.decorator_list):
+        if any(is_requirement_decorator(d) for d in function.decorator_list):
             return  # the requirement reader's
         taken = [n for n in _parameter_types(function) if n in self.run_subjects]
         if taken:
@@ -446,14 +448,14 @@ class _Reader:
         message = f"'{node.name}' names a base class more than once"
         self.problem(node, node.name, message)
         if node.name not in part_names or any(
-            _is_requirement_decorator(d) for d in node.decorator_list
+            is_requirement_decorator(d) for d in node.decorator_list
         ):
             return "bad"
         return "part"  # still read, so a use of it is no second error
 
     def classify_without_base(self, node: ast.ClassDef) -> str:
         """Only a requirement class needs no base; any other is an error (REQ-SRD-108)."""
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return "plain"
         message = f"'{node.name}' has no base class: it needs a base class such as Part"
         self.problem(node, node.name, message)
@@ -469,7 +471,7 @@ class _Reader:
                 return "bad"
             return "context"
         if _only_base(node, "Requirement"):
-            marked = any(_is_requirement_decorator(d) for d in node.decorator_list)
+            marked = any(is_requirement_decorator(d) for d in node.decorator_list)
             return "plain" if marked else "requirement"
         return "derivation" if _only_base(node, "Derivation") else None
 
@@ -575,7 +577,7 @@ class _Reader:
         """`classify`, and the problems of the class's decorators and keywords."""
         kind = self.classify(node, part_names)
         defined = CLASS_DECORATORS.get(kind)
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             defined = None  # the requirement reader checks such a class
         if defined is not None:
             self.check_keywords(node)
@@ -698,7 +700,7 @@ class _Reader:
         return ports
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return None  # the requirement reader reports it: not at the top level
         if node.keywords or not _only_base(node, "Part"):
             self.problem(
@@ -1194,16 +1196,6 @@ def _names_in(annotation: ast.expr) -> list[str]:
     return names
 
 
-def _requirement_classes(classes: list[ast.ClassDef]) -> set[str]:
-    """Classes that are requirements, and the classes derived from them."""
-    names: set[str] = set()
-    for node in classes:
-        derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
-        if derived or any(_is_requirement_decorator(d) for d in node.decorator_list):
-            names.add(node.name)
-    return names
-
-
 def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
     """The names in the types of the parameters, of every kind of parameter."""
     parameters = [n for n in ast.walk(function.args) if isinstance(n, ast.arg)]
@@ -1258,12 +1250,6 @@ def _literal_bound(node: ast.expr) -> int | None:
     ):
         return node.slice.value
     return None
-
-
-def _is_requirement_decorator(node: ast.expr) -> bool:
-    target = node.func if isinstance(node, ast.Call) else node
-    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
-    return name == "requirement"
 
 
 def _is_filler(statement: ast.stmt) -> bool:

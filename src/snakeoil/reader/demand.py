@@ -3,30 +3,17 @@
 
 import ast
 import math
-import operator
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
 from snakeoil.model import BoolOp, Cond, Condition, Const, Expr, Implies, Not
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.numbers import outside_pilot_range
+from snakeoil.support.reader_constants import (
+    CONSTANT_ARITHMETIC,
+    CONSTANT_COMPARISONS,
+)
 from snakeoil.support.source import source_name
-
-_BINARY: dict[type, Callable[[Any, Any], Any]] = {
-    ast.Add: operator.add,
-    ast.Sub: operator.sub,
-    ast.Mult: operator.mul,
-    ast.Div: operator.truediv,
-}
-_COMPARE: dict[type, Callable[[Any, Any], Any]] = {
-    ast.Eq: operator.eq,
-    ast.NotEq: operator.ne,
-    ast.Lt: operator.lt,
-    ast.LtE: operator.le,
-    ast.Gt: operator.gt,
-    ast.GtE: operator.ge,
-}
 
 
 class _NotConstant(Exception):
@@ -39,6 +26,12 @@ def _number(value: object) -> Any:
     return value
 
 
+def _boolean(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise _NotConstant
+    return value
+
+
 def _fold(node: ast.expr) -> Any:
     """The result of an expression of literals; no name and no call."""
     match node:
@@ -47,22 +40,29 @@ def _fold(node: ast.expr) -> Any:
         case ast.UnaryOp(op=ast.USub()):
             return -_number(_fold(node.operand))
         case ast.UnaryOp(op=ast.Not()):
-            return not _fold(node.operand)
-        case ast.BinOp() if type(node.op) in _BINARY:
+            return not _boolean(_fold(node.operand))
+        case ast.BinOp() if type(node.op) in CONSTANT_ARITHMETIC:
             left, right = _number(_fold(node.left)), _number(_fold(node.right))
-            return _BINARY[type(node.op)](left, right)
+            return CONSTANT_ARITHMETIC[type(node.op)](left, right)
         case ast.BoolOp():
-            results = [_fold(v) for v in node.values]
-            if not all(isinstance(r, bool) for r in results):
-                raise _NotConstant
-            return all(results) if isinstance(node.op, ast.And) else any(results)
+            return _fold_logic(node)
         case ast.Compare():
-            values = [_fold(node.left), *[_fold(c) for c in node.comparators]]
-            if not all(type(o) in _COMPARE for o in node.ops):
-                raise _NotConstant
-            pairs = zip(node.ops, values, values[1:], strict=False)
-            return all(_COMPARE[type(o)](a, b) for o, a, b in pairs)
+            return _fold_comparison(node)
     raise _NotConstant
+
+
+def _fold_logic(node: ast.BoolOp) -> bool:
+    """`and` and `or` of `True` and `False`."""
+    results = [_boolean(_fold(v)) for v in node.values]
+    return all(results) if isinstance(node.op, ast.And) else any(results)
+
+
+def _fold_comparison(node: ast.Compare) -> bool:
+    values = [_fold(node.left), *[_fold(c) for c in node.comparators]]
+    if not all(type(o) in CONSTANT_COMPARISONS for o in node.ops):
+        raise _NotConstant
+    pairs = zip(node.ops, values, values[1:], strict=False)
+    return all(CONSTANT_COMPARISONS[type(o)](a, b) for o, a, b in pairs)
 
 
 def constant_value(node: ast.expr, name: str) -> Const:
@@ -135,11 +135,21 @@ def _demanded(node: ast.expr, expressions: Expressions) -> tuple[Expr, bool]:
     return expressions.tree(node), False
 
 
+def _unsupported_statement(statement: ast.stmt) -> Stop:
+    message = f"unsupported statement in a constraint: '{source_name(statement)}'"
+    return Stop(statement, source_name(statement), message)
+
+
 class BodyReader:
     def __init__(
-        self, function: ast.FunctionDef, expressions: Expressions, taken: set[str]
+        self,
+        function: ast.FunctionDef,
+        expressions: Expressions,
+        taken: set[str],
+        owner: str,
     ) -> None:
         self.function, self.expressions, self.taken = function, expressions, taken
+        self.owner = owner  # the name of the requirement
         self.body = Body()
 
     def read(self) -> Body:
@@ -151,15 +161,25 @@ class BodyReader:
         if len(statements) == 1 and isinstance(last, ast.Return) and last.value:
             return self.single(last.value)
         if last is None or not _is_true(last):
-            name = self.function.name
-            message = f"the constraint '{name}' must end with 'return True'"
-            raise Stop(self.function, name, message)
-        for statement in statements[:-1]:
+            raise self.no_final_true(statements)
+        return self.demands(statements[:-1])
+
+    def demands(self, statements: list[ast.stmt]) -> Body:
+        """The conditions of the statements before the final `return True`."""
+        for statement in statements:
             self.statement(statement, [])
         if not self.body.conditions:
             message = "the constraint demands nothing"
             raise Stop(self.function, self.function.name, message)
         return self.body
+
+    def no_final_true(self, statements: list[ast.stmt]) -> Stop:
+        """A statement outside the forms (REQ-DGN-009), else the missing return."""
+        for statement in statements:
+            if not isinstance(statement, ast.Assert | ast.If | ast.Pass | ast.Return):
+                return _unsupported_statement(statement)
+        message = f"the constraint of '{self.owner}' must end with 'return True'"
+        return Stop(self.function, self.owner, message)
 
     def locals(self, statements: list[ast.stmt]) -> list[ast.stmt]:
         """Read the local names at the start; return the rest."""
@@ -194,10 +214,7 @@ class BodyReader:
             case ast.Pass():
                 pass
             case _:
-                message = (
-                    f"unsupported statement in a constraint: '{source_name(statement)}'"
-                )
-                raise Stop(statement, source_name(statement), message)
+                raise _unsupported_statement(statement)
 
     def assertion(self, statement: ast.Assert, guards: list[Expr]) -> None:
         if statement.msg is not None:

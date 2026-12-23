@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MPL-2.0
 """Constants of the package (A-54, REQ-NFR code standard)."""
 
+import ast
+import operator
+from collections.abc import Callable
 from types import MappingProxyType
-from typing import Final
+from typing import Any, Final
 
 SCALARS: Final = ("int", "float", "bool", "str")
 
@@ -29,3 +32,27 @@ CLASS_DECORATORS: Final = MappingProxyType(
 
 # `snakeoil.lib.<module>`: the parts of a dotted import of the library.
 LIBRARY_IMPORT_PARTS: Final = 3
+
+# The operators of a constant expression as a requirement value (REQ-SYN-063).
+CONSTANT_ARITHMETIC: Final[MappingProxyType[type, Callable[[Any, Any], Any]]] = (
+    MappingProxyType(
+        {
+            ast.Add: operator.add,
+            ast.Sub: operator.sub,
+            ast.Mult: operator.mul,
+            ast.Div: operator.truediv,
+        }
+    )
+)
+CONSTANT_COMPARISONS: Final[MappingProxyType[type, Callable[[Any, Any], Any]]] = (
+    MappingProxyType(
+        {
+            ast.Eq: operator.eq,
+            ast.NotEq: operator.ne,
+            ast.Lt: operator.lt,
+            ast.LtE: operator.le,
+            ast.Gt: operator.gt,
+            ast.GtE: operator.ge,
+        }
+    )
+)

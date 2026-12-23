@@ -75,3 +75,20 @@ def doc_lines(text: str | None) -> list[str]:
 def has_machine_base(node: ast.ClassDef) -> bool:
     """True for a class that derives from `StateMachine`."""
     return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)
+
+
+def is_requirement_decorator(node: ast.expr) -> bool:
+    """A decorator written as `requirement`, in any form."""
+    target = node.func if isinstance(node, ast.Call) else node
+    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
+    return name == "requirement"
+
+
+def requirement_classes(classes: list[ast.ClassDef]) -> set[str]:
+    """Classes that are requirements, and the classes derived from them."""
+    names: set[str] = set()
+    for node in classes:
+        derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
+        if derived or any(is_requirement_decorator(d) for d in node.decorator_list):
+            names.add(node.name)
+    return names

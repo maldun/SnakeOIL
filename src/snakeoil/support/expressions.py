@@ -71,6 +71,17 @@ class Expressions:
                 return self.unary(node)
             case ast.BinOp():
                 return self.binary(node)
+            case ast.IfExp():
+                return Cond(
+                    self.tree(node.test), self.tree(node.body), self.tree(node.orelse)
+                )
+            case ast.Call():
+                return self.call(node)
+        return self.operand(node)
+
+    def operand(self, node: ast.expr) -> Expr:
+        """A literal, a value or path of the subject, or a local name."""
+        match node:
             case ast.Constant():
                 return self.constant(node)
             case ast.Attribute() if (
@@ -81,12 +92,6 @@ class Expressions:
                 return self.path(node)
             case ast.Name() if node.id in self.names:
                 return self.names[node.id]
-            case ast.IfExp():
-                return Cond(
-                    self.tree(node.test), self.tree(node.body), self.tree(node.orelse)
-                )
-            case ast.Call():
-                return self.call(node)
         raise unsupported(node, f"construct {type(node).__name__} in a constraint")
 
     def value_of(self, node: ast.Attribute) -> ValueRef:

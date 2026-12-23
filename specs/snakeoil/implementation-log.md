@@ -1015,3 +1015,14 @@ Approved by: maldun, 2026-11-2
 - `node-borders` 1 error (B4: `reader/requirements.py` imports the unlisted `reader/demand.py`): fixed by the installed change.
 - Relax checkpoint: no fixed requirement failed for its cost or conflicted with another, so no amendment is proposed.
 - Finding (worktree setup, no product change): without the fetched `third_party/omg-examples`, `omg-ports` and `tla`, `smoke` fails 1 test and the pilot steps skip 9 or more. They were linked from the main tree for the run and removed again. A `.venv` link shows as untracked (`.gitignore` has `.venv/`), so it was removed too.
+
+## T-53: Reading demands of G-BEHAVIOR.DEMAND, 2026-12-23
+- Status: done. maldun accepted the slice 1 relax checkpoint with no amendment (chat, 2026-12-24), after running the round 07 `try/check.sh`.
+- Behavior: the missing `return True` names the requirement (REQ-DGN-008); a statement outside the forms is reported as itself also when the final `return True` is missing (REQ-DGN-009); `not` takes only `True` and `False` (REQ-SYN-063); a value named like the parameter (REQ-RQR-058) and a version with another value type (REQ-RQR-059) are errors.
+- Unit tests first: `tests/unit/test_demand_reading.py` (9 of 10 red before the change; REQ-RQR-057 already held).
+- Refactoring for the complexity limit: `_fold`, `BodyReader.read`, `requirement`, `function`, `values` and `tree` cut; the constant operators moved to `support/reader_constants.py`; the two searches for requirement classes are one, `requirement_classes` in `support/source.py`. Constraint reading was not moved out of `reader/requirements.py` (the reuse map allowed it, nothing needed it).
+- Tests (own feedback, not verification): the 8 red tests are green; fast tests 1446 passed. The stage results are in the last line of this entry.
+- Left for T-54: `lint` 2 (`level`, `render` in `support/rendering.py`), `constants` 1 (`SCALAR_TYPES`).
+- LLS change log: no open requirement added, changed or dropped.
+- Open for Verify: with more than one value problem in one requirement only the first is reported (as before).
+- Stages (dirty tree, not a CI run, run one by one because the runner stops at `constants`): format, types, pyright, ty, node-borders, unit (586), unit-pilot (2), accept (839), integrate (21), integrate-pilot (13), accept-pilot (59), smoke (18) pass; `lint` and `constants` fail only with the T-54 findings; `complexity` passes. `test_doc_check.py` on `tests/unit` reports 99 errors, none in the new file. `rounds/07/try/check.sh`: 0 of 19 examples differ.

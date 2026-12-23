@@ -10,6 +10,7 @@ import ast
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
+    Const,
     Expr,
     PartDef,
     RequirementDef,
@@ -20,7 +21,12 @@ from snakeoil.model import (
 from snakeoil.reader.demand import Body, BodyReader, constant_value
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.imports import FileImports, ParsedFile
-from snakeoil.support.source import decorator_text, source_name, written_name
+from snakeoil.support.source import (
+    decorator_text,
+    requirement_classes,
+    source_name,
+    written_name,
+)
 
 
 def _form(decorator: ast.expr) -> str | None:
@@ -186,11 +192,7 @@ class _Reader:
         base = self.base_of(node)
         if base is not None:
             return self.version(node, requirement_id, base)
-        declared, subject = self.subject(node)
-        if not declared:
-            annotated = self.annotated_subject(node)
-            if annotated is not None:
-                declared, subject = True, annotated
+        declared, subject = self.declared_subject(node)
         self.report_missing(node, requirement_id, declared)
         if requirement_id is None or not self.unique(node, requirement_id):
             return None
@@ -199,17 +201,14 @@ class _Reader:
         try:
             values = self.values(node, {})
             parameter, body = self.constraint(node, subject, {v.name for v in values})
+            _not_the_parameter(node, values, parameter)
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
         if body is None:
             body = Body()
-            self.report(
-                node,
-                node.name,
-                f"requirement '{node.name}' has no constraint",
-                "warning",
-            )
+            message = f"requirement '{node.name}' has no constraint"
+            self.report(node, node.name, message, "warning")
         for line in body.false_lines:
             self.warn_false(node.name, line)
         return RequirementDef(
@@ -224,6 +223,15 @@ class _Reader:
             conditions=body.conditions,
             values=values,
         )
+
+    def declared_subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
+        """The subject by `subject = Part`, else by the parameter's annotation."""
+        declared, subject = self.subject(node)
+        if not declared:
+            annotated = self.annotated_subject(node)
+            if annotated is not None:
+                return True, annotated
+        return declared, subject
 
     def warn_false(self, name: str, line: int) -> None:
         message = f"requirement '{name}' fails where the result is the written False"
@@ -251,6 +259,7 @@ class _Reader:
                 return None
         try:
             values = self.values(node, self.inherited(base))
+            _not_the_parameter(node, values, base.parameter)
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
@@ -285,19 +294,7 @@ class _Reader:
             name = _assigned_name(statement)
             if name is None or name in ("subject", "constraint"):
                 continue
-            if not isinstance(statement, ast.Assign | ast.AnnAssign) or (
-                statement.value is None
-            ):
-                raise Stop(statement, name, f"the value '{name}' has no value")
-            if isinstance(statement.value, ast.Lambda):
-                message = f"unsupported statement in the requirement '{node.name}': '{source_name(statement)}'"
-                raise Stop(statement, node.name, message)
-            constant = constant_value(statement.value, name)
-            if (
-                _wants_float(statement, inherited.get(name))
-                and type(constant.value) is int
-            ):
-                constant.value = float(constant.value)
+            constant = _read_value(node, statement, name, inherited.get(name))
             found.append(RequirementValue(name, constant, statement.lineno))
         return found
 
@@ -414,9 +411,13 @@ class _Reader:
         member = members[0]
         if isinstance(member, ast.FunctionDef | ast.AsyncFunctionDef):
             if _takes_self(member):
-                return self.function(member, subject, values, has_self=True)
+                return self.function(
+                    member, subject, values, has_self=True, owner=node.name
+                )
             plain = self.plain_staticmethod(member, node.name)
-            return self.function(plain, subject, values, has_self=False)
+            return self.function(
+                plain, subject, values, has_self=False, owner=node.name
+            )
         if isinstance(member, ast.AnnAssign):
             raise Stop(
                 member,
@@ -439,11 +440,23 @@ class _Reader:
         values: set[str],
         *,
         has_self: bool,
+        owner: str,
     ) -> tuple[str, Body]:
         if not isinstance(function, ast.FunctionDef):
             raise unsupported(function, "constraint: not async")
+        own = function.args.args[0].arg if has_self else None
+        argument = self.subject_parameter(function, subject, has_self=has_self)
+        expressions = Expressions(argument.arg, subject, self.parts)
+        expressions.self_name, expressions.values = own, values
+        taken = {argument.arg, own or argument.arg}
+        reader = BodyReader(function, expressions, taken, owner)
+        return argument.arg, reader.read()
+
+    def subject_parameter(
+        self, function: ast.FunctionDef, subject: PartDef, *, has_self: bool
+    ) -> ast.arg:
+        """The checked parameter of a constraint function that stands for the subject."""
         arguments = function.args
-        own = arguments.args[0].arg if has_self else None
         rest = ast.arguments(
             posonlyargs=arguments.posonlyargs,
             args=arguments.args[1:] if has_self else arguments.args,
@@ -466,10 +479,7 @@ class _Reader:
             if isinstance(annotation, ast.Name):
                 message += f", not '{annotation.id}'"
             raise Stop(argument, argument.arg, message)
-        expressions = Expressions(argument.arg, subject, self.parts)
-        expressions.self_name, expressions.values = own, values
-        taken = {argument.arg, own or argument.arg}
-        return argument.arg, BodyReader(function, expressions, taken).read()
+        return argument
 
     def requirement_function(
         self, node: ast.FunctionDef | ast.AsyncFunctionDef, requirement_id: str | None
@@ -487,7 +497,9 @@ class _Reader:
             self.report(node, node.name, message)
             return None
         try:
-            parameter, body = self.function(node, subject, set(), has_self=False)
+            parameter, body = self.function(
+                node, subject, set(), has_self=False, owner=node.name
+            )
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
@@ -546,6 +558,38 @@ class _Reader:
         return parameter, Expressions(parameter, subject, self.parts).tree(node), False
 
 
+def _read_value(
+    node: ast.ClassDef, statement: ast.stmt, name: str, inherited: object
+) -> Const:
+    """The constant of one value statement; `inherited` is the base's value or None."""
+    if not isinstance(statement, ast.Assign | ast.AnnAssign) or statement.value is None:
+        raise Stop(statement, name, f"the value '{name}' has no value")
+    if isinstance(statement.value, ast.Lambda):
+        message = f"unsupported statement in the requirement '{node.name}': '{source_name(statement)}'"
+        raise Stop(statement, node.name, message)
+    constant = constant_value(statement.value, name)
+    if _wants_float(statement, inherited) and type(constant.value) is int:
+        constant.value = float(constant.value)
+    if inherited is not None and type(constant.value) is not type(inherited):
+        message = (
+            f"the value '{name}' is a {type(constant.value).__name__}, "
+            f"in the base it is a {type(inherited).__name__}"
+        )
+        raise Stop(statement, name, message)
+    return constant
+
+
+def _not_the_parameter(
+    node: ast.ClassDef, values: list[RequirementValue], parameter: str
+) -> None:
+    """No value has the name of the constraint parameter (REQ-RQR-058)."""
+    for value in values:
+        if value.name == parameter:
+            statement = next(s for s in node.body if _assigned_name(s) == parameter)
+            message = f"the value '{parameter}' has the name of the parameter"
+            raise Stop(statement, parameter, message)
+
+
 def _is_string(statement: ast.stmt) -> bool:
     return (
         isinstance(statement, ast.Expr)
@@ -589,17 +633,6 @@ def _wants_float(statement: ast.stmt, inherited: object) -> bool:
         and statement.annotation.id == "float"
     )
     return annotated or isinstance(inherited, float)
-
-
-def requirement_class_names(tree: ast.Module) -> set[str]:
-    """Top-level classes that are requirements, and the classes derived from them."""
-    names: set[str] = set()
-    for node in tree.body:
-        if isinstance(node, ast.ClassDef):
-            derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
-            if _requirement_decorators(node) or derived:
-                names.add(node.name)
-    return names
 
 
 def _read_class(
@@ -671,7 +704,9 @@ def read_requirements(
     reader = _Reader(file, structure, diagnostics, parsed.imports)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
-    reader.classes = requirement_class_names(tree)
+    reader.classes = requirement_classes(
+        [node for node in tree.body if isinstance(node, ast.ClassDef)]
+    )
     nodes = sorted(
         (
             node

@@ -594,7 +594,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 
 # Plan: G-BEHAVIOR.DEMAND (what a requirement demands is written in plain Python)
 
-**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Draft.
+**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Approved.
 
 State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 twice, TC-DGN-022 `not 5`, TC-DGN-023 twice, TC-DGN-024 twice, TC-RQR-004). `ruff format`, mypy, ty pass. Failing checks: `lint` (5 functions over complexity 8), `complexity` (4), `constants` (1: `SCALAR_TYPES`), `node-borders` (1: `reader/demand.py` is not listed in node N-2.2).
 
