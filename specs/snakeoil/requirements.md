@@ -2301,6 +2301,31 @@
 | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
 | REQ-REF-015 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-023 | Draft |
 | REQ-REF-016 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-024, TC-REF-025 | Draft |
+| REQ-SYN-043 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-044 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-045 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-046 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-047 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-048 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-049 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-050 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-061 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-062 | top | FR-21, FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-063 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-006 | top | FR-4, FR-2 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-007 | top | FR-2 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-008 | top | FR-2, NFR-5 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-008 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-009 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-010 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-011 | top | FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-012 | top | FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-017 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-018 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-019 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-020 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-021 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

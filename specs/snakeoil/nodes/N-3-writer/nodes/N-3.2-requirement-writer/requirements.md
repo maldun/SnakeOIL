@@ -339,3 +339,12 @@ none
 | REQ-RQW-013 | low | REQ-WRT-005 | RequirementWriter | – | – | TC-RQW-013 | Draft |
 | REQ-RQW-014 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-014 | Draft |
 | REQ-RQW-015 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-015 | Draft |
+| REQ-RQW-016 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-017 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-018 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-019 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-020 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-021 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-022 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-023 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-024 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |

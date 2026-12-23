@@ -303,6 +303,8 @@ none
 | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
 | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
 | REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |
+| REQ-RDR-017 | high | REQ-SYN-043 | Reader | – | – | – | Draft |
+| REQ-RDR-018 | high | REQ-DGN-020 | Reader | – | – | – | Draft |
 
 ### IF-007 – Behavior model interface
 - Level: high   Subject: Reader

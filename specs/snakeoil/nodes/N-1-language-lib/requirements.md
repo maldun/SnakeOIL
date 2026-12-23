@@ -568,6 +568,10 @@ none
 | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
 | REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
 | REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |
+| REQ-LIB-036 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-037 | high | REQ-SYN-062 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-038 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-039 | high | REQ-SYN-044 | LanguageLib | – | – | – | Approved |
 
 ### IF-001 – Model vocabulary interface
 - Level: high   Subject: LanguageLib

@@ -2039,5 +2039,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
         //| | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
         //| | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
+        //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
+        //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
+        //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Draft |
     }
 }

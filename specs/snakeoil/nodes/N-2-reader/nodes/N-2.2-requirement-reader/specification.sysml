@@ -1063,5 +1063,27 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-031 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-033 | Draft |
         //| | REQ-RQR-032 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-034 | Draft |
         //| | REQ-RQR-033 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-035 | Draft |
+        //| | REQ-RQR-036 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-037 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-038 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-039 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-040 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-041 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-042 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-043 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-044 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-045 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-046 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-047 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-048 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-049 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-050 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-051 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-052 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-053 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-054 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-030 | Approved |
+        //| | REQ-RQR-055 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-056 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Draft |
     }
 }
