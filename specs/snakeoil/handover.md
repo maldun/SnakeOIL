@@ -17,9 +17,12 @@ The handover in the main tree is older; this file is the current one. The requir
 **Waiting for maldun (ask these first).**
 1. REQ-RDR-017 and REQ-RQR-036 to 053 are approved in chat (recorded); `Status:` lines of RDR-017, RQR-036, 045 to 053 are still `Draft`.
 2. A-68 is signed and applied (REQ-RDR-008, REQ-RQR-018, REQ-RQR-030).
-3. Decide A-69 (split of REQ-RQR-030, `amendment-a69-split-rqr-030.md`).
+3. A-69 is signed and applied; REQ-RQR-054 is new, its `Status:` line is `Draft`.
 
-After that: IF-006 v2 (`contracts/IF-006-requirement-model.md`), the structure reader (unsafe mark, warning), the writer requirements.
+4. REQ-RQR-055 is approved in chat; A-70 is applied (`contracts/IF-006-requirement-model.md` is v2; `model.py` not yet).
+5. Decided: a new value name in a version is allowed (writer: a plain attribute, not a redefinition). A-71 is signed and applied: a value may be a constant expression; REQ-SYN-063, REQ-DGN-022, REQ-RQR-056 are new, `Status:` `Draft`.
+
+After that: the structure reader (unsafe mark, warning), the writer requirements.
 
 **Then, in Plan.**
 - Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.

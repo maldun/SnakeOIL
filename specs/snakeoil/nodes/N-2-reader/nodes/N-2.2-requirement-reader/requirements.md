@@ -10,9 +10,9 @@
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
 | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035 |
-| 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044 |
-| 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053 |
+| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054 |
+| 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
+| 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
 
 ## Requirements
 
@@ -266,7 +266,7 @@
 ### REQ-RQR-020 – Name without constraint
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained.
+- Text: When a requirement has neither a constraint nor a base requirement, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained.
 - Rationale: Owner decision 2026-11-19 (F-8): a reader of the SysML text must see that no constraint was given; a bare `t` says nothing. A-58: the name of the part stays as written. Example: subject `Thermostat` gives `Thermostat_unconstrained`.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -274,7 +274,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-020
 - Status: Approved
-- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
+- History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); 2026-12-23 changed by amendment A-70 (signed by maldun)
 
 ### REQ-RQR-021 – Negated bool
 - Level: low   Subject: RequirementReader
@@ -396,7 +396,7 @@
 ### REQ-RQR-030 – Other member in a requirement class
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a requirement class body holds a statement other than its subject, a value, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it.
+- Text: If a requirement class body holds anything but its subject, values, constraint, strings, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement.
 - Rationale: Verification of G-MVP (second), G-1: a second condition under another name (`def upper`, `constraint2 = ...`), other assignments and nested classes were dropped. An annotated `constraint: T = ...` is not read and is such a statement. The error is at the line of the statement; where another requirement already reports the statement (subject forms, nested requirement class), that stays the one error.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -404,7 +404,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-032, TC-TRN-011
 - Status: Approved
-- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun)
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun); 2026-12-23 changed by amendment A-69 (signed by maldun)
 
 ### REQ-RQR-031 – Extra decorator on a requirement class
 - Level: low   Subject: RequirementReader
@@ -480,8 +480,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-037 – Subject after self
 - Level: low   Subject: RequirementReader
@@ -498,14 +498,14 @@
 ### REQ-RQR-038 – Requirement values
 - Level: low   Subject: RequirementReader
 - Group: Demand reading
-- Text: The RequirementReader shall read each assignment in a requirement class, other than subject and constraint, as a value with its name and expression.
+- Text: The RequirementReader shall read each assignment in a requirement class, other than subject and constraint, as a value with its name and literal, calculating a constant expression.
 - Rationale: Example: `longest = 60.0`.
 - Parent: REQ-RDR-017
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-71 (signed by maldun)
 
 ### REQ-RQR-039 – Version of a requirement
 - Level: low   Subject: RequirementReader
@@ -588,8 +588,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-046 – Other statement
 - Level: low   Subject: RequirementReader
@@ -600,8 +600,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-047 – Nothing demanded
 - Level: low   Subject: RequirementReader
@@ -612,8 +612,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-048 – Two subjects
 - Level: low   Subject: RequirementReader
@@ -624,8 +624,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-049 – Unknown value
 - Level: low   Subject: RequirementReader
@@ -636,8 +636,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-050 – Written False
 - Level: low   Subject: RequirementReader
@@ -648,8 +648,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-051 – Version without id
 - Level: low   Subject: RequirementReader
@@ -660,8 +660,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-052 – Version with constraint
 - Level: low   Subject: RequirementReader
@@ -672,8 +672,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-053 – Assert with message
 - Level: low   Subject: RequirementReader
@@ -684,8 +684,45 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-054 – Annotated constraint
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a requirement class writes `constraint` with an annotation, then the RequirementReader shall report only an error naming the class and saying to write the constraint without one.
+- Rationale: Split off REQ-RQR-030 (A-69). "Only": the warning of REQ-RQR-018 does not come on top.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-RQR-030
+- Status: Approved
+- History: 2026-12-23 added by amendment A-69 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-055 – Form of a requirement function
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a requirement function lacks exactly one parameter annotated with a part, or has a default or a return annotation other than `bool`, then the RequirementReader shall report an error naming it.
+- Rationale: Found in the check of 2026-12-23: REQ-RQR-035 covers only the method of a class.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Draft
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-056 – Value that is not constant
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: If a value is neither a literal nor a constant expression that has a result, then the RequirementReader shall report an error naming the value and its line.
+- Rationale: DGN-022.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 added by amendment A-71 (signed by maldun)
 
 ## Assumptions
 

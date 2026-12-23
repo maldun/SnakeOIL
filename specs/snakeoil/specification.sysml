@@ -44,10 +44,10 @@ package Spec_snakeoil {
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
         //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
-        //| | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061 |
+        //| | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061, REQ-SYN-063 |
         //| | 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
         //| | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
-        //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021 |
+        //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
         //| | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
         //|
         //| ## Requirements
@@ -1068,6 +1068,23 @@ package Spec_snakeoil {
         }
         dependency 'REQ-SYN-062:Parent:FR-21' from 'REQ-SYN-062' to 'FR-21';
         dependency 'REQ-SYN-062:Parent:FR-13' from 'REQ-SYN-062' to 'FR-13';
+        requirement def <'REQ-SYN-063'> ReqSyn063 {
+            doc /* The SnakeOILSystem shall read a requirement value written as a constant expression as the result of that expression. */
+            attribute '@Title' = "Constant expression as a value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Example: `24 * 60 * 60`.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun)";
+        }
+        dependency 'REQ-SYN-063:Parent:FR-4' from 'REQ-SYN-063' to 'FR-4';
+        dependency 'REQ-SYN-063:Parent:FR-1' from 'REQ-SYN-063' to 'FR-1';
         requirement def <'REQ-STR-001'> ReqStr001 {
             doc /* When a model is translated, the SnakeOILSystem shall write one SysML package named after the model module. */
             attribute '@Title' = "SysML package";
@@ -2439,6 +2456,23 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-021:Parent:FR-13' from 'REQ-DGN-021' to 'FR-13';
         dependency 'REQ-DGN-021:Parent:NFR-3' from 'REQ-DGN-021' to 'NFR-3';
+        requirement def <'REQ-DGN-022'> ReqDgn022 {
+            doc /* If a requirement value is neither a literal nor a constant expression that has a result, then the SnakeOILSystem shall report an error naming the value and its line. */
+            attribute '@Title' = "Value that is not constant";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The core does not run model code. Examples: `longest * 0.8`, `math.sqrt(2.0)`, `1 / 0`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun)";
+        }
+        dependency 'REQ-DGN-022:Parent:FR-13' from 'REQ-DGN-022' to 'FR-13';
+        dependency 'REQ-DGN-022:Parent:NFR-3' from 'REQ-DGN-022' to 'NFR-3';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";

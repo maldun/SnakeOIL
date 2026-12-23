@@ -163,7 +163,7 @@
 ### IF-006 – Requirement model interface
 - Level: high   Subject: Reader
 - Group: Reading
-- Text: The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order.
+- Text: The Reader shall provide the requirement model as contract IF-006 v2 describes, listing the requirements in source order.
 - Rationale: Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.
 - Parent: REQ-RDR-007, REQ-RQT-001
 - Priority: Must
@@ -172,7 +172,7 @@
 - Verified by: TC-IFC-006
 - Whole-node: interface of the whole reader; decided at integration step 2 of N-2
 - Status: Approved
-- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
+- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request; 2026-12-23 changed by amendment A-70 (signed by maldun)
 
 ### REQ-RDR-011 – Port, attribute and nesting forms in the model
 - Level: high   Subject: Reader

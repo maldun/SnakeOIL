@@ -235,7 +235,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         dependency 'REQ-RDR-010:Parent:REQ-DGN-001' from 'REQ-RDR-010' to 'REQ-DGN-001';
         dependency 'REQ-RDR-010:Verified by:TC-RDR-010' from 'REQ-RDR-010' to 'TC-RDR-010';
         requirement def <'IF-006'> If006 {
-            doc /* The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order. */
+            doc /* The Reader shall provide the requirement model as contract IF-006 v2 describes, listing the requirements in source order. */
             attribute '@Title' = "Requirement model interface";
             attribute 'Level' = "high";
             attribute 'Subject' = "Reader"; // joined
@@ -249,7 +249,7 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Verified by' = "TC-IFC-006";
             attribute 'Whole-node' = "interface of the whole reader; decided at integration step 2 of N-2";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request";
+            attribute 'History' = "A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request; 2026-12-23 changed by amendment A-70 (signed by maldun)";
         }
         dependency 'IF-006:Parent:REQ-RDR-007' from 'IF-006' to 'REQ-RDR-007';
         dependency 'IF-006:Parent:REQ-RQT-001' from 'IF-006' to 'REQ-RQT-001';

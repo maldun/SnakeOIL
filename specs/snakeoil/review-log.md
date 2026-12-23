@@ -656,3 +656,12 @@
 | REQ-RQR-051 | requirement | 02b5191be5e9 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-RQR-052 | requirement | 438a334cc7e1 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-RQR-053 | requirement | 0fd0a3700d08 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-030 | requirement | 6da406d27217 | maldun | 2026-12-23 | approved | amendment A-69, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-054 | requirement | 0261d3a7581e | maldun | 2026-12-23 | approved | amendment A-69, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-055 | requirement | e12e003d9efc | maldun | 2026-12-23 | approved | RQR-055 approved in chat; RQR-020 and IF-006 by amendment A-70, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-020 | requirement | 0c7579e3698d | maldun | 2026-12-23 | approved | RQR-055 approved in chat; RQR-020 and IF-006 by amendment A-70, signed by maldun 2026-12-23, recorded by agent |
+| IF-006 | requirement | 66448ca7682d | maldun | 2026-12-23 | approved | RQR-055 approved in chat; RQR-020 and IF-006 by amendment A-70, signed by maldun 2026-12-23, recorded by agent |
+| REQ-SYN-063 | requirement | 0ce67c3c59e0 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
+| REQ-DGN-022 | requirement | 10918b8d9592 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-038 | requirement | 8e4976e2fbb6 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-056 | requirement | c4d75d15d9c8 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |

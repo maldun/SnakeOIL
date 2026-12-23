@@ -960,8 +960,20 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
 
-## Amendment A-69 (proposed 2026-12-23, drafted 2026-12-23): REQ-RQR-030 split into two requirements
+## Amendment A-69 (approved 2026-12-23, drafted 2026-12-23): REQ-RQR-030 split into two requirements
 - Source: wish of maldun (lint: too long, two sentences). Text: `amendment-a69-split-rqr-030.md`.
-- Change: shorter text for REQ-RQR-030; new REQ-RQR-054. Behavior unchanged. Nothing is changed yet.
-- Decided by:
-- Date:
+- Change: shorter text for REQ-RQR-030; new REQ-RQR-054. Behavior unchanged. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-70 (approved 2026-12-23, drafted 2026-12-23): reader-writer interface version 2 and versions of requirements
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a70-interface-and-versions.md`, `if-006-v2-proposal.md`.
+- Change: new texts for IF-006 and REQ-RQR-020; contract IF-006 v2. Applied to the requirements and to contracts/IF-006 (v2).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-71 (approved 2026-12-23, drafted 2026-12-23): a requirement value may be a constant expression
+- Source: decision of maldun in chat. Text: `amendment-a71-constant-values.md`.
+- Change: new REQ-SYN-063, REQ-DGN-022, REQ-RQR-056; new text of REQ-RQR-038. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
