@@ -26,7 +26,7 @@ The handover in the main tree is older; this file is the current one. The requir
 
 7. REQ-WRT-015, REQ-RQW-016 to 024 and REQ-RQR-057 are approved in chat, A-73 is applied. Pilot probes `prototype/runs/prt-20-*`, `prt-21-*` (not yet in `prototype-tests.yaml`).
 
-After that: traceability rows, binding pass, test spec, red tests, task plan.
+Traceability rows and model links are done (`0a1f7bc`). maldun decided (2026-12-23): a prototype comes first. `prototype/rounds/07/run.md` waits for the signature; then worktree `.claude/worktrees/prototype-demand`. `binding-map.md` is a draft until after the run. Then: binding pass, freezing the shared requirements, test spec, red tests, task plan.
 
 **Then, in Plan.**
 - Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.
