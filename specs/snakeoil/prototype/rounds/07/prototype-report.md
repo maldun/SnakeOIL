@@ -65,16 +65,20 @@ None.
 ## Carry-over (the developer decides)
 | Item (requirement, spec text, decision, code, scenario) | Where | Decision: adopt / adapt / drop / stand-in | Reason |
 |---|---|---|---|
-| Demand reading | `reader/demand.py`, `reader/requirements.py` | | |
-| Warnings for functions left out | `reader/structure.py` | | |
-| Model fields | `model.py` | | |
-| Writing | `support/`, `writer/requirements.py` | | |
-| Examples | `rounds/07/try/` | | |
-| F-1 to F-5 | above | | |
+| Demand reading | `reader/demand.py`, `reader/requirements.py` | adapt | works; needs tests and lower function complexity |
+| Warnings for functions left out | `reader/structure.py` | adopt | behaves as the amendments say |
+| Model fields | `model.py` | adopt | match IF-006 version 2 |
+| Writing | `support/`, `writer/requirements.py` | adapt | same code standard cleanup |
+| Examples | `rounds/07/try/` | adopt | reusable as test inputs |
+| F-1, F-2 (value named like the parameter; changed value type) | requirements | adopt | new requirements, both errors |
+| F-3 (`build` warning) | reader | drop | accepted in validation, OC-6 |
+| F-4 (operators take numbers or bools only) | requirements | adopt | already built |
+| F-5 (message does not name the requirement) | requirements | adopt | small fix |
+| F-7 (11 tests expect the old behaviour) | test spec | adopt | change them; protected ones as a staged change |
 
 <!-- The person signs below (requirement-sign fills both lines); the agent leaves them empty. -->
-**Decided by:**
-**Date:**
+**Decided by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-23
 
 ## Effect on the TLS
 None seen. G-BEHAVIOR.DEMAND needs no split because of this run.
