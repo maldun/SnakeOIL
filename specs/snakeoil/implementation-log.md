@@ -995,3 +995,23 @@ Approved by: maldun, 2026-11-2
 - Change: new REQ-DGN-023, 024, REQ-RQR-058, 059; new texts of REQ-DGN-008 and REQ-RQR-045; new rationale of REQ-SYN-063. The requirement texts are applied.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
+
+## T-52: Foundation slice of G-BEHAVIOR.DEMAND, 2026-12-23
+- Status: done. maldun installed `staging/demand-borders` (node borders: 0 errors) and accepted the relax checkpoint with no amendment (chat, 2026-12-23).
+- Kept parts adopted unchanged (`vocabulary.py`, `__init__.py`, `model.py`, `reader/structure.py`); no change in `src`. No open requirement was added, changed or dropped.
+- Tests of the task (own feedback, not verification): TC-LIB-038, TC-LIB-039, TC-IFC-009 and the structure reader tests, 158 passed.
+- Stages (dirty tree, not a CI run): format, types, pyright, ty, unit (576), unit-pilot pass. `integrate`, `accept-pilot` and `smoke` are skipped by the runner while `accept` is red, so they were run directly: integrate 21, integrate-pilot 13, accept-pilot 59, smoke 18, all passed.
+- Fixed requirements that fail (all planned for T-53, all behavior that is not written yet):
+
+| Red test | Fixed requirement | What is missing |
+|---|---|---|
+| TC-DGN-008 (2 cases) | REQ-DGN-008 | the message does not name the requirement |
+| TC-DGN-022 `not 5` | REQ-SYN-063, REQ-DGN-022 | `not 5` is folded |
+| TC-DGN-023 (2) | REQ-DGN-023 (reader: REQ-RQR-058) | no error for a value named like the parameter |
+| TC-DGN-024 (2) | REQ-DGN-024 (reader: REQ-RQR-059) | no error for another value type in a version |
+| TC-RQR-004 | REQ-DGN-009 (test of REQ-RQR-004) | a loop before the final return is reported as a missing `return True` |
+
+- Code standard checks that fail: `lint` 5 functions (`_fold`, `requirement`, `tree`, `level`, `render`) and `complexity` 4 (`BodyReader.read`, `requirement`, `function`, `values`): T-53 and T-54. `constants` 1 (`SCALAR_TYPES` in `writer/requirements.py`): T-54.
+- `node-borders` 1 error (B4: `reader/requirements.py` imports the unlisted `reader/demand.py`): fixed by the installed change.
+- Relax checkpoint: no fixed requirement failed for its cost or conflicted with another, so no amendment is proposed.
+- Finding (worktree setup, no product change): without the fetched `third_party/omg-examples`, `omg-ports` and `tla`, `smoke` fails 1 test and the pilot steps skip 9 or more. They were linked from the main tree for the run and removed again. A `.venv` link shows as untracked (`.gitignore` has `.venv/`), so it was removed too.

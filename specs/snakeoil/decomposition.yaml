@@ -108,6 +108,7 @@ decomposition:
     subject: RequirementReader
     code:
     - src/snakeoil/reader/requirements.py
+    - src/snakeoil/reader/demand.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader
     status: Planned
     children: []

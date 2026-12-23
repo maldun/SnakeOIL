@@ -1,5 +1,14 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-23: T-52 of G-BEHAVIOR.DEMAND is done, T-53 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan approved (tag `plan-baseline-behavior.demand`): `plan.md`, "Plan: G-BEHAVIOR.DEMAND". Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
+
+- **Now: T-53**, reading demands: the 8 red tests and the complexity of the reader. A unit test in `tests/unit/` comes before each fix. T-54 (writing) follows. The list of what fails is in `implementation-log.md` under T-52; maldun accepted the relax checkpoint with no amendment.
+- For the stages the worktree needs a link `.venv` to `../../../.venv` and, in `third_party/`, `pilot`, `omg-examples`, `omg-ports` and `tla` from the main tree (without the last three `smoke` fails and pilot tests are skipped). Remove the `.venv` link afterwards: it shows as untracked.
+- The stage runner skips `integrate`, `accept-pilot` and `smoke` while `accept` is red: run them directly.
+- Commit only when maldun asks. The tracked autosave file `#requirements.md#` shows as deleted: leave it out.
+
 ## Start here (2026-12-23: Plan of G-BEHAVIOR.DEMAND is done, Implement starts with T-52)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The plan is approved (tag `plan-baseline-behavior.demand`): `plan.md`, "Plan: G-BEHAVIOR.DEMAND". Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.

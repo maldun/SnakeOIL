@@ -1,6 +1,6 @@
 # Plan: SnakeOIL, slice 1 (N-6 dev-environment, N-5 reference-check)
 
-**Requirements:** specs/snakeoil/nodes/N-6-dev-environment/requirements.md, specs/snakeoil/nodes/N-5-reference-check/requirements.md   **Status:** Draft
+**Requirements:** specs/snakeoil/nodes/N-6-dev-environment/requirements.md, specs/snakeoil/nodes/N-5-reference-check/requirements.md   **Status:** Approved
 
 ## Deployment and feedback (M51)
 - Environment for the current-state deployment: the owner's machine (rootless podman 5.7, Python 3.12, network for the first download).
