@@ -28,6 +28,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         //| | 1 | Requirement definitions | The requirement as SysML | REQ-RQW-001, REQ-RQW-002, REQ-RQW-003, REQ-RQW-004, REQ-RQW-005 |
         //| | 2 | Expressions | Writing constraint expressions | REQ-RQW-006, REQ-RQW-007, REQ-RQW-008, REQ-RQW-009, REQ-RQW-010, REQ-RQW-011 |
         //| | 3 | Prose | Prose and its warning | REQ-RQW-012, REQ-RQW-013, REQ-RQW-014, REQ-RQW-015 |
+        //| | 4 | Demand writing | Conditions, values and versions as SysML. Suggestion: discuss – other tools read this output | REQ-RQW-016, REQ-RQW-017, REQ-RQW-018, REQ-RQW-019, REQ-RQW-020, REQ-RQW-021, REQ-RQW-022, REQ-RQW-023, REQ-RQW-024 |
         //|
         //| ## Requirements
         //|
@@ -50,7 +51,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         dependency 'REQ-RQW-001:Parent:REQ-WRT-004' from 'REQ-RQW-001' to 'REQ-WRT-004';
         dependency 'REQ-RQW-001:Verified by:TC-RQW-001' from 'REQ-RQW-001' to 'TC-RQW-001';
         requirement def <'REQ-RQW-002'> ReqRqw002 {
-            doc /* The RequirementWriter shall write the subject of a requirement as a subject usage typed by the subject part. */
+            doc /* The RequirementWriter shall write the subject of a requirement without a base as a subject usage typed by the subject part. */
             attribute '@Title' = "Subject";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementWriter"; // joined
@@ -63,7 +64,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQW-002";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-73 (signed by maldun)";
         }
         dependency 'REQ-RQW-002:Parent:REQ-WRT-004' from 'REQ-RQW-002' to 'REQ-WRT-004';
         dependency 'REQ-RQW-002:Verified by:TC-RQW-002' from 'REQ-RQW-002' to 'TC-RQW-002';
@@ -301,6 +302,150 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         }
         dependency 'REQ-RQW-015:Parent:REQ-WRT-004' from 'REQ-RQW-015' to 'REQ-WRT-004';
         dependency 'REQ-RQW-015:Verified by:TC-RQW-015' from 'REQ-RQW-015' to 'TC-RQW-015';
+        requirement def <'REQ-RQW-016'> ReqRqw016 {
+            doc /* The RequirementWriter shall write each condition of a requirement as a require constraint block of its own, in source order. */
+            attribute '@Title' = "One block for each condition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "RQT-006.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-016:Parent:REQ-WRT-015' from 'REQ-RQW-016' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-017'> ReqRqw017 {
+            doc /* Where a condition is marked always, the RequirementWriter shall write the comment line // always above the block of that condition. */
+            attribute '@Title' = "Always on a condition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "RQT-005, for one condition among several.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-017:Parent:REQ-WRT-015' from 'REQ-RQW-017' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-018'> ReqRqw018 {
+            doc /* The RequirementWriter shall write a conditional expression as `if a ? b else c`. */
+            attribute '@Title' = "Conditional expression";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "RQT-007. Pilot: accepted (PRT-20).";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-018:Parent:REQ-WRT-015' from 'REQ-RQW-018' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-019'> ReqRqw019 {
+            doc /* The RequirementWriter shall parenthesize a conditional expression that is an operand of another operator. */
+            attribute '@Title' = "Conditional as an operand";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "It binds loosest. Pilot: accepted (PRT-20).";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-019:Parent:REQ-WRT-015' from 'REQ-RQW-019' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-020'> ReqRqw020 {
+            doc /* The RequirementWriter shall write each value of a requirement without a base as an attribute typed by its literal, with `default =` and the literal. */
+            attribute '@Title' = "Values";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "bool Boolean, int Integer, float Real, str String. Example: `attribute longest : Real default = 60.0;`.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-020:Parent:REQ-WRT-015' from 'REQ-RQW-020' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-021'> ReqRqw021 {
+            doc /* The RequirementWriter shall write a version as a requirement definition that specializes its base, without a subject and without a constraint of its own. */
+            attribute '@Title' = "Version";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "It inherits both. Example: `requirement def <'R2'> Short :> Long`.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-021:Parent:REQ-WRT-015' from 'REQ-RQW-021' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-022'> ReqRqw022 {
+            doc /* The RequirementWriter shall write a version's value that a base has as a redefinition with `default =`, and a new one as a typed attribute. */
+            attribute '@Title' = "Values of a version";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With `=` a further version is refused: PRT-21, \"Cannot override a binding feature value\"; PRT-20 accepted.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-022:Parent:REQ-WRT-015' from 'REQ-RQW-022' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-023'> ReqRqw023 {
+            doc /* The RequirementWriter shall write a reference to a requirement value as the name of the value. */
+            attribute '@Title' = "Value reference";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `c.elapsed <= longest`.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-023:Parent:REQ-WRT-015' from 'REQ-RQW-023' to 'REQ-WRT-015';
+        requirement def <'REQ-RQW-024'> ReqRqw024 {
+            doc /* If a value name is that of a feature a requirement inherits from the library, then the RequirementWriter shall report an error naming it. */
+            attribute '@Title' = "Value name of the library";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementWriter"; // joined
+            attribute 'Group' = "Demand writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "REQ-WRT-014 for the new names.";
+            attribute 'Parent' = "REQ-WRT-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RQW-024:Parent:REQ-WRT-015' from 'REQ-RQW-024' to 'REQ-WRT-015';
         //| ## Assumptions
         //|
         //| none

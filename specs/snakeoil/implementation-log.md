@@ -983,3 +983,9 @@ Approved by: maldun, 2026-11-2
 - Change: new text of REQ-SYN-062 and of outcome OC-7 of G-BEHAVIOR.DEMAND. Applied to REQ-SYN-062 and OC-7.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
+
+## Amendment A-73 (approved 2026-12-23, drafted 2026-12-23): a version writes no subject
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a73-subject-of-versions.md`.
+- Change: new text of REQ-RQW-002. The requirement text is applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23

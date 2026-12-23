@@ -24,7 +24,9 @@ The handover in the main tree is older; this file is the current one. The requir
 
 6. REQ-RDR-018 and REQ-SRD-128 to 130 are approved in chat, A-72 (an unsafe function warns) is applied.
 
-After that: the writer requirements.
+7. REQ-WRT-015, REQ-RQW-016 to 024 and REQ-RQR-057 are approved in chat, A-73 is applied. Pilot probes `prototype/runs/prt-20-*`, `prt-21-*` (not yet in `prototype-tests.yaml`).
+
+After that: traceability rows, binding pass, test spec, red tests, task plan.
 
 **Then, in Plan.**
 - Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.

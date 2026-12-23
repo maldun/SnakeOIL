@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011, REQ-WRT-012, REQ-WRT-013, REQ-WRT-014 |
 | 2 | Interface contracts | What the node hands to others | IF-003 |
+| 3 | Demand writing (node) | What the writer adds for demands. Suggestion: accept – internal | REQ-WRT-015 |
 
 
 ## Requirements
@@ -195,6 +196,18 @@
 - Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090
 - Status: Approved
 - History: A-37 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
+### REQ-WRT-015 – Demand forms in SysML
+- Level: high   Subject: Writer
+- Group: Demand writing (node)
+- Text: The Writer shall write the demand additions of the requirement model as SysML text accepted by the pilot.
+- Rationale: Conditions, values, versions and the conditional expression of IF-006 v2.
+- Parent: REQ-RQT-006, REQ-RQT-007, REQ-RQT-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 

@@ -670,3 +670,15 @@
 | REQ-SRD-128 | requirement | c8d6700d929a | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-SRD-129 | requirement | e510182a43de | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-SRD-130 | requirement | 3025996095ff | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-002 | requirement | 80149df09fd8 | maldun | 2026-12-23 | approved | amendment A-73, signed by maldun 2026-12-23, recorded by agent |
+| REQ-WRT-015 | requirement | 877d93015b18 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-016 | requirement | 8b64617707d0 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-017 | requirement | c079c29bddb5 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-018 | requirement | 2de13d144470 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-019 | requirement | 5da8f32fda46 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-020 | requirement | 69efccea8e54 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-021 | requirement | 9ba04ad7b869 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-022 | requirement | 41493dd09448 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-023 | requirement | 8acdd28248f2 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQW-024 | requirement | 0788b3ffc898 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-057 | requirement | 97b4aaabb900 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |

@@ -10,6 +10,7 @@
 | 1 | Requirement definitions | The requirement as SysML | REQ-RQW-001, REQ-RQW-002, REQ-RQW-003, REQ-RQW-004, REQ-RQW-005 |
 | 2 | Expressions | Writing constraint expressions | REQ-RQW-006, REQ-RQW-007, REQ-RQW-008, REQ-RQW-009, REQ-RQW-010, REQ-RQW-011 |
 | 3 | Prose | Prose and its warning | REQ-RQW-012, REQ-RQW-013, REQ-RQW-014, REQ-RQW-015 |
+| 4 | Demand writing | Conditions, values and versions as SysML. Suggestion: discuss – other tools read this output | REQ-RQW-016, REQ-RQW-017, REQ-RQW-018, REQ-RQW-019, REQ-RQW-020, REQ-RQW-021, REQ-RQW-022, REQ-RQW-023, REQ-RQW-024 |
 
 ## Requirements
 
@@ -29,7 +30,7 @@
 ### REQ-RQW-002 – Subject
 - Level: low   Subject: RequirementWriter
 - Group: Requirement definitions
-- Text: The RequirementWriter shall write the subject of a requirement as a subject usage typed by the subject part.
+- Text: The RequirementWriter shall write the subject of a requirement without a base as a subject usage typed by the subject part.
 - Rationale: Example: `subject t : Thermostat;` where t is the name of the constraint parameter.
 - Parent: REQ-WRT-004
 - Priority: Must
@@ -37,7 +38,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQW-002
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-73 (signed by maldun)
 
 ### REQ-RQW-003 – Constraint block
 - Level: low   Subject: RequirementWriter
@@ -207,6 +208,114 @@
 - Verified by: TC-RQW-015
 - Status: Approved
 - History: A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20
+
+### REQ-RQW-016 – One block for each condition
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write each condition of a requirement as a require constraint block of its own, in source order.
+- Rationale: RQT-006.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-017 – Always on a condition
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: Where a condition is marked always, the RequirementWriter shall write the comment line // always above the block of that condition.
+- Rationale: RQT-005, for one condition among several.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-018 – Conditional expression
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write a conditional expression as `if a ? b else c`.
+- Rationale: RQT-007. Pilot: accepted (PRT-20).
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-019 – Conditional as an operand
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall parenthesize a conditional expression that is an operand of another operator.
+- Rationale: It binds loosest. Pilot: accepted (PRT-20).
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-020 – Values
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write each value of a requirement without a base as an attribute typed by its literal, with `default =` and the literal.
+- Rationale: bool Boolean, int Integer, float Real, str String. Example: `attribute longest : Real default = 60.0;`.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-021 – Version
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write a version as a requirement definition that specializes its base, without a subject and without a constraint of its own.
+- Rationale: It inherits both. Example: `requirement def <'R2'> Short :> Long`.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-022 – Values of a version
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write a version's value that a base has as a redefinition with `default =`, and a new one as a typed attribute.
+- Rationale: With `=` a further version is refused: PRT-21, "Cannot override a binding feature value"; PRT-20 accepted.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-023 – Value reference
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: The RequirementWriter shall write a reference to a requirement value as the name of the value.
+- Rationale: Example: `c.elapsed <= longest`.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQW-024 – Value name of the library
+- Level: low   Subject: RequirementWriter
+- Group: Demand writing
+- Text: If a value name is that of a feature a requirement inherits from the library, then the RequirementWriter shall report an error naming it.
+- Rationale: REQ-WRT-014 for the new names.
+- Parent: REQ-WRT-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 

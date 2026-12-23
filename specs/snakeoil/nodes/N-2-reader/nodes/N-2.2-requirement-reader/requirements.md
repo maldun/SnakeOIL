@@ -13,6 +13,7 @@
 | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054 |
 | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
 | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
+| 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
 
 ## Requirements
 
@@ -723,6 +724,18 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
 - History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-057 – Float values
+- Level: low   Subject: RequirementReader
+- Group: Demand value types
+- Text: The RequirementReader shall read a whole number as a float where the value's annotation or the value of its base is a float.
+- Rationale: Found while drafting the writer: `longest: float = 24 * 60 * 60` would otherwise be written as Integer.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 
