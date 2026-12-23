@@ -48,6 +48,8 @@ proof through. If a claim looks false, say so and give an example; that is a use
    the values and passed the test), `finds` (if a value within the steps passes, there is a result).
 4. Later claims may use earlier ones.
 
+Names you remember may be out of date. If the check says a name is unknown, trust the check and its hint, not your memory.
+
 Not accepted: `sorry`, `Admitted`, axioms of your own, `native_decide`, switching off checks.
 
 ## 4. Check, and read the answer

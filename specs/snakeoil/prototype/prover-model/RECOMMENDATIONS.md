@@ -16,11 +16,12 @@ Whoever writes a proof is never trusted. The check decides, so a weak model cost
 |---|---|---|
 | Best result | Claude Sonnet 5.6 | 24 of 24 proved with the first answer, about 15 s each |
 | Same service, smaller model | Claude Haiku 5.5 | 21 of 24 with the first answer, all 24 after one correction, about 17 s each |
-| Everything on your own machine | **Open.** No open model has proved a task yet | Goedel-Prover-V2-8B: 0 of 3, each with three rounds. OProver, Goedel-Code-Prover, Kimina and DeepSeek-Prover are being tested |
+| Everything on your own machine | **Open, tests are running.** Goedel-Prover-V2-8B only together with Lean 4.15 | Goedel, first answers: 0 of 6 with Lean 4.36, 3 of 6 with Lean 4.15. OProver-8B has proved its first task with Lean 4.36 |
 
 Known obstacle for open models: they learnt an older Lean (OProver: 4.15, by its paper). They use lemmas that are gone, and
-tactics that behave differently today. Giving Goedel the old names back did not help. To be tried: checking with the Lean
-version a model knows.
+tactics that behave differently today. Giving Goedel the old names back did not help its first answers. Being tried: telling a model in the feedback which
+name replaced a missing one (`renamed.json`, 13,189 names; about 23,500 of 189,600 lemmas of 4.15 are gone today; collected from Mathlib's own notes by `renamed.py`), and checking
+with the Lean version a model knows.
 
 For Rocq no open model made for proofs was found. Claude (Opus) wrote the Rocq proofs of the example.
 
@@ -32,6 +33,8 @@ as last argument. Two are in `writers/`.
     python3 trial.py mymodel "python3 writers/ollama.py MODEL" 1 3 1        # 1 attempt per task, up to 3 rounds, 1 at a time
     python3 trial.py mymodel "python3 writers/ollama.py MODEL" 4 3 1 converges   # one task only, 4 attempts
     python3 trial.py haiku2 "writers/claude.sh haiku" 1 3 2                 # Claude Code
+    LEAN=4.15 python3 trial.py mymodel-old "python3 writers/ollama.py MODEL" 1 3 1    # judge with Lean 4.15
+    HINTS=1 python3 trial.py mymodel-hints "python3 writers/ollama.py MODEL" 1 3 1    # tell the successor of a missing name
     python3 summary.py
 
 - Tasks from easy to hard: `one_step_above`, `one_step_shrinks`, `stays_above`, `converges`, `result_is_good`, `arrives`.

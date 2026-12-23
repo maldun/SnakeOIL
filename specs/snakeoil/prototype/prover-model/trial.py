@@ -42,8 +42,8 @@ def task_text(t, last=None):
          "The plan should highlight key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.")
     if STYLE == "oprover":  # the template of its paper, appendix B; nothing is retrieved here
         return ("**Current Task:**\nComplete the following Lean 4 code:\n```lean4\n" + statement(t) + "\n```\n\nBefore producing the Lean 4 proof, first provide a concise proof plan\nsummarizing the intended strategy, key lemmas, and proof structure.\n"
-                "If a previous attempt and Lean feedback are provided, revise the proof\naccordingly.\n\nReference theorems and proofs:\n\n\nPrevious Failed Attempt:\n" + ((last[0] or "")[:9000] if last else "") + "\n\nLean Feedback:\n" + (last[1][:1500] if last else "") + "\n")
-    if last: p += f"\n\nAn earlier attempt was refused.\n\n```lean4\n{(last[0] or '')[:9000]}\n```\n\nReason:\n{last[1][:1500]}\n\nCorrect it. Give the complete Lean 4 code again."
+                "If a previous attempt and Lean feedback are provided, revise the proof\naccordingly.\n\nReference theorems and proofs:\n\n\nPrevious Failed Attempt:\n" + ((last[0] or "")[:9000] if last else "") + "\n\nLean Feedback:\n" + (last[1][:2500] if last else "") + "\n")
+    if last: p += f"\n\nAn earlier attempt was refused.\n\n```lean4\n{(last[0] or '')[:9000]}\n```\n\nReason:\n{last[1][:2500]}\n\nCorrect it. Give the complete Lean 4 code again."
     return p
 def ask(writer, t, seed, last=None):
     """A writer is any command: task on stdin, answer on stdout."""
@@ -74,22 +74,42 @@ def errors(o, proof):
     for b in re.split(r"^(?=Proof\.lean:\d+:\d+: )", o, flags=re.M):
         if m := re.match(r"Proof\.lean:(\d+):\d+: error(?:\([\w.]+\))?: (.*)", b, re.S): out.append(f"{m[2].strip()[:600]}\n  at the line: {lines[int(m[1]) - 1].strip()}" if int(m[1]) <= len(lines) else m[2].strip()[:600])
     return "\n".join(out)[:1800] or o[-600:]
+OLD = os.environ.get("LEAN") == "4.15"  # judge with the version most open models were trained with
+TP = ML.parent; BIN, ML15 = TP / "lean-4.15.0/bin", TP / "mathlib-4.15.0"
+class Lean415(Lean):
+    LIBS = [ML15 / ".lake/build/lib", *sorted(ML15.glob(".lake/packages/*/.lake/build/lib"))]
+    def path(s, *more): return ":".join([*map(str, more), *map(str, s.LIBS)])
+    def build(s, m):
+        for x in ("Iteration", "Model"):
+            r, o = C.sh([str(BIN / "lean"), "-o", f"{x}.olean", f"{x}.lean"], m, {"LEAN_PATH": s.path(".")}, 170)
+            if r: return o
+    def compile(s, m, p): return C.box([str(BIN / "lean"), "-o", "Proof.olean", "Proof.lean"], m, p, {"LEAN_PATH": s.path("/m")}, [ML15, BIN.parent], 170)
+    def replay(s, m, p): return 0, ""  # done by its judge
+    def judge(s, m, p, name, claims):
+        _, o = C.sh([str(BIN / "lean"), "--run", str(H / "lean415/Judge.lean"), name, *claims], p, {"LEAN_PATH": s.path(m, p), "PATH": f"{BIN}:/usr/bin"}, 170)
+        got = dict(l.split(": ", 1) for l in o.splitlines() if ": " in l); return {c: got.get(c, "no answer: " + o[-200:]) for c in claims}
+HINTS = json.loads((H / "renamed.json").read_text()) if os.environ.get("HINTS") else {}
+def hints(v):
+    """The mapping, only for the names this refusal is about."""
+    names = dict.fromkeys(re.findall(r"[Uu]nknown (?:identifier|constant) `([^`]+)`", v))
+    return "".join(f"\nHint: `{n}` no longer exists in Mathlib. It was replaced by `{HINTS[n]}`." for n in names if n in HINTS)
 def verdict(t, own, keep=None):
     """Puts the model's part behind our own definitions and proofs, then all five checks."""
     if own is None: return "no Lean code in the answer"
-    known = PROVED[PROVED.index("theorem sq_nonneg"):PROVED.index("theorem all_above")]
+    PROVED = (H / "lean415/Given.lean").read_text() + "end NewtonRoot\n" if OLD else globals()["PROVED"]
     if t in STEP:
         model = "theorem_only"; m_text = f"def NewtonRoot.Claim.{t} : Prop := ∀ (a x : Rat), a > 0 → x > 0 → " + ("x * x ≥ a → " if "shrinks" in t else "") + STEP[t].split(":\n")[1].replace("ℚ", "Rat") + "\n"
         proof = HEAD % "import Aesop\nimport Model" + own + f"\nnamespace NewtonRoot\ntheorem {t} : Claim.{t} := _root_.{t}\nend NewtonRoot\n"
     else:
         m_text = gen; before = ORDER[:ORDER.index(t)]
         given = "".join(f"theorem {c} : {claim[c]} := Given.{c}\n" for c in before)
-        body = PROVED[PROVED.index("theorem sq_nonneg"):PROVED.rindex("end NewtonRoot")]
+        body = PROVED[PROVED.index("theorem above" if OLD else "theorem sq_nonneg"):PROVED.rindex("end NewtonRoot")]
         cut = body.index(f"theorem {t} ") if t != "stays_above" else body.index("theorem all_above")
         ours = re.sub(r"^theorem (%s) :" % "|".join(before or ["-"]), r"theorem Given.\1 :", body[:cut], flags=re.M).replace("stays_above s", "Given.stays_above s").replace("converges s", "Given.converges s")
         proof = ("import Mathlib\nimport Aesop\nimport Model\nnamespace NewtonRoot\nsection\nopen Iteration\n" + ours + given + "end\nend NewtonRoot\nset_option maxHeartbeats 400000\nopen BigOperators Real Nat Topology Rat\nnamespace NewtonRoot\nopen Iteration\nnamespace FromModel\n"
                  + own + f"\nend FromModel\ntheorem {t} : Claim.{t} := FromModel.{t}\nend NewtonRoot\n")
-    v = Lean()
+    if OLD: m_text = "import Mathlib\n" + m_text
+    v = Lean415() if OLD else Lean()
     with tempfile.TemporaryDirectory(dir=H) as d:
         m, p = pathlib.Path(d, "m"), pathlib.Path(d, "p"); m.mkdir(); p.mkdir()
         (m / "Iteration.lean").write_text((I / "lean/Iteration.lean").read_text()); (m / "Model.lean").write_text(m_text); (p / "Proof.lean").write_text(proof)
@@ -114,7 +134,7 @@ def one(writer, t, seed, out, rounds):
         saved.write_text(a); note.write_text(json.dumps([sec, info])); own = own_parts(a, known)
         try: v = verdict(t, own, out / f"{t}.{seed}.{r}.lean")
         except subprocess.TimeoutExpired: v = "does not compile: took longer than 170 s"
-        log.append({"round": r, "verdict": v, "seconds": sec, "info": info}); last = (own, v)
+        log.append({"round": r, "verdict": v, "seconds": sec, "info": info}); last = (own, v[:1500] + hints(v))
         print(f"{t:18}{seed}.{r} {v.splitlines()[0][:100]:102}{sec:5}s {info}", flush=True)
         if v == "PROVED": break
     f.write_text(json.dumps({"task": t, "seed": seed, "log": log}, indent=1)); return log

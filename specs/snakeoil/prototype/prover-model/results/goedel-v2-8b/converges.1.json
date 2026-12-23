@@ -1,0 +1,24 @@
+{
+ "task": "converges",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "takes for granted: [sorryAx]",
+   "seconds": 193,
+   "info": "10000 tokens at 52/s, ended by length, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: unexpected token ':='; expected ')', ',' or ':'\n  at the line: (((((next_guess self (Iteration.seq (next_guess self) (self.first_guess) m)) * (next_guess self (Iteration.seq (next_guess self) (self.first_guess) m))) - (self.a)) * (4 ^ (m + 1))) = (((((next_guess self (Iteration.seq (next_guess self) (self.first_guess) m)) * (next_guess self (Iteration.seq (next_guess self) (self.first_guess) m))) - (self.a)) * (4 ^ m * 4)) := by\nunsolved goals\ncase zero\nself : NewtonRoot\nh_self : self.assumptions\nn\u271d : \u2115\nhn\u271d : n\u271d \u2264 self.max_steps\nn : \u2115\nhn : n \u2264 self.max_steps\nk : \u2115\nhk : k \u2264 self.max_steps\nhm : 0 \u2264 k\n\u22a2 seq self.next_guess self.first_guess 0 * seq self.next_guess self.first_guess 0 \u2264 self.first_guess * self.first_guess\n  at the line: \u00b7 -- Base case: m = 0\nTactic `apply` failed: could not unify the conclusion of `above`\n  next_guess ?s ?x > 0 \u2227 next_guess ?s ?x * next_guess ?s ?x \u2265 a ?s\nwith the goal\n  self.next_guess (seq self.next_guess self.first_guess m) > 0\n\nNote: The full type of `above` is\n  \u2200 (s : NewtonRoot), s.a > 0 \u2192 \u2200 x > 0, s.next_guess x > 0 \u2227 s.next_guess x * s.next_guess x \u2265 s.a\n\nself : NewtonRoot\nh_self : self.assumptions\nn\u271d : \u2115\nhn\u271d : n\u271d \u2264 self.max_steps\nn : \u2115\nhn : n \u2264 self.max_steps\nk : \u2115\nhk : k \u2264 self.max_steps\nm : \u2115\nih :\n  m \u2264 k \u2192\n    (seq self.next_guess self.first_guess m * seq self.next_guess self.first_guess m - self.a) *\n  at the line: apply above\nTactic `apply` failed: could not unify the conclusion of `above`\n  next_guess ?s ?x > 0 \u2227 next_guess ?s ?x * next_guess ?s ?x \u2265 a ?s\nwith the goal\n  self.next_guess (seq self.next_guess self.first_guess m) * self.next_guess (seq self.next_guess self.first_guess m) \u2265\n    self.a\n\nNote: The full type of `above` is\n  \u2200 (s : NewtonRoot), s.a > 0 \u2192 \u2200 x > 0, s.next_guess x > 0 \u2227 s.next_guess x * s.next_guess x \u2265 ",
+   "seconds": 80,
+   "info": "4274 tokens at 54/s, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: unsolved goals\ncase zero\nself : NewtonRoot\nh_self : self.assumptions\nn : \u2115\nhn\u271d : n \u2264 self.max_steps\nhn : 0 \u2264 self.max_steps\n\u22a2 seq self.next_guess self.first_guess 0 * seq self.next_guess self.first_guess 0 \u2264 self.first_guess * self.first_guess\n  at the line: \u00b7 -- Base case: n = 0\nunsolved goals\ncase succ\nself : NewtonRoot\nh_self : self.assumptions\nn\u271d : \u2115\nhn\u271d : n\u271d \u2264 self.max_steps\nn : \u2115\nhn : n < self.max_steps\nih :\n  n \u2264 self.max_steps \u2192\n    -(self.a * 4 ^ n) + seq self.next_guess self.first_guess n ^ 2 * 4 ^ n \u2264 -self.a + self.first_guess ^ 2\n\u22a2 self.next_guess (seq self.next_guess self.first_guess n) ^ 2 * 4 ^ n * 4 - self.a * 4 ^ n * 4 \u2264\n    -self.a + self.first_guess ^ 2\n  at the line: \u00b7 -- Inductive step: assume the statement holds for n, prove for n + 1",
+   "seconds": 105,
+   "info": "5379 tokens at 52/s, ended by stop, its format"
+  }
+ ]
+}

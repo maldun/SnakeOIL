@@ -3,9 +3,9 @@ import re, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.dont_write_bytecode = True
 import trial as T
-P = T.PROVED; names = ["stays_above", "converges", "result_is_good", "arrives"]
+P = T.PROVED if not T.OLD else (T.H / "lean415/Given.lean").read_text() + "\n\nend"; names = ["stays_above", "converges", "result_is_good", "arrives"]
 def body(n):  # our proof of one claim, with the statement as the task gives it
-    b = re.search(rf"theorem {n} : Claim\.{n} := (.*?)(?=\n\n(?:theorem|end|/--)|\Z)", P, re.S)[1]
+    b = re.search(rf"theorem {n} : Claim\.{n} := (.*?)(?=\n\n(?:theorem|end|/--)|\ntheorem|\Z)", P, re.S)[1]
     return f"theorem {n} : {T.claim[n]} := {b}"
 AA = P[P.index("theorem all_above"):P.index("theorem stays_above")]
 good = {"one_step_above": f"theorem one_step_above {T.STEP['one_step_above']} := by\n  have h1 : 0 < a / x := by positivity\n  refine ⟨by positivity, ?_⟩\n  have : ((x + a / x) / 2) * ((x + a / x) / 2) - a = ((x - a / x) / 2) ^ 2 := by field_simp; ring\n  nlinarith [sq_nonneg ((x - a / x) / 2)]",
@@ -17,7 +17,7 @@ jobs += [("BAD gap", "converges", f"theorem converges : {T.claim['converges']} :
 def go(j):
     answer = "Plan ...\n```lean4\n" + T.HEAD % "import Aesop\n" + "def assumptions := False\n" + j[2] + "\n```"
     known = ({"above", "shrinks", *names} - {j[1]}) | {"assumptions"}
-    v = T.verdict(j[1], T.own_parts(answer, known)); return j[0], v, (v == "PROVED") == j[0].startswith("good")
+    v = T.verdict(j[1], T.own_parts(answer, known)); return j[0], v, v == "PROVED" if j[0].startswith("good") else v.startswith("takes for granted")
 with ThreadPoolExecutor(3) as x: r = list(x.map(go, jobs))
 for n, v, ok in r: print("ok  " if ok else "FAIL", f"{n:26}", v[:700])
 sys.exit(not all(ok for *_, ok in r))
