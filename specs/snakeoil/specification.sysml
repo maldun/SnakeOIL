@@ -914,6 +914,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -931,6 +932,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -948,6 +950,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -964,6 +967,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -980,6 +984,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -997,6 +1002,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -1014,6 +1020,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -1031,6 +1038,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -1047,6 +1055,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -1064,6 +1073,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-72 (signed by maldun)";
         }
@@ -1081,6 +1091,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
         }
@@ -2009,6 +2020,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2026,6 +2038,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2042,6 +2055,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2301,6 +2315,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
         }
@@ -2318,6 +2333,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2335,6 +2351,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2352,6 +2369,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2368,6 +2386,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2384,6 +2403,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2401,6 +2421,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2418,6 +2439,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2435,6 +2457,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2452,6 +2475,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2469,6 +2493,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2486,6 +2511,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
@@ -2503,6 +2529,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }

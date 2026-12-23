@@ -728,6 +728,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
@@ -744,6 +745,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }

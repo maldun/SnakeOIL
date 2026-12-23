@@ -344,6 +344,7 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Draft";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
         }

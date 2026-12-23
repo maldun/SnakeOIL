@@ -2,18 +2,34 @@
 
 Sign with: M-x requirement-sign
 
-**Draft, not to be signed yet** (maldun, 2026-12-23): a prototype comes first (run 07); the split is checked against what it shows.
-
 Fixed: the requirement must survive a rebuild and gets protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
 
-No prototype was built for this goal, so nothing was probed: the split rests on whether a model author or another tool can observe a change. The witnesses are the test scenarios still to be written.
+Checked against prototype run 07 (validated 2026-12-23, all seven outcomes met). Probes are below.
 
-Scope: the 67 requirements this goal adds, and IF-006. Older requirements changed by A-67 to A-73 keep their protected tests and are not listed.
+Scope: the 70 requirements this goal adds (with those of A-74), and IF-006. Older requirements changed by A-67 to A-74 keep their protected tests and are not listed.
 
-Reviewed by:
-Date:
+## Decide these (the short list)
+| To decide | Proposal | Question |
+|---|---|---|
+| REQ-LIB-038 | open → **fixed** | The forms pass mypy and ruff. No top-level item says it, and your verdict on OC-5 rests on these checkers. |
+| REQ-LIB-039 | open → **fixed** | mypy reports a misspelt member. This is what OC-5 observes. |
+| REQ-RQR-055 | stays **fixed** | Without it there is still an error, only with a more general message. Make it open instead? |
+| REQ-RQR-057 | stays **fixed** | Without it the pilot still accepts, but `60.0` is written as the Integer `60`. You saw `Real` in OC-3. |
+| REQ-RQW-024 | stays **fixed** | Nothing you validated shows it (value name taken by the library). Its own test would be the only witness. |
+
+## Probes (2026-12-23)
+Each on an exported copy of the validated commit `2c8bbac`, with the `try/` models and the pilot.
+
+| Removed | What noticed | Result |
+|---|---|---|
+| REQ-RQW-019 (parentheses around a conditional) | pilot rejects the result of `clock` | stays open: held by REQ-WRT-015 |
+| REQ-RQR-057 (whole number read as float) | only the written text: `Integer default = 60` | stays fixed (short list) |
+| REQ-RQR-055 (form check of requirement functions) | only the message of one mistake in `mistakes` | short list |
+
+Reviewed by: Mal'Dun Finsterschreck
+Date: 2026-12-23
 Iteration: 0 (plan gate)
-Share fixed: 30 of 67 (45%)
+Share fixed: 34 of 71 (48%)
 
 | Requirement | Title | Subject | Binding | Why |
 |---|---|---|---|---|
@@ -42,6 +58,8 @@ Share fixed: 30 of 67 (45%)
 | REQ-DGN-020 | Function without a mark | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-021 | Assert with a message | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-022 | Value that is not constant | SnakeOILSystem | fixed | what the author is told |
+| REQ-DGN-023 | Value named like the parameter | SnakeOILSystem | fixed | what the author is told |
+| REQ-DGN-024 | Value of another type in a version | SnakeOILSystem | fixed | what the author is told |
 | IF-006 | Requirement model interface | Reader | fixed | interface between reader and writer |
 | REQ-RQR-055 | Form of a requirement function | RequirementReader | fixed | an error the author sees, with no top-level item |
 | REQ-RQR-057 | Float values | RequirementReader | fixed | decides Real or Integer in the output, no top-level item |
@@ -49,8 +67,8 @@ Share fixed: 30 of 67 (45%)
 | REQ-RQW-024 | Value name of the library | RequirementWriter | fixed | an error the author sees, with no top-level item |
 | REQ-LIB-036 | Requirement mark on functions | LanguageLib | open | covered by the fixed forms (REQ-SYN) |
 | REQ-LIB-037 | Unsafe mark in the library | LanguageLib | open | covered by the fixed forms (REQ-SYN) |
-| REQ-LIB-038 | Demand forms pass the checks | LanguageLib | open | covered by the fixed forms (REQ-SYN) |
-| REQ-LIB-039 | Misspelt name found by the type check | LanguageLib | open | covered by the fixed forms (REQ-SYN) |
+| REQ-LIB-038 | Demand forms pass the checks | LanguageLib | fixed | what the model author notices; witness OC-5 |
+| REQ-LIB-039 | Misspelt name found by the type check | LanguageLib | fixed | what the model author notices; witness OC-5 |
 | REQ-RDR-017 | Demand forms in the model | Reader | open | restates a fixed top-level item |
 | REQ-RDR-018 | Unmarked functions | Reader | open | restates a fixed top-level item |
 | REQ-RQR-036 | Requirement function | RequirementReader | open | internal step; its effect is held by a fixed item |
@@ -73,6 +91,8 @@ Share fixed: 30 of 67 (45%)
 | REQ-RQR-053 | Assert with message | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-054 | Annotated constraint | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-056 | Value that is not constant | RequirementReader | open | internal step; its effect is held by a fixed item |
+| REQ-RQR-058 | Value named like the parameter | RequirementReader | open | internal step; its effect is held by a fixed item |
+| REQ-RQR-059 | Value of another type in a version | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-128 | Unsafe function | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-129 | Function without a mark | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-130 | Version class left to the requirement reader | StructureReader | open | internal step; its effect is held by a fixed item |
