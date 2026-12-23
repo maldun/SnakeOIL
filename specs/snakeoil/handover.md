@@ -15,10 +15,16 @@ The handover in the main tree is older; this file is the current one. Nothing is
 
 **State of the code (not verified).** Fast tests: 1338 pass, 11 fail because they expect the behavior from before A-67 to A-72 (one of them, TC-SRD-028, and others are protected). Missing: the errors of A-74 (REQ-RQR-058, 059), the refusal of `not 5` (REQ-SYN-063), the requirement name in the missing-`return True` message (REQ-DGN-008), tests for the new behavior. Over the complexity limit: five functions (ruff) and four (complexipy), mostly in the requirement reader; new constants are not yet in constants modules.
 
-**Next.**
-1. The requirements shared with other goals (frozen), as in A-42.
-2. Test spec and test requirements; the 11 old tests get their new expectations; protected files go through `specs/snakeoil/staging/<name>/`.
-3. Red tests, then the task plan (`T-52` foundation slice, `T-53` reading, `T-54` writing, as named in the reuse map).
+**Since then.** The requirements shared with sibling goals are frozen when the first sibling of DEMAND enters Plan (maldun, option B; note in `goals/G-BEHAVIOR/goal.md`), so `goal_check` keeps reporting GL5. Test spec: 34 new cases and nine changed checks approved in five groups (`test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND"; `review-log.md`). Test requirements TR-DEM-001 to 005 installed and approved (`staging/demand-tr/`).
+
+**Next: the red tests, in a fresh session that did not write the code** (plan-phase, step 4; Sonnet).
+- Work from the approved scenarios and TR-DEM-001 to 005. Do not take expected values from the output of the translator or from `prototype/rounds/07/try/`; write them by hand from the requirements (TR-DEM-001).
+- New tests for the 34 cases; new expectations for the checks of the table "Checks that change with G-BEHAVIOR.DEMAND". Mark them `@pytest.mark.req("<ID>")`, readable shape of conventions section 5; `test_doc_check.py` must pass.
+- `tests/acceptance` and the other protected paths are denied to the agent: stage the test files under `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the repository root, and try it on a copy first. The unit test `tests/unit/test_f6_decisions_slice4.py` can be changed directly.
+- TR-DEM-003: show that each new check fails on the source of `b63f62e` (export it with `git archive b63f62e src` into the job's temporary folder) or on a planted change. The code on this branch already has the prototype, so most checks pass here.
+- Checks that are expected to stay red after installing, because the code lacks the behavior: REQ-RQR-058, 059 (TC-DGN-023, 024), `not 5` (TC-DGN-022), the requirement name in the missing-`return True` message (TC-DGN-008).
+- Add the `Verified by:` lines of the requirements where `trace_check.py` asks for them; that changes requirement files, so show maldun first.
+- Then `plan.md`: `T-52` foundation slice, `T-53` reading, `T-54` writing (as named in `prototype/reuse-map.md`), then the plan gate.
 
 **Elsewhere (not part of SnakeOIL).** The fork `~/prog/Lisp/claude-code-ide.el` got a scrollback fix, committed with the older changes on `feat/scrollback-history-menu`. Proposed, not yet done, nothing pushed:
 `cd ~/prog/Lisp/claude-code-ide.el && git switch main && git merge --ff-only feat/scrollback-history-menu && git merge --no-edit feat/mcp-instructions fix/ws-send-test-catch`
