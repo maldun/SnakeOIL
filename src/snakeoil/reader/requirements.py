@@ -14,8 +14,10 @@ from snakeoil.model import (
     PartDef,
     RequirementDef,
     RequirementModel,
+    RequirementValue,
     StructureModel,
 )
+from snakeoil.reader.demand import Body, BodyReader, constant_value
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.imports import FileImports, ParsedFile
 from snakeoil.support.source import decorator_text, source_name, written_name
@@ -116,6 +118,8 @@ class _Reader:
         self.diagnostics = diagnostics
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
+        self.classes: set[str] = set()  # requirement classes and their versions
+        self.read: dict[str, RequirementDef] = {}  # read ones, by class name
 
     def report(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -179,37 +183,136 @@ class _Reader:
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
     ) -> RequirementDef | None:
+        base = self.base_of(node)
+        if base is not None:
+            return self.version(node, requirement_id, base)
         declared, subject = self.subject(node)
+        if not declared:
+            annotated = self.annotated_subject(node)
+            if annotated is not None:
+                declared, subject = True, annotated
         self.report_missing(node, requirement_id, declared)
         if requirement_id is None or not self.unique(node, requirement_id):
             return None
         if subject is None:
             return None
         try:
-            parameter, constraint, always = self.constraint(node, subject)
+            values = self.values(node, {})
+            parameter, body = self.constraint(node, subject, {v.name for v in values})
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
-        if constraint is None:
+        if body is None:
+            body = Body()
             self.report(
                 node,
                 node.name,
                 f"requirement '{node.name}' has no constraint",
                 "warning",
             )
-        prose = ast.get_docstring(node, clean=True)
-        if prose is not None and not prose.strip():
-            prose = None  # only blank lines: no prose (A-07)
+        for line in body.false_lines:
+            self.warn_false(node.name, line)
         return RequirementDef(
             requirement_id,
             node.name,
-            prose,
+            _prose(node),
             subject.name,
             parameter,
-            constraint,
-            always,
+            body.constraint,
+            body.always,
             node.lineno,
+            conditions=body.conditions,
+            values=values,
         )
+
+    def warn_false(self, name: str, line: int) -> None:
+        message = f"requirement '{name}' fails where the result is the written False"
+        self.pending.append(Problem(self.file, line, 1, name, "warning", message))
+
+    def base_of(self, node: ast.ClassDef) -> RequirementDef | str | None:
+        """The requirement this class is a version of (its name if it was not read)."""
+        for base in node.bases:
+            if isinstance(base, ast.Name) and base.id in self.classes:
+                return self.read.get(base.id, base.id)
+        return None
+
+    def version(
+        self, node: ast.ClassDef, requirement_id: str | None, base: RequirementDef | str
+    ) -> RequirementDef | None:
+        if requirement_id is None:
+            self.report(node, node.name, f"requirement '{node.name}' has no id")
+            return None
+        if not self.unique(node, requirement_id) or isinstance(base, str):
+            return None  # the problem of the base is reported there
+        for statement in node.body:
+            if _is_constraint(statement):
+                message = f"'{node.name}' is a version and cannot have a constraint of its own"
+                self.report(statement, node.name, message)
+                return None
+        try:
+            values = self.values(node, self.inherited(base))
+        except Stop as stop:
+            self.report(stop.node, stop.name, stop.message)
+            return None
+        return RequirementDef(
+            requirement_id,
+            node.name,
+            _prose(node),
+            base.subject,
+            base.parameter,
+            None,
+            False,
+            node.lineno,
+            values=values,
+            base=base.name,
+        )
+
+    def inherited(self, base: RequirementDef) -> dict[str, object]:
+        """The values of a requirement and its bases, the nearest one first."""
+        found: dict[str, object] = {}
+        current: RequirementDef | None = base
+        while current is not None:
+            for value in current.values:
+                found.setdefault(value.name, value.value.value)
+            current = self.read.get(current.base) if current.base else None
+        return found
+
+    def values(
+        self, node: ast.ClassDef, inherited: dict[str, object]
+    ) -> list[RequirementValue]:
+        found: list[RequirementValue] = []
+        for statement in node.body:
+            name = _assigned_name(statement)
+            if name is None or name in ("subject", "constraint"):
+                continue
+            if not isinstance(statement, ast.Assign | ast.AnnAssign) or (
+                statement.value is None
+            ):
+                raise Stop(statement, name, f"the value '{name}' has no value")
+            if isinstance(statement.value, ast.Lambda):
+                message = f"unsupported statement in the requirement '{node.name}': '{source_name(statement)}'"
+                raise Stop(statement, node.name, message)
+            constant = constant_value(statement.value, name)
+            if (
+                _wants_float(statement, inherited.get(name))
+                and type(constant.value) is int
+            ):
+                constant.value = float(constant.value)
+            found.append(RequirementValue(name, constant, statement.lineno))
+        return found
+
+    def annotated_subject(self, node: ast.ClassDef) -> PartDef | None:
+        """The part the constraint's parameter is annotated with, if any."""
+        for member in node.body:
+            if isinstance(member, ast.FunctionDef) and member.name == "constraint":
+                return self.part_of(member.args.args[-1:])
+        return None
+
+    def part_of(self, arguments: list[ast.arg]) -> PartDef | None:
+        for argument in arguments:
+            if isinstance(argument.annotation, ast.Name):
+                return self.parts.get(argument.annotation.id)
+        return None
 
     def report_missing(
         self, node: ast.ClassDef, requirement_id: str | None, declared: bool
@@ -229,7 +332,11 @@ class _Reader:
         if requirement_id:
             self.ids.setdefault(requirement_id, node.lineno)
 
-    def unique(self, node: ast.ClassDef, requirement_id: str) -> bool:
+    def unique(
+        self,
+        node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
+        requirement_id: str,
+    ) -> bool:
         """An id is not empty and not used by an earlier requirement (REQ-RQR-017)."""
         if requirement_id == "":
             self.report(node, node.name, f"requirement '{node.name}' has an empty id")
@@ -293,8 +400,8 @@ class _Reader:
         return member
 
     def constraint(
-        self, node: ast.ClassDef, subject: PartDef
-    ) -> tuple[str, Expr | None, bool]:
+        self, node: ast.ClassDef, subject: PartDef, values: set[str]
+    ) -> tuple[str, Body | None]:
         members = [s for s in node.body if _is_constraint(s)]
         if len(members) > 1:
             raise Stop(
@@ -303,10 +410,13 @@ class _Reader:
                 f"requirement '{node.name}' has more than one constraint",
             )
         if not members:
-            return f"{subject.name}_unconstrained", None, False
+            return f"{subject.name}_unconstrained", None
         member = members[0]
         if isinstance(member, ast.FunctionDef | ast.AsyncFunctionDef):
-            return self.function(self.plain_staticmethod(member, node.name), subject)
+            if _takes_self(member):
+                return self.function(member, subject, values, has_self=True)
+            plain = self.plain_staticmethod(member, node.name)
+            return self.function(plain, subject, values, has_self=False)
         if isinstance(member, ast.AnnAssign):
             raise Stop(
                 member,
@@ -319,14 +429,32 @@ class _Reader:
             raise unsupported(
                 member.value, "constraint: a function or a lambda is needed"
             )
-        return self.lambda_(member.value, subject)
+        parameter, tree, always = self.lambda_(member.value, subject)
+        return parameter, Body(constraint=tree, always=always)
 
     def function(
-        self, function: ast.FunctionDef, subject: PartDef
-    ) -> tuple[str, Expr, bool]:
+        self,
+        function: ast.FunctionDef | ast.AsyncFunctionDef,
+        subject: PartDef,
+        values: set[str],
+        *,
+        has_self: bool,
+    ) -> tuple[str, Body]:
+        if not isinstance(function, ast.FunctionDef):
+            raise unsupported(function, "constraint: not async")
         arguments = function.args
-        self.parameter_list(function, arguments)
-        argument = arguments.args[0]
+        own = arguments.args[0].arg if has_self else None
+        rest = ast.arguments(
+            posonlyargs=arguments.posonlyargs,
+            args=arguments.args[1:] if has_self else arguments.args,
+            vararg=arguments.vararg,
+            kwonlyargs=arguments.kwonlyargs,
+            kw_defaults=arguments.kw_defaults,
+            kwarg=arguments.kwarg,
+            defaults=arguments.defaults,
+        )
+        self.parameter_list(function, rest)
+        argument = rest.args[0]
         annotation = argument.annotation
         returns = function.returns
         if returns is not None and not (
@@ -335,9 +463,47 @@ class _Reader:
             raise unsupported(function, "constraint: the return annotation is not bool")
         if not (isinstance(annotation, ast.Name) and annotation.id == subject.name):
             message = f"parameter '{argument.arg}' needs the type annotation '{subject.name}' (the subject part)"
+            if isinstance(annotation, ast.Name):
+                message += f", not '{annotation.id}'"
             raise Stop(argument, argument.arg, message)
-        value = _single_return(function)
-        return self.expression(value, argument.arg, subject)
+        expressions = Expressions(argument.arg, subject, self.parts)
+        expressions.self_name, expressions.values = own, values
+        taken = {argument.arg, own or argument.arg}
+        return argument.arg, BodyReader(function, expressions, taken).read()
+
+    def requirement_function(
+        self, node: ast.FunctionDef | ast.AsyncFunctionDef, requirement_id: str | None
+    ) -> RequirementDef | None:
+        """A top-level function decorated with `requirement` (REQ-SYN-043)."""
+        if requirement_id is None:
+            self.report(node, node.name, f"requirement '{node.name}' has no id")
+            return None
+        if not self.unique(node, requirement_id):
+            return None
+        arguments = node.args
+        subject = self.part_of(arguments.args)
+        if len(arguments.args) != 1 or subject is None:
+            message = f"the requirement function '{node.name}' needs exactly one parameter annotated with a part"
+            self.report(node, node.name, message)
+            return None
+        try:
+            parameter, body = self.function(node, subject, set(), has_self=False)
+        except Stop as stop:
+            self.report(stop.node, stop.name, stop.message)
+            return None
+        for line in body.false_lines:
+            self.warn_false(node.name, line)
+        return RequirementDef(
+            requirement_id,
+            node.name,
+            _prose(node),
+            subject.name,
+            parameter,
+            body.constraint,
+            body.always,
+            node.lineno,
+            conditions=body.conditions,
+        )
 
     @staticmethod
     def parameter_list(node: ast.AST, arguments: ast.arguments) -> None:
@@ -398,11 +564,42 @@ def _is_read(statement: ast.stmt) -> bool:
     if isinstance(statement, ast.Expr):
         value = statement.value
         return isinstance(value, ast.Constant) and value.value is Ellipsis
-    if _assigned_name(statement) == "subject":
+    if _assigned_name(statement) is not None:
         return True
-    if isinstance(statement, ast.Assign | ast.AnnAssign):
-        return _assigned_name(statement) == "constraint"
     return isinstance(statement, ast.Pass)
+
+
+def _prose(node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) -> str | None:
+    prose = ast.get_docstring(node, clean=True)
+    return prose if prose and prose.strip() else None  # only blank lines: no prose
+
+
+def _takes_self(function: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
+    arguments = function.args.args
+    return (
+        not function.decorator_list
+        and len(arguments) > 1
+        and arguments[0].arg == "self"
+    )
+
+
+def _wants_float(statement: ast.stmt, inherited: object) -> bool:
+    annotated = isinstance(statement, ast.AnnAssign) and (
+        isinstance(statement.annotation, ast.Name)
+        and statement.annotation.id == "float"
+    )
+    return annotated or isinstance(inherited, float)
+
+
+def requirement_class_names(tree: ast.Module) -> set[str]:
+    """Top-level classes that are requirements, and the classes derived from them."""
+    names: set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
+            if _requirement_decorators(node) or derived:
+                names.add(node.name)
+    return names
 
 
 def _read_class(
@@ -434,6 +631,29 @@ def _decorator_problem(node: ast.ClassDef, at_top: bool) -> str | None:
     return None
 
 
+def _read_node(
+    reader: "_Reader",
+    node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
+    at_top: bool,
+) -> RequirementDef | None:
+    """A requirement class, a version or a requirement function."""
+    if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+        found = [d for d in node.decorator_list if _form(d) == "known"]
+        if not found:
+            return None
+        first = found[0]
+        written = _written_id(first) if isinstance(first, ast.Call) else None
+        return reader.requirement_function(node, written)
+    is_requirement, requirement_id = _decorator_id(node)
+    if not is_requirement:
+        if node.name in reader.classes:
+            message = f"'{node.name}' is a version of a requirement and needs its own requirement decorator"
+            reader.report(node, node.name, message)
+        return None
+    reader.reserve(node, requirement_id)
+    return _read_class(reader, node, at_top, requirement_id)
+
+
 def read_requirements(
     source: str,
     file: str,
@@ -451,17 +671,23 @@ def read_requirements(
     reader = _Reader(file, structure, diagnostics, parsed.imports)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
-    classes = sorted(
-        (node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)),
+    reader.classes = requirement_class_names(tree)
+    nodes = sorted(
+        (
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.ClassDef)
+            or (
+                isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
+                and id(node) in top
+            )
+        ),
         key=lambda node: node.lineno,
     )
-    for node in classes:
-        is_requirement, requirement_id = _decorator_id(node)
-        if not is_requirement:
-            continue
-        reader.reserve(node, requirement_id)
-        requirement = _read_class(reader, node, id(node) in top, requirement_id)
+    for node in nodes:
+        requirement = _read_node(reader, node, id(node) in top)
         if requirement is not None:
+            reader.read[requirement.name] = requirement
             model.requirements.append(requirement)
     reader.flush()
     return model

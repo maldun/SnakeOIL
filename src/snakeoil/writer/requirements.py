@@ -11,31 +11,70 @@ from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     RequirementDef,
     RequirementModel,
+    RequirementValue,
 )
-from snakeoil.support.names import quote
+from snakeoil.support.names import literal, quote
 from snakeoil.support.rendering import prose_lines, render
 from snakeoil.support.writer_constants import CONSTRAINT_DEPTH, INDENT
 from snakeoil.writer.library_constants import PLACES
 
+SCALAR_TYPES: dict[type, str] = {
+    bool: "Boolean",
+    int: "Integer",
+    float: "Real",
+    str: "String",
+}
 
-def requirement_block(requirement: RequirementDef) -> list[str]:
+
+def requirement_block(
+    requirement: RequirementDef, inherited: frozenset[str] = frozenset()
+) -> list[str]:
     """The lines of one requirement definition."""
     short = requirement.id.replace("\\", "\\\\").replace("'", "\\'")
-    lines = [f"{INDENT}requirement def <'{short}'> {quote(requirement.name)} {{"]
+    base = f" :> {quote(requirement.base)}" if requirement.base else ""
+    name = quote(requirement.name)
+    lines = [f"{INDENT}requirement def <'{short}'> {name}{base} {{"]
     if requirement.prose and requirement.prose.strip():
         lines.extend(prose_lines(requirement.prose, INDENT * 2))
-    subject = quote(requirement.parameter)
-    lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
+    if requirement.base is None:
+        subject = quote(requirement.parameter)
+        lines.append(f"{INDENT * 2}subject {subject} : {quote(requirement.subject)};")
+    lines.extend(value_line(v, v.name in inherited) for v in requirement.values)
+    demands = [(c.expr, c.always) for c in requirement.conditions]
     if requirement.constraint is not None:
-        if requirement.always:
+        demands = [(requirement.constraint, requirement.always)]
+    for expression, always in demands:
+        if always:
             lines.append(f"{INDENT * 2}// always")
         lines.append(f"{INDENT * 2}require constraint {{")
         lines.append(
-            f"{INDENT * CONSTRAINT_DEPTH}{render(requirement.constraint, requirement.parameter)}"
+            f"{INDENT * CONSTRAINT_DEPTH}{render(expression, requirement.parameter)}"
         )
         lines.append(f"{INDENT * 2}}}")
     lines.append(f"{INDENT}}}")
     return lines
+
+
+def value_line(value: RequirementValue, redefined: bool) -> str:
+    """A value: a redefinition if a base has it, else a typed attribute."""
+    text = literal(value.value.value)
+    name = quote(value.name)
+    if redefined:
+        return f"{INDENT * 2}attribute :>> {name} default = {text};"
+    kind = SCALAR_TYPES[type(value.value.value)]
+    return f"{INDENT * 2}attribute {name} : {kind} default = {text};"
+
+
+def inherited_values(
+    requirement: RequirementDef, by_name: dict[str, RequirementDef]
+) -> frozenset[str]:
+    """The names of the values of all bases."""
+    found: set[str] = set()
+    base = requirement.base
+    while base is not None:
+        found |= {v.name for v in by_name[base].values}
+        base = by_name[base].base
+    return frozenset(found)
 
 
 def requirement_blocks(
@@ -43,6 +82,7 @@ def requirement_blocks(
 ) -> list[list[str]]:
     """All requirement definitions; every prose gets one warning (REQ-RQW-013)."""
     blocks = []
+    by_name = {r.name: r for r in model.requirements}
     for requirement in model.requirements:
         if requirement.prose and requirement.prose.strip():
             message = f"the prose of requirement '{requirement.id}' is not verified"
@@ -50,7 +90,8 @@ def requirement_blocks(
                 Problem(file, requirement.line, 1, requirement.id, "warning", message)
             )
         report_captured(requirement, diagnostics, file)
-        blocks.append(requirement_block(requirement))
+        inherited = inherited_values(requirement, by_name)
+        blocks.append(requirement_block(requirement, inherited))
     return blocks
 
 
@@ -58,10 +99,12 @@ def report_captured(
     requirement: RequirementDef, diagnostics: Diagnostics, file: str
 ) -> None:
     """The subject and its type may not be named like a feature a requirement inherits."""
-    found = [
-        ("subject_name", requirement.parameter, requirement.parameter),
-        ("subject_type", requirement.subject, requirement.subject),
-    ]
+    found = [("subject_name", v.name, v.name) for v in requirement.values]
+    if requirement.base is None:
+        found += [
+            ("subject_name", requirement.parameter, requirement.parameter),
+            ("subject_type", requirement.subject, requirement.subject),
+        ]
     for place, name, written in found:
         if name in PLACES[place]:
             message = (

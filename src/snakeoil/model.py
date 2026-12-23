@@ -456,7 +456,41 @@ class Implies:
     consequent: "Expr"
 
 
-Expr = Const | Path | Compare | BoolOp | Not | BinOp | Neg | Implies
+@dataclass
+class Cond:
+    """`then if condition else otherwise`."""
+
+    condition: "Expr"
+    then: "Expr"
+    otherwise: "Expr"
+
+
+@dataclass
+class ValueRef:
+    """`self.<name>`: a value of the requirement."""
+
+    name: str
+
+
+Expr = Const | Path | Compare | BoolOp | Not | BinOp | Neg | Implies | Cond | ValueRef
+
+
+@dataclass
+class Condition:
+    """One demand of a constraint (one `assert`)."""
+
+    expr: Expr
+    always: bool
+    line: int
+
+
+@dataclass
+class RequirementValue:
+    """A value of a requirement."""
+
+    name: str
+    value: Const
+    line: int
 
 
 @dataclass
@@ -471,6 +505,9 @@ class RequirementDef:
     constraint: Expr | None
     always: bool
     line: int
+    conditions: list[Condition] = field(default_factory=list)
+    values: list[RequirementValue] = field(default_factory=list)
+    base: str | None = None
 
 
 @dataclass

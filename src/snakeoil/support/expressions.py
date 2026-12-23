@@ -9,6 +9,7 @@ from snakeoil.model import (
     BinOp,
     BoolOp,
     Compare,
+    Cond,
     Const,
     Expr,
     Implies,
@@ -19,6 +20,7 @@ from snakeoil.model import (
     PartUsage,
     Path,
     Perform,
+    ValueRef,
 )
 from snakeoil.support.constants import ARITHMETIC_OPS, COMPARE_OPS, PILOT_INTEGERS
 from snakeoil.support.numbers import outside_pilot_range
@@ -54,6 +56,9 @@ class Expressions:
         self, parameter: str, subject: PartDef, parts: dict[str, PartDef]
     ) -> None:
         self.parameter, self.subject, self.parts = parameter, subject, parts
+        self.self_name: str | None = None  # `self` of a constraint method
+        self.values: set[str] = set()
+        self.names: dict[str, Expr] = {}  # local names of a constraint function
 
     def tree(self, node: ast.expr) -> Expr:
         match node:
@@ -68,11 +73,27 @@ class Expressions:
                 return self.binary(node)
             case ast.Constant():
                 return self.constant(node)
+            case ast.Attribute() if (
+                isinstance(node.value, ast.Name) and node.value.id == self.self_name
+            ):
+                return self.value_of(node)
             case ast.Attribute():
                 return self.path(node)
+            case ast.Name() if node.id in self.names:
+                return self.names[node.id]
+            case ast.IfExp():
+                return Cond(
+                    self.tree(node.test), self.tree(node.body), self.tree(node.orelse)
+                )
             case ast.Call():
                 return self.call(node)
         raise unsupported(node, f"construct {type(node).__name__} in a constraint")
+
+    def value_of(self, node: ast.Attribute) -> ValueRef:
+        if node.attr not in self.values:
+            message = f"unknown value 'self.{node.attr}' of the requirement"
+            raise Stop(node, node.attr, message)
+        return ValueRef(node.attr)
 
     def binary(self, node: ast.BinOp) -> Expr:
         symbol = ARITHMETIC_OPS.get(type(node.op))

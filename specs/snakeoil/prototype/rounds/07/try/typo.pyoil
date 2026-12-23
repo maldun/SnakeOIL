@@ -1,0 +1,10 @@
+from snakeoil import Part, attribute, requirement
+
+
+class Clock(Part):
+    limit: attribute[float]
+
+
+@requirement(id="R1")
+def limit_is_positive(c: Clock) -> bool:
+    return c.limt > 0.0

@@ -1,0 +1,20 @@
+from snakeoil import Part, Requirement, attribute, requirement
+
+
+class Clock(Part):
+    limit: attribute[float]
+
+
+@requirement(id="R1")
+def limit_is_positive(c: Clock) -> bool:
+    """The limit is above zero."""
+    return c.limit > 0.0
+
+
+@requirement(id="R2")
+class LimitIsPositive(Requirement):
+    """The limit is above zero."""
+
+    def constraint(self, c: Clock) -> bool:
+        assert c.limit > 0.0
+        return True

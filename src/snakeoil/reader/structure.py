@@ -188,6 +188,7 @@ class _Reader:
         self.derivations = DerivationReader(
             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
         )
+        self.requirement_classes = _requirement_classes(classes)
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {
@@ -365,6 +366,8 @@ class _Reader:
 
         A helper may hold a requirement class, which its reader reports (TC-RQR-022).
         """
+        if any(_is_requirement_decorator(d) for d in function.decorator_list):
+            return  # the requirement reader's
         taken = [n for n in _parameter_types(function) if n in self.run_subjects]
         if taken:
             message = (
@@ -372,6 +375,12 @@ class _Reader:
                 "example runs are not supported yet"
             )
             self.problem(function, function.name, message)
+            return
+        if "unsafe" in [written_name(d) for d in function.decorator_list]:
+            message = f"unsafe code remains: '{function.name}' is not checked"
+        else:
+            message = f"'{function.name}' has no mark and is left out"
+        self.problem(function, function.name, message, "warning")
 
     def check_import(self, statement: ast.Import | ast.ImportFrom) -> None:
         """Imports of other modules are not part of the model (REQ-SRD-093)."""
@@ -422,6 +431,8 @@ class _Reader:
         self, node: ast.ClassDef, names: list[str], part_names: set[str]
     ) -> str:
         """A class whose bases are all plain names: part, or other, or a problem."""
+        if set(names) & self.requirement_classes:
+            return "plain"  # a version: the requirement reader's
         if node.name in part_names:
             return "part"
         if "Part" in names or any(n in part_names for n in names):
@@ -1180,6 +1191,16 @@ def _names_in(annotation: ast.expr) -> list[str]:
             names.append(part.id)
         elif isinstance(part, ast.Constant) and isinstance(part.value, str):
             names.extend(re.findall(r"\w+", part.value))
+    return names
+
+
+def _requirement_classes(classes: list[ast.ClassDef]) -> set[str]:
+    """Classes that are requirements, and the classes derived from them."""
+    names: set[str] = set()
+    for node in classes:
+        derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
+        if derived or any(_is_requirement_decorator(d) for d in node.decorator_list):
+            names.add(node.name)
     return names
 
 
