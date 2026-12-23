@@ -1,5 +1,16 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-23, test session of G-BEHAVIOR.DEMAND; the section below still holds)
+
+**Red tests written and staged, not installed, not committed.** `staging/demand-tests/` (14 files, 7 of them new); `tests/unit/test_f6_decisions_slice4.py` changed directly. Install from the repository root: `bash specs/snakeoil/staging/demand-tests/install.sh`.
+
+- Tried on a copy: 1428 fast tests pass, 8 fail; the 3 pilot checks pass. Red: TC-DGN-008 (2 cases, requirement name missing), TC-DGN-022 `not 5`, TC-DGN-023 (2), TC-DGN-024 (2), TC-RQR-004 (a `for` loop before `return t.target > 0` is reported as a missing `return True`, not as the loop: REQ-DGN-009, not known before).
+- TR-DEM-003: on the source of `b63f62e` the new checks fail (the contract and writer files fail at import). TC-LIB-039 passes there and was shown to fail with a planted `__getattr__` on `Part`.
+- `trace_check`: 41 to 6 errors, the 6 older ones (markers of `test_overlay_round0x.py`). No `Verified by:` line needed.
+- Settled (maldun, 2026-12-23): the scenario of TC-RQR-032 now says the error for `x = len("a")` names the value (REQ-RQR-056).
+- Added to the scenarios and approved (maldun, 2026-12-23): `else` branch (TC-SYN-047), `always` on a condition and parentheses of a conditional operand (TC-RQT-006, 007), marks return the object itself (TC-LIB-038), annotated constraint is the only problem (TC-RQR-032).
+- Next: `plan.md` (T-52 to T-54), then the plan gate.
+
 ## Start here (2026-12-23, fourth session: Plan for G-BEHAVIOR.DEMAND)
 
 **Where to work.** Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (from `b63f62e`). Start the session inside it:

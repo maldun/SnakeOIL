@@ -55,12 +55,11 @@ def one_error(body: str, snippet: str, *words: str) -> None:
             "constraint2",
             "constraint2",
         ),
-        ("    priority = 3\n", "priority = 3", "priority"),
         ("    constrant = lambda lamp: lamp.level < 9\n", "constrant", "constrant"),
         ("\n    class Extra(Part):\n        pass\n", "class Extra", "Extra"),
         ("    import os\n", "import os", "os"),
     ],
-    ids=["method", "second lambda", "assignment", "misspelled", "class", "import"],
+    ids=["method", "second lambda", "misspelled", "class", "import"],
 )
 def test_tc_rqr_032_another_member_is_an_error(
     member: str, snippet: str, word: str
@@ -71,6 +70,17 @@ def test_tc_rqr_032_another_member_is_an_error(
     """
     # Given a requirement class with another member / When read / Then one error
     one_error(RANGE + member, snippet, "InRange", word)
+
+
+@pytest.mark.req("REQ-RQR-030")
+@pytest.mark.req("REQ-RQR-056")
+def test_tc_rqr_032_an_assignment_that_is_no_constant_is_an_error() -> None:
+    """TC-RQR-032: an assignment is a value (A-67); one without a result is reported.
+
+    Example: `x = len("a")` is one error at that line, naming x (A-71).
+    """
+    # Given an assignment that is no constant / When read / Then one error
+    one_error(RANGE + '    x = len("a")\n', 'x = len("a")', "x")
 
 
 @pytest.mark.req("REQ-RQR-030")

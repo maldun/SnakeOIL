@@ -402,7 +402,7 @@
 | TC-SRD-132 | REQ-SRD-101 | unit | 1 | a context with a satisfy, a nested part and a reference in this order | three members in source order; no problem | exact (stage 1) |
 | TC-SRD-133 | REQ-SRD-126 | unit | 1 | a nested part and a satisfy of one name, and a typed member beside a reference of its name | one error each, naming the name | exact (stage 1) |
 | TC-SRD-134 | REQ-SRD-127 | unit | 1 | six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter | one error naming the function at its line for each of the six; only the no-mark warning for the helpers | exact (stage 1) |
-| TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
+| TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
 | TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
 | TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
@@ -3415,7 +3415,8 @@ package Snake {
 - Verifies: REQ-RQR-030
 - Given: requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class
 - When: the structure and the requirements are read
-- Then: one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class
+- Then: one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class
+- And: the annotated `constraint` gives only one error (the warning that the requirement has no constraint may stand beside it)
 
 ### TC-RQR-033 – An extra decorator on a requirement class is an error
 - Verifies: REQ-RQR-031
@@ -3786,6 +3787,7 @@ package Snake {
 - Given: a constraint with `assert c.limit > 0.0` and then `return True`
 - When: it is translated
 - Then: one `require constraint` holding `c.limit > 0.0`
+- And: with `assert` under `if c.ringing` and another under `else`, the first holds where `c.ringing` and the second where `not c.ringing`
 
 ### TC-SYN-048 – Conditional expression
 - Verifies: REQ-SYN-048
@@ -3833,12 +3835,14 @@ package Snake {
 - Given: a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True`
 - When: it is translated
 - Then: two `require constraint` blocks, in source order, one condition each
+- And: a condition marked `always` has `// always` directly above its own block
 
 ### TC-RQT-007 – Conditional expression in SysML
 - Verifies: REQ-RQT-007
 - Given: `assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing`
 - When: it is translated
 - Then: the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing`
+- And: a conditional that is an operand of another operator, as under `not`, is in parentheses
 
 ### TC-RQT-008 – Values and versions in SysML
 - Verifies: REQ-RQT-008
@@ -3974,6 +3978,7 @@ package Snake {
 - Given: a model file using the forms of SYN-043 to SYN-046
 - When: strict mypy and ruff check it
 - Then: neither reports a finding
+- And: `requirement` and `unsafe` return the function they mark
 
 ### TC-LIB-039 – Misspelt name found by the type check
 - Verifies: REQ-LIB-039

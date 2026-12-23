@@ -90,8 +90,8 @@ def test_tc_rqr_028_problems_come_in_line_order() -> None:
         f"@requirement()\nclass B:\n    subject = T\n    {LAMBDA}\n"  # 34-37
     )
 
-    # When they are read
-    _, diagnostics = read(body)
+    # When they are read; `f` at line 27 is an unmarked function
+    _, diagnostics = read(body, left_out=(("f", 27),))
 
     # Then the three errors come in the order of lines 22, 29 and 35
     assert [(p.name, p.line) for p in diagnostics.problems] == [

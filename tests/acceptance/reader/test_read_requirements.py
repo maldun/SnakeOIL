@@ -40,12 +40,21 @@ HEADER = (
 )
 
 
-def read(body: str) -> tuple[RequirementModel, Diagnostics]:
-    """Read HEADER + body: first the structure, then the requirements."""
+def read(
+    body: str, *, left_out: tuple[tuple[str, int], ...] = ()
+) -> tuple[RequirementModel, Diagnostics]:
+    """Read HEADER + body: first the structure, then the requirements.
+
+    `left_out` names the unmarked functions of the body (name, line); the structure
+    reader warns about each (A-67, A-72). The returned problems are those of the
+    requirement reader.
+    """
     source = HEADER + body
+    of_structure = Diagnostics()
+    structure = read_source(source, "m.pyoil", of_structure)
+    found = [(p.kind, p.name, p.line) for p in of_structure.problems]
+    assert found == [("warning", name, line) for name, line in left_out]
     diagnostics = Diagnostics()
-    structure = read_source(source, "m.pyoil", diagnostics)
-    assert diagnostics.problems == []
     return read_requirements(source, "m.pyoil", structure, diagnostics), diagnostics
 
 
@@ -122,17 +131,16 @@ def test_tc_rqr_003_class_docstring_is_the_prose() -> None:
 def test_tc_rqr_004_constraint_function_with_optional_docstring() -> None:
     """TC-RQR-004: a static method with one parameter and one return is the constraint.
 
-    Example: a docstring in the function is allowed and ignored; a second statement is not.
+    Example: a docstring in the function is allowed and ignored; a loop is not.
     """
     # Given a function constraint with a docstring and one return
     body = (
         '@requirement(id="R1")\nclass C:\n    subject = T\n\n    @staticmethod\n'
         '    def constraint(t: T) -> bool:\n        """ignored"""\n        return t.target > 0\n'
     )
-    # And one with a local variable before the return
-    bad = body.replace('        """ignored"""\n', "        x = t.target\n").replace(
-        "t.target > 0", "x > 0"
-    )
+    # And one with a loop before the return (a local name is read since A-67)
+    loop = "        for _ in ():\n            pass\n"
+    bad = body.replace('        """ignored"""\n', loop)
 
     # When both are read
     model, diagnostics = read(body)
@@ -368,17 +376,16 @@ def test_tc_rqr_014_unknown_member_is_named() -> None:
     [
         "abs(t.target) > 0",
         "t.heater.power",
-        "(1 if t.on else 2) > 0",
         "len(t.label) > 0",
         "any(x for x in t.label)",
         "t.on is True",
     ],
-    ids=["call", "port in a path", "conditional", "other call", "comprehension", "is"],
+    ids=["call", "port in a path", "other call", "comprehension", "is"],
 )
 def test_tc_rqr_015_unsupported_expressions_are_reported(expression: str) -> None:
     """TC-RQR-015: a construct outside the subset is an unsupported error at its line.
 
-    Example: a call other than implies and always, a port value, a conditional.
+    Example: a call other than implies and always, a port value, a comprehension.
     """
     # Given a constraint with an unsupported construct at line 24
     # When it is read

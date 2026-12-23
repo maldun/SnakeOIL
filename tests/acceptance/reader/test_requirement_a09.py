@@ -57,8 +57,8 @@ def test_tc_rqr_030_every_decorated_class_reserves_its_id() -> None:
         '@requirement(id="R4")\nclass D:\n    subject = T\n'  # 50-51
     )
 
-    # When they are read
-    _, diagnostics = read(body)
+    # When they are read; `f` at line 34 is an unmarked function
+    _, diagnostics = read(body, left_out=(("f", 34),))
 
     # Then each repeated id is an error that names the first line
     repeats = [

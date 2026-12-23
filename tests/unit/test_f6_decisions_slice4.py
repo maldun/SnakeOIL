@@ -58,12 +58,13 @@ def test_f6_a_connect_outside_a_part_class_is_an_error() -> None:
 
 
 @pytest.mark.req("REQ-SRD-027")
+@pytest.mark.req("REQ-SRD-129")
 def test_f6_other_top_level_statements_give_a_warning() -> None:
-    """F-6 (6): an assignment or a call at the top level is ignored with a warning; a function is not.
+    """F-6 (6): an assignment, a call or an unmarked function is left out with a warning.
 
-    Example: `y = 5` at line 4 and `print("hi")` at line 5; the function at line 6 is allowed.
+    Example: `y = 5` at line 4, `print("hi")` at line 5 and `helper` at line 6.
     """
-    # Given a model with two statements that are no part of it, and allowed ones
+    # Given a model with statements and a function that are no part of it
     source = (
         '"""Docstring."""\n'  # 1
         "import typing\n"  # 2 (allowed; a foreign import warns, REQ-SRD-093)
@@ -77,12 +78,14 @@ def test_f6_other_top_level_statements_give_a_warning() -> None:
     diagnostics = Diagnostics()
     read_source(source, "m.pyoil", diagnostics)
 
-    # Then each statement gets a warning at its line and the function none
+    # Then each gets a warning at its line
     assert [(p.kind, p.line) for p in diagnostics.problems] == [
         ("warning", 4),
         ("warning", 5),
+        ("warning", 6),
     ]
-    assert all("ignored" in p.message for p in diagnostics.problems)
+    assert all("ignored" in p.message for p in diagnostics.problems[:2])
+    assert "left out" in diagnostics.problems[2].message
 
 
 @pytest.mark.req("REQ-SRD-020")

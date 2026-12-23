@@ -737,3 +737,8 @@
 | TR-DEM-003 | test requirement | c2f146356fb7 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
 | TR-DEM-004 | test requirement | f8a3a250b149 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
 | TR-DEM-005 | test requirement | 15ef183a8613 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TC-SYN-047 | check | 867ada3b0d16 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
+| TC-RQT-006 | check | 2df4f195e333 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
+| TC-RQT-007 | check | c2ec18f02f74 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
+| TC-LIB-038 | check | 737296223b34 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-032 | check | 02d21762550a | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
