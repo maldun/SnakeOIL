@@ -1,0 +1,12 @@
+{
+ "task": "arrives",
+ "seed": 4,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 15,
+   "info": "2388 tokens, ['claude-sonnet-5-6']"
+  }
+ ]
+}

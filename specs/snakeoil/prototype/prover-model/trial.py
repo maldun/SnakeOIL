@@ -1,6 +1,6 @@
-"""Throwaway: asks a local model (Ollama) for proofs and lets the check of `../iteration/` judge them.
-   trial.py MODEL SAMPLES [TASK...]   answers and verdicts go to results/<model>/"""
-import json, pathlib, re, subprocess, sys, tempfile, time, urllib.request
+"""Throwaway: asks a writer (any command, see writers/) for proofs and lets the check of `../iteration/` judge them.
+   trial.py NAME "COMMAND" ATTEMPTS ROUNDS PARALLEL [TASK...]   answers and verdicts go to results/<NAME>/"""
+import json, os, pathlib, re, subprocess, sys, tempfile, time
 H = pathlib.Path(__file__).resolve().parent; I = H.parent / "iteration"; sys.path.insert(0, str(I)); sys.dont_write_bytecode = True
 import check as C
 ML = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=H, capture_output=True, text=True).stdout.strip()).parent / "third_party/mathlib"
@@ -35,12 +35,20 @@ def statement(t):
     given = [f"theorem {c} : {claim[c]} := by sorry" for c in ORDER[:ORDER.index(t)]]
     return (HEAD % "import Aesop\n" + ITER + defs + "open Iteration\n\n-- already proved, may be used:\n" + "\n".join([*STEPDEF.values(), *given])
             + f"\n\n-- to prove:\ntheorem {t} : {claim[t]} := by\n  sorry\n\nend NewtonRoot")
-def ask(model, t, seed, history=()):
+STYLE = os.environ.get("TASK_STYLE", "")
+def task_text(t, last=None):
+    """The same words for every model; the form is the one Goedel-Prover-V2 was trained with."""
     p = ("Complete the following Lean 4 code:\n\n```lean4\n" + statement(t) + "\n```\n\nBefore producing the Lean 4 code to formally prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\n"
          "The plan should highlight key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.")
-    body = {"model": model, "stream": False, "messages": [{"role": "user", "content": p}, *history], "options": {"seed": seed, "temperature": 0.7, "top_p": 0.95, "num_ctx": 16384, "num_predict": 10000}}
-    r = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    a = json.load(urllib.request.urlopen(r, timeout=1500)); return (a["message"].get("thinking") or "") + a["message"]["content"], a
+    if STYLE == "oprover":  # the template of its paper, appendix B; nothing is retrieved here
+        return ("**Current Task:**\nComplete the following Lean 4 code:\n```lean4\n" + statement(t) + "\n```\n\nBefore producing the Lean 4 proof, first provide a concise proof plan\nsummarizing the intended strategy, key lemmas, and proof structure.\n"
+                "If a previous attempt and Lean feedback are provided, revise the proof\naccordingly.\n\nReference theorems and proofs:\n\n\nPrevious Failed Attempt:\n" + ((last[0] or "")[:9000] if last else "") + "\n\nLean Feedback:\n" + (last[1][:1500] if last else "") + "\n")
+    if last: p += f"\n\nAn earlier attempt was refused.\n\n```lean4\n{(last[0] or '')[:9000]}\n```\n\nReason:\n{last[1][:1500]}\n\nCorrect it. Give the complete Lean 4 code again."
+    return p
+def ask(writer, t, seed, last=None):
+    """A writer is any command: task on stdin, answer on stdout."""
+    r = subprocess.run([*writer.split(), str(seed)], input=task_text(t, last), capture_output=True, text=True, timeout=1600, cwd=H)
+    return (r.stdout if r.returncode == 0 else ""), r.stderr.strip()[-200:]
 KEY = r"(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(theorem|lemma|def|abbrev|structure|instance|namespace|end|open|import|set_option|variable|section|example|axiom|#\w+)\b\s*([\w.'’₀-₉]*)"
 def own_parts(answer, known):
     """Only what the model added: definitions and theorems we gave it are never taken from the answer."""
@@ -55,16 +63,17 @@ class Lean(C.Lean):
     """The same adapter with Mathlib, which is mounted read-only."""
     def path(s, *more): return ":".join([*map(str, more), *map(str, LIBS)])
     def compile(s, m, p):
-        run = C.sh
-        def sh(cmd, cwd, env=None, t=60):
-            i = cmd.index("--unshare-all"); return run([*cmd[:i], "--ro-bind", str(ML), str(ML), *cmd[i:]], cwd, env, 170)
-        C.sh = sh
-        try: return C.box(["lean", "-o", "Proof.olean", "Proof.lean"], m, p, {"LEAN_PATH": s.path("/m")})
-        finally: C.sh = run
+        return C.box(["lean", "-o", "Proof.olean", "Proof.lean"], m, p, {"LEAN_PATH": s.path("/m")}, [ML], 170)
     def replay(s, m, p): return C.sh(["leanchecker", "Proof"], p, {"LEAN_PATH": s.path(m, p)}, 170)
     def judge(s, m, p, name, claims):
         _, o = C.sh(["lean", "--run", str(I / "lean/Judge.lean"), name, *claims], p, {"LEAN_PATH": s.path(m, p)}, 170)
         got = dict(l.split(": ", 1) for l in o.splitlines() if ": " in l); return {c: got.get(c, "no answer: " + o[-200:]) for c in claims}
+def errors(o, proof):
+    """Only errors, each with the line it is about: the writer does not know our line numbers, and our warnings are not its business."""
+    lines, out = proof.splitlines(), []
+    for b in re.split(r"^(?=Proof\.lean:\d+:\d+: )", o, flags=re.M):
+        if m := re.match(r"Proof\.lean:(\d+):\d+: error(?:\([\w.]+\))?: (.*)", b, re.S): out.append(f"{m[2].strip()[:600]}\n  at the line: {lines[int(m[1]) - 1].strip()}" if int(m[1]) <= len(lines) else m[2].strip()[:600])
+    return "\n".join(out)[:1800] or o[-600:]
 def verdict(t, own, keep=None):
     """Puts the model's part behind our own definitions and proofs, then all five checks."""
     if own is None: return "no Lean code in the answer"
@@ -87,18 +96,30 @@ def verdict(t, own, keep=None):
         if keep: keep.write_text(proof)
         if o := v.build(m): return "OUR model does not compile: " + o[:300]
         r, o = v.compile(m, p)
-        if r: return "does not compile: " + "\n".join(x for x in o.splitlines() if "warning" not in x)[:1500]
+        if r: return "does not compile: " + errors(o, proof)
         if v.replay(m, p)[0]: return "second check failed"
         return v.judge(m, p, "NewtonRoot", [t])[t]
+def one(writer, t, seed, out, rounds):
+    """One attempt with corrections: after a refusal the writer gets its proof and the reason once more."""
+    f = out / f"{t}.{seed}.json"
+    if f.exists(): return json.loads(f.read_text())
+    known = ({"seq", "forLoop", "returned", "finds", "above", "shrinks", *ORDER} - {t}) | {"assumptions", "next_guess", "good_enough", "result", "NewtonRoot"}
+    last, log = None, []
+    for r in range(1, rounds + 1):
+        saved, note = out / f"{t}.{seed}.{r}.answer.md", out / f"{t}.{seed}.{r}.info"
+        if saved.exists() and note.exists(): a = saved.read_text(); sec, info = json.loads(note.read_text())  # an answer once given is never asked for again
+        else:
+            t0 = time.time(); a, info = ask(writer, t, seed, last); sec = round(time.time() - t0)
+        if not a: return print(f"{t:18}{seed}.{r} WRITER FAILED, not counted: {info}", flush=True)
+        saved.write_text(a); note.write_text(json.dumps([sec, info])); own = own_parts(a, known)
+        try: v = verdict(t, own, out / f"{t}.{seed}.{r}.lean")
+        except subprocess.TimeoutExpired: v = "does not compile: took longer than 170 s"
+        log.append({"round": r, "verdict": v, "seconds": sec, "info": info}); last = (own, v)
+        print(f"{t:18}{seed}.{r} {v.splitlines()[0][:100]:102}{sec:5}s {info}", flush=True)
+        if v == "PROVED": break
+    f.write_text(json.dumps({"task": t, "seed": seed, "log": log}, indent=1)); return log
 if __name__ == "__main__":
-    model, n, tasks = sys.argv[1], int(sys.argv[2]), sys.argv[3:] or [*STEP, *ORDER]
-    out = H / "results" / re.sub(r"\W+", "_", model); out.mkdir(parents=True, exist_ok=True)
-    for seed in range(1, n + 1):
-        for t in tasks:
-            f = out / f"{t}.{seed}"
-            if f.with_suffix(f.suffix + ".json").exists(): continue
-            t0 = time.time(); a, raw = ask(model, t, seed); t1 = time.time()
-            known = {"seq", "forLoop", "returned", "finds", "above", "shrinks", *ORDER} - {t} | {"assumptions", "next_guess", "good_enough", "result", "NewtonRoot"}
-            f.with_suffix(f.suffix + ".answer.md").write_text(a); v = verdict(t, own_parts(a, known), f.with_suffix(f.suffix + ".lean"))
-            f.with_suffix(f.suffix + ".json").write_text(json.dumps({"task": t, "seed": seed, "verdict": v, "seconds": round(t1 - t0), "tokens": raw.get("eval_count"), "ended": raw.get("done_reason")}))
-            print(f"{t:17}{seed} {v.splitlines()[0][:110]:112}{t1-t0:5.0f}s {raw.get('eval_count')} tokens, {raw.get('done_reason')}", flush=True)
+    from concurrent.futures import ThreadPoolExecutor
+    name, writer, n, rounds, par = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]); tasks = sys.argv[6:] or [*STEP, *ORDER]
+    out = H / "results" / name; out.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(par) as x: list(x.map(lambda j: one(writer, j[1], j[0], out, rounds), [(k, t) for k in range(1, n + 1) for t in tasks]))

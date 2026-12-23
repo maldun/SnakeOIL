@@ -149,8 +149,8 @@ The proofs were written by the agent, the Rocq one after the Lean one, so the ef
 
 - A trial is possible here: Ollama runs in a container, the graphics card has 16 GB. In the Ollama library, as uploads of users
   and not of the makers: `alessandrorumampuk/Goedel-Prover-V2:8b` (8.7 GB), `codecraftersllc/goedel-code-prover` (5.0 or 8.7 GB,
-  by its name meant for code), `BoltonBailey/Kimina-Prover-Distill-8B` (16 GB, too large for the card). The first is being downloaded, with
-  Mathlib v4.36.0, for a trial (`prototype/prover-model/`, written, not run yet).
+  by its name meant for code), `BoltonBailey/Kimina-Prover-Distill-8B` (16 GB, too large for the card). Tested since then, with
+  Mathlib v4.36.0: section 10.
 
 **Proposal of the agent, changed: Lean first, with Mathlib**; Rocq second behind the same interface. Decision of maldun: open.
 
@@ -244,3 +244,30 @@ guesses = iter(root.guesses)
 next(guesses)        # 2.0
 next(guesses)        # 1.5
 ```
+
+## 9. Who writes the proof (maldun, 2026-12-23)
+Decided: **SnakeOIL is independent of tools and offers only interfaces.** So nothing in it needs Claude Code, Ollama or one prover.
+
+| Interface | In | Out | Tried with |
+|---|---|---|---|
+| Prover (`iteration/check.py`) | model, proof file | for each claim: proved, or the reason | Lean, Rocq |
+| Writer of proofs (`prover-model/trial.py`) | the task as text | an answer as text, from any command | Ollama, Claude Code |
+
+The writer is never trusted: only its proof is taken from the answer, and the prover interface decides.
+
+Wanted by maldun: a `SKILL.md` that helps a model find its way from the `.pyoil` file. Draft: `prototype/prover-model/SKILL.md`.
+It names no tool of a vendor. Where it is delivered with SnakeOIL is open.
+
+## 10. Which model can write the proofs (trial of 2026-12-23, still running)
+Six tasks (two about one step, the four claims), up to three rounds with the reason of the refusal. The control passed.
+
+| Writer | Attempts | First answer proved | In the end |
+|---|---|---|---|
+| Claude Sonnet 5.6 | 24 | 24 | 24 |
+| Claude Haiku 5.5 | 24 | 21 | 24 |
+| Goedel-Prover-V2-8B, open | 3 | 0 | 0 |
+
+- The open models learnt an older Lean. With the removed lemma names given back, Goedel still failed: `field_simp` works differently today.
+- Wish of maldun: the public version comes with an open demo that people can try locally. Checking finished proofs needs no
+  model, and for this example no Mathlib. Finding proofs with an open model would be the second part.
+- Recommendations for users, draft: `prototype/prover-model/RECOMMENDATIONS.md`.

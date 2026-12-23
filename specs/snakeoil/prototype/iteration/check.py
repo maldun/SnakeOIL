@@ -4,13 +4,14 @@ H = pathlib.Path(__file__).resolve().parent
 def sh(cmd, cwd, env=None, t=60):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=t, env={"PATH": "/usr/bin", "HOME": "/nonexistent", **(env or {})})
     return r.returncode, r.stdout + r.stderr
-def box(cmd, trusted, out, env):
+def box(cmd, trusted, out, env, readable=(), t=60):
     """The proof file is foreign code: no network, no home folder, the claims read-only."""
     b = ["bwrap", "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/lib", "/lib",
          "--ro-bind", "/etc/alternatives", "/etc/alternatives", "--ro-bind-try", "/etc/findlib.conf", "/etc/findlib.conf", "--ro-bind-try", "/etc/findlib.conf.d", "/etc/findlib.conf.d", "--ro-bind-try", "/etc/findlib.conf", "/etc/findlib.conf", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind", str(trusted), "/m", "--bind", str(out), "/p",
          "--unshare-all", "--die-with-parent", "--clearenv", "--setenv", "PATH", "/usr/bin"]
     for k, v in env.items(): b += ["--setenv", k, v]
-    return sh([*b, "--chdir", "/p", *cmd], out)
+    for x in readable: b += ["--ro-bind", str(x), str(x)]
+    return sh([*b, "--chdir", "/p", *cmd], out, t=t)
 class Lean:
     ext = "lean"
     def build(s, m):
