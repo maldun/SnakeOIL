@@ -1,6 +1,6 @@
 # Amendment A-67: approved reader requirements make room for the demand forms (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Source: `draft-rule-forms.md` section 5 and the decisions of maldun in chat (2026-12-22, 2026-12-23). Until this amendment is decided, the approved texts stay in force.
 

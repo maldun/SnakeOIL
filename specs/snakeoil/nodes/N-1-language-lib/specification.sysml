@@ -696,8 +696,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-LIB-036:Parent:REQ-SYN-043' from 'REQ-LIB-036' to 'REQ-SYN-043';
         requirement def <'REQ-LIB-037'> ReqLib037 {
@@ -712,8 +712,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-LIB-037:Parent:REQ-SYN-062' from 'REQ-LIB-037' to 'REQ-SYN-062';
         requirement def <'REQ-LIB-038'> ReqLib038 {
@@ -728,8 +728,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-LIB-038:Parent:REQ-SYN-043' from 'REQ-LIB-038' to 'REQ-SYN-043';
         requirement def <'REQ-LIB-039'> ReqLib039 {
@@ -744,8 +744,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-LIB-039:Parent:REQ-SYN-044' from 'REQ-LIB-039' to 'REQ-SYN-044';
         //| ## Assumptions

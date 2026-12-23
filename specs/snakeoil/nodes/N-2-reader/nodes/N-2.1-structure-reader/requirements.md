@@ -363,14 +363,14 @@
 - Level: low   Subject: StructureReader
 - Group: Problems
 - Text: If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line.
-- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model stays silent, because it may be a helper or hold a class that the requirement reader reports itself (TC-RQR-022); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
+- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model is warned about unless it is marked (REQ-DGN-020); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-028
 - Status: Approved
-- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-SRD-028 – Default on a port definition feature
 - Level: low   Subject: StructureReader
@@ -1336,15 +1336,15 @@
 ### REQ-SRD-127 – Example run
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If a function at the top level of a file has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
-- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and stays silent (REQ-SRD-027). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
+- Text: If a function at the top level of a file without the `requirement` decorator has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
+- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and gets the warning of REQ-DGN-020 unless marked. A function with the `requirement` decorator is a requirement (REQ-SYN-043). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-134
 - Status: Approved
-- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22
+- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ## Assumptions
 

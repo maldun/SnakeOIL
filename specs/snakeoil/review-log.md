@@ -620,3 +620,17 @@
 | REQ-LIB-037 | requirement | 07ea11fad117 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-LIB-038 | requirement | 2a050cbb0f62 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-LIB-039 | requirement | 788ca556a543 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-004 | requirement | 520d1302c251 | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-016 | requirement | e163999c3d2d | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-024 | requirement | 9d1446ecf91f | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-035 | requirement | 3ce51f03baaf | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-SRD-127 | requirement | 9935ace8af82 | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-SRD-027 | requirement | 54af8e9238bd | maldun | 2026-12-23 | approved | amendment A-67, signed by maldun 2026-12-23, recorded by agent |
+| REQ-SYN-043 | requirement | ff573fc6726b | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-SYN-044 | requirement | 353bbdbbad0f | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-SYN-045 | requirement | ed0ca66cb3f8 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-SYN-046 | requirement | 9bdc3dc8f0bf | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-LIB-036 | requirement | f5f281ee1d29 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-LIB-037 | requirement | 4550080c474b | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-LIB-038 | requirement | fba6080a8368 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-LIB-039 | requirement | b46e3f3928c9 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |

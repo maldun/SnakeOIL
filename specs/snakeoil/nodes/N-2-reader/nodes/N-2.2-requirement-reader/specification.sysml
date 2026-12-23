@@ -88,7 +88,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-003:Parent:REQ-RDR-007' from 'REQ-RQR-003' to 'REQ-RDR-007';
         dependency 'REQ-RQR-003:Verified by:TC-RQR-003' from 'REQ-RQR-003' to 'TC-RQR-003';
         requirement def <'REQ-RQR-004'> ReqRqr004 {
-            doc /* The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of an optional docstring and one return statement. */
+            doc /* The RequirementReader shall read the constraint from a method named constraint, static or with self, that has one subject parameter and consists of an optional docstring followed by one return statement or by the statements of SYN-047 to SYN-049 and a final return. */
             attribute '@Title' = "Constraint function";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -101,7 +101,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-004";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-004:Parent:REQ-RDR-008' from 'REQ-RQR-004' to 'REQ-RDR-008';
         dependency 'REQ-RQR-004:Verified by:TC-RQR-004' from 'REQ-RQR-004' to 'TC-RQR-004';
@@ -304,7 +304,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-015:Parent:REQ-RDR-009' from 'REQ-RQR-015' to 'REQ-RDR-009';
         dependency 'REQ-RQR-015:Verified by:TC-RQR-015' from 'REQ-RQR-015' to 'TC-RQR-015';
         requirement def <'REQ-RQR-016'> ReqRqr016 {
-            doc /* If a requirement class has no id or no subject, then the RequirementReader shall report an error naming the class. */
+            doc /* If a requirement class has no id, or gets a subject from no `subject` assignment, constraint parameter or base requirement, then the RequirementReader shall report an error naming the class. */
             attribute '@Title' = "Missing id or subject";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -317,7 +317,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-016";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-016:Parent:REQ-RDR-009' from 'REQ-RQR-016' to 'REQ-RDR-009';
         dependency 'REQ-RQR-016:Verified by:TC-RQR-016' from 'REQ-RQR-016' to 'TC-RQR-016';
@@ -449,7 +449,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-023:Parent:REQ-RDR-009' from 'REQ-RQR-023' to 'REQ-RDR-009';
         dependency 'REQ-RQR-023:Verified by:TC-RQR-023' from 'REQ-RQR-023' to 'TC-RQR-023';
         requirement def <'REQ-RQR-024'> ReqRqr024 {
-            doc /* If a constraint function is not a static method, then the RequirementReader shall report an error naming the class and the function line. */
+            doc /* If a constraint method is not a static method and its first parameter is not self, then the RequirementReader shall report an error naming the class and the function line. */
             attribute '@Title' = "Static method constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -462,7 +462,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-024";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-024:Parent:REQ-RDR-009' from 'REQ-RQR-024' to 'REQ-RDR-009';
         dependency 'REQ-RQR-024:Verified by:TC-RQR-024' from 'REQ-RQR-024' to 'TC-RQR-024';
@@ -649,7 +649,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-034:Parent:REQ-RDR-006' from 'REQ-RQR-034' to 'REQ-RDR-006';
         dependency 'REQ-RQR-034:Verified by:TC-RQR-036' from 'REQ-RQR-034' to 'TC-RQR-036';
         requirement def <'REQ-RQR-035'> ReqRqr035 {
-            doc /* If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter that is not annotated with the subject, then the RequirementReader shall report an error naming the method. */
+            doc /* If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter other than self that is not annotated with the subject, then the RequirementReader shall report an error naming the method. */
             attribute '@Title' = "Form of a constraint method";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -662,7 +662,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-037";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-035:Parent:REQ-RDR-006' from 'REQ-RQR-035' to 'REQ-RDR-006';
         dependency 'REQ-RQR-035:Verified by:TC-RQR-037' from 'REQ-RQR-035' to 'TC-RQR-037';

@@ -948,8 +948,8 @@ Approved by: maldun, 2026-11-2
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22
 
-## Amendment A-67 (proposed 2026-12-23, drafted 2026-12-23): approved reader requirements make room for the demand forms
+## Amendment A-67 (approved 2026-12-23, drafted 2026-12-23): approved reader requirements make room for the demand forms
 - Source: G-BEHAVIOR.DEMAND. Text: `amendment-a67-demand-forms.md`.
-- Change: new texts for REQ-RQR-004, 016, 024, 035 and REQ-SRD-127; new rationale of REQ-SRD-027 and changed protected check TC-SRD-028. Nothing is changed yet.
+- Change: new texts for REQ-RQR-004, 016, 024, 035 and REQ-SRD-127; new rationale of REQ-SRD-027 and changed protected check TC-SRD-028. The requirement texts are applied; TC-SRD-028 is not changed yet.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23

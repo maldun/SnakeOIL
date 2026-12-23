@@ -56,7 +56,7 @@
 ### REQ-RQR-004 – Constraint function
 - Level: low   Subject: RequirementReader
 - Group: Requirement classes
-- Text: The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of an optional docstring and one return statement.
+- Text: The RequirementReader shall read the constraint from a method named constraint, static or with self, that has one subject parameter and consists of an optional docstring followed by one return statement or by the statements of SYN-047 to SYN-049 and a final return.
 - Rationale: Owner decisions: functions (OQ-3); a docstring in the function is allowed and ignored, the class docstring is the prose. Example: `@staticmethod def constraint(t: Thermostat) -> bool: return t.hysteresis > 0.0`.
 - Parent: REQ-RDR-008
 - Priority: Must
@@ -64,7 +64,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-004
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-RQR-005 – Constraint lambda
 - Level: low   Subject: RequirementReader
@@ -212,7 +212,7 @@
 ### REQ-RQR-016 – Missing id or subject
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a requirement class has no id or no subject, then the RequirementReader shall report an error naming the class.
+- Text: If a requirement class has no id, or gets a subject from no `subject` assignment, constraint parameter or base requirement, then the RequirementReader shall report an error naming the class.
 - Rationale: Both are needed for the SysML result (short name and subject).
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -220,7 +220,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-016
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-RQR-017 – Unique and non-empty id
 - Level: low   Subject: RequirementReader
@@ -316,7 +316,7 @@
 ### REQ-RQR-024 – Static method constraint
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a constraint function is not a static method, then the RequirementReader shall report an error naming the class and the function line.
+- Text: If a constraint method is not a static method and its first parameter is not self, then the RequirementReader shall report an error naming the class and the function line.
 - Rationale: Found by the slice 3 verification (F-4): REQ-RQR-004 asks for a static method, but a plain function with one parameter was accepted. Example: `def constraint(t: T)` without `@staticmethod` at line 24 gives an error at line 24.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -324,7 +324,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-024
 - Status: Approved
-- History: A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20
+- History: A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-RQR-025 – One subject
 - Level: low   Subject: RequirementReader
@@ -459,7 +459,7 @@
 ### REQ-RQR-035 – Form of a constraint method
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter that is not annotated with the subject, then the RequirementReader shall report an error naming the method.
+- Text: If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter other than self that is not annotated with the subject, then the RequirementReader shall report an error naming the method.
 - Rationale: Behavior of the code since slice 3 that no requirement stated (F-A4 (c) of the A-26 verification); `-> 'bool'` and `-> None` are errors too. The lambda form has no annotations.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -467,7 +467,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-037
 - Status: Approved
-- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11
+- History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ## Assumptions
 
