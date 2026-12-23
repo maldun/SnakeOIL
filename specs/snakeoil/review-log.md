@@ -690,3 +690,45 @@
 | REQ-RQR-058 | requirement | a336538050e5 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
 | REQ-RQR-059 | requirement | d22c7e4fd686 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
 | REQ-RQR-057 | requirement | b5c80c67dc91 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |
+| TC-SYN-043 | check | 981d8d897c79 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-044 | check | cc76f931ec66 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-045 | check | db07f660ad52 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-046 | check | 3ed4b85c8677 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-047 | check | 4873d04074b1 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-048 | check | 513da931e718 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-049 | check | b5b45128a8d6 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-050 | check | e6ef626f5bb9 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-061 | check | 3842bba16742 | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-062 | check | dc87d707d54f | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SYN-063 | check | 3b9ecca9dc1c | maldun | 2026-12-23 | approved | group 1 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQT-006 | check | 55f5520872d1 | maldun | 2026-12-23 | approved | group 2 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQT-007 | check | 20dcf45f5312 | maldun | 2026-12-23 | approved | group 2 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQT-008 | check | ec94be910d68 | maldun | 2026-12-23 | approved | group 2 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-008 | check | 83eac2cd7fd8 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-009 | check | b6bd7c958acd | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-010 | check | 50cce1dc13f2 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-011 | check | 2f50a48a391c | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-012 | check | 8b59c7b2a55f | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-017 | check | 20d2c3a45956 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-018 | check | 5f720c3a3817 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-019 | check | 37a0983099ca | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-020 | check | a58fc04b7d45 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-021 | check | 0bef15d9b9b0 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-022 | check | e5a73b215885 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-023 | check | 1e9cd1ca39e5 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-DGN-024 | check | 6d8b7814f6d3 | maldun | 2026-12-23 | approved | group 3 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-IFC-009 | check | dae64347ab74 | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-055 | check | b6c7dabcf4e7 | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-057 | check | 3cb260f1aa85 | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-WRT-015 | check | 1e98e7d0ad5a | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-RQW-024 | check | da20079b0fee | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-LIB-038 | check | 157834c48fe3 | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-LIB-039 | check | 713fa6795f8e | maldun | 2026-12-23 | approved | group 4 of the DEMAND test cases approved in chat 2026-12-23, recorded by agent |
+| TC-SRD-028 | check | f86bad2a7951 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-SRD-134 | check | 258d1e3ce3c7 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-004 | check | 8ba44e79a397 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-015 | check | c2a37c48677b | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-032 | check | 483a381361e9 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-022 | check | f322771b510b | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-028 | check | c2339d37249f | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
+| TC-RQR-030 | check | cbad34461c22 | maldun | 2026-12-23 | approved | new expectations (group 5 of the DEMAND cases) approved in chat 2026-12-23, recorded by agent |
