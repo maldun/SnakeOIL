@@ -682,3 +682,11 @@
 | REQ-RQW-023 | requirement | 8acdd28248f2 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-RQW-024 | requirement | 0788b3ffc898 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
 | REQ-RQR-057 | requirement | 97b4aaabb900 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-SYN-063 | requirement | 2602a20f2b14 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-DGN-008 | requirement | 8d039e1dc3de | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-DGN-023 | requirement | ddd9aa15817d | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-DGN-024 | requirement | d902eecf0ac3 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-045 | requirement | 868fb63f454b | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-058 | requirement | a336538050e5 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-059 | requirement | d22c7e4fd686 | maldun | 2026-12-23 | approved | amendment A-74, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-057 | requirement | b5c80c67dc91 | maldun | 2026-12-23 | approved | set to Approved by maldun in Emacs 2026-12-23, recorded by agent |

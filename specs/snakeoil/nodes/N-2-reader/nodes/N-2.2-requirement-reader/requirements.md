@@ -14,6 +14,7 @@
 | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
 | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
 | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
+| 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059 |
 
 ## Requirements
 
@@ -583,14 +584,14 @@
 ### REQ-RQR-045 – Return True missing
 - Level: low   Subject: RequirementReader
 - Group: Demand problems
-- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the function and its line.
+- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the requirement and the line of the function.
 - Rationale: DGN-008.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
 
 ### REQ-RQR-046 – Other statement
 - Level: low   Subject: RequirementReader
@@ -734,8 +735,32 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-058 – Value named like the parameter
+- Level: low   Subject: RequirementReader
+- Group: Value problems
+- Text: If a value has the name of the constraint parameter of its requirement or of its base, then the RequirementReader shall report an error naming the value and its line.
+- Rationale: DGN-023.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-059 – Value of another type in a version
+- Level: low   Subject: RequirementReader
+- Group: Value problems
+- Text: If a version gives a value a type other than the type it has in the base, then the RequirementReader shall report an error naming the value and its line.
+- Rationale: DGN-024.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
 
 ## Assumptions
 
@@ -798,4 +823,6 @@ none
 | REQ-RQR-054 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-030 | Approved |
 | REQ-RQR-055 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
 | REQ-RQR-056 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
-| REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Draft |
+| REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-058 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-059 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |

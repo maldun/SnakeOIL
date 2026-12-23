@@ -989,3 +989,9 @@ Approved by: maldun, 2026-11-2
 - Change: new text of REQ-RQW-002. The requirement text is applied.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
+
+## Amendment A-74 (approved 2026-12-23, drafted 2026-12-23): findings of prototype run 07
+- Source: G-BEHAVIOR.DEMAND, carry-over of run 07. Text: `amendment-a74-prototype-findings.md`.
+- Change: new REQ-DGN-023, 024, REQ-RQR-058, 059; new texts of REQ-DGN-008 and REQ-RQR-045; new rationale of REQ-SYN-063. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23

@@ -49,6 +49,7 @@ package Spec_snakeoil {
         //| | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
         //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
         //| | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
+        //| | 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024 |
         //|
         //| ## Requirements
         //|
@@ -1075,13 +1076,13 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Demand forms";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Example: `24 * 60 * 60`.";
+            attribute 'Rationale' = "A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result.";
             attribute 'Parent' = "FR-4, FR-1";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
         }
         dependency 'REQ-SYN-063:Parent:FR-4' from 'REQ-SYN-063' to 'FR-4';
         dependency 'REQ-SYN-063:Parent:FR-1' from 'REQ-SYN-063' to 'FR-1';
@@ -2289,7 +2290,7 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-007:Parent:FR-13' from 'REQ-DGN-007' to 'FR-13';
         dependency 'REQ-DGN-007:Verified by:TC-DGN-007' from 'REQ-DGN-007' to 'TC-DGN-007';
         requirement def <'REQ-DGN-008'> ReqDgn008 {
-            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the function and its line. */
+            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the requirement and the line of the function. */
             attribute '@Title' = "Missing return True";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -2301,7 +2302,7 @@ package Spec_snakeoil {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
         }
         dependency 'REQ-DGN-008:Parent:FR-13' from 'REQ-DGN-008' to 'FR-13';
         dependency 'REQ-DGN-008:Parent:NFR-3' from 'REQ-DGN-008' to 'NFR-3';
@@ -2473,6 +2474,40 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-022:Parent:FR-13' from 'REQ-DGN-022' to 'FR-13';
         dependency 'REQ-DGN-022:Parent:NFR-3' from 'REQ-DGN-022' to 'NFR-3';
+        requirement def <'REQ-DGN-023'> ReqDgn023 {
+            doc /* If a requirement value has the name of the constraint parameter of its requirement or of its base, then the SnakeOILSystem shall report an error naming the value and its line. */
+            attribute '@Title' = "Value named like the parameter";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Value mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The condition would be ambiguous. Example: `c = 3.0` in a requirement whose constraint takes `c: Clock`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-023:Parent:FR-13' from 'REQ-DGN-023' to 'FR-13';
+        dependency 'REQ-DGN-023:Parent:NFR-3' from 'REQ-DGN-023' to 'NFR-3';
+        requirement def <'REQ-DGN-024'> ReqDgn024 {
+            doc /* If a version gives a value a type other than the type it has in the base, then the SnakeOILSystem shall report an error naming the value and its line. */
+            attribute '@Title' = "Value of another type in a version";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Value mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Other tools warn about such a model. A whole number over a float is read as a float (RQR-057). Example: `count = 4.5` over `count = 3`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-024:Parent:FR-13' from 'REQ-DGN-024' to 'FR-13';
+        dependency 'REQ-DGN-024:Parent:NFR-3' from 'REQ-DGN-024' to 'NFR-3';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";
@@ -3264,6 +3299,8 @@ package Spec_snakeoil {
         //| | REQ-DGN-020 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-021 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-023 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-024 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

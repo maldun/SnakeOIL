@@ -1174,6 +1174,10 @@ package SnakeOILArchitecture {
     satisfy reqDgn021 by system.diagnostics;
     requirement reqDgn022 : Spec_snakeoil::requirements::ReqDgn022;
     satisfy reqDgn022 by system.diagnostics;
+    requirement reqDgn023 : Spec_snakeoil::requirements::ReqDgn023;
+    satisfy reqDgn023 by system.diagnostics;
+    requirement reqDgn024 : Spec_snakeoil::requirements::ReqDgn024;
+    satisfy reqDgn024 by system.diagnostics;
     requirement reqLib036Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib036;
     satisfy reqLib036Node by system.languageLibrary;
     requirement reqLib037Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib037;
@@ -1230,6 +1234,10 @@ package SnakeOILArchitecture {
     satisfy reqRqr056Node by system.reader.requirementReader;
     requirement reqRqr057Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr057;
     satisfy reqRqr057Node by system.reader.requirementReader;
+    requirement reqRqr058Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr058;
+    satisfy reqRqr058Node by system.reader.requirementReader;
+    requirement reqRqr059Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader::requirements::ReqRqr059;
+    satisfy reqRqr059Node by system.reader.requirementReader;
     requirement reqSrd128Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd128;
     satisfy reqSrd128Node by system.reader.structureReader;
     requirement reqSrd129Node : Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader::requirements::ReqSrd129;

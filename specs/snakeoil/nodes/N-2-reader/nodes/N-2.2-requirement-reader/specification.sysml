@@ -32,6 +32,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
         //| | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
         //| | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
+        //| | 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059 |
         //|
         //| ## Requirements
         //|
@@ -814,7 +815,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-044:Parent:REQ-RDR-017' from 'REQ-RQR-044' to 'REQ-RDR-017';
         requirement def <'REQ-RQR-045'> ReqRqr045 {
-            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the function and its line. */
+            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the requirement and the line of the function. */
             attribute '@Title' = "Return True missing";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -826,7 +827,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
         }
         dependency 'REQ-RQR-045:Parent:REQ-RDR-009' from 'REQ-RQR-045' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-046'> ReqRqr046 {
@@ -1019,10 +1020,42 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-RQR-057:Parent:REQ-RDR-017' from 'REQ-RQR-057' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-058'> ReqRqr058 {
+            doc /* If a value has the name of the constraint parameter of its requirement or of its base, then the RequirementReader shall report an error naming the value and its line. */
+            attribute '@Title' = "Value named like the parameter";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-023.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-058:Parent:REQ-RDR-009' from 'REQ-RQR-058' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-059'> ReqRqr059 {
+            doc /* If a version gives a value a type other than the type it has in the base, then the RequirementReader shall report an error naming the value and its line. */
+            attribute '@Title' = "Value of another type in a version";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-024.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-059:Parent:REQ-RDR-009' from 'REQ-RQR-059' to 'REQ-RDR-009';
         //| ## Assumptions
         //|
         //| none
@@ -1084,6 +1117,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-054 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-030 | Approved |
         //| | REQ-RQR-055 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
         //| | REQ-RQR-056 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
-        //| | REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Draft |
+        //| | REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-058 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-059 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
     }
 }

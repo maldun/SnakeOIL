@@ -31,6 +31,7 @@
 | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
 | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
 | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
+| 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024 |
 
 ## Requirements
 
@@ -731,13 +732,13 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Demand forms
 - Text: The SnakeOILSystem shall read a requirement value written as a constant expression as the result of that expression.
-- Rationale: A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Example: `24 * 60 * 60`.
+- Rationale: A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result.
 - Parent: FR-4, FR-1
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Status: Approved
-- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
 
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
@@ -1585,14 +1586,14 @@
 ### REQ-DGN-008 – Missing return True
 - Level: top   Subject: SnakeOILSystem
 - Group: Demand mistakes
-- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the function and its line.
+- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the requirement and the line of the function.
 - Rationale: Decided by maldun: the author writes it, nothing supplies it. The decorator changes nothing about the function.
 - Parent: FR-13, NFR-3
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Status: Approved
-- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
 
 ### REQ-DGN-009 – Other statement in a constraint function
 - Level: top   Subject: SnakeOILSystem
@@ -1713,6 +1714,30 @@
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Status: Approved
 - History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-023 – Value named like the parameter
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a requirement value has the name of the constraint parameter of its requirement or of its base, then the SnakeOILSystem shall report an error naming the value and its line.
+- Rationale: The condition would be ambiguous. Example: `c = 3.0` in a requirement whose constraint takes `c: Clock`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-024 – Value of another type in a version
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a version gives a value a type other than the type it has in the base, then the SnakeOILSystem shall report an error naming the value and its line.
+- Rationale: Other tools warn about such a model. A whole number over a float is read as a float (RQR-057). Example: `count = 4.5` over `count = 3`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -2326,6 +2351,8 @@
 | REQ-DGN-020 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-021 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-023 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-024 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
