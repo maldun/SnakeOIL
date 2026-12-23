@@ -1,5 +1,15 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-23: Plan of G-BEHAVIOR.DEMAND is done, Implement starts with T-52)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The plan is approved (tag `plan-baseline-behavior.demand`): `plan.md`, "Plan: G-BEHAVIOR.DEMAND". Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
+
+- **Now: T-52**, the foundation slice, then the relax checkpoint with maldun. T-53 and T-54 follow.
+- The worktree has no `.venv`; the repository's is `../../../.venv` and `stages.yaml` expects `.venv` at the root of the tree. A link `.venv` may not be covered by the ignore rules: check `git status` and do not commit it.
+- `decomposition.yaml` is protected: stage the change (node N-2.2 lists `src/snakeoil/reader/demand.py`) in `specs/snakeoil/staging/demand-borders/` with an install script that maldun runs, and try it on a copy first.
+- Pilot steps need `third_party/pilot` in the worktree (git-ignored).
+- Commit only when maldun asks. The tracked autosave file `#requirements.md#` shows as deleted: leave it out.
+
 ## Start here (2026-12-23, test session of G-BEHAVIOR.DEMAND; the section below still holds)
 
 **Red tests written and staged, not installed, not committed.** `staging/demand-tests/` (14 files, 7 of them new); `tests/unit/test_f6_decisions_slice4.py` changed directly. Install from the repository root: `bash specs/snakeoil/staging/demand-tests/install.sh`.
