@@ -1,6 +1,6 @@
 # Amendment A-70: the reader-writer interface and versions (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Until this amendment is decided, the approved texts stay in force.
 

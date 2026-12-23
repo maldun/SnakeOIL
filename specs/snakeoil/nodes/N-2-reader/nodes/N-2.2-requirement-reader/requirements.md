@@ -709,8 +709,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-RQR-056 – Value that is not constant
 - Level: low   Subject: RequirementReader
@@ -721,8 +721,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 added by amendment A-71 (signed by maldun)
+- Status: Approved
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
 
 ## Assumptions
 

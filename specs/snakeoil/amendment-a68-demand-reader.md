@@ -1,6 +1,6 @@
 # Amendment A-68: three older reader requirements contradict the demand forms (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Found while drafting the reader requirements. Until this amendment is decided, the approved texts stay in force.
 

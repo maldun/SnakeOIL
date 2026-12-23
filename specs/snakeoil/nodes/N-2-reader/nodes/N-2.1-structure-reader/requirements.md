@@ -18,6 +18,7 @@
 | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
 | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
 | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
+| 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
 
 ## Requirements
 
@@ -1345,6 +1346,42 @@
 - Verified by: TC-SRD-134
 - Status: Approved
 - History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
+
+### REQ-SRD-128 – Unsafe function
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave out a function decorated with `unsafe` that takes no part and no state machine, with a warning naming the function and its line as unsafe.
+- Rationale: SYN-062 as amended by A-72. Also `snakeoil.unsafe`. The message says that unsafe code is still in the model.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-SRD-129 – Function without a mark
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: If a top-level function that takes no part and no state machine has neither a `requirement` nor an `unsafe` decorator, then the StructureReader shall report a warning naming the function and its line.
+- Rationale: DGN-020. The message says that the function is left out. Also `async def`, and other decorators do not count as a mark.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-SRD-130 – Version class left to the requirement reader
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave a class derived from a requirement class to the RequirementReader without reporting a problem.
+- Rationale: Today `class Short(Long)` is an unsupported base class. Also without a decorator: the requirement reader reports that (REQ-RQR-051).
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 

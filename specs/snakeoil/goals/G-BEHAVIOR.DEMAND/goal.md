@@ -15,6 +15,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Note (2026-12-22): group A of `draft-rule-forms.md` (16 draft requirements); order decided by maldun with the signature there, name agreed in chat, text drafted by the agent. Groups B (rules about a machine) and C (overlay) are not part of it.
 - Note (2026-12-22, added after the agreement with maldun's yes in chat): the goal also takes the warning for a function at the top level that has no mark and would be left out in silence. Needs an amendment of REQ-SRD-027 and of the protected TC-SRD-028, and a new requirement in Plan.
 - Note (2026-12-23, decided by maldun in chat): the goal also brings the mark `unsafe` for a helper function; OC-7 and the scope rows of FR-13 and FR-21 record it, text drafted by the agent.
+- Note (2026-12-23): OC-7 changed by amendment A-72, signed by maldun: an unsafe function warns too.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -25,7 +26,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given a demand with a typical mistake (nothing demanded, the ending forgotten, a value misspelt), when it is translated, then the user is told the place and the reason, and nothing is written | FR-4, G-BEHAVIOR OC-4 |
 | OC-5 | Given a demand with a misspelt name of the part, when the programmer runs the usual editor and style checks, then they find it without the translator | FR-4, G-BEHAVIOR OC-5 |
 | OC-6 | Given the example models that exist today, when they are translated, then the results are the same as before | FR-4 |
-| OC-7 | Given a helper function in a model, when it is translated, then the user is told its name and place as left out, unless it is marked as unchecked | FR-13, FR-21 |
+| OC-7 | Given a helper function in a model, when it is translated, then the user is told its name and place as left out, and for a function marked as unchecked that unchecked code remains. | FR-13, FR-21 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |

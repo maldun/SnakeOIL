@@ -665,3 +665,8 @@
 | REQ-DGN-022 | requirement | 10918b8d9592 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
 | REQ-RQR-038 | requirement | 8e4976e2fbb6 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
 | REQ-RQR-056 | requirement | c4d75d15d9c8 | maldun | 2026-12-23 | approved | amendment A-71, signed by maldun 2026-12-23, recorded by agent |
+| REQ-SYN-062 | requirement | a71315c71dd0 | maldun | 2026-12-23 | approved | amendment A-72, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RDR-018 | requirement | a95a75f76021 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-SRD-128 | requirement | c8d6700d929a | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-SRD-129 | requirement | e510182a43de | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-SRD-130 | requirement | 3025996095ff | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |

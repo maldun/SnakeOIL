@@ -28,7 +28,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
         //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
         //| | 3 | Interface contracts | What the node hands to others | IF-007 |
-        //| | 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017 |
+        //| | 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017, REQ-RDR-018 |
         //|
         //|
         //| ## Requirements
@@ -412,6 +412,22 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
         }
         dependency 'REQ-RDR-017:Parent:REQ-SYN-043' from 'REQ-RDR-017' to 'REQ-SYN-043';
+        requirement def <'REQ-RDR-018'> ReqRdr018 {
+            doc /* The Reader shall leave out each top-level function that is no part of the model, with a warning naming the function and its line. */
+            attribute '@Title' = "Unmarked functions";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Demand reading (node)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "maldun, 2026-12-23: also an `unsafe` function warns. A function that takes a part or a machine stays an error (REQ-SRD-127).";
+            attribute 'Parent' = "REQ-DGN-020";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RDR-018:Parent:REQ-DGN-020' from 'REQ-RDR-018' to 'REQ-DGN-020';
         //| ## Assumptions
         //|
         //| none

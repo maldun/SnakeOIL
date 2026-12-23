@@ -986,8 +986,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-RQR-055:Parent:REQ-RDR-009' from 'REQ-RQR-055' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-056'> ReqRqr056 {
@@ -1002,8 +1002,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-RQR-056:Parent:REQ-RDR-009' from 'REQ-RQR-056' to 'REQ-RDR-009';
         //| ## Assumptions

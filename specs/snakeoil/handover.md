@@ -22,7 +22,9 @@ The handover in the main tree is older; this file is the current one. The requir
 4. REQ-RQR-055 is approved in chat; A-70 is applied (`contracts/IF-006-requirement-model.md` is v2; `model.py` not yet).
 5. Decided: a new value name in a version is allowed (writer: a plain attribute, not a redefinition). A-71 is signed and applied: a value may be a constant expression; REQ-SYN-063, REQ-DGN-022, REQ-RQR-056 are new, `Status:` `Draft`.
 
-After that: the structure reader (unsafe mark, warning), the writer requirements.
+6. REQ-RDR-018 and REQ-SRD-128 to 130 are approved in chat, A-72 (an unsafe function warns) is applied.
+
+After that: the writer requirements.
 
 **Then, in Plan.**
 - Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.

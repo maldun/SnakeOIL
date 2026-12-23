@@ -718,14 +718,14 @@
 ### REQ-SYN-062 – Unsafe mark
 - Level: top   Subject: SnakeOILSystem
 - Group: Unmarked functions
-- Text: The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result without a message.
-- Rationale: The simplest mark for a helper that is not checked; brought forward from G-BEHAVIOR.UNSAFE so that the warning of DGN-020 can be answered. Example: `@unsafe def half(x: float) -> float:`.
+- Text: The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result and warn that unsafe code remains, naming the function and its line.
+- Rationale: The mark says that the author knows the function is not checked; it does not hide it. It differs from the warning for a function without a mark (DGN-020). The warning ends with a promise (G-BEHAVIOR.UNSAFE) or a proof (G-CHECK). Example: `@unsafe def half(x: float) -> float:`.
 - Parent: FR-21, FR-13
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
 - Status: Approved
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-72 (signed by maldun)
 
 ### REQ-SYN-063 – Constant expression as a value
 - Level: top   Subject: SnakeOILSystem
@@ -736,8 +736,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
-- Status: Draft
-- History: 2026-12-23 added by amendment A-71 (signed by maldun)
+- Status: Approved
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
@@ -1711,8 +1711,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
-- Status: Draft
-- History: 2026-12-23 added by amendment A-71 (signed by maldun)
+- Status: Approved
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem

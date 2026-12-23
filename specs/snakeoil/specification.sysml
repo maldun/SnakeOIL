@@ -1052,19 +1052,19 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-061:Parent:FR-4' from 'REQ-SYN-061' to 'FR-4';
         dependency 'REQ-SYN-061:Parent:FR-1' from 'REQ-SYN-061' to 'FR-1';
         requirement def <'REQ-SYN-062'> ReqSyn062 {
-            doc /* The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result without a message. */
+            doc /* The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result and warn that unsafe code remains, naming the function and its line. */
             attribute '@Title' = "Unsafe mark";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Unmarked functions";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The simplest mark for a helper that is not checked; brought forward from G-BEHAVIOR.UNSAFE so that the warning of DGN-020 can be answered. Example: `@unsafe def half(x: float) -> float:`.";
+            attribute 'Rationale' = "The mark says that the author knows the function is not checked; it does not hide it. It differs from the warning for a function without a mark (DGN-020). The warning ends with a promise (G-BEHAVIOR.UNSAFE) or a proof (G-CHECK). Example: `@unsafe def half(x: float) -> float:`.";
             attribute 'Parent' = "FR-21, FR-13";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-72 (signed by maldun)";
         }
         dependency 'REQ-SYN-062:Parent:FR-21' from 'REQ-SYN-062' to 'FR-21';
         dependency 'REQ-SYN-062:Parent:FR-13' from 'REQ-SYN-062' to 'FR-13';
@@ -1080,8 +1080,8 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-SYN-063:Parent:FR-4' from 'REQ-SYN-063' to 'FR-4';
         dependency 'REQ-SYN-063:Parent:FR-1' from 'REQ-SYN-063' to 'FR-1';
@@ -2468,8 +2468,8 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-DGN-022:Parent:FR-13' from 'REQ-DGN-022' to 'FR-13';
         dependency 'REQ-DGN-022:Parent:NFR-3' from 'REQ-DGN-022' to 'NFR-3';

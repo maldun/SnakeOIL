@@ -977,3 +977,9 @@ Approved by: maldun, 2026-11-2
 - Change: new REQ-SYN-063, REQ-DGN-022, REQ-RQR-056; new text of REQ-RQR-038. The requirement texts are applied.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
+
+## Amendment A-72 (approved 2026-12-23, drafted 2026-12-23): an unsafe function gives a warning
+- Source: decision of maldun in chat. Text: `amendment-a72-unsafe-warns.md`.
+- Change: new text of REQ-SYN-062 and of outcome OC-7 of G-BEHAVIOR.DEMAND. Applied to REQ-SYN-062 and OC-7.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23

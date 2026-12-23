@@ -1,6 +1,6 @@
 # Amendment A-71: a requirement value may be a constant expression (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Decided by maldun in chat (2026-12-23). Until this amendment is signed, the approved texts stay in force.
 

@@ -10,7 +10,7 @@
 | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
 | 3 | Interface contracts | What the node hands to others | IF-007 |
-| 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017 |
+| 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017, REQ-RDR-018 |
 
 
 ## Requirements
@@ -260,6 +260,18 @@
 - Text: The Reader shall provide each requirement with its subject, its conditions in source order, its own values and the name of the requirement that it is a version of.
 - Rationale: Needs a new version of IF-006: several conditions, values, base requirement, conditional expression.
 - Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RDR-018 – Unmarked functions
+- Level: high   Subject: Reader
+- Group: Demand reading (node)
+- Text: The Reader shall leave out each top-level function that is no part of the model, with a warning naming the function and its line.
+- Rationale: maldun, 2026-12-23: also an `unsafe` function warns. A function that takes a part or a machine stays an error (REQ-SRD-127).
+- Parent: REQ-DGN-020
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values

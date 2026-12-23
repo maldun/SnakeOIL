@@ -1,6 +1,6 @@
 # Amendment A-69: REQ-RQR-030 split into two requirements
 
-Status: In review
+Status: Approved
 
 Wish of maldun: the text is too long and holds two sentences. The behavior does not change. Until this amendment is decided, the approved text stays in force.
 

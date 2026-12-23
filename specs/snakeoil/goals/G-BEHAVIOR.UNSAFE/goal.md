@@ -14,6 +14,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Note (2026-12-22): split decided by maldun, text drafted by the agent. The code itself must at least be valid; the reference tooling does not look at it.
 - Note (2026-12-22, decided by maldun in chat): also owns the marks for helper functions: unsafe, or with a promise. A publication that is cited counts as a promise, not as a proof. A helper that only calculates may be unsafe without a promise; for a step that changes data a missing promise stays an error. The warning for a function without a mark comes earlier, with G-BEHAVIOR.DEMAND. Functions marked as verified belong to G-CHECK. Outcome criteria for helpers are to be added in Explore; details in `ideas/algorithms-notes.md`.
 - Note (2026-12-23, decided by maldun in chat): the mark `unsafe` for a helper function without a promise is built in G-BEHAVIOR.DEMAND (REQ-SYN-062).
+- Note (2026-12-23, decided by maldun in chat): a model is free of warnings only when all its functions are verified or at least have promises; an `unsafe` function without a promise keeps its warning (A-72).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
