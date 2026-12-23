@@ -20,6 +20,18 @@ translate() {
   PYTHONPATH="$1/src" "${VENV}/bin/python" -m snakeoil translate "$2" -o "$3" 2>&1
 }
 
+# through_overlay <source tree> <model> <folder>: the intended route of an overlay model.
+# The overlay runs on a copy of the model's folder, then the plain model is translated.
+through_overlay() {
+  local copy="$3/model" name
+  name="$(basename "$2" .pyoil)"
+  cp -r "$(dirname "$2")" "${copy}"
+  rm -f "${copy}"/*.pure.pyoil
+  PYTHONPATH="$1/src" "${VENV}/bin/python" -P -m snakeoil.overlay "${copy}/${name}.pyoil" </dev/null 2>&1 ||
+    return
+  translate "$1" "${copy}/${name}.pure.pyoil" "$3/out.sysml"
+}
+
 pilot() {
   PYTHONPATH="${ROOT}/src" "${VENV}/bin/python" -m snakeoil.refcheck check "$1" 2>&1
 }
@@ -76,23 +88,38 @@ oc5() {
 
 oc6() {
   title "OC-6 the examples give the same results" "'same' everywhere; differences are printed"
-  local model old new total=0 differing=0
+  local model old new route total=0 differing=0
   mkdir "${WORK}/base"
   git archive "${BASE_COMMIT}" src | tar -x -C "${WORK}/base" || return
   while IFS= read -r model; do
     total=$((total + 1))
     rm -rf "${WORK}/old" "${WORK}/new"
     mkdir "${WORK}/old" "${WORK}/new"
-    translate "${WORK}/base" "${model}" "${WORK}/old/out.sysml" >"${WORK}/old.txt"
-    old=$?
-    translate "${ROOT}" "${model}" "${WORK}/new/out.sysml" >"${WORK}/new.txt"
-    new=$?
+    route=translate
+    if [[ "${model}" == examples/overlay_* ]]; then
+      route=through_overlay
+    fi
+    if [[ "${route}" == translate ]]; then
+      translate "${WORK}/base" "${model}" "${WORK}/old/out.sysml" >"${WORK}/old.txt"
+      old=$?
+      translate "${ROOT}" "${model}" "${WORK}/new/out.sysml" >"${WORK}/new.txt"
+      new=$?
+    else
+      through_overlay "${WORK}/base" "${model}" "${WORK}/old" >"${WORK}/old.txt"
+      old=$?
+      through_overlay "${ROOT}" "${model}" "${WORK}/new" >"${WORK}/new.txt"
+      new=$?
+    fi
     sed -i "s|${WORK}/old/|OUT/|g" "${WORK}/old.txt"
     sed -i "s|${WORK}/new/|OUT/|g" "${WORK}/new.txt"
     if [[ "${old}" == "${new}" ]] &&
       cmp -s "${WORK}/old.txt" "${WORK}/new.txt" &&
       diff -rq "${WORK}/old" "${WORK}/new" >/dev/null; then
-      echo "same       ${model}"
+      if [[ "${route}" == translate ]]; then
+        echo "same       ${model}"
+      else
+        echo "same       ${model} (through the overlay)"
+      fi
     else
       differing=$((differing + 1))
       echo "DIFFERENT  ${model} (exit code ${old} before, ${new} now)"
