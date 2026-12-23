@@ -42,6 +42,7 @@ from snakeoil.vocabulary import (
     satisfy,
     subsets,
     transition,
+    unsafe,
     usage,
 )
 
@@ -86,5 +87,6 @@ __all__ = [
     "satisfy",
     "subsets",
     "transition",
+    "unsafe",
     "usage",
 ]

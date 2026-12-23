@@ -11,12 +11,14 @@ from snakeoil.model import (
     BinOp,
     BoolOp,
     Compare,
+    Cond,
     Const,
     Expr,
     Implies,
     Neg,
     Not,
     Path,
+    ValueRef,
 )
 from snakeoil.support.constants import (
     AND,
@@ -36,6 +38,8 @@ from snakeoil.support.names import literal, quote
 def level(expression: Expr) -> int:
     """How tightly the outermost operator of the expression binds."""
     match expression:
+        case Cond():
+            return IMPLIES - 1
         case Implies():
             return IMPLIES
         case BoolOp(op="or"):
@@ -72,6 +76,15 @@ def render(expression: Expr, parameter: str) -> str:
     match expression:
         case Const(value=value):
             return literal(value)
+        case ValueRef(name=name):
+            return quote(name)
+        case Cond(condition=condition, then=then, otherwise=otherwise):
+            here = level(expression)
+            texts = [
+                wrap(item, here, right=False, strict=True, parameter=parameter)
+                for item in (condition, then, otherwise)
+            ]
+            return f"if {texts[0]} ? {texts[1]} else {texts[2]}"
         case Path(names=names):
             return ".".join([quote(parameter), *[quote(n) for n in names]])
         case (

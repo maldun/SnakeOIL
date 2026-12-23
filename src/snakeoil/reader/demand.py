@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: MPL-2.0
+"""The demand forms: constraint bodies with `assert`, and constant values (prototype)."""
+
+import ast
+import math
+import operator
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from snakeoil.model import BoolOp, Cond, Condition, Const, Expr, Implies, Not
+from snakeoil.support.expressions import Expressions, Stop, unsupported
+from snakeoil.support.numbers import outside_pilot_range
+from snakeoil.support.source import source_name
+
+_BINARY: dict[type, Callable[[Any, Any], Any]] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+_COMPARE: dict[type, Callable[[Any, Any], Any]] = {
+    ast.Eq: operator.eq,
+    ast.NotEq: operator.ne,
+    ast.Lt: operator.lt,
+    ast.LtE: operator.le,
+    ast.Gt: operator.gt,
+    ast.GtE: operator.ge,
+}
+
+
+class _NotConstant(Exception):
+    pass
+
+
+def _number(value: object) -> Any:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise _NotConstant
+    return value
+
+
+def _fold(node: ast.expr) -> Any:
+    """The result of an expression of literals; no name and no call."""
+    match node:
+        case ast.Constant(value=value) if isinstance(value, int | float):
+            return value
+        case ast.UnaryOp(op=ast.USub()):
+            return -_number(_fold(node.operand))
+        case ast.UnaryOp(op=ast.Not()):
+            return not _fold(node.operand)
+        case ast.BinOp() if type(node.op) in _BINARY:
+            left, right = _number(_fold(node.left)), _number(_fold(node.right))
+            return _BINARY[type(node.op)](left, right)
+        case ast.BoolOp():
+            results = [_fold(v) for v in node.values]
+            if not all(isinstance(r, bool) for r in results):
+                raise _NotConstant
+            return all(results) if isinstance(node.op, ast.And) else any(results)
+        case ast.Compare():
+            values = [_fold(node.left), *[_fold(c) for c in node.comparators]]
+            if not all(type(o) in _COMPARE for o in node.ops):
+                raise _NotConstant
+            pairs = zip(node.ops, values, values[1:], strict=False)
+            return all(_COMPARE[type(o)](a, b) for o, a, b in pairs)
+    raise _NotConstant
+
+
+def constant_value(node: ast.expr, name: str) -> Const:
+    """A literal or a constant expression as a value; a Stop for anything else."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return Const(node.value)
+    try:
+        result = _fold(node)
+    except (_NotConstant, ArithmeticError):
+        result = None
+    finite = not isinstance(result, float) or math.isfinite(result)
+    if result is None or not finite or outside_pilot_range(result):
+        message = f"the value '{name}' is not a constant: {ast.unparse(node)}"
+        raise Stop(node, name, message)
+    return Const(result)
+
+
+def is_false(expression: Expr) -> bool:
+    """A written False among the possible results (REQ-DGN-017)."""
+    match expression:
+        case Const(value=value):
+            return value is False
+        case Cond(then=then, otherwise=otherwise):
+            return is_false(then) or is_false(otherwise)
+        case Implies(consequent=consequent):
+            return is_false(consequent)
+    return False
+
+
+@dataclass
+class Body:
+    """What a constraint function demands: one expression or conditions."""
+
+    constraint: Expr | None = None
+    always: bool = False
+    conditions: list[Condition] = field(default_factory=list)
+    false_lines: list[int] = field(default_factory=list)
+
+
+def _is_true(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Return)
+        and isinstance(statement.value, ast.Constant)
+        and statement.value.value is True
+    )
+
+
+def _is_docstring(statement: ast.stmt) -> bool:
+    return (
+        isinstance(statement, ast.Expr)
+        and isinstance(statement.value, ast.Constant)
+        and isinstance(statement.value.value, str)
+    )
+
+
+def _local(statement: ast.stmt) -> tuple[str, ast.expr] | None:
+    match statement:
+        case ast.Assign(targets=[ast.Name(id=name)], value=value):
+            return name, value
+        case ast.AnnAssign(target=ast.Name(id=name), value=ast.expr() as value):
+            return name, value
+    return None
+
+
+def _demanded(node: ast.expr, expressions: Expressions) -> tuple[Expr, bool]:
+    """An expression, unwrapped from `always(...)`."""
+    match node:
+        case ast.Call(func=ast.Name(id="always"), args=[inner], keywords=[]):
+            return expressions.tree(inner), True
+    return expressions.tree(node), False
+
+
+class BodyReader:
+    def __init__(
+        self, function: ast.FunctionDef, expressions: Expressions, taken: set[str]
+    ) -> None:
+        self.function, self.expressions, self.taken = function, expressions, taken
+        self.body = Body()
+
+    def read(self) -> Body:
+        statements = list(self.function.body)
+        if statements and _is_docstring(statements[0]):
+            statements = statements[1:]
+        statements = self.locals(statements)
+        last = statements[-1] if statements else None
+        if len(statements) == 1 and isinstance(last, ast.Return) and last.value:
+            return self.single(last.value)
+        if last is None or not _is_true(last):
+            name = self.function.name
+            message = f"the constraint '{name}' must end with 'return True'"
+            raise Stop(self.function, name, message)
+        for statement in statements[:-1]:
+            self.statement(statement, [])
+        if not self.body.conditions:
+            message = "the constraint demands nothing"
+            raise Stop(self.function, self.function.name, message)
+        return self.body
+
+    def locals(self, statements: list[ast.stmt]) -> list[ast.stmt]:
+        """Read the local names at the start; return the rest."""
+        while statements and (found := _local(statements[0])) is not None:
+            name, value = found
+            if name in self.taken or name in self.expressions.names:
+                message = f"the name '{name}' is assigned twice or is a parameter"
+                raise Stop(statements[0], name, message)
+            self.expressions.names[name] = self.expressions.tree(value)
+            statements = statements[1:]
+        return statements
+
+    def single(self, value: ast.expr) -> Body:
+        if _is_true(ast.Return(value=value)):
+            message = "the constraint demands nothing"
+            raise Stop(self.function, self.function.name, message)
+        self.body.constraint, self.body.always = _demanded(value, self.expressions)
+        if is_false(self.body.constraint):
+            self.body.false_lines.append(value.lineno)
+        return self.body
+
+    def statement(self, statement: ast.stmt, guards: list[Expr]) -> None:
+        match statement:
+            case ast.Assert():
+                self.assertion(statement, guards)
+            case ast.If():
+                test = self.expressions.tree(statement.test)
+                for child in statement.body:
+                    self.statement(child, [*guards, test])
+                for child in statement.orelse:
+                    self.statement(child, [*guards, Not(test)])
+            case ast.Pass():
+                pass
+            case _:
+                message = (
+                    f"unsupported statement in a constraint: '{source_name(statement)}'"
+                )
+                raise Stop(statement, source_name(statement), message)
+
+    def assertion(self, statement: ast.Assert, guards: list[Expr]) -> None:
+        if statement.msg is not None:
+            raise unsupported(statement, "assert with a message")
+        if isinstance(statement.test, ast.Tuple):
+            raise unsupported(statement, "assert of a tuple: it is always true")
+        expression, always = _demanded(statement.test, self.expressions)
+        if is_false(expression):
+            self.body.false_lines.append(statement.lineno)
+        if guards:
+            guard = guards[0] if len(guards) == 1 else BoolOp("and", guards)
+            expression = Implies(guard, expression)
+        self.body.conditions.append(Condition(expression, always, statement.lineno))

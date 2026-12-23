@@ -39,5 +39,6 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Models that build definitions with Python (G-OVERLAY.BUILD, round 05) | FR-25, FR-24 (part), FR-2, FR-13, NFR-3 | working | – | branch `prototype/overlay` | 2026-12-22 | `overlay/`, `examples/overlay_sensors/`; accepted by the real pilot; running code is not restricted (NFR-13); gaps in `rounds/05/prototype-report.md` |
 | Code of a model runs by the rules (G-OVERLAY.RULES, round 06) | NFR-13, NFR-2, NFR-3, NFR-7, NFR-9, FR-13 | working | – | branch `prototype/overlay` | 2026-12-22 | `overlay/sandbox.py`, `child.py`, `guard.py`, `support/stamp.py`; bubblewrap box; time and chance allowed (maldun), refused with `--strict`; `--seed`, `-o`; validation: all items met (signed); gaps in `rounds/06/prototype-report.md` |
 | Requirement formal part | FR-3 | not yet | – | – | – | |
+| Demands in plain Python (G-BEHAVIOR.DEMAND, round 07) | FR-4, FR-13, FR-21 | working | – | branch `prototype/demand` | 2026-12-23 | functions and classes with `assert`, values, versions, `unsafe`; gaps in `rounds/07/prototype-report.md`; not validated yet |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.
