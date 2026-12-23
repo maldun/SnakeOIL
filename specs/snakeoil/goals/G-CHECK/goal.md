@@ -30,7 +30,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
-| NEWTON: a numerical method with its claims (OC-3, part of OC-4) | split, asked for by maldun | A risk of its own; needs no states and no events | 2026-12-22 |
+| NEWTON: a numerical method with its claims (OC-3) | split, asked for by maldun | A risk of its own; needs no states and no events | 2026-12-22 |
 | Rules about a machine, "sooner or later" included (OC-2); contradictions (OC-1) | open, proposed as two more subgoals | OC-2 has to wait for EVENT, OC-1 does not | 2026-12-22 |
 
 ## Scope

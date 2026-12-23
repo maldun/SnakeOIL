@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-23
+- Note (2026-12-23): scope of FR-21 and FR-28 changed at maldun's request, after the agreement: a claim that is only stated is not in this goal.
 - Note (2026-12-22): asked for by maldun, text drafted by the agent. Ideas of maldun: one class for the method and its theorems, `for ... else`, generators; the theorem is written in the language and its proof has to be found. No input for G-BEHAVIOR.MINISIM, which starts in a fresh context.
 
 ## Outcome criteria
@@ -35,14 +36,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Open questions (Explore)
 | Question | View of the agent |
 |---|---|
-| How are inputs, outputs and the result marked in the class? | First question to work out; today `a` and `start` are plain attributes and nothing names the result |
+| How are inputs, outputs and the result marked in the class? | Tried 2026-12-23: inputs are fields marked `Input`, the result is what the method `result` returns; the iteration is a member of its own (`guesses`) |
 | What says "after n steps"? | A generator with `enumerate` in the claim (tried) |
-| What says that the steps were not enough? | `for ... else` with `break` in the procedure (idea of maldun, not tried) |
-| How does a claim about the sequence reach the procedure? | Not tried. Without this link the formula is proved, but not the loop that is built from it |
+| What says that the steps were not enough? | `for ... else` with `break`, then `return None` (idea of maldun, tried 2026-12-23) |
+| How does a claim about the sequence reach the procedure? | Tried 2026-12-23: a dedicated iteration (idea of maldun) for `for` and for `next`; the link is proved once in the library. `explore-findings.md`, section 6 |
 | Is the wanted accuracy relative or absolute? | Relative: an absolute one of 1e-9 is never reached for 20 000 000 000 |
-| Which prover? | Open (maldun). Same claims in two of them, then compare the effort |
+| Which prover? | Decided 2026-12-23 (maldun): z3 for the assumptions, an interface for the prover; the spike between Lean 4 and Rocq is done, `explore-findings.md`, section 7; which comes first is open |
 | Is rounding proved too, or only tried? | Only tried here (OC-5); a proof is a goal of its own |
-| Names: `VerifiedSystem`, `@so.theorem`, `@verified` | Open; one of them may be enough |
+| Names: `VerifiedSystem`, `@so.theorem`, `@verified` | Decided 2026-12-23 (maldun): `VerifiedSystem`, `Input`, `@theorem` |
 
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
@@ -72,14 +73,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-18 | out | Not part of this subgoal |
 | FR-19 | out | Not part of this subgoal |
 | FR-20 | out | Not part of this subgoal |
-| FR-21 | in | partly: proved and only stated are told apart |
+| FR-21 | out | Every claim needs a proof here; promises are in G-BEHAVIOR.UNSAFE (maldun, 2026-12-23) |
 | FR-22 | out | Not part of this subgoal |
 | FR-23 | out | Not part of this subgoal |
 | FR-24 | out | Not part of this subgoal |
 | FR-25 | out | Not part of this subgoal |
 | FR-26 | out | Not part of this subgoal |
 | FR-27 | out | Not part of this subgoal |
-| FR-28 | in | Own item of this subgoal |
+| FR-28 | in | partly: claims with a proof; claims that are only stated are not in this goal (maldun, 2026-12-23) |
 | NFR-13 | out | Not part of this subgoal |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
@@ -111,7 +112,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | `prototype/theorem/`, `ideas/algorithms-notes.md`, `ideas/formal-checks-goal-notes.md` |
+| Explore | in progress | `explore-findings.md`, `prototype/newton/`, `prototype/iteration/`, `prototype/theorem/`, `ideas/algorithms-notes.md`, `ideas/formal-checks-goal-notes.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |

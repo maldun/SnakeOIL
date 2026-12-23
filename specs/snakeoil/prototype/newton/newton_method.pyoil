@@ -1,0 +1,75 @@
+"""Sketch: inputs, result, assumptions, sequence, procedure and claims of one method in one class.
+
+Throwaway (Explore of G-CHECK.NEWTON, 2026-12-23). The translator does not read it.
+"""
+
+from collections.abc import Iterator
+from itertools import islice
+
+import snakeoil as so
+
+
+class NewtonRoot(so.VerifiedSystem):
+    """Square root of `a` by Newton's method."""
+
+    a: so.Input[float]
+    first_guess: so.Input[float]
+    tol: so.Input[float]
+    max_steps: so.Input[int]
+
+    def assumptions(self) -> bool:
+        return (
+            self.a > 0
+            and self.tol > 0
+            and self.max_steps >= 0
+            and self.first_guess > 0
+            and self.first_guess * self.first_guess >= self.a
+        )
+
+    def next_guess(self, x: float) -> float:
+        return (x + self.a / x) / 2
+
+    def good_enough(self, x: float) -> bool:
+        return x * x - self.a <= self.tol * self.a
+
+    def guesses(self) -> Iterator[float]:
+        x = self.first_guess
+        while True:
+            yield x
+            x = self.next_guess(x)
+
+    def result(self) -> float | None:
+        for x in islice(self.guesses(), self.max_steps + 1):
+            if self.good_enough(x):
+                break
+        else:
+            return None
+        return x
+
+    @so.theorem
+    def stays_above(self) -> bool:
+        for x in self.guesses():
+            assert x > 0
+            assert x * x >= self.a
+        return True
+
+    @so.theorem
+    def converges(self) -> bool:
+        for n, x in enumerate(self.guesses()):
+            assert (x * x - self.a) * 4**n <= self.first_guess * self.first_guess - self.a
+        return True
+
+    @so.theorem
+    def result_is_good(self) -> bool:
+        root = self.result()
+        if root is not None:
+            assert root > 0
+            assert self.a <= root * root
+            assert root * root <= self.a * (1 + self.tol)
+        return True
+
+    @so.theorem
+    def arrives(self) -> bool:
+        if self.first_guess * self.first_guess - self.a <= self.tol * self.a * 4**self.max_steps:
+            assert self.result() is not None
+        return True
