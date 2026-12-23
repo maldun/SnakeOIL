@@ -41,6 +41,6 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Requirement formal part | FR-3 | not yet | – | – | – | |
 | Demands in plain Python (G-BEHAVIOR.DEMAND, round 07) | FR-4, FR-13, FR-21 | working | – | branch `prototype/demand` | 2026-12-23 | functions and classes with `assert`, values, versions, `unsafe`; validation: all outcomes met (signed); gaps in `rounds/07/prototype-report.md` |
 | Kept parts of G-BEHAVIOR.DEMAND: demand marks, requirement model, structure reader | REQ-LIB-036 to 039, IF-006, REQ-SRD-128 to 130, REQ-RDR-018 | real | T-52 | `goal/behavior.demand` | 2026-12-23 | adopted unchanged; reading and writing of demands follow in T-53 and T-54 |
-| Reading demands (N-2.2, G-BEHAVIOR.DEMAND) | REQ-SYN-043 to 050, 061 to 063, REQ-DGN-008 to 012, 017 to 024, REQ-RQR-036 to 059 | real | T-53 | see git log | 2026-12-23 | messages for wrong demands and values |
+| Reading demands (N-2.2, G-BEHAVIOR.DEMAND) | REQ-SYN-043 to 050, 061 to 063, REQ-DGN-008 to 012, 017 to 024, REQ-RQR-036 to 059 | real | T-53 | `goal/behavior.demand` | 2026-12-23 | messages for wrong demands and values |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.

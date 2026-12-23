@@ -1,12 +1,14 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-24: T-53 is done and not committed; slice 1 relax checkpoint)
+## Start here (2026-12-24: T-53 is done, T-54 is next)
 
-Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). The sections below are older; where they differ, this one holds.
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
 
-- **Now:** maldun's relax checkpoint after slice 1 (T-52 and T-53). No amendment is proposed. Commit when maldun asks, with the `Approved` change of `plan.md`; leave out `#requirements.md#`.
-- **Next: T-54** (writing demands): `lint` for `level` and `render` in `support/rendering.py`, `SCALAR_TYPES` into `support/writer_constants.py`, no change of the output.
-- Stage results and findings: `implementation-log.md`, T-53. The links `.venv` and in `third_party/` were removed again (see the T-52 section below).
+- **Now: T-54** (writing demands): `lint` for `level` and `render` in `support/rendering.py`, `SCALAR_TYPES` into `support/writer_constants.py`, no change of the output. After it, Verify in a fresh session.
+- maldun accepted the slice 1 relax checkpoint with no amendment.
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards.
+- Stage results and findings: `implementation-log.md`, T-53.
+- Commit only when maldun asks. Leave out `#requirements.md#`.
 
 ## Start here (2026-12-23: T-52 of G-BEHAVIOR.DEMAND is done, T-53 is next)
 
