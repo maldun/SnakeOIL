@@ -15,9 +15,11 @@ The handover in the main tree is older; this file is the current one. The requir
 **Since then.** maldun set REQ-SYN-047 to 050, 061, 062 and REQ-DGN-018 to 020 to Approved in Emacs (SYN-048 with "within requirements" added); recorded in `review-log.md`, mirror regenerated. The items of `requirements.md` are sorted by area and number. REQ-SYN-043 to 046 are approved in chat, their `Status:` lines are still `Draft`.
 
 **Waiting for maldun (ask these first).**
-1. Decide amendment A-67 (`amendment-a67-demand-forms.md`, log entry in `implementation-log.md`). "Demand vocabulary" (REQ-LIB-036 to 039) is approved in chat.
+1. REQ-RDR-017 and REQ-RQR-036 to 053 are approved in chat (recorded); `Status:` lines of RDR-017, RQR-036, 045 to 053 are still `Draft`.
+2. A-68 is signed and applied (REQ-RDR-008, REQ-RQR-018, REQ-RQR-030).
+3. Decide A-69 (split of REQ-RQR-030, `amendment-a69-split-rqr-030.md`).
 
-All demand groups of `requirements.md` (REQ-SYN-043 to 050, 061, 062, REQ-RQT-006 to 008, REQ-DGN-008 to 012, 017 to 021) are approved in chat or Emacs and recorded in `review-log.md`.
+After that: IF-006 v2 (`contracts/IF-006-requirement-model.md`), the structure reader (unsafe mark, warning), the writer requirements.
 
 **Then, in Plan.**
 - Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.

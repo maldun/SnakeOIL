@@ -634,3 +634,25 @@
 | REQ-LIB-037 | requirement | 4550080c474b | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
 | REQ-LIB-038 | requirement | fba6080a8368 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
 | REQ-LIB-039 | requirement | b46e3f3928c9 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RDR-008 | requirement | 115b4c69e541 | maldun | 2026-12-23 | approved | amendment A-68, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-018 | requirement | a9c498cc14f4 | maldun | 2026-12-23 | approved | amendment A-68, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-030 | requirement | 0d701858fd4f | maldun | 2026-12-23 | approved | amendment A-68, signed by maldun 2026-12-23, recorded by agent |
+| REQ-RQR-037 | requirement | 2fdfb85f6558 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-038 | requirement | 303534d7bf20 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-039 | requirement | cb11473f5f43 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-040 | requirement | a0665b49691b | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-041 | requirement | 19fa3499527e | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-042 | requirement | 9c108c8f39c8 | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-043 | requirement | 122631d986bb | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RQR-044 | requirement | 328b5ac6c94e | maldun | 2026-12-23 | approved | status set by maldun in Emacs 2026-12-23, recorded by agent |
+| REQ-RDR-017 | requirement | 3df0fd4da676 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-036 | requirement | a7a6f5f46d1a | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-045 | requirement | e7455fd2da46 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-046 | requirement | a220895787c8 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-047 | requirement | 409e856e4be2 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-048 | requirement | 882ca44d239b | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-049 | requirement | 80aaac313681 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-050 | requirement | b4e7e419dbb1 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-051 | requirement | 02b5191be5e9 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-052 | requirement | 438a334cc7e1 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQR-053 | requirement | 0fd0a3700d08 | maldun | 2026-12-23 | approved | approved by maldun in chat 2026-12-23, recorded by agent |

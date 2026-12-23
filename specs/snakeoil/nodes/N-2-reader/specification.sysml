@@ -28,6 +28,7 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
         //| | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
         //| | 3 | Interface contracts | What the node hands to others | IF-007 |
+        //| | 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017 |
         //|
         //|
         //| ## Requirements
@@ -179,20 +180,20 @@ package Spec_snakeoil_nodes_N_2_reader {
         dependency 'REQ-RDR-007:Parent:REQ-RQT-001' from 'REQ-RDR-007' to 'REQ-RQT-001';
         dependency 'REQ-RDR-007:Verified by:TC-RDR-007' from 'REQ-RDR-007' to 'TC-RDR-007';
         requirement def <'REQ-RDR-008'> ReqRdr008 {
-            doc /* The Reader shall provide the constraint of a requirement as an expression tree over attribute paths, literals, comparisons, logic, arithmetic, implication and always. */
+            doc /* The Reader shall provide the constraint of a requirement as expression trees over attribute paths, requirement values, literals, comparisons, logic, arithmetic, implication, conditional expressions and always. */
             attribute '@Title' = "Constraint expressions";
             attribute 'Level' = "high";
             attribute 'Subject' = "Reader"; // joined
             attribute 'Group' = "Reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "IF-006. Subset decided by the owner 2026-11-16 (OQ-9): no locals, no ports, no calls except implies and always.";
+            attribute 'Rationale' = "IF-006. Subset decided by the owner 2026-11-16 (OQ-9): locals are replaced by their expressions (A-68), no ports, no calls except implies and always.";
             attribute 'Parent' = "REQ-SYN-004";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RDR-008";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-68 (signed by maldun)";
         }
         dependency 'REQ-RDR-008:Parent:REQ-SYN-004' from 'REQ-RDR-008' to 'REQ-SYN-004';
         dependency 'REQ-RDR-008:Verified by:TC-RDR-008' from 'REQ-RDR-008' to 'TC-RDR-008';
@@ -395,6 +396,22 @@ package Spec_snakeoil_nodes_N_2_reader {
         dependency 'REQ-RDR-016:Parent:REQ-SYN-041' from 'REQ-RDR-016' to 'REQ-SYN-041';
         dependency 'REQ-RDR-016:Parent:REQ-SYN-042' from 'REQ-RDR-016' to 'REQ-SYN-042';
         dependency 'REQ-RDR-016:Verified by:TC-RDR-016' from 'REQ-RDR-016' to 'TC-RDR-016';
+        requirement def <'REQ-RDR-017'> ReqRdr017 {
+            doc /* The Reader shall provide each requirement with its subject, its conditions in source order, its own values and the name of the requirement that it is a version of. */
+            attribute '@Title' = "Demand forms in the model";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Reader"; // joined
+            attribute 'Group' = "Demand reading (node)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Needs a new version of IF-006: several conditions, values, base requirement, conditional expression.";
+            attribute 'Parent' = "REQ-SYN-043";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+        }
+        dependency 'REQ-RDR-017:Parent:REQ-SYN-043' from 'REQ-RDR-017' to 'REQ-SYN-043';
         //| ## Assumptions
         //|
         //| none

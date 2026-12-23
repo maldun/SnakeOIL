@@ -953,3 +953,15 @@ Approved by: maldun, 2026-11-2
 - Change: new texts for REQ-RQR-004, 016, 024, 035 and REQ-SRD-127; new rationale of REQ-SRD-027 and changed protected check TC-SRD-028. The requirement texts are applied; TC-SRD-028 is not changed yet.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-23
+
+## Amendment A-68 (approved 2026-12-23, drafted 2026-12-23): older reader requirements that contradict the demand forms
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a68-demand-reader.md`.
+- Change: new texts for REQ-RDR-008, REQ-RQR-018 and REQ-RQR-030. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-69 (proposed 2026-12-23, drafted 2026-12-23): REQ-RQR-030 split into two requirements
+- Source: wish of maldun (lint: too long, two sentences). Text: `amendment-a69-split-rqr-030.md`.
+- Change: shorter text for REQ-RQR-030; new REQ-RQR-054. Behavior unchanged. Nothing is changed yet.
+- Decided by:
+- Date:

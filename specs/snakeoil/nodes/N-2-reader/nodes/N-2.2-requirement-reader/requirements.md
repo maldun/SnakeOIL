@@ -11,6 +11,8 @@
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
 | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
 | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035 |
+| 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044 |
+| 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053 |
 
 ## Requirements
 
@@ -238,7 +240,7 @@
 ### REQ-RQR-018 – No constraint
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line. A misspelled or annotated constraint line is an error (REQ-RQR-030).
+- Text: If a requirement class has neither a constraint that the RequirementReader recognizes nor a base requirement, then the RequirementReader shall report a warning naming the class and its line.
 - Rationale: Found by the slice 3 verification (F-2): a misspelled `constrant` gave an empty requirement without a message. Owner decision 2026-11-19: a warning, so requirements that are prose only stay possible. A-24 (owner decision 2026-12-05) replaces this for the misspelled line itself: it is also an error (REQ-RQR-030); a requirement class without any constraint still gets only this warning. The requirement stays in the model without a constraint. Example: class `T` at line 12 without constraint gives a warning naming `T` at line 12, exit code 0.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -246,7 +248,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-018
 - Status: Approved
-- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error); Approved in batch in Emacs on 2026-12-11
+- History: A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun)
 
 ### REQ-RQR-019 – One constraint only
 - Level: low   Subject: RequirementReader
@@ -394,7 +396,7 @@
 ### REQ-RQR-030 – Other member in a requirement class
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it.
+- Text: If a requirement class body holds a statement other than its subject, a value, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it.
 - Rationale: Verification of G-MVP (second), G-1: a second condition under another name (`def upper`, `constraint2 = ...`), other assignments and nested classes were dropped. An annotated `constraint: T = ...` is not read and is such a statement. The error is at the line of the statement; where another requirement already reports the statement (subject forms, nested requirement class), that stays the one error.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -402,7 +404,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-032, TC-TRN-011
 - Status: Approved
-- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun)
 
 ### REQ-RQR-031 – Extra decorator on a requirement class
 - Level: low   Subject: RequirementReader
@@ -468,6 +470,222 @@
 - Verified by: TC-RQR-037
 - Status: Approved
 - History: A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-67 (signed by maldun)
+
+### REQ-RQR-036 – Requirement function
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read each top-level function decorated with `requirement` as a requirement with its id, name, docstring as prose and the subject that its only parameter names.
+- Rationale: Example: `def positive(c: Clock)` gives name positive, subject Clock.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-037 – Subject after self
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall take the subject of a constraint method with self from the annotation of its second parameter.
+- Rationale: Example: `def constraint(self, u: Usage)` gives subject Usage.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-038 – Requirement values
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read each assignment in a requirement class, other than subject and constraint, as a value with its name and expression.
+- Rationale: Example: `longest = 60.0`.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-039 – Version of a requirement
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read a requirement class derived from a requirement class with the name of the base and only the values given anew.
+- Rationale: The writer redefines only these (RQT-008). Example: `class Short(Long): longest = 5.0`.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-040 – Assert conditions
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read each assert statement of a constraint function as one condition, in source order.
+- Rationale: A checker can then name the demand that fails.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-041 – Conditions under if
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read an assert inside if statements as an implication from the conditions of those statements, each negated under else.
+- Rationale: Example: `if a: assert b` gives implies(a, b).
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-042 – Conditional expression
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read `b if a else c` in a constraint as a conditional expression with its three parts.
+- Rationale: The writer needs all three (RQT-007).
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-043 – Local names
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall replace each use of a local name of a constraint function by the expression assigned to it.
+- Rationale: The model has no local names.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-044 – Value references
+- Level: low   Subject: RequirementReader
+- Group: Demand reading
+- Text: The RequirementReader shall read `self.<name>` in a constraint as a reference to the requirement value of that name.
+- Rationale: The writer writes it as the attribute.
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-045 – Return True missing
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the function and its line.
+- Rationale: DGN-008.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-046 – Other statement
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a constraint function holds a statement outside assert, if, early local names and a final return, then the RequirementReader shall report an error naming the statement and its line.
+- Rationale: DGN-009. Also a name assigned twice.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-047 – Nothing demanded
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a constraint function demands nothing or an assert statement tests a tuple, then the RequirementReader shall report an error naming the line.
+- Rationale: DGN-010.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-048 – Two subjects
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If the subject assignment and the constraint parameter of a requirement class name different types, then the RequirementReader shall report an error naming both.
+- Rationale: DGN-011.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-049 – Unknown value
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a constraint uses `self.<name>` that neither the requirement nor its bases define, then the RequirementReader shall report an error naming the name and the line.
+- Rationale: DGN-012.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-050 – Written False
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a constraint has the constant False as one of its possible results, then the RequirementReader shall report a warning naming the requirement and the line.
+- Rationale: DGN-017.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-051 – Version without id
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a class derived from a requirement class has no requirement decorator, then the RequirementReader shall report an error naming the class.
+- Rationale: DGN-018.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-052 – Version with constraint
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If a class derived from a requirement class defines `constraint`, then the RequirementReader shall report an error naming the class and the line.
+- Rationale: DGN-019.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-RQR-053 – Assert with message
+- Level: low   Subject: RequirementReader
+- Group: Demand problems
+- Text: If an assert statement in a constraint function has a message, then the RequirementReader shall report an error naming the line.
+- Rationale: DGN-021.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 
