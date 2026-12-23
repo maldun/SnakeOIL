@@ -15,6 +15,7 @@
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 | 8 | Interface contracts | What the node hands to others | IF-001 |
+| 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039 |
 
 ## Requirements
 
@@ -476,6 +477,54 @@
 - Verified by: TC-LIB-035
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-LIB-036 – Requirement mark on functions
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide `requirement(id=...)` for a function as well as for a class, returning it unchanged with its type.
+- Rationale: Today mypy rejects it on a function (probe 2026-12-23, `type-var`). The decorator never changes what a function returns.
+- Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-LIB-037 – Unsafe mark in the library
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide the decorator `unsafe`, returning the function unchanged with its type.
+- Rationale: IF-001. Example: `@unsafe def half(x: float) -> float:`.
+- Parent: REQ-SYN-062
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-LIB-038 – Demand forms pass the checks
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall let a model that uses the forms of SYN-043 to SYN-046 pass strict mypy and ruff.
+- Rationale: A programmer's usual editor and style checks must accept what the language asks them to write.
+- Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+
+### REQ-LIB-039 – Misspelt name found by the type check
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall let strict mypy report a member that the part does not have when a demand uses it.
+- Rationale: OC-5 of G-BEHAVIOR.DEMAND: found without the translator. Example: `c.limt` for `c.limit` (probe 2026-12-23: found in the long form).
+- Parent: REQ-SYN-044
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Draft
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
 
 ## Assumptions
 

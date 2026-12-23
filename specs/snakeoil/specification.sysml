@@ -44,6 +44,11 @@ package Spec_snakeoil {
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
         //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+        //| | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061 |
+        //| | 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
+        //| | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
+        //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021 |
+        //| | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
         //|
         //| ## Requirements
         //|
@@ -181,7 +186,6 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-SYN-007";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-11-24";
-            // blank-after: 2
         }
         dependency 'REQ-SYN-007:Parent:FR-3' from 'REQ-SYN-007' to 'FR-3';
         dependency 'REQ-SYN-007:Verified by:TC-SYN-007' from 'REQ-SYN-007' to 'TC-SYN-007';
@@ -362,6 +366,708 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-016:Parent:HR-001' from 'REQ-SYN-016' to 'HR-001';
         dependency 'REQ-SYN-016:Verified by:TC-SRD-019' from 'REQ-SYN-016' to 'TC-SRD-019';
         dependency 'REQ-SYN-016:Verified by:TC-LIB-016' from 'REQ-SYN-016' to 'TC-LIB-016';
+        requirement def <'REQ-SYN-017'> ReqSyn017 {
+            doc /* The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows. */
+            attribute '@Title' = "Action definition class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-030, TC-LIB-018";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-017:Parent:FR-3' from 'REQ-SYN-017' to 'FR-3';
+        dependency 'REQ-SYN-017:Parent:HR-001' from 'REQ-SYN-017' to 'HR-001';
+        dependency 'REQ-SYN-017:Verified by:TC-SRD-030' from 'REQ-SYN-017' to 'TC-SRD-030';
+        dependency 'REQ-SYN-017:Verified by:TC-LIB-018' from 'REQ-SYN-017' to 'TC-LIB-018';
+        requirement def <'REQ-SYN-018'> ReqSyn018 {
+            doc /* The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class. */
+            attribute '@Title' = "Action usage statement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-033";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-018:Parent:FR-3' from 'REQ-SYN-018' to 'FR-3';
+        dependency 'REQ-SYN-018:Parent:HR-001' from 'REQ-SYN-018' to 'HR-001';
+        dependency 'REQ-SYN-018:Verified by:TC-SRD-033' from 'REQ-SYN-018' to 'TC-SRD-033';
+        requirement def <'REQ-SYN-019'> ReqSyn019 {
+            doc /* The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter. */
+            attribute '@Title' = "Action parameters";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-031, TC-LIB-019";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-019:Parent:FR-3' from 'REQ-SYN-019' to 'FR-3';
+        dependency 'REQ-SYN-019:Parent:HR-001' from 'REQ-SYN-019' to 'HR-001';
+        dependency 'REQ-SYN-019:Verified by:TC-SRD-031' from 'REQ-SYN-019' to 'TC-SRD-031';
+        dependency 'REQ-SYN-019:Verified by:TC-LIB-019' from 'REQ-SYN-019' to 'TC-LIB-019';
+        requirement def <'REQ-SYN-020'> ReqSyn020 {
+            doc /* The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions. */
+            attribute '@Title' = "Succession flow";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-032, TC-LIB-020";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-020:Parent:FR-3' from 'REQ-SYN-020' to 'FR-3';
+        dependency 'REQ-SYN-020:Parent:HR-001' from 'REQ-SYN-020' to 'HR-001';
+        dependency 'REQ-SYN-020:Verified by:TC-SRD-032' from 'REQ-SYN-020' to 'TC-SRD-032';
+        dependency 'REQ-SYN-020:Verified by:TC-LIB-020' from 'REQ-SYN-020' to 'TC-LIB-020';
+        requirement def <'REQ-SYN-021'> ReqSyn021 {
+            doc /* The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters. */
+            attribute '@Title' = "Perform statement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-034, TC-LIB-020";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-021:Parent:FR-3' from 'REQ-SYN-021' to 'FR-3';
+        dependency 'REQ-SYN-021:Parent:HR-001' from 'REQ-SYN-021' to 'HR-001';
+        dependency 'REQ-SYN-021:Verified by:TC-SRD-034' from 'REQ-SYN-021' to 'TC-SRD-034';
+        dependency 'REQ-SYN-021:Verified by:TC-LIB-020' from 'REQ-SYN-021' to 'TC-LIB-020';
+        requirement def <'REQ-SYN-022'> ReqSyn022 {
+            doc /* The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface. */
+            attribute '@Title' = "Perform in an interface";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.";
+            attribute 'Parent' = "FR-3, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-035, TC-LIB-020";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-022:Parent:FR-3' from 'REQ-SYN-022' to 'FR-3';
+        dependency 'REQ-SYN-022:Parent:HR-001' from 'REQ-SYN-022' to 'HR-001';
+        dependency 'REQ-SYN-022:Verified by:TC-SRD-035' from 'REQ-SYN-022' to 'TC-SRD-035';
+        dependency 'REQ-SYN-022:Verified by:TC-LIB-020' from 'REQ-SYN-022' to 'TC-LIB-020';
+        requirement def <'REQ-SYN-023'> ReqSyn023 {
+            doc /* The SnakeOILSystem shall accept annotated members of the form name: attribute[T] in a class derived from Attribute as the attributes of an attribute definition. */
+            attribute '@Title' = "Attribute definition members";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OMG training 02 has `attribute def VehicleStatus { attribute gearSetting : Integer; }`. Example: `class VehicleStatus(Attribute): gear_setting: attribute[int]`; a part member `status: attribute[VehicleStatus]` is typed by it.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-059, TC-SRD-060";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-023:Parent:FR-10' from 'REQ-SYN-023' to 'FR-10';
+        dependency 'REQ-SYN-023:Parent:HR-001' from 'REQ-SYN-023' to 'HR-001';
+        dependency 'REQ-SYN-023:Verified by:TC-SRD-059' from 'REQ-SYN-023' to 'TC-SRD-059';
+        dependency 'REQ-SYN-023:Verified by:TC-SRD-060' from 'REQ-SYN-023' to 'TC-SRD-060';
+        requirement def <'REQ-SYN-024'> ReqSyn024 {
+            doc /* The SnakeOILSystem shall accept an annotated member of the form name: Ref[P], with P a part class of the model, as a reference part. */
+            attribute '@Title' = "Reference part form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 02: `ref part driver : Person;`. Example: `driver: Ref[Person]`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-061";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-024:Parent:FR-10' from 'REQ-SYN-024' to 'FR-10';
+        dependency 'REQ-SYN-024:Parent:HR-001' from 'REQ-SYN-024' to 'HR-001';
+        dependency 'REQ-SYN-024:Verified by:TC-SRD-061' from 'REQ-SYN-024' to 'TC-SRD-061';
+        requirement def <'REQ-SYN-025'> ReqSyn025 {
+            doc /* The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition. */
+            attribute '@Title' = "Abstract part form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-062";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-025:Parent:FR-10' from 'REQ-SYN-025' to 'FR-10';
+        dependency 'REQ-SYN-025:Parent:HR-001' from 'REQ-SYN-025' to 'HR-001';
+        dependency 'REQ-SYN-025:Verified by:TC-SRD-062' from 'REQ-SYN-025' to 'TC-SRD-062';
+        requirement def <'REQ-SYN-026'> ReqSyn026 {
+            doc /* The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them. */
+            attribute '@Title' = "Specialization form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-063, TC-SRD-064";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-026:Parent:FR-10' from 'REQ-SYN-026' to 'FR-10';
+        dependency 'REQ-SYN-026:Parent:HR-001' from 'REQ-SYN-026' to 'HR-001';
+        dependency 'REQ-SYN-026:Verified by:TC-SRD-063' from 'REQ-SYN-026' to 'TC-SRD-063';
+        dependency 'REQ-SYN-026:Verified by:TC-SRD-064' from 'REQ-SYN-026' to 'TC-SRD-064';
+        requirement def <'REQ-SYN-027'> ReqSyn027 {
+            doc /* The SnakeOILSystem shall accept the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the multiplicity [*], [n] or [lo..hi]. */
+            attribute '@Title' = "Multiplicity form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 04 and 05: `[*]`, `[4]`, `[4..6]`. `Many[P, 4]` fails strict mypy, so the bounds are `Literal` types (spike 2026-11-28, decision of maldun).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-065, TC-SRD-066";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-027:Parent:FR-10' from 'REQ-SYN-027' to 'FR-10';
+        dependency 'REQ-SYN-027:Parent:HR-001' from 'REQ-SYN-027' to 'HR-001';
+        dependency 'REQ-SYN-027:Verified by:TC-SRD-065' from 'REQ-SYN-027' to 'TC-SRD-065';
+        dependency 'REQ-SYN-027:Verified by:TC-SRD-066' from 'REQ-SYN-027' to 'TC-SRD-066';
+        requirement def <'REQ-SYN-028'> ReqSyn028 {
+            doc /* The SnakeOILSystem shall accept the value subsets("name") of a part member as a subsetting of the member of the same part class with that name. */
+            attribute '@Title' = "Subsetting form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 04: `part eng : Engine subsets parts;`. The name is a string, because the member is no name in the class body (ruff F821, spike 2026-11-28). Example: `eng: Engine = subsets(\"parts\")`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-067, TC-SRD-068";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-028:Parent:FR-10' from 'REQ-SYN-028' to 'FR-10';
+        dependency 'REQ-SYN-028:Parent:HR-001' from 'REQ-SYN-028' to 'HR-001';
+        dependency 'REQ-SYN-028:Verified by:TC-SRD-067' from 'REQ-SYN-028' to 'TC-SRD-067';
+        dependency 'REQ-SYN-028:Verified by:TC-SRD-068' from 'REQ-SYN-028' to 'TC-SRD-068';
+        requirement def <'REQ-SYN-029'> ReqSyn029 {
+            doc /* The SnakeOILSystem shall accept the value redefines(Class.member) of a part member as a redefinition of that member of a general type. */
+            attribute '@Title' = "Redefinition form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 05: `part smallEng : SmallEngine redefines eng;`. Example: `small_eng: SmallEngine = redefines(Vehicle.eng)`. The anonymous `part redefines cyl[4]` of the OMG file is written with a name (deviation of OC-1, decision of maldun 2026-11-28).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-069, TC-SRD-070";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-029:Parent:FR-10' from 'REQ-SYN-029' to 'FR-10';
+        dependency 'REQ-SYN-029:Parent:HR-001' from 'REQ-SYN-029' to 'HR-001';
+        dependency 'REQ-SYN-029:Verified by:TC-SRD-069' from 'REQ-SYN-029' to 'TC-SRD-069';
+        dependency 'REQ-SYN-029:Verified by:TC-SRD-070' from 'REQ-SYN-029' to 'TC-SRD-070';
+        requirement def <'REQ-SYN-030'> ReqSyn030 {
+            doc /* The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member. */
+            attribute '@Title' = "Library import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-071, TC-SRD-072";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-030:Parent:FR-10' from 'REQ-SYN-030' to 'FR-10';
+        dependency 'REQ-SYN-030:Parent:HR-001' from 'REQ-SYN-030' to 'HR-001';
+        dependency 'REQ-SYN-030:Verified by:TC-SRD-071' from 'REQ-SYN-030' to 'TC-SRD-071';
+        dependency 'REQ-SYN-030:Verified by:TC-SRD-072' from 'REQ-SYN-030' to 'TC-SRD-072';
+        requirement def <'REQ-SYN-031'> ReqSyn031 {
+            doc /* The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
+            attribute '@Title' = "Library module alias and qualified name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-073, TC-SRD-074";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-031:Parent:FR-10' from 'REQ-SYN-031' to 'FR-10';
+        dependency 'REQ-SYN-031:Parent:HR-001' from 'REQ-SYN-031' to 'HR-001';
+        dependency 'REQ-SYN-031:Verified by:TC-SRD-073' from 'REQ-SYN-031' to 'TC-SRD-073';
+        dependency 'REQ-SYN-031:Verified by:TC-SRD-074' from 'REQ-SYN-031' to 'TC-SRD-074';
+        requirement def <'REQ-SYN-032'> ReqSyn032 {
+            doc /* The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import. */
+            attribute '@Title' = "Public import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-075, TC-SRD-077";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-032:Parent:FR-10' from 'REQ-SYN-032' to 'FR-10';
+        dependency 'REQ-SYN-032:Parent:HR-001' from 'REQ-SYN-032' to 'HR-001';
+        dependency 'REQ-SYN-032:Verified by:TC-SRD-075' from 'REQ-SYN-032' to 'TC-SRD-075';
+        dependency 'REQ-SYN-032:Verified by:TC-SRD-077' from 'REQ-SYN-032' to 'TC-SRD-077';
+        requirement def <'REQ-SYN-033'> ReqSyn033 {
+            doc /* The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility. */
+            attribute '@Title' = "Visibility of a definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-076, TC-SRD-077";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-033:Parent:FR-10' from 'REQ-SYN-033' to 'FR-10';
+        dependency 'REQ-SYN-033:Parent:HR-001' from 'REQ-SYN-033' to 'HR-001';
+        dependency 'REQ-SYN-033:Verified by:TC-SRD-076' from 'REQ-SYN-033' to 'TC-SRD-076';
+        dependency 'REQ-SYN-033:Verified by:TC-SRD-077' from 'REQ-SYN-033' to 'TC-SRD-077';
+        requirement def <'REQ-SYN-034'> ReqSyn034 {
+            doc /* The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias. */
+            attribute '@Title' = "Alias form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-078, TC-SRD-079";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-034:Parent:FR-10' from 'REQ-SYN-034' to 'FR-10';
+        dependency 'REQ-SYN-034:Parent:HR-001' from 'REQ-SYN-034' to 'HR-001';
+        dependency 'REQ-SYN-034:Verified by:TC-SRD-078' from 'REQ-SYN-034' to 'TC-SRD-078';
+        dependency 'REQ-SYN-034:Verified by:TC-SRD-079' from 'REQ-SYN-034' to 'TC-SRD-079';
+        requirement def <'REQ-SYN-035'> ReqSyn035 {
+            doc /* The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition. */
+            attribute '@Title' = "Documentation by docstring";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-080, TC-SRD-081";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-035:Parent:FR-10' from 'REQ-SYN-035' to 'FR-10';
+        dependency 'REQ-SYN-035:Parent:HR-001' from 'REQ-SYN-035' to 'HR-001';
+        dependency 'REQ-SYN-035:Verified by:TC-SRD-080' from 'REQ-SYN-035' to 'TC-SRD-080';
+        dependency 'REQ-SYN-035:Verified by:TC-SRD-081' from 'REQ-SYN-035' to 'TC-SRD-081';
+        requirement def <'REQ-SYN-036'> ReqSyn036 {
+            doc /* The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package. */
+            attribute '@Title' = "Comment forms";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-082, TC-SRD-083, TC-SRD-085";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-036:Parent:FR-10' from 'REQ-SYN-036' to 'FR-10';
+        dependency 'REQ-SYN-036:Parent:HR-001' from 'REQ-SYN-036' to 'HR-001';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-082' from 'REQ-SYN-036' to 'TC-SRD-082';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-083' from 'REQ-SYN-036' to 'TC-SRD-083';
+        dependency 'REQ-SYN-036:Verified by:TC-SRD-085' from 'REQ-SYN-036' to 'TC-SRD-085';
+        requirement def <'REQ-SYN-037'> ReqSyn037 {
+            doc /* The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias. */
+            attribute '@Title' = "Documentation and comment of an alias";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc(\"Documentation of the alias.\", about=Car)`.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-084, TC-SRD-085";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-037:Parent:FR-10' from 'REQ-SYN-037' to 'FR-10';
+        dependency 'REQ-SYN-037:Parent:HR-001' from 'REQ-SYN-037' to 'HR-001';
+        dependency 'REQ-SYN-037:Verified by:TC-SRD-084' from 'REQ-SYN-037' to 'TC-SRD-084';
+        dependency 'REQ-SYN-037:Verified by:TC-SRD-085' from 'REQ-SYN-037' to 'TC-SRD-085';
+        requirement def <'REQ-SYN-038'> ReqSyn038 {
+            doc /* The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition. */
+            attribute '@Title' = "Requirement definition without constraint";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-100, TC-SRD-101";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-038:Parent:FR-10' from 'REQ-SYN-038' to 'FR-10';
+        dependency 'REQ-SYN-038:Parent:HR-001' from 'REQ-SYN-038' to 'HR-001';
+        dependency 'REQ-SYN-038:Verified by:TC-SRD-100' from 'REQ-SYN-038' to 'TC-SRD-100';
+        dependency 'REQ-SYN-038:Verified by:TC-SRD-101' from 'REQ-SYN-038' to 'TC-SRD-101';
+        requirement def <'REQ-SYN-039'> ReqSyn039 {
+            doc /* The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition. */
+            attribute '@Title' = "Derivation definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-102, TC-SRD-103";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-039:Parent:FR-10' from 'REQ-SYN-039' to 'FR-10';
+        dependency 'REQ-SYN-039:Parent:HR-001' from 'REQ-SYN-039' to 'HR-001';
+        dependency 'REQ-SYN-039:Verified by:TC-SRD-102' from 'REQ-SYN-039' to 'TC-SRD-102';
+        dependency 'REQ-SYN-039:Verified by:TC-SRD-103' from 'REQ-SYN-039' to 'TC-SRD-103';
+        requirement def <'REQ-SYN-040'> ReqSyn040 {
+            doc /* The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages. */
+            attribute '@Title' = "Part usage with nested usages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-104, TC-SRD-105";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-040:Parent:FR-10' from 'REQ-SYN-040' to 'FR-10';
+        dependency 'REQ-SYN-040:Parent:HR-001' from 'REQ-SYN-040' to 'HR-001';
+        dependency 'REQ-SYN-040:Verified by:TC-SRD-104' from 'REQ-SYN-040' to 'TC-SRD-104';
+        dependency 'REQ-SYN-040:Verified by:TC-SRD-105' from 'REQ-SYN-040' to 'TC-SRD-105';
+        requirement def <'REQ-SYN-041'> ReqSyn041 {
+            doc /* The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls. */
+            attribute '@Title' = "Usage context with part members, reference and satisfy";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by=\"system.sub1\")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-041:Parent:FR-10' from 'REQ-SYN-041' to 'FR-10';
+        dependency 'REQ-SYN-041:Parent:HR-001' from 'REQ-SYN-041' to 'HR-001';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-106' from 'REQ-SYN-041' to 'TC-SRD-106';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-107' from 'REQ-SYN-041' to 'TC-SRD-107';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-108' from 'REQ-SYN-041' to 'TC-SRD-108';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-111' from 'REQ-SYN-041' to 'TC-SRD-111';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-131' from 'REQ-SYN-041' to 'TC-SRD-131';
+        dependency 'REQ-SYN-041:Verified by:TC-SRD-132' from 'REQ-SYN-041' to 'TC-SRD-132';
+        requirement def <'REQ-SYN-042'> ReqSyn042 {
+            doc /* The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations. */
+            attribute '@Title' = "Derivation usage";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation forms (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.";
+            attribute 'Parent' = "FR-10, HR-001";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-SRD-109, TC-SRD-110";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-SYN-042:Parent:FR-10' from 'REQ-SYN-042' to 'FR-10';
+        dependency 'REQ-SYN-042:Parent:HR-001' from 'REQ-SYN-042' to 'HR-001';
+        dependency 'REQ-SYN-042:Verified by:TC-SRD-109' from 'REQ-SYN-042' to 'TC-SRD-109';
+        dependency 'REQ-SYN-042:Verified by:TC-SRD-110' from 'REQ-SYN-042' to 'TC-SRD-110';
+        requirement def <'REQ-SYN-043'> ReqSyn043 {
+            doc /* The SnakeOILSystem shall read a top-level function decorated with `requirement(id=...)` as a requirement whose subject is the type of its only parameter. */
+            attribute '@Title' = "Requirement as a function";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Short form for simple requirements (gap 14). Example: `@requirement(id=\"R1\") def positive(c: Clock) -> bool: return c.limit > 0.0`. The name of the function is the name of the requirement, its docstring is the prose.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-043:Parent:FR-4' from 'REQ-SYN-043' to 'FR-4';
+        dependency 'REQ-SYN-043:Parent:FR-1' from 'REQ-SYN-043' to 'FR-1';
+        requirement def <'REQ-SYN-044'> ReqSyn044 {
+            doc /* The SnakeOILSystem shall read `def constraint(self, u: T) -> bool` of a requirement class as its constraint, where u is the subject of type T and self is the requirement. */
+            attribute '@Title' = "Constraint method with self";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Form for larger requirements (gap 15). The base class stays free for SYN-046, and it is always visible whose value is meant.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-044:Parent:FR-4' from 'REQ-SYN-044' to 'FR-4';
+        dependency 'REQ-SYN-044:Parent:FR-1' from 'REQ-SYN-044' to 'FR-1';
+        requirement def <'REQ-SYN-045'> ReqSyn045 {
+            doc /* The SnakeOILSystem shall read an assignment in a requirement class, other than subject and constraint, as a value of the requirement that its constraint reaches as `self.<name>`. */
+            attribute '@Title' = "Values of a requirement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `longest = 60.0`, used as `u.elapsed <= self.longest`.";
+            attribute 'Parent' = "FR-4";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-045:Parent:FR-4' from 'REQ-SYN-045' to 'FR-4';
+        requirement def <'REQ-SYN-046'> ReqSyn046 {
+            doc /* The SnakeOILSystem shall read a requirement class derived from another requirement class as a specialization that keeps the constraint and every value not given anew. */
+            attribute '@Title' = "Version of a requirement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class Short(Long): longest = 5.0`.";
+            attribute 'Parent' = "FR-4";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-046:Parent:FR-4' from 'REQ-SYN-046' to 'FR-4';
+        requirement def <'REQ-SYN-047'> ReqSyn047 {
+            doc /* The SnakeOILSystem shall read each assert statement in a constraint function as a condition that holds whenever the conditions of the if statements around it hold. */
+            attribute '@Title' = "Assert as a demand";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand statements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`if a: assert b` means `implies(a, b)`; under `else` the condition of the `if` counts as false (gap 18). Decided by maldun as the readable form.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-047:Parent:FR-4' from 'REQ-SYN-047' to 'FR-4';
+        dependency 'REQ-SYN-047:Parent:FR-1' from 'REQ-SYN-047' to 'FR-1';
+        requirement def <'REQ-SYN-048'> ReqSyn048 {
+            doc /* The SnakeOILSystem shall read `b if a else c` in a constraint as: b where a holds, and c otherwise within requirements. */
+            attribute '@Title' = "Conditional expression";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand statements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`b if a else True` is the one-line form of `implies(a, b)`.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-048:Parent:FR-4' from 'REQ-SYN-048' to 'FR-4';
+        dependency 'REQ-SYN-048:Parent:FR-1' from 'REQ-SYN-048' to 'FR-1';
+        requirement def <'REQ-SYN-049'> ReqSyn049 {
+            doc /* The SnakeOILSystem shall accept assignments to new local names before the first other statement of a constraint function and read each name as the assigned expression. */
+            attribute '@Title' = "Named values in a constraint function";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand statements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `is_closed: Status = Status.CLOSED`, as maldun wrote in REQ-AC-002. Assigning a name twice is refused (DGN-009).";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-049:Parent:FR-4' from 'REQ-SYN-049' to 'FR-4';
+        dependency 'REQ-SYN-049:Parent:FR-1' from 'REQ-SYN-049' to 'FR-1';
+        requirement def <'REQ-SYN-050'> ReqSyn050 {
+            doc /* The SnakeOILSystem shall read a constraint without `always` as a condition that holds at every moment. */
+            attribute '@Title' = "Always is understood";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand statements";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decided by maldun. `always(p)` stays allowed and means the same (REQ-SYN-011, REQ-LIB-011). The result does not change: the comment of REQ-RQT-005 is still written only where the model says `always`.";
+            attribute 'Parent' = "FR-4";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-050:Parent:FR-4' from 'REQ-SYN-050' to 'FR-4';
+        requirement def <'REQ-SYN-061'> ReqSyn061 {
+            doc /* The SnakeOILSystem shall read the name of a requirement function as the name of the requirement and its docstring as the prose. */
+            attribute '@Title' = "Name and prose of a requirement function";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same as for a requirement class (RQR-001, RQR-003). Example: `def positive(c: Clock)` with id R1 gives id R1, name positive.";
+            attribute 'Parent' = "FR-4, FR-1";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-061:Parent:FR-4' from 'REQ-SYN-061' to 'FR-4';
+        dependency 'REQ-SYN-061:Parent:FR-1' from 'REQ-SYN-061' to 'FR-1';
+        requirement def <'REQ-SYN-062'> ReqSyn062 {
+            doc /* The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result without a message. */
+            attribute '@Title' = "Unsafe mark";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Unmarked functions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The simplest mark for a helper that is not checked; brought forward from G-BEHAVIOR.UNSAFE so that the warning of DGN-020 can be answered. Example: `@unsafe def half(x: float) -> float:`.";
+            attribute 'Parent' = "FR-21, FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-SYN-062:Parent:FR-21' from 'REQ-SYN-062' to 'FR-21';
+        dependency 'REQ-SYN-062:Parent:FR-13' from 'REQ-SYN-062' to 'FR-13';
         requirement def <'REQ-STR-001'> ReqStr001 {
             doc /* When a model is translated, the SnakeOILSystem shall write one SysML package named after the model module. */
             attribute '@Title' = "SysML package";
@@ -644,6 +1350,543 @@ package Spec_snakeoil {
         dependency 'REQ-STR-015:Parent:FR-3' from 'REQ-STR-015' to 'FR-3';
         dependency 'REQ-STR-015:Verified by:TC-SWR-021' from 'REQ-STR-015' to 'TC-SWR-021';
         dependency 'REQ-STR-015:Verified by:TC-TRN-004' from 'REQ-STR-015' to 'TC-TRN-004';
+        requirement def <'REQ-STR-016'> ReqStr016 {
+            doc /* The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside. */
+            attribute '@Title' = "Action definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-024, TC-TRN-005";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-016:Parent:FR-3' from 'REQ-STR-016' to 'FR-3';
+        dependency 'REQ-STR-016:Verified by:TC-SWR-024' from 'REQ-STR-016' to 'TC-SWR-024';
+        dependency 'REQ-STR-016:Verified by:TC-TRN-005' from 'REQ-STR-016' to 'TC-TRN-005';
+        requirement def <'REQ-STR-017'> ReqStr017 {
+            doc /* The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition. */
+            attribute '@Title' = "Action usages";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `action illuminateRegion : IlluminateRegion;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-027, TC-TRN-005";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-017:Parent:FR-3' from 'REQ-STR-017' to 'FR-3';
+        dependency 'REQ-STR-017:Verified by:TC-SWR-027' from 'REQ-STR-017' to 'TC-SWR-027';
+        dependency 'REQ-STR-017:Verified by:TC-TRN-005' from 'REQ-STR-017' to 'TC-TRN-005';
+        requirement def <'REQ-STR-018'> ReqStr018 {
+            doc /* The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters. */
+            attribute '@Title' = "Succession flows";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-026, TC-TRN-005";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-018:Parent:FR-3' from 'REQ-STR-018' to 'FR-3';
+        dependency 'REQ-STR-018:Verified by:TC-SWR-026' from 'REQ-STR-018' to 'TC-SWR-026';
+        dependency 'REQ-STR-018:Verified by:TC-TRN-005' from 'REQ-STR-018' to 'TC-TRN-005';
+        requirement def <'REQ-STR-019'> ReqStr019 {
+            doc /* The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument. */
+            attribute '@Title' = "Performs with bindings";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-028, TC-TRN-005";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-019:Parent:FR-3' from 'REQ-STR-019' to 'FR-3';
+        dependency 'REQ-STR-019:Verified by:TC-SWR-028' from 'REQ-STR-019' to 'TC-SWR-028';
+        dependency 'REQ-STR-019:Verified by:TC-TRN-005' from 'REQ-STR-019' to 'TC-TRN-005';
+        requirement def <'REQ-STR-020'> ReqStr020 {
+            doc /* The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface. */
+            attribute '@Title' = "Performs in interfaces";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Action translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.";
+            attribute 'Parent' = "FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-029, TC-TRN-005";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-020:Parent:FR-3' from 'REQ-STR-020' to 'FR-3';
+        dependency 'REQ-STR-020:Verified by:TC-SWR-029' from 'REQ-STR-020' to 'TC-SWR-029';
+        dependency 'REQ-STR-020:Verified by:TC-TRN-005' from 'REQ-STR-020' to 'TC-TRN-005';
+        requirement def <'REQ-STR-021'> ReqStr021 {
+            doc /* The SnakeOILSystem shall write the attribute members of an attribute class as attribute usages inside the SysML attribute definition. */
+            attribute '@Title' = "Attribute definition members translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-041";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-021:Parent:FR-10' from 'REQ-STR-021' to 'FR-10';
+        dependency 'REQ-STR-021:Verified by:TC-SWR-041' from 'REQ-STR-021' to 'TC-SWR-041';
+        requirement def <'REQ-STR-022'> ReqStr022 {
+            doc /* The SnakeOILSystem shall write a Ref member as a SysML reference part usage. */
+            attribute '@Title' = "Reference part translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `ref part driver : Person;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-042";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-022:Parent:FR-10' from 'REQ-STR-022' to 'FR-10';
+        dependency 'REQ-STR-022:Verified by:TC-SWR-042' from 'REQ-STR-022' to 'TC-SWR-042';
+        requirement def <'REQ-STR-023'> ReqStr023 {
+            doc /* The SnakeOILSystem shall write an abstract part class as an abstract part definition. */
+            attribute '@Title' = "Abstract part translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `abstract part def Vehicle {`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-043";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-023:Parent:FR-10' from 'REQ-STR-023' to 'FR-10';
+        dependency 'REQ-STR-023:Verified by:TC-SWR-043' from 'REQ-STR-023' to 'TC-SWR-043';
+        requirement def <'REQ-STR-024'> ReqStr024 {
+            doc /* The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition. */
+            attribute '@Title' = "Specialization translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part def PoweredVehicle :> Vehicle { ... }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-044";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-024:Parent:FR-10' from 'REQ-STR-024' to 'FR-10';
+        dependency 'REQ-STR-024:Verified by:TC-SWR-044' from 'REQ-STR-024' to 'TC-SWR-044';
+        requirement def <'REQ-STR-025'> ReqStr025 {
+            doc /* The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type. */
+            attribute '@Title' = "Multiplicity translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part wheels : Wheel[4] subsets parts;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-045";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-025:Parent:FR-10' from 'REQ-STR-025' to 'FR-10';
+        dependency 'REQ-STR-025:Verified by:TC-SWR-045' from 'REQ-STR-025' to 'TC-SWR-045';
+        requirement def <'REQ-STR-026'> ReqStr026 {
+            doc /* The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member. */
+            attribute '@Title' = "Subsetting translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part eng : Engine subsets parts;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-046";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-026:Parent:FR-10' from 'REQ-STR-026' to 'FR-10';
+        dependency 'REQ-STR-026:Verified by:TC-SWR-046' from 'REQ-STR-026' to 'TC-SWR-046';
+        requirement def <'REQ-STR-027'> ReqStr027 {
+            doc /* The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member. */
+            attribute '@Title' = "Redefinition translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part smallEng : SmallEngine redefines eng;`; a member with the same name as the redefined one is written `part cyl : Cylinder[4] redefines cyl;` (PRT-17).";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-047";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-027:Parent:FR-10' from 'REQ-STR-027' to 'FR-10';
+        dependency 'REQ-STR-027:Verified by:TC-SWR-047' from 'REQ-STR-027' to 'TC-SWR-047';
+        requirement def <'REQ-STR-028'> ReqStr028 {
+            doc /* The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility. */
+            attribute '@Title' = "Imports translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-048, TC-SWR-049, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-028:Parent:FR-10' from 'REQ-STR-028' to 'FR-10';
+        dependency 'REQ-STR-028:Verified by:TC-SWR-048' from 'REQ-STR-028' to 'TC-SWR-048';
+        dependency 'REQ-STR-028:Verified by:TC-SWR-049' from 'REQ-STR-028' to 'TC-SWR-049';
+        dependency 'REQ-STR-028:Verified by:TC-TRN-008' from 'REQ-STR-028' to 'TC-TRN-008';
+        requirement def <'REQ-STR-029'> ReqStr029 {
+            doc /* The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition. */
+            attribute '@Title' = "Visibility translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `private part def Automobile { }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-050, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-029:Parent:FR-10' from 'REQ-STR-029' to 'FR-10';
+        dependency 'REQ-STR-029:Verified by:TC-SWR-050' from 'REQ-STR-029' to 'TC-SWR-050';
+        dependency 'REQ-STR-029:Verified by:TC-TRN-008' from 'REQ-STR-029' to 'TC-TRN-008';
+        requirement def <'REQ-STR-030'> ReqStr030 {
+            doc /* The SnakeOILSystem shall write an alias of the model as a SysML alias. */
+            attribute '@Title' = "Alias translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-051, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-030:Parent:FR-10' from 'REQ-STR-030' to 'FR-10';
+        dependency 'REQ-STR-030:Verified by:TC-SWR-051' from 'REQ-STR-030' to 'TC-SWR-051';
+        dependency 'REQ-STR-030:Verified by:TC-TRN-008' from 'REQ-STR-030' to 'TC-TRN-008';
+        requirement def <'REQ-STR-031'> ReqStr031 {
+            doc /* The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it. */
+            attribute '@Title' = "Documentation translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-053, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-031:Parent:FR-10' from 'REQ-STR-031' to 'FR-10';
+        dependency 'REQ-STR-031:Verified by:TC-SWR-053' from 'REQ-STR-031' to 'TC-SWR-053';
+        dependency 'REQ-STR-031:Verified by:TC-TRN-008' from 'REQ-STR-031' to 'TC-TRN-008';
+        requirement def <'REQ-STR-032'> ReqStr032 {
+            doc /* The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element. */
+            attribute '@Title' = "Comment translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-054, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-032:Parent:FR-10' from 'REQ-STR-032' to 'FR-10';
+        dependency 'REQ-STR-032:Verified by:TC-SWR-054' from 'REQ-STR-032' to 'TC-SWR-054';
+        dependency 'REQ-STR-032:Verified by:TC-TRN-008' from 'REQ-STR-032' to 'TC-TRN-008';
+        requirement def <'REQ-STR-033'> ReqStr033 {
+            doc /* The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias. */
+            attribute '@Title' = "Alias body translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `alias Car for Automobile { doc /* ... */ }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-052, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-033:Parent:FR-10' from 'REQ-STR-033' to 'FR-10';
+        dependency 'REQ-STR-033:Verified by:TC-SWR-052' from 'REQ-STR-033' to 'TC-SWR-052';
+        dependency 'REQ-STR-033:Verified by:TC-TRN-008' from 'REQ-STR-033' to 'TC-TRN-008';
+        requirement def <'REQ-STR-034'> ReqStr034 {
+            doc /* The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name. */
+            attribute '@Title' = "Qualified library type translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Package translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute torque : ISQ::TorqueValue;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-055, TC-TRN-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-034:Parent:FR-10' from 'REQ-STR-034' to 'FR-10';
+        dependency 'REQ-STR-034:Verified by:TC-SWR-055' from 'REQ-STR-034' to 'TC-SWR-055';
+        dependency 'REQ-STR-034:Verified by:TC-TRN-008' from 'REQ-STR-034' to 'TC-TRN-008';
+        requirement def <'REQ-STR-035'> ReqStr035 {
+            doc /* The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition. */
+            attribute '@Title' = "Requirement definition translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `requirement def Req1;`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-061, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-035:Parent:FR-10' from 'REQ-STR-035' to 'FR-10';
+        dependency 'REQ-STR-035:Verified by:TC-SWR-061' from 'REQ-STR-035' to 'TC-SWR-061';
+        dependency 'REQ-STR-035:Verified by:TC-TRN-009' from 'REQ-STR-035' to 'TC-TRN-009';
+        requirement def <'REQ-STR-036'> ReqStr036 {
+            doc /* The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends. */
+            attribute '@Title' = "Derivation definition translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-062, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-036:Parent:FR-10' from 'REQ-STR-036' to 'FR-10';
+        dependency 'REQ-STR-036:Verified by:TC-SWR-062' from 'REQ-STR-036' to 'TC-SWR-062';
+        dependency 'REQ-STR-036:Verified by:TC-TRN-009' from 'REQ-STR-036' to 'TC-TRN-009';
+        requirement def <'REQ-STR-037'> ReqStr037 {
+            doc /* The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage. */
+            attribute '@Title' = "Part usage translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-063, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-037:Parent:FR-10' from 'REQ-STR-037' to 'FR-10';
+        dependency 'REQ-STR-037:Verified by:TC-SWR-063' from 'REQ-STR-037' to 'TC-SWR-063';
+        dependency 'REQ-STR-037:Verified by:TC-TRN-009' from 'REQ-STR-037' to 'TC-TRN-009';
+        requirement def <'REQ-STR-038'> ReqStr038 {
+            doc /* The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage. */
+            attribute '@Title' = "Usage context translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-064, TC-SWR-065, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-038:Parent:FR-10' from 'REQ-STR-038' to 'FR-10';
+        dependency 'REQ-STR-038:Verified by:TC-SWR-064' from 'REQ-STR-038' to 'TC-SWR-064';
+        dependency 'REQ-STR-038:Verified by:TC-SWR-065' from 'REQ-STR-038' to 'TC-SWR-065';
+        dependency 'REQ-STR-038:Verified by:TC-TRN-009' from 'REQ-STR-038' to 'TC-TRN-009';
+        requirement def <'REQ-STR-039'> ReqStr039 {
+            doc /* The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations. */
+            attribute '@Title' = "Derivation usage translation";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-066, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-039:Parent:FR-10' from 'REQ-STR-039' to 'FR-10';
+        dependency 'REQ-STR-039:Verified by:TC-SWR-066' from 'REQ-STR-039' to 'TC-SWR-066';
+        dependency 'REQ-STR-039:Verified by:TC-TRN-009' from 'REQ-STR-039' to 'TC-TRN-009';
+        requirement def <'REQ-STR-040'> ReqStr040 {
+            doc /* The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage. */
+            attribute '@Title' = "Derivation library import";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-067, TC-TRN-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-040:Parent:FR-10' from 'REQ-STR-040' to 'FR-10';
+        dependency 'REQ-STR-040:Verified by:TC-SWR-067' from 'REQ-STR-040' to 'TC-SWR-067';
+        dependency 'REQ-STR-040:Verified by:TC-TRN-009' from 'REQ-STR-040' to 'TC-TRN-009';
+        requirement def <'REQ-STR-041'> ReqStr041 {
+            doc /* The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage. */
+            attribute '@Title' = "Members of a usage context";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-069, TC-TRN-012";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-041:Parent:FR-10' from 'REQ-STR-041' to 'FR-10';
+        dependency 'REQ-STR-041:Verified by:TC-SWR-069' from 'REQ-STR-041' to 'TC-SWR-069';
+        dependency 'REQ-STR-041:Verified by:TC-TRN-012' from 'REQ-STR-041' to 'TC-TRN-012';
+        requirement def <'REQ-STR-042'> ReqStr042 {
+            doc /* The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports. */
+            attribute '@Title' = "Order of the model file";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Structure translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-TRN-013";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-042:Parent:FR-2' from 'REQ-STR-042' to 'FR-2';
+        dependency 'REQ-STR-042:Verified by:TC-TRN-013' from 'REQ-STR-042' to 'TC-TRN-013';
+        requirement def <'REQ-STR-043'> ReqStr043 {
+            doc /* If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the SnakeOILSystem shall report an error naming it. */
+            attribute '@Title' = "No hidden names";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Derivation translation (corpus)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by=\"lamp\")` was written without a message and meant the member (verification of A-29, H-1).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-STR-043:Parent:FR-2' from 'REQ-STR-043' to 'FR-2';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-074' from 'REQ-STR-043' to 'TC-SWR-074';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-075' from 'REQ-STR-043' to 'TC-SWR-075';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-076' from 'REQ-STR-043' to 'TC-SWR-076';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-081' from 'REQ-STR-043' to 'TC-SWR-081';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-082' from 'REQ-STR-043' to 'TC-SWR-082';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-083' from 'REQ-STR-043' to 'TC-SWR-083';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-084' from 'REQ-STR-043' to 'TC-SWR-084';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-085' from 'REQ-STR-043' to 'TC-SWR-085';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-086' from 'REQ-STR-043' to 'TC-SWR-086';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-087' from 'REQ-STR-043' to 'TC-SWR-087';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-088' from 'REQ-STR-043' to 'TC-SWR-088';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-089' from 'REQ-STR-043' to 'TC-SWR-089';
+        dependency 'REQ-STR-043:Verified by:TC-SWR-090' from 'REQ-STR-043' to 'TC-SWR-090';
         requirement def <'REQ-RQT-001'> ReqRqt001 {
             doc /* The SnakeOILSystem shall write each class decorated as Requirement as a SysML requirement definition with the given subject. */
             attribute '@Title' = "Requirement definitions";
@@ -736,6 +1979,56 @@ package Spec_snakeoil {
         }
         dependency 'REQ-RQT-005:Parent:FR-4' from 'REQ-RQT-005' to 'FR-4';
         dependency 'REQ-RQT-005:Verified by:TC-RQT-005' from 'REQ-RQT-005' to 'TC-RQT-005';
+        requirement def <'REQ-RQT-006'> ReqRqt006 {
+            doc /* The SnakeOILSystem shall write each assert statement of a constraint function as a require constraint of its own. */
+            attribute '@Title' = "One constraint for each assert";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A checker can then name the demand that fails. Pilot: accepted.";
+            attribute 'Parent' = "FR-4, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQT-006:Parent:FR-4' from 'REQ-RQT-006' to 'FR-4';
+        dependency 'REQ-RQT-006:Parent:FR-2' from 'REQ-RQT-006' to 'FR-2';
+        requirement def <'REQ-RQT-007'> ReqRqt007 {
+            doc /* The SnakeOILSystem shall write `b if a else c` as the SysML conditional expression `if a ? b else c`. */
+            attribute '@Title' = "Conditional expression in SysML";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Pilot: accepted.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQT-007:Parent:FR-2' from 'REQ-RQT-007' to 'FR-2';
+        requirement def <'REQ-RQT-008'> ReqRqt008 {
+            doc /* The SnakeOILSystem shall write a value of a requirement as an attribute with a default value, and a version of a requirement as a specialization that redefines the values given anew. */
+            attribute '@Title' = "Values and versions in SysML";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`attribute longest : Real default = 60.0;`, then `attribute :>> longest = 5.0;`. Pilot: with `=` instead of `default =` the version is refused (\"Cannot override a binding feature value\").";
+            attribute 'Parent' = "FR-2, NFR-5";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQT-008:Parent:FR-2' from 'REQ-RQT-008' to 'FR-2';
+        dependency 'REQ-RQT-008:Parent:NFR-5' from 'REQ-RQT-008' to 'NFR-5';
         requirement def <'REQ-BEH-001'> ReqBeh001 {
             doc /* The SnakeOILSystem shall write each StateMachine class as a SysML state definition and each nested State class as a state of it. */
             attribute '@Title' = "State definitions";
@@ -978,6 +2271,174 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-007:Parent:NFR-3' from 'REQ-DGN-007' to 'NFR-3';
         dependency 'REQ-DGN-007:Parent:FR-13' from 'REQ-DGN-007' to 'FR-13';
         dependency 'REQ-DGN-007:Verified by:TC-DGN-007' from 'REQ-DGN-007' to 'TC-DGN-007';
+        requirement def <'REQ-DGN-008'> ReqDgn008 {
+            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the function and its line. */
+            attribute '@Title' = "Missing return True";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decided by maldun: the author writes it, nothing supplies it. The decorator changes nothing about the function.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-008:Parent:FR-13' from 'REQ-DGN-008' to 'FR-13';
+        dependency 'REQ-DGN-008:Parent:NFR-3' from 'REQ-DGN-008' to 'NFR-3';
+        requirement def <'REQ-DGN-009'> ReqDgn009 {
+            doc /* If a constraint function holds a statement outside the forms of SYN-047 to SYN-049 and a final return, then the SnakeOILSystem shall report an error naming the statement and its line. */
+            attribute '@Title' = "Other statement in a constraint function";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Among them: a forgotten `assert`, a loop, a name assigned twice, a `return` inside an `if`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-009:Parent:FR-13' from 'REQ-DGN-009' to 'FR-13';
+        dependency 'REQ-DGN-009:Parent:NFR-3' from 'REQ-DGN-009' to 'NFR-3';
+        requirement def <'REQ-DGN-010'> ReqDgn010 {
+            doc /* If a constraint function demands nothing, or an assert statement tests a tuple, then the SnakeOILSystem shall report an error naming the line. */
+            attribute '@Title' = "Constraint that demands nothing";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`assert (a, b)` is always true in Python. `return True` alone demands nothing.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-010:Parent:FR-13' from 'REQ-DGN-010' to 'FR-13';
+        dependency 'REQ-DGN-010:Parent:NFR-3' from 'REQ-DGN-010' to 'NFR-3';
+        requirement def <'REQ-DGN-011'> ReqDgn011 {
+            doc /* If a requirement class names a subject and the parameter of its constraint has another type, then the SnakeOILSystem shall report an error naming both. */
+            attribute '@Title' = "Two different subjects";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With SYN-044 the line `subject = ...` is no longer needed; if it is there, it has to agree.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-011:Parent:FR-13' from 'REQ-DGN-011' to 'FR-13';
+        requirement def <'REQ-DGN-012'> ReqDgn012 {
+            doc /* If a constraint uses `self.<name>` and neither the requirement nor a requirement it derives from has that value, then the SnakeOILSystem shall report an error naming the name and the line. */
+            attribute '@Title' = "Unknown value of a requirement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `self.limt`.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-012:Parent:FR-13' from 'REQ-DGN-012' to 'FR-13';
+        requirement def <'REQ-DGN-017'> ReqDgn017 {
+            doc /* If a constraint has the constant False as one of its possible results, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line. */
+            attribute '@Title' = "Requirement that can be False by its text";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-017:Parent:FR-13' from 'REQ-DGN-017' to 'FR-13';
+        dependency 'REQ-DGN-017:Parent:NFR-3' from 'REQ-DGN-017' to 'NFR-3';
+        requirement def <'REQ-DGN-018'> ReqDgn018 {
+            doc /* If a class derived from a requirement class has no `requirement` decorator, then the SnakeOILSystem shall report an error naming the class. */
+            attribute '@Title' = "Version without an id";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Every version has an id of its own; two requirements do not share one. Example: `class Short(Long):` without a decorator.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-018:Parent:FR-13' from 'REQ-DGN-018' to 'FR-13';
+        dependency 'REQ-DGN-018:Parent:NFR-3' from 'REQ-DGN-018' to 'NFR-3';
+        requirement def <'REQ-DGN-019'> ReqDgn019 {
+            doc /* If a class derived from a requirement class defines `constraint`, then the SnakeOILSystem shall report an error naming the class and the line. */
+            attribute '@Title' = "Version with a constraint of its own";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Not supported yet: the SysML form of a version only redefines values (RQT-008).";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-019:Parent:FR-13' from 'REQ-DGN-019' to 'FR-13';
+        dependency 'REQ-DGN-019:Parent:NFR-3' from 'REQ-DGN-019' to 'NFR-3';
+        requirement def <'REQ-DGN-020'> ReqDgn020 {
+            doc /* If a top-level function that takes no part and no state machine has no `requirement` or `unsafe` decorator, then the SnakeOILSystem shall warn that it is left out, naming the function and its line. */
+            attribute '@Title' = "Function without a mark";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Unmarked functions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Today such a function is left out in silence (REQ-SRD-027, to be amended). A function that takes a part or a machine stays an error (REQ-SRD-127).";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-020:Parent:FR-13' from 'REQ-DGN-020' to 'FR-13';
+        dependency 'REQ-DGN-020:Parent:NFR-3' from 'REQ-DGN-020' to 'NFR-3';
+        requirement def <'REQ-DGN-021'> ReqDgn021 {
+            doc /* If an assert statement in a constraint function has a message, then the SnakeOILSystem shall report an error naming the line. */
+            attribute '@Title' = "Assert with a message";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Not supported yet (maldun, 2026-12-23): dropping the message would lose text the author wrote, and allowing it later breaks no model. Example: `assert c.limit > 0.0, \"limit\"`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-DGN-021:Parent:FR-13' from 'REQ-DGN-021' to 'FR-13';
+        dependency 'REQ-DGN-021:Parent:NFR-3' from 'REQ-DGN-021' to 'NFR-3';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";
@@ -1231,6 +2692,215 @@ package Spec_snakeoil {
         dependency 'REQ-REF-006:Parent:FR-5' from 'REQ-REF-006' to 'FR-5';
         dependency 'REQ-REF-006:Parent:FR-11' from 'REQ-REF-006' to 'FR-11';
         dependency 'REQ-REF-006:Verified by:TC-REF-006' from 'REQ-REF-006' to 'TC-REF-006';
+        requirement def <'REQ-REF-007'> ReqRef007 {
+            doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation. */
+            attribute '@Title' = "Structure examples acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 7. The prototype tests PRT-13 to PRT-17 show the target forms.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-007";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-007:Parent:FR-10' from 'REQ-REF-007' to 'FR-10';
+        dependency 'REQ-REF-007:Verified by:TC-REF-007' from 'REQ-REF-007' to 'TC-REF-007';
+        requirement def <'REQ-REF-008'> ReqRef008 {
+            doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation. */
+            attribute '@Title' = "Package examples acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-008";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-008:Parent:FR-10' from 'REQ-REF-008' to 'FR-10';
+        dependency 'REQ-REF-008:Verified by:TC-REF-008' from 'REQ-REF-008' to 'TC-REF-008';
+        requirement def <'REQ-REF-009'> ReqRef009 {
+            doc /* The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation. */
+            attribute '@Title' = "Derivation example acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.";
+            attribute 'Parent' = "FR-10";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-REF-009";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-009:Parent:FR-10' from 'REQ-REF-009' to 'FR-10';
+        dependency 'REQ-REF-009:Verified by:TC-REF-009' from 'REQ-REF-009' to 'TC-REF-009';
+        requirement def <'REQ-REF-010'> ReqRef010 {
+            doc /* The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names. */
+            attribute '@Title' = "Training example acceptance";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-010";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05";
+        }
+        dependency 'REQ-REF-010:Parent:FR-10' from 'REQ-REF-010' to 'FR-10';
+        dependency 'REQ-REF-010:Parent:FR-2' from 'REQ-REF-010' to 'FR-2';
+        dependency 'REQ-REF-010:Verified by:TC-REF-010' from 'REQ-REF-010' to 'TC-REF-010';
+        requirement def <'REQ-REF-011'> ReqRef011 {
+            doc /* For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example. */
+            attribute '@Title' = "Translations equal their references";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-011";
+            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-011:Parent:FR-10' from 'REQ-REF-011' to 'FR-10';
+        dependency 'REQ-REF-011:Parent:FR-2' from 'REQ-REF-011' to 'FR-2';
+        dependency 'REQ-REF-011:Verified by:TC-REF-011' from 'REQ-REF-011' to 'TC-REF-011';
+        requirement def <'REQ-REF-012'> ReqRef012 {
+            doc /* When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the SnakeOILSystem shall report the difference. */
+            attribute '@Title' = "The model comparison reports changes";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`, also inside an element without a name. The type, the parameters and the place of such an element among alike ones are a difference, as is the element a succession without ends points to (A-35, A-36).";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-012:Parent:FR-10' from 'REQ-REF-012' to 'FR-10';
+        dependency 'REQ-REF-012:Parent:FR-2' from 'REQ-REF-012' to 'FR-2';
+        dependency 'REQ-REF-012:Verified by:TC-REF-012' from 'REQ-REF-012' to 'TC-REF-012';
+        dependency 'REQ-REF-012:Verified by:TC-REF-013' from 'REQ-REF-012' to 'TC-REF-013';
+        dependency 'REQ-REF-012:Verified by:TC-REF-017' from 'REQ-REF-012' to 'TC-REF-017';
+        dependency 'REQ-REF-012:Verified by:TC-REF-018' from 'REQ-REF-012' to 'TC-REF-018';
+        dependency 'REQ-REF-012:Verified by:TC-REF-019' from 'REQ-REF-012' to 'TC-REF-019';
+        dependency 'REQ-REF-012:Verified by:TC-REF-020' from 'REQ-REF-012' to 'TC-REF-020';
+        dependency 'REQ-REF-012:Verified by:TC-REF-021' from 'REQ-REF-012' to 'TC-REF-021';
+        dependency 'REQ-REF-012:Verified by:TC-REF-022' from 'REQ-REF-012' to 'TC-REF-022';
+        requirement def <'REQ-REF-013'> ReqRef013 {
+            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations. */
+            attribute '@Title' = "OMG ports equal their originals";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-014";
+            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-013:Parent:FR-10' from 'REQ-REF-013' to 'FR-10';
+        dependency 'REQ-REF-013:Parent:FR-2' from 'REQ-REF-013' to 'FR-2';
+        dependency 'REQ-REF-013:Verified by:TC-REF-014' from 'REQ-REF-013' to 'TC-REF-014';
+        requirement def <'REQ-REF-014'> ReqRef014 {
+            doc /* The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over. */
+            attribute '@Title' = "Snake game example";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "AC-1 of the top-level specification; an agent can only build what the model states.";
+            attribute 'Parent' = "FR-11, FR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-015, TC-REF-016";
+            attribute 'Whole-node' = "needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-014:Parent:FR-11' from 'REQ-REF-014' to 'FR-11';
+        dependency 'REQ-REF-014:Parent:FR-3' from 'REQ-REF-014' to 'FR-3';
+        dependency 'REQ-REF-014:Verified by:TC-REF-015' from 'REQ-REF-014' to 'TC-REF-015';
+        dependency 'REQ-REF-014:Verified by:TC-REF-016' from 'REQ-REF-014' to 'TC-REF-016';
+        requirement def <'REQ-REF-015'> ReqRef015 {
+            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall find that the graph of the translation of the port and the graph of the original differ in exactly the subtrees that the edits of the listed deviations allow, and shall report any other difference and any edit that matched another number of places than listed. */
+            attribute '@Title' = "OMG ports have the structure of their originals";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The text rewrites of REQ-REF-013 already contain the form the translator writes. The graphs have no names, so renamed and unnamed elements need no rewrite, and a person sees the few elements that differ (A-48, B-2).";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-023";
+            attribute 'Whole-node' = "needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-015:Parent:FR-10' from 'REQ-REF-015' to 'FR-10';
+        dependency 'REQ-REF-015:Parent:FR-2' from 'REQ-REF-015' to 'FR-2';
+        dependency 'REQ-REF-015:Verified by:TC-REF-023' from 'REQ-REF-015' to 'TC-REF-023';
+        requirement def <'REQ-REF-016'> ReqRef016 {
+            doc /* When the graph comparison is given two models that differ in an element kind, an attribute, an owner, a target of a reference, the position of an end, or an element count, the SnakeOILSystem shall report the difference; when they differ only in names or in the order of members, it shall report none. */
+            attribute '@Title' = "The graph comparison reports changes of structure only";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Reference check";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A comparison that overlooks a change would look like a passing translator, and one that reports names would need a rewrite for each deviation of the names.";
+            attribute 'Parent' = "FR-10, FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-MVP";
+            attribute 'Verified by' = "TC-REF-024, TC-REF-025";
+            attribute 'Whole-node' = "needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
+        }
+        dependency 'REQ-REF-016:Parent:FR-10' from 'REQ-REF-016' to 'FR-10';
+        dependency 'REQ-REF-016:Parent:FR-2' from 'REQ-REF-016' to 'FR-2';
+        dependency 'REQ-REF-016:Verified by:TC-REF-024' from 'REQ-REF-016' to 'TC-REF-024';
+        dependency 'REQ-REF-016:Verified by:TC-REF-025' from 'REQ-REF-016' to 'TC-REF-025';
         requirement def <'REQ-TRN-001'> ReqTrn001 {
             doc /* When a model file is translated, the SnakeOILSystem shall write the SysML text to the output path given, or to standard output if none is given. */
             attribute '@Title' = "Output location";
@@ -1388,1287 +3058,6 @@ package Spec_snakeoil {
         }
         dependency 'REQ-TRN-008:Parent:FR-2' from 'REQ-TRN-008' to 'FR-2';
         dependency 'REQ-TRN-008:Verified by:TC-TRN-018' from 'REQ-TRN-008' to 'TC-TRN-018';
-        requirement def <'REQ-SYN-017'> ReqSyn017 {
-            doc /* The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows. */
-            attribute '@Title' = "Action definition class";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-030, TC-LIB-018";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-017:Parent:FR-3' from 'REQ-SYN-017' to 'FR-3';
-        dependency 'REQ-SYN-017:Parent:HR-001' from 'REQ-SYN-017' to 'HR-001';
-        dependency 'REQ-SYN-017:Verified by:TC-SRD-030' from 'REQ-SYN-017' to 'TC-SRD-030';
-        dependency 'REQ-SYN-017:Verified by:TC-LIB-018' from 'REQ-SYN-017' to 'TC-LIB-018';
-        requirement def <'REQ-SYN-018'> ReqSyn018 {
-            doc /* The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class. */
-            attribute '@Title' = "Action usage statement";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-033";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-018:Parent:FR-3' from 'REQ-SYN-018' to 'FR-3';
-        dependency 'REQ-SYN-018:Parent:HR-001' from 'REQ-SYN-018' to 'HR-001';
-        dependency 'REQ-SYN-018:Verified by:TC-SRD-033' from 'REQ-SYN-018' to 'TC-SRD-033';
-        requirement def <'REQ-SYN-019'> ReqSyn019 {
-            doc /* The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter. */
-            attribute '@Title' = "Action parameters";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-031, TC-LIB-019";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-019:Parent:FR-3' from 'REQ-SYN-019' to 'FR-3';
-        dependency 'REQ-SYN-019:Parent:HR-001' from 'REQ-SYN-019' to 'HR-001';
-        dependency 'REQ-SYN-019:Verified by:TC-SRD-031' from 'REQ-SYN-019' to 'TC-SRD-031';
-        dependency 'REQ-SYN-019:Verified by:TC-LIB-019' from 'REQ-SYN-019' to 'TC-LIB-019';
-        requirement def <'REQ-SYN-020'> ReqSyn020 {
-            doc /* The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions. */
-            attribute '@Title' = "Succession flow";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-032, TC-LIB-020";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-020:Parent:FR-3' from 'REQ-SYN-020' to 'FR-3';
-        dependency 'REQ-SYN-020:Parent:HR-001' from 'REQ-SYN-020' to 'HR-001';
-        dependency 'REQ-SYN-020:Verified by:TC-SRD-032' from 'REQ-SYN-020' to 'TC-SRD-032';
-        dependency 'REQ-SYN-020:Verified by:TC-LIB-020' from 'REQ-SYN-020' to 'TC-LIB-020';
-        requirement def <'REQ-SYN-021'> ReqSyn021 {
-            doc /* The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters. */
-            attribute '@Title' = "Perform statement";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-034, TC-LIB-020";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-021:Parent:FR-3' from 'REQ-SYN-021' to 'FR-3';
-        dependency 'REQ-SYN-021:Parent:HR-001' from 'REQ-SYN-021' to 'HR-001';
-        dependency 'REQ-SYN-021:Verified by:TC-SRD-034' from 'REQ-SYN-021' to 'TC-SRD-034';
-        dependency 'REQ-SYN-021:Verified by:TC-LIB-020' from 'REQ-SYN-021' to 'TC-LIB-020';
-        requirement def <'REQ-SYN-022'> ReqSyn022 {
-            doc /* The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface. */
-            attribute '@Title' = "Perform in an interface";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action forms";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.";
-            attribute 'Parent' = "FR-3, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-035, TC-LIB-020";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-022:Parent:FR-3' from 'REQ-SYN-022' to 'FR-3';
-        dependency 'REQ-SYN-022:Parent:HR-001' from 'REQ-SYN-022' to 'HR-001';
-        dependency 'REQ-SYN-022:Verified by:TC-SRD-035' from 'REQ-SYN-022' to 'TC-SRD-035';
-        dependency 'REQ-SYN-022:Verified by:TC-LIB-020' from 'REQ-SYN-022' to 'TC-LIB-020';
-        requirement def <'REQ-STR-016'> ReqStr016 {
-            doc /* The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside. */
-            attribute '@Title' = "Action definitions";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.";
-            attribute 'Parent' = "FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-024, TC-TRN-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-016:Parent:FR-3' from 'REQ-STR-016' to 'FR-3';
-        dependency 'REQ-STR-016:Verified by:TC-SWR-024' from 'REQ-STR-016' to 'TC-SWR-024';
-        dependency 'REQ-STR-016:Verified by:TC-TRN-005' from 'REQ-STR-016' to 'TC-TRN-005';
-        requirement def <'REQ-STR-017'> ReqStr017 {
-            doc /* The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition. */
-            attribute '@Title' = "Action usages";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `action illuminateRegion : IlluminateRegion;`.";
-            attribute 'Parent' = "FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-027, TC-TRN-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-017:Parent:FR-3' from 'REQ-STR-017' to 'FR-3';
-        dependency 'REQ-STR-017:Verified by:TC-SWR-027' from 'REQ-STR-017' to 'TC-SWR-027';
-        dependency 'REQ-STR-017:Verified by:TC-TRN-005' from 'REQ-STR-017' to 'TC-TRN-005';
-        requirement def <'REQ-STR-018'> ReqStr018 {
-            doc /* The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters. */
-            attribute '@Title' = "Succession flows";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.";
-            attribute 'Parent' = "FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-026, TC-TRN-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-018:Parent:FR-3' from 'REQ-STR-018' to 'FR-3';
-        dependency 'REQ-STR-018:Verified by:TC-SWR-026' from 'REQ-STR-018' to 'TC-SWR-026';
-        dependency 'REQ-STR-018:Verified by:TC-TRN-005' from 'REQ-STR-018' to 'TC-TRN-005';
-        requirement def <'REQ-STR-019'> ReqStr019 {
-            doc /* The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument. */
-            attribute '@Title' = "Performs with bindings";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.";
-            attribute 'Parent' = "FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-028, TC-TRN-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-019:Parent:FR-3' from 'REQ-STR-019' to 'FR-3';
-        dependency 'REQ-STR-019:Verified by:TC-SWR-028' from 'REQ-STR-019' to 'TC-SWR-028';
-        dependency 'REQ-STR-019:Verified by:TC-TRN-005' from 'REQ-STR-019' to 'TC-TRN-005';
-        requirement def <'REQ-STR-020'> ReqStr020 {
-            doc /* The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface. */
-            attribute '@Title' = "Performs in interfaces";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Action translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.";
-            attribute 'Parent' = "FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-029, TC-TRN-005";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-020:Parent:FR-3' from 'REQ-STR-020' to 'FR-3';
-        dependency 'REQ-STR-020:Verified by:TC-SWR-029' from 'REQ-STR-020' to 'TC-SWR-029';
-        dependency 'REQ-STR-020:Verified by:TC-TRN-005' from 'REQ-STR-020' to 'TC-TRN-005';
-        requirement def <'REQ-SYN-023'> ReqSyn023 {
-            doc /* The SnakeOILSystem shall accept annotated members of the form name: attribute[T] in a class derived from Attribute as the attributes of an attribute definition. */
-            attribute '@Title' = "Attribute definition members";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OMG training 02 has `attribute def VehicleStatus { attribute gearSetting : Integer; }`. Example: `class VehicleStatus(Attribute): gear_setting: attribute[int]`; a part member `status: attribute[VehicleStatus]` is typed by it.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-059, TC-SRD-060";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-023:Parent:FR-10' from 'REQ-SYN-023' to 'FR-10';
-        dependency 'REQ-SYN-023:Parent:HR-001' from 'REQ-SYN-023' to 'HR-001';
-        dependency 'REQ-SYN-023:Verified by:TC-SRD-059' from 'REQ-SYN-023' to 'TC-SRD-059';
-        dependency 'REQ-SYN-023:Verified by:TC-SRD-060' from 'REQ-SYN-023' to 'TC-SRD-060';
-        requirement def <'REQ-SYN-024'> ReqSyn024 {
-            doc /* The SnakeOILSystem shall accept an annotated member of the form name: Ref[P], with P a part class of the model, as a reference part. */
-            attribute '@Title' = "Reference part form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 02: `ref part driver : Person;`. Example: `driver: Ref[Person]`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-061";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-024:Parent:FR-10' from 'REQ-SYN-024' to 'FR-10';
-        dependency 'REQ-SYN-024:Parent:HR-001' from 'REQ-SYN-024' to 'HR-001';
-        dependency 'REQ-SYN-024:Verified by:TC-SRD-061' from 'REQ-SYN-024' to 'TC-SRD-061';
-        requirement def <'REQ-SYN-025'> ReqSyn025 {
-            doc /* The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition. */
-            attribute '@Title' = "Abstract part form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-062";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-025:Parent:FR-10' from 'REQ-SYN-025' to 'FR-10';
-        dependency 'REQ-SYN-025:Parent:HR-001' from 'REQ-SYN-025' to 'HR-001';
-        dependency 'REQ-SYN-025:Verified by:TC-SRD-062' from 'REQ-SYN-025' to 'TC-SRD-062';
-        requirement def <'REQ-SYN-026'> ReqSyn026 {
-            doc /* The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them. */
-            attribute '@Title' = "Specialization form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-063, TC-SRD-064";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-026:Parent:FR-10' from 'REQ-SYN-026' to 'FR-10';
-        dependency 'REQ-SYN-026:Parent:HR-001' from 'REQ-SYN-026' to 'HR-001';
-        dependency 'REQ-SYN-026:Verified by:TC-SRD-063' from 'REQ-SYN-026' to 'TC-SRD-063';
-        dependency 'REQ-SYN-026:Verified by:TC-SRD-064' from 'REQ-SYN-026' to 'TC-SRD-064';
-        requirement def <'REQ-SYN-027'> ReqSyn027 {
-            doc /* The SnakeOILSystem shall accept the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the multiplicity [*], [n] or [lo..hi]. */
-            attribute '@Title' = "Multiplicity form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 04 and 05: `[*]`, `[4]`, `[4..6]`. `Many[P, 4]` fails strict mypy, so the bounds are `Literal` types (spike 2026-11-28, decision of maldun).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-065, TC-SRD-066";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-027:Parent:FR-10' from 'REQ-SYN-027' to 'FR-10';
-        dependency 'REQ-SYN-027:Parent:HR-001' from 'REQ-SYN-027' to 'HR-001';
-        dependency 'REQ-SYN-027:Verified by:TC-SRD-065' from 'REQ-SYN-027' to 'TC-SRD-065';
-        dependency 'REQ-SYN-027:Verified by:TC-SRD-066' from 'REQ-SYN-027' to 'TC-SRD-066';
-        requirement def <'REQ-SYN-028'> ReqSyn028 {
-            doc /* The SnakeOILSystem shall accept the value subsets("name") of a part member as a subsetting of the member of the same part class with that name. */
-            attribute '@Title' = "Subsetting form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 04: `part eng : Engine subsets parts;`. The name is a string, because the member is no name in the class body (ruff F821, spike 2026-11-28). Example: `eng: Engine = subsets(\"parts\")`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-067, TC-SRD-068";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-028:Parent:FR-10' from 'REQ-SYN-028' to 'FR-10';
-        dependency 'REQ-SYN-028:Parent:HR-001' from 'REQ-SYN-028' to 'HR-001';
-        dependency 'REQ-SYN-028:Verified by:TC-SRD-067' from 'REQ-SYN-028' to 'TC-SRD-067';
-        dependency 'REQ-SYN-028:Verified by:TC-SRD-068' from 'REQ-SYN-028' to 'TC-SRD-068';
-        requirement def <'REQ-SYN-029'> ReqSyn029 {
-            doc /* The SnakeOILSystem shall accept the value redefines(Class.member) of a part member as a redefinition of that member of a general type. */
-            attribute '@Title' = "Redefinition form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 05: `part smallEng : SmallEngine redefines eng;`. Example: `small_eng: SmallEngine = redefines(Vehicle.eng)`. The anonymous `part redefines cyl[4]` of the OMG file is written with a name (deviation of OC-1, decision of maldun 2026-11-28).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-069, TC-SRD-070";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-029:Parent:FR-10' from 'REQ-SYN-029' to 'FR-10';
-        dependency 'REQ-SYN-029:Parent:HR-001' from 'REQ-SYN-029' to 'HR-001';
-        dependency 'REQ-SYN-029:Verified by:TC-SRD-069' from 'REQ-SYN-029' to 'TC-SRD-069';
-        dependency 'REQ-SYN-029:Verified by:TC-SRD-070' from 'REQ-SYN-029' to 'TC-SRD-070';
-        requirement def <'REQ-STR-021'> ReqStr021 {
-            doc /* The SnakeOILSystem shall write the attribute members of an attribute class as attribute usages inside the SysML attribute definition. */
-            attribute '@Title' = "Attribute definition members translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-041";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-021:Parent:FR-10' from 'REQ-STR-021' to 'FR-10';
-        dependency 'REQ-STR-021:Verified by:TC-SWR-041' from 'REQ-STR-021' to 'TC-SWR-041';
-        requirement def <'REQ-STR-022'> ReqStr022 {
-            doc /* The SnakeOILSystem shall write a Ref member as a SysML reference part usage. */
-            attribute '@Title' = "Reference part translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `ref part driver : Person;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-042";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-022:Parent:FR-10' from 'REQ-STR-022' to 'FR-10';
-        dependency 'REQ-STR-022:Verified by:TC-SWR-042' from 'REQ-STR-022' to 'TC-SWR-042';
-        requirement def <'REQ-STR-023'> ReqStr023 {
-            doc /* The SnakeOILSystem shall write an abstract part class as an abstract part definition. */
-            attribute '@Title' = "Abstract part translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `abstract part def Vehicle {`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-043";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-023:Parent:FR-10' from 'REQ-STR-023' to 'FR-10';
-        dependency 'REQ-STR-023:Verified by:TC-SWR-043' from 'REQ-STR-023' to 'TC-SWR-043';
-        requirement def <'REQ-STR-024'> ReqStr024 {
-            doc /* The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition. */
-            attribute '@Title' = "Specialization translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part def PoweredVehicle :> Vehicle { ... }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-044";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-024:Parent:FR-10' from 'REQ-STR-024' to 'FR-10';
-        dependency 'REQ-STR-024:Verified by:TC-SWR-044' from 'REQ-STR-024' to 'TC-SWR-044';
-        requirement def <'REQ-STR-025'> ReqStr025 {
-            doc /* The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type. */
-            attribute '@Title' = "Multiplicity translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part wheels : Wheel[4] subsets parts;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-045";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-025:Parent:FR-10' from 'REQ-STR-025' to 'FR-10';
-        dependency 'REQ-STR-025:Verified by:TC-SWR-045' from 'REQ-STR-025' to 'TC-SWR-045';
-        requirement def <'REQ-STR-026'> ReqStr026 {
-            doc /* The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member. */
-            attribute '@Title' = "Subsetting translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part eng : Engine subsets parts;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-046";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-026:Parent:FR-10' from 'REQ-STR-026' to 'FR-10';
-        dependency 'REQ-STR-026:Verified by:TC-SWR-046' from 'REQ-STR-026' to 'TC-SWR-046';
-        requirement def <'REQ-STR-027'> ReqStr027 {
-            doc /* The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member. */
-            attribute '@Title' = "Redefinition translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part smallEng : SmallEngine redefines eng;`; a member with the same name as the redefined one is written `part cyl : Cylinder[4] redefines cyl;` (PRT-17).";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-047";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-027:Parent:FR-10' from 'REQ-STR-027' to 'FR-10';
-        dependency 'REQ-STR-027:Verified by:TC-SWR-047' from 'REQ-STR-027' to 'TC-SWR-047';
-        requirement def <'REQ-REF-007'> ReqRef007 {
-            doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation. */
-            attribute '@Title' = "Structure examples acceptance";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 7. The prototype tests PRT-13 to PRT-17 show the target forms.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-REF-007";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-007:Parent:FR-10' from 'REQ-REF-007' to 'FR-10';
-        dependency 'REQ-REF-007:Verified by:TC-REF-007' from 'REQ-REF-007' to 'TC-REF-007';
-        requirement def <'REQ-SYN-030'> ReqSyn030 {
-            doc /* The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member. */
-            attribute '@Title' = "Library import";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-071, TC-SRD-072";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-030:Parent:FR-10' from 'REQ-SYN-030' to 'FR-10';
-        dependency 'REQ-SYN-030:Parent:HR-001' from 'REQ-SYN-030' to 'HR-001';
-        dependency 'REQ-SYN-030:Verified by:TC-SRD-071' from 'REQ-SYN-030' to 'TC-SRD-071';
-        dependency 'REQ-SYN-030:Verified by:TC-SRD-072' from 'REQ-SYN-030' to 'TC-SRD-072';
-        requirement def <'REQ-SYN-031'> ReqSyn031 {
-            doc /* The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member. */
-            attribute '@Title' = "Library module alias and qualified name";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-073, TC-SRD-074";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-031:Parent:FR-10' from 'REQ-SYN-031' to 'FR-10';
-        dependency 'REQ-SYN-031:Parent:HR-001' from 'REQ-SYN-031' to 'HR-001';
-        dependency 'REQ-SYN-031:Verified by:TC-SRD-073' from 'REQ-SYN-031' to 'TC-SRD-073';
-        dependency 'REQ-SYN-031:Verified by:TC-SRD-074' from 'REQ-SYN-031' to 'TC-SRD-074';
-        requirement def <'REQ-SYN-032'> ReqSyn032 {
-            doc /* The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import. */
-            attribute '@Title' = "Public import";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-075, TC-SRD-077";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-032:Parent:FR-10' from 'REQ-SYN-032' to 'FR-10';
-        dependency 'REQ-SYN-032:Parent:HR-001' from 'REQ-SYN-032' to 'HR-001';
-        dependency 'REQ-SYN-032:Verified by:TC-SRD-075' from 'REQ-SYN-032' to 'TC-SRD-075';
-        dependency 'REQ-SYN-032:Verified by:TC-SRD-077' from 'REQ-SYN-032' to 'TC-SRD-077';
-        requirement def <'REQ-SYN-033'> ReqSyn033 {
-            doc /* The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility. */
-            attribute '@Title' = "Visibility of a definition";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-076, TC-SRD-077";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-033:Parent:FR-10' from 'REQ-SYN-033' to 'FR-10';
-        dependency 'REQ-SYN-033:Parent:HR-001' from 'REQ-SYN-033' to 'HR-001';
-        dependency 'REQ-SYN-033:Verified by:TC-SRD-076' from 'REQ-SYN-033' to 'TC-SRD-076';
-        dependency 'REQ-SYN-033:Verified by:TC-SRD-077' from 'REQ-SYN-033' to 'TC-SRD-077';
-        requirement def <'REQ-SYN-034'> ReqSyn034 {
-            doc /* The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias. */
-            attribute '@Title' = "Alias form";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-078, TC-SRD-079";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-034:Parent:FR-10' from 'REQ-SYN-034' to 'FR-10';
-        dependency 'REQ-SYN-034:Parent:HR-001' from 'REQ-SYN-034' to 'HR-001';
-        dependency 'REQ-SYN-034:Verified by:TC-SRD-078' from 'REQ-SYN-034' to 'TC-SRD-078';
-        dependency 'REQ-SYN-034:Verified by:TC-SRD-079' from 'REQ-SYN-034' to 'TC-SRD-079';
-        requirement def <'REQ-SYN-035'> ReqSyn035 {
-            doc /* The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition. */
-            attribute '@Title' = "Documentation by docstring";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-080, TC-SRD-081";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-035:Parent:FR-10' from 'REQ-SYN-035' to 'FR-10';
-        dependency 'REQ-SYN-035:Parent:HR-001' from 'REQ-SYN-035' to 'HR-001';
-        dependency 'REQ-SYN-035:Verified by:TC-SRD-080' from 'REQ-SYN-035' to 'TC-SRD-080';
-        dependency 'REQ-SYN-035:Verified by:TC-SRD-081' from 'REQ-SYN-035' to 'TC-SRD-081';
-        requirement def <'REQ-SYN-036'> ReqSyn036 {
-            doc /* The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package. */
-            attribute '@Title' = "Comment forms";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-082, TC-SRD-083, TC-SRD-085";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-036:Parent:FR-10' from 'REQ-SYN-036' to 'FR-10';
-        dependency 'REQ-SYN-036:Parent:HR-001' from 'REQ-SYN-036' to 'HR-001';
-        dependency 'REQ-SYN-036:Verified by:TC-SRD-082' from 'REQ-SYN-036' to 'TC-SRD-082';
-        dependency 'REQ-SYN-036:Verified by:TC-SRD-083' from 'REQ-SYN-036' to 'TC-SRD-083';
-        dependency 'REQ-SYN-036:Verified by:TC-SRD-085' from 'REQ-SYN-036' to 'TC-SRD-085';
-        requirement def <'REQ-SYN-037'> ReqSyn037 {
-            doc /* The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias. */
-            attribute '@Title' = "Documentation and comment of an alias";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc(\"Documentation of the alias.\", about=Car)`.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-084, TC-SRD-085";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-037:Parent:FR-10' from 'REQ-SYN-037' to 'FR-10';
-        dependency 'REQ-SYN-037:Parent:HR-001' from 'REQ-SYN-037' to 'HR-001';
-        dependency 'REQ-SYN-037:Verified by:TC-SRD-084' from 'REQ-SYN-037' to 'TC-SRD-084';
-        dependency 'REQ-SYN-037:Verified by:TC-SRD-085' from 'REQ-SYN-037' to 'TC-SRD-085';
-        requirement def <'REQ-STR-028'> ReqStr028 {
-            doc /* The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility. */
-            attribute '@Title' = "Imports translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-048, TC-SWR-049, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-028:Parent:FR-10' from 'REQ-STR-028' to 'FR-10';
-        dependency 'REQ-STR-028:Verified by:TC-SWR-048' from 'REQ-STR-028' to 'TC-SWR-048';
-        dependency 'REQ-STR-028:Verified by:TC-SWR-049' from 'REQ-STR-028' to 'TC-SWR-049';
-        dependency 'REQ-STR-028:Verified by:TC-TRN-008' from 'REQ-STR-028' to 'TC-TRN-008';
-        requirement def <'REQ-STR-029'> ReqStr029 {
-            doc /* The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition. */
-            attribute '@Title' = "Visibility translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `private part def Automobile { }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-050, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-029:Parent:FR-10' from 'REQ-STR-029' to 'FR-10';
-        dependency 'REQ-STR-029:Verified by:TC-SWR-050' from 'REQ-STR-029' to 'TC-SWR-050';
-        dependency 'REQ-STR-029:Verified by:TC-TRN-008' from 'REQ-STR-029' to 'TC-TRN-008';
-        requirement def <'REQ-STR-030'> ReqStr030 {
-            doc /* The SnakeOILSystem shall write an alias of the model as a SysML alias. */
-            attribute '@Title' = "Alias translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-051, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-030:Parent:FR-10' from 'REQ-STR-030' to 'FR-10';
-        dependency 'REQ-STR-030:Verified by:TC-SWR-051' from 'REQ-STR-030' to 'TC-SWR-051';
-        dependency 'REQ-STR-030:Verified by:TC-TRN-008' from 'REQ-STR-030' to 'TC-TRN-008';
-        requirement def <'REQ-STR-031'> ReqStr031 {
-            doc /* The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it. */
-            attribute '@Title' = "Documentation translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-053, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-031:Parent:FR-10' from 'REQ-STR-031' to 'FR-10';
-        dependency 'REQ-STR-031:Verified by:TC-SWR-053' from 'REQ-STR-031' to 'TC-SWR-053';
-        dependency 'REQ-STR-031:Verified by:TC-TRN-008' from 'REQ-STR-031' to 'TC-TRN-008';
-        requirement def <'REQ-STR-032'> ReqStr032 {
-            doc /* The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element. */
-            attribute '@Title' = "Comment translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-054, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-032:Parent:FR-10' from 'REQ-STR-032' to 'FR-10';
-        dependency 'REQ-STR-032:Verified by:TC-SWR-054' from 'REQ-STR-032' to 'TC-SWR-054';
-        dependency 'REQ-STR-032:Verified by:TC-TRN-008' from 'REQ-STR-032' to 'TC-TRN-008';
-        requirement def <'REQ-STR-033'> ReqStr033 {
-            doc /* The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias. */
-            attribute '@Title' = "Alias body translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `alias Car for Automobile { doc /* ... */ }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-052, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-033:Parent:FR-10' from 'REQ-STR-033' to 'FR-10';
-        dependency 'REQ-STR-033:Verified by:TC-SWR-052' from 'REQ-STR-033' to 'TC-SWR-052';
-        dependency 'REQ-STR-033:Verified by:TC-TRN-008' from 'REQ-STR-033' to 'TC-TRN-008';
-        requirement def <'REQ-STR-034'> ReqStr034 {
-            doc /* The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name. */
-            attribute '@Title' = "Qualified library type translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Package translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `attribute torque : ISQ::TorqueValue;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-055, TC-TRN-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-034:Parent:FR-10' from 'REQ-STR-034' to 'FR-10';
-        dependency 'REQ-STR-034:Verified by:TC-SWR-055' from 'REQ-STR-034' to 'TC-SWR-055';
-        dependency 'REQ-STR-034:Verified by:TC-TRN-008' from 'REQ-STR-034' to 'TC-TRN-008';
-        requirement def <'REQ-REF-008'> ReqRef008 {
-            doc /* The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation. */
-            attribute '@Title' = "Package examples acceptance";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-REF-008";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-008:Parent:FR-10' from 'REQ-REF-008' to 'FR-10';
-        dependency 'REQ-REF-008:Verified by:TC-REF-008' from 'REQ-REF-008' to 'TC-REF-008';
-        requirement def <'REQ-SYN-038'> ReqSyn038 {
-            doc /* The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition. */
-            attribute '@Title' = "Requirement definition without constraint";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-100, TC-SRD-101";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-038:Parent:FR-10' from 'REQ-SYN-038' to 'FR-10';
-        dependency 'REQ-SYN-038:Parent:HR-001' from 'REQ-SYN-038' to 'HR-001';
-        dependency 'REQ-SYN-038:Verified by:TC-SRD-100' from 'REQ-SYN-038' to 'TC-SRD-100';
-        dependency 'REQ-SYN-038:Verified by:TC-SRD-101' from 'REQ-SYN-038' to 'TC-SRD-101';
-        requirement def <'REQ-SYN-039'> ReqSyn039 {
-            doc /* The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition. */
-            attribute '@Title' = "Derivation definition";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-102, TC-SRD-103";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-039:Parent:FR-10' from 'REQ-SYN-039' to 'FR-10';
-        dependency 'REQ-SYN-039:Parent:HR-001' from 'REQ-SYN-039' to 'HR-001';
-        dependency 'REQ-SYN-039:Verified by:TC-SRD-102' from 'REQ-SYN-039' to 'TC-SRD-102';
-        dependency 'REQ-SYN-039:Verified by:TC-SRD-103' from 'REQ-SYN-039' to 'TC-SRD-103';
-        requirement def <'REQ-SYN-040'> ReqSyn040 {
-            doc /* The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages. */
-            attribute '@Title' = "Part usage with nested usages";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-104, TC-SRD-105";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-040:Parent:FR-10' from 'REQ-SYN-040' to 'FR-10';
-        dependency 'REQ-SYN-040:Parent:HR-001' from 'REQ-SYN-040' to 'HR-001';
-        dependency 'REQ-SYN-040:Verified by:TC-SRD-104' from 'REQ-SYN-040' to 'TC-SRD-104';
-        dependency 'REQ-SYN-040:Verified by:TC-SRD-105' from 'REQ-SYN-040' to 'TC-SRD-105';
-        requirement def <'REQ-SYN-041'> ReqSyn041 {
-            doc /* The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls. */
-            attribute '@Title' = "Usage context with part members, reference and satisfy";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by=\"system.sub1\")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-041:Parent:FR-10' from 'REQ-SYN-041' to 'FR-10';
-        dependency 'REQ-SYN-041:Parent:HR-001' from 'REQ-SYN-041' to 'HR-001';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-106' from 'REQ-SYN-041' to 'TC-SRD-106';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-107' from 'REQ-SYN-041' to 'TC-SRD-107';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-108' from 'REQ-SYN-041' to 'TC-SRD-108';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-111' from 'REQ-SYN-041' to 'TC-SRD-111';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-131' from 'REQ-SYN-041' to 'TC-SRD-131';
-        dependency 'REQ-SYN-041:Verified by:TC-SRD-132' from 'REQ-SYN-041' to 'TC-SRD-132';
-        requirement def <'REQ-SYN-042'> ReqSyn042 {
-            doc /* The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations. */
-            attribute '@Title' = "Derivation usage";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation forms (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.";
-            attribute 'Parent' = "FR-10, HR-001";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-109, TC-SRD-110";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-SYN-042:Parent:FR-10' from 'REQ-SYN-042' to 'FR-10';
-        dependency 'REQ-SYN-042:Parent:HR-001' from 'REQ-SYN-042' to 'HR-001';
-        dependency 'REQ-SYN-042:Verified by:TC-SRD-109' from 'REQ-SYN-042' to 'TC-SRD-109';
-        dependency 'REQ-SYN-042:Verified by:TC-SRD-110' from 'REQ-SYN-042' to 'TC-SRD-110';
-        requirement def <'REQ-STR-035'> ReqStr035 {
-            doc /* The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition. */
-            attribute '@Title' = "Requirement definition translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `requirement def Req1;`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-061, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-035:Parent:FR-10' from 'REQ-STR-035' to 'FR-10';
-        dependency 'REQ-STR-035:Verified by:TC-SWR-061' from 'REQ-STR-035' to 'TC-SWR-061';
-        dependency 'REQ-STR-035:Verified by:TC-TRN-009' from 'REQ-STR-035' to 'TC-TRN-009';
-        requirement def <'REQ-STR-036'> ReqStr036 {
-            doc /* The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends. */
-            attribute '@Title' = "Derivation definition translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-062, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-036:Parent:FR-10' from 'REQ-STR-036' to 'FR-10';
-        dependency 'REQ-STR-036:Verified by:TC-SWR-062' from 'REQ-STR-036' to 'TC-SWR-062';
-        dependency 'REQ-STR-036:Verified by:TC-TRN-009' from 'REQ-STR-036' to 'TC-TRN-009';
-        requirement def <'REQ-STR-037'> ReqStr037 {
-            doc /* The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage. */
-            attribute '@Title' = "Part usage translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-063, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-037:Parent:FR-10' from 'REQ-STR-037' to 'FR-10';
-        dependency 'REQ-STR-037:Verified by:TC-SWR-063' from 'REQ-STR-037' to 'TC-SWR-063';
-        dependency 'REQ-STR-037:Verified by:TC-TRN-009' from 'REQ-STR-037' to 'TC-TRN-009';
-        requirement def <'REQ-STR-038'> ReqStr038 {
-            doc /* The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage. */
-            attribute '@Title' = "Usage context translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-064, TC-SWR-065, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-038:Parent:FR-10' from 'REQ-STR-038' to 'FR-10';
-        dependency 'REQ-STR-038:Verified by:TC-SWR-064' from 'REQ-STR-038' to 'TC-SWR-064';
-        dependency 'REQ-STR-038:Verified by:TC-SWR-065' from 'REQ-STR-038' to 'TC-SWR-065';
-        dependency 'REQ-STR-038:Verified by:TC-TRN-009' from 'REQ-STR-038' to 'TC-TRN-009';
-        requirement def <'REQ-STR-039'> ReqStr039 {
-            doc /* The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations. */
-            attribute '@Title' = "Derivation usage translation";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-066, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-039:Parent:FR-10' from 'REQ-STR-039' to 'FR-10';
-        dependency 'REQ-STR-039:Verified by:TC-SWR-066' from 'REQ-STR-039' to 'TC-SWR-066';
-        dependency 'REQ-STR-039:Verified by:TC-TRN-009' from 'REQ-STR-039' to 'TC-TRN-009';
-        requirement def <'REQ-STR-040'> ReqStr040 {
-            doc /* The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage. */
-            attribute '@Title' = "Derivation library import";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-067, TC-TRN-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-040:Parent:FR-10' from 'REQ-STR-040' to 'FR-10';
-        dependency 'REQ-STR-040:Verified by:TC-SWR-067' from 'REQ-STR-040' to 'TC-SWR-067';
-        dependency 'REQ-STR-040:Verified by:TC-TRN-009' from 'REQ-STR-040' to 'TC-TRN-009';
-        requirement def <'REQ-REF-009'> ReqRef009 {
-            doc /* The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation. */
-            attribute '@Title' = "Derivation example acceptance";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-REF-009";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-009:Parent:FR-10' from 'REQ-REF-009' to 'FR-10';
-        dependency 'REQ-REF-009:Verified by:TC-REF-009' from 'REQ-REF-009' to 'TC-REF-009';
-        requirement def <'REQ-REF-010'> ReqRef010 {
-            doc /* The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names. */
-            attribute '@Title' = "Training example acceptance";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-010";
-            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05";
-        }
-        dependency 'REQ-REF-010:Parent:FR-10' from 'REQ-REF-010' to 'FR-10';
-        dependency 'REQ-REF-010:Parent:FR-2' from 'REQ-REF-010' to 'FR-2';
-        dependency 'REQ-REF-010:Verified by:TC-REF-010' from 'REQ-REF-010' to 'TC-REF-010';
-        requirement def <'REQ-STR-041'> ReqStr041 {
-            doc /* The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage. */
-            attribute '@Title' = "Members of a usage context";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.";
-            attribute 'Parent' = "FR-10";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-069, TC-TRN-012";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-041:Parent:FR-10' from 'REQ-STR-041' to 'FR-10';
-        dependency 'REQ-STR-041:Verified by:TC-SWR-069' from 'REQ-STR-041' to 'TC-SWR-069';
-        dependency 'REQ-STR-041:Verified by:TC-TRN-012' from 'REQ-STR-041' to 'TC-TRN-012';
-        requirement def <'REQ-STR-042'> ReqStr042 {
-            doc /* The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports. */
-            attribute '@Title' = "Order of the model file";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Structure translation";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).";
-            attribute 'Parent' = "FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-TRN-013";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-042:Parent:FR-2' from 'REQ-STR-042' to 'FR-2';
-        dependency 'REQ-STR-042:Verified by:TC-TRN-013' from 'REQ-STR-042' to 'TC-TRN-013';
-        requirement def <'REQ-STR-043'> ReqStr043 {
-            doc /* If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the SnakeOILSystem shall report an error naming it. */
-            attribute '@Title' = "No hidden names";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Derivation translation (corpus)";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by=\"lamp\")` was written without a message and meant the member (verification of A-29, H-1).";
-            attribute 'Parent' = "FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-STR-043:Parent:FR-2' from 'REQ-STR-043' to 'FR-2';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-074' from 'REQ-STR-043' to 'TC-SWR-074';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-075' from 'REQ-STR-043' to 'TC-SWR-075';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-076' from 'REQ-STR-043' to 'TC-SWR-076';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-081' from 'REQ-STR-043' to 'TC-SWR-081';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-082' from 'REQ-STR-043' to 'TC-SWR-082';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-083' from 'REQ-STR-043' to 'TC-SWR-083';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-084' from 'REQ-STR-043' to 'TC-SWR-084';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-085' from 'REQ-STR-043' to 'TC-SWR-085';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-086' from 'REQ-STR-043' to 'TC-SWR-086';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-087' from 'REQ-STR-043' to 'TC-SWR-087';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-088' from 'REQ-STR-043' to 'TC-SWR-088';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-089' from 'REQ-STR-043' to 'TC-SWR-089';
-        dependency 'REQ-STR-043:Verified by:TC-SWR-090' from 'REQ-STR-043' to 'TC-SWR-090';
-        requirement def <'REQ-REF-011'> ReqRef011 {
-            doc /* For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example. */
-            attribute '@Title' = "Translations equal their references";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-011";
-            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-011:Parent:FR-10' from 'REQ-REF-011' to 'FR-10';
-        dependency 'REQ-REF-011:Parent:FR-2' from 'REQ-REF-011' to 'FR-2';
-        dependency 'REQ-REF-011:Verified by:TC-REF-011' from 'REQ-REF-011' to 'TC-REF-011';
-        requirement def <'REQ-REF-012'> ReqRef012 {
-            doc /* When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the SnakeOILSystem shall report the difference. */
-            attribute '@Title' = "The model comparison reports changes";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`, also inside an element without a name. The type, the parameters and the place of such an element among alike ones are a difference, as is the element a succession without ends points to (A-35, A-36).";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-012:Parent:FR-10' from 'REQ-REF-012' to 'FR-10';
-        dependency 'REQ-REF-012:Parent:FR-2' from 'REQ-REF-012' to 'FR-2';
-        dependency 'REQ-REF-012:Verified by:TC-REF-012' from 'REQ-REF-012' to 'TC-REF-012';
-        dependency 'REQ-REF-012:Verified by:TC-REF-013' from 'REQ-REF-012' to 'TC-REF-013';
-        dependency 'REQ-REF-012:Verified by:TC-REF-017' from 'REQ-REF-012' to 'TC-REF-017';
-        dependency 'REQ-REF-012:Verified by:TC-REF-018' from 'REQ-REF-012' to 'TC-REF-018';
-        dependency 'REQ-REF-012:Verified by:TC-REF-019' from 'REQ-REF-012' to 'TC-REF-019';
-        dependency 'REQ-REF-012:Verified by:TC-REF-020' from 'REQ-REF-012' to 'TC-REF-020';
-        dependency 'REQ-REF-012:Verified by:TC-REF-021' from 'REQ-REF-012' to 'TC-REF-021';
-        dependency 'REQ-REF-012:Verified by:TC-REF-022' from 'REQ-REF-012' to 'TC-REF-022';
-        requirement def <'REQ-REF-013'> ReqRef013 {
-            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations. */
-            attribute '@Title' = "OMG ports equal their originals";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-014";
-            attribute 'Whole-node' = "needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-013:Parent:FR-10' from 'REQ-REF-013' to 'FR-10';
-        dependency 'REQ-REF-013:Parent:FR-2' from 'REQ-REF-013' to 'FR-2';
-        dependency 'REQ-REF-013:Verified by:TC-REF-014' from 'REQ-REF-013' to 'TC-REF-014';
-        requirement def <'REQ-REF-014'> ReqRef014 {
-            doc /* The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over. */
-            attribute '@Title' = "Snake game example";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "AC-1 of the top-level specification; an agent can only build what the model states.";
-            attribute 'Parent' = "FR-11, FR-3";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-015, TC-REF-016";
-            attribute 'Whole-node' = "needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-014:Parent:FR-11' from 'REQ-REF-014' to 'FR-11';
-        dependency 'REQ-REF-014:Parent:FR-3' from 'REQ-REF-014' to 'FR-3';
-        dependency 'REQ-REF-014:Verified by:TC-REF-015' from 'REQ-REF-014' to 'TC-REF-015';
-        dependency 'REQ-REF-014:Verified by:TC-REF-016' from 'REQ-REF-014' to 'TC-REF-016';
-        requirement def <'REQ-REF-015'> ReqRef015 {
-            doc /* Where a port and its OMG original are present, the SnakeOILSystem shall find that the graph of the translation of the port and the graph of the original differ in exactly the subtrees that the edits of the listed deviations allow, and shall report any other difference and any edit that matched another number of places than listed. */
-            attribute '@Title' = "OMG ports have the structure of their originals";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The text rewrites of REQ-REF-013 already contain the form the translator writes. The graphs have no names, so renamed and unnamed elements need no rewrite, and a person sees the few elements that differ (A-48, B-2).";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-023";
-            attribute 'Whole-node' = "needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-015:Parent:FR-10' from 'REQ-REF-015' to 'FR-10';
-        dependency 'REQ-REF-015:Parent:FR-2' from 'REQ-REF-015' to 'FR-2';
-        dependency 'REQ-REF-015:Verified by:TC-REF-023' from 'REQ-REF-015' to 'TC-REF-023';
-        requirement def <'REQ-REF-016'> ReqRef016 {
-            doc /* When the graph comparison is given two models that differ in an element kind, an attribute, an owner, a target of a reference, the position of an end, or an element count, the SnakeOILSystem shall report the difference; when they differ only in names or in the order of members, it shall report none. */
-            attribute '@Title' = "The graph comparison reports changes of structure only";
-            attribute 'Level' = "top";
-            attribute 'Subject' = "SnakeOILSystem"; // joined
-            attribute 'Group' = "Reference check";
-            attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A comparison that overlooks a change would look like a passing translator, and one that reports names would need a rewrite for each deviation of the names.";
-            attribute 'Parent' = "FR-10, FR-2";
-            attribute 'Priority' = "Must";
-            attribute 'Verification method' = "Test";
-            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-REF-024, TC-REF-025";
-            attribute 'Whole-node' = "needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20";
-        }
-        dependency 'REQ-REF-016:Parent:FR-10' from 'REQ-REF-016' to 'FR-10';
-        dependency 'REQ-REF-016:Parent:FR-2' from 'REQ-REF-016' to 'FR-2';
-        dependency 'REQ-REF-016:Verified by:TC-REF-024' from 'REQ-REF-016' to 'TC-REF-024';
-        dependency 'REQ-REF-016:Verified by:TC-REF-025' from 'REQ-REF-016' to 'TC-REF-025';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {

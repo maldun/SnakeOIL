@@ -26,6 +26,11 @@
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
 | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+| 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061 |
+| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
+| 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
+| 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021 |
+| 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
 
 ## Requirements
 
@@ -128,7 +133,6 @@
 - Verified by: TC-SYN-007
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
-
 
 ### REQ-SYN-008 – Implication
 - Level: top   Subject: SnakeOILSystem
@@ -251,6 +255,477 @@
 - Verified by: TC-SRD-019, TC-LIB-016
 - Status: Approved
 - History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
+
+### REQ-SYN-017 – Action definition class
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows.
+- Rationale: Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-030, TC-LIB-018
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-018 – Action usage statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class.
+- Rationale: A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-033
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-019 – Action parameters
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter.
+- Rationale: Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-031, TC-LIB-019
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-020 – Succession flow
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions.
+- Rationale: Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-032, TC-LIB-020
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-021 – Perform statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters.
+- Rationale: Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-034, TC-LIB-020
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-022 – Perform in an interface
+- Level: top   Subject: SnakeOILSystem
+- Group: Action forms
+- Text: The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface.
+- Rationale: Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.
+- Parent: FR-3, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-035, TC-LIB-020
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-023 – Attribute definition members
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept annotated members of the form name: attribute[T] in a class derived from Attribute as the attributes of an attribute definition.
+- Rationale: OMG training 02 has `attribute def VehicleStatus { attribute gearSetting : Integer; }`. Example: `class VehicleStatus(Attribute): gear_setting: attribute[int]`; a part member `status: attribute[VehicleStatus]` is typed by it.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-059, TC-SRD-060
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-024 – Reference part form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept an annotated member of the form name: Ref[P], with P a part class of the model, as a reference part.
+- Rationale: Training 02: `ref part driver : Person;`. Example: `driver: Ref[Person]`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-061
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-025 – Abstract part form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition.
+- Rationale: Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-062
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-026 – Specialization form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them.
+- Rationale: Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-063, TC-SRD-064
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-027 – Multiplicity form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the multiplicity [*], [n] or [lo..hi].
+- Rationale: Training 04 and 05: `[*]`, `[4]`, `[4..6]`. `Many[P, 4]` fails strict mypy, so the bounds are `Literal` types (spike 2026-11-28, decision of maldun).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-065, TC-SRD-066
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-028 – Subsetting form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the value subsets("name") of a part member as a subsetting of the member of the same part class with that name.
+- Rationale: Training 04: `part eng : Engine subsets parts;`. The name is a string, because the member is no name in the class body (ruff F821, spike 2026-11-28). Example: `eng: Engine = subsets("parts")`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-067, TC-SRD-068
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-029 – Redefinition form
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure forms (corpus)
+- Text: The SnakeOILSystem shall accept the value redefines(Class.member) of a part member as a redefinition of that member of a general type.
+- Rationale: Training 05: `part smallEng : SmallEngine redefines eng;`. Example: `small_eng: SmallEngine = redefines(Vehicle.eng)`. The anonymous `part redefines cyl[4]` of the OMG file is written with a name (deviation of OC-1, decision of maldun 2026-11-28).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-069, TC-SRD-070
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-030 – Library import
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member.
+- Rationale: Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-071, TC-SRD-072
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-031 – Library module alias and qualified name
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member.
+- Rationale: Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-073, TC-SRD-074
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-032 – Public import
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import.
+- Rationale: Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-075, TC-SRD-077
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-033 – Visibility of a definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility.
+- Rationale: Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-076, TC-SRD-077
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-034 – Alias form
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias.
+- Rationale: Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-078, TC-SRD-079
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-035 – Documentation by docstring
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition.
+- Rationale: Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-080, TC-SRD-081
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-036 – Comment forms
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package.
+- Rationale: Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-082, TC-SRD-083, TC-SRD-085
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-037 – Documentation and comment of an alias
+- Level: top   Subject: SnakeOILSystem
+- Group: Package forms (corpus)
+- Text: The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias.
+- Rationale: Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc("Documentation of the alias.", about=Car)`.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-084, TC-SRD-085
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-038 – Requirement definition without constraint
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition.
+- Rationale: Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-100, TC-SRD-101
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-039 – Derivation definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition.
+- Rationale: Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-102, TC-SRD-103
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-040 – Part usage with nested usages
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages.
+- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-104, TC-SRD-105
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-041 – Usage context with part members, reference and satisfy
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls.
+- Rationale: Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by="system.sub1")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-042 – Derivation usage
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation forms (corpus)
+- Text: The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations.
+- Rationale: Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.
+- Parent: FR-10, HR-001
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-SRD-109, TC-SRD-110
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SYN-043 – Requirement as a function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read a top-level function decorated with `requirement(id=...)` as a requirement whose subject is the type of its only parameter.
+- Rationale: Short form for simple requirements (gap 14). Example: `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0`. The name of the function is the name of the requirement, its docstring is the prose.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-044 – Constraint method with self
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read `def constraint(self, u: T) -> bool` of a requirement class as its constraint, where u is the subject of type T and self is the requirement.
+- Rationale: Form for larger requirements (gap 15). The base class stays free for SYN-046, and it is always visible whose value is meant.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-045 – Values of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read an assignment in a requirement class, other than subject and constraint, as a value of the requirement that its constraint reaches as `self.<name>`.
+- Rationale: Example: `longest = 60.0`, used as `u.elapsed <= self.longest`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-046 – Version of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read a requirement class derived from another requirement class as a specialization that keeps the constraint and every value not given anew.
+- Rationale: Example: `class Short(Long): longest = 5.0`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-047 – Assert as a demand
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read each assert statement in a constraint function as a condition that holds whenever the conditions of the if statements around it hold.
+- Rationale: `if a: assert b` means `implies(a, b)`; under `else` the condition of the `if` counts as false (gap 18). Decided by maldun as the readable form.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-048 – Conditional expression
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read `b if a else c` in a constraint as: b where a holds, and c otherwise within requirements.
+- Rationale: `b if a else True` is the one-line form of `implies(a, b)`.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-049 – Named values in a constraint function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall accept assignments to new local names before the first other statement of a constraint function and read each name as the assigned expression.
+- Rationale: Example: `is_closed: Status = Status.CLOSED`, as maldun wrote in REQ-AC-002. Assigning a name twice is refused (DGN-009).
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-050 – Always is understood
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read a constraint without `always` as a condition that holds at every moment.
+- Rationale: Decided by maldun. `always(p)` stays allowed and means the same (REQ-SYN-011, REQ-LIB-011). The result does not change: the comment of REQ-RQT-005 is still written only where the model says `always`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-061 – Name and prose of a requirement function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read the name of a requirement function as the name of the requirement and its docstring as the prose.
+- Rationale: Same as for a requirement class (RQR-001, RQR-003). Example: `def positive(c: Clock)` with id R1 gives id R1, name positive.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-062 – Unsafe mark
+- Level: top   Subject: SnakeOILSystem
+- Group: Unmarked functions
+- Text: The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result without a message.
+- Rationale: The simplest mark for a helper that is not checked; brought forward from G-BEHAVIOR.UNSAFE so that the warning of DGN-020 can be answered. Example: `@unsafe def half(x: float) -> float:`.
+- Parent: FR-21, FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
@@ -454,6 +929,370 @@
 - Status: Approved
 - History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-11-24
 
+### REQ-STR-016 – Action definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside.
+- Rationale: Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-024, TC-TRN-005
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-017 – Action usages
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition.
+- Rationale: Example: `action illuminateRegion : IlluminateRegion;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-027, TC-TRN-005
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-018 – Succession flows
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters.
+- Rationale: Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-026, TC-TRN-005
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-019 – Performs with bindings
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument.
+- Rationale: Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-028, TC-TRN-005
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-020 – Performs in interfaces
+- Level: top   Subject: SnakeOILSystem
+- Group: Action translation
+- Text: The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface.
+- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.
+- Parent: FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-029, TC-TRN-005
+- Status: Approved
+- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-021 – Attribute definition members translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the attribute members of an attribute class as attribute usages inside the SysML attribute definition.
+- Rationale: Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-041
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-022 – Reference part translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a Ref member as a SysML reference part usage.
+- Rationale: Example: `ref part driver : Person;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-042
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-023 – Abstract part translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write an abstract part class as an abstract part definition.
+- Rationale: Example: `abstract part def Vehicle {`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-043
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-024 – Specialization translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition.
+- Rationale: Example: `part def PoweredVehicle :> Vehicle { ... }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-044
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-025 – Multiplicity translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type.
+- Rationale: Example: `part wheels : Wheel[4] subsets parts;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-045
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-026 – Subsetting translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member.
+- Rationale: Example: `part eng : Engine subsets parts;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-046
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-027 – Redefinition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation (corpus)
+- Text: The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member.
+- Rationale: Example: `part smallEng : SmallEngine redefines eng;`; a member with the same name as the redefined one is written `part cyl : Cylinder[4] redefines cyl;` (PRT-17).
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-047
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-028 – Imports translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility.
+- Rationale: Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-048, TC-SWR-049, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-029 – Visibility translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition.
+- Rationale: Example: `private part def Automobile { }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-050, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-030 – Alias translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write an alias of the model as a SysML alias.
+- Rationale: Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-051, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-031 – Documentation translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it.
+- Rationale: The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-053, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-032 – Comment translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element.
+- Rationale: Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-054, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-033 – Alias body translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias.
+- Rationale: Example: `alias Car for Automobile { doc /* ... */ }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-052, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-034 – Qualified library type translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Package translation (corpus)
+- Text: The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name.
+- Rationale: Example: `attribute torque : ISQ::TorqueValue;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-055, TC-TRN-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-035 – Requirement definition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition.
+- Rationale: Example: `requirement def Req1;`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-061, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-036 – Derivation definition translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends.
+- Rationale: Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-062, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-037 – Part usage translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage.
+- Rationale: Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-063, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-038 – Usage context translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage.
+- Rationale: Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-064, TC-SWR-065, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-039 – Derivation usage translation
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations.
+- Rationale: Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-066, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-040 – Derivation library import
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage.
+- Rationale: The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-067, TC-TRN-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-041 – Members of a usage context
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage.
+- Rationale: Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-069, TC-TRN-012
+- Status: Approved
+- History: A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-042 – Order of the model file
+- Level: top   Subject: SnakeOILSystem
+- Group: Structure translation
+- Text: The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports.
+- Rationale: Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-TRN-013
+- Status: Approved
+- History: A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-STR-043 – No hidden names
+- Level: top   Subject: SnakeOILSystem
+- Group: Derivation translation (corpus)
+- Text: If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the SnakeOILSystem shall report an error naming it.
+- Rationale: In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by="lamp")` was written without a message and meant the member (verification of A-29, H-1).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090
+- Status: Approved
+- History: A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
 ### REQ-RQT-001 – Requirement definitions
 - Level: top   Subject: SnakeOILSystem
 - Group: Requirement translation
@@ -520,6 +1359,42 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
+
+### REQ-RQT-006 – One constraint for each assert
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write each assert statement of a constraint function as a require constraint of its own.
+- Rationale: A checker can then name the demand that fails. Pilot: accepted.
+- Parent: FR-4, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQT-007 – Conditional expression in SysML
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write `b if a else c` as the SysML conditional expression `if a ? b else c`.
+- Rationale: Pilot: accepted.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQT-008 – Values and versions in SysML
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write a value of a requirement as an attribute with a default value, and a version of a requirement as a specialization that redefines the values given anew.
+- Rationale: `attribute longest : Real default = 60.0;`, then `attribute :>> longest = 5.0;`. Pilot: with `=` instead of `default =` the version is refused ("Cannot override a binding feature value").
+- Parent: FR-2, NFR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-BEH-001 – State definitions
 - Level: top   Subject: SnakeOILSystem
@@ -694,6 +1569,126 @@
 - Verified by: TC-DGN-007
 - Status: Approved
 - History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+
+### REQ-DGN-008 – Missing return True
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the function and its line.
+- Rationale: Decided by maldun: the author writes it, nothing supplies it. The decorator changes nothing about the function.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-009 – Other statement in a constraint function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function holds a statement outside the forms of SYN-047 to SYN-049 and a final return, then the SnakeOILSystem shall report an error naming the statement and its line.
+- Rationale: Among them: a forgotten `assert`, a loop, a name assigned twice, a `return` inside an `if`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-010 – Constraint that demands nothing
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function demands nothing, or an assert statement tests a tuple, then the SnakeOILSystem shall report an error naming the line.
+- Rationale: `assert (a, b)` is always true in Python. `return True` alone demands nothing.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-011 – Two different subjects
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a requirement class names a subject and the parameter of its constraint has another type, then the SnakeOILSystem shall report an error naming both.
+- Rationale: With SYN-044 the line `subject = ...` is no longer needed; if it is there, it has to agree.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-012 – Unknown value of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint uses `self.<name>` and neither the requirement nor a requirement it derives from has that value, then the SnakeOILSystem shall report an error naming the name and the line.
+- Rationale: Example: `self.limt`.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-017 – Requirement that can be False by its text
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint has the constant False as one of its possible results, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line.
+- Rationale: Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-018 – Version without an id
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a class derived from a requirement class has no `requirement` decorator, then the SnakeOILSystem shall report an error naming the class.
+- Rationale: Every version has an id of its own; two requirements do not share one. Example: `class Short(Long):` without a decorator.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-019 – Version with a constraint of its own
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a class derived from a requirement class defines `constraint`, then the SnakeOILSystem shall report an error naming the class and the line.
+- Rationale: Not supported yet: the SysML form of a version only redefines values (RQT-008).
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-020 – Function without a mark
+- Level: top   Subject: SnakeOILSystem
+- Group: Unmarked functions
+- Text: If a top-level function that takes no part and no state machine has no `requirement` or `unsafe` decorator, then the SnakeOILSystem shall warn that it is left out, naming the function and its line.
+- Rationale: Today such a function is left out in silence (REQ-SRD-027, to be amended). A function that takes a part or a machine stays an error (REQ-SRD-127).
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-021 – Assert with a message
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If an assert statement in a constraint function has a message, then the SnakeOILSystem shall report an error naming the line.
+- Rationale: Not supported yet (maldun, 2026-12-23): dropping the message would lose text the author wrote, and allowing it later breaks no model. Example: `assert c.limit > 0.0, "limit"`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -878,6 +1873,149 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
+### REQ-REF-007 – Structure examples acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 7. The prototype tests PRT-13 to PRT-17 show the target forms.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-007
+- Status: Approved
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-008 – Package examples acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-008
+- Status: Approved
+- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-009 – Derivation example acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation.
+- Rationale: OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.
+- Parent: FR-10
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-REF-009
+- Status: Approved
+- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-010 – Training example acceptance
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names.
+- Rationale: OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-010
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Status: Approved
+- History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
+
+### REQ-REF-011 – Translations equal their references
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example.
+- Rationale: The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-011
+- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
+- Status: Approved
+- History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-012 – The model comparison reports changes
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the SnakeOILSystem shall report the difference.
+- Rationale: A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`, also inside an element without a name. The type, the parameters and the place of such an element among alike ones are a difference, as is the element a succession without ends points to (A-35, A-36).
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022
+- Status: Approved
+- History: A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-013 – OMG ports equal their originals
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations.
+- Rationale: Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-014
+- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
+- Status: Approved
+- History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-014 – Snake game example
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over.
+- Rationale: AC-1 of the top-level specification; an agent can only build what the model states.
+- Parent: FR-11, FR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-015, TC-REF-016
+- Whole-node: needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)
+- Status: Approved
+- History: A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
+
+### REQ-REF-015 – OMG ports have the structure of their originals
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: Where a port and its OMG original are present, the SnakeOILSystem shall find that the graph of the translation of the port and the graph of the original differ in exactly the subtrees that the edits of the listed deviations allow, and shall report any other difference and any edit that matched another number of places than listed.
+- Rationale: The text rewrites of REQ-REF-013 already contain the form the translator writes. The graphs have no names, so renamed and unnamed elements need no rewrite, and a person sees the few elements that differ (A-48, B-2).
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-023
+- Whole-node: needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)
+- Status: Approved
+- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
+
+### REQ-REF-016 – The graph comparison reports changes of structure only
+- Level: top   Subject: SnakeOILSystem
+- Group: Reference check
+- Text: When the graph comparison is given two models that differ in an element kind, an attribute, an owner, a target of a reference, the position of an end, or an element count, the SnakeOILSystem shall report the difference; when they differ only in names or in the order of members, it shall report none.
+- Rationale: A comparison that overlooks a change would look like a passing translator, and one that reports names would need a rewrite for each deviation of the names.
+- Parent: FR-10, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-MVP
+- Verified by: TC-REF-024, TC-REF-025
+- Whole-node: needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0
+- Status: Approved
+- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
+
 ### REQ-TRN-001 – Output location
 - Level: top   Subject: SnakeOILSystem
 - Group: Translation command
@@ -993,864 +2131,6 @@
 - Verified by: TC-TRN-018
 - Status: Approved
 - History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
-
-### REQ-SYN-017 – Action definition class
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept a class derived from Action as an action definition whose members are parameters, nested action classes and flows.
-- Rationale: Flashlight has `action illuminateRegion { ... }`. Example: `class IlluminateRegion(Action)`.
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-030, TC-LIB-018
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-018 – Action usage statement
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept an assignment of the form name = Class() at module level, with Class an action class of the model, as an action usage typed by that class.
-- Rationale: A perform path needs an action usage; the pilot rejects it through a definition (spike of 2026-11-25, owner decision: class plus instance, D-7). Example: `illuminate_region = IlluminateRegion()`.
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-033
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-019 – Action parameters
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept a member of an action class annotated Param[In, T] or Param[Out, T], or annotated In or Out alone, as an in or out parameter.
-- Rationale: Flashlight has typed (`out light: Light;`) and untyped (`in onOffCmd;`) parameters; the owner asked to write no type for the untyped one (2026-11-25). Example: `light: Param[Out, Light]` and `on_off_cmd: In`.
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-031, TC-LIB-019
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-020 – Succession flow
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept an assignment of flow(first, second) in an action class as a succession flow between two parameters of its nested actions.
-- Rationale: Flashlight has `succession flow onOffCmdFlow from sendOnOffCmd.onOffCmd to produceDirectedLight.onOffCmd;`. Example: `on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)`.
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-032, TC-LIB-020
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-021 – Perform statement
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept a statement perform(action, name=value, ...) in a part class as a perform of a nested action of an action usage, with optional bindings of its parameters.
-- Rationale: Flashlight has `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`. Example: `perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)` as a statement. Only a port feature of the part is allowed as a value (owner decision 2026-11-25).
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-034, TC-LIB-020
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-022 – Perform in an interface
-- Level: top   Subject: SnakeOILSystem
-- Group: Action forms
-- Text: The SnakeOILSystem shall accept the keyword perform= in connect(first, second, perform=flow) as a perform of a succession flow of an action usage inside the interface.
-- Rationale: Flashlight has `interface userToFlashlight connect ... { perform illuminateRegion.onOffCmdFlow; }`. Example: `connect(User.p, Flashlight.q, perform=illuminate_region.on_off_cmd_flow)`.
-- Parent: FR-3, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-035, TC-LIB-020
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-016 – Action definitions
-- Level: top   Subject: SnakeOILSystem
-- Group: Action translation
-- Text: The SnakeOILSystem shall write each action class as a SysML action definition with its nested actions, parameters and succession flows inside.
-- Rationale: Example: `action def IlluminateRegion { action sendOnOffCmd { out onOffCmd : OnOffCmd; } ... }`.
-- Parent: FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-024, TC-TRN-005
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-017 – Action usages
-- Level: top   Subject: SnakeOILSystem
-- Group: Action translation
-- Text: The SnakeOILSystem shall write each action usage statement as a SysML action usage typed by its action definition.
-- Rationale: Example: `action illuminateRegion : IlluminateRegion;`.
-- Parent: FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-027, TC-TRN-005
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-018 – Succession flows
-- Level: top   Subject: SnakeOILSystem
-- Group: Action translation
-- Text: The SnakeOILSystem shall write each flow assignment as a SysML succession flow between its two parameters.
-- Rationale: Example: `succession flow lightFlow from produceDirectedLight.light to reflectLight.light;`.
-- Parent: FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-026, TC-TRN-005
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-019 – Performs with bindings
-- Level: top   Subject: SnakeOILSystem
-- Group: Action translation
-- Text: The SnakeOILSystem shall write each perform statement as a SysML perform of the action path, with one binding per keyword argument.
-- Rationale: Example: `perform illuminateRegion.sendOnOffCmd { out onOffCmd = onOffCmdPort.onOffCmd; }`.
-- Parent: FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-028, TC-TRN-005
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-020 – Performs in interfaces
-- Level: top   Subject: SnakeOILSystem
-- Group: Action translation
-- Text: The SnakeOILSystem shall write the perform keyword of a connect assignment as a perform inside the body of the SysML interface.
-- Rationale: Example: `interface userToFlashlight connect user.onOffCmdPort to flashlight.onOffCmdPort { perform illuminateRegion.onOffCmdFlow; }`.
-- Parent: FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-029, TC-TRN-005
-- Status: Approved
-- History: slice 5 draft, 2026-11-25; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-023 – Attribute definition members
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept annotated members of the form name: attribute[T] in a class derived from Attribute as the attributes of an attribute definition.
-- Rationale: OMG training 02 has `attribute def VehicleStatus { attribute gearSetting : Integer; }`. Example: `class VehicleStatus(Attribute): gear_setting: attribute[int]`; a part member `status: attribute[VehicleStatus]` is typed by it.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-059, TC-SRD-060
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-024 – Reference part form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept an annotated member of the form name: Ref[P], with P a part class of the model, as a reference part.
-- Rationale: Training 02: `ref part driver : Person;`. Example: `driver: Ref[Person]`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-061
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-025 – Abstract part form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept the decorator abstract on a part class as an abstract part definition.
-- Rationale: Training 03: `abstract part def Vehicle {`. Example: `@abstract class Vehicle(Part): ...`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-062
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-026 – Specialization form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept a part class whose bases are part classes of the model as a part definition that specializes them.
-- Rationale: Training 03: `part def HumanDrivenPoweredVehicle :> HumanDrivenVehicle, PoweredVehicle {`. Until slice 6 such a class was an error. Example: `class PoweredVehicle(Vehicle)`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-063, TC-SRD-064
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-027 – Multiplicity form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept the annotation Many[P], Many[P, Literal[n]] or Many[P, Literal[lo], Literal[hi]] as a part usage with the multiplicity [*], [n] or [lo..hi].
-- Rationale: Training 04 and 05: `[*]`, `[4]`, `[4..6]`. `Many[P, 4]` fails strict mypy, so the bounds are `Literal` types (spike 2026-11-28, decision of maldun).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-065, TC-SRD-066
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-028 – Subsetting form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept the value subsets("name") of a part member as a subsetting of the member of the same part class with that name.
-- Rationale: Training 04: `part eng : Engine subsets parts;`. The name is a string, because the member is no name in the class body (ruff F821, spike 2026-11-28). Example: `eng: Engine = subsets("parts")`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-067, TC-SRD-068
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-029 – Redefinition form
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure forms (corpus)
-- Text: The SnakeOILSystem shall accept the value redefines(Class.member) of a part member as a redefinition of that member of a general type.
-- Rationale: Training 05: `part smallEng : SmallEngine redefines eng;`. Example: `small_eng: SmallEngine = redefines(Vehicle.eng)`. The anonymous `part redefines cyl[4]` of the OMG file is written with a name (deviation of OC-1, decision of maldun 2026-11-28).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-069, TC-SRD-070
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-021 – Attribute definition members translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write the attribute members of an attribute class as attribute usages inside the SysML attribute definition.
-- Rationale: Example: `attribute def VehicleStatus { attribute gearSetting : Integer; }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-041
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-022 – Reference part translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write a Ref member as a SysML reference part usage.
-- Rationale: Example: `ref part driver : Person;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-042
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-023 – Abstract part translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write an abstract part class as an abstract part definition.
-- Rationale: Example: `abstract part def Vehicle {`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-043
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-024 – Specialization translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write the part bases of a part class as the general types of the SysML part definition.
-- Rationale: Example: `part def PoweredVehicle :> Vehicle { ... }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-044
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-025 – Multiplicity translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write the multiplicity of a part member in square brackets after its type.
-- Rationale: Example: `part wheels : Wheel[4] subsets parts;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-045
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-026 – Subsetting translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write a subsets value as the keyword subsets with the name of the subsetted member.
-- Rationale: Example: `part eng : Engine subsets parts;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-046
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-027 – Redefinition translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation (corpus)
-- Text: The SnakeOILSystem shall write a redefines value as the keyword redefines with the name of the redefined member.
-- Rationale: Example: `part smallEng : SmallEngine redefines eng;`; a member with the same name as the redefined one is written `part cyl : Cylinder[4] redefines cyl;` (PRT-17).
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-047
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-007 – Structure examples acceptance
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lessons 02 to 05, SysML accepted by the pilot implementation.
-- Rationale: OC-1 of G-MVP.CORPUS for slice 7. The prototype tests PRT-13 to PRT-17 show the target forms.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-REF-007
-- Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-030 – Library import
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept `from snakeoil.lib.<module> import <name>` as the import of that library member.
-- Rationale: Training 01: `public import ISQ::TorqueValue;`. Example: `from snakeoil.lib.isq import TorqueValue` is `private import ISQ::TorqueValue;`. The modules isq and scalar_values stand for ISQ and ScalarValues (decision of maldun 2026-11-28).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-071, TC-SRD-072
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-031 – Library module alias and qualified name
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept the module name from `import snakeoil.lib.<module> as <alias>` or `from snakeoil.lib import <module>` and the qualified name `<alias>.<name>` as the SysML qualified name of a library member.
-- Rationale: Example: `from snakeoil.lib import isq` and `isq.TorqueValue` give `ISQ::TorqueValue` as the type of an attribute or the target of an alias. The from form is the one ruff asks for when the alias has the module's own name (T-39).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-073, TC-SRD-074
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-032 – Public import
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept the statement `public_import(<name>)` after a library import as the public form of that import.
-- Rationale: Imports are private by default; training 01 has `public import ISQ::TorqueValue;`. Example: `public_import(TorqueValue)`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-075, TC-SRD-077
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-033 – Visibility of a definition
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept the decorators `@private` and `@public` on a part, attribute or port definition class as its visibility.
-- Rationale: Training 01: `private part def Automobile;`. Example: `@private class Automobile(Part)`. A class without a mark has no visibility keyword.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-076, TC-SRD-077
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-034 – Alias form
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept a module-level assignment of a definition name or library name to a new name as an alias.
-- Rationale: Training 01: `alias Car for Automobile;` and `alias Torque for ISQ::TorqueValue;`. Example: `Car = Automobile`, `Torque = isq.TorqueValue`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-078, TC-SRD-079
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-035 – Documentation by docstring
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall read the docstring of the module and of a part, attribute or port definition class as the documentation of the package or definition.
-- Rationale: Training 01: `doc /* ... */` of a package and of a part def. Decision of maldun 2026-11-29: docstrings are documentation; the expected texts of earlier slices change (amendment, see the log).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-080, TC-SRD-081
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-036 – Comment forms
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept the statements `comment("text")`, `<name> = comment("text")` and `comment("text", about=<name>)` as comments of the package.
-- Rationale: Training 01: `comment Comment1 /* ... */` and `comment about Automobile /* ... */`. A `#` note is not part of the model.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-082, TC-SRD-083, TC-SRD-085
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-037 – Documentation and comment of an alias
-- Level: top   Subject: SnakeOILSystem
-- Group: Package forms (corpus)
-- Text: The SnakeOILSystem shall accept the statement `doc("text", about=<alias>)` as the documentation of that alias.
-- Rationale: Training 01 (Documentation Example, Comment Example): an alias with a body holding `doc` or a comment. Example: `doc("Documentation of the alias.", about=Car)`.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-084, TC-SRD-085
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-028 – Imports translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write a library import of the model as an import of the SysML package with its visibility.
-- Rationale: Example: `private import ISQ::TorqueValue;`, and `public import ISQ::TorqueValue;` after `public_import`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-048, TC-SWR-049, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-029 – Visibility translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write the visibility of a marked definition as a keyword before the definition.
-- Rationale: Example: `private part def Automobile { }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-050, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-030 – Alias translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write an alias of the model as a SysML alias.
-- Rationale: Example: `alias Car for Automobile;`, `alias Torque for ISQ::TorqueValue;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-051, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-031 – Documentation translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write the documentation of a package or definition as a doc block inside it.
-- Rationale: The block has the form of the prose of a requirement (REQ-RQT-003). Example: `doc /* Documentation of the package. */`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-053, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-032 – Comment translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write a comment of the model as a SysML comment, named or about an element.
-- Rationale: Example: `comment Comment1 /* A named comment. */`, `comment about Automobile /* ... */`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-054, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-033 – Alias body translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write the documentation and comments of an alias as the body of that alias.
-- Rationale: Example: `alias Car for Automobile { doc /* ... */ }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-052, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-034 – Qualified library type translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Package translation (corpus)
-- Text: The SnakeOILSystem shall write the type of an attribute that is a library member as the qualified SysML name.
-- Rationale: Example: `attribute torque : ISQ::TorqueValue;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-055, TC-TRN-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-008 – Package examples acceptance
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: The SnakeOILSystem shall produce, from the language versions of OMG training lesson 01, SysML accepted by the pilot implementation.
-- Rationale: OC-1 of G-MVP.CORPUS for slice 8. The spike of 2026-11-29 shows the target forms accepted.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-REF-008
-- Status: Approved
-- History: slice 8 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-038 – Requirement definition without constraint
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a class derived from Requirement, without a requirement mark and a constraint, as a requirement definition.
-- Rationale: Training example: `requirement def Req1;`. Example: `class Req1(Requirement): ...`. Constraints stay with the `@requirement` classes (limit of slice 9).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-100, TC-SRD-101
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-039 – Derivation definition
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a class derived from Derivation, whose members are annotated Original or Derived with a requirement definition, as a derivation definition.
-- Rationale: Example: `class Req1_Derivation(Derivation)` with `r1: Original[Req1]` and `r1_1: Derived[Req1_1]` is `#derivation connection def` with its ends.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-102, TC-SRD-103
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-040 – Part usage with nested usages
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a module-level assignment of a call of a part class, whose keyword arguments are calls of part classes, as a part usage with nested part usages.
-- Rationale: Example: `system = System(sub1=Subsystem1(), sub2=Subsystem2())`. The call is never run (DR-5).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-104, TC-SRD-105
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-041 – Usage context with part members, reference and satisfy
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a class marked usage and derived from Part as a part usage without a type, whose members are those of a part class, references, satisfy declarations and derivation calls.
-- Rationale: Example: `@usage class Context(Part)` with nested parts and connections is the OMG `part context { ... }`; `system = ref(system)` and `req1_1 = satisfy(Req1_1, by="system.sub1")` are members of `part satisfactionContext`. Slice 9 allowed the derivation forms only, so other members were dropped (deviation D-1, A-29).
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-106, TC-SRD-107, TC-SRD-108, TC-SRD-111, TC-SRD-131, TC-SRD-132
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-SYN-042 – Derivation usage
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation forms (corpus)
-- Text: The SnakeOILSystem shall accept a call of a derivation class in a usage context as a derivation connection whose keywords name the ends and whose values name satisfy declarations.
-- Rationale: Example: `Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)` bare is the anonymous connection, `d = Req1_Derivation(...)` names it.
-- Parent: FR-10, HR-001
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-SRD-109, TC-SRD-110
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-035 – Requirement definition translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write a requirement definition without constraint as a SysML requirement definition.
-- Rationale: Example: `requirement def Req1;`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-061, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-036 – Derivation definition translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write a derivation definition as a SysML derivation connection definition with its ends.
-- Rationale: Example: `#derivation connection def Req1_Derivation { end #original r1 : Req1; end #derive r1_1 : Req1_1; }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-062, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-037 – Part usage translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write a module-level part usage with its nested part usages as a SysML part usage.
-- Rationale: Example: `part system : System { part sub1 : Subsystem1; part sub2 : Subsystem2; }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-063, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-038 – Usage context translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write a usage context with its references and satisfy declarations as a SysML part usage.
-- Rationale: Example: `part satisfactionContext { ref :>> system; satisfy requirement req1_1 : Req1_1 by system.sub1; }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-064, TC-SWR-065, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-039 – Derivation usage translation
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write a derivation usage as a SysML derivation connection usage with its ends bound to the satisfy declarations.
-- Rationale: Example: `#derivation connection : Req1_Derivation { end r1 ::> req1; end r1_1 ::> req1_1; }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-066, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-040 – Derivation library import
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write `private import RequirementDerivation::*;` in a package that has a derivation definition or usage.
-- Rationale: The metadata `#derivation`, `#original` and `#derive` come from that library package; the model needs no import statement for it.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-067, TC-TRN-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-009 – Derivation example acceptance
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: The SnakeOILSystem shall produce, from the language version of the OMG RequirementDerivationExample, SysML accepted by the pilot implementation.
-- Rationale: OC-1 of G-MVP.CORPUS for slice 9. The spike of 2026-12-01 shows the target accepted.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-REF-009
-- Status: Approved
-- History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-010 – Training example acceptance
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: The SnakeOILSystem shall produce, from the language versions of the OMG training examples of lessons 01 to 05 and of the RequirementDerivationExample, SysML accepted by the pilot implementation that declares the elements of each example under their names.
-- Rationale: OC-1 of G-MVP and G-MVP.CORPUS (verification of G-MVP, F-2: not shown for these examples). Differences are only the deviations of docs/deviations.md. Seven files of lessons 01 to 05 and the derivation example; the ports stay in the untracked example folder (EPL-2.0).
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-010
-- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
-- Status: Approved
-- History: A-22 proposed 2026-12-05; Approved confirmed in Emacs on 2026-12-05
-
-### REQ-STR-041 – Members of a usage context
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: The SnakeOILSystem shall write each part class member of a class marked usage as it writes that member of a part definition, inside the part usage.
-- Rationale: Example: `class User(Part)` inside `@usage class Context(Part)` is `part user { ... }` inside `part context { ... }`.
-- Parent: FR-10
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-069, TC-TRN-012
-- Status: Approved
-- History: A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-042 – Order of the model file
-- Level: top   Subject: SnakeOILSystem
-- Group: Structure translation
-- Text: The SnakeOILSystem shall write the elements of a package in the order of their statements in the model file, after the documentation and the imports.
-- Rationale: Original and translation can be compared side by side. Grouping by kind gave no gain in performance (maldun, 2026-12-15).
-- Parent: FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-TRN-013
-- Status: Approved
-- History: A-30 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-STR-043 – No hidden names
-- Level: top   Subject: SnakeOILSystem
-- Group: Derivation translation (corpus)
-- Text: If a name in a body, or a name the library gives that body, would hide an element that a statement there refers to, then the SnakeOILSystem shall report an error naming it.
-- Rationale: In SysML a name is looked up in the body first. Example: `lamp: Lamp` beside `satisfy(Stop, by="lamp")` was written without a message and meant the member (verification of A-29, H-1).
-- Parent: FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-074, TC-SWR-075, TC-SWR-076, TC-SWR-081, TC-SWR-082, TC-SWR-083, TC-SWR-084, TC-SWR-085, TC-SWR-086, TC-SWR-087, TC-SWR-088, TC-SWR-089, TC-SWR-090
-- Status: Approved
-- History: A-32 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-011 – Translations equal their references
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: For each corpus and lamp example, the SnakeOILSystem shall produce SysML whose model, resolved by the pilot implementation, equals the model of the reference file of the example.
-- Rationale: The expected files of the other checks were made from the translator's output. The reference files were written by an author who saw neither the translator nor its output.
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-011
-- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
-- Status: Approved
-- History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-012 – The model comparison reports changes
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: When the model comparison is given files that differ in a name, type, multiplicity, specialization, direction, connection end, parameter order, annotation target, string value, text paragraph or element count, the SnakeOILSystem shall report the difference.
-- Rationale: A comparison that overlooks something would look like a passing translator. The order of other members and the wrapping of a paragraph are no difference, nor is `[1]` against `[1..1]`, also inside an element without a name. The type, the parameters and the place of such an element among alike ones are a difference, as is the element a succession without ends points to (A-35, A-36).
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-012, TC-REF-013, TC-REF-017, TC-REF-018, TC-REF-019, TC-REF-020, TC-REF-021, TC-REF-022
-- Status: Approved
-- History: A-31 proposed 2026-12-15; A-34 proposed 2026-12-16; A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-013 – OMG ports equal their originals
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: Where a port and its OMG original are present, the SnakeOILSystem shall produce from the port SysML whose resolved model equals that of the original after the listed rewrites of documented deviations.
-- Rationale: Ports and originals are not committed. Each rewrite names its deviation in docs/deviations.md.
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-014
-- Whole-node: needs reader, writer and the model comparison together; decided on the whole translator at integration step 6 of N-0 (A-37)
-- Status: Approved
-- History: A-31 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-014 – Snake game example
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: The SnakeOILSystem shall translate the Snake game example into SysML that the pilot implementation accepts and that declares the board, the snake, the food, the key input, the requirements of the game and the states idle, running and over.
-- Rationale: AC-1 of the top-level specification; an agent can only build what the model states.
-- Parent: FR-11, FR-3
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-015, TC-REF-016
-- Whole-node: needs reader, writer and the pilot together; decided on the whole translator at integration step 6 of N-0 (A-37)
-- Status: Approved
-- History: A-33 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
-
-### REQ-REF-015 – OMG ports have the structure of their originals
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: Where a port and its OMG original are present, the SnakeOILSystem shall find that the graph of the translation of the port and the graph of the original differ in exactly the subtrees that the edits of the listed deviations allow, and shall report any other difference and any edit that matched another number of places than listed.
-- Rationale: The text rewrites of REQ-REF-013 already contain the form the translator writes. The graphs have no names, so renamed and unnamed elements need no rewrite, and a person sees the few elements that differ (A-48, B-2).
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-023
-- Whole-node: needs reader, writer and the graph comparison together; decided on the whole translator at integration step 6 of N-0 (same as REQ-REF-011 to 013)
-- Status: Approved
-- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
-
-### REQ-REF-016 – The graph comparison reports changes of structure only
-- Level: top   Subject: SnakeOILSystem
-- Group: Reference check
-- Text: When the graph comparison is given two models that differ in an element kind, an attribute, an owner, a target of a reference, the position of an end, or an element count, the SnakeOILSystem shall report the difference; when they differ only in names or in the order of members, it shall report none.
-- Rationale: A comparison that overlooks a change would look like a passing translator, and one that reports names would need a rewrite for each deviation of the names.
-- Parent: FR-10, FR-2
-- Priority: Must
-- Verification method: Test
-- Acceptance criterion: the scenario of the check passes with the stated values
-- Frozen: G-MVP
-- Verified by: TC-REF-024, TC-REF-025
-- Whole-node: needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0
-- Status: Approved
-- History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 
 ## Assumptions
 

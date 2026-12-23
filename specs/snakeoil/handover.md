@@ -1,6 +1,35 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-23, end of the third session: how a requirement states its demand, and proofs)
+## Start here (2026-12-23, fourth session: Plan for G-BEHAVIOR.DEMAND has begun)
+
+**Where to work.** Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (from `b63f62e`). Start the session inside it:
+`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+The handover in the main tree is older; this file is the current one. The requirements work of the fourth session is committed. No code, no test.
+
+**Done.**
+- The 17 drafts of group A moved from `draft-rule-forms.md` into `specs/snakeoil/requirements.md`, all `Draft`, in groups 20 to 24.
+- Group 1 "Demand forms" (REQ-SYN-043 to 046) approved by maldun in chat; recorded in `review-log.md`. The `Status:` lines stay `Draft` until maldun sets them.
+- maldun agreed to three additions and to bringing the mark `unsafe` into DEMAND. Written by the agent: REQ-SYN-061, REQ-SYN-062, REQ-DGN-018, 019, 020; goal OC-7, FR-13 and FR-21 in scope; note in the UNSAFE goal.
+- `req_lint`: no errors.
+
+**Since then.** maldun set REQ-SYN-047 to 050, 061, 062 and REQ-DGN-018 to 020 to Approved in Emacs (SYN-048 with "within requirements" added); recorded in `review-log.md`, mirror regenerated. The items of `requirements.md` are sorted by area and number. REQ-SYN-043 to 046 are approved in chat, their `Status:` lines are still `Draft`.
+
+**Waiting for maldun (ask these first).**
+1. Decide amendment A-67 (`amendment-a67-demand-forms.md`, log entry in `implementation-log.md`). "Demand vocabulary" (REQ-LIB-036 to 039) is approved in chat.
+
+All demand groups of `requirements.md` (REQ-SYN-043 to 050, 061, 062, REQ-RQT-006 to 008, REQ-DGN-008 to 012, 017 to 021) are approved in chat or Emacs and recorded in `review-log.md`.
+
+**Then, in Plan.**
+- Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.
+- Requirements of the nodes, traceability rows, binding pass, test spec and test requirements, red tests, task plan. Protected files go through `specs/snakeoil/staging/<name>/`.
+- Settle the requirements shared with LIST (frozen) as in A-42; decide on a prototype for this goal or record why none.
+
+**Elsewhere (not part of SnakeOIL).** The fork `~/prog/Lisp/claude-code-ide.el` got a scrollback fix, committed with the older changes on `feat/scrollback-history-menu`. Proposed, not yet done, nothing pushed:
+`cd ~/prog/Lisp/claude-code-ide.el && git switch main && git merge --ff-only feat/scrollback-history-menu && git merge --no-edit feat/mcp-instructions fix/ws-send-test-catch`
+
+The rest of the third session's handover, below, still holds (order of the goals, decisions, what waits for maldun).
+
+## Third session (2026-12-23: how a requirement states its demand, and proofs)
 
 **Branch.** `goal/behavior`, pushed up to `0b563ef`. No code in `src` is half done. Uncommitted files that belong to maldun, leave them alone: `input/Concept.md`, `input/snake_oil*`, `specs/mia/`, `specs/snakeoil/staging/poc/`, and the `#...#` and `~` files of the editor.
 

@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-BEHAVIOR
 - Statement: A programmer states what a requirement demands in ordinary Python, in a short form for simple demands and a longer one for demands with values, cases and stricter versions of their own.
-- Exit criterion: OC-1 to OC-6 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-7 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/behavior.demand
@@ -14,6 +14,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - History: Agreed confirmed in Emacs on 2026-12-22
 - Note (2026-12-22): group A of `draft-rule-forms.md` (16 draft requirements); order decided by maldun with the signature there, name agreed in chat, text drafted by the agent. Groups B (rules about a machine) and C (overlay) are not part of it.
 - Note (2026-12-22, added after the agreement with maldun's yes in chat): the goal also takes the warning for a function at the top level that has no mark and would be left out in silence. Needs an amendment of REQ-SRD-027 and of the protected TC-SRD-028, and a new requirement in Plan.
+- Note (2026-12-23, decided by maldun in chat): the goal also brings the mark `unsafe` for a helper function; OC-7 and the scope rows of FR-13 and FR-21 record it, text drafted by the agent.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -24,6 +25,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given a demand with a typical mistake (nothing demanded, the ending forgotten, a value misspelt), when it is translated, then the user is told the place and the reason, and nothing is written | FR-4, G-BEHAVIOR OC-4 |
 | OC-5 | Given a demand with a misspelt name of the part, when the programmer runs the usual editor and style checks, then they find it without the translator | FR-4, G-BEHAVIOR OC-5 |
 | OC-6 | Given the example models that exist today, when they are translated, then the results are the same as before | FR-4 |
+| OC-7 | Given a helper function in a model, when it is translated, then the user is told its name and place as left out, unless it is marked as unchecked | FR-13, FR-21 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -51,7 +53,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-10 | out | Not part of this step |
 | FR-11 | out | Not part of this step |
 | FR-12 | out | Not part of this step |
-| FR-13 | out | Home is G-BEHAVIOR.UNSAFE; it holds for every step |
+| FR-13 | in | A function left out is said (OC-7) |
 | FR-14 | out | Not part of this step |
 | FR-15 | out | Not part of this step |
 | FR-16 | out | Not part of this step |
@@ -59,7 +61,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-18 | out | Not part of this step |
 | FR-19 | out | Not part of this step |
 | FR-20 | out | Not part of this step |
-| FR-21 | out | Home is G-BEHAVIOR.UNSAFE; it holds for every step |
+| FR-21 | in | Only the simplest mark for a helper; the promise stays with G-BEHAVIOR.UNSAFE |
 | FR-22 | out | Not part of this step |
 | FR-23 | out | Not part of this step |
 | FR-24 | out | Not part of this step |

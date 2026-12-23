@@ -593,3 +593,30 @@
 | TR-A23-003 | test requirement | 09098be5ccff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
 | TR-A23-004 | test requirement | ec8983780a62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
 | TR-A23-005 | test requirement | f9cc2c69c42c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| REQ-SYN-043 | requirement | 65e463baa674 | maldun | 2026-12-23 | approved | group Demand forms, approved by maldun in chat 2026-12-23, recorded by agent at their request |
+| REQ-SYN-044 | requirement | 024f8ed390df | maldun | 2026-12-23 | approved | group Demand forms, approved by maldun in chat 2026-12-23, recorded by agent at their request |
+| REQ-SYN-045 | requirement | 58642e58ca3c | maldun | 2026-12-23 | approved | group Demand forms, approved by maldun in chat 2026-12-23, recorded by agent at their request |
+| REQ-SYN-046 | requirement | eeda69f8c9df | maldun | 2026-12-23 | approved | group Demand forms, approved by maldun in chat 2026-12-23, recorded by agent at their request |
+| REQ-SYN-047 | requirement | 75548dc12574 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-SYN-048 | requirement | 1e226400d6a1 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-SYN-049 | requirement | 88a23af4d09c | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-SYN-050 | requirement | 8fa4b1640a3c | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-SYN-061 | requirement | 53271a1895ff | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-SYN-062 | requirement | 687e89b6b6f0 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-DGN-018 | requirement | eb06e6a556e0 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-DGN-019 | requirement | c5b0a015e7d7 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-DGN-020 | requirement | 92fb6b6c1434 | maldun | 2026-12-23 | approved | approved by maldun in Emacs 2026-12-23 (SYN-048 with maldun's addition), recorded by agent |
+| REQ-RQT-006 | requirement | d559c329beac | maldun | 2026-12-23 | approved | group Demand translation, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQT-007 | requirement | ae4616e1ba27 | maldun | 2026-12-23 | approved | group Demand translation, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-RQT-008 | requirement | ff938e143882 | maldun | 2026-12-23 | approved | group Demand translation, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-008 | requirement | fb6cd832b317 | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-009 | requirement | d8880d9a724d | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-010 | requirement | 82a096fa58c6 | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-011 | requirement | c814cc22cdd9 | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-012 | requirement | f2442ef787ed | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-017 | requirement | 0f013124755d | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-DGN-021 | requirement | d7ea66e1be70 | maldun | 2026-12-23 | approved | group Demand mistakes, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-LIB-036 | requirement | d46ae525b37d | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-LIB-037 | requirement | 07ea11fad117 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-LIB-038 | requirement | 2a050cbb0f62 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
+| REQ-LIB-039 | requirement | 788ca556a543 | maldun | 2026-12-23 | approved | group Demand vocabulary, approved by maldun in chat 2026-12-23, recorded by agent |
