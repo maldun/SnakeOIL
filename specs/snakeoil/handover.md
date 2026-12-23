@@ -1,37 +1,24 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-23, fourth session: Plan for G-BEHAVIOR.DEMAND has begun)
+## Start here (2026-12-23, fourth session: Plan for G-BEHAVIOR.DEMAND)
 
 **Where to work.** Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (from `b63f62e`). Start the session inside it:
 `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
-The handover in the main tree is older; this file is the current one. The requirements work of the fourth session is committed. No code, no test.
+The handover in the main tree is older; this file is the current one. Nothing is pushed.
 
 **Done.**
-- The 17 drafts of group A moved from `draft-rule-forms.md` into `specs/snakeoil/requirements.md`, all `Draft`, in groups 20 to 24.
-- Group 1 "Demand forms" (REQ-SYN-043 to 046) approved by maldun in chat; recorded in `review-log.md`. The `Status:` lines stay `Draft` until maldun sets them.
-- maldun agreed to three additions and to bringing the mark `unsafe` into DEMAND. Written by the agent: REQ-SYN-061, REQ-SYN-062, REQ-DGN-018, 019, 020; goal OC-7, FR-13 and FR-21 in scope; note in the UNSAFE goal.
-- `req_lint`: no errors.
+- Requirements of the goal written and approved (amendments A-67 to A-74 signed and applied). `contracts/IF-006-requirement-model.md` is version 2.
+- Prototype run 07 (`prototype/rounds/07/`): all seven outcomes met (`validation.md`, signed), carry-over signed.
+- `binding-map.md` signed: 34 of 71 fixed, `Binding: fixed` written.
+- `prototype/reuse-map.md` signed: all eight modules kept, five adapted. No new prototype run for this goal.
+- `prototype/demand` merged into this branch (`fc1110f`); the worktree `.claude/worktrees/prototype-demand` is no longer needed.
 
-**Since then.** maldun set REQ-SYN-047 to 050, 061, 062 and REQ-DGN-018 to 020 to Approved in Emacs (SYN-048 with "within requirements" added); recorded in `review-log.md`, mirror regenerated. The items of `requirements.md` are sorted by area and number. REQ-SYN-043 to 046 are approved in chat, their `Status:` lines are still `Draft`.
+**State of the code (not verified).** Fast tests: 1338 pass, 11 fail because they expect the behavior from before A-67 to A-72 (one of them, TC-SRD-028, and others are protected). Missing: the errors of A-74 (REQ-RQR-058, 059), the refusal of `not 5` (REQ-SYN-063), the requirement name in the missing-`return True` message (REQ-DGN-008), tests for the new behavior. Over the complexity limit: five functions (ruff) and four (complexipy), mostly in the requirement reader; new constants are not yet in constants modules.
 
-**Waiting for maldun (ask these first).**
-1. REQ-RDR-017 and REQ-RQR-036 to 053 are approved in chat (recorded); `Status:` lines of RDR-017, RQR-036, 045 to 053 are still `Draft`.
-2. A-68 is signed and applied (REQ-RDR-008, REQ-RQR-018, REQ-RQR-030).
-3. A-69 is signed and applied; REQ-RQR-054 is new, its `Status:` line is `Draft`.
-
-4. REQ-RQR-055 is approved in chat; A-70 is applied (`contracts/IF-006-requirement-model.md` is v2; `model.py` not yet).
-5. Decided: a new value name in a version is allowed (writer: a plain attribute, not a redefinition). A-71 is signed and applied: a value may be a constant expression; REQ-SYN-063, REQ-DGN-022, REQ-RQR-056 are new, `Status:` `Draft`.
-
-6. REQ-RDR-018 and REQ-SRD-128 to 130 are approved in chat, A-72 (an unsafe function warns) is applied.
-
-7. REQ-WRT-015, REQ-RQW-016 to 024 and REQ-RQR-057 are approved in chat, A-73 is applied. Pilot probes `prototype/runs/prt-20-*`, `prt-21-*` (not yet in `prototype-tests.yaml`).
-
-Traceability rows and model links are done (`0a1f7bc`). maldun decided (2026-12-23): a prototype comes first. `prototype/rounds/07/run.md` waits for the signature; then worktree `.claude/worktrees/prototype-demand`. `binding-map.md` is a draft until after the run. Then: binding pass, freezing the shared requirements, test spec, red tests, task plan.
-
-**Then, in Plan.**
-- Amendments, next free A-67: REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-SRD-027 with the protected TC-SRD-028 (warning for an unmarked function). See section 5 of `draft-rule-forms.md`.
-- Requirements of the nodes, traceability rows, binding pass, test spec and test requirements, red tests, task plan. Protected files go through `specs/snakeoil/staging/<name>/`.
-- Settle the requirements shared with LIST (frozen) as in A-42; decide on a prototype for this goal or record why none.
+**Next.**
+1. The requirements shared with other goals (frozen), as in A-42.
+2. Test spec and test requirements; the 11 old tests get their new expectations; protected files go through `specs/snakeoil/staging/<name>/`.
+3. Red tests, then the task plan (`T-52` foundation slice, `T-53` reading, `T-54` writing, as named in the reuse map).
 
 **Elsewhere (not part of SnakeOIL).** The fork `~/prog/Lisp/claude-code-ide.el` got a scrollback fix, committed with the older changes on `feat/scrollback-history-menu`. Proposed, not yet done, nothing pushed:
 `cd ~/prog/Lisp/claude-code-ide.el && git switch main && git merge --ff-only feat/scrollback-history-menu && git merge --no-edit feat/mcp-instructions fix/ws-send-test-catch`
