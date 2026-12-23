@@ -101,7 +101,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | in progress | `ideas/alarm-clock-gaps.md`, `prototype/proof/README.md`, `draft-rule-forms.md` (decisions signed 2026-12-22) |
-| Plan | open | |
+| Plan | done | `plan.md` (T-52 to T-54), approved by maldun in chat 2026-12-23; tag `plan-baseline-behavior.demand` |
 | Implement | open | |
 | Verify | open | |
 | Commit | open | |

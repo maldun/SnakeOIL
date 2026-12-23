@@ -591,3 +591,58 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Touches: `reader/source.py`, `reader/states.py`
 - Demonstrator after this task: `@snakeoil.private` on a part gives a private part definition again.
 - Done when: TC-SRD-114 and TC-SRD-124 green, whole suite green, stage 3 green
+
+# Plan: G-BEHAVIOR.DEMAND (what a requirement demands is written in plain Python)
+
+**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Draft.
+
+State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 twice, TC-DGN-022 `not 5`, TC-DGN-023 twice, TC-DGN-024 twice, TC-RQR-004). `ruff format`, mypy, ty pass. Failing checks: `lint` (5 functions over complexity 8), `complexity` (4), `constants` (1: `SCALAR_TYPES`), `node-borders` (1: `reader/demand.py` is not listed in node N-2.2).
+
+## Deployment and feedback (M51)
+- Environment for the current-state deployment: maldun's machine (Python 3.12, rootless podman for the pilot), the repository's `.venv`.
+- Deploy command (works from any commit): `PYTHONPATH=src .venv/bin/python -m snakeoil translate MODEL.pyoil -o MODEL.sysml`; in a worktree the interpreter is `../../../.venv/bin/python`.
+- Refresh cadence: after every task, by checking out its commit; `bash specs/snakeoil/prototype/rounds/07/try/check.sh` shows the seven outcomes.
+- Feedback slices: **Slice 1 = T-52 and T-53** (a demand is written in plain Python; SysML or a message comes out). Covered: OC-1 to OC-7. Not done in the slice: the cleanup of the writer (T-54).
+- Relax checkpoint: after T-52 and after slice 1, maldun decides any fixed requirement that fails or costs too much, in one batch.
+
+## Task list (G-BEHAVIOR.DEMAND)
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-52 | kept parts: REQ-LIB-036 to 039, IF-006, REQ-SRD-128 to 130, REQ-RDR-018 | TC-LIB-038, TC-LIB-039, TC-IFC-009, `node-borders` | – |
+| T-53 | REQ-SYN-043 to 050, 061 to 063; REQ-DGN-008 to 012, 017 to 024; REQ-RQR-036 to 059 | the 8 red tests, `lint` and `complexity` for the reader | T-52 |
+| T-54 | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | all stages, pilot steps included | T-52 |
+
+## Tasks
+
+### T-52: Foundation slice
+- Implements: REQ-LIB-036 to REQ-LIB-039, IF-006, REQ-SRD-128 to REQ-SRD-130, REQ-RDR-018
+- Reuses: `vocabulary.py`, `__init__.py`, `model.py`, `reader/structure.py` (keep+tests), `rounds/07/try/`
+- Work: list `src/snakeoil/reader/demand.py` under node N-2.2 in `decomposition.yaml` (protected: staged in `specs/snakeoil/staging/demand-borders/`, installed by maldun); run every stage of `stages.yaml`, the pilot steps included, with a `.venv` reachable from the worktree; record in `implementation-log.md` which fixed requirements fail or cost too much.
+- Tests to turn green: TC-LIB-038, TC-LIB-039, TC-IFC-009 and the structure reader tests (green today)
+- Touches: `implementation-log.md`, the staging folder
+- Must not touch: protected material, `src`
+- Depends on: –
+- Demonstrator after this task: nothing new to try; it shows what of the prototype holds against the fixed set.
+- Done when: `node-borders` green, the list of failing fixed requirements written
+
+### T-53: Reading demands
+- Implements: REQ-SYN-043 to 050 and 061 to 063, REQ-DGN-008 to 012 and 017 to 024, REQ-RQR-036 to 059
+- Reuses: `reader/demand.py`, `reader/requirements.py`, `support/expressions.py` (adapt)
+- Work: the missing `return True` names the requirement (DGN-008); `not` takes only `True` and `False` (SYN-063); a value named like the parameter and a version with another value type are errors (RQR-058, 059); a `for` loop before the final return is reported as the loop (DGN-009); the functions over the complexity limit are cut; the two copies of the search for version classes become one in `support/`. A unit test in `tests/unit/` comes before each fix.
+- Tests to turn green: the 8 red tests
+- Touches: `reader/`, `support/`, `tests/unit/`, `implementation-log.md`
+- Must not touch: protected material, `writer/`, `model.py`
+- Depends on: T-52
+- Demonstrator after this task: the four wrong or missing messages above appear.
+- Done when: whole suite green; `lint` and `complexity` report nothing in the reader and in `support/expressions.py`
+
+### T-54: Writing demands
+- Implements: REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024
+- Reuses: `support/rendering.py`, `writer/requirements.py` (adapt)
+- Work: `level` and `render` under the complexity limit; the scalar type names in `support/writer_constants.py`; no change of the output.
+- Tests to turn green: none are red; the writer and translation tests stay green
+- Touches: `support/rendering.py`, `support/writer_constants.py`, `writer/requirements.py`, `tests/unit/`, `implementation-log.md`
+- Must not touch: protected material, `reader/`
+- Depends on: T-52
+- Demonstrator after this task: nothing new to try; the example results are byte for byte as before.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the results of all files of `examples/` unchanged
