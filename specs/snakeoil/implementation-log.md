@@ -1065,7 +1065,7 @@ Approved by: maldun, 2026-11-2
   - A part class named like a requirement class is reported as "needs its own requirement decorator" (as before this task; the message does not fit).
 
 ## T-56: Fix task after the second verification of G-BEHAVIOR.DEMAND, 2026-12-24
-- Status: done, not committed. Plan approved by maldun (chat, 2026-12-24).
+- Status: done, committed as `0be64d6` when maldun asked. Plan approved by maldun (chat, 2026-12-24).
 - Fixed:
   - V-13: a base name means the first requirement of that name, in the reader and in the writer, so no chain of bases comes back to itself. The existing error of two definitions of one name is printed.
   - V-12: a base with no class of that name above the version is reported; for the own name with a new message, "'A' is a version of itself: there is no requirement 'A' above it".

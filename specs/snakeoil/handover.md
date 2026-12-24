@@ -1,11 +1,11 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-24: T-56 is done, not committed; a review of that commit is next)
+## Start here (2026-12-24: T-56 is committed as `0be64d6`; a review of that commit is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
 
-- **State:** V-12, V-13, V-14, Q-1 and Q-2 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-56. maldun commits (or asks to), by path, without `#requirements.md#`.
-- **Next:** after the commit, all stages in a clean checkout and a review of that commit only, in a fresh session (prompt below).
+- **State:** V-12, V-13, V-14, Q-1 and Q-2 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-56.
+- **Next:** all stages in a clean checkout and a review of `0be64d6` only, in a fresh session (prompt below).
 - **Waits for maldun:** the signatures in `verification-report-g-behavior-demand-2.md` (verdict, two accepted deviations); V-15 and V-16.
 - **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
 - For the stages: links `.venv` and in `third_party/` (`omg-examples`, `omg-ports`, `tla`; `pilot` is there already) as in the T-52 section below; remove them afterwards. Do not call pytest with `-m` without `not large`.
@@ -15,7 +15,7 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
 
 ```
-Review the T-56 commit of G-BEHAVIOR.DEMAND (skill verify-phase, this commit only). You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-56 in plan.md and implementation-log.md, and V-12 to V-14 in specs/snakeoil/verification-report-g-behavior-demand-2.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on 26492ae, confirm that no protected material changed, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending. Judge the open points under T-56 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-3.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+Review the T-56 commit 0be64d6 of G-BEHAVIOR.DEMAND (skill verify-phase, this commit only). You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-56 in plan.md and implementation-log.md, and V-12 to V-14 in specs/snakeoil/verification-report-g-behavior-demand-2.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on 26492ae, confirm that no protected material changed, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending. Judge the open points under T-56 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-3.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
 ```
 
 ## Start here (2026-12-24: the second Verify says Not verified; fix task T-56 is next)
