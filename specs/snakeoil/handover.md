@@ -1,11 +1,11 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-24: T-55, the fix task, is done and not committed; Verify is next)
+## Start here (2026-12-24: T-55, the fix task, is done and committed; Verify is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
 
 - **State:** V-2 to V-6, V-9 (names) and the cases of A-75 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-55.
-- **Next:** commit (maldun asks; by path, leave out `#requirements.md#`), then **Verify again** in fresh sessions: mechanical on Sonnet, judgement on Opus.
+- **Next:** **Verify again** in fresh sessions: mechanical on Sonnet, judgement on Opus.
 - Still open after Verify: the secrets scan (P-13), user documentation and the deployment record (P-14), a validation criterion (P-8).
 - For the stages: links `.venv` and in `third_party/` as in the section below; they are removed again. Do not call pytest with `-m` without `not large`: it replaces the default filter and starts the container tests.
 

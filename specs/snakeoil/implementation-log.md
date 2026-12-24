@@ -1048,7 +1048,7 @@ Approved by: maldun, 2026-11-2
 - Date: 2026-12-24
 
 ## T-55: Fix task after the verification of G-BEHAVIOR.DEMAND, 2026-12-24
-- Status: done, **not committed**. Plan approved by maldun (chat, 2026-12-24).
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-24).
 - Fixed: V-2 (a version above its base is an error, with or without its own mark), V-3 (`False` in a lambda warns), V-4 (a statement inside an `if` is named when `return True` is missing), V-5 (`snakeoil.unsafe` without the import), V-9 names (requirement definitions are in the name check), V-6 (`_single_return` removed).
 - A-75: REQ-RQR-031 and 034 on requirement functions, 048, 060, 061, 062. The 12 red acceptance cases are green.
 - Tests first: V-2 in two forms, V-3, V-4 (3 cases), V-5 (2) and V-9 (3) each failed on the code before the fix. New files `tests/unit/test_demand_names.py` and `test_demand_unsafe.py`; the rest in `test_demand_reading.py`. V-6 has no test.
