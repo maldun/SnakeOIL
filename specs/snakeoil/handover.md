@@ -6,7 +6,7 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 
 - **State:** V-17 is fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-57.
 - **Next:** all stages in a clean checkout and a review of that commit only, in a fresh session (prompt below).
-- **Decided (maldun, 2026-12-24, chat):** V-15, an unused local name gets a warning; V-16, type parameters on a requirement function are not allowed. Both need an amendment and are not part of T-57.
+- **Decided (maldun, 2026-12-24, chat):** V-15, an unused local name gets a warning; V-16, type parameters on a requirement function are not allowed. Both need an amendment and are not part of T-57. No generics in the core language; they may be considered for the overlay, with its meta-programming (SysML v2 has none; its nearest form is a requirement definition used as a template, by redefinition).
 - **Waits for maldun:** the verdict in report 3; the two accepted deviations in report 2; whether the unfitting error at a part goes (report 3, way back, step 1).
 - **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
 - For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes.

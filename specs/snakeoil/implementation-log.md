@@ -1094,3 +1094,7 @@ Approved by: maldun, 2026-11-2
   - With a part (or a class derived from a part) above `X(X)`, the unfitting error "'X' has a base that is no part class" stays at the part, beside the right one. Removing it is maldun's choice.
   - In the pair `A(X)`, `X(A)` below the definition only `A` gets an error: the base of `X(A)` has reported the problem.
 
+## Amendment A-77 (drafted 2026-12-24): unused local name, type parameters
+- Source: V-15 and V-16 of `verification-report-g-behavior-demand-2.md`. Text: `amendment-a77-unused-name-type-parameters.md`; installed with `staging/a77/install.sh`.
+- Change: new REQ-DGN-028 and REQ-RQR-063; new text of REQ-RQR-055; new TC-DGN-028, extended TC-RQR-055. The new checks are red until the fix task T-58.
+- Decided by: maldun (signature in the amendment)

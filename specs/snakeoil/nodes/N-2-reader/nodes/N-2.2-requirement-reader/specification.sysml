@@ -30,7 +30,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
         //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054, REQ-RQR-062 |
         //| | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
-        //| | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
+        //| | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055, REQ-RQR-063 |
         //| | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
         //| | 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059, REQ-RQR-060, REQ-RQR-061 |
         //|
@@ -977,7 +977,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-054:Parent:REQ-RDR-009' from 'REQ-RQR-054' to 'REQ-RDR-009';
         dependency 'REQ-RQR-054:Verified by:TC-RQR-030' from 'REQ-RQR-054' to 'TC-RQR-030';
         requirement def <'REQ-RQR-055'> ReqRqr055 {
-            doc /* If a requirement function lacks exactly one parameter annotated with a part, or has a default or a return annotation other than `bool`, then the RequirementReader shall report an error naming it. */
+            doc /* If a requirement function lacks exactly one parameter annotated with a part, or has a default, type parameters or a return annotation other than `bool`, then the RequirementReader shall report an error naming it. */
             attribute '@Title' = "Form of a requirement function";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -990,7 +990,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-77 (signed by maldun)";
         }
         dependency 'REQ-RQR-055:Parent:REQ-RDR-009' from 'REQ-RQR-055' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-056'> ReqRqr056 {
@@ -1106,6 +1106,22 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-RQR-062:Parent:REQ-RDR-009' from 'REQ-RQR-062' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-063'> ReqRqr063 {
+            doc /* If a constraint function assigns a local name that nothing reads, then the RequirementReader shall report a warning that the name is not used, naming the name and its line. */
+            attribute '@Title' = "Local name that is not used";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-028.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-77 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-063:Parent:REQ-RDR-009' from 'REQ-RQR-063' to 'REQ-RDR-009';
         //| ## Assumptions
         //|
         //| none
@@ -1173,5 +1189,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-060 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
         //| | REQ-RQR-061 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
         //| | REQ-RQR-062 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-063 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
     }
 }

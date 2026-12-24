@@ -650,3 +650,74 @@ def test_tc_dgn_027_one_base_is_no_error(tmp_path: Path) -> None:
     # Given / When / Then
     short = '@requirement(id="R2")\nclass Short(Long):\n    longest = 5.0\n'
     accepted(translate(tmp_path, LONG + short))
+
+
+def checked(*statements: str) -> str:
+    """A requirement class whose constraint method has the given lines."""
+    lines = "".join(f"        {s}\n" for s in statements)
+    return (
+        '@requirement(id="R1")\nclass Checked:\n'
+        f"    def constraint(self, c: Clock) -> bool:\n{lines}"
+    )
+
+
+@pytest.mark.req("REQ-DGN-028")
+@pytest.mark.req("REQ-RQR-063")
+@pytest.mark.parametrize(
+    "body",
+    [
+        checked("late = c.limit > 9.0", "assert c.ringing", "return True"),
+        checked("late: bool = c.limit > 9.0", "return c.ringing"),
+        function("checked", "late = c.limit > 9.0", "assert c.ringing", "return True"),
+        checked(
+            "bound = c.limit",
+            "late = bound > 9.0",
+            "assert c.ringing",
+            "return True",
+        ),
+    ],
+    ids=["method", "single return", "function", "read only by an unused name"],
+)
+def test_tc_dgn_028_a_local_name_that_nothing_reads(tmp_path: Path, body: str) -> None:
+    """TC-DGN-028: an unused local name is often a forgotten assert.
+
+    Example: `late = c.limit > 9.0` and then `assert c.ringing`.
+    """
+    # Given a constraint with the local name `late` that nothing reads
+    # When it is translated
+    result = translate(tmp_path, body)
+
+    # Then one warning names `late` at its line, and the result is written
+    (warning,) = result.problems
+    assert (warning.kind, warning.name) == ("warning", "late")
+    assert warning.line == line_of(result.source, "late")
+    assert result.code == 0
+    assert result.written is not None
+
+
+@pytest.mark.req("REQ-DGN-028")
+@pytest.mark.parametrize(
+    "statements",
+    [
+        ["late = c.limit > 9.0", "assert late", "return True"],
+        [
+            "late = c.limit > 9.0",
+            "if late:",
+            "    assert c.ringing",
+            "return True",
+        ],
+        ["bound = c.limit", "late = bound > 9.0", "assert late", "return True"],
+        ["late = c.limit > 9.0", "return late"],
+        ["late = c.limit > 9.0", "assert always(late)", "return True"],
+    ],
+    ids=["asserted", "condition of an if", "through another", "returned", "always"],
+)
+def test_tc_dgn_028_a_local_name_that_is_read(
+    tmp_path: Path, statements: list[str]
+) -> None:
+    """TC-DGN-028: counter case.
+
+    Example: `late = c.limit > 9.0` and then `assert late`.
+    """
+    # Given / When / Then
+    accepted(translate(tmp_path, checked(*statements)))

@@ -811,3 +811,8 @@
 | REQ-RQR-051 | requirement | 124124613fb2 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
 | REQ-RQR-052 | requirement | 01538612f2f1 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
 | REQ-RQR-053 | requirement | 3966792c4182 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-DGN-028 | requirement | dcd4e7b37e2b | maldun | 2026-12-24 | approved | amendment A-77, signed by maldun, recorded by install script |
+| REQ-RQR-063 | requirement | f7a76853edd9 | maldun | 2026-12-24 | approved | amendment A-77, signed by maldun, recorded by install script |
+| REQ-RQR-055 | requirement | 322291cd71e9 | maldun | 2026-12-24 | approved | amendment A-77, signed by maldun, recorded by install script |
+| TC-DGN-028 | check | 9017a528814c | maldun | 2026-12-24 | approved | amendment A-77, signed by maldun, recorded by install script |
+| TC-RQR-055 | check | 7290043f857f | maldun | 2026-12-24 | approved | amendment A-77, signed by maldun, recorded by install script |

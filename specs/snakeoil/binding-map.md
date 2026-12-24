@@ -63,6 +63,7 @@ Share fixed: 34 of 71 (48%)
 | REQ-DGN-025 | Value given twice | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-026 | New value in a version | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-027 | Version with a further base | SnakeOILSystem | fixed | what the author is told |
+| REQ-DGN-028 | Local name that is not used | SnakeOILSystem | fixed | what the author is told |
 | IF-006 | Requirement model interface | Reader | fixed | interface between reader and writer |
 | REQ-RQR-055 | Form of a requirement function | RequirementReader | fixed | an error the author sees, with no top-level item |
 | REQ-RQR-057 | Float values | RequirementReader | fixed | decides Real or Integer in the output, no top-level item |
@@ -99,6 +100,7 @@ Share fixed: 34 of 71 (48%)
 | REQ-RQR-060 | Value given twice | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-061 | New value in a version | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-062 | Version with a further base | RequirementReader | open | internal step; its effect is held by a fixed item |
+| REQ-RQR-063 | Local name that is not used | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-128 | Unsafe function | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-129 | Function without a mark | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-130 | Version class left to the requirement reader | StructureReader | open | internal step; its effect is held by a fixed item |
@@ -114,5 +116,7 @@ Share fixed: 34 of 71 (48%)
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
+| 0 | 2026-12-24 | REQ-DGN-028 | new → fixed | verification V-15 | A-77 | maldun |
+| 0 | 2026-12-24 | REQ-RQR-063 | new → open | verification V-15 | A-77 | maldun |
 | 0 | 2026-12-24 | REQ-DGN-025 to 027 | new → fixed | verification V-7, V-9, V-11 | A-75 | maldun |
 | 0 | 2026-12-24 | REQ-RQR-060 to 062 | new → open | verification V-7, V-9, V-11 | A-75 | maldun |

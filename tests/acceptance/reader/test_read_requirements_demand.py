@@ -33,11 +33,12 @@ def read(body: str) -> tuple[RequirementModel, Diagnostics]:
         "def bad(c: Clock, d: Clock) -> bool:",
         "def bad(c: Clock = None) -> bool:",
         "def bad(c: Clock) -> int:",
+        "def bad[T](c: Clock) -> bool:",
     ],
-    ids=["two parameters", "a default", "not a bool"],
+    ids=["two parameters", "a default", "not a bool", "type parameters"],
 )
 def test_tc_rqr_055_the_form_of_a_requirement_function(head: str) -> None:
-    """TC-RQR-055: one annotated parameter, no default, a `bool` or no annotation.
+    """TC-RQR-055: one annotated parameter, no default, `bool` or none, no `[T]`.
 
     Example: `def bad(c: Clock) -> int:` is one error naming `bad` at line 9.
     """

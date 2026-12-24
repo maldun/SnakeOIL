@@ -614,6 +614,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-55 | findings V-2 to V-6 and V-9 (names), amendment A-75 | the 12 red cases, a new unit test per finding, all stages | T-53, T-54 |
 | T-56 | findings V-12 to V-14 of the second verification | a new unit test per finding, all stages | T-55 |
 | T-57 | finding V-17 of the review of T-56 | the new unit tests, all stages | T-56 |
+| T-58 | amendment A-77 (V-15, V-16) | the 5 red cases, the new unit tests, all stages | T-57 |
 
 ## Tasks
 
@@ -730,6 +731,28 @@ Approved by maldun in the chat (2026-12-24).
 - Must not touch: protected material, `model.py`, `writer/`
 - Depends on: T-56
 - Demonstrator after this task: the input of V-17 gives an error at `class Setting(Setting)` and exit 1.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-58: Unused local name and type parameters (A-77)
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-DGN-028, REQ-RQR-063 (V-15); REQ-RQR-055 (V-16)
+- State before any code change: A-77 is installed; 5 new acceptance cases are red (TC-DGN-028 four, TC-RQR-055 one).
+- Work, in this order: the failing unit tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-15: a local name that nothing reads | `BodyReader` (`reader/demand.py`) notes each local name that nothing in the constraint function reads; `reader/requirements.py` warns at its line, naming the name, for a class and a requirement function, and only when the requirement has no error | new, `tests/unit/test_demand_reading.py`: class and function; a name read only by an unused one; an unused name in a requirement with an error gives the error alone; `_` is warned |
+| 2 | V-16: `def R[T](c: Clock)` is accepted | `requirement_function` reports type parameters as an error, in the words used for classes | new, same file: one error at the `def` line, nothing read |
+
+- Message: "the local name 'late' is not used: is an assert missing?"
+- Touches: `reader/demand.py`, `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-57, A-77
+- Demonstrator after this task: the V-15 input gives the warning, the V-16 input an error.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:

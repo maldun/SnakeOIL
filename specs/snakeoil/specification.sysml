@@ -47,7 +47,7 @@ package Spec_snakeoil {
         //| | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061, REQ-SYN-063 |
         //| | 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
         //| | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
-        //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
+        //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022, REQ-DGN-028 |
         //| | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
         //| | 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024, REQ-DGN-025, REQ-DGN-026 |
         //| | 26 | Version mistakes | Errors for versions the core cannot read clearly. Suggestion: discuss – these are messages the author sees | REQ-DGN-027 |
@@ -2613,6 +2613,25 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-027:Parent:FR-13' from 'REQ-DGN-027' to 'FR-13';
         dependency 'REQ-DGN-027:Parent:NFR-3' from 'REQ-DGN-027' to 'NFR-3';
+        requirement def <'REQ-DGN-028'> ReqDgn028 {
+            doc /* If a constraint function assigns a local name that nothing reads, then the SnakeOILSystem shall warn that the name is not used and ask whether an assert is missing, naming the name and its line. */
+            attribute '@Title' = "Local name that is not used";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Demand mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The expression is not in the result; often an `assert` was forgotten. Decided by maldun (2026-12-24). Example: `late = c.time > 9.0` and then `assert c.ringing`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-77 (signed by maldun)";
+        }
+        dependency 'REQ-DGN-028:Parent:FR-13' from 'REQ-DGN-028' to 'FR-13';
+        dependency 'REQ-DGN-028:Parent:NFR-3' from 'REQ-DGN-028' to 'NFR-3';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";
@@ -3409,6 +3428,7 @@ package Spec_snakeoil {
         //| | REQ-DGN-025 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-026 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-027 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-028 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -5768,7 +5788,7 @@ package Spec_snakeoil {
         requirement def <'TR-DEM-002'> TrDem002 {
             doc /* Each check shall assert the kind of the problem, its line counted in the source text of the check, the name it mentions, and that nothing is written after an error; a check of a problem shall have a counter-case that gives no problem. */
             attribute '@Title' = "Problems are checked by kind, line, name and effect";
-            attribute 'Applies to' = "TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-RQR-055, TC-RQW-024";
+            attribute 'Applies to' = "TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-RQR-055, TC-RQW-024";
             attribute 'Requirement' = "REQ-DGN-008";
             attribute 'Group' = "Demand checks";
             attribute 'Kind' = "unit";
@@ -5795,13 +5815,14 @@ package Spec_snakeoil {
         dependency 'TR-DEM-002:Applies to:TC-DGN-025' from 'TR-DEM-002' to 'TC-DGN-025';
         dependency 'TR-DEM-002:Applies to:TC-DGN-026' from 'TR-DEM-002' to 'TC-DGN-026';
         dependency 'TR-DEM-002:Applies to:TC-DGN-027' from 'TR-DEM-002' to 'TC-DGN-027';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-028' from 'TR-DEM-002' to 'TC-DGN-028';
         dependency 'TR-DEM-002:Applies to:TC-RQR-055' from 'TR-DEM-002' to 'TC-RQR-055';
         dependency 'TR-DEM-002:Applies to:TC-RQW-024' from 'TR-DEM-002' to 'TC-RQW-024';
         dependency 'TR-DEM-002:Requirement:REQ-DGN-008' from 'TR-DEM-002' to 'REQ-DGN-008';
         requirement def <'TR-DEM-003'> TrDem003 {
             doc /* Each check shall be shown to fail on the source of commit `b63f62e`, or, where it passes there, on a planted change that breaks its requirement. */
             attribute '@Title' = "The new checks can fail";
-            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039";
+            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039";
             attribute 'Requirement' = "REQ-SYN-043";
             attribute 'Group' = "Demand checks";
             attribute 'Kind' = "setup";
@@ -5841,6 +5862,7 @@ package Spec_snakeoil {
         dependency 'TR-DEM-003:Applies to:TC-DGN-025' from 'TR-DEM-003' to 'TC-DGN-025';
         dependency 'TR-DEM-003:Applies to:TC-DGN-026' from 'TR-DEM-003' to 'TC-DGN-026';
         dependency 'TR-DEM-003:Applies to:TC-DGN-027' from 'TR-DEM-003' to 'TC-DGN-027';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-028' from 'TR-DEM-003' to 'TC-DGN-028';
         dependency 'TR-DEM-003:Applies to:TC-IFC-009' from 'TR-DEM-003' to 'TC-IFC-009';
         dependency 'TR-DEM-003:Applies to:TC-RQR-055' from 'TR-DEM-003' to 'TC-RQR-055';
         dependency 'TR-DEM-003:Applies to:TC-RQR-057' from 'TR-DEM-003' to 'TC-RQR-057';
@@ -11127,6 +11149,17 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-DGN-027'; }
         }
+        verification def <'TC-DGN-028'> TcDgn028 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-028";
+            attribute 'Verifies' = "REQ-DGN-028";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)`";
+            attribute 'Expected result' = "one warning naming `late` and its line; no message for the counter cases";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-028'; }
+        }
         verification def <'TC-IFC-009'> TcIfc009 {
             // style: row
             attribute 'Test ID' = "TC-IFC-009";
@@ -11143,7 +11176,7 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-RQR-055";
             attribute 'Verifies' = "REQ-RQR-055";
             attribute 'Level' = "unit";
-            attribute 'Setup / inputs' = "requirement functions with two parameters, with a default, and with `-> int`";
+            attribute 'Setup / inputs' = "requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]`";
             attribute 'Expected result' = "one error each, naming the function";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
@@ -16334,6 +16367,16 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-DGN-027'; }
         }
+        verification def <'TC-DGN-028#scenario'> TcDgn028Scenario {
+            attribute '@Title' = "Local name that is not used";
+            attribute 'Verifies' = "REQ-DGN-028";
+            attribute 'Given' = "a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one warning naming `late` and its line; no message for the counter cases";
+            attribute 'And' = "the exit code is 0 and the result is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-028'; }
+        }
         verification def <'TC-IFC-009#scenario'> TcIfc009Scenario {
             attribute '@Title' = "Requirement model interface";
             attribute 'Verifies' = "IF-006";
@@ -16347,7 +16390,7 @@ package Spec_snakeoil {
         verification def <'TC-RQR-055#scenario'> TcRqr055Scenario {
             attribute '@Title' = "Form of a requirement function";
             attribute 'Verifies' = "REQ-RQR-055";
-            attribute 'Given' = "requirement functions with two parameters, with a default, and with `-> int`";
+            attribute 'Given' = "requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]`";
             attribute 'When' = "they are read";
             attribute 'Then' = "one error each, naming the function";
             // derived

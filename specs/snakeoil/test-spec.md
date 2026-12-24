@@ -536,8 +536,9 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-DGN-025 | REQ-DGN-025 | component | `x = 1.0` and `x = 2.0` in one requirement, and the same in a version | one error each, naming `x` and the line of the second one | exact (stage 1) |
 | TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0` | one warning naming `longets` and its line, none for `longest` | exact (stage 1) |
 | TC-DGN-027 | REQ-DGN-027 | component | `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)` | one error each, naming `Short` and the further base | exact (stage 1) |
+| TC-DGN-028 | REQ-DGN-028 | component | a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)` | one warning naming `late` and its line; no message for the counter cases | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
-| TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, and with `-> int` | one error each, naming the function | exact (stage 1) |
+| TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
 | TC-RQR-057 | REQ-RQR-057 | unit | `longest: float = 60`, and `longest = 5` in a version of it | both values are the float 60.0 and 5.0 | exact (stage 1) |
 | TC-WRT-015 | REQ-WRT-015 | component | a model with two conditions, a conditional inside `not`, values and a version of a version | the pilot accepts the result | exact (stage 4) |
 | TC-RQW-024 | REQ-RQW-024 | unit | a requirement with the value `portions = 1` | one error naming `portions` | exact (stage 1) |
@@ -3967,6 +3968,13 @@ package Snake {
 - Then: one error each, naming `Short` and the further base
 - And: nothing is written
 
+### TC-DGN-028 – Local name that is not used
+- Verifies: REQ-DGN-028
+- Given: a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)`
+- When: it is translated
+- Then: one warning naming `late` and its line; no message for the counter cases
+- And: the exit code is 0 and the result is written
+
 ### TC-IFC-009 – Requirement model interface
 - Verifies: IF-006
 - Given: a model with a requirement of two asserts (one `always`), a value, and a version of it
@@ -3976,7 +3984,7 @@ package Snake {
 
 ### TC-RQR-055 – Form of a requirement function
 - Verifies: REQ-RQR-055
-- Given: requirement functions with two parameters, with a default, and with `-> int`
+- Given: requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]`
 - When: they are read
 - Then: one error each, naming the function
 
