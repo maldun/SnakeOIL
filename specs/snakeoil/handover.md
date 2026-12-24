@@ -1,5 +1,32 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-24: the second Verify says Not verified; fix task T-56 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-2.md` (proposed verdict, not signed yet). V-1 to V-11 are closed as reported, P-9 is closed. New: V-12 to V-16.
+- **Now: T-56** (skill `implement-phase`, Sonnet). It is not in `plan.md` yet: add it and show maldun first.
+- **Waits for maldun:** the signatures in the report (verdict, two accepted deviations); V-15 (unused local name) and V-16 (type parameters on a requirement function), which do not block the merge and are not part of T-56.
+- **After T-56:** all stages again and a review of that commit only, in a fresh session. Then Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Do not call pytest with `-m` without `not large`.
+- Commit only when maldun asks, by path. Leave out `#requirements.md#`.
+
+| Item | What is wrong | Where |
+|---|---|---|
+| V-12, high | `@requirement(id="R2") class A(A):` with no other `A` above it vanishes: exit 0, no message; also with its own subject and constraint, and a version `B(A)` vanishes too (REQ-SYN-046, REQ-RQR-039, NFR-3) | `reader/requirements.py`, `base_not_read`: reports only a base on a greater line, here the line is equal |
+| V-13, high | a requirement `Long`, then `class Long(Long)`: endless loop; also `Long`, `S(Long)`, `Long(S)`, and with a further version of it (REQ-SWR-015, NFR-3) | seen in `writer/requirements.py`, `inherited_values`; `inherited` in `reader/requirements.py` follows base names the same way, check it too |
+| V-14, low | a part class and a requirement class of one name: the error calls the part "a version of a requirement" and does not name both (REQ-SWR-015, REQ-RQR-051) | `_read_node` in `reader/requirements.py`; `classes` holds names only |
+| Q-1 | six T-55 tests lack an `Example:` line of their own (`test_doc_check.py`); names in `verification-evidence-g-behavior-demand-2.md`, section 8 | `tests/unit/` |
+| Q-2 | no V-1 test is marked REQ-SRD-127 | `tests/unit/test_demand_reading.py` |
+
+A failing test first for V-12, V-13 and V-14. The tests for V-13 need a time limit, or they hang the run.
+
+### Prompt for T-56 (Sonnet)
+
+```
+Implement the fix task T-56 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the findings V-12 to V-14 in specs/snakeoil/verification-report-g-behavior-demand-2.md. Add T-56 to plan.md and show it to me before you start. Write a failing test first for each finding; give the tests for V-13 a time limit. Q-1 and Q-2 go along. V-15 and V-16 are not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path, and leave out #requirements.md#.
+```
+
 ## Start here (2026-12-24: T-55, the fix task, is done and committed; Verify is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
