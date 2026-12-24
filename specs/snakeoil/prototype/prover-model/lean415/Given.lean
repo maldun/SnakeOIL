@@ -30,11 +30,13 @@ theorem converges : Claim.converges := by
     rw [pow_succ]; nlinarith
 theorem result_is_good : Claim.result_is_good := by
   intro s h root v hv
+  simp only [root, result, while_is_for] at hv
   obtain ⟨m, _, rfl, hg⟩ := returned _ _ _ _ _ hv
   have p := all_above s h m
   exact ⟨p.1, p.2, by have := hg.2; simp only at this ⊢; linarith⟩
 theorem arrives : Claim.arrives := by
   intro s h hs
+  simp only [result, while_is_for]
   refine finds _ _ _ s.max_steps _ (by omega) ?_
   have p := all_above s h s.max_steps
   have c := converges s h s.max_steps le_rfl

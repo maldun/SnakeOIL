@@ -8,14 +8,16 @@ Experiment: `prototype/newton/` (throwaway, Lean 4.36 without Mathlib, z3 5.4.1)
   procedure. Changed models and bad proofs were refused.
 - **Form (proposed):** a dedicated iteration, idea of maldun. It is a member with a name
   (`self.guesses`), used with `for` or with `iter` and `next`. Sections 6 and 8. It replaces forms A and B of section 1.
-- **Prover (proposed):** Lean 4 with Mathlib first, Rocq second, both behind one interface. z3 checks the assumptions (decided). Section 7.
-- **Not done:** the translator reads none of this, and no SysML was made from the iteration.
+- **Prover:** Lean 4.15 with Mathlib (decided 2026-12-24, section 12), Rocq second (proposed), both behind one interface. z3 checks the assumptions (decided). Section 7.
+- **SysML:** the iteration has a SysML form, written by hand. It calculates the same as the Python model (section 11).
+- **Not done:** the translator reads none of this.
 
 **Open for maldun**
 | # | Question | Proposal of the agent |
 |---|---|---|
 | 1 | Is the form with a member `guesses` right? | yes |
-| 2 | Lean first, with Mathlib? | yes; a trial of a small prover model on the four claims is possible first |
+| 2 | Lean first, with Mathlib? | **decided 2026-12-24: Lean 4.15 with its Mathlib** for the proof of concept (section 12). Rocq as second: open |
+| 3 | What is the output called in SysML, where `result` is taken? | the author gives it a name (section 11) |
 
 ## 1. How a proof reaches the procedure
 | Form | How | Extra proof | Needs EFFECT |
@@ -117,7 +119,7 @@ return None                               x = next(guesses, None)
 - A claim now holds for `n <= max_steps`. Since `max_steps` is an input without an upper bound, that is still every number of steps.
 - The library in Python and its meaning for the prover are written separately. That they agree is trusted (and tested by the runs).
 - A class may have several iterations, each with its name (not tried with more than one).
-- Limits: only these two loop forms are read; no SysML was made from it (form A of section 1 should fit).
+- Limits: only these two loop forms are read. The SysML form is in section 11.
 - Why not write `__next__` by hand: it has to change a variable of the object, so it needs EFFECT, and two loops over one object disturb each other.
 - A generator also works with `next`, but it hides beginning and step in a loop that the tool has to recognize.
 
@@ -266,7 +268,8 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 | Claude Sonnet 5.6 | 24 | 24 | 24 |
 | Claude Haiku 5.5 | 24 | 21 | 24 |
 | Goedel-Prover-V2-8B, open, Lean 4.36 | 3 | 0 | 0 |
-| OProver-8B, open, Lean 4.36, the two tasks about one step and `stays_above` | 9, one unfinished | 4 | 6 |
+| OProver-8B, open, Lean 4.36, the two tasks about one step and `stays_above` | 9 | 4 | 7 |
+| The same with hints about renamed lemmas, only the two tasks | 8 | 4 | 6 |
 | OProver-8B, open, Lean 4.15, only the two tasks about one step | 8 | 7 | 8 |
 | Kimina-Prover-Distill-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
 | Goedel-Prover-V2-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
@@ -274,8 +277,8 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 
 - **The version of Lean decides for open models.** They learnt an older one. The same three first answers of Goedel: all refused
   with Lean 4.36, all proved with Lean 4.15. About 23,500 of 189,600 lemmas of that time are gone, and tactics work differently.
-- `prover-model/renamed.json` names the successor of about 10,200 of them, collected from Mathlib's own notes. Whether it helps
-  as a hint in the feedback is not tested.
+- `prover-model/renamed.json` names the successor of about 10,200 of them, collected from Mathlib's own notes. As a hint in
+  the feedback it did not help OProver (2026-12-24, few attempts): 6 of 8 with, 7 of 8 without. It repeats the hint and still writes the old name.
 - Long claims are the limit of OProver so far: it does not use the lemmas it is given, and goes round in circles.
 - Early runs had faults of the test (feedback lost, answers cut off, a sentence added by an upload, a missing
   system message, proofs cut out of the answer wrongly). The answers concerned were
@@ -283,3 +286,47 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 - Wish of maldun: the public version comes with an open demo that people can try locally. Checking finished proofs needs no
   model, and for this example no Mathlib. Finding proofs with an open model would be the second part.
 - Recommendations for users, draft: `prototype/prover-model/RECOMMENDATIONS.md`.
+
+## 11. SysML from the iteration (2026-12-24, `prototype/iteration/sysml/`)
+Written by hand. `compare.py` runs it in the pilot 2026-09.1 against the Python model: 18 inputs, each guess, the result and the
+four claims. **108 of 108 values are the same**, also the 4 claims that are false because of rounding.
+
+| In the class | In SysML |
+|---|---|
+| `Input` field | `in attribute` of the part |
+| `assumptions` | `constraint`, named in each claim with `assume` |
+| `next_guess`, `good_enough` | `calc` in the part |
+| `guesses` (`so.Iteration`) | a list: `attribute guesses : Real[1..*] ordered nonunique` |
+| `for x in self.guesses: if ...: return x`, then `return None` | `guesses->selectOne {...}`, type `Real[0..1]` |
+| `@theorem` with `for x in self.guesses: assert ...` | `requirement` with `guesses->forAll {...}` |
+
+Both loops of section 6 would give the same SysML. No state changes, so EFFECT is not needed.
+
+**What the translator has to know**
+- **The pilot calls every requirement true**, also `a > 100` for `a = 2`. Only the constraint inside is calculated, and it needs a
+  name for that (`require constraint claim {...}`). A green requirement in the pilot means nothing.
+- **`result` is taken.** Inside a constraint it means the constraint's own result, without any message. The claim was then false for
+  good results. So the output cannot be called `result` in SysML; here it is `root`. Same kind of trap as REQ-SWR-067.
+- `first` is a reserved word. The parameter `first=` of `so.Iteration` never reaches SysML in this form; a field with that name would.
+- A calculation that calls itself has to stand outside the part and gets the inputs as parameters. Inside the part the pilot does not
+  come to an end. That costs two extra definitions, `NewtonRoot_next_guess` and `NewtonRoot_guess`.
+- One general `Iterate` in a library, with the step as a parameter, would be shorter. The pilot accepts it but then
+  returns only the first guess, without a message. Not usable with this pilot.
+
+**Limits:** `Real` is exact by its meaning, the pilot calculates with floats. That a claim is proved, and by which prover, does not stand in
+the SysML yet (OC-2 asks for the report, not for the model). The checks went up to 6 steps, one result by hand with 45.
+
+**Open for maldun:** what is the output called in SysML? Proposals: (a) the author gives it a name, which is also the clearest for the
+reader; (b) the translator renames `result` by a fixed rule and says so. The agent recommends (a).
+
+## 12. Version of Lean and who manages it (maldun, 2026-12-24)
+- **Lean 4.15 with its Mathlib** for the proof of concept, because open models learnt it. No 4.36 until there is a reason.
+- **The versions are managed by MIACode**, not by SnakeOIL: its workflows can note which model depends on which version of a prover.
+  SnakeOIL stays with its interface: model and proof in, for each claim "proved" or the reason out.
+
+Proposal of the agent for the border between the two (not decided): the answer of the interface also names prover, version and libraries
+it was checked with. SnakeOIL reports that and compares it, but does not choose a version. A proof is valid for the version it was checked with.
+
+**The 17 faults against Lean 4.15** (`prototype/prover-model/attack415.py`, 74 s): both controls accepted, all 17 refused. Also the proof made with
+the kernel check switched off: 4.15 has no `leanchecker`, our judge replays the proof in the kernel itself and finds it.
+First the control with `while` failed: the proof for 4.15 covered only `for`. It now covers both.

@@ -3,7 +3,8 @@
 import json, os, pathlib, re, subprocess, sys, tempfile, time
 H = pathlib.Path(__file__).resolve().parent; I = H.parent / "iteration"; sys.path.insert(0, str(I)); sys.dont_write_bytecode = True
 import check as C
-ML = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=H, capture_output=True, text=True).stdout.strip()).parent / "third_party/mathlib"
+TP = pathlib.Path(os.environ["PROVER_LIBS"]) if "PROVER_LIBS" in os.environ else pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=H, capture_output=True, text=True).stdout.strip()).parent / "third_party"  # PROVER_LIBS: a copy on a faster disk
+ML = TP / "mathlib"
 LIBS = [ML / ".lake/build/lib/lean", *sorted(ML.glob(".lake/packages/*/.lake/build/lib/lean"))]
 HEAD = "import Mathlib\n%s\nset_option maxHeartbeats 400000\n\nopen BigOperators Real Nat Topology Rat\n\n"
 ITER = '''namespace Iteration
@@ -89,7 +90,7 @@ def errors(o, proof):
         if m := re.match(r"Proof\.lean:(\d+):\d+: error(?:\([\w.]+\))?: (.*)", b, re.S): out.append(f"{m[2].strip()[:600]}\n  at the line: {lines[int(m[1]) - 1].strip()}" if int(m[1]) <= len(lines) else m[2].strip()[:600])
     return "\n".join(out)[:1800] or o[-600:]
 OLD = os.environ.get("LEAN") == "4.15"  # judge with the version most open models were trained with
-TP = ML.parent; BIN, ML15 = TP / "lean-4.15.0/bin", TP / "mathlib-4.15.0"
+BIN, ML15 = TP / "lean-4.15.0/bin", TP / "mathlib-4.15.0"
 class Lean415(Lean):
     LIBS = [ML15 / ".lake/build/lib", *sorted(ML15.glob(".lake/packages/*/.lake/build/lib"))]
     def path(s, *more): return ":".join([*map(str, more), *map(str, s.LIBS)])

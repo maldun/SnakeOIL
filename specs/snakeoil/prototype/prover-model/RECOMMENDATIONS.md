@@ -16,14 +16,13 @@ Whoever writes a proof is never trusted. The check decides, so a weak model cost
 |---|---|---|
 | Best result | Claude Sonnet 5.6 | 24 of 24 proved with the first answer, about 15 s each |
 | Same service, smaller model | Claude Haiku 5.5 | 21 of 24 with the first answer, all 24 after one correction, about 17 s each |
-| Everything on your own machine | **OProver-8B, Kimina-Prover-Distill-8B or Goedel-Prover-V2-8B, with Lean 4.15**, for short proofs. Preliminary | The two tasks about one step, four attempts each: each of the three 8 of 8, 7 with the first answer, about a minute each. With Lean 4.36 OProver proved 6 of 7. Longer claims: hardly tested, one accepted (`stays_above`, Goedel, Lean 4.15) |
+| Everything on your own machine | **OProver-8B, Kimina-Prover-Distill-8B or Goedel-Prover-V2-8B, with Lean 4.15**, for short proofs. Preliminary | The two tasks about one step, four attempts each: each of the three 8 of 8, 7 with the first answer, about a minute each. With Lean 4.36 OProver proved 7 of 8, only 4 with the first answer. Longer claims: hardly tested, one accepted (`stays_above`, Goedel, Lean 4.15) |
 | Not on its own | Goedel-Code-Prover-8B | 0 of 8 on the same tasks. It is made for a search program, which was not used here |
 
 Known obstacle for open models: they learnt an older Lean (OProver: 4.15, by its paper). They use lemmas that are gone, and
 tactics that behave differently today. Goedel-Prover-V2-8B: the same three
-first answers were all refused with Lean 4.36 and all proved with Lean 4.15. Giving it the old names back was not enough. Not tested yet: telling a model in the feedback which
-name replaced a missing one (`renamed.json`, 13,189 names; about 23,500 of 189,600 lemmas of 4.15 are gone today; collected from Mathlib's own notes by `renamed.py`), which would spare
-users the older Lean.
+first answers were all refused with Lean 4.36 and all proved with Lean 4.15. Giving it the old names back was not enough. Telling OProver in the feedback which
+name replaced a missing one did not help either (6 of 8 with, 7 of 8 without ; `renamed.json`, 13,189 names; about 23,500 of 189,600 lemmas of 4.15 are gone today; collected from Mathlib's own notes by `renamed.py`). So open models need the older Lean.
 
 For Rocq no open model made for proofs was found. Claude (Opus) wrote the Rocq proofs of the example.
 

@@ -3,7 +3,7 @@ import os, pathlib, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from check import check
 os.chdir(pathlib.Path(__file__).parent); pv = sys.argv[1]; ext = {"lean": "lean", "rocq": "v"}[pv]
-M, W, P = open("newton_for.pyoil").read(), open("newton_while.pyoil").read(), open(f"{pv}/Proof.{ext}").read()
+M, W, P = open("newton_for.pyoil").read(), open("newton_while.pyoil").read(), open(os.environ.get("PROOF", f"{pv}/Proof.{ext}")).read()
 def rep(a, b, s=M): assert s.count(a) >= 1, a; return s.replace(a, b, 1)
 cut = P[:P.index("theorem arrives" if pv == "lean" else "Theorem arrives")]
 end = "\nend NewtonRoot\n" if pv == "lean" else "\n"

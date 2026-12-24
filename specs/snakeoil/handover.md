@@ -26,24 +26,32 @@ Explore is not finished: no gate is signed.
 | Claude Haiku 5.5 | 4.36 | all six | 21 of 24 | 24 |
 | OProver-8B, Kimina-Prover-Distill-8B, Goedel-Prover-V2-8B (each) | 4.15 | two about one step | 7 of 8 | 8 |
 | Goedel-Code-Prover-8B | 4.15 | two about one step | 0 of 8 | 0 |
-| OProver-8B | 4.36 | two about one step | 4 of 8 | 6 of 7 finished |
+| OProver-8B | 4.36 | two about one step | 4 of 8 | 7 of 8 |
 | OProver-8B | 4.36 | `stays_above` | 0 of 1 | 0 |
 | Goedel-Prover-V2-8B | 4.36 | three | 0 of 3 | 0 |
 
   Open models need the Lean version they learnt: the same answers often fail with 4.36. No open model has proved one of the four claims with Lean 4.36; with 4.15 only the first answer of Goedel to `stays_above` was accepted (tried once, not in the table).
 
-**Nothing is running.** maldun stopped the tests of the models on 2026-12-24, 3:20. Answers given are kept; every run continues where it stopped.
+**New on 2026-12-24, afternoon** (findings, sections 10 to 12).
+- **Decided by maldun: Lean 4.15 with its Mathlib** for the proof of concept. **MIACode manages the versions** (which model needs which prover); SnakeOIL offers only the interface.
+- The 17 faults run against Lean 4.15 too: all refused, both controls accepted (`python3 attack415.py`, 74 s).
+- Hints about renamed lemmas (`HINTS=1`) did not help OProver: 6 of 8 with, 7 of 8 without. Closed.
+- **SysML from the iteration** (`prototype/iteration/sysml/`): `guesses` becomes a list, 108 of 108 values are the same as in Python. Traps: the pilot calls every requirement true; `result` is taken in SysML.
+- Fast copy of `third_party` on the NVMe: `export PROVER_LIBS=/var/opt/claude/snakeoil-third_party`.
+
+**Nothing is running.**
 
 **Open, in this order.**
-1. **The mapping is not tested.** `renamed.json` is built and wired in (`HINTS=1`), but no run used it yet. Best case: OProver, `one_step_shrinks`, Lean 4.36, where three of four first answers used the vanished `div_le_iff`. The fourth attempt there waits for its second round. Both with: `cd specs/snakeoil/prototype/prover-model && bash run_all.sh oprover-8b` (about 15 minutes), then `bash run_all.sh kimina-8b` (about 30).
-2. **The four claims with open models.** Not known: early attempts were spoiled by faults of the test or stopped. With Lean 4.15 only `stays_above` was accepted once (Goedel). To run: `cd specs/snakeoil/prototype/prover-model && ATTEMPTS=1 TASKS="stays_above converges result_is_good arrives" bash run_all.sh` (one to three hours; it includes Goedel-Code-Prover). May fit better into MIACode, ask maldun.
-3. Whether the skill for proofs helps an 8B model.
-4. For Explore itself: SysML from the iteration (only form A was written by hand), then the questions below.
+1. The questions under "Waiting for maldun".
+2. The four claims with open models and Lean 4.15, and whether the skill for proofs helps an 8B model: both belong to MIACode now (proposal). To run here: `cd specs/snakeoil/prototype/prover-model && ATTEMPTS=1 TASKS="stays_above converges result_is_good arrives" bash run_all.sh` (one to three hours).
+3. TLS gate and prototype question, then Plan (Sonnet).
 
 **Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. Not committed there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
 
 **Waiting for maldun.**
-- Which prover comes first? Proposal: Lean 4 with Mathlib, Rocq second.
+- Is the form with the member `guesses` right? Proposal: yes; it works in Python, Lean, Rocq and SysML.
+- What is the output called in SysML, where `result` is taken? Proposal: the author gives it a name.
+- Rocq as the second prover? Proposal: yes.
 - The row for NEWTON in the Agreement table of G-CHECK is empty. OC-4 of G-CHECK has no subgoal now.
 - The TLS gate and the question of a living prototype at the end of Explore.
 

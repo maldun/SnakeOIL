@@ -41,7 +41,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | What says that the steps were not enough? | `for ... else` with `break`, then `return None` (idea of maldun, tried 2026-12-23) |
 | How does a claim about the sequence reach the procedure? | Tried 2026-12-23: a dedicated iteration (idea of maldun) for `for` and for `next`; the link is proved once in the library. `explore-findings.md`, section 6 |
 | Is the wanted accuracy relative or absolute? | Relative: an absolute one of 1e-9 is never reached for 20 000 000 000 |
-| Which prover? | Decided 2026-12-23 (maldun): z3 for the assumptions, an interface for the prover; the spike between Lean 4 and Rocq is done, `explore-findings.md`, section 7; which comes first is open |
+| Which prover? | Decided 2026-12-23 (maldun): z3 for the assumptions, an interface for the prover; the spike between Lean 4 and Rocq is done, `explore-findings.md`, section 7. Decided 2026-12-24 (maldun): Lean 4.15 with its Mathlib for the proof of concept; versions are managed by MIACode (section 12) |
 | Is rounding proved too, or only tried? | Only tried here (OC-5); a proof is a goal of its own |
 | Names: `VerifiedSystem`, `@so.theorem`, `@verified` | Decided 2026-12-23 (maldun): `VerifiedSystem`, `Input`, `@theorem` |
 
