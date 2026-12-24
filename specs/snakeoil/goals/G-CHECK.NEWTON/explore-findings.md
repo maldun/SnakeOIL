@@ -269,6 +269,7 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 | OProver-8B, open, Lean 4.36 | 3 | 1 | 2 |
 | OProver-8B, open, Lean 4.15, only the two tasks about one step | 8 | 7 | 8 |
 | Kimina-Prover-Distill-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
+| Goedel-Prover-V2-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
 | Goedel-Code-Prover-8B, open, Lean 4.15, the same two tasks | 8 | 0 | 0 |
 
 - **The version of Lean decides for open models.** They learnt an older one. The same three first answers of Goedel: all refused

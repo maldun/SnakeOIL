@@ -1,0 +1,24 @@
+{
+ "task": "one_step_above",
+ "seed": 3,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: type mismatch\n  this\nhas type\n  (0 : \u211a) \u2264 a : Prop\nbut is expected to have type\n  (0 : \u211d) \u2264 ?m.16319 : Prop\n  at the line: Real.sq_sqrt (show 0 \u2264 a by linarith), sq_nonneg (x ^ 2 - a), sq_nonneg (x - a),",
+   "seconds": 35,
+   "info": "1951 tokens, ended by stop, own format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: type mismatch\n  this\nhas type\n  (0 : \u211a) \u2264 a : Prop\nbut is expected to have type\n  (0 : \u211d) \u2264 ?m.17726 : Prop\n  at the line: Real.sq_sqrt (show 0 \u2264 a by linarith), sq_nonneg (x ^ 2 - a), sq_nonneg (x - a),",
+   "seconds": 30,
+   "info": "1624 tokens, ended by stop, own format"
+  },
+  {
+   "round": 3,
+   "verdict": "PROVED",
+   "seconds": 42,
+   "info": "2344 tokens, ended by stop, own format"
+  }
+ ]
+}

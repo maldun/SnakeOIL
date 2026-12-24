@@ -1,5 +1,52 @@
 # Handover: SnakeOIL
 
+## Start here for G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
+
+**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`). Nothing is pushed. Start the session inside it:
+`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/check-newton && claude --model opus`
+Explore is not finished: no gate is signed.
+
+**Read first:** `goals/G-CHECK.NEWTON/explore-findings.md` (summary at the top, the example in section 8). Not for MINISIM.
+
+**Decided by maldun.**
+- The iteration is a member with a name: `self.guesses` returns `so.Iteration(first=..., step=..., max_steps=...)`. The procedure uses `for`, or `iter` and `next`. Not `for x in self`, no `islice`, no loop with variables of its own.
+- Names: `VerifiedSystem`, `Input`, `@theorem`. Every claim needs a proof; claims that are only stated are not in this goal (FR-21 out, FR-28 partly, scope table changed; "part of OC-4" removed from the parent).
+- z3 checks whether the assumptions can be met. Proofs go through an interface to a prover.
+- SnakeOIL is independent of tools and offers only interfaces. The public version comes with an open demo that people can try locally.
+- The reading test of `skills/read-pyoil` with a weak model is postponed.
+
+**Done.**
+- Four claims proved in Lean and in Rocq, for both loops, with one proof file each; planted faults and bad proofs refused (`prototype/iteration/`, first version `prototype/newton/`).
+- `skills/read-pyoil/SKILL.md`: helps a model to read `.pyoil` files. Section 7 has to move into the main part when DEMAND is merged. The skill for proofs is a draft: `prototype/prover-model/SKILL.md`.
+- Which model can write proofs (`prototype/prover-model/`, `RECOMMENDATIONS.md`, table with `python3 summary.py`):
+
+| Writer | Lean | Tasks | Proved, first answer | Proved in the end |
+|---|---|---|---|---|
+| Claude Sonnet 5.6 | 4.36 | all six | 24 of 24 | 24 |
+| Claude Haiku 5.5 | 4.36 | all six | 21 of 24 | 24 |
+| OProver-8B, Kimina-Prover-Distill-8B, Goedel-Prover-V2-8B (each) | 4.15 | two about one step | 7 of 8 | 8 |
+| Goedel-Code-Prover-8B | 4.15 | two about one step | 0 of 8 | 0 |
+| Goedel-Prover-V2-8B | 4.36 | three | 0 of 3 | 0 |
+
+  Open models need the Lean version they learnt: the same answers fail with 4.36. No open model has proved one of the four claims with Lean 4.36; with 4.15 only the first answer of Goedel to `stays_above` was accepted (tried once, not in the table).
+
+**Running or next.**
+1. OProver and Kimina with Lean 4.36, without and with `renamed.json` as a hint in the feedback. Started in the night of 2026-12-24. To continue after a break, answers are kept: `cd specs/snakeoil/prototype/prover-model && bash run_all.sh oprover-8b; bash run_all.sh kimina-8b`
+2. Handover for the sister project MIACode (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models), when the runs are done. Written here first; maldun says where it goes.
+3. The four claims with Lean 4.15 for the best open models: `LEAN=4.15`, `TASKS`, see `run_all.sh`.
+
+**Waiting for maldun.**
+- Which prover comes first? Proposal: Lean 4 with Mathlib, Rocq second.
+- The row for NEWTON in the Agreement table of G-CHECK is empty. OC-4 of G-CHECK has no subgoal now.
+- The TLS gate and the question of a living prototype at the end of Explore.
+
+**Easy to get wrong.**
+- `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: Mathlib is read from the hard disk.
+- Most early failures of the open models were faults of the test: chat format, system message, length limit, lost feedback, proofs cut out wrongly. If every attempt fails with the same message, suspect the test.
+- A clean run of Lean is not enough; `check.py` has the five conditions, and contradicting assumptions pass all of them except z3.
+- Not in git, in `third_party/` of the main folder (about 14 GB): `mathlib` (v4.36.0), `mathlib-4.15.0`, `lean-4.15.0`, their caches. Mathlib's download tool needs `openssl-devel`; it was linked by hand (`.lake/build/bin/cache-by-hand`).
+- The main folder is on `main` since 2026-12-24, 2:18, so files of `goal/behavior` are not visible there.
+
 ## Start here (2026-12-23, end of the third session: how a requirement states its demand, and proofs)
 
 **Branch.** `goal/behavior`, pushed up to `0b563ef`. No code in `src` is half done. Uncommitted files that belong to maldun, leave them alone: `input/Concept.md`, `input/snake_oil*`, `specs/mia/`, `specs/snakeoil/staging/poc/`, and the `#...#` and `~` files of the editor.

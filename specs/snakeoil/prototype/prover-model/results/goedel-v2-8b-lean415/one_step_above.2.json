@@ -1,0 +1,12 @@
+{
+ "task": "one_step_above",
+ "seed": 2,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 163,
+   "info": "1859 tokens, ended by stop, own format"
+  }
+ ]
+}

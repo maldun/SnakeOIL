@@ -16,7 +16,7 @@ Whoever writes a proof is never trusted. The check decides, so a weak model cost
 |---|---|---|
 | Best result | Claude Sonnet 5.6 | 24 of 24 proved with the first answer, about 15 s each |
 | Same service, smaller model | Claude Haiku 5.5 | 21 of 24 with the first answer, all 24 after one correction, about 17 s each |
-| Everything on your own machine | **OProver-8B or Kimina-Prover-Distill-8B, with Lean 4.15**, for short proofs. Preliminary, tests are running | The two tasks about one step, four attempts each: both models 8 of 8, 7 with the first answer, about a minute each. Longer claims: only tried with OProver and Lean 4.36, none proved |
+| Everything on your own machine | **OProver-8B, Kimina-Prover-Distill-8B or Goedel-Prover-V2-8B, with Lean 4.15**, for short proofs. Preliminary, tests are running | The two tasks about one step, four attempts each: each of the three 8 of 8, 7 with the first answer, about a minute each. Longer claims: only tried with OProver and Lean 4.36, none proved |
 | Not on its own | Goedel-Code-Prover-8B | 0 of 8 on the same tasks. It is made for a search program, which was not used here |
 
 Known obstacle for open models: they learnt an older Lean (OProver: 4.15, by its paper). They use lemmas that are gone, and
