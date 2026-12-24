@@ -2,7 +2,7 @@
 
 ## Start here for G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
 
-**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`). Nothing is pushed. Start the session inside it:
+**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`). Pushed to `origin` up to `27c7fb6` on 2026-12-24. Start the session inside it:
 `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/check-newton && claude --model opus`
 Explore is not finished: no gate is signed.
 
