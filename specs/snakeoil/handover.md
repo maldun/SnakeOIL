@@ -1,5 +1,24 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-24: T-57 is done and committed; a review of its commit is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** V-17 is fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-57.
+- **Next:** all stages in a clean checkout and a review of that commit only, in a fresh session (prompt below).
+- **Decided (maldun, 2026-12-24, chat):** V-15, an unused local name gets a warning; V-16, type parameters on a requirement function are not allowed. Both need an amendment and are not part of T-57.
+- **Waits for maldun:** the verdict in report 3; the two accepted deviations in report 2; whether the unfitting error at a part goes (report 3, way back, step 1).
+- **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes.
+
+### Prompt for the review of T-57 (Opus, fresh session)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Review the T-57 commit of G-BEHAVIOR.DEMAND (skill verify-phase, this commit only). You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-57 in plan.md and implementation-log.md, and V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on the parent of the commit, confirm that no protected material changed, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending. Judge the open points under T-57 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-4.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
 ## Start here (2026-12-24: the review of T-56 says Not verified; a small fix task T-57 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.

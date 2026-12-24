@@ -1082,3 +1082,15 @@ Approved by: maldun, 2026-11-2
   - The new message text of V-12.
   - A version named like its base is reported by the name check, not by a message of its own; it is still read as a version first, so it can also get the new-value warning.
   - "First of a name" is not what Python does (the last definition wins). It matters only in files that are rejected anyway.
+
+## T-57: Fix task after the review of T-56, 2026-12-24
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-24).
+- Fixed (V-17): `read_requirements` fills `reader.lines` only from classes with a requirement decorator or a requirement class as a base. A definition of another kind above a requirement class of its name no longer counts as its base. No new message.
+- Tests first: 34 cases in `tests/unit/test_demand_reading.py` (8 kinds other than a part x 4 forms, and a part and a derived part). All 34 failed on the code before the fix, on the result (no error), not on the check that the definition is valid alone.
+- Reported green (working tree, dirty, not a CI run): all 15 steps of `stages.yaml`, pilot steps included. The runner hit the 10-minute limit of the shell after `smoke`; `unit-pilot` was then run with its stage command (2 passed).
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - With a part (or a class derived from a part) above `X(X)`, the unfitting error "'X' has a base that is no part class" stays at the part, beside the right one. Removing it is maldun's choice.
+  - In the pair `A(X)`, `X(A)` below the definition only `A` gets an error: the base of `X(A)` has reported the problem.
+

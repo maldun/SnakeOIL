@@ -613,6 +613,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-54 | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | all stages, pilot steps included | T-52 |
 | T-55 | findings V-2 to V-6 and V-9 (names), amendment A-75 | the 12 red cases, a new unit test per finding, all stages | T-53, T-54 |
 | T-56 | findings V-12 to V-14 of the second verification | a new unit test per finding, all stages | T-55 |
+| T-57 | finding V-17 of the review of T-56 | the new unit tests, all stages | T-56 |
 
 ## Tasks
 
@@ -700,6 +701,36 @@ Approved by maldun in the chat (2026-12-24).
 - Depends on: T-55
 - Demonstrator after this task: the mistakes of V-12 and V-13 give a message and the translator ends; V-14 names both definitions.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text and messages of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-57: Fix task after the review of T-56
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039, NFR-3 (V-17 of `verification-report-g-behavior-demand-3.md`)
+- Reproduced on the branch before any change (2026-12-24): with a valid definition `X` of each of the eight kinds in item 1 above it, `X(X)` gives exit 0 and no message; so do the other forms of item 1.
+- Cause: `reader.lines` holds the first line of a name over **all** top-level classes. `base_not_read` takes a class of another kind above the version for the base, and trusts it to report a problem that it does not have.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | A definition of another kind above: `Attribute`, a unit (`class X(float)`), `PortDef`, `Action`, `StateMachine`, `@usage`, `Requirement`, `Derivation` | `read_requirements` fills `reader.lines` only from classes with a requirement decorator or a requirement class as a base. No new message, no change in `base_not_read` | new, `tests/unit/test_demand_reading.py`, for each of the 8 kinds the 4 forms in the table below. Each definition above is valid alone, and the test asserts that, so no error of its own can hide the loss |
+| 2 | A part above (`Part`, or derived from a part) | the same fix adds the right error at the requirement class. The unfitting one at the part ("'X' has a base that is no part class") stays | new, same file: `X(X)` below each of the two; asks only that the right error is there |
+
+| Form below the definition `X` | Errors expected |
+|---|---|
+| `X(X)` | `X`: "is a version of itself" |
+| `X(X)` with nothing but `pass` | the same |
+| `V(X)`, then `X(X)` | `V`: "is written below it"; `X`: "is a version of itself" |
+| `A(X)`, then `X(A)` | `A`: "is written below it". `X(A)` gets none: its base `A` has reported the problem |
+
+- Not part of it: V-15, V-16; the unfitting error at the part (maldun's choice, see the report).
+- Touches: `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-56
+- Demonstrator after this task: the input of V-17 gives an error at `class Setting(Setting)` and exit 1.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:
 - Date:

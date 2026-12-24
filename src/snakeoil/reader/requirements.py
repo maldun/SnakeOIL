@@ -112,7 +112,7 @@ class _Reader:
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
         self.classes: set[str] = set()  # requirement classes and their versions
-        self.lines: dict[str, int] = {}  # top-level class name -> first line
+        self.lines: dict[str, int] = {}  # requirement class or version -> first line
         self.read: dict[str, RequirementDef] = {}  # read ones, the first of each name
 
     def report(
@@ -336,8 +336,8 @@ class _Reader:
                 self.pending.append(problem)
 
     def base_not_read(self, node: ast.ClassDef, base: str) -> None:
-        """No class of the base's name above the version (REQ-RQR-039); else the one
-        above reports its problem."""
+        """No requirement class of the base's name above the version (REQ-RQR-039);
+        else the one above reports its problem."""
         if self.lines[base] < node.lineno:
             return
         if base == node.name:
@@ -806,7 +806,13 @@ def read_requirements(
     top = {id(node) for node in tree.body}
     classes = [node for node in tree.body if isinstance(node, ast.ClassDef)]
     reader.classes = requirement_classes(classes)
-    reader.lines = {node.name: node.lineno for node in reversed(classes)}
+    # only these can be the base of a version; a definition of another kind has no
+    # problem of its own to report for it (V-17)
+    reader.lines = {
+        node.name: node.lineno
+        for node in reversed(classes)
+        if _decorator_id(node)[0] or reader.derives_requirement(node)
+    }
     nodes = sorted(
         (
             node
