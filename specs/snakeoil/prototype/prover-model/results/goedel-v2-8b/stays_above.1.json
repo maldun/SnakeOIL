@@ -17,8 +17,8 @@
   {
    "round": 3,
    "verdict": "does not compile: Unknown identifier `le_div_iff`\n  at the line: rw [le_div_iff (by positivity)]",
-   "seconds": 197,
-   "info": "10000 tokens at 51/s, ended by length, its format"
+   "seconds": 150,
+   "info": "7518 tokens at 51/s, ended by stop, own format"
   }
  ]
 }

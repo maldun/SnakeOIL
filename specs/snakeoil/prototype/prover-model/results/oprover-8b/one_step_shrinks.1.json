@@ -1,0 +1,18 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: Unknown identifier `div_le_iff`\n  at the line: rw [div_le_iff (by positivity)]",
+   "seconds": 80,
+   "info": "4224 tokens at 54/s, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "PROVED",
+   "seconds": 157,
+   "info": "8271 tokens at 53/s, ended by stop, its format"
+  }
+ ]
+}

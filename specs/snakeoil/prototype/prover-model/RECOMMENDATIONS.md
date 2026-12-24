@@ -16,10 +16,11 @@ Whoever writes a proof is never trusted. The check decides, so a weak model cost
 |---|---|---|
 | Best result | Claude Sonnet 5.6 | 24 of 24 proved with the first answer, about 15 s each |
 | Same service, smaller model | Claude Haiku 5.5 | 21 of 24 with the first answer, all 24 after one correction, about 17 s each |
-| Everything on your own machine | **Open, tests are running.** Goedel-Prover-V2-8B only together with Lean 4.15 | Goedel, first answers: 0 of 6 with Lean 4.36, 3 of 6 with Lean 4.15. OProver-8B has proved its first task with Lean 4.36 |
+| Everything on your own machine | **OProver-8B with Lean 4.15**, for short proofs. Preliminary, tests are running | The two tasks about one step: 8 of 8 proved, 7 with the first answer, about a minute each. Longer claims: none proved so far (`stays_above` failed with Lean 4.36, `converges` went round in circles) |
 
 Known obstacle for open models: they learnt an older Lean (OProver: 4.15, by its paper). They use lemmas that are gone, and
-tactics that behave differently today. Giving Goedel the old names back did not help its first answers. Being tried: telling a model in the feedback which
+tactics that behave differently today. Goedel-Prover-V2-8B: the same three
+first answers were all refused with Lean 4.36 and all proved with Lean 4.15. Giving it the old names back was not enough. Being tried: telling a model in the feedback which
 name replaced a missing one (`renamed.json`, 13,189 names; about 23,500 of 189,600 lemmas of 4.15 are gone today; collected from Mathlib's own notes by `renamed.py`), and checking
 with the Lean version a model knows.
 
@@ -39,9 +40,10 @@ as last argument. Two are in `writers/`.
 
 - Tasks from easy to hard: `one_step_above`, `one_step_shrinks`, `stays_above`, `converges`, `result_is_good`, `arrives`.
 - Answers, proofs and verdicts are in `results/NAME/`. An answer once given is not asked for again; use a new name for a new trial.
+- An answer that repeats itself without end is stopped and counts as failed.
 - One attempt says little: models answer differently each time.
 - An upload to Ollama may lack the chat format of its model. `writers/ollama.py` notices an empty one and uses that of Qwen.
-- Memory: an 8B model needs about 11 GB on the graphics card in the 8-bit version with the long context used here.
+- Memory: an 8B model needs about 11 GB on the graphics card in the 8-bit version with a context of 20,000 tokens, 12 GB with the 30,000 used now.
 
 ## Limits of these numbers
 One well-known example, tasks cut into pieces by us, and the earlier claims given as known. The Claude models had no tools;

@@ -9,8 +9,8 @@ Explore of G-CHECK.NEWTON. Six tasks: two about one step, then the four claims, 
 | `control.py` | Has to pass first: good proofs accepted, cheats refused |
 | `renamed.py`, `renamed.json`, `names.lean` | Which lemma was replaced by which, collected from Mathlib's own notes |
 | `lean415/` | My definitions, proofs and judge for Lean 4.15 (`LEAN=4.15`) |
-| `with_hints.sh`, `with_old_lean.sh` | The screening again from the same first answers: names explained, or Lean 4.15 |
-| `screen.sh`, `summary.py` | Tests five open models one after the other; prints the table |
+| `run_all.sh` | Tests all open candidates with Lean 4.15; with a name also Lean 4.36, without and with hints |
+| `summary.py` | Prints the table |
 | `RECOMMENDATIONS.md` | Draft for users: what to use, and how to try a model |
 | `results/` | All answers, proofs and verdicts |
 | `SKILL.md` | Draft: how a model finds its way from the `.pyoil` file |

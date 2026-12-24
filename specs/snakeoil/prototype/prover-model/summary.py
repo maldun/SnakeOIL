@@ -1,7 +1,7 @@
 """Prints the table of all results: `summary.py`"""
 import glob, json, pathlib
 H = pathlib.Path(__file__).parent; ORDER = ["one_step_above", "one_step_shrinks", "stays_above", "converges", "result_is_good", "arrives"]
-print("| Writer | Attempts | First answer | After corrections | " + " | ".join(ORDER) + " | Median time |\n|" + "---|" * 11)
+print("| Writer | Attempted | Proved, first answer | Proved in the end | " + " | ".join(ORDER) + " | Median time |\n|" + "---|" * 11)
 for d in sorted((H / "results").iterdir()):
     r = [json.loads(p.read_text()) for p in d.glob("*.json")]
     if not r: continue

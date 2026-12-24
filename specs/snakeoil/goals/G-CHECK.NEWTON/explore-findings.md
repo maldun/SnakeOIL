@@ -265,9 +265,17 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 |---|---|---|---|
 | Claude Sonnet 5.6 | 24 | 24 | 24 |
 | Claude Haiku 5.5 | 24 | 21 | 24 |
-| Goedel-Prover-V2-8B, open | 3 | 0 | 0 |
+| Goedel-Prover-V2-8B, open, Lean 4.36 | 3 | 0 | 0 |
+| OProver-8B, open, Lean 4.36 | 3 | 1 | 2 |
+| OProver-8B, open, Lean 4.15, only the two tasks about one step | 8 | 7 | 8 |
 
-- The open models learnt an older Lean. With the removed lemma names given back, Goedel still failed: `field_simp` works differently today.
+- **The version of Lean decides for open models.** They learnt an older one. The same three first answers of Goedel: all refused
+  with Lean 4.36, all proved with Lean 4.15. About 23,500 of 189,600 lemmas of that time are gone, and tactics work differently.
+- `prover-model/renamed.json` names the successor of about 10,200 of them, collected from Mathlib's own notes. Whether it helps
+  as a hint in the feedback is still to be tested.
+- Long claims are the limit of OProver so far: it does not use the lemmas it is given, and goes round in circles.
+- Early runs had faults of the test (feedback lost, answers cut off, a sentence added by an upload). The answers concerned were
+  removed and asked again.
 - Wish of maldun: the public version comes with an open demo that people can try locally. Checking finished proofs needs no
   model, and for this example no Mathlib. Finding proofs with an open model would be the second part.
 - Recommendations for users, draft: `prototype/prover-model/RECOMMENDATIONS.md`.
