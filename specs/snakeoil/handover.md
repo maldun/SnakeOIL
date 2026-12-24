@@ -1,5 +1,23 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-24: the review of T-56 says Not verified; a small fix task T-57 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-3.md` (proposed verdict, not signed). V-12, V-13, V-14, Q-1 and Q-2 are closed; all 15 stages pass on `0be64d6` in a clean checkout (not a CI run).
+- **Now: T-57** (skill `implement-phase`, Sonnet), for V-17, high: `class Setting(Attribute)`, then `@requirement(id="R1") class Setting(Setting)`. The requirement vanishes with exit 0 and no message. T-56 caused it. Input, affected kinds, cause and a repair that was tried are in the report.
+- **Waits for maldun:** the verdict in report 3; the two accepted deviations in report 2; V-15 and V-16.
+- **After T-57:** all stages in a clean checkout and a review of that commit only, in a fresh session (Opus). Then Commit, Deploy and Validate as in the section below.
+- Commit only when maldun asks, by path. Leave out `#requirements.md#`.
+
+### Prompt for T-57 (Sonnet)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Implement the fix task T-57 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the finding V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Add T-57 to plan.md and show it to me before you start. Write the failing tests first: every affected kind of definition above X(X), V(X) between the two, and A(X), X(A) below. V-15 and V-16 are not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path, and leave out #requirements.md#.
+```
+
 ## Start here (2026-12-24: T-56 is committed as `0be64d6`; a review of that commit is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
