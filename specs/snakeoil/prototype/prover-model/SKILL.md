@@ -42,11 +42,15 @@ To see the exact statements: `python3 gen.py lean MODEL.pyoil` (or `rocq`), in `
 You may write **only the proof file**. Never change the model, a claim, the assumptions, the library or the check to get a
 proof through. If a claim looks false, say so and give an example; that is a useful result.
 
-1. Prove what one step does, from the formula alone, without the sequence.
-2. Carry it to every step by induction over n.
-3. For a claim about `result`, use the library: `while_is_for` (both loops are the same), `returned` (a result is one of
+1. **First look at what is already proved, and use it.** Read the lemmas of the library, of the proof file and of the task before
+   you write a line. If one of them says what a step needs, apply it by name; do not prove it again.
+2. Prove what one step does, from the formula alone, without the sequence.
+3. Carry it to every step by induction over n.
+4. For a claim about `result`, use the library: `while_is_for` (both loops are the same), `returned` (a result is one of
    the values and passed the test), `finds` (if a value within the steps passes, there is a result).
-4. Later claims may use earlier ones.
+5. Later claims may use earlier ones.
+
+Keep it short. If a proof grows long or tries the same tactics again and again, stop and look for a lemma you have missed.
 
 Names you remember may be out of date. If the check says a name is unknown, trust the check and its hint, not your memory.
 
