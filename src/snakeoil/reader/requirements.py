@@ -44,7 +44,9 @@ def _is_snakeoil(base: ast.expr) -> bool:
     return isinstance(base, ast.Name) and base.id == "snakeoil"
 
 
-def _requirement_decorators(node: ast.ClassDef) -> list[ast.expr]:
+def _requirement_decorators(
+    node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
+) -> list[ast.expr]:
     """The decorators that are written as a requirement decorator, in any form."""
     return [d for d in node.decorator_list if _form(d) is not None]
 
@@ -664,6 +666,25 @@ def _decorator_problem(node: ast.ClassDef, at_top: bool) -> str | None:
     return None
 
 
+def _read_function(
+    reader: "_Reader", node: ast.FunctionDef | ast.AsyncFunctionDef
+) -> RequirementDef | None:
+    """A requirement function; an unknown form of the mark is reported (REQ-DGN-020)."""
+    found = _requirement_decorators(node)
+    if not found:
+        return None
+    first = found[0]
+    if any(_form(d) == "unknown" for d in found):
+        message = (
+            f"function '{node.name}' has an unknown form of the requirement decorator: "
+            "write @requirement or @snakeoil.requirement"
+        )
+        reader.report(node, node.name, message)
+        return None
+    written = _written_id(first) if isinstance(first, ast.Call) else None
+    return reader.requirement_function(node, written)
+
+
 def _read_node(
     reader: "_Reader",
     node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
@@ -671,12 +692,7 @@ def _read_node(
 ) -> RequirementDef | None:
     """A requirement class, a version or a requirement function."""
     if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
-        found = [d for d in node.decorator_list if _form(d) == "known"]
-        if not found:
-            return None
-        first = found[0]
-        written = _written_id(first) if isinstance(first, ast.Call) else None
-        return reader.requirement_function(node, written)
+        return _read_function(reader, node)
     is_requirement, requirement_id = _decorator_id(node)
     if not is_requirement:
         if node.name in reader.classes:

@@ -1035,3 +1035,7 @@ Approved by: maldun, 2026-11-2
 - New `tests/unit/test_demand_writing.py` (22 cases) pins the written text, the order of the levels and the value types. It passed on the code before the change; with one parenthesis rule and one type name broken on purpose, 3 cases failed.
 - Tests (own feedback, not verification): all 15 stages pass (dirty tree, not a CI run): unit 608, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The translation of every `.pyoil` file of `examples/` is identical before and after; `rounds/07/try/check.sh`: 0 of 19 examples differ.
 - LLS change log: no open requirement added, changed or dropped.
+
+## Verify of G-BEHAVIOR.DEMAND: decisions and fix of V-1, 2026-12-24
+- maldun (chat, 2026-12-24): the verdict is **Not verified**; V-11 (a misspelt value in a version) becomes a **warning**, not an error. Report: `verification-report-g-behavior-demand.md`.
+- V-1 fixed (REQ-DGN-020, REQ-SRD-129): an unknown form of the requirement mark on a function is an error, as on a class. Unit test first in `tests/unit/test_demand_reading.py` (red before the change); 1471 fast tests pass, ruff, mypy, pyright, ty and complexity clean (dirty tree, not a CI run).

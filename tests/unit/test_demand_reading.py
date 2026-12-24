@@ -133,3 +133,37 @@ def test_a_whole_number_over_a_float_is_a_float() -> None:
     assert problems == []
     value = model.requirements[1].values[0].value.value
     assert (value, type(value)) == (5.0, float)
+
+
+@pytest.mark.req("REQ-DGN-020")
+@pytest.mark.req("REQ-SRD-129")
+def test_an_unknown_requirement_mark_on_a_function_is_an_error() -> None:
+    """Example: `@x.requirement(id="R1")` is reported, not left out (V-1)."""
+    # Given a function marked with a dotted name that only ends in `requirement`
+    body = (
+        '@x.requirement(id="R1")\n'
+        "def positive(c: Clock) -> bool:\n"
+        "    return c.limit > 0.0\n"
+    )
+    # When it is read
+    model, problems = _read(body)
+    # Then the one error names the function, and nothing is taken from it
+    assert [(p.kind, p.name, p.line) for p in problems] == [
+        ("error", "positive", _line(body, "def positive"))
+    ]
+    assert model.requirements == []
+
+
+@pytest.mark.req("REQ-DGN-020")
+@pytest.mark.parametrize("mark", ["requirement", "snakeoil.requirement"])
+def test_the_known_requirement_marks_still_work_on_a_function(mark: str) -> None:
+    """Counter case of V-1. Example: `@snakeoil.requirement(id="R1")`."""
+    # Given a function with a known form of the mark
+    body = (
+        f'@{mark}(id="R1")\ndef positive(c: Clock) -> bool:\n    return c.limit > 0.0\n'
+    )
+    # When it is read
+    model, problems = _read(body)
+    # Then there is one requirement and no error
+    assert [p for p in problems if p.kind == "error"] == []
+    assert len(model.requirements) == 1

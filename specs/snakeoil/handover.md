@@ -1,5 +1,30 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-24: Verify of G-BEHAVIOR.DEMAND says Not verified; V-1 is fixed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. Start the session inside the worktree. The sections below are older; where they differ, this one holds.
+
+**State.** T-52 to T-54 are done. Verify ran in two sessions (evidence on Sonnet, judgement on Opus): `verification-evidence-g-behavior-demand.md`, `verification-report-g-behavior-demand.md`. maldun signed the verdict **Not verified**. V-1 is fixed (`reader/requirements.py`, unit test first).
+
+**Next, in this order.**
+1. **Amendment batch** for V-7 to V-11 with P-6, P-15 and P-16 of the report. V-11 (a misspelt value in a version) is a **warning** (maldun). Repair P-2, P-3 and P-9 in the same pass. maldun signs before anything is applied.
+2. **One fix task** for V-2 to V-6 and the amended cases, a failing test first for each; the new tests must fail on the code before the fix (P-5). V-2 (a version above its base vanishes silently) is the serious one.
+3. **Verify again**, fresh sessions: mechanical on Sonnet, judgement on Opus.
+4. Then Commit (into `goal/behavior`), Deploy, Validate (needs a validation criterion first, P-8).
+
+**Open for maldun.** The four lines of "Accepted deviations" in the report (P-1, P-4, P-6, P-16) are not signed; the cells are filled by hand. P-13: the secrets scan is still to run (gitleaks is not installed).
+
+**Working notes.** For the stages the worktree needs a link `.venv` to `../../../.venv` and, in `third_party/`, `pilot`, `omg-examples`, `omg-ports`, `tla`; remove the links afterwards. The stage runner skips `integrate`, `accept-pilot` and `smoke` while `accept` is red. Commit only when maldun asks. Leave out `#requirements.md#`.
+
+**Beside this goal.** `README.md` on `main` has the full name and a short guide (`171fb8e`, pushed; the local `main` may need `git pull --ff-only`). Its worktree `.claude/worktrees/readme-main` can be removed. `requirement-mode` reads `Approved by` since its A-51. `CHANGELOG.md` on `main` still says `.pyio`.
+
+## Start here (2026-12-24: Verify says Not verified; V-1 is fixed, not committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Report: `verification-report-g-behavior-demand.md` (evidence beside it). The sections below are older; where they differ, this one holds.
+
+- **Next:** one amendment batch for V-7 to V-11 (V-11 is a warning, maldun), then one fix task for V-2 to V-6 and the amended cases, a failing test first for each, then Verify again. Sonnet.
+- Commit only when maldun asks. Leave out `#requirements.md#`.
+
 ## Start here (2026-12-24: T-54 is done, Verify is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). The sections below are older; where they differ, this one holds.
