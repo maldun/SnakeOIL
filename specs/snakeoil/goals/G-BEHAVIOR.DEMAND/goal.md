@@ -102,7 +102,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | Explore | in progress | `ideas/alarm-clock-gaps.md`, `prototype/proof/README.md`, `draft-rule-forms.md` (decisions signed 2026-12-22) |
 | Plan | done | `plan.md` (T-52 to T-54), approved by maldun in chat 2026-12-23; tag `plan-baseline-behavior.demand` |
-| Implement | open | |
+| Implement | done | T-52 to T-54 (`dc8b39f`, `3d3d759`, `21ea724`); `implementation-log.md` |
 | Verify | open | |
 | Commit | open | |
 | Deploy | open | |

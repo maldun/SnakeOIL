@@ -1028,7 +1028,7 @@ Approved by: maldun, 2026-11-2
 - Stages (dirty tree, not a CI run, run one by one because the runner stops at `constants`): format, types, pyright, ty, node-borders, unit (586), unit-pilot (2), accept (839), integrate (21), integrate-pilot (13), accept-pilot (59), smoke (18) pass; `lint` and `constants` fail only with the T-54 findings; `complexity` passes. `test_doc_check.py` on `tests/unit` reports 99 errors, none in the new file. `rounds/07/try/check.sh`: 0 of 19 examples differ.
 
 ## T-54: Writing demands of G-BEHAVIOR.DEMAND, 2026-12-24
-- Status: done, not committed (maldun commits). Cleanup only; no change of the output.
+- Status: done, committed by maldun (`21ea724`). Cleanup only; no change of the output.
 - `level` and `render` in `support/rendering.py` are under the complexity limit: the operator levels are a table `OPERATOR_LEVELS`, and `render` hands the prefix and the infix operators to `_render_prefixed` and `_render_infix`.
 - `writer/requirements.py` uses the `SCALAR_TYPES` that `support/writer_constants.py` already had (keyed by type name), so its own copy is gone and no second table was added.
 - Outside the task's "Touches": `support/constants.py`, where `OPERATOR_LEVELS` sits next to the levels.
