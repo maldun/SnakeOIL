@@ -251,7 +251,7 @@ class _Collisions:
         problem = Problem(self.file, line, 1, names[1], "error", message)
         self.diagnostics.report(problem)
 
-    def find(self) -> None:
+    def find(self, requirements: RequirementModel | None) -> None:
         """Check package definitions, members of each part and features of ports."""
         ports = [
             (port_definition_name(owner, m), f"{owner}.{m.name}", m.line)
@@ -262,7 +262,7 @@ class _Collisions:
             for c in self.model.contexts
             for owner, m in generated_ports(c.name, part_members(c))
         ]
-        self.within(
+        package = (
             [(u.name, u.name, u.line) for u in self.model.unit_types]
             + [(a.name, a.name, a.line) for a in self.model.attribute_types]
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
@@ -272,9 +272,10 @@ class _Collisions:
             + [(m.name, m.name, m.line) for m in self.model.state_machines]
             + [(a.name, a.name, a.line) for a in self.model.aliases]
             + self.derivation_names()
-            + ports,
-            "the package",
+            + ports
         )
+        self.within(package, "the package")
+        self.requirement_names(package, requirements)
         for definition in self.model.port_defs:
             self.within(
                 [
@@ -394,6 +395,24 @@ class _Collisions:
         )
         problem = Problem(self.file, member.line, 1, member.name, "error", message)
         self.diagnostics.report(problem)
+
+    def requirement_names(
+        self,
+        package: list[tuple[str, str, int]],
+        requirements: RequirementModel | None,
+    ) -> None:
+        """Requirement definitions against each other and the other definitions.
+
+        The error names the line of the later one, whichever kind it is.
+        """
+        taken = {sysml_name: (name, line) for sysml_name, name, line in package}
+        for requirement in requirements.requirements if requirements else []:
+            here = (requirement.name, requirement.line)
+            other = taken.setdefault(requirement.name, here)
+            if other is not here:
+                first, second = sorted((other, here), key=lambda item: item[1])
+                names = (first[0], second[0])
+                self.error(second[1], names, "the package", requirement.name)
 
     def within(self, items: list[tuple[str, str, int]], where: str) -> None:
         first: dict[str, tuple[str, int]] = {}
@@ -590,7 +609,7 @@ def write_structure(
     name problems are reported with; without it the module name plus `.pyoil`.
     """
     file = file or f"{model.module}.pyoil"
-    _Collisions(model, diagnostics, file).find()
+    _Collisions(model, diagnostics, file).find(requirements)
     report_hidden(model, _SPELLING, diagnostics, file)
     placed = placed_definitions(model, fragments, diagnostics, file)
     placed += placed_others(model, fragments, requirements, diagnostics, file)

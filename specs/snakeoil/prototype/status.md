@@ -43,5 +43,6 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Kept parts of G-BEHAVIOR.DEMAND: demand marks, requirement model, structure reader | REQ-LIB-036 to 039, IF-006, REQ-SRD-128 to 130, REQ-RDR-018 | real | T-52 | `goal/behavior.demand` | 2026-12-23 | adopted unchanged; reading and writing of demands follow in T-53 and T-54 |
 | Reading demands (N-2.2, G-BEHAVIOR.DEMAND) | REQ-SYN-043 to 050, 061 to 063, REQ-DGN-008 to 012, 017 to 024, REQ-RQR-036 to 059 | real | T-53 | `goal/behavior.demand` | 2026-12-23 | messages for wrong demands and values |
 | Writing demands (N-3.2, G-BEHAVIOR.DEMAND) | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | real | T-54 | `goal/behavior.demand` | 2026-12-24 | cleanup only, the SysML text is unchanged |
+| Fixes after the verification (N-2.2, G-BEHAVIOR.DEMAND) | REQ-SYN-046, REQ-DGN-009, 017, REQ-SRD-128, REQ-SWR-015, REQ-RQR-031, 034, 039, 048, 050, 060 to 062 | real | T-55 | `goal/behavior.demand` | 2026-12-24 | messages where mistakes were silent |
 
 States: `mock` = reviewable draft, no product guarantees; `real` = made by a normal task; `not yet` = nothing to show; `retired` = removed at the MVP.

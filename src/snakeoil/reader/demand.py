@@ -140,6 +140,27 @@ def _unsupported_statement(statement: ast.stmt) -> Stop:
     return Stop(statement, source_name(statement), message)
 
 
+def _offender(statement: ast.stmt, *, nested: bool) -> ast.stmt | None:
+    """The statement, or one inside this `if`, that is outside the forms.
+
+    Inside an `if` a `return` is outside them, except `return True`: there the
+    missing final one is reported (REQ-DGN-008).
+    """
+    if isinstance(statement, ast.If):
+        return _outside_forms(statement.body + statement.orelse, nested=True)
+    allowed = (ast.Assert, ast.Pass) if nested else (ast.Assert, ast.Pass, ast.Return)
+    fine = isinstance(statement, allowed) or _is_true(statement)
+    return None if fine else statement
+
+
+def _outside_forms(
+    statements: list[ast.stmt], *, nested: bool = False
+) -> ast.stmt | None:
+    """The first statement outside the forms (REQ-DGN-009), else None."""
+    found = (_offender(statement, nested=nested) for statement in statements)
+    return next((statement for statement in found if statement is not None), None)
+
+
 class BodyReader:
     def __init__(
         self,
@@ -175,9 +196,9 @@ class BodyReader:
 
     def no_final_true(self, statements: list[ast.stmt]) -> Stop:
         """A statement outside the forms (REQ-DGN-009), else the missing return."""
-        for statement in statements:
-            if not isinstance(statement, ast.Assert | ast.If | ast.Pass | ast.Return):
-                return _unsupported_statement(statement)
+        offender = _outside_forms(statements)
+        if offender is not None:
+            return _unsupported_statement(offender)
         message = f"the constraint of '{self.owner}' must end with 'return True'"
         return Stop(self.function, self.owner, message)
 

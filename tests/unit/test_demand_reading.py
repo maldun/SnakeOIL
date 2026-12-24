@@ -167,3 +167,85 @@ def test_the_known_requirement_marks_still_work_on_a_function(mark: str) -> None
     # Then there is one requirement and no error
     assert [p for p in problems if p.kind == "error"] == []
     assert len(model.requirements) == 1
+
+
+@pytest.mark.req("REQ-SYN-046")
+@pytest.mark.req("REQ-RQR-039")
+@pytest.mark.parametrize(
+    ("mark", "message"),
+    [
+        ('@requirement(id="R2")\n', "written below it"),
+        ("", "needs its own requirement decorator"),
+    ],
+)
+def test_a_version_above_its_base_is_an_error(mark: str, message: str) -> None:
+    """V-2. Example: `class Short(Base)` written before `class Base`."""
+    # Given a version written above its base, with and without its own mark
+    body = mark + "class Short(Base):\n    longest = 5.0\n\n\n" + _BASE
+    # When it is read
+    model, problems = _read(body)
+    # Then one error names the version at its class line, and only the base is read
+    assert [(p.kind, p.name, p.line) for p in problems] == [
+        ("error", "Short", _line(body, "class Short"))
+    ]
+    assert message in problems[0].message
+    assert [r.name for r in model.requirements] == ["Base"]
+
+
+@pytest.mark.req("REQ-DGN-017")
+@pytest.mark.req("REQ-RQR-050")
+def test_a_false_result_of_a_lambda_is_a_warning() -> None:
+    """V-3. Example: `lambda c: c.limit > 0.0 if c.limit < 1.0 else False`."""
+    # Given a lambda constraint with a written False among its results
+    body = (
+        '@requirement(id="R1")\nclass Ringing:\n    subject = Clock\n'
+        "    constraint = lambda c: c.limit > 0.0 if c.limit < 1.0 else False\n"
+    )
+    # When it is read
+    model, problems = _read(body)
+    # Then it is read and one warning names the requirement at the line of the lambda
+    assert [(p.kind, p.name, p.line) for p in problems] == [
+        ("warning", "Ringing", _line(body, "constraint ="))
+    ]
+    assert len(model.requirements) == 1
+
+
+@pytest.mark.req("REQ-DGN-009")
+@pytest.mark.req("REQ-RQR-046")
+@pytest.mark.parametrize(
+    ("statements", "offender"),
+    [
+        (
+            "        if c.limit > 0.0:\n            for i in (1,):\n                pass\n",
+            "for",
+        ),
+        (
+            (
+                "        if c.limit > 0.0:\n            pass\n"
+                "        else:\n            return False\n"
+            ),
+            "return False",
+        ),
+        (
+            (
+                "        if c.limit > 0.0:\n            if c.limit > 1.0:\n"
+                "                while True:\n                    pass\n"
+            ),
+            "while",
+        ),
+    ],
+)
+def test_a_statement_inside_an_if_is_named_without_final_return(
+    statements: str, offender: str
+) -> None:
+    """V-4. Example: a `for` loop inside an `if`, and no `return True`."""
+    # Given a statement outside the forms inside an `if`, and no final return
+    body = (
+        '@requirement(id="R1")\nclass Looping:\n'
+        "    def constraint(self, c: Clock) -> bool:\n" + statements
+    )
+    # When it is read
+    _, problems = _read(body)
+    # Then the one error names that statement, not the missing return
+    assert [(p.kind, p.line) for p in problems] == [("error", _line(body, offender))]
+    assert "unsupported statement" in problems[0].message

@@ -1046,3 +1046,20 @@ Approved by: maldun, 2026-11-2
 - Bookkeeping: status fields (P-2), fingerprints (P-3), `Whole-node:` lines (P-9).
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-24
+
+## T-55: Fix task after the verification of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, **not committed**. Plan approved by maldun (chat, 2026-12-24).
+- Fixed: V-2 (a version above its base is an error, with or without its own mark), V-3 (`False` in a lambda warns), V-4 (a statement inside an `if` is named when `return True` is missing), V-5 (`snakeoil.unsafe` without the import), V-9 names (requirement definitions are in the name check), V-6 (`_single_return` removed).
+- A-75: REQ-RQR-031 and 034 on requirement functions, 048, 060, 061, 062. The 12 red acceptance cases are green.
+- Tests first: V-2 in two forms, V-3, V-4 (3 cases), V-5 (2) and V-9 (3) each failed on the code before the fix. New files `tests/unit/test_demand_names.py` and `test_demand_unsafe.py`; the rest in `test_demand_reading.py`. V-6 has no test.
+- Found on the way:
+  - A version above its base **without** its own mark vanished too (not in the report): `requirement_classes` now ignores the order.
+  - `return True` inside an `if` stays the missing-return message (REQ-DGN-008, TC-DGN-008). The first V-4 fix broke that case; the accepted test showed it.
+  - V-5 did not show in the translator for a file with `import snakeoil`, only without it.
+- Tests (own feedback, not verification): all 15 stages pass (dirty tree, not a CI run): unit 622, accept 858, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML text and messages of all 20 translated files of `examples/` are identical to those of `d01868c`; `rounds/07/try/check.sh`: 0 of 19 examples differ.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - New message texts (V-2, further base, other subject, value given twice, new value in a version).
+  - In a version, a `subject` not written as `subject = Part`, or an unknown part, is now an error as in a base; before it was ignored.
+  - The new-value warning is left out when the version is not read; an error on its decorators does not stop it.
+  - A part class named like a requirement class is reported as "needs its own requirement decorator" (as before this task; the message does not fit).

@@ -378,7 +378,7 @@ class _Reader:
             )
             self.problem(function, function.name, message)
             return
-        if "unsafe" in [written_name(d) for d in function.decorator_list]:
+        if any(_is_unsafe(d) for d in function.decorator_list):
             message = f"unsafe code remains: '{function.name}' is not checked"
         else:
             message = f"'{function.name}' has no mark and is left out"
@@ -1117,6 +1117,15 @@ class _Reader:
             type_name = self.type_name(argument.annotation, argument.arg) or ""
             inputs.append((argument.arg, type_name))
         return inputs
+
+
+def _is_unsafe(decorator: ast.expr) -> bool:
+    """`unsafe` or `snakeoil.unsafe`, with or without the import (REQ-SRD-128)."""
+    if isinstance(decorator, ast.Attribute):
+        base = decorator.value
+        is_library = isinstance(base, ast.Name) and base.id == "snakeoil"
+        return is_library and decorator.attr == "unsafe"
+    return written_name(decorator) == "unsafe"
 
 
 def _mark_call(value: ast.expr) -> tuple[str, ast.expr | None]:

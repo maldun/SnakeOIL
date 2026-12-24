@@ -611,6 +611,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-52 | kept parts: REQ-LIB-036 to 039, IF-006, REQ-SRD-128 to 130, REQ-RDR-018 | TC-LIB-038, TC-LIB-039, TC-IFC-009, `node-borders` | – |
 | T-53 | REQ-SYN-043 to 050, 061 to 063; REQ-DGN-008 to 012, 017 to 024; REQ-RQR-036 to 059 | the 8 red tests, `lint` and `complexity` for the reader | T-52 |
 | T-54 | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | all stages, pilot steps included | T-52 |
+| T-55 | findings V-2 to V-6 and V-9 (names), amendment A-75 | the 12 red cases, a new unit test per finding, all stages | T-53, T-54 |
 
 ## Tasks
 
@@ -646,3 +647,33 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 - Depends on: T-52
 - Demonstrator after this task: nothing new to try; the example results are byte for byte as before.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the results of all files of `examples/` unchanged
+
+### T-55: Fix task after the verification
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039 (V-2); REQ-DGN-017, REQ-RQR-050 (V-3); REQ-DGN-009, REQ-RQR-046 (V-4); REQ-SRD-128 (V-5); REQ-SWR-015 (V-9, names); REQ-RQR-031, 034, 048, 060, 061, 062 (A-75); the code standard (V-6)
+- Work, in this order. Each item: the failing test first, shown to fail on the code before its fix (P-5), then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-2: a version above its base vanishes | error at the version's class line, naming both: the base is written below it. A version above its base **without** its own decorator is dropped silently too (seen 2026-12-24, not in the report): `requirement_classes` in `support/source.py` finds it whatever the order, so the existing "needs its own requirement decorator" error reaches it | new, `tests/unit/`: both forms |
+| 2 | V-3: no warning for `False` in a lambda | the lambda path of `constraint` fills `false_lines` | new, `tests/unit/` |
+| 3 | V-4: a loop or `return` in an `if` reported as a missing `return True` | `no_final_true` looks into `if` and `else` bodies; `return True` there stays the missing return (TC-DGN-008) | new, `tests/unit/`: loop, `return` in `else` |
+| 4 | V-5: `@snakeoil.unsafe` reported as "has no mark" | `check_function` takes the written form `snakeoil.unsafe` too. It fails only in a file without `import snakeoil` (seen 2026-12-24); with the import it is right today | new, `tests/unit/` |
+| 5 | V-9, names: two definitions of one name written twice | `_Collisions.find` includes the requirement definitions; the error names the line of the later one | new, `tests/unit/`: two requirements; a requirement function and a part, both orders |
+| 6 | A-75: extras on a requirement function (031, 034) | further decorators and arguments are errors, as on a class | `test_tc_rqr_033_...` (4), `test_tc_rqr_036_...[function]` (1) |
+| 7 | A-75: a version with a further base (062) | error at the class line | `test_tc_dgn_027_...` (3) |
+| 8 | A-75: a version with another subject (048) | error at its `subject = ...` line; the subject of the base repeated is fine | `test_tc_dgn_011_...` (1) |
+| 9 | A-75: a value given twice (060) | error at the second one | `test_tc_dgn_025_...` (2) |
+| 10 | A-75: a new value in a version (061) | warning, only when the version has no error | `test_tc_dgn_026_...` (1) |
+| 11 | V-6: `_single_return` has no caller | removed | none (dead code) |
+
+- Tests to turn green: the 12 red acceptance cases (run 2026-12-24: 12 fail in the three files of A-75) and the new unit tests
+- Touches: `reader/requirements.py`, `reader/demand.py`, `reader/structure.py`, `support/source.py`, `writer/structure.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material (a needed change is only staged), `model.py`
+- Depends on: T-53, T-54
+- Demonstrator after this task: the mistakes of V-2 to V-5, V-9 and A-75 give a message instead of silence or a wrong one.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: Verify follows in fresh sessions. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:

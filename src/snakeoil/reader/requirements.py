@@ -18,7 +18,7 @@ from snakeoil.model import (
     RequirementValue,
     StructureModel,
 )
-from snakeoil.reader.demand import Body, BodyReader, constant_value
+from snakeoil.reader.demand import Body, BodyReader, constant_value, is_false
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.imports import FileImports, ParsedFile
 from snakeoil.support.source import (
@@ -98,21 +98,6 @@ def _is_constraint(statement: ast.stmt) -> bool:
     )
 
 
-def _single_return(function: ast.FunctionDef) -> ast.expr:
-    """The value of the one `return` of a constraint function, after an optional docstring."""
-    body = list(function.body)
-    if (
-        body
-        and isinstance(body[0], ast.Expr)
-        and isinstance(body[0].value, ast.Constant)
-    ):
-        body = body[1:]
-    if len(body) == 1 and isinstance(body[0], ast.Return) and body[0].value is not None:
-        return body[0].value
-    offender = body[0] if body and not isinstance(body[0], ast.Return) else function
-    raise unsupported(offender, "statement in a constraint: only one return is allowed")
-
-
 class _Reader:
     def __init__(
         self,
@@ -127,6 +112,7 @@ class _Reader:
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
         self.classes: set[str] = set()  # requirement classes and their versions
+        self.lines: dict[str, int] = {}  # top-level class name -> its line
         self.read: dict[str, RequirementDef] = {}  # read ones, by class name
 
     def report(
@@ -172,8 +158,11 @@ class _Reader:
             "private",
             "public",
         ):
-            message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{owner}'"
-            self.report(d, owner, message)
+            self.extra_decorator(d, owner)
+
+    def extra_decorator(self, d: ast.expr, owner: str) -> None:
+        message = f"the decorator '@{decorator_text(d)}' is not defined for the requirement '{owner}'"
+        self.report(d, owner, message)
 
     def lost_arguments(self, d: ast.expr, owner: str) -> None:
         """Arguments of `@requirement(...)` other than `id=`."""
@@ -187,6 +176,14 @@ class _Reader:
                     f"'{owner}': {', '.join(extra)}"
                 )
                 self.report(d, owner, message)
+
+    def lost_function(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
+        """A requirement function has its mark only, with `id` (REQ-RQR-031, 034)."""
+        mark = _requirement_decorators(node)[0]
+        for d in node.decorator_list:
+            if d is not mark:
+                self.extra_decorator(d, node.name)
+        self.lost_arguments(mark, node.name)
 
     def requirement(
         self, node: ast.ClassDef, requirement_id: str | None
@@ -252,19 +249,22 @@ class _Reader:
         if requirement_id is None:
             self.report(node, node.name, f"requirement '{node.name}' has no id")
             return None
-        if not self.unique(node, requirement_id) or isinstance(base, str):
-            return None  # the problem of the base is reported there
-        for statement in node.body:
-            if _is_constraint(statement):
-                message = f"'{node.name}' is a version and cannot have a constraint of its own"
-                self.report(statement, node.name, message)
-                return None
+        if not self.unique(node, requirement_id):
+            return None
+        if not self.one_base(node, base if isinstance(base, str) else base.name):
+            return None
+        if isinstance(base, str):
+            self.base_not_read(node, base)
+            return None
+        if not self.same_subject(node, base) or self.own_constraint(node):
+            return None
         try:
             values = self.values(node, self.inherited(base))
             _not_the_parameter(node, values, base.parameter)
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
+        self.warn_new_values(values, self.inherited(base))
         return RequirementDef(
             requirement_id,
             node.name,
@@ -277,6 +277,68 @@ class _Reader:
             values=values,
             base=base.name,
         )
+
+    def one_base(self, node: ast.ClassDef, base: str) -> bool:
+        """A version has no base besides its requirement (REQ-RQR-062)."""
+        further = list(node.bases)
+        del further[[source_name(b) for b in further].index(base)]
+        if further:
+            shown = ", ".join(f"'{source_name(b)}'" for b in further)
+            message = (
+                f"'{node.name}' is a version of '{base}' and has a further base "
+                f"{shown}: a version has one base"
+            )
+            self.report(node, node.name, message)
+        return not further
+
+    def same_subject(self, node: ast.ClassDef, base: RequirementDef) -> bool:
+        """A subject written in a version is that of its base (REQ-RQR-048)."""
+        declared, subject = self.subject(node)
+        if not declared:
+            return True
+        if subject is None:
+            return False
+        if subject.name != base.subject:
+            statement = next(s for s in node.body if _assigned_name(s) == "subject")
+            message = (
+                f"'{node.name}' names the subject '{subject.name}', its base "
+                f"'{base.name}' is a requirement on '{base.subject}'"
+            )
+            self.report(statement, node.name, message)
+        return subject.name == base.subject
+
+    def own_constraint(self, node: ast.ClassDef) -> bool:
+        """A version with a constraint of its own is reported."""
+        for statement in node.body:
+            if _is_constraint(statement):
+                message = f"'{node.name}' is a version and cannot have a constraint of its own"
+                self.report(statement, node.name, message)
+                return True
+        return False
+
+    def warn_new_values(
+        self, values: list[RequirementValue], inherited: dict[str, object]
+    ) -> None:
+        """A version has no constraint that could use a new value (REQ-RQR-061)."""
+        for value in values:
+            if value.name not in inherited:
+                message = (
+                    f"no constraint uses the value '{value.name}': "
+                    "no base of this version has it"
+                )
+                problem = Problem(
+                    self.file, value.line, 1, value.name, "warning", message
+                )
+                self.pending.append(problem)
+
+    def base_not_read(self, node: ast.ClassDef, base: str) -> None:
+        """A base below its version (REQ-RQR-039); else the base reports its problem."""
+        if self.lines[base] > node.lineno:
+            message = (
+                f"'{node.name}' is a version of '{base}', which is written below it: "
+                f"write '{base}' first"
+            )
+            self.report(node, node.name, message)
 
     def inherited(self, base: RequirementDef) -> dict[str, object]:
         """The values of a requirement and its bases, the nearest one first."""
@@ -296,6 +358,12 @@ class _Reader:
             name = _assigned_name(statement)
             if name is None or name in ("subject", "constraint"):
                 continue
+            if any(value.name == name for value in found):
+                message = (
+                    f"the value '{name}' is given twice, "
+                    f"the second time at line {statement.lineno}"
+                )
+                raise Stop(statement, name, message)
             constant = _read_value(node, statement, name, inherited.get(name))
             found.append(RequirementValue(name, constant, statement.lineno))
         return found
@@ -433,7 +501,10 @@ class _Reader:
                 member.value, "constraint: a function or a lambda is needed"
             )
         parameter, tree, always = self.lambda_(member.value, subject)
-        return parameter, Body(constraint=tree, always=always)
+        body = Body(constraint=tree, always=always)
+        if is_false(tree):
+            body.false_lines.append(member.value.body.lineno)
+        return parameter, body
 
     def function(
         self,
@@ -681,6 +752,7 @@ def _read_function(
         )
         reader.report(node, node.name, message)
         return None
+    reader.lost_function(node)
     written = _written_id(first) if isinstance(first, ast.Call) else None
     return reader.requirement_function(node, written)
 
@@ -720,9 +792,9 @@ def read_requirements(
     reader = _Reader(file, structure, diagnostics, parsed.imports)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
-    reader.classes = requirement_classes(
-        [node for node in tree.body if isinstance(node, ast.ClassDef)]
-    )
+    classes = [node for node in tree.body if isinstance(node, ast.ClassDef)]
+    reader.classes = requirement_classes(classes)
+    reader.lines = {node.name: node.lineno for node in classes}
     nodes = sorted(
         (
             node

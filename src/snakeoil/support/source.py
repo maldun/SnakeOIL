@@ -85,10 +85,21 @@ def is_requirement_decorator(node: ast.expr) -> bool:
 
 
 def requirement_classes(classes: list[ast.ClassDef]) -> set[str]:
-    """Classes that are requirements, and the classes derived from them."""
-    names: set[str] = set()
-    for node in classes:
-        derived = any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
-        if derived or any(is_requirement_decorator(d) for d in node.decorator_list):
-            names.add(node.name)
+    """Classes that are requirements, and the classes derived from them.
+
+    A class derived from a base written below it counts too, so that it is reported.
+    """
+    names = {
+        node.name
+        for node in classes
+        if any(is_requirement_decorator(d) for d in node.decorator_list)
+    }
+    known = -1
+    while known != len(names):
+        known = len(names)
+        names |= {
+            node.name
+            for node in classes
+            if any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
+        }
     return names
