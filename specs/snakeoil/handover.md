@@ -9,6 +9,20 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 - Still open after Verify: the secrets scan (P-13), user documentation and the deployment record (P-14), a validation criterion (P-8).
 - For the stages: links `.venv` and in `third_party/` as in the section below; they are removed again. Do not call pytest with `-m` without `not large`: it replaces the default filter and starts the container tests.
 
+### Verify prompts (two fresh sessions, in this order)
+
+**1. Mechanical part (Sonnet).** Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Verify G-BEHAVIOR.DEMAND again, mechanical part only (skill verify-phase). You did not write the code. Start with the top section of specs/snakeoil/handover.md. The first run is in specs/snakeoil/verification-report-g-behavior-demand.md and its evidence file; the way back it names is amendment A-75 and task T-55 (commits 277af40 and 08caa86, since the verified 7e6107c). Run all stages of stages.yaml in a clean checkout under .claude/worktrees/, pilot steps included; confirm that protected material changed since 7e6107c only through approved amendments; run the secrets scan (P-13) if a scanner is available, else record it as not run and install nothing without asking me; check the node borders and that the SysML text of all files in examples/ is the same as at 7e6107c, or explain each difference; rebuild the verification matrix for the requirements of V-1 to V-11; for each new test of T-55 and the V-1 fix, show that it fails on the code before the fix. Do not call pytest with -m without "not large". Change no code and no tests. Write the evidence to specs/snakeoil/verification-evidence-g-behavior-demand-2.md, give no verdict, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+**2. Judgement (Opus), after 1.** Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Verify G-BEHAVIOR.DEMAND, judgement part (skill verify-phase). You did not write the code or its tests. Read specs/snakeoil/verification-evidence-g-behavior-demand-2.md and judge it without repeating the full run; the first verdict is in specs/snakeoil/verification-report-g-behavior-demand.md and stays unchanged. Check that V-1 to V-11 are closed, and review the fix commits since 7e6107c against the requirements and A-75 in both directions. Probe with your own inputs for further cases where something the author wrote is dropped with exit 0 and no message. Judge the open points under T-55 in specs/snakeoil/implementation-log.md, and say what is still open before the merge (P-8, P-9, P-13, P-14). Change no code and no tests. Write specs/snakeoil/verification-report-g-behavior-demand-2.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
 ## Start here (2026-12-24: the fix task of G-BEHAVIOR.DEMAND is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. Start the session **inside the worktree**: from the main folder the rule `Write(.claude/**)` blocks edits here. The sections below are older; where they differ, this one holds.
