@@ -1,12 +1,32 @@
 # Handover: SnakeOIL
 
-## Start here for G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
+## Start here (2026-12-24, evening): something new is explored first, NEWTON waits before Plan
 
-**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`). Pushed to `origin` up to `27c7fb6` on 2026-12-24. Start the session inside it:
-`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/check-newton && claude --model opus`
-Explore is not finished: no gate is signed.
+**Next: maldun explores another topic in a fresh session** (Opus, skill `explore-phase`). It is not written down here which one: ask. The gate of Explore for NEWTON is signed; NEWTON goes on afterwards with prototype round 08.
 
-**Read first:** `goals/G-CHECK.NEWTON/explore-findings.md` (summary at the top, the example in section 8). Not for MINISIM.
+**Where to start the new topic.** In a worktree of its own (CLAUDE.md). Recommended base: `goal/check.newton`, because only this branch has the newest top-level spec (NFR-14, part Model checking); another base would use the same numbers twice. From the session's own folder, with a name that fits:
+`git worktree add /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/NAME -b goal/NAME goal/check.newton`, then `claude --model opus` in there.
+
+**Next free numbers** (looked up in all local branches on 2026-12-24): FR-29, NFR-15 (NFR-12 is reserved for G-CONCEPT.DIST), R-22, OQ-22, AC-7, prototype round 09, amendment A-77 (A-76 is on `goal/behavior.demand`).
+
+**All lines of work**
+| Line | State | Next |
+|---|---|---|
+| New topic | not started | Explore, Opus |
+| G-CHECK.NEWTON, `goal/check.newton` | Explore: gate signed, only the prototype is left | round 08 (Sonnet), maldun tries it, then Plan (Sonnet) |
+| G-BEHAVIOR.DEMAND, `goal/behavior.demand` | second Verify: evidence of the mechanical part is committed (`6ae34fd`) | judgement (Opus); its own handover has the prompt |
+| MIACode, `~/prog/Python/MIA-code` | our handover file there is committed and pushed | tests the four claims with open models |
+
+**To continue NEWTON:** the worktree exists (`.claude/worktrees/prototype-newton`, branch `prototype/newton`, from `7c76414`), the run order is signed, nothing is done in it.
+`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/prototype-newton && claude --model sonnet`, first message:
+"Carry out prototype round 08, specs/snakeoil/prototype/rounds/08/run.md; read the handover first. Mathlib is on the fast disk: export PROVER_LIBS=/var/opt/claude/snakeoil-third_party"
+If the new topic changes requirements or given constraints of the top-level spec, the fingerprint in that run order (`ea6493d8ccc1`) no longer fits; maldun has to confirm a new one.
+
+## G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
+
+**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`), pushed up to `7c76414`.
+
+**Read first:** `goals/G-CHECK.NEWTON/explore-findings.md` (summary at the top, the example in section 8), then `tls-addendum-model-checking.md`. Not for MINISIM.
 
 **Decided by maldun.**
 - 2026-12-24: the form with `guesses`; Rocq second; the author names the output (`result` is taken in SysML); MIACode tests the four claims with open models.
@@ -44,16 +64,17 @@ Explore is not finished: no gate is signed.
 
 **Open, in this order.**
 1. Done 2026-12-24: `tls-addendum-model-checking.md` approved and merged (part Model checking, NFR-14, fingerprint `ea6493d8ccc1`; signed). Its outcome is OC-7 in NEWTON and OC-5 in G-CHECK.
-2. **Next: prototype round 08**, signed by maldun on 2026-12-24 (`prototype/rounds/08/run.md`). On Sonnet, in the new worktree `.claude/worktrees/prototype-newton`, branch `prototype/newton` from `goal/check.newton`.
+2. Prototype round 08, signed by maldun on 2026-12-24 (`prototype/rounds/08/run.md`), see above.
 3. Plan (Sonnet). Implement needs G-BEHAVIOR.DEMAND merged.
 
-**Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. Not committed there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
+**Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
 
 **Waiting for maldun.**
 - Nothing for the gate: all signatures are in place (2026-12-24). OC-1, OC-2 and OC-4 of G-CHECK have no subgoal yet.
 
 **Easy to get wrong.**
-- `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: Mathlib is read from the hard disk.
+- `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: without `PROVER_LIBS` Mathlib is read from the hard disk.
+- A green requirement in the pilot means nothing: it calls every requirement true. Only a named constraint is calculated.
 - Most early failures of the open models were faults of the test: chat format, system message, length limit, lost feedback, proofs cut out wrongly. If every attempt fails with the same message, suspect the test.
 - A clean run of Lean is not enough; `check.py` has the five conditions, and contradicting assumptions pass all of them except z3.
 - Not in git, in `third_party/` of the main folder (about 15 GB): `mathlib` (v4.36.0), `mathlib-4.15.0`, `lean-4.15.0`, their caches. Mathlib's download tool needs `openssl-devel`; it was linked by hand (`.lake/build/bin/cache-by-hand`).
