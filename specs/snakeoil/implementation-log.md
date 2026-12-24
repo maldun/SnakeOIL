@@ -1039,3 +1039,10 @@ Approved by: maldun, 2026-11-2
 ## Verify of G-BEHAVIOR.DEMAND: decisions and fix of V-1, 2026-12-24
 - maldun (chat, 2026-12-24): the verdict is **Not verified**; V-11 (a misspelt value in a version) becomes a **warning**, not an error. Report: `verification-report-g-behavior-demand.md`.
 - V-1 fixed (REQ-DGN-020, REQ-SRD-129): an unknown form of the requirement mark on a function is an error, as on a class. Unit test first in `tests/unit/test_demand_reading.py` (red before the change); 1471 fast tests pass, ruff, mypy, pyright, ty and complexity clean (dirty tree, not a CI run).
+
+## Amendment A-75 (approved 2026-12-24, drafted 2026-12-24): findings of the verification
+- Source: `verification-report-g-behavior-demand.md`. Text: `amendment-a75-verification-findings.md`; installed with `staging/a75/install.sh`.
+- Change: new REQ-DGN-025 to 027 and REQ-RQR-060 to 062; new texts of REQ-DGN-011, REQ-RQR-029, 031 and 048 and of TR-DEM-004; new rationales of REQ-SYN-063, REQ-RQR-034 and 056 and REQ-SRD-077; new TC-DGN-025 to 027, extended TC-DGN-011, TC-RQR-029, 033 and 036, changed counter case of TC-DGN-023. The new checks are red until the fix task.
+- Bookkeeping: status fields (P-2), fingerprints (P-3), `Whole-node:` lines (P-9).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-24

@@ -345,8 +345,8 @@ package Spec_snakeoil_nodes_N_3_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-WRT-015:Parent:REQ-RQT-006' from 'REQ-WRT-015' to 'REQ-RQT-006';
         dependency 'REQ-WRT-015:Parent:REQ-RQT-007' from 'REQ-WRT-015' to 'REQ-RQT-007';
@@ -369,7 +369,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| | REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |
         //| | REQ-WRT-010 | high | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008 | Writer | – | – | TC-WRT-010 | Draft |
         //| | REQ-WRT-011 | high | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009 | Writer | – | – | TC-WRT-011 | Draft |
-        //| | REQ-WRT-015 | high | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 | Writer | – | – | – | Draft |
+        //| | REQ-WRT-015 | high | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 | Writer | – | – | – | Approved |
         //|
         requirement def <'IF-003'> If003 {
             doc /* The Writer shall provide the translation of a model as one SysML v2 package in text with line feeds as line ends, ending with one. */

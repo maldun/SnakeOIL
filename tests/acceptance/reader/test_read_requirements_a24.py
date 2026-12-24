@@ -19,6 +19,7 @@ HEADER = (
 MARK = '@requirement(id="R-1")\n'
 BODY = "    subject = Lamp\n    constraint = lambda lamp: lamp.level > 0\n"
 RANGE = MARK + "class InRange:\n" + BODY
+FUNCTION = "def in_range(lamp: Lamp) -> bool:\n    return lamp.level > 0\n"
 
 
 def read(body: str) -> tuple[list[Problem], str]:
@@ -153,6 +154,47 @@ def test_tc_rqr_033_the_attribute_form_alone_is_no_problem() -> None:
 
     # Then there is no error
     assert [p for p in problems if p.kind == "error"] == []
+
+
+@pytest.mark.req("REQ-RQR-031")
+@pytest.mark.parametrize(
+    "extra", ["unsafe", "private", "abstract", 'requirement(id="R-2")']
+)
+def test_tc_rqr_033_an_extra_decorator_on_a_function(extra: str) -> None:
+    """TC-RQR-033: a requirement function has its requirement decorator only (A-75).
+
+    Example: `@unsafe` below `@requirement`.
+    """
+    # Given a requirement function with a second decorator / When read / Then one error
+    name = extra.split("(")[0]
+    one_error(MARK + f"@{extra}\n" + FUNCTION, f"@{extra}", "in_range", name)
+
+
+@pytest.mark.req("REQ-RQR-031")
+@pytest.mark.req("REQ-RQR-034")
+def test_tc_rqr_033_the_requirement_decorator_alone_on_a_function() -> None:
+    """TC-RQR-033, TC-RQR-036: counter case.
+
+    Example: `@requirement(id="R-1")` on `in_range`.
+    """
+    # Given a requirement function with its decorator only / When read
+    problems, _ = read(MARK + FUNCTION)
+
+    # Then there is no problem
+    assert problems == []
+
+
+@pytest.mark.req("REQ-RQR-034")
+@pytest.mark.parametrize(
+    "marked", ["class InRange:\n" + BODY, FUNCTION], ids=["class", "function"]
+)
+def test_tc_rqr_036_an_extra_argument_is_an_error(marked: str) -> None:
+    """TC-RQR-036: the requirement decorator takes `id` only (function: A-75).
+
+    Example: `@requirement(id="R-1", foo=1)`.
+    """
+    # Given a decorator with a second argument / When read / Then one error
+    one_error('@requirement(id="R-1", foo=1)\n' + marked, "foo=1", "foo")
 
 
 @pytest.mark.req("REQ-RQR-032")

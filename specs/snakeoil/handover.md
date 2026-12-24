@@ -7,7 +7,7 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 **State.** T-52 to T-54 are done. Verify ran in two sessions (evidence on Sonnet, judgement on Opus): `verification-evidence-g-behavior-demand.md`, `verification-report-g-behavior-demand.md`. maldun signed the verdict **Not verified**. V-1 is fixed (`reader/requirements.py`, unit test first).
 
 **Next, in this order.**
-1. **Amendment batch** for V-7 to V-11 with P-6, P-15 and P-16 of the report. V-11 (a misspelt value in a version) is a **warning** (maldun). Repair P-2, P-3 and P-9 in the same pass. maldun signs before anything is applied.
+1. **Amendment batch**: done. A-75 is signed and installed (`staging/a75/`), 12 acceptance cases are red until the fix task. Several bases of a requirement belong to the overlay, later: `goals/G-OVERLAY.INHERIT/goal.md`.
 2. **One fix task** for V-2 to V-6 and the amended cases, a failing test first for each; the new tests must fail on the code before the fix (P-5). V-2 (a version above its base vanishes silently) is the serious one.
 3. **Verify again**, fresh sessions: mechanical on Sonnet, judgement on Opus.
 4. Then Commit (into `goal/behavior`), Deploy, Validate (needs a validation criterion first, P-8).

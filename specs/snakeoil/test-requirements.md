@@ -1039,7 +1039,7 @@
 - Status: Approved
 
 ### TR-DEM-002 – Problems are checked by kind, line, name and effect
-- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-RQR-055, TC-RQW-024
+- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-RQR-055, TC-RQW-024
 - Requirement: REQ-DGN-008
 - Group: Demand checks
 - Kind: unit
@@ -1050,7 +1050,7 @@
 - Status: Approved
 
 ### TR-DEM-003 – The new checks can fail
-- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039
+- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039
 - Requirement: REQ-SYN-043
 - Group: Demand checks
 - Kind: setup
@@ -1065,7 +1065,7 @@
 - Requirement: REQ-WRT-015
 - Group: Demand checks
 - Kind: setup
-- Text: The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 3, and be shown to reject a version that overrides a value bound with `=`.
+- Text: The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 4, and be shown to reject a version that overrides a value bound with `=`.
 - Rationale: The pilot accepts some ambiguous models with a warning (run 07, F-1 and F-2); the rejected case is PRT-21.
 - Credibility aspect: measurement conditions
 - Verified by: known answer

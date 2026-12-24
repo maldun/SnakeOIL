@@ -223,6 +223,34 @@ def test_tc_dgn_011_the_same_subject_twice_is_no_error(tmp_path: Path) -> None:
     accepted(translate(tmp_path, body))
 
 
+@pytest.mark.req("REQ-DGN-011")
+@pytest.mark.req("REQ-RQR-048")
+def test_tc_dgn_011_a_version_with_another_subject(tmp_path: Path) -> None:
+    """TC-DGN-011: a version keeps the subject of its base.
+
+    Example: `subject = Lamp` in a version of a requirement on `Clock`.
+    """
+    # Given a version that names Lamp over a base on Clock
+    body = LAMP + valued("longest = 60.0") + version("subject = Lamp")
+
+    # When it is translated
+    result = translate(tmp_path, body)
+
+    # Then one error at the subject line names both
+    one_error(result, "subject = Lamp", "Lamp", "Clock")
+
+
+@pytest.mark.req("REQ-DGN-011")
+def test_tc_dgn_011_a_version_with_the_same_subject_is_no_error(tmp_path: Path) -> None:
+    """TC-DGN-011: counter case.
+
+    Example: `subject = Clock` in a version of a requirement on `Clock`.
+    """
+    # Given / When / Then
+    body = valued("longest = 60.0") + version("subject = Clock", "longest = 5.0")
+    accepted(translate(tmp_path, body))
+
+
 @pytest.mark.req("REQ-DGN-012")
 @pytest.mark.req("REQ-RQR-049")
 def test_tc_dgn_012_an_unknown_value(tmp_path: Path) -> None:
@@ -477,10 +505,10 @@ def test_tc_dgn_023_the_same_in_a_version(tmp_path: Path) -> None:
 def test_tc_dgn_023_another_name_is_no_error(tmp_path: Path) -> None:
     """TC-DGN-023: counter case.
 
-    Example: `d = 3.0`.
+    Example: `d = 3.0`, and `d = 4.0` in a version.
     """
     # Given / When / Then
-    body = valued("d = 3.0") + version("e = 3.0")
+    body = valued("d = 3.0") + version("d = 4.0")
     accepted(translate(tmp_path, body))
 
 
@@ -518,3 +546,107 @@ def test_tc_dgn_024_a_whole_number_for_a_float_is_accepted(tmp_path: Path) -> No
     # Then there is no problem and the value is a float
     accepted(result)
     assert "        attribute :>> longest default = 5.0;" in result.definition("R2")
+
+
+@pytest.mark.req("REQ-DGN-025")
+@pytest.mark.req("REQ-RQR-060")
+@pytest.mark.parametrize(
+    "body",
+    [
+        valued("x = 1.0", "x = 2.0"),
+        valued("x = 0.5") + version("x = 1.0", "x = 2.0"),
+    ],
+    ids=["requirement", "version"],
+)
+def test_tc_dgn_025_a_value_given_twice(tmp_path: Path, body: str) -> None:
+    """TC-DGN-025: a class gives each value once.
+
+    Example: `x = 1.0` and then `x = 2.0`; the error is at the second one.
+    """
+    # Given a class with the value x twice / When it is translated
+    result = translate(tmp_path, body)
+
+    # Then one error names x at the second one
+    error = one_error(result, "x = 2.0")
+    assert error.name == "x"
+
+
+@pytest.mark.req("REQ-DGN-025")
+def test_tc_dgn_025_once_in_the_base_and_once_in_the_version(tmp_path: Path) -> None:
+    """TC-DGN-025: counter case.
+
+    Example: `x = 1.0` in the base and `x = 2.0` in the version.
+    """
+    # Given / When / Then
+    accepted(translate(tmp_path, valued("x = 1.0") + version("x = 2.0")))
+
+
+@pytest.mark.req("REQ-DGN-026")
+@pytest.mark.req("REQ-RQR-061")
+def test_tc_dgn_026_a_new_value_in_a_version_is_a_warning(tmp_path: Path) -> None:
+    """TC-DGN-026: no constraint uses a value that is new in a version.
+
+    Example: `longets = 5.0` over `longest = 60.0`.
+    """
+    # Given a version with a misspelt value
+    body = valued("longest = 60.0") + version("longets = 5.0")
+
+    # When it is translated
+    result = translate(tmp_path, body)
+
+    # Then one warning names longets at its line, and the result is written
+    (warning,) = result.problems
+    assert (warning.kind, warning.name) == ("warning", "longets")
+    assert warning.line == line_of(result.source, "longets = 5.0")
+    assert result.code == 0
+    assert result.definition("R2")[0] == (
+        "    requirement def <'R2'> Stricter :> Valued {"
+    )
+
+
+@pytest.mark.req("REQ-DGN-026")
+def test_tc_dgn_026_a_value_of_the_base_gives_no_warning(tmp_path: Path) -> None:
+    """TC-DGN-026: counter case, also over two steps.
+
+    Example: `longest = 5.0` in a version, and in a version of a version.
+    """
+    # Given / When / Then
+    body = valued("longest = 60.0") + version("longest = 5.0")
+    accepted(translate(tmp_path, body))
+    body = valued("longest = 60.0") + version("pass")
+    body += '\n\n@requirement(id="R3")\nclass Third(Stricter):\n    longest = 5.0\n'
+    accepted(translate(tmp_path, body))
+
+
+@pytest.mark.req("REQ-DGN-027")
+@pytest.mark.req("REQ-RQR-062")
+@pytest.mark.parametrize("further", ["Second", "Part", "Undefined"])
+def test_tc_dgn_027_a_version_with_a_further_base(tmp_path: Path, further: str) -> None:
+    """TC-DGN-027: a version has one base.
+
+    Example: `class Short(Long, Second)`, with `Second` another requirement.
+    """
+    # Given a version of Long with a further base
+    second = (
+        '@requirement(id="R3")\nclass Second:\n'
+        "    def constraint(self, c: Clock) -> bool:\n"
+        "        return c.limit > 0.0\n\n\n"
+    )
+    short = f'@requirement(id="R2")\nclass Short(Long, {further}):\n    longest = 5.0\n'
+
+    # When it is translated
+    result = translate(tmp_path, LONG + second + short)
+
+    # Then one error at the class line names Short and the further base
+    one_error(result, "class Short", "Short", further)
+
+
+@pytest.mark.req("REQ-DGN-027")
+def test_tc_dgn_027_one_base_is_no_error(tmp_path: Path) -> None:
+    """TC-DGN-027: counter case.
+
+    Example: `class Short(Long)`.
+    """
+    # Given / When / Then
+    short = '@requirement(id="R2")\nclass Short(Long):\n    longest = 5.0\n'
+    accepted(translate(tmp_path, LONG + short))

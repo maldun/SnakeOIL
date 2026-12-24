@@ -218,8 +218,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-017 – Always on a condition
 - Level: low   Subject: RequirementWriter
@@ -230,8 +230,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-018 – Conditional expression
 - Level: low   Subject: RequirementWriter
@@ -242,8 +242,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-019 – Conditional as an operand
 - Level: low   Subject: RequirementWriter
@@ -254,8 +254,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-020 – Values
 - Level: low   Subject: RequirementWriter
@@ -266,8 +266,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-021 – Version
 - Level: low   Subject: RequirementWriter
@@ -278,8 +278,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-022 – Values of a version
 - Level: low   Subject: RequirementWriter
@@ -290,8 +290,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-023 – Value reference
 - Level: low   Subject: RequirementWriter
@@ -302,8 +302,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-RQW-024 – Value name of the library
 - Level: low   Subject: RequirementWriter
@@ -315,8 +315,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ## Assumptions
 
@@ -340,12 +340,12 @@ none
 | REQ-RQW-013 | low | REQ-WRT-005 | RequirementWriter | – | – | TC-RQW-013 | Draft |
 | REQ-RQW-014 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-014 | Draft |
 | REQ-RQW-015 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-015 | Draft |
-| REQ-RQW-016 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-017 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-018 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-019 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-020 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-021 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-022 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-023 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-| REQ-RQW-024 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+| REQ-RQW-016 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-017 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-018 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-019 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-020 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-021 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-022 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-023 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+| REQ-RQW-024 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |

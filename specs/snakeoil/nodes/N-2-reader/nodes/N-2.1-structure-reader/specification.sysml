@@ -1123,7 +1123,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).";
+            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1131,7 +1131,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SRD-077, TC-SRD-089";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-SRD-077:Parent:REQ-RDR-015' from 'REQ-SRD-077' to 'REQ-RDR-015';
         dependency 'REQ-SRD-077:Verified by:TC-SRD-077' from 'REQ-SRD-077' to 'TC-SRD-077';
@@ -1888,8 +1888,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-SRD-128:Parent:REQ-RDR-018' from 'REQ-SRD-128' to 'REQ-RDR-018';
         requirement def <'REQ-SRD-129'> ReqSrd129 {
@@ -1904,8 +1904,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-SRD-129:Parent:REQ-RDR-018' from 'REQ-SRD-129' to 'REQ-RDR-018';
         requirement def <'REQ-SRD-130'> ReqSrd130 {
@@ -1920,8 +1920,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-SRD-130:Parent:REQ-RDR-017' from 'REQ-SRD-130' to 'REQ-RDR-017';
         //| ## Assumptions
@@ -2039,8 +2039,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
         //| | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
         //| | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
-        //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
-        //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
-        //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Draft |
+        //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
     }
 }

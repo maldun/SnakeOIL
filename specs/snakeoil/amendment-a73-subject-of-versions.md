@@ -1,6 +1,6 @@
 # Amendment A-73: a version writes no subject (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Until this amendment is decided, the approved text stays in force.
 

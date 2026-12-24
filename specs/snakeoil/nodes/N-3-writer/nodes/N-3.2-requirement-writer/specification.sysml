@@ -314,8 +314,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-016:Parent:REQ-WRT-015' from 'REQ-RQW-016' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-017'> ReqRqw017 {
@@ -330,8 +330,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-017:Parent:REQ-WRT-015' from 'REQ-RQW-017' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-018'> ReqRqw018 {
@@ -346,8 +346,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-018:Parent:REQ-WRT-015' from 'REQ-RQW-018' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-019'> ReqRqw019 {
@@ -362,8 +362,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-019:Parent:REQ-WRT-015' from 'REQ-RQW-019' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-020'> ReqRqw020 {
@@ -378,8 +378,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-020:Parent:REQ-WRT-015' from 'REQ-RQW-020' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-021'> ReqRqw021 {
@@ -394,8 +394,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-021:Parent:REQ-WRT-015' from 'REQ-RQW-021' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-022'> ReqRqw022 {
@@ -410,8 +410,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-022:Parent:REQ-WRT-015' from 'REQ-RQW-022' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-023'> ReqRqw023 {
@@ -426,8 +426,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-023:Parent:REQ-WRT-015' from 'REQ-RQW-023' to 'REQ-WRT-015';
         requirement def <'REQ-RQW-024'> ReqRqw024 {
@@ -443,8 +443,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RQW-024:Parent:REQ-WRT-015' from 'REQ-RQW-024' to 'REQ-WRT-015';
         //| ## Assumptions
@@ -469,14 +469,14 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_2_requirement_writer {
         //| | REQ-RQW-013 | low | REQ-WRT-005 | RequirementWriter | – | – | TC-RQW-013 | Draft |
         //| | REQ-RQW-014 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-014 | Draft |
         //| | REQ-RQW-015 | low | REQ-WRT-004 | RequirementWriter | – | – | TC-RQW-015 | Draft |
-        //| | REQ-RQW-016 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-017 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-018 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-019 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-020 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-021 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-022 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-023 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
-        //| | REQ-RQW-024 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Draft |
+        //| | REQ-RQW-016 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-017 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-018 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-019 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-020 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-021 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-022 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-023 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
+        //| | REQ-RQW-024 | low | REQ-WRT-015 | RequirementWriter | – | – | – | Approved |
     }
 }

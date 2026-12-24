@@ -31,7 +31,8 @@
 | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
 | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
 | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
-| 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024 |
+| 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024, REQ-DGN-025, REQ-DGN-026 |
+| 26 | Version mistakes | Errors for versions the core cannot read clearly. Suggestion: discuss – these are messages the author sees | REQ-DGN-027 |
 
 ## Requirements
 
@@ -643,6 +644,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -656,6 +658,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -669,6 +672,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -682,6 +686,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -695,6 +700,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -708,6 +714,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -721,6 +728,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
@@ -742,14 +750,15 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Demand forms
 - Text: The SnakeOILSystem shall read a requirement value written as a constant expression as the result of that expression.
-- Rationale: A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result.
+- Rationale: A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result. The operators are `+ - * /`, a leading minus, comparisons, `and`, `or` and `not`. Others, such as `2 ** 10`, `7 // 2` and `+5`, are no constant expression (REQ-DGN-022).
 - Parent: FR-4, FR-1
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
-- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun); 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-STR-001 – SysML package
 - Level: top   Subject: SnakeOILSystem
@@ -1606,6 +1615,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
@@ -1619,6 +1629,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -1632,6 +1643,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -1639,15 +1651,16 @@
 ### REQ-DGN-011 – Two different subjects
 - Level: top   Subject: SnakeOILSystem
 - Group: Demand mistakes
-- Text: If a requirement class names a subject and the parameter of its constraint has another type, then the SnakeOILSystem shall report an error naming both.
+- Text: If a requirement class names a subject and the parameter of its constraint, its own or that of its base, has another type, then the SnakeOILSystem shall report an error naming both.
 - Rationale: With SYN-044 the line `subject = ...` is no longer needed; if it is there, it has to agree.
 - Parent: FR-13
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
-- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-DGN-012 – Unknown value of a requirement
 - Level: top   Subject: SnakeOILSystem
@@ -1658,6 +1671,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -1671,6 +1685,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
@@ -1684,6 +1699,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
@@ -1697,6 +1713,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
@@ -1723,6 +1740,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
@@ -1736,6 +1754,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
@@ -1749,6 +1768,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
@@ -1762,9 +1782,52 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-025 – Value given twice
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a requirement class gives a value twice, then the SnakeOILSystem shall report an error naming the value and the line of the second one.
+- Rationale: Python keeps only the second; two attributes of one name are ambiguous, and other tools only warn. Example: `x = 1.0` and then `x = 2.0`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-DGN-026 – New value in a version
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line.
+- Rationale: A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-DGN-027 – Version with a further base
+- Level: top   Subject: SnakeOILSystem
+- Group: Version mistakes
+- Text: If a class derived from a requirement class has a further base class, then the SnakeOILSystem shall report an error naming the class and the further base.
+- Rationale: The core stays clear: one base, one constraint. Python would use only the constraint of the first base, SysML demands those of all bases. Decided by maldun (2026-12-24): the overlay resolves several bases into a plain model (G-OVERLAY.INHERIT). Example: `class Short(Long, Second)`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -2380,6 +2443,9 @@
 | REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-023 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-024 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-025 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-026 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-027 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

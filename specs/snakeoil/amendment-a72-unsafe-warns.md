@@ -1,6 +1,6 @@
 # Amendment A-72: an unsafe function gives a warning (G-BEHAVIOR.DEMAND)
 
-Status: In review
+Status: Approved
 
 Decision of maldun (chat, 2026-12-23): each unsafe function gets a warning that unsafe code is still inside the model. A model is free of warnings only when all its functions are verified or at least have promises. Until this amendment is signed, the approved texts stay in force.
 

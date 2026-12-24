@@ -137,7 +137,7 @@
 | TC-RQR-026 | REQ-RQR-026 | unit | 1 | two requirement decorators on one class are an error | as in the scenario | exact (stage 1) |
 | TC-RQR-027 | REQ-RQR-027 | unit | 1 | an extra decorator or async on the constraint function is an error | as in the scenario | exact (stage 1) |
 | TC-RQR-028 | REQ-RQR-028 | unit | 1 | problems of requirement classes come in line order, nested classes included | as in the scenario | exact (stage 1) |
-| TC-RQR-029 | REQ-RQR-029 | unit | 1 | a decorator in an unknown requirement form is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-029 | REQ-RQR-029 | unit | 1 | a decorator in an unknown requirement form, on a class or a function, is an error | as in the scenario | exact (stage 1) |
 | TC-RQR-030 | REQ-RQR-017 | unit | 1 | every class with a requirement decorator reserves its id | as in the scenario | exact (stage 1) |
 | TC-RQR-031 | REQ-RQR-001, REQ-RQR-026 | unit | 1 | the attribute form is a requirement decorator and counts for REQ-RQR-026 | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
@@ -403,10 +403,10 @@
 | TC-SRD-133 | REQ-SRD-126 | unit | 1 | a nested part and a satisfy of one name, and a typed member beside a reference of its name | one error each, naming the name | exact (stage 1) |
 | TC-SRD-134 | REQ-SRD-127 | unit | 1 | six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter | one error naming the function at its line for each of the six; only the no-mark warning for the helpers | exact (stage 1) |
 | TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
-| TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
+| TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only | one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
 | TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
-| TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` | one error naming the argument `note` | exact (stage 1) |
+| TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` on a class, and `@requirement(id='X', foo=1)` on a function | one error each, naming the argument `note` or `foo` | exact (stage 1) |
 | TC-RQR-037 | REQ-RQR-035 | unit | 1 | `def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int` | one error each, naming the method | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-TRN-012 | REQ-STR-041 | component | 1 | the model of TC-SRD-131 as a file | exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context` | exact (stage 1) |
@@ -502,7 +502,7 @@
 
 ## Test cases of G-BEHAVIOR.DEMAND
 
-All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Draft.
+All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Approved.
 
 | Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |
 |---|---|---|---|---|---|
@@ -519,11 +519,11 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-SYN-063 | REQ-SYN-063 | component | values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False` | `default = 86400.0` with type `Real` and `default = true` with type `Boolean` | exact (stage 1) |
 | TC-RQT-006 | REQ-RQT-006 | component | a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True` | two `require constraint` blocks, in source order, one condition each | exact (stage 1) |
 | TC-RQT-007 | REQ-RQT-007 | component | `assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing` | the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing` | exact (stage 1) |
-| TC-RQT-008 | REQ-RQT-008 | component | `Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0` | `Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;` | exact (stage 3) |
+| TC-RQT-008 | REQ-RQT-008 | component | `Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0` | `Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;` | exact (stage 4) |
 | TC-DGN-008 | REQ-DGN-008 | component | requirement class `NoEnding` whose constraint ends with an `assert` | one error naming `NoEnding` and the line of the constraint function | exact (stage 1) |
 | TC-DGN-009 | REQ-DGN-009 | component | a constraint with a `for` loop, and one that assigns the local name `late` twice | one error each, naming the statement and its line | exact (stage 1) |
 | TC-DGN-010 | REQ-DGN-010 | component | a constraint that is only `return True`, and one with `assert (c.ringing, c.ringing)` | one error each, naming the line | exact (stage 1) |
-| TC-DGN-011 | REQ-DGN-011 | component | `subject = Clock` and a constraint parameter annotated `Lamp` | one error naming `Clock` and `Lamp` | exact (stage 1) |
+| TC-DGN-011 | REQ-DGN-011 | component | `subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version | one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case | exact (stage 1) |
 | TC-DGN-012 | REQ-DGN-012 | component | a value `longest` and a constraint using `self.longets` | one error naming `longets` and its line | exact (stage 1) |
 | TC-DGN-017 | REQ-DGN-017 | component | `return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0` | a warning naming the first requirement and its line, none for the second | exact (stage 1) |
 | TC-DGN-018 | REQ-DGN-018 | component | `class Short(Long)` without a `requirement` decorator | one error naming `Short` | exact (stage 1) |
@@ -533,10 +533,13 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-DGN-022 | REQ-DGN-022 | component | each of the values `base * 2`, `math.sqrt(2.0)`, `2 ** 10`, `1 / 0`, `-True`, `1 or 2` and `not 5` | one error each, naming the value and its line | exact (stage 1) |
 | TC-DGN-023 | REQ-DGN-023 | component | a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it | one error each, naming `c` and the line | exact (stage 1) |
 | TC-DGN-024 | REQ-DGN-024 | component | a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5` | an error naming `count` and its line for the first two | exact (stage 1) |
+| TC-DGN-025 | REQ-DGN-025 | component | `x = 1.0` and `x = 2.0` in one requirement, and the same in a version | one error each, naming `x` and the line of the second one | exact (stage 1) |
+| TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0` | one warning naming `longets` and its line, none for `longest` | exact (stage 1) |
+| TC-DGN-027 | REQ-DGN-027 | component | `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)` | one error each, naming `Short` and the further base | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
 | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, and with `-> int` | one error each, naming the function | exact (stage 1) |
 | TC-RQR-057 | REQ-RQR-057 | unit | `longest: float = 60`, and `longest = 5` in a version of it | both values are the float 60.0 and 5.0 | exact (stage 1) |
-| TC-WRT-015 | REQ-WRT-015 | component | a model with two conditions, a conditional inside `not`, values and a version of a version | the pilot accepts the result | exact (stage 3) |
+| TC-WRT-015 | REQ-WRT-015 | component | a model with two conditions, a conditional inside `not`, values and a version of a version | the pilot accepts the result | exact (stage 4) |
 | TC-RQW-024 | REQ-RQW-024 | unit | a requirement with the value `portions = 1` | one error naming `portions` | exact (stage 1) |
 | TC-LIB-038 | REQ-LIB-038 | component | a model file using the forms of SYN-043 to SYN-046 | neither reports a finding | exact (stage 2) |
 | TC-LIB-039 | REQ-LIB-039 | component | a requirement function and a method that use `c.limt` for `c.limit` | it reports `limt` at both lines | exact (stage 2) |
@@ -555,6 +558,7 @@ Existing tests that expect the behavior from before the amendments. The protecte
 | TC-RQR-022 | `test_requirement_a06.py` | yes | the warning for the helper function of the model is expected; the model stays as it is | A-72 |
 | TC-RQR-028 | `test_requirement_a07.py` | yes | as TC-RQR-022 | A-72 |
 | TC-RQR-030 | `test_requirement_a09.py` | yes | as TC-RQR-022 | A-72 |
+| TC-DGN-023 (counter case) | `test_translate_demand_problems.py` | yes | the version gives `d = 4.0`, a value of its base; the new value `e = 3.0` would get the warning of REQ-DGN-026 | A-75 |
 | test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
 
 ## Edge inputs
@@ -1351,9 +1355,9 @@ none in slice 1 (no performance bound; HR decision).
 
 ### TC-RQR-029 – A decorator in an unknown requirement form is an error
 - Verifies: REQ-RQR-029
-- Given: `@sn.requirement(id="R1")`, `@sn.requirement` and `@a.b.requirement(id="R1")` on class X (class line 22)
+- Given: `@sn.requirement(id="R1")`, `@sn.requirement` and `@a.b.requirement(id="R1")` on class X (class line 22), and `@x.requirement(id="R1")` on function `low` (function line 22)
 - When: each is read
-- Then: each gives one error naming X at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model
+- Then: each gives one error naming X or `low` at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model
 
 ### TC-RQR-030 – Every class with a requirement decorator reserves its id
 - Verifies: REQ-RQR-017
@@ -3418,11 +3422,11 @@ package Snake {
 - Then: one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class
 - And: the annotated `constraint` gives only one error (the warning that the requirement has no constraint may stand beside it)
 
-### TC-RQR-033 – An extra decorator on a requirement class is an error
+### TC-RQR-033 – An extra decorator on a requirement is an error
 - Verifies: REQ-RQR-031
-- Given: a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone
+- Given: a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only
 - When: each is read
-- Then: one error at the line of `@final` naming class and `final`; no error for the counter case
+- Then: one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases
 
 ### TC-RQR-034 – A class keyword on a requirement class is an error
 - Verifies: REQ-RQR-032
@@ -3438,9 +3442,9 @@ package Snake {
 
 ### TC-RQR-036 – An extra argument of a requirement decorator is an error
 - Verifies: REQ-RQR-034
-- Given: a requirement class decorated `@requirement(id='X', note='y')`
+- Given: a requirement class decorated `@requirement(id='X', note='y')`, and a requirement function decorated `@requirement(id='X', foo=1)`
 - When: it is read
-- Then: one error naming the argument `note`
+- Then: one error each, naming the argument `note` or `foo`
 
 ### TC-RQR-037 – A wrong form of a constraint method is an error
 - Verifies: REQ-RQR-035
@@ -3874,10 +3878,10 @@ package Snake {
 
 ### TC-DGN-011 – Two different subjects
 - Verifies: REQ-DGN-011
-- Given: `subject = Clock` and a constraint parameter annotated `Lamp`
+- Given: `subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version
 - When: it is translated
-- Then: one error naming `Clock` and `Lamp`
-- And: nothing is written
+- Then: one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case
+- And: nothing is written after an error
 
 ### TC-DGN-012 – Unknown value of a requirement
 - Verifies: REQ-DGN-012
@@ -3941,6 +3945,27 @@ package Snake {
 - When: it is translated
 - Then: an error naming `count` and its line for the first two
 - And: the third is accepted and writes `default = 5.0`
+
+### TC-DGN-025 – Value given twice
+- Verifies: REQ-DGN-025
+- Given: `x = 1.0` and `x = 2.0` in one requirement, and the same in a version
+- When: it is translated
+- Then: one error each, naming `x` and the line of the second one
+- And: nothing is written
+
+### TC-DGN-026 – New value in a version
+- Verifies: REQ-DGN-026
+- Given: a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`
+- When: it is translated
+- Then: one warning naming `longets` and its line, none for `longest`
+- And: the exit code is 0 and the result is written
+
+### TC-DGN-027 – Version with a further base
+- Verifies: REQ-DGN-027
+- Given: `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)`
+- When: it is translated
+- Then: one error each, naming `Short` and the further base
+- And: nothing is written
 
 ### TC-IFC-009 – Requirement model interface
 - Verifies: IF-006

@@ -742,3 +742,72 @@
 | TC-RQT-007 | check | c2ec18f02f74 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
 | TC-LIB-038 | check | 737296223b34 | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
 | TC-RQR-032 | check | 02d21762550a | maldun | 2026-12-23 | approved | scenario corrected and extra checks added, approved in chat 2026-12-23, recorded by agent |
+| REQ-DGN-025 | requirement | 436227f76dc7 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-DGN-026 | requirement | 5e0b1c5fb3b1 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-DGN-027 | requirement | c84170591d8f | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-060 | requirement | 4a31a0ea7859 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-061 | requirement | 995b026282a6 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-062 | requirement | f5d5a1e64cea | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-DGN-011 | requirement | a6ef6879bb67 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-SYN-063 | requirement | 92a909ace80b | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-SRD-077 | requirement | 678a6aaaf45a | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-029 | requirement | f288f6d2eb48 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-031 | requirement | 491d41bbfcf8 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-034 | requirement | 14684284205a | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-048 | requirement | b72c49290b7a | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-RQR-056 | requirement | 57886711b06e | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-DGN-011 | check | 432145641b79 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-DGN-025 | check | aba4a5b2c9bd | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-DGN-026 | check | 64cd845652a0 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-DGN-027 | check | 43b76260535e | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-RQR-029 | check | 4dc0f60ad520 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-RQR-033 | check | 38a22a60de2a | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TC-RQR-036 | check | 04cfeb5e0906 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| TR-DEM-004 | test requirement | 33ef9e945035 | maldun | 2026-12-24 | approved | amendment A-75, signed by maldun 2026-12-24, recorded by install script |
+| REQ-SYN-045 | requirement | 5cdf251979d0 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-046 | requirement | d2bba5010d94 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-047 | requirement | d90b3b3dab6c | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-048 | requirement | 60c10b125414 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-049 | requirement | d86d342dd4ef | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-050 | requirement | 8e39321cd925 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SYN-061 | requirement | f6798e5b9f49 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-008 | requirement | cf3a3cb86337 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-009 | requirement | df50397aa65f | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-010 | requirement | 494d64cf7ba7 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-012 | requirement | 225b18529bc7 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-017 | requirement | cb39b50e8970 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-018 | requirement | 955ebd56c14a | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-019 | requirement | 6d8d09e0c799 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-021 | requirement | 30c929c2ae26 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-022 | requirement | f79c45a2d6e4 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-023 | requirement | e35775667592 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-DGN-024 | requirement | e67856e0151b | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RDR-017 | requirement | ea2ffcbd797d | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RDR-018 | requirement | ef1884122b78 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SRD-128 | requirement | b2f446422ba3 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SRD-129 | requirement | 272a9cef23c6 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-SRD-130 | requirement | eb2ef5517d2f | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-WRT-015 | requirement | 9e286be74707 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-016 | requirement | 371e95ec75b9 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-017 | requirement | ffaa6bc81bc7 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-018 | requirement | 4e6f641d07d1 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-019 | requirement | 3a49e83166ea | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-020 | requirement | b28a5d61fae3 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-021 | requirement | f864f560698b | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-022 | requirement | 3b9149680981 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-023 | requirement | 48052e7adfbe | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQW-024 | requirement | 79704df08f0c | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| TR-DEM-002 | test requirement | 22258edbb3a4 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| TR-DEM-003 | test requirement | 3fbfbaa006f6 | maldun | 2026-12-24 | approved | only status, history, Whole-node or Applies-to lines changed, A-75, recorded by install script |
+| REQ-RQR-036 | requirement | 4998c75752dc | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-054 | requirement | f17314323f94 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-055 | requirement | 7e75c56f53a5 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-058 | requirement | 5e5510db1715 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-059 | requirement | 9bb20928b36e | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-046 | requirement | 39061f5b023b | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-047 | requirement | f98f6f054241 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-049 | requirement | b0a8da92cd62 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-050 | requirement | ef583eb153ec | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-051 | requirement | 124124613fb2 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-052 | requirement | 01538612f2f1 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |
+| REQ-RQR-053 | requirement | 3966792c4182 | maldun | 2026-12-24 | approved | text as approved, fingerprint recorded again, A-75 (P-3), recorded by install script |

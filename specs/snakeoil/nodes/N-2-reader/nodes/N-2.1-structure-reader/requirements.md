@@ -799,7 +799,7 @@
 - Level: low   Subject: StructureReader
 - Group: Package form problems
 - Text: If private or public has arguments or marks no definition class, if both mark one class, or if `public_import` names no import, then the StructureReader shall report an error with the line.
-- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).
+- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
@@ -807,7 +807,7 @@
 - Frozen: G-MVP
 - Verified by: TC-SRD-077, TC-SRD-089
 - Status: Approved
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-SRD-078 – Alias reading
 - Level: low   Subject: StructureReader
@@ -1356,8 +1356,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-SRD-129 – Function without a mark
 - Level: low   Subject: StructureReader
@@ -1368,8 +1368,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ### REQ-SRD-130 – Version class left to the requirement reader
 - Level: low   Subject: StructureReader
@@ -1380,8 +1380,8 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Status: Draft
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ## Assumptions
 
@@ -1498,6 +1498,6 @@ none
 | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
 | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
 | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
-| REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
-| REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Draft |
-| REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Draft |
+| REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |

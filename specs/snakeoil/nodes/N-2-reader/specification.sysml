@@ -408,8 +408,8 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RDR-017:Parent:REQ-SYN-043' from 'REQ-RDR-017' to 'REQ-SYN-043';
         requirement def <'REQ-RDR-018'> ReqRdr018 {
@@ -424,8 +424,8 @@ package Spec_snakeoil_nodes_N_2_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-RDR-018:Parent:REQ-DGN-020' from 'REQ-RDR-018' to 'REQ-DGN-020';
         //| ## Assumptions
@@ -453,8 +453,8 @@ package Spec_snakeoil_nodes_N_2_reader {
         //| | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
         //| | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
         //| | REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |
-        //| | REQ-RDR-017 | high | REQ-SYN-043 | Reader | – | – | – | Draft |
-        //| | REQ-RDR-018 | high | REQ-DGN-020 | Reader | – | – | – | Draft |
+        //| | REQ-RDR-017 | high | REQ-SYN-043 | Reader | – | – | – | Approved |
+        //| | REQ-RDR-018 | high | REQ-DGN-020 | Reader | – | – | – | Approved |
         //|
         requirement def <'IF-007'> If007 {
             doc /* The Reader shall provide the state machines of a model as a list in the structure model, each with its name, line, subject, states and transitions, in source order. */

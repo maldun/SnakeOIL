@@ -49,7 +49,8 @@ package Spec_snakeoil {
         //| | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
         //| | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022 |
         //| | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
-        //| | 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024 |
+        //| | 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024, REQ-DGN-025, REQ-DGN-026 |
+        //| | 26 | Version mistakes | Errors for versions the core cannot read clearly. Suggestion: discuss – these are messages the author sees | REQ-DGN-027 |
         //|
         //| ## Requirements
         //|
@@ -950,6 +951,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -967,6 +969,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -984,6 +987,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -1002,6 +1006,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -1020,6 +1025,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -1038,6 +1044,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -1055,6 +1062,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
@@ -1086,14 +1094,15 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Demand forms";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result.";
+            attribute 'Rationale' = "A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result. The operators are `+ - * /`, a leading minus, comparisons, `and`, `or` and `not`. Others, such as `2 ** 10`, `7 // 2` and `+5`, are no constant expression (REQ-DGN-022).";
             attribute 'Parent' = "FR-4, FR-1";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun); 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-SYN-063:Parent:FR-4' from 'REQ-SYN-063' to 'FR-4';
         dependency 'REQ-SYN-063:Parent:FR-1' from 'REQ-SYN-063' to 'FR-1';
@@ -2315,6 +2324,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
@@ -2333,6 +2343,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -2351,6 +2362,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -2358,7 +2370,7 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-010:Parent:FR-13' from 'REQ-DGN-010' to 'FR-13';
         dependency 'REQ-DGN-010:Parent:NFR-3' from 'REQ-DGN-010' to 'NFR-3';
         requirement def <'REQ-DGN-011'> ReqDgn011 {
-            doc /* If a requirement class names a subject and the parameter of its constraint has another type, then the SnakeOILSystem shall report an error naming both. */
+            doc /* If a requirement class names a subject and the parameter of its constraint, its own or that of its base, has another type, then the SnakeOILSystem shall report an error naming both. */
             attribute '@Title' = "Two different subjects";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -2369,9 +2381,10 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-DGN-011:Parent:FR-13' from 'REQ-DGN-011' to 'FR-13';
         requirement def <'REQ-DGN-012'> ReqDgn012 {
@@ -2386,6 +2399,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -2403,6 +2417,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
@@ -2421,6 +2436,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
@@ -2439,6 +2455,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
@@ -2475,6 +2492,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23";
@@ -2493,6 +2511,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
@@ -2511,6 +2530,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
@@ -2529,12 +2549,70 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
             attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-DGN-024:Parent:FR-13' from 'REQ-DGN-024' to 'FR-13';
         dependency 'REQ-DGN-024:Parent:NFR-3' from 'REQ-DGN-024' to 'NFR-3';
+        requirement def <'REQ-DGN-025'> ReqDgn025 {
+            doc /* If a requirement class gives a value twice, then the SnakeOILSystem shall report an error naming the value and the line of the second one. */
+            attribute '@Title' = "Value given twice";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Value mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python keeps only the second; two attributes of one name are ambiguous, and other tools only warn. Example: `x = 1.0` and then `x = 2.0`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-DGN-025:Parent:FR-13' from 'REQ-DGN-025' to 'FR-13';
+        dependency 'REQ-DGN-025:Parent:NFR-3' from 'REQ-DGN-025' to 'NFR-3';
+        requirement def <'REQ-DGN-026'> ReqDgn026 {
+            doc /* If a version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line. */
+            attribute '@Title' = "New value in a version";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Value mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-DGN-026:Parent:FR-13' from 'REQ-DGN-026' to 'FR-13';
+        dependency 'REQ-DGN-026:Parent:NFR-3' from 'REQ-DGN-026' to 'NFR-3';
+        requirement def <'REQ-DGN-027'> ReqDgn027 {
+            doc /* If a class derived from a requirement class has a further base class, then the SnakeOILSystem shall report an error naming the class and the further base. */
+            attribute '@Title' = "Version with a further base";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Version mistakes";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The core stays clear: one base, one constraint. Python would use only the constraint of the first base, SysML demands those of all bases. Decided by maldun (2026-12-24): the overlay resolves several bases into a plain model (G-OVERLAY.INHERIT). Example: `class Short(Long, Second)`.";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "a test of this requirement passes on its worked example in the test spec";
+            attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-DGN-027:Parent:FR-13' from 'REQ-DGN-027' to 'FR-13';
+        dependency 'REQ-DGN-027:Parent:NFR-3' from 'REQ-DGN-027' to 'NFR-3';
         requirement def <'REQ-REP-001'> ReqRep001 {
             doc /* When the same model is translated twice, the SnakeOILSystem shall write byte-identical output. */
             attribute '@Title' = "Identical output";
@@ -3328,6 +3406,9 @@ package Spec_snakeoil {
         //| | REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-023 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //| | REQ-DGN-024 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-025 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-026 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+        //| | REQ-DGN-027 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
@@ -5687,7 +5768,7 @@ package Spec_snakeoil {
         requirement def <'TR-DEM-002'> TrDem002 {
             doc /* Each check shall assert the kind of the problem, its line counted in the source text of the check, the name it mentions, and that nothing is written after an error; a check of a problem shall have a counter-case that gives no problem. */
             attribute '@Title' = "Problems are checked by kind, line, name and effect";
-            attribute 'Applies to' = "TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-RQR-055, TC-RQW-024";
+            attribute 'Applies to' = "TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-RQR-055, TC-RQW-024";
             attribute 'Requirement' = "REQ-DGN-008";
             attribute 'Group' = "Demand checks";
             attribute 'Kind' = "unit";
@@ -5711,13 +5792,16 @@ package Spec_snakeoil {
         dependency 'TR-DEM-002:Applies to:TC-DGN-022' from 'TR-DEM-002' to 'TC-DGN-022';
         dependency 'TR-DEM-002:Applies to:TC-DGN-023' from 'TR-DEM-002' to 'TC-DGN-023';
         dependency 'TR-DEM-002:Applies to:TC-DGN-024' from 'TR-DEM-002' to 'TC-DGN-024';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-025' from 'TR-DEM-002' to 'TC-DGN-025';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-026' from 'TR-DEM-002' to 'TC-DGN-026';
+        dependency 'TR-DEM-002:Applies to:TC-DGN-027' from 'TR-DEM-002' to 'TC-DGN-027';
         dependency 'TR-DEM-002:Applies to:TC-RQR-055' from 'TR-DEM-002' to 'TC-RQR-055';
         dependency 'TR-DEM-002:Applies to:TC-RQW-024' from 'TR-DEM-002' to 'TC-RQW-024';
         dependency 'TR-DEM-002:Requirement:REQ-DGN-008' from 'TR-DEM-002' to 'REQ-DGN-008';
         requirement def <'TR-DEM-003'> TrDem003 {
             doc /* Each check shall be shown to fail on the source of commit `b63f62e`, or, where it passes there, on a planted change that breaks its requirement. */
             attribute '@Title' = "The new checks can fail";
-            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039";
+            attribute 'Applies to' = "TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039";
             attribute 'Requirement' = "REQ-SYN-043";
             attribute 'Group' = "Demand checks";
             attribute 'Kind' = "setup";
@@ -5754,6 +5838,9 @@ package Spec_snakeoil {
         dependency 'TR-DEM-003:Applies to:TC-DGN-022' from 'TR-DEM-003' to 'TC-DGN-022';
         dependency 'TR-DEM-003:Applies to:TC-DGN-023' from 'TR-DEM-003' to 'TC-DGN-023';
         dependency 'TR-DEM-003:Applies to:TC-DGN-024' from 'TR-DEM-003' to 'TC-DGN-024';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-025' from 'TR-DEM-003' to 'TC-DGN-025';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-026' from 'TR-DEM-003' to 'TC-DGN-026';
+        dependency 'TR-DEM-003:Applies to:TC-DGN-027' from 'TR-DEM-003' to 'TC-DGN-027';
         dependency 'TR-DEM-003:Applies to:TC-IFC-009' from 'TR-DEM-003' to 'TC-IFC-009';
         dependency 'TR-DEM-003:Applies to:TC-RQR-055' from 'TR-DEM-003' to 'TC-RQR-055';
         dependency 'TR-DEM-003:Applies to:TC-RQR-057' from 'TR-DEM-003' to 'TC-RQR-057';
@@ -5763,7 +5850,7 @@ package Spec_snakeoil {
         dependency 'TR-DEM-003:Applies to:TC-LIB-039' from 'TR-DEM-003' to 'TC-LIB-039';
         dependency 'TR-DEM-003:Requirement:REQ-SYN-043' from 'TR-DEM-003' to 'REQ-SYN-043';
         requirement def <'TR-DEM-004'> TrDem004 {
-            doc /* The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 3, and be shown to reject a version that overrides a value bound with `=`. */
+            doc /* The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 4, and be shown to reject a version that overrides a value bound with `=`. */
             attribute '@Title' = "Pilot checks of the demand forms";
             attribute 'Applies to' = "TC-RQT-008, TC-WRT-015";
             attribute 'Requirement' = "REQ-WRT-015";
@@ -7089,7 +7176,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQR-029";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a decorator in an unknown requirement form is an error";
+            attribute 'c5' = "a decorator in an unknown requirement form, on a class or a function, is an error";
             attribute 'c6' = "as in the scenario";
             attribute 'c7' = "exact (stage 1)";
         }
@@ -9740,7 +9827,7 @@ package Spec_snakeoil {
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
             attribute 'c5' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len(\"a\")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
-            attribute 'c6' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
+            attribute 'c6' = "one error each at the line of the statement, naming the class and the statement (for `x = len(\"a\")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-033'> TcRqr033 {
@@ -9749,8 +9836,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQR-031";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone";
-            attribute 'c6' = "one error at the line of `@final` naming class and `final`; no error for the counter case";
+            attribute 'c5' = "a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only";
+            attribute 'c6' = "one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-034'> TcRqr034 {
@@ -9779,8 +9866,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-RQR-034";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`@requirement(id='X', note='y')`";
-            attribute 'c6' = "one error naming the argument `note`";
+            attribute 'c5' = "`@requirement(id='X', note='y')` on a class, and `@requirement(id='X', foo=1)` on a function";
+            attribute 'c6' = "one error each, naming the argument `note` or `foo`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RQR-037'> TcRqr037 {
@@ -10706,7 +10793,7 @@ package Spec_snakeoil {
         //|
         //| ## Test cases of G-BEHAVIOR.DEMAND
         //|
-        //| All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Draft.
+        //| All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Approved.
         //|
         //| | Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |
         //| |---|---|---|---|---|---|
@@ -10860,7 +10947,7 @@ package Spec_snakeoil {
             attribute 'Level' = "component";
             attribute 'Setup / inputs' = "`Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0`";
             attribute 'Expected result' = "`Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;`";
-            attribute 'Limit / tolerance' = "exact (stage 3)";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
             // derived
             objective { verify requirement : 'REQ-RQT-008'; }
         }
@@ -10902,8 +10989,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-DGN-011";
             attribute 'Verifies' = "REQ-DGN-011";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "`subject = Clock` and a constraint parameter annotated `Lamp`";
-            attribute 'Expected result' = "one error naming `Clock` and `Lamp`";
+            attribute 'Setup / inputs' = "`subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version";
+            attribute 'Expected result' = "one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-DGN-011'; }
@@ -11007,6 +11094,39 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-DGN-024'; }
         }
+        verification def <'TC-DGN-025'> TcDgn025 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-025";
+            attribute 'Verifies' = "REQ-DGN-025";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`x = 1.0` and `x = 2.0` in one requirement, and the same in a version";
+            attribute 'Expected result' = "one error each, naming `x` and the line of the second one";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-025'; }
+        }
+        verification def <'TC-DGN-026'> TcDgn026 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-026";
+            attribute 'Verifies' = "REQ-DGN-026";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`";
+            attribute 'Expected result' = "one warning naming `longets` and its line, none for `longest`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-026'; }
+        }
+        verification def <'TC-DGN-027'> TcDgn027 {
+            // style: row
+            attribute 'Test ID' = "TC-DGN-027";
+            attribute 'Verifies' = "REQ-DGN-027";
+            attribute 'Level' = "component";
+            attribute 'Setup / inputs' = "`class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)`";
+            attribute 'Expected result' = "one error each, naming `Short` and the further base";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-027'; }
+        }
         verification def <'TC-IFC-009'> TcIfc009 {
             // style: row
             attribute 'Test ID' = "TC-IFC-009";
@@ -11047,7 +11167,7 @@ package Spec_snakeoil {
             attribute 'Level' = "component";
             attribute 'Setup / inputs' = "a model with two conditions, a conditional inside `not`, values and a version of a version";
             attribute 'Expected result' = "the pilot accepts the result";
-            attribute 'Limit / tolerance' = "exact (stage 3)";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
             // derived
             objective { verify requirement : 'REQ-WRT-015'; }
         }
@@ -11134,6 +11254,7 @@ package Spec_snakeoil {
             attribute 'New expectation' = "as TC-RQR-022";
             attribute 'Amendment' = "A-72";
         }
+        //| | TC-DGN-023 (counter case) | `test_translate_demand_problems.py` | yes | the version gives `d = 4.0`, a value of its base; the new value `e = 3.0` would get the warning of REQ-DGN-026 | A-75 |
         //| | test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
         //|
         //| ## Edge inputs
@@ -12396,9 +12517,9 @@ package Spec_snakeoil {
         verification def <'TC-RQR-029#scenario'> TcRqr029Scenario {
             attribute '@Title' = "A decorator in an unknown requirement form is an error";
             attribute 'Verifies' = "REQ-RQR-029";
-            attribute 'Given' = "`@sn.requirement(id=\"R1\")`, `@sn.requirement` and `@a.b.requirement(id=\"R1\")` on class X (class line 22)";
+            attribute 'Given' = "`@sn.requirement(id=\"R1\")`, `@sn.requirement` and `@a.b.requirement(id=\"R1\")` on class X (class line 22), and `@x.requirement(id=\"R1\")` on function `low` (function line 22)";
             attribute 'When' = "each is read";
-            attribute 'Then' = "each gives one error naming X at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model";
+            attribute 'Then' = "each gives one error naming X or `low` at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model";
             // derived
             objective { verify requirement : 'REQ-RQR-029'; }
         }
@@ -15405,16 +15526,17 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-RQR-030";
             attribute 'Given' = "requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len(\"a\")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class";
             attribute 'When' = "the structure and the requirements are read";
-            attribute 'Then' = "one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class";
+            attribute 'Then' = "one error each at the line of the statement, naming the class and the statement (for `x = len(\"a\")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class";
+            attribute 'And' = "the annotated `constraint` gives only one error (the warning that the requirement has no constraint may stand beside it)";
             // derived
             objective { verify requirement : 'REQ-RQR-030'; }
         }
         verification def <'TC-RQR-033#scenario'> TcRqr033Scenario {
-            attribute '@Title' = "An extra decorator on a requirement class is an error";
+            attribute '@Title' = "An extra decorator on a requirement is an error";
             attribute 'Verifies' = "REQ-RQR-031";
-            attribute 'Given' = "a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone";
+            attribute 'Given' = "a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only";
             attribute 'When' = "each is read";
-            attribute 'Then' = "one error at the line of `@final` naming class and `final`; no error for the counter case";
+            attribute 'Then' = "one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases";
             // derived
             objective { verify requirement : 'REQ-RQR-031'; }
         }
@@ -15439,9 +15561,9 @@ package Spec_snakeoil {
         verification def <'TC-RQR-036#scenario'> TcRqr036Scenario {
             attribute '@Title' = "An extra argument of a requirement decorator is an error";
             attribute 'Verifies' = "REQ-RQR-034";
-            attribute 'Given' = "a requirement class decorated `@requirement(id='X', note='y')`";
+            attribute 'Given' = "a requirement class decorated `@requirement(id='X', note='y')`, and a requirement function decorated `@requirement(id='X', foo=1)`";
             attribute 'When' = "it is read";
-            attribute 'Then' = "one error naming the argument `note`";
+            attribute 'Then' = "one error each, naming the argument `note` or `foo`";
             // derived
             objective { verify requirement : 'REQ-RQR-034'; }
         }
@@ -15959,6 +16081,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a constraint with `assert c.limit > 0.0` and then `return True`";
             attribute 'When' = "it is translated";
             attribute 'Then' = "one `require constraint` holding `c.limit > 0.0`";
+            attribute 'And' = "with `assert` under `if c.ringing` and another under `else`, the first holds where `c.ringing` and the second where `not c.ringing`";
             // derived
             objective { verify requirement : 'REQ-SYN-047'; }
         }
@@ -16027,6 +16150,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True`";
             attribute 'When' = "it is translated";
             attribute 'Then' = "two `require constraint` blocks, in source order, one condition each";
+            attribute 'And' = "a condition marked `always` has `// always` directly above its own block";
             // derived
             objective { verify requirement : 'REQ-RQT-006'; }
         }
@@ -16036,6 +16160,7 @@ package Spec_snakeoil {
             attribute 'Given' = "`assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing`";
             attribute 'When' = "it is translated";
             attribute 'Then' = "the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing`";
+            attribute 'And' = "a conditional that is an operand of another operator, as under `not`, is in parentheses";
             // derived
             objective { verify requirement : 'REQ-RQT-007'; }
         }
@@ -16082,10 +16207,10 @@ package Spec_snakeoil {
         verification def <'TC-DGN-011#scenario'> TcDgn011Scenario {
             attribute '@Title' = "Two different subjects";
             attribute 'Verifies' = "REQ-DGN-011";
-            attribute 'Given' = "`subject = Clock` and a constraint parameter annotated `Lamp`";
+            attribute 'Given' = "`subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version";
             attribute 'When' = "it is translated";
-            attribute 'Then' = "one error naming `Clock` and `Lamp`";
-            attribute 'And' = "nothing is written";
+            attribute 'Then' = "one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case";
+            attribute 'And' = "nothing is written after an error";
             // derived
             objective { verify requirement : 'REQ-DGN-011'; }
         }
@@ -16179,6 +16304,36 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-DGN-024'; }
         }
+        verification def <'TC-DGN-025#scenario'> TcDgn025Scenario {
+            attribute '@Title' = "Value given twice";
+            attribute 'Verifies' = "REQ-DGN-025";
+            attribute 'Given' = "`x = 1.0` and `x = 2.0` in one requirement, and the same in a version";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming `x` and the line of the second one";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-025'; }
+        }
+        verification def <'TC-DGN-026#scenario'> TcDgn026Scenario {
+            attribute '@Title' = "New value in a version";
+            attribute 'Verifies' = "REQ-DGN-026";
+            attribute 'Given' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one warning naming `longets` and its line, none for `longest`";
+            attribute 'And' = "the exit code is 0 and the result is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-026'; }
+        }
+        verification def <'TC-DGN-027#scenario'> TcDgn027Scenario {
+            attribute '@Title' = "Version with a further base";
+            attribute 'Verifies' = "REQ-DGN-027";
+            attribute 'Given' = "`class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "one error each, naming `Short` and the further base";
+            attribute 'And' = "nothing is written";
+            // derived
+            objective { verify requirement : 'REQ-DGN-027'; }
+        }
         verification def <'TC-IFC-009#scenario'> TcIfc009Scenario {
             attribute '@Title' = "Requirement model interface";
             attribute 'Verifies' = "IF-006";
@@ -16231,6 +16386,7 @@ package Spec_snakeoil {
             attribute 'Given' = "a model file using the forms of SYN-043 to SYN-046";
             attribute 'When' = "strict mypy and ruff check it";
             attribute 'Then' = "neither reports a finding";
+            attribute 'And' = "`requirement` and `unsafe` return the function they mark";
             // derived
             objective { verify requirement : 'REQ-LIB-038'; }
         }

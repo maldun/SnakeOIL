@@ -37,6 +37,28 @@ def test_tc_rqr_029_unknown_decorator_form_is_an_error(decorator: str) -> None:
     assert model.requirements == []
 
 
+@pytest.mark.req("REQ-RQR-029")
+def test_tc_rqr_029_unknown_decorator_form_on_a_function() -> None:
+    """TC-RQR-029: the same on a top-level function (A-75).
+
+    Example: `@x.requirement(id="R1")` on `low` (decorator at line 21, function at line 22).
+    """
+    # Given a function with a requirement decorator in an unknown form
+    body = '@x.requirement(id="R1")\ndef low(t: T) -> bool:\n    return t.target > 0\n'
+
+    # When it is read
+    model, diagnostics = read(body)
+
+    # Then an error names low at the function line and shows the two known forms
+    (problem,) = diagnostics.problems
+    assert (problem.kind, problem.name, problem.line) == ("error", "low", 22)
+    assert "unknown form" in problem.message
+    assert (
+        "@requirement" in problem.message and "@snakeoil.requirement" in problem.message
+    )
+    assert model.requirements == []
+
+
 @pytest.mark.req("REQ-RQR-017")
 def test_tc_rqr_030_every_decorated_class_reserves_its_id() -> None:
     """TC-RQR-030: a class dropped for any reason still reserves its id.

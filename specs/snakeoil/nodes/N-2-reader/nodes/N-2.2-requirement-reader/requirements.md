@@ -10,11 +10,11 @@
 | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
 | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
 | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054 |
+| 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054, REQ-RQR-062 |
 | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
 | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055 |
 | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
-| 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059 |
+| 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059, REQ-RQR-060, REQ-RQR-061 |
 
 ## Requirements
 
@@ -385,7 +385,7 @@
 ### REQ-RQR-029 – Unknown decorator form
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If a class has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming the class, with the two accepted forms, and shall not read the class.
+- Text: If a class or top-level function has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming it, with the two accepted forms, and shall not read it.
 - Rationale: Found by the A-07 verification (F-2): a requirement written as `@sn.requirement(id=..)` vanished without a message. Owner decision 2026-11-19: report it. Replaced since: any other decorator on a requirement class is an error (REQ-RQR-031, A-24, owner decision 2026-12-05; before, `@dataclass` was left alone), and a class without a base and without requirement decorator is an error (REQ-SRD-108, A-22). Example: `@sn.requirement(id="R1")` on class `X` gives an error at the class line.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -393,7 +393,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-029
 - Status: Approved
-- History: A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-20
+- History: A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-RQR-030 – Other member in a requirement class
 - Level: low   Subject: RequirementReader
@@ -408,10 +408,10 @@
 - Status: Approved
 - History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun); 2026-12-23 changed by amendment A-69 (signed by maldun)
 
-### REQ-RQR-031 – Extra decorator on a requirement class
+### REQ-RQR-031 – Extra decorator on a requirement
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
-- Text: If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. `abstract`, `private` and `public` are reported by the structure reader and not twice.
+- Text: If a requirement class or requirement function has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class or function and the decorator at the decorator's line. `abstract`, `private` and `public` on a class are reported by the structure reader and not twice.
 - Rationale: Verification of G-MVP (second), G-1: `@final` was ignored. Where a requirement already reports the decorator (REQ-RQR-029, a second requirement decorator, a visibility mark), that stays the one error.
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -419,7 +419,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-033
 - Status: Approved
-- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11
+- History: A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-RQR-032 – Class keyword on a requirement class
 - Level: low   Subject: RequirementReader
@@ -451,14 +451,14 @@
 - Level: low   Subject: RequirementReader
 - Group: Lost member problems
 - Text: If a requirement decorator has an argument besides `id`, then the RequirementReader shall report an error naming the argument.
-- Rationale: Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped.
+- Rationale: Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped. This holds for requirement functions too.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-036
 - Status: Approved
-- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11
+- History: A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-RQR-035 – Form of a constraint method
 - Level: low   Subject: RequirementReader
@@ -620,14 +620,14 @@
 ### REQ-RQR-048 – Two subjects
 - Level: low   Subject: RequirementReader
 - Group: Demand problems
-- Text: If the subject assignment and the constraint parameter of a requirement class name different types, then the RequirementReader shall report an error naming both.
+- Text: If the subject assignment of a requirement class names another type than its constraint parameter or than the subject of its base, then the RequirementReader shall report an error naming both.
 - Rationale: DGN-011.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-RQR-049 – Unknown value
 - Level: low   Subject: RequirementReader
@@ -719,13 +719,13 @@
 - Level: low   Subject: RequirementReader
 - Group: Demand reading
 - Text: If a value is neither a literal nor a constant expression that has a result, then the RequirementReader shall report an error naming the value and its line.
-- Rationale: DGN-022.
+- Rationale: DGN-022. Only the first value problem of a requirement is reported; the next one shows after it is fixed. Nothing is written in the meantime.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-RQR-057 – Float values
 - Level: low   Subject: RequirementReader
@@ -763,6 +763,42 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
 - History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQR-060 – Value given twice
+- Level: low   Subject: RequirementReader
+- Group: Value problems
+- Text: If a requirement class gives a value twice, then the RequirementReader shall report an error naming the value and the line of the second one.
+- Rationale: DGN-025.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-RQR-061 – New value in a version
+- Level: low   Subject: RequirementReader
+- Group: Value problems
+- Text: If a version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line.
+- Rationale: DGN-026.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-RQR-062 – Version with a further base
+- Level: low   Subject: RequirementReader
+- Group: Lost member problems
+- Text: If a class derived from a requirement class has a further base class, then the RequirementReader shall report an error naming the class and the further base.
+- Rationale: DGN-027.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
 
 ## Assumptions
 
@@ -828,3 +864,6 @@ none
 | REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
 | REQ-RQR-058 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
 | REQ-RQR-059 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-060 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-061 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-062 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
