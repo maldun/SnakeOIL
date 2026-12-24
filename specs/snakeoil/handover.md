@@ -1,5 +1,15 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-24: T-54 is done, Verify is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). The sections below are older; where they differ, this one holds.
+
+- **Now: Verify** of G-BEHAVIOR.DEMAND (skill `verify-phase`), in a fresh session that did not write the code.
+- T-52 to T-54 are done. T-54 is committed only if `git log` shows it; stage results are in `implementation-log.md`, T-54.
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards.
+- Open for Verify: see the T-53 entry (only the first value problem of a requirement is reported).
+- Commit only when maldun asks. Leave out `#requirements.md#`.
+
 ## Start here (2026-12-24: T-53 is done, T-54 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.

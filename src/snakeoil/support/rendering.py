@@ -21,15 +21,10 @@ from snakeoil.model import (
     ValueRef,
 )
 from snakeoil.support.constants import (
-    AND,
     ATOM,
     COMMENT_JOINT,
-    EQUALITY,
     IMPLIES,
-    OR,
-    ORDER,
-    PRODUCT,
-    SUM,
+    OPERATOR_LEVELS,
     UNARY,
 )
 from snakeoil.support.names import literal, quote
@@ -38,26 +33,23 @@ from snakeoil.support.names import literal, quote
 def level(expression: Expr) -> int:
     """How tightly the outermost operator of the expression binds."""
     match expression:
+        case BoolOp(op=op) | Compare(op=op) | BinOp(op=op):
+            return OPERATOR_LEVELS[op]
         case Cond():
             return IMPLIES - 1
         case Implies():
             return IMPLIES
-        case BoolOp(op="or"):
-            return OR
-        case BoolOp():
-            return AND
-        case Compare(op=op):
-            return EQUALITY if op in ("==", "!=") else ORDER
-        case BinOp(op=op):
-            return SUM if op in ("+", "-") else PRODUCT
         case Not() | Neg():
             return UNARY
-        case Const(value=value) if (
-            isinstance(value, int | float) and not isinstance(value, bool) and value < 0
-        ):
+        case Const(value=value) if _is_negative(value):
             return UNARY
         case _:
             return ATOM
+
+
+def _is_negative(value: float | str | bool) -> bool:
+    """Whether the literal is a number written with a minus sign."""
+    return isinstance(value, int | float) and not isinstance(value, bool) and value < 0
 
 
 def wrap(
@@ -78,48 +70,55 @@ def render(expression: Expr, parameter: str) -> str:
             return literal(value)
         case ValueRef(name=name):
             return quote(name)
+        case Path(names=names):
+            return ".".join(quote(n) for n in (parameter, *names))
+        case Cond() | Not() | Neg():
+            return _render_prefixed(expression, parameter)
+        case Compare() | BinOp() | BoolOp() | Implies():
+            return _render_infix(expression, parameter)
+    raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
+
+
+def _render_prefixed(expression: Cond | Not | Neg, parameter: str) -> str:
+    """An operator that starts the text; an operand of its own level keeps parentheses."""
+
+    def operand(child: Expr, parent_level: int) -> str:
+        return wrap(child, parent_level, right=True, strict=True, parameter=parameter)
+
+    match expression:
         case Cond(condition=condition, then=then, otherwise=otherwise):
             here = level(expression)
-            texts = [
-                wrap(item, here, right=False, strict=True, parameter=parameter)
-                for item in (condition, then, otherwise)
-            ]
-            return f"if {texts[0]} ? {texts[1]} else {texts[2]}"
-        case Path(names=names):
-            return ".".join([quote(parameter), *[quote(n) for n in names]])
-        case (
-            Compare(op=op, left=left, right=right)
-            | BinOp(op=op, left=left, right=right)
-        ):
-            here = level(expression)
-            parts = [
-                wrap(left, here, right=False, strict=False, parameter=parameter),
-                wrap(right, here, right=True, strict=False, parameter=parameter),
-            ]
-            return f"{parts[0]} {op} {parts[1]}"
-        case BoolOp(op=op, operands=operands):
-            here = level(expression)
-            texts = [
-                wrap(item, here, right=index > 0, strict=False, parameter=parameter)
-                for index, item in enumerate(operands)
-            ]
-            return f" {op} ".join(texts)
+            first, second, third = (
+                operand(item, here) for item in (condition, then, otherwise)
+            )
+            return f"if {first} ? {second} else {third}"
+        case Not():
+            return f"not {operand(expression.operand, UNARY)}"
+        case Neg():
+            return f"-{operand(expression.operand, UNARY)}"
+
+
+def _render_infix(
+    expression: Compare | BinOp | BoolOp | Implies, parameter: str
+) -> str:
+    """Operands joined by their operator, which associates to the left."""
+    match expression:
         case Implies(antecedent=antecedent, consequent=consequent):
-            here = level(expression)
-            first = wrap(
-                antecedent, here, right=False, strict=True, parameter=parameter
-            )
-            second = wrap(
-                consequent, here, right=True, strict=True, parameter=parameter
-            )
-            return f"{first} implies {second}"
-        case Not(operand=operand):
-            return f"not {wrap(operand, UNARY, right=True, strict=True, parameter=parameter)}"
-        case Neg(operand=operand):
-            return (
-                f"-{wrap(operand, UNARY, right=True, strict=True, parameter=parameter)}"
-            )
-    raise TypeError(f"unknown expression: {expression!r}")  # pragma: no cover
+            word, operands = "implies", [antecedent, consequent]
+        case BoolOp(op=word, operands=operands):
+            pass
+        case (
+            Compare(op=word, left=left, right=right)
+            | BinOp(op=word, left=left, right=right)
+        ):
+            operands = [left, right]
+    here = level(expression)
+    strict = isinstance(expression, Implies)  # no side may be an implication unwrapped
+    texts = [
+        wrap(item, here, right=index > 0, strict=strict, parameter=parameter)
+        for index, item in enumerate(operands)
+    ]
+    return f" {word} ".join(texts)
 
 
 def break_marks(text: str) -> str:

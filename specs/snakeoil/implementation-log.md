@@ -1026,3 +1026,12 @@ Approved by: maldun, 2026-11-2
 - LLS change log: no open requirement added, changed or dropped.
 - Open for Verify: with more than one value problem in one requirement only the first is reported (as before).
 - Stages (dirty tree, not a CI run, run one by one because the runner stops at `constants`): format, types, pyright, ty, node-borders, unit (586), unit-pilot (2), accept (839), integrate (21), integrate-pilot (13), accept-pilot (59), smoke (18) pass; `lint` and `constants` fail only with the T-54 findings; `complexity` passes. `test_doc_check.py` on `tests/unit` reports 99 errors, none in the new file. `rounds/07/try/check.sh`: 0 of 19 examples differ.
+
+## T-54: Writing demands of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, not committed (maldun commits). Cleanup only; no change of the output.
+- `level` and `render` in `support/rendering.py` are under the complexity limit: the operator levels are a table `OPERATOR_LEVELS`, and `render` hands the prefix and the infix operators to `_render_prefixed` and `_render_infix`.
+- `writer/requirements.py` uses the `SCALAR_TYPES` that `support/writer_constants.py` already had (keyed by type name), so its own copy is gone and no second table was added.
+- Outside the task's "Touches": `support/constants.py`, where `OPERATOR_LEVELS` sits next to the levels.
+- New `tests/unit/test_demand_writing.py` (22 cases) pins the written text, the order of the levels and the value types. It passed on the code before the change; with one parenthesis rule and one type name broken on purpose, 3 cases failed.
+- Tests (own feedback, not verification): all 15 stages pass (dirty tree, not a CI run): unit 608, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The translation of every `.pyoil` file of `examples/` is identical before and after; `rounds/07/try/check.sh`: 0 of 19 examples differ.
+- LLS change log: no open requirement added, changed or dropped.

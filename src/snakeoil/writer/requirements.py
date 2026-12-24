@@ -15,15 +15,12 @@ from snakeoil.model import (
 )
 from snakeoil.support.names import literal, quote
 from snakeoil.support.rendering import prose_lines, render
-from snakeoil.support.writer_constants import CONSTRAINT_DEPTH, INDENT
+from snakeoil.support.writer_constants import (
+    CONSTRAINT_DEPTH,
+    INDENT,
+    SCALAR_TYPES,
+)
 from snakeoil.writer.library_constants import PLACES
-
-SCALAR_TYPES: dict[type, str] = {
-    bool: "Boolean",
-    int: "Integer",
-    float: "Real",
-    str: "String",
-}
 
 
 def requirement_block(
@@ -61,7 +58,7 @@ def value_line(value: RequirementValue, redefined: bool) -> str:
     name = quote(value.name)
     if redefined:
         return f"{INDENT * 2}attribute :>> {name} default = {text};"
-    kind = SCALAR_TYPES[type(value.value.value)]
+    kind = SCALAR_TYPES[type(value.value.value).__name__]
     return f"{INDENT * 2}attribute {name} : {kind} default = {text};"
 
 
