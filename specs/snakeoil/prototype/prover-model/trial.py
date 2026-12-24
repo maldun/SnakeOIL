@@ -40,6 +40,11 @@ def task_text(t, last=None):
     """The same words for every model; the form is the one Goedel-Prover-V2 was trained with."""
     p = ("Complete the following Lean 4 code:\n\n```lean4\n" + statement(t) + "\n```\n\nBefore producing the Lean 4 code to formally prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\n"
          "The plan should highlight key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.")
+    again = f"\n\nAn earlier attempt was refused.\n\n```lean4\n{(last[0] or '')[:9000]}\n```\n\nReason:\n{last[1][:2500]}\n\nCorrect it. Give the complete Lean 4 code again." if last else ""
+    if STYLE == "code":  # the model card of Goedel-Code-Prover; its system message is in the upload
+        return "Formal Problem:\n" + statement(t) + again
+    if STYLE == "kimina":  # the model card of Kimina-Prover; run_all.sh sets its system message
+        return "Think about and solve the following problem step by step in Lean 4.\n# Problem: Prove the theorem.\n# Formal statement:\n```lean4\n" + statement(t) + "\n```\n" + again
     if STYLE == "oprover":  # the template of its paper, appendix B; nothing is retrieved here
         return ("**Current Task:**\nComplete the following Lean 4 code:\n```lean4\n" + statement(t) + "\n```\n\nBefore producing the Lean 4 proof, first provide a concise proof plan\nsummarizing the intended strategy, key lemmas, and proof structure.\n"
                 "If a previous attempt and Lean feedback are provided, revise the proof\naccordingly.\n\nReference theorems and proofs:\n\n\nPrevious Failed Attempt:\n" + ((last[0] or "")[:9000] if last else "") + "\n\nLean Feedback:\n" + (last[1][:2500] if last else "") + "\n")
@@ -50,9 +55,18 @@ def ask(writer, t, seed, last=None):
     r = subprocess.run([*writer.split(), str(seed)], input=task_text(t, last), capture_output=True, text=True, timeout=1600, cwd=H)
     return (r.stdout if r.returncode == 0 else ""), r.stderr.strip()[-200:]
 KEY = r"(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(theorem|lemma|def|abbrev|structure|instance|namespace|end|open|import|set_option|variable|section|example|axiom|#\w+)\b\s*([\w.'’₀-₉]*)"
+def blocks(answer):
+    """The code blocks of an answer, read line by line: a closing fence must not be taken for an opening one."""
+    out, cur = [], None
+    for l in answer.splitlines():
+        if l.lstrip().startswith("```"):
+            if cur is None: cur = [l.strip()[3:]]
+            else: out.append(cur); cur = None
+        elif cur is not None: cur.append(l)
+    return ["\n".join(c[1:]) for c in out if c[0].strip().lower() in ("", "lean", "lean4")]
 def own_parts(answer, known):
     """Only what the model added: definitions and theorems we gave it are never taken from the answer."""
-    b = [x for x in re.findall(r"```(?:lean4?|lean)?\n(.*?)```", answer, re.S) if "theorem" in x]
+    b = [x for x in blocks(answer) if re.search(r"^\s*(?:@\[.*\]\s*)?(?:theorem|lemma)\b", x, re.M)]
     if not b: return None
     parts, cur = [], None
     for l in b[-1].splitlines():
@@ -132,8 +146,9 @@ def one(writer, t, seed, out, rounds):
             t0 = time.time(); a, info = ask(writer, t, seed, last); sec = round(time.time() - t0)
         if not a: return print(f"{t:18}{seed}.{r} WRITER FAILED, not counted: {info}", flush=True)
         saved.write_text(a); note.write_text(json.dumps([sec, info])); own = own_parts(a, known)
-        try: v = verdict(t, own, out / f"{t}.{seed}.{r}.lean")
-        except subprocess.TimeoutExpired: v = "does not compile: took longer than 170 s"
+        for _ in range(2):  # the first check after loading a model may only be slow because Mathlib has left the memory
+            try: v = verdict(t, own, out / f"{t}.{seed}.{r}.lean"); break
+            except subprocess.TimeoutExpired: v = "does not compile: took longer than 170 s"
         log.append({"round": r, "verdict": v, "seconds": sec, "info": info}); last = (own, v[:1500] + hints(v))
         print(f"{t:18}{seed}.{r} {v.splitlines()[0][:100]:102}{sec:5}s {info}", flush=True)
         if v == "PROVED": break

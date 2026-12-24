@@ -1,0 +1,24 @@
+{
+ "task": "one_step_above",
+ "seed": 4,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\na\u271d : a > (x + a / x) / 2 * ((x + a / x) / 2)\n\u22a2 False failed\n  at the line: nlinarith [ha, hx]",
+   "seconds": 24,
+   "info": "1279 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\na\u271d : a > (x + a / x) / 2 * ((x + a / x) / 2)\n\u22a2 False failed\n  at the line: nlinarith [ha, hx]",
+   "seconds": 6,
+   "info": "328 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\na\u271d : a > (x + a / x) / 2 * ((x + a / x) / 2)\n\u22a2 False failed\n  at the line: nlinarith [ha, hx]",
+   "seconds": 6,
+   "info": "328 tokens, ended by stop, its format"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "task": "one_step_above",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: application type mismatch\n  add_pos h1\nargument\n  h1\nhas type\n  x / 2 > 0 : Prop\nbut is expected to have type\n  0 < x : Prop\n  at the line: exact add_pos h1 hax\napplication type mismatch\n  div_nonneg ha\nargument\n  ha\nhas type\n  a > 0 : Prop\nbut is expected to have type\n  0 \u2264 a : Prop\n  at the line: have : 0 \u2264 x + a / x := add_nonneg (le_of_lt hx) (div_nonneg ha (le_of_lt hx))\nunknown identifier 'pow_two_pos_iff.mpr'\n  at the line: exact div_nonneg this (pow_two_pos_iff.mpr hx')\nlinarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx' : x \u2260 0\nh_nonneg : 0 \u2264 (x + a / x) / 2\nhx2 : 0 \u2264 x ^ 2\nh_recip : 0 \u2264 a ^ 2 / x ^ 2\nthis : (x - a / x) ^ 2 \u2265 0\na\u271d : 2 * a > x ^ 2 + a ^ 2 / x ^ 2\n\u22a2 False failed\n  at the line: nlinarith\nlinarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx' : x \u2260 0\nh_nonneg : 0 \u2264 (x + a / x) / 2\nhx2 : 0 \u2264 x ^ 2\nh_recip : 0 \u2264 a ^ 2 / x ^ 2\nh_ge_2a h_num : x ^ 2 + a ^ 2 / x ^ 2 \u2265 2 * a\na\u271d : 4 * a > (x + a / x) * (x + a / x)\n\u22a2 False failed\n  at the line: nlinarith\ntype mismatch, term\n  div_le_div_of_nonneg_right\n    (let_fun this :=\n      le_of_not_gt fun a_1 =>\n        Linarith.lt_irrefl\n          (Eq.mp\n            (congrArg (fun _a => _a < 0)\n              (Mathlib.Tactic.Ring.of_eq\n                (Mathlib.Tactic.Ring.add_congr\n                  (Mathlib.Tactic.Ring.sub_congr\n                    (Mathlib.Tactic.Ring.mul_congr\n                      (Mathlib.Tactic.Ring.mul_congr\n                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat \u211a (Eq.refl 1)))\n                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.No\n  at the line: simpa [pow_two] using (div_le_div_of_nonneg_right (show (x + a / x) * (x + a / x) / 4 \u2265 a from by",
+   "seconds": 52,
+   "info": "1005 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx' : x \u2260 0\nthis : (x - a / x) ^ 2 \u2265 0\na\u271d : 2 * a > x ^ 2 + a ^ 2 / x ^ 2\n\u22a2 False failed\n  at the line: nlinarith\nlinarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx' : x \u2260 0\nh_ge_2a : x ^ 2 + a ^ 2 / x ^ 2 \u2265 2 * a\na\u271d : 4 * a > (x + a / x) ^ 2\n\u22a2 False failed\n  at the line: nlinarith\napplication type mismatch\n  (div_le_iff\u2080 h4).mpr h_sq\nargument\n  h_sq\nhas type\n  (x + a / x) ^ 2 \u2265 4 * a : Prop\nbut is expected to have type\n  ?m.12796 \u2264 ?m.12795 * 4 : Prop\n  at the line: exact (div_le_iff\u2080 h4).2 h_sq\ntype mismatch, term\n  h_div\nafter simplification has type\n  a \u2264 (x + a / x) * (x + a / x) / 4 : Prop\nbut is expected to have type\n  a \u2264 (x + a / x) / 2 * ((x + a / x) / 2) : Prop\n  at the line: simpa [pow_two, mul_assoc] using h_div",
+   "seconds": 13,
+   "info": "631 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx' : x \u2260 0\na\u271d : 4 * a > (x + a / x) ^ 2\n\u22a2 False failed\n  at the line: nlinarith\napplication type mismatch\n  (div_le_iff\u2080 h4).mpr h_sq\nargument\n  h_sq\nhas type\n  (x + a / x) ^ 2 \u2265 4 * a : Prop\nbut is expected to have type\n  ?m.6434 \u2264 ?m.6433 * 4 : Prop\n  at the line: exact (div_le_iff\u2080 h4).2 h_sq",
+   "seconds": 12,
+   "info": "584 tokens, ended by stop, its format"
+  }
+ ]
+}

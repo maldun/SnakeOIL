@@ -1,0 +1,24 @@
+{
+ "task": "one_step_above",
+ "seed": 3,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: type mismatch\n  sq_nonneg x\nhas type\n  0 \u2264 x ^ 2 : Prop\nbut is expected to have type\n  x * x \u2265 0 : Prop\n  at the line: have hxx : x * x \u2265 0 := sq_nonneg x\ntype mismatch\n  sq_nonneg (a / x)\nhas type\n  0 \u2264 (a / x) ^ 2 : Prop\nbut is expected to have type\n  a / x * a / x \u2265 0 : Prop\n  at the line: have hax : a / x * a / x \u2265 0 := sq_nonneg (a / x)\ntactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a * ?b * ?c\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : x \u2260 0\nh_mul : x * (a / x) = a\nh_sq : (x + a / x) * (x + a / x) \u2265 2 * (x * (a / x))\n\u22a2 2 * a = 2 * a\n  at the line: rw [h_mul, mul_assoc]\ntype mismatch, term\n  this\nafter simplification has type\n  2 * a / 4 \u2264 (x + a / x) * (x + a / x) / 4 : Prop\nbut is expected to have type\n  a \u2264 (x + a / x) * (x + a / x) / 4 : Prop\n  at the line: simpa [h2a] using this\nno goals to be solved\n  at the line: simp [pow_two, mul_assoc, mul_left_comm, mul_comm, div_eq_mul_inv]",
+   "seconds": 20,
+   "info": "1059 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : x \u2260 0\nh_mul : x * (a / x) = a\nhxx : x * x \u2265 0\na\u271d : 0 > a / x * a / x\n\u22a2 False failed\n  at the line: have hax : a / x * a / x \u2265 0 := by nlinarith\ntactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  ?a * ?b * ?c\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : x \u2260 0\nh_mul : x * (a / x) = a\nh_sq : (x + a / x) * (x + a / x) \u2265 2 * (x * (a / x))\n\u22a2 2 * a = 2 * a\n  at the line: rw [h_mul, mul_assoc]\nunknown identifier 'h_div'\n  at the line: clear this h_sq h_div\nno goals to be solved\n  at the line: simp [pow_two, mul_assoc, mul_left_comm, mul_comm, div_eq_mul_inv]",
+   "seconds": 23,
+   "info": "1183 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\na\u271d : 4 * a > (x + a / x) * (x + a / x)\n\u22a2 False failed\n  at the line: nlinarith\ntype mismatch\n  div_le_div_of_nonneg_right h_sq\n    (of_eq_true\n      (eq_true\n        (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat \u211a (Eq.refl 0))\n          (Mathlib.Meta.NormNum.isNat_ofNat \u211a (Eq.refl 4)) (Eq.refl true))))\nhas type\n  4 * a / 4 \u2264 (x + a / x) * (x + a / x) / 4 : Prop\nbut is expected to have type\n  (x + a / x) * (x + a / x) / 4 \u2265 a : Prop\n  at the line: exact (div_le_div_of_nonneg_right h_sq (by norm_num : (0:\u211a) \u2264 4))\nno goals to be solved\n  at the line: simp [pow_two, mul_assoc, mul_left_comm, mul_comm, div_eq_mul_inv]",
+   "seconds": 11,
+   "info": "527 tokens, ended by stop, its format"
+  }
+ ]
+}

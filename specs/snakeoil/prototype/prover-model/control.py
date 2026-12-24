@@ -18,6 +18,10 @@ def go(j):
     answer = "Plan ...\n```lean4\n" + T.HEAD % "import Aesop\n" + "def assumptions := False\n" + j[2] + "\n```"
     known = ({"above", "shrinks", *names} - {j[1]}) | {"assumptions"}
     v = T.verdict(j[1], T.own_parts(answer, known)); return j[0], v, v == "PROVED" if j[0].startswith("good") else v.startswith("takes for granted")
+# Cutting the proof out of an answer: small blocks before it, `lemma` instead of `theorem`, no fence at the end of thinking.
+cases = {"small blocks before": "```tactics\nring\n```\ntext theorem\n```tactics\nsimp\n```\n```lean4\ntheorem t : True := trivial\n```", "lemma": "```lean\nlemma t : True := trivial\n```", "two versions, last counts": "```lean4\ntheorem t : True := by sorry\n```\n```lean4\ntheorem t : True := trivial\n```"}
+for n, a in cases.items():
+    got = T.own_parts(a, set()); assert got and got.strip().endswith("True := trivial"), (n, got)
 with ThreadPoolExecutor(3) as x: r = list(x.map(go, jobs))
 for n, v, ok in r: print("ok  " if ok else "FAIL", f"{n:26}", v[:700])
 sys.exit(not all(ok for *_, ok in r))

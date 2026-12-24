@@ -1,0 +1,24 @@
+{
+ "task": "one_step_above",
+ "seed": 2,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: unsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nthis : (x + a / x) ^ 2 = x ^ 2 + 2 * x * (a / x) + (a / x) ^ 2\n\u22a2 x * (a / x * 2) = a * 2\nTry this: ring_nf\n  at the line: have hmid : 2 * x * (a / x) = 2 * a := by\nunsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nthis\u271d : (x + a / x) ^ 2 = x ^ 2 + 2 * x * (a / x) + (a / x) ^ 2\nhmid : 2 * x * (a / x) = 2 * a\nthis : (x - a / x) ^ 2 \u2265 0\n\u22a2 -(x * a * x\u207b\u00b9 * 2) + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 - a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\n  at the line: have : (x - a / x) ^ 2 = x ^ 2 - 2 * a + (a / x) ^ 2 := by\ntype mismatch, term\n  this\nafter simplification has type\n  True : Prop\nbut is expected to have type\n  2 * a \u2264 x ^ 2 + (a / x) ^ 2 : Prop\n  at the line: simpa [this] using this\ntype mismatch\n  h2\nhas type\n  x ^ 2 + (a / x) ^ 2 \u2265 2 * a : Prop\nbut is expected to have type\n  2 * a \u2264 x ^ 2 + 2 * a : Prop\n  at the line: exact h2\nno goals to be solved\n  at the line: field_simp [show (2 : \u211a) \u2260 0 by decide]\ntype mismatch, term\n  this\nafter simplification has type\n  (x + a * x\u207b\u00b9) * 2\u207b\u00b9 * ((x + a * x\u207b\u00b9) * 2\u207b\u00b9) = (x + a * x\u207b\u00b9) * (x + a * x\u207b\u00b9) * 4\u207b\u00b9 : Prop\nbut is expected to have type\n  a \u2264 (x + a * x\u207b\u00b9) * 2\u207b\u00b9 * ((x + a * x\u207b\u00b9) * 2\u207b\u00b9) : Prop\n  at the line: simpa [pow_two, this, div_eq_mul_inv] using this",
+   "seconds": 23,
+   "info": "1201 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: unsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nhsq : (x - a / x) ^ 2 \u2265 0\n\u22a2 -(x * a * x\u207b\u00b9 * 2) + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 - a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\nTry this: ring_nf\n  at the line: have hsq_exp : (x - a / x) ^ 2 = x ^ 2 - 2 * a + (a / x) ^ 2 := by\nunsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nh2 : x ^ 2 + (a / x) ^ 2 \u2265 2 * a\n\u22a2 x * a * x\u207b\u00b9 * 2 + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 + a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\n  at the line: _   = x ^ 2 + (2 * a) + (a / x) ^ 2 := by ring\ntype mismatch\n  h2\nhas type\n  x ^ 2 + (a / x) ^ 2 \u2265 2 * a : Prop\nbut is expected to have type\n  2 * a \u2264 x ^ 2 + 2 * a : Prop\n  at the line: exact h2\nno goals to be solved\n  at the line: field_simp [show (2 : \u211a) \u2260 0 by decide]\ntype mismatch, term\n  h_div\nafter simplification has type\n  4 * a \u2264 (x + a * x\u207b\u00b9) * (x + a * x\u207b\u00b9) : Prop\nbut is expected to have type\n  a \u2264 (x + a * x\u207b\u00b9) * 2\u207b\u00b9 * ((x + a * x\u207b\u00b9) * 2\u207b\u00b9) : Prop\n  at the line: simpa [pow_two, h_sq, div_eq_mul_inv] using h_div",
+   "seconds": 18,
+   "info": "852 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: unsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nhsq : (x - a / x) ^ 2 \u2265 0\n\u22a2 -(x * a * x\u207b\u00b9 * 2) + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 - a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\nTry this: ring_nf\n  at the line: have hsq_exp : (x - a / x) ^ 2 = x ^ 2 - 2 * a + (a / x) ^ 2 := by\nunsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nhx_inv : 0 < 1 / x\nha_div : 0 < a / x\nh2 : x ^ 2 + (a / x) ^ 2 \u2265 2 * a\n\u22a2 x * a * x\u207b\u00b9 * 2 + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 + a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\n  at the line: _   = x ^ 2 + (2 * a) + (a / x) ^ 2 := by ring\ntype mismatch\n  h2\nhas type\n  x ^ 2 + (a / x) ^ 2 \u2265 2 * a : Prop\nbut is expected to have type\n  2 * a \u2264 x ^ 2 + 2 * a : Prop\n  at the line: exact h2\nno goals to be solved\n  at the line: field_simp [show (2 : \u211a) \u2260 0 by decide]",
+   "seconds": 26,
+   "info": "910 tokens, ended by stop, its format"
+  }
+ ]
+}

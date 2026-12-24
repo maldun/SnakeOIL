@@ -1,0 +1,24 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 4,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "no Lean code in the answer",
+   "seconds": 502,
+   "info": "24000 tokens, ended by length, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nh : x * x \u2265 a\na\u271d : (x * x - a) * 4 > (x + a / x) * (x + a / x) * 4\n\u22a2 False failed\n  at the line: nlinarith\nlinarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nh : x * x \u2265 a\nh4 : (x * x - a) * 4 \u2264 (x + a / x) * (x + a / x) * 4\na\u271d : (x + a / x) * (x + a / x) / 4 - a > (x * x - a) / 4\n\u22a2 False failed\n  at the line: nlinarith\ntype mismatch, term\n  this\nafter simplification has type\n  (x + a / x) * (x + a / x) / 4 \u2264 (x * x - a) / 4 + a : Prop\nbut is expected to have type\n  (x + a / x) / 2 * ((x + a / x) / 2) \u2264 (x * x - a) / 4 + a : Prop\n  at the line: simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using this",
+   "seconds": 11,
+   "info": "480 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nh : x * x \u2265 a\na\u271d : (x + a / x) * (x + a / x) / 4 - a > (x * x - a) / 4\n\u22a2 False failed\n  at the line: nlinarith",
+   "seconds": 8,
+   "info": "432 tokens, ended by stop, its format"
+  }
+ ]
+}

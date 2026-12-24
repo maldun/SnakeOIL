@@ -1,0 +1,12 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 3,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 48,
+   "info": "2675 tokens, ended by stop, its format"
+  }
+ ]
+}

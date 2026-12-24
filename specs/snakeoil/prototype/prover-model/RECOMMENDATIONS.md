@@ -16,7 +16,8 @@ Whoever writes a proof is never trusted. The check decides, so a weak model cost
 |---|---|---|
 | Best result | Claude Sonnet 5.6 | 24 of 24 proved with the first answer, about 15 s each |
 | Same service, smaller model | Claude Haiku 5.5 | 21 of 24 with the first answer, all 24 after one correction, about 17 s each |
-| Everything on your own machine | **OProver-8B with Lean 4.15**, for short proofs. Preliminary, tests are running | The two tasks about one step: 8 of 8 proved, 7 with the first answer, about a minute each. Longer claims: none proved so far (`stays_above` failed with Lean 4.36, `converges` went round in circles) |
+| Everything on your own machine | **OProver-8B or Kimina-Prover-Distill-8B, with Lean 4.15**, for short proofs. Preliminary, tests are running | The two tasks about one step, four attempts each: both models 8 of 8, 7 with the first answer, about a minute each. Longer claims: only tried with OProver and Lean 4.36, none proved |
+| Not on its own | Goedel-Code-Prover-8B | 0 of 8 on the same tasks. It is made for a search program, which was not used here |
 
 Known obstacle for open models: they learnt an older Lean (OProver: 4.15, by its paper). They use lemmas that are gone, and
 tactics that behave differently today. Goedel-Prover-V2-8B: the same three
@@ -40,6 +41,9 @@ as last argument. Two are in `writers/`.
 
 - Tasks from easy to hard: `one_step_above`, `one_step_shrinks`, `stays_above`, `converges`, `result_is_good`, `arrives`.
 - Answers, proofs and verdicts are in `results/NAME/`. An answer once given is not asked for again; use a new name for a new trial.
+- Give each model the wording and the system message of its model card (`TASK_STYLE`, `SYSTEM`, see `run_all.sh`). With the
+  wrong ones Goedel-Code-Prover went round in circles.
+- If every attempt fails with the same message, suspect the test before the model.
 - An answer that repeats itself without end is stopped and counts as failed.
 - One attempt says little: models answer differently each time.
 - An upload to Ollama may lack the chat format of its model. `writers/ollama.py` notices an empty one and uses that of Qwen.
