@@ -6,7 +6,8 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 
 - **State:** V-2 to V-6, V-9 (names) and the cases of A-75 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-55.
 - **Next:** **Verify again** in fresh sessions: mechanical on Sonnet, judgement on Opus.
-- Still open after Verify: the secrets scan (P-13), user documentation and the deployment record (P-14), a validation criterion (P-8).
+- **Deferred (maldun, 2026-12-24):** the secrets scan (P-13) and the security scanners (bandit, semgrep, pip-audit) belong to G-CONCEPT.DIST and do not block the merge or a push.
+- Still open after Verify: user documentation and the deployment record (P-14), a validation criterion (P-8).
 - For the stages: links `.venv` and in `third_party/` as in the section below; they are removed again. Do not call pytest with `-m` without `not large`: it replaces the default filter and starts the container tests.
 
 ### Verify prompts (two fresh sessions, in this order)
@@ -20,7 +21,7 @@ Verify G-BEHAVIOR.DEMAND again, mechanical part only (skill verify-phase). You d
 **2. Judgement (Opus), after 1.** Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
 
 ```
-Verify G-BEHAVIOR.DEMAND, judgement part (skill verify-phase). You did not write the code or its tests. Read specs/snakeoil/verification-evidence-g-behavior-demand-2.md and judge it without repeating the full run; the first verdict is in specs/snakeoil/verification-report-g-behavior-demand.md and stays unchanged. Check that V-1 to V-11 are closed, and review the fix commits since 7e6107c against the requirements and A-75 in both directions. Probe with your own inputs for further cases where something the author wrote is dropped with exit 0 and no message. Judge the open points under T-55 in specs/snakeoil/implementation-log.md, and say what is still open before the merge (P-8, P-9, P-13, P-14). Change no code and no tests. Write specs/snakeoil/verification-report-g-behavior-demand-2.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+Verify G-BEHAVIOR.DEMAND, judgement part (skill verify-phase). You did not write the code or its tests. Read specs/snakeoil/verification-evidence-g-behavior-demand-2.md and judge it without repeating the full run; the first verdict is in specs/snakeoil/verification-report-g-behavior-demand.md and stays unchanged. Check that V-1 to V-11 are closed, and review the fix commits since 7e6107c against the requirements and A-75 in both directions. Probe with your own inputs for further cases where something the author wrote is dropped with exit 0 and no message. Judge the open points under T-55 in specs/snakeoil/implementation-log.md, and say what is still open before the merge (P-8, P-9, P-14). The secrets scan (P-13) and the security scanners are deferred to G-CONCEPT.DIST (maldun, 2026-12-24): list them as an accepted deviation for me to sign, not as a blocker. Change no code and no tests. Write specs/snakeoil/verification-report-g-behavior-demand-2.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
 ```
 
 ## Start here (2026-12-24: the fix task of G-BEHAVIOR.DEMAND is next)
