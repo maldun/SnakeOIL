@@ -7,7 +7,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Statement: A person learns from the model itself whether its rules hold, whether they contradict each other, and which of its claims are proved and which are only stated.
 - Exit criterion: OC-1 to OC-5 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
-- Accepted by: Mal'Dun Finsterschreck, 2026-12-24
+- Accepted by:
 - Line of work: goal/check
 - Subgoals: G-CHECK.NEWTON
 - Status: Agreed
@@ -91,9 +91,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 
 ## Agreement
-| Subgoal | Agreed by | Date |
-|---|---|---|
-| G-CHECK.NEWTON | [x] Mal'Dun Finsterschreck | [ ] |
+| Subgoal        | Agreed by                  | Date |
+|----------------|----------------------------|------|
+| G-CHECK.NEWTON | [x] Mal'Dun Finsterschreck | 2026-12-24     |
 
 ## Phases
 | Phase | State | Record or reason |
