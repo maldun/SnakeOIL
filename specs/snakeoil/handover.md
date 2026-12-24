@@ -1,5 +1,44 @@
 # Handover: SnakeOIL
 
+## Start here (written 2026-12-24 for the next day: the review of T-57, A-77 and T-58 is done; maldun decides on V-18 to V-20)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-4.md`, proposed verdict "Verified with accepted deviations", **not signed**. V-15, V-16 and V-17 are closed, except for V-19 and V-20. All 15 stages pass on `17dfe1b` in a clean checkout (not a CI run). Only documents changed since.
+- **New:** V-18 (medium, older than these commits): local names that use the one before them twice double the result with every line; 22 lines did not finish in 12 s. V-19 (low): no warning of an unused name if an annotation or the decorator contains the same name. V-20 (low): the warning also appears beside some errors.
+
+**First, maldun decides:**
+
+| # | Decision | Where |
+|---|---|---|
+| 1 | V-18 to V-20: accept, or send back | report 4, table "Accepted deviations" |
+| 2 | The verdict | report 4, "Approved by" |
+| 3 | The two accepted deviations of the second Verify | report 2 |
+
+**Then, one of two ways:**
+- **All accepted:** Commit (skill `commit-phase`, Sonnet): `goal/behavior.demand` into `goal/behavior`. It needs a CI run for `merge_gate.py` and the phase table in `goal.md` updated. After it Deploy (P-14: user documentation, deployment record) and Validate (P-8: validation criterion).
+- **Sent back:** T-59 for V-19 and V-20 (skill `implement-phase`, Sonnet; prompt below). V-18 needs an amendment with a size limit and its message first. Then all stages, and a review of those commits only, in a fresh session.
+
+**Later, not decided:** a warning for `if ...: pass`, which demands nothing; the unfitting error at a part above `X(X)`; generics for the overlay.
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes. The checkout used for the review is removed.
+
+### Prompt for Commit (Sonnet), if all is accepted and signed
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Prepare the merge of G-BEHAVIOR.DEMAND into goal/behavior (skill commit-phase). Start with the top section of specs/snakeoil/handover.md. Check first that specs/snakeoil/verification-report-g-behavior-demand-4.md and the accepted deviations in report 2 are signed; if not, stop and tell me. Then tell me what is missing for merge_gate.py (CI run) and update the phase table in goal.md. Do not merge and do not push; commit only when I ask, by path.
+```
+
+### Prompt for T-59 (Sonnet), if V-19 and V-20 are sent back
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Implement the fix task T-59 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the findings V-19 and V-20 in specs/snakeoil/verification-report-g-behavior-demand-4.md. Add T-59 to plan.md and show it to me before you start; ask me there whether the warnings of REQ-RQR-050 and REQ-RQR-061 shall follow V-20 too. Write the failing tests first. V-18 is not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path.
+```
+
 ## Start here (2026-12-24: T-58 is committed; a review of T-57, A-77 and T-58 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (it is on `origin`; `git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
