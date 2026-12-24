@@ -6,7 +6,7 @@ Sign with: M-x requirement-sign
 **Owner:** maldun   **Date:** 2026-12-24
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`, gate of Explore for G-CHECK.NEWTON. Drafted by the agent. Merged into `top-level-spec.md` and `architecture.sysml` on 2026-12-24.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-24
 
 ## What you decide here
 | # | Question | Proposal | Where |
