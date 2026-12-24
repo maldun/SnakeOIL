@@ -134,10 +134,10 @@ None; there is no `deferred.md`.
 ## Accepted deviations (candidates, for maldun)
 | Deviation | Reason | Accepted by |
 |---|---|---|
-| P-1 `decomposition.yaml` changed without an `A-nn` | planned in T-52, one line | |
-| P-4 `refactor:` commit adds a unit test file | nothing weakened, green before and after | |
-| P-6 pilot checks at stage 4 instead of 3 | A-63; still required for the merge | |
-| P-16 only the first value problem is reported | nothing is lost or written | |
+| P-1 `decomposition.yaml` changed without an `A-nn` | planned in T-52, one line | maldun  |
+| P-4 `refactor:` commit adds a unit test file | nothing weakened, green before and after |maldun |
+| P-6 pilot checks at stage 4 instead of 3 | A-63; still required for the merge |maldun |
+| P-16 only the first value problem is reported | nothing is lost or written |maldun |
 
 ## Not checked
 CI run; secrets scan; each test step by step against its scenario (samples only); the older test requirements one by one; mutation testing; the pilot on the cases found here.
