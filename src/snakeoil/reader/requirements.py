@@ -208,8 +208,7 @@ class _Reader:
             body = Body()
             message = f"requirement '{node.name}' has no constraint"
             self.report(node, node.name, message, "warning")
-        for line in body.false_lines:
-            self.warn_false(node.name, line)
+        self.warn_body(node.name, body)
         return RequirementDef(
             requirement_id,
             node.name,
@@ -231,6 +230,14 @@ class _Reader:
             if annotated is not None:
                 return True, annotated
         return declared, subject
+
+    def warn_body(self, owner: str, body: Body) -> None:
+        """The warnings of a constraint that was read (REQ-RQR-050, 063)."""
+        for line in body.false_lines:
+            self.warn_false(owner, line)
+        for local, statement in body.unused:
+            message = f"the local name '{local}' is not used: is an assert missing?"
+            self.report(statement, local, message, "warning")
 
     def warn_false(self, name: str, line: int) -> None:
         message = f"requirement '{name}' fails where the result is the written False"
@@ -575,6 +582,12 @@ class _Reader:
             return None
         if not self.unique(node, requirement_id):
             return None
+        if node.type_params:
+            message = (
+                f"unsupported: '{node.name}' has type parameters, which are not read"
+            )
+            self.report(node, node.name, message)
+            return None
         arguments = node.args
         subject = self.part_of(arguments.args)
         if len(arguments.args) != 1 or subject is None:
@@ -588,8 +601,7 @@ class _Reader:
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
-        for line in body.false_lines:
-            self.warn_false(node.name, line)
+        self.warn_body(node.name, body)
         return RequirementDef(
             requirement_id,
             node.name,

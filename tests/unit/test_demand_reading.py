@@ -407,3 +407,84 @@ def test_a_part_above_is_not_the_base(kind: str) -> None:
         ("error", line)
     ]
     assert model.requirements == []
+
+
+def _method(*statements: str) -> str:
+    """A requirement class whose constraint method has the given lines."""
+    lines = "".join(f"        {s}\n" for s in statements)
+    return (
+        '@requirement(id="R1")\nclass Checked:\n'
+        f"    def constraint(self, c: Clock) -> bool:\n{lines}"
+    )
+
+
+_UNUSED = "late = c.limit > 9.0"
+_DEMAND = "assert c.limit > 0.0"
+
+
+@pytest.mark.req("REQ-DGN-028")
+@pytest.mark.req("REQ-RQR-063")
+@pytest.mark.parametrize(
+    ("body", "name"),
+    [
+        (_method(_UNUSED, _DEMAND, "return True"), "late"),
+        (
+            (
+                '@requirement(id="R1")\ndef checked(c: Clock) -> bool:\n'
+                f"    {_UNUSED}\n    {_DEMAND}\n    return True\n"
+            ),
+            "late",
+        ),
+        (
+            _method("bound = c.limit", "late = bound > 9.0", _DEMAND, "return True"),
+            "late",
+        ),
+        (_method("_ = c.limit > 9.0", _DEMAND, "return True"), "_"),
+    ],
+    ids=["method", "function", "read only by an unused name", "underscore"],
+)
+def test_a_local_name_that_nothing_reads_is_a_warning(body: str, name: str) -> None:
+    """V-15.
+
+    Example: `late = c.limit > 9.0` and then `assert c.limit > 0.0`.
+    """
+    # Given a constraint with a local name that nothing reads
+    # When it is read
+    model, problems = _read(body)
+    # Then one warning names it at its line, and the requirement is read
+    line = _line(body, f"{name} = ")
+    assert [(p.kind, p.name, p.line) for p in problems] == [("warning", name, line)]
+    assert "is an assert missing?" in problems[0].message
+    assert len(model.requirements) == 1
+
+
+@pytest.mark.req("REQ-DGN-028")
+def test_an_unused_name_in_a_requirement_with_an_error_gives_the_error_alone() -> None:
+    """Example: an unused `late` and then a loop."""
+    # Given an unused local name and a statement outside the forms
+    body = _method(_UNUSED, "for _ in ():", "    pass", "return True")
+    # When it is read
+    _, problems = _read(body)
+    # Then there is only the error
+    assert [p.kind for p in problems] == ["error"]
+
+
+@pytest.mark.req("REQ-RQR-055")
+def test_type_parameters_on_a_requirement_function_are_an_error() -> None:
+    """V-16.
+
+    Example: `def checked[T](c: Clock) -> bool`.
+    """
+    # Given a requirement function with a type parameter
+    body = (
+        '@requirement(id="R1")\ndef checked[T](c: Clock) -> bool:\n'
+        "    return c.limit > 0.0\n"
+    )
+    # When it is read
+    model, problems = _read(body)
+    # Then one error names it at its line, and nothing is read
+    assert [(p.kind, p.name, p.line) for p in problems] == [
+        ("error", "checked", _line(body, "def checked"))
+    ]
+    assert "has type parameters, which are not read" in problems[0].message
+    assert model.requirements == []

@@ -1098,3 +1098,14 @@ Approved by: maldun, 2026-11-2
 - Source: V-15 and V-16 of `verification-report-g-behavior-demand-2.md`. Text: `amendment-a77-unused-name-type-parameters.md`; installed with `staging/a77/install.sh`.
 - Change: new REQ-DGN-028 and REQ-RQR-063; new text of REQ-RQR-055; new TC-DGN-028, extended TC-RQR-055. The new checks are red until the fix task T-58.
 - Decided by: maldun (signature in the amendment)
+
+## T-58: Unused local name and type parameters (A-77), 2026-12-24
+- Status: done. Plan approved by maldun (chat, 2026-12-24). A-77 signed, installed and committed (`70137cb`).
+- Done: `BodyReader.locals` notes each local name that nothing in the constraint function reads; `warn_body` (`reader/requirements.py`) warns for a class and a requirement function, only when the requirement was read. `requirement_function` reports type parameters as an error.
+- Tests first: 6 unit cases in `tests/unit/test_demand_reading.py`; 5 failed before the fix (4 warnings, the type parameters). The sixth (an error alone, no warning) passed before, as it must.
+- Reported green (working tree, dirty, not a CI run): all 15 steps of `stages.yaml`, pilot steps included, the 5 red cases of A-77 among them.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed by this task.
+- Open for Verify:
+  - A local name read only by an unused name gets no warning of its own (A-77, proposal 2).
+

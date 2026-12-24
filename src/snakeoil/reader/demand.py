@@ -100,6 +100,7 @@ class Body:
     always: bool = False
     conditions: list[Condition] = field(default_factory=list)
     false_lines: list[int] = field(default_factory=list)
+    unused: list[tuple[str, ast.stmt]] = field(default_factory=list)  # local names
 
 
 def _is_true(statement: ast.stmt) -> bool:
@@ -203,13 +204,23 @@ class BodyReader:
         return Stop(self.function, self.owner, message)
 
     def locals(self, statements: list[ast.stmt]) -> list[ast.stmt]:
-        """Read the local names at the start; return the rest."""
+        """Read the local names at the start; return the rest.
+
+        A name that nothing in the function reads is noted (REQ-RQR-063).
+        """
+        read = {
+            node.id
+            for node in ast.walk(self.function)
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)
+        }
         while statements and (found := _local(statements[0])) is not None:
             name, value = found
             if name in self.taken or name in self.expressions.names:
                 message = f"the name '{name}' is assigned twice or is a parameter"
                 raise Stop(statements[0], name, message)
             self.expressions.names[name] = self.expressions.tree(value)
+            if name not in read:
+                self.body.unused.append((name, statements[0]))
             statements = statements[1:]
         return statements
 
