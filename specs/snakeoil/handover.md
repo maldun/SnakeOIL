@@ -7,12 +7,13 @@
 **Where to start the new topic.** In a worktree of its own (CLAUDE.md). Recommended base: `goal/check.newton`, because only this branch has the newest top-level spec (NFR-14, part Model checking); another base would use the same numbers twice. From the session's own folder, with a name that fits:
 `git worktree add /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/NAME -b goal/NAME goal/check.newton`, then `claude --model opus` in there.
 
-**Next free numbers** (looked up in all local branches on 2026-12-24): FR-29, NFR-15 (NFR-12 is reserved for G-CONCEPT.DIST), R-22, OQ-22, AC-7, prototype round 09, amendment A-77 (A-76 is on `goal/behavior.demand`).
+**Next free numbers** (looked up in all local branches on 2026-12-24): FR-29, NFR-15 (NFR-12 is reserved for G-CONCEPT.DIST), R-22, OQ-22, AC-7, prototype round 09, amendment A-78 (A-76 and A-77 are on `goal/behavior.demand`; looked up again after G-CONNECT was drafted). G-CONNECT needs no new top-level item.
 
 **All lines of work**
 | Line | State | Next |
 |---|---|---|
 | New topic | not started | Explore, Opus |
+| G-CONNECT, `goal/connect` (branch not created yet) | drafted 2026-12-24, Proposed, see below | maldun answers the open questions when the goal starts, then the agreement |
 | G-CHECK.NEWTON, `goal/check.newton` | Explore: gate signed, only the prototype is left | round 08 (Sonnet), maldun tries it, then Plan (Sonnet) |
 | G-BEHAVIOR.DEMAND, `goal/behavior.demand` | second Verify: evidence of the mechanical part is committed (`6ae34fd`) | judgement (Opus); its own handover has the prompt |
 | MIACode, `~/prog/Python/MIA-code` | our handover file there is committed and pushed | tests the four claims with open models |
@@ -21,6 +22,29 @@
 `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/prototype-newton && claude --model sonnet`, first message:
 "Carry out prototype round 08, specs/snakeoil/prototype/rounds/08/run.md; read the handover first. Mathlib is on the fast disk: export PROVER_LIBS=/var/opt/claude/snakeoil-third_party"
 If the new topic changes requirements or given constraints of the top-level spec, the fingerprint in that run order (`ea6493d8ccc1`) no longer fits; maldun has to confirm a new one.
+
+## G-CONNECT (2026-12-24, Proposed): values of parts connected without ports
+
+Whether this is the "new topic" above was not said: ask maldun.
+
+**Read first:** `goals/G-CONNECT/goal.md` (open questions at the end), then `ideas/attribute_connections_sketch.pyoil` (eight variants, does not translate, the intended SysML is in the `#|` comments). What works today: `ideas/attribute_connections_today.pyoil`. Subgoals: `G-CONNECT.VALUE` (variants 1 to 3), then `G-CONNECT.LINK` (4 to 8).
+
+**Where to work.** A worktree of its own, from `goal/check.newton`, because only this branch has the goal files:
+`git worktree add /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/connect -b goal/connect goal/check.newton`, then `claude --model opus` in there (Explore).
+
+**Decided by maldun.**
+- One subgoal for the first three variants, one for the rest.
+- `a >> b` only where there is a direction (ports, directed attributes); it means "goes from out to in".
+- `bind(a, b)` and `connect(a, b)` as calls for connections without a direction; no `==`, no `@`.
+- The open questions are answered when the goal starts. Question 1 (`motor.speed` or `Motor.speed`) comes first, every variant depends on it.
+
+**Tried, throwaway, nothing in `src` changed.**
+- The pilot (2026-09.1) accepts the SysML of all eight variants. It also accepts reversed flows, reversed interfaces and out to out without a warning, and `connect` between a text and a number; for a binding of these it only warns. The translator has to check directions and types.
+- `>>` passes `mypy --strict` for ports and directed attributes when `Port`, `PortDef` and `Param` get the operator and `Port` and `Param` are invariant in the carried type. mypy then reports reversed ends and wrong types, but not a reversed `Conjugate`.
+- `motor.speed` in a class body needs `# noqa: F821`, and pyright calls `motor` unbound (its check here covers only `src` and `tools`). `Motor.speed` passes everything but is ambiguous with two motors. Inside a lambda (`lambda d: d.motor.speed`) there is no complaint from ruff.
+- A directed attribute is no number for mypy: `motor.torque + 1.0` is an error (question 7).
+
+**Depends on** G-BEHAVIOR.DEMAND only for variant 3 (the form of a formula). `goal_check` counts 606 more errors with this goal (2192): shared requirements not frozen yet, settled in Plan as in A-42.
 
 ## G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
 
