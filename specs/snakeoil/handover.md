@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-24: T-58 is committed; a review of T-57, A-77 and T-58 is next)
 
-Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (it is on `origin`; `git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
 
 - **State:** V-17 (T-57, `af11eef`), V-15 and V-16 (A-77 `70137cb`, T-58 `36e6b2d`) are fixed; all 15 stages passed before the commit of T-58 (dirty tree, not a CI run); `examples/` unchanged. `58704a4` removed the committed Emacs auto-save file and ignores `#*#`.
 - **Next:** all stages in a clean checkout and one review of these commits, in a fresh session (prompt below).
