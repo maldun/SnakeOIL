@@ -43,14 +43,14 @@ Explore is not finished: no gate is signed.
 **Nothing is running.**
 
 **Open, in this order.**
-1. Done 2026-12-24: `tls-addendum-model-checking.md` approved and merged (part Model checking, NFR-14, fingerprint `ea6493d8ccc1`; its line `Approved by` is empty). Its outcome is OC-7 in NEWTON and OC-5 in G-CHECK.
+1. Done 2026-12-24: `tls-addendum-model-checking.md` approved and merged (part Model checking, NFR-14, fingerprint `ea6493d8ccc1`; signed). Its outcome is OC-7 in NEWTON and OC-5 in G-CHECK.
 2. **Next: prototype round 08**, signed by maldun on 2026-12-24 (`prototype/rounds/08/run.md`). On Sonnet, in the new worktree `.claude/worktrees/prototype-newton`, branch `prototype/newton` from `goal/check.newton`.
 3. Plan (Sonnet). Implement needs G-BEHAVIOR.DEMAND merged.
 
 **Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. Not committed there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
 
 **Waiting for maldun.**
-- The row for NEWTON in the Agreement table of G-CHECK is empty. OC-4 of G-CHECK has no subgoal now.
+- Nothing for the gate: all signatures are in place (2026-12-24). OC-1, OC-2 and OC-4 of G-CHECK have no subgoal yet.
 
 **Easy to get wrong.**
 - `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: Mathlib is read from the hard disk.
