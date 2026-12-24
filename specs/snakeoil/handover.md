@@ -1,14 +1,14 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-24: T-58 is done; a review of T-57, A-77 and T-58 is next)
+## Start here (2026-12-24: T-58 is committed; a review of T-57, A-77 and T-58 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
 
-- **State:** V-17 (T-57, `af11eef`), V-15 and V-16 (A-77 `70137cb`, T-58) are fixed; all 15 stages pass (dirty tree, not a CI run); `examples/` unchanged.
+- **State:** V-17 (T-57, `af11eef`), V-15 and V-16 (A-77 `70137cb`, T-58 `36e6b2d`) are fixed; all 15 stages passed before the commit of T-58 (dirty tree, not a CI run); `examples/` unchanged. `58704a4` removed the committed Emacs auto-save file and ignores `#*#`.
 - **Next:** all stages in a clean checkout and one review of these commits, in a fresh session (prompt below).
 - **Waits for maldun:** the verdict after that review; the two accepted deviations in report 2; whether the unfitting error at a part goes (report 3, way back, step 1).
 - **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
-- **Later:** generics for the overlay, with its meta-programming (not in the core).
+- **Later, not decided:** generics for the overlay, with its meta-programming (not in the core). SysML v2 has no type parameters; its nearest form is a requirement used as a template, which may narrow the subject to a subtype. In SnakeOIL a version with another subject is an error (REQ-RQR-048).
 - For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes.
 
 ### Prompt for the review (Opus, fresh session)
@@ -16,7 +16,7 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, not
 Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
 
 ```
-Review the commits of G-BEHAVIOR.DEMAND after 1cf04f3 (skill verify-phase, these commits only): T-57, the amendment A-77 and T-58. You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-57 and T-58 in plan.md and implementation-log.md, specs/snakeoil/amendment-a77-unused-name-type-parameters.md, and V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on the code before their fix, confirm that protected material changed only through A-77, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending, and for wrong or missing warnings of an unused name. Judge the open points under T-57 and T-58 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-4.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+Review the commits of G-BEHAVIOR.DEMAND after 1cf04f3 (skill verify-phase, these commits only): T-57, the amendment A-77 and T-58. You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-57 and T-58 in plan.md and implementation-log.md, specs/snakeoil/amendment-a77-unused-name-type-parameters.md, and V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on the code before their fix, confirm that protected material changed only through A-77, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending, and for wrong or missing warnings of an unused name. Judge the open points under T-57 and T-58 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-4.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path.
 ```
 
 ## Start here (2026-12-24: T-57 is done and committed; a review of its commit is next)
