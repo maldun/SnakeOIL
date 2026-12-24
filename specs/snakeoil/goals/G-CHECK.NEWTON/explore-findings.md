@@ -258,7 +258,7 @@ The writer is never trusted: only its proof is taken from the answer, and the pr
 Wanted by maldun: a `SKILL.md` that helps a model find its way from the `.pyoil` file. Draft: `prototype/prover-model/SKILL.md`.
 It names no tool of a vendor. Where it is delivered with SnakeOIL is open.
 
-## 10. Which model can write the proofs (trial of 2026-12-23, still running)
+## 10. Which model can write the proofs (trial of 2026-12-23 and 24, stopped by maldun before the end)
 Six tasks (two about one step, the four claims), up to three rounds with the reason of the refusal. The control passed.
 
 | Writer | Attempts | First answer proved | In the end |
@@ -266,7 +266,7 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 | Claude Sonnet 5.6 | 24 | 24 | 24 |
 | Claude Haiku 5.5 | 24 | 21 | 24 |
 | Goedel-Prover-V2-8B, open, Lean 4.36 | 3 | 0 | 0 |
-| OProver-8B, open, Lean 4.36 | 3 | 1 | 2 |
+| OProver-8B, open, Lean 4.36, the two tasks about one step and `stays_above` | 9, one unfinished | 4 | 6 |
 | OProver-8B, open, Lean 4.15, only the two tasks about one step | 8 | 7 | 8 |
 | Kimina-Prover-Distill-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
 | Goedel-Prover-V2-8B, open, Lean 4.15, the same two tasks | 8 | 7 | 8 |
@@ -275,7 +275,7 @@ Six tasks (two about one step, the four claims), up to three rounds with the rea
 - **The version of Lean decides for open models.** They learnt an older one. The same three first answers of Goedel: all refused
   with Lean 4.36, all proved with Lean 4.15. About 23,500 of 189,600 lemmas of that time are gone, and tactics work differently.
 - `prover-model/renamed.json` names the successor of about 10,200 of them, collected from Mathlib's own notes. Whether it helps
-  as a hint in the feedback is still to be tested.
+  as a hint in the feedback is not tested.
 - Long claims are the limit of OProver so far: it does not use the lemmas it is given, and goes round in circles.
 - Early runs had faults of the test (feedback lost, answers cut off, a sentence added by an upload, a missing
   system message, proofs cut out of the answer wrongly). The answers concerned were
