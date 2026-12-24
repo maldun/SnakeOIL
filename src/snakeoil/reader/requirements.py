@@ -112,8 +112,8 @@ class _Reader:
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
         self.classes: set[str] = set()  # requirement classes and their versions
-        self.lines: dict[str, int] = {}  # top-level class name -> its line
-        self.read: dict[str, RequirementDef] = {}  # read ones, by class name
+        self.lines: dict[str, int] = {}  # top-level class name -> first line
+        self.read: dict[str, RequirementDef] = {}  # read ones, the first of each name
 
     def report(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -236,6 +236,10 @@ class _Reader:
         message = f"requirement '{name}' fails where the result is the written False"
         self.pending.append(Problem(self.file, line, 1, name, "warning", message))
 
+    def derives_requirement(self, node: ast.ClassDef) -> bool:
+        """A base of the class is a requirement or a version of one (REQ-RQR-051)."""
+        return any(isinstance(b, ast.Name) and b.id in self.classes for b in node.bases)
+
     def base_of(self, node: ast.ClassDef) -> RequirementDef | str | None:
         """The requirement this class is a version of (its name if it was not read)."""
         for base in node.bases:
@@ -332,13 +336,21 @@ class _Reader:
                 self.pending.append(problem)
 
     def base_not_read(self, node: ast.ClassDef, base: str) -> None:
-        """A base below its version (REQ-RQR-039); else the base reports its problem."""
-        if self.lines[base] > node.lineno:
+        """No class of the base's name above the version (REQ-RQR-039); else the one
+        above reports its problem."""
+        if self.lines[base] < node.lineno:
+            return
+        if base == node.name:
+            message = (
+                f"'{node.name}' is a version of itself: "
+                f"there is no requirement '{base}' above it"
+            )
+        else:
             message = (
                 f"'{node.name}' is a version of '{base}', which is written below it: "
                 f"write '{base}' first"
             )
-            self.report(node, node.name, message)
+        self.report(node, node.name, message)
 
     def inherited(self, base: RequirementDef) -> dict[str, object]:
         """The values of a requirement and its bases, the nearest one first."""
@@ -767,7 +779,7 @@ def _read_node(
         return _read_function(reader, node)
     is_requirement, requirement_id = _decorator_id(node)
     if not is_requirement:
-        if node.name in reader.classes:
+        if reader.derives_requirement(node):
             message = f"'{node.name}' is a version of a requirement and needs its own requirement decorator"
             reader.report(node, node.name, message)
         return None
@@ -794,7 +806,7 @@ def read_requirements(
     top = {id(node) for node in tree.body}
     classes = [node for node in tree.body if isinstance(node, ast.ClassDef)]
     reader.classes = requirement_classes(classes)
-    reader.lines = {node.name: node.lineno for node in classes}
+    reader.lines = {node.name: node.lineno for node in reversed(classes)}
     nodes = sorted(
         (
             node
@@ -810,7 +822,9 @@ def read_requirements(
     for node in nodes:
         requirement = _read_node(reader, node, id(node) in top)
         if requirement is not None:
-            reader.read[requirement.name] = requirement
+            # the first of a name is the base that the name stands for, so that no
+            # chain of bases comes back to itself (V-13)
+            reader.read.setdefault(requirement.name, requirement)
             model.requirements.append(requirement)
     reader.flush()
     return model

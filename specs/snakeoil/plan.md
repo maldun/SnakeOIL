@@ -612,6 +612,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-53 | REQ-SYN-043 to 050, 061 to 063; REQ-DGN-008 to 012, 017 to 024; REQ-RQR-036 to 059 | the 8 red tests, `lint` and `complexity` for the reader | T-52 |
 | T-54 | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | all stages, pilot steps included | T-52 |
 | T-55 | findings V-2 to V-6 and V-9 (names), amendment A-75 | the 12 red cases, a new unit test per finding, all stages | T-53, T-54 |
+| T-56 | findings V-12 to V-14 of the second verification | a new unit test per finding, all stages | T-55 |
 
 ## Tasks
 
@@ -674,6 +675,31 @@ Approved by maldun in the chat (2026-12-24).
 - Depends on: T-53, T-54
 - Demonstrator after this task: the mistakes of V-2 to V-5, V-9 and A-75 give a message instead of silence or a wrong one.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: Verify follows in fresh sessions. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-56: Fix task after the second verification
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039 (V-12); REQ-SWR-015 (V-13); REQ-SWR-015, REQ-RQR-051 (V-14); NFR-3 (V-12, V-13); Q-1 and Q-2 of the evidence
+- Reproduced on the branch before any change (2026-12-24): V-12 gives exit 0 and no message, both forms of V-13 are still running after 10 s, V-14 gives the unfitting message.
+- Work, in this order. Each item: the failing test first, shown to fail on the code before its fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-13: `class Long(Long)`, or `Long`, `S(Long)`, `Long(S)`, never ends | the first requirement of a name is the base that a name stands for, in the reader (`read`) and in the writer (`by_name`); no chain of bases can then come back to itself, and the existing name error is printed | new, `tests/unit/test_demand_names.py`: `Long(Long)`; `Long`, `S(Long)`, `Long(S)`; the latter with a further version. The translator runs in a subprocess with a time limit of 60 s (no new dependency) |
+| 2 | V-12: `class A(A)` with no `A` above it vanishes | `base_not_read` reports a base with no requirement class of that name **above** the version (the first line of each name, `>=`): "'A' is a version of itself: there is no requirement 'A' above it" | new, `tests/unit/`: `A(A)` alone; with its own subject and constraint; with a version `B(A)` |
+| 3 | V-14: a part class and a requirement class of one name | `_read_node` asks for the decorator only of a class that has a requirement class as a base. With the part written **first** there is a second wrong message ("has a base that is no part class", not in the report): `_part_names` in `reader/structure.py` lets the class without a base overwrite the part; only classes with a base count there | new, `tests/unit/test_demand_names.py`: both orders, one error that names both |
+| 4 | Q-1: six tests without an `Example:` line | the line of its own in each docstring | `test_doc_check.py` (reports 6 errors today) |
+| 5 | Q-2: no V-1 test is marked REQ-SRD-127 | the marker on the V-1 test | none (a marker) |
+
+- Not part of it: V-15, V-16.
+- Touches: `reader/requirements.py`, `reader/structure.py`, `writer/requirements.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`
+- Depends on: T-55
+- Demonstrator after this task: the mistakes of V-12 and V-13 give a message and the translator ends; V-14 names both definitions.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text and messages of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:
 - Date:

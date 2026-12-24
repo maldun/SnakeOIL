@@ -79,7 +79,8 @@ def requirement_blocks(
 ) -> list[list[str]]:
     """All requirement definitions; every prose gets one warning (REQ-RQW-013)."""
     blocks = []
-    by_name = {r.name: r for r in model.requirements}
+    # the first of a name wins, as in the reader: a chain of bases then ends
+    by_name = {r.name: r for r in reversed(model.requirements)}
     for requirement in model.requirements:
         if requirement.prose and requirement.prose.strip():
             message = f"the prose of requirement '{requirement.id}' is not verified"

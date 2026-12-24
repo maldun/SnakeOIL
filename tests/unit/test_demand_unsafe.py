@@ -10,7 +10,10 @@ from snakeoil.reader import read_source
 @pytest.mark.req("REQ-SRD-128")
 @pytest.mark.parametrize("imports", ["from snakeoil import Part", "import snakeoil"])
 def test_snakeoil_unsafe_is_reported_as_unsafe(imports: str) -> None:
-    """V-5. Example: `@snakeoil.unsafe` without `import snakeoil`."""
+    """V-5.
+
+    Example: `@snakeoil.unsafe` without `import snakeoil`.
+    """
     # Given a helper marked `@snakeoil.unsafe`
     source = f"{imports}\n\n\n@snakeoil.unsafe\ndef helper():\n    pass\n"
     diagnostics = Diagnostics()

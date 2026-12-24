@@ -136,6 +136,7 @@ def test_a_whole_number_over_a_float_is_a_float() -> None:
 
 
 @pytest.mark.req("REQ-DGN-020")
+@pytest.mark.req("REQ-SRD-127")
 @pytest.mark.req("REQ-SRD-129")
 def test_an_unknown_requirement_mark_on_a_function_is_an_error() -> None:
     """Example: `@x.requirement(id="R1")` is reported, not left out (V-1)."""
@@ -157,7 +158,10 @@ def test_an_unknown_requirement_mark_on_a_function_is_an_error() -> None:
 @pytest.mark.req("REQ-DGN-020")
 @pytest.mark.parametrize("mark", ["requirement", "snakeoil.requirement"])
 def test_the_known_requirement_marks_still_work_on_a_function(mark: str) -> None:
-    """Counter case of V-1. Example: `@snakeoil.requirement(id="R1")`."""
+    """Counter case of V-1.
+
+    Example: `@snakeoil.requirement(id="R1")`.
+    """
     # Given a function with a known form of the mark
     body = (
         f'@{mark}(id="R1")\ndef positive(c: Clock) -> bool:\n    return c.limit > 0.0\n'
@@ -179,7 +183,10 @@ def test_the_known_requirement_marks_still_work_on_a_function(mark: str) -> None
     ],
 )
 def test_a_version_above_its_base_is_an_error(mark: str, message: str) -> None:
-    """V-2. Example: `class Short(Base)` written before `class Base`."""
+    """V-2.
+
+    Example: `class Short(Base)` written before `class Base`.
+    """
     # Given a version written above its base, with and without its own mark
     body = mark + "class Short(Base):\n    longest = 5.0\n\n\n" + _BASE
     # When it is read
@@ -195,7 +202,10 @@ def test_a_version_above_its_base_is_an_error(mark: str, message: str) -> None:
 @pytest.mark.req("REQ-DGN-017")
 @pytest.mark.req("REQ-RQR-050")
 def test_a_false_result_of_a_lambda_is_a_warning() -> None:
-    """V-3. Example: `lambda c: c.limit > 0.0 if c.limit < 1.0 else False`."""
+    """V-3.
+
+    Example: `lambda c: c.limit > 0.0 if c.limit < 1.0 else False`.
+    """
     # Given a lambda constraint with a written False among its results
     body = (
         '@requirement(id="R1")\nclass Ringing:\n    subject = Clock\n'
@@ -238,7 +248,10 @@ def test_a_false_result_of_a_lambda_is_a_warning() -> None:
 def test_a_statement_inside_an_if_is_named_without_final_return(
     statements: str, offender: str
 ) -> None:
-    """V-4. Example: a `for` loop inside an `if`, and no `return True`."""
+    """V-4.
+
+    Example: a `for` loop inside an `if`, and no `return True`.
+    """
     # Given a statement outside the forms inside an `if`, and no final return
     body = (
         '@requirement(id="R1")\nclass Looping:\n'
@@ -249,3 +262,33 @@ def test_a_statement_inside_an_if_is_named_without_final_return(
     # Then the one error names that statement, not the missing return
     assert [(p.kind, p.line) for p in problems] == [("error", _line(body, offender))]
     assert "unsupported statement" in problems[0].message
+
+
+_OWN_BASE = '@requirement(id="R2")\nclass A(A):\n'
+
+
+@pytest.mark.req("REQ-SYN-046")
+@pytest.mark.req("REQ-RQR-039")
+@pytest.mark.parametrize(
+    "body",
+    [
+        _OWN_BASE + "    pass\n",
+        (_OWN_BASE + "    subject = Clock\n    constraint = lambda c: c.limit > 0.0\n"),
+        _OWN_BASE + '    pass\n\n\n@requirement(id="R3")\nclass B(A):\n    pass\n',
+    ],
+    ids=["alone", "with subject and constraint", "with a version of it"],
+)
+def test_a_class_that_is_its_own_base_is_an_error(body: str) -> None:
+    """V-12.
+
+    Example: `class A(A)` with no requirement `A` above it.
+    """
+    # Given a requirement class whose only base has its own name
+    # When it is read
+    model, problems = _read(body)
+    # Then one error names it at its class line, and nothing is read
+    assert [(p.kind, p.name, p.line) for p in problems] == [
+        ("error", "A", _line(body, "class A(A)"))
+    ]
+    assert "version of itself" in problems[0].message
+    assert model.requirements == []

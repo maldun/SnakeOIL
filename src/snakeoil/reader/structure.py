@@ -1212,11 +1212,19 @@ def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[s
     return [name for annotation in types for name in _names_in(annotation)]
 
 
+def _plain_bases(classes: list[ast.ClassDef]) -> dict[str, list[str]]:
+    """The base names of the classes whose bases are all plain names. A class without a
+    base is left out: it is never a part, and may not hide a part of its name."""
+    return {
+        c.name: _base_names(c)
+        for c in classes
+        if c.bases and len(_base_names(c)) == len(c.bases)
+    }
+
+
 def _part_names(classes: list[ast.ClassDef], imported: set[str]) -> set[str]:
     """Imported parts, and classes derived from Part or only from parts, at any depth."""
-    bases = {
-        c.name: _base_names(c) for c in classes if len(_base_names(c)) == len(c.bases)
-    }
+    bases = _plain_bases(classes)
     names = set(imported)
     changed = True
     while changed:

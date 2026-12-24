@@ -1063,3 +1063,22 @@ Approved by: maldun, 2026-11-2
   - In a version, a `subject` not written as `subject = Part`, or an unknown part, is now an error as in a base; before it was ignored.
   - The new-value warning is left out when the version is not read; an error on its decorators does not stop it.
   - A part class named like a requirement class is reported as "needs its own requirement decorator" (as before this task; the message does not fit).
+
+## T-56: Fix task after the second verification of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, not committed. Plan approved by maldun (chat, 2026-12-24).
+- Fixed:
+  - V-13: a base name means the first requirement of that name, in the reader and in the writer, so no chain of bases comes back to itself. The existing error of two definitions of one name is printed.
+  - V-12: a base with no class of that name above the version is reported; for the own name with a new message, "'A' is a version of itself: there is no requirement 'A' above it".
+  - V-14: only a class with a requirement class as its base is asked for a decorator; `_part_names` (now with `_plain_bases`) no longer lets a class without a base hide a part of its name.
+  - Q-1: the six `Example:` lines. Q-2: REQ-SRD-127 on the V-1 test.
+- Tests first: V-13 (3 cases, each still running after 60 s), V-12 (3) and V-14 (2) failed on the code before the fix. The V-13 cases run the translator in a subprocess with a time limit of 60 s.
+- Found on the way:
+  - With the part written first, V-14 gave a second wrong message, "has a base that is no part class" (in the plan, not in the report).
+  - A **nested** part class named like a requirement (`Outer.Twice`) was wrongly an error; it is now written as a nested part. New test, fails on the code of `26492ae`.
+  - The `complexity` stage caught `_part_names` at 9 in the first stage run; the filter became `_plain_bases`.
+- Tests (own feedback, not verification): all 15 stages pass on the final source (dirty tree, not a CI run): unit 630, accept 858, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The test of the nested part came after that run; format, lint and unit (631) pass with it. The SysML text and messages of the 19 files of `examples/` are identical to those before the first change; `rounds/07/try/check.sh`: 0 of 19 examples differ. `test_doc_check.py` on `tests/unit` still reports older errors, none of them in the V-12 to V-14 or Q-1 tests.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for the review:
+  - The new message text of V-12.
+  - A version named like its base is reported by the name check, not by a message of its own; it is still read as a version first, so it can also get the new-value warning.
+  - "First of a name" is not what Python does (the last definition wins). It matters only in files that are rejected anyway.
