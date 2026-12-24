@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Attributes connected without ports: SKETCH of how SnakeOIL could read.
+
+It does NOT translate today and decides nothing. What works today is in
+`attribute_connections_today.pyoil`. The lines marked `#|` are the SysML v2 text meant by
+the class above them.
+
+New in this sketch: `bind`, `invariant`, `Connection`. Known names in a new place: `connect`
+and `flow` between attributes, `Param` in a part, an attribute as a default value.
+"""
+
+from snakeoil import (
+    Connection,
+    In,
+    Out,
+    Param,
+    Part,
+    attribute,
+    bind,
+    connect,
+    flow,
+    invariant,
+)
+
+
+class Motor(Part):
+    speed: attribute[float]
+    torque: Param[Out, float]  # a directed attribute, not a port
+
+
+class Gearbox(Part):
+    input_speed: attribute[float]
+    input_torque: Param[In, float]
+
+
+#| part def Motor { attribute speed : Real; out attribute torque : Real; }
+#| part def Gearbox { attribute input_speed : Real; in attribute input_torque : Real; }
+
+# --- The values are equal --------------------------------------------------------------
+
+
+class Bound(Part):
+    """1. Binding: both values are the same at all times; there is no direction."""
+
+    motor: Motor
+    gearbox: Gearbox
+    bind(motor.speed, gearbox.input_speed)  # noqa: F821
+
+
+#| part def Bound {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     bind motor.speed = gearbox.input_speed;
+#| }
+
+
+class Shown(Part):
+    """2. Value at the declaration: a new attribute that equals another one."""
+
+    motor: Motor
+    shown_speed: attribute[float] = motor.speed  # noqa: F821
+
+
+#| part def Shown {
+#|     part motor : Motor;
+#|     attribute shown_speed : Real = motor.speed;
+#| }
+
+
+class Geared(Part):
+    """3. Constraint: any relation between the values, here with a ratio."""
+
+    motor: Motor
+    gearbox: Gearbox
+    ratio: attribute[float]
+    geared = invariant(lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed)
+
+
+#| part def Geared {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     attribute ratio : Real;
+#|     assert constraint geared { gearbox.input_speed == ratio * motor.speed }
+#| }
+
+# --- A value is passed on --------------------------------------------------------------
+
+
+class Directed(Part):
+    """4. Flow from an `out` attribute to an `in` attribute."""
+
+    motor: Motor
+    gearbox: Gearbox
+    torque_flow = flow(motor.torque, gearbox.input_torque)  # noqa: F821
+
+
+#| part def Directed {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     flow torque_flow from motor.torque to gearbox.input_torque;
+#| }
+
+
+class Undirected(Part):
+    """5. Flow without directions: the pilot takes it; SnakeOIL could refuse it."""
+
+    motor: Motor
+    gearbox: Gearbox
+    speed_flow = flow(motor.speed, gearbox.input_speed)  # noqa: F821
+
+
+#| part def Undirected {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     flow speed_flow from motor.speed to gearbox.input_speed;
+#| }
+
+# --- A link that does NOT say that the values are equal --------------------------------
+
+
+class Linked(Part):
+    """6. Plain connection. Use `bind` if the values are meant to be equal."""
+
+    motor: Motor
+    gearbox: Gearbox
+    speed_link = connect(motor.speed, gearbox.input_speed)  # noqa: F821
+
+
+#| part def Linked {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     connection speed_link connect motor.speed to gearbox.input_speed;
+#| }
+
+
+class SpeedLink(Connection):
+    driving: attribute[float]
+    driven: attribute[float]
+
+
+class LinkedByType(Part):
+    """7. Connection with a definition of its own, which names the two ends."""
+
+    motor: Motor
+    gearbox: Gearbox
+    speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)  # noqa: F821
+
+
+#| connection def SpeedLink {
+#|     end attribute driving : Real;
+#|     end attribute driven : Real;
+#| }
+#| part def LinkedByType {
+#|     part motor : Motor;
+#|     part gearbox : Gearbox;
+#|     connection speed_link : SpeedLink
+#|         connect driving ::> motor.speed to driven ::> gearbox.input_speed;
+#| }
+
+# --- Not a variant ---------------------------------------------------------------------
+# An `interface` between attributes is an error in SysML v2: its ends must be ports.

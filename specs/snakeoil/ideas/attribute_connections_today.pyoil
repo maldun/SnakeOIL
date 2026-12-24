@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Two parts share a speed: what SnakeOIL can say about it today. This file translates.
+
+The other ways to connect attributes are in `attribute_connections_sketch.pyoil`.
+"""
+
+from snakeoil import (
+    Attribute,
+    Conjugate,
+    Out,
+    Part,
+    Port,
+    PortDef,
+    attribute,
+    connect,
+    requirement,
+)
+
+# --- Without ports: a requirement says that the values are equal -----------------------
+
+
+class Motor(Part):
+    speed: attribute[float]
+
+
+class Gearbox(Part):
+    input_speed: attribute[float]
+
+
+class Drive(Part):
+    motor: Motor
+    gearbox: Gearbox
+
+
+@requirement(id="REQ-DRIVE-001")
+class SameSpeed:
+    """The gearbox turns as fast as the motor."""
+
+    subject = Drive
+    constraint = lambda d: d.motor.speed == d.gearbox.input_speed
+
+
+# --- With ports: an interface between the parts ----------------------------------------
+
+
+class Speed(Attribute):
+    """The speed of the shaft."""
+
+
+class ShaftPort(PortDef):
+    speed: Port[Out, Speed]
+
+
+class DriveWithPorts(Part):
+    class DrivingMotor(Part):
+        shaft: ShaftPort
+
+    class DrivenGearbox(Part):
+        shaft: Conjugate[ShaftPort]
+
+    link = connect(DrivingMotor.shaft, DrivenGearbox.shaft)
