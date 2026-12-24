@@ -1,0 +1,132 @@
+# Goal G-CONNECT – Values of parts are connected without ports
+
+Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-x requirement-sign (`Accepted by`, at the merge)
+
+- Kind: iteration
+- Parent: –
+- Statement: A person connects attributes of parts directly, without defining a port for each, and says which kind of connection is meant: the values are equal or related, a value is passed on, or the two are only linked.
+- Exit criterion: OC-1 to OC-5 hold for the eight variants of the sketch; VAL-nnn to be set in Plan.
+- Supervision: supervised
+- Accepted by:
+- Line of work: goal/connect
+- Subgoals: G-CONNECT.VALUE, G-CONNECT.LINK
+- Status: Proposed
+- Note (2026-12-24): asked for by maldun, drafted by the agent. The variants and their numbers are those of `ideas/attribute_connections_sketch.pyoil`; what works today is in `ideas/attribute_connections_today.pyoil`. The spellings there are proposals.
+- Order (proposed): VALUE first; it settles how a value of a part is named, which LINK uses too.
+- Arrow (maldun, 2026-12-24): `a >> b` is used only where there is a direction (ports, directed attributes) and means "goes from out to in"; everything else is written with a word. This adds variant 8, the arrow between ports, to LINK.
+- No new top-level item: FR-3 already names attributes and connections.
+
+## Outcome criteria
+| ID | Expected outcome | Derived from |
+|---|---|---|
+| OC-1 | Given a motor and a gearbox, when a person states that their speeds are equal, or related by a ratio, then the result says exactly that, and no port had to be defined | FR-2, FR-3 |
+| OC-2 | Given the same two parts, when a person states that the torque is passed from one to the other, or that two values are linked, then the result has that connection with its ends and, where stated, its direction and its kind | FR-2, FR-3 |
+| OC-3 | Given one model per variant, when the results are given to the reference tooling, then each is accepted without an error or a warning | FR-2 |
+| OC-4 | Given each of these faults in turn (an end that does not exist, two ends whose types do not fit, an arrow or a flow against the stated directions), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
+| OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
+
+## Dependencies and bounds
+| Item (DEP-n / HR-nnn) | Real or stand-in | Note |
+|---|---|---|
+| Translator and reference check of G-MVP | real | The pinned pilot accepts the SysML text of all eight variants. It also accepts reversed flows and interfaces and out to out without a warning, so the translator has to check directions (tried 2026-12-24) |
+| G-BEHAVIOR.DEMAND | in Verify, not merged | It changes how a formal statement is written and read; variant 3 (relation) should use the same form. Merge it first, or agree the form |
+
+## Split check
+| Suggestion | Decision (split / keep together) | Reason | Date |
+|---|---|---|---|
+| Variants 1 to 3 (equal, value at the declaration, relation) and 4 to 8 (flows, links, arrow between ports) | split: VALUE and LINK | maldun: one subgoal for the first three, one for the rest. The first three say something about the values, the others do not say that they are equal | 2026-12-24 |
+| Attribute connected to a port | open, not in this goal | Not one of the variants; ports keep the form they have | 2026-12-24 |
+
+## Scope
+| Item | In/Out | Reason |
+|---|---|---|
+| FR-1 | in | The new forms stay ordinary Python |
+| FR-2 | in |  |
+| FR-3 | in | partly: connections between attributes, and the arrow between ports; `connect` between ports stays valid |
+| FR-4 | out | A relation between values is part of the architecture here, not a requirement with an ID |
+| FR-5 | out | Flows between actions stay as they are |
+| FR-6 | out | Not touched by this goal; unchanged |
+| FR-7 | out | Not touched by this goal; unchanged |
+| FR-8 | out | Later goal G-REVERSE |
+| FR-9 | out | Not touched by this goal; unchanged |
+| FR-10 | out | Open question 5: compare with a public example that uses these forms |
+| FR-11 | out | Not touched by this goal; unchanged |
+| FR-12 | out | Not touched by this goal; unchanged |
+| FR-13 | in | partly: messages about the new forms |
+| FR-14 | out | Belongs to G-IMPORT |
+| FR-15 | out | Not touched by this goal; unchanged |
+| FR-16 | out | Not touched by this goal; unchanged |
+| FR-17 | out | Not touched by this goal; unchanged |
+| FR-18 | out | Not touched by this goal; unchanged |
+| FR-19 | out | Not touched by this goal; unchanged |
+| FR-20 | out | Not touched by this goal; unchanged |
+| FR-21 | out | Belongs to G-BEHAVIOR.UNSAFE |
+| FR-22 | out | Belongs to G-IMPORT.PROMISE |
+| FR-23 | out | Not touched by this goal; unchanged |
+| FR-24 | in | partly: a model with the new forms still runs as ordinary Python |
+| FR-25 | out | Not touched by this goal; unchanged |
+| FR-26 | out | Not touched by this goal; unchanged |
+| FR-27 | out | Not touched by this goal; unchanged |
+| FR-28 | out | Belongs to G-CHECK |
+| NFR-1 | out | Not touched by this goal; unchanged |
+| NFR-2 | out | Not touched by this goal; unchanged |
+| NFR-3 | in | partly: wrong use of the new forms |
+| NFR-4 | out | Not touched by this goal; unchanged |
+| NFR-5 | out | Not touched by this goal; unchanged |
+| NFR-6 | out | Not touched by this goal; unchanged |
+| NFR-7 | out | Not touched by this goal; unchanged |
+| NFR-8 | out | Not touched by this goal; unchanged |
+| NFR-9 | out | Not touched by this goal; unchanged |
+| NFR-10 | out | Belongs to G-CONCEPT.SPLIT |
+| NFR-11 | out | Belongs to G-CONCEPT.PROOF |
+| NFR-13 | out | Belongs to G-OVERLAY |
+| NFR-14 | out | Belongs to G-CHECK |
+| STAB-1 | out | Not touched by this goal; unchanged |
+
+## Parts
+| Part | Real or stand-in | Notes |
+|---|---|---|
+| Vocabulary, structure reader, model, structure writer | real | Extended by both subgoals |
+| Reference check | real | Used as it is |
+
+## Frozen requirements
+| Requirement | Shared by | Reason |
+|---|---|---|
+| FR-1 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name a value of a part |
+| FR-2 | G-CONNECT.VALUE, G-CONNECT.LINK | Same meaning in the result |
+| FR-3 | G-CONNECT.VALUE, G-CONNECT.LINK | Both extend what can be connected |
+| FR-13 | G-CONNECT.VALUE, G-CONNECT.LINK | Same form of message |
+| FR-24 | G-CONNECT.VALUE, G-CONNECT.LINK | Same rule for every new form |
+| NFR-3 | G-CONNECT.VALUE, G-CONNECT.LINK | Same failure rule |
+
+## Agreement
+| Subgoal | Agreed by | Date |
+|---|---|---|
+| G-CONNECT.VALUE |  |  |
+| G-CONNECT.LINK |  |  |
+
+## Phases
+| Phase | State | Record or reason |
+|---|---|---|
+| Explore | in progress | `ideas/attribute_connections_sketch.pyoil`, `ideas/attribute_connections_today.pyoil`; open questions below |
+| Plan | open |  |
+| Implement | open |  |
+| Verify | open |  |
+| Commit | open |  |
+| Deploy | open |  |
+| Validate | open |  |
+
+## Joint amendments
+| ID | Requirement | Agreed by | Date |
+|---|---|---|---|
+
+## Open questions
+| No. | Question | Goal | Proposal of the agent | Decision (maldun) |
+|---|---|---|---|---|
+| 1 | How is a value of a part named: by the member (`motor.speed`) or by the class (`Motor.speed`, as `connect` does for ports today)? | both | By the member: it also works for two parts of the same type. Costs `# noqa: F821` on each such line, as `perform` does | |
+| 2 | Names of the new words | both | `bind`, `invariant`, `Connection`; `bind(a, b)` as a call. `a @ bind @ b` works too, but says nothing more than the call | 2026-12-24: `bind(a, b)` and `connect(a, b)` as calls for connections without a direction, no `@`. Still open: the names `invariant` and `Connection` |
+| 3 | Two ends whose types do not fit: the pilot only warns for a binding and says nothing for a link | both | An error in all variants | |
+| 4 | A flow between two values without a direction (variant 5) | LINK | Translate it, with a warning that the direction is missing | |
+| 5 | Is a public OMG example with these forms compared as well (FR-10)? | both | Look for one in Explore; if there is one, take FR-10 in | |
+| 6 | An arrow between ports that both send and receive | LINK | An error that names `connect(a, b)` | |
+| 7 | A directed attribute is no plain number for the type checker, so `motor.torque + 1.0` fails in mypy | LINK | Settle in Plan whether a formula may use it and how | |

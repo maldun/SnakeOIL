@@ -1,0 +1,109 @@
+# Goal G-CONNECT.VALUE – Values are equal or related
+
+Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-x requirement-sign (`Accepted by`, at the merge)
+
+- Kind: subgoal
+- Parent: G-CONNECT
+- Statement: A person states in the model that two values are equal, that a new value equals an existing one, or that values are related by a formula.
+- Exit criterion: OC-1 to OC-5 hold for variants 1 to 3 of the sketch; VAL-nnn to be set in Plan.
+- Supervision: supervised
+- Accepted by:
+- Line of work: goal/connect.value
+- Subgoals: –
+- Status: Proposed
+- Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
+
+## Outcome criteria
+| ID | Expected outcome | Derived from |
+|---|---|---|
+| OC-1 | Given a motor and a gearbox in one drive, when a person states that the two speeds are equal, then the result says that both have the same value at all times | FR-2, FR-3 |
+| OC-2 | Given a drive that shows the speed of its motor, when the shown value is declared as the speed of the motor, then the result has the new value and says that it equals the speed | FR-2, FR-3 |
+| OC-3 | Given a drive with a ratio, when a person states the speed of the gearbox as ratio times the speed of the motor, then the result asserts this relation for every such drive, not as a requirement that may be missed | FR-2, FR-3 |
+| OC-4 | Given a value that does not exist, or a text set equal to a number, when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
+| OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
+
+## Dependencies and bounds
+| Item (DEP-n / HR-nnn) | Real or stand-in | Note |
+|---|---|---|
+| Reference check of G-MVP | real |  |
+| G-BEHAVIOR.DEMAND | in Verify, not merged | Form of the relation in OC-3 |
+
+## Split check
+| Suggestion | Decision (split / keep together) | Reason | Date |
+|---|---|---|---|
+| Relation (variant 3) in a subgoal of its own, because it depends on DEMAND | keep together | maldun: the first three belong together; if DEMAND is late, variants 1 and 2 can be built first | 2026-12-24 |
+
+## Scope
+| Item | In/Out | Reason |
+|---|---|---|
+| FR-1 | in | Frozen at G-CONNECT |
+| FR-2 | in | Frozen at G-CONNECT |
+| FR-3 | in | Frozen at G-CONNECT; here: equal and related values |
+| FR-4 | out | Not touched by this goal; unchanged |
+| FR-5 | out | Not touched by this goal; unchanged |
+| FR-6 | out | Not touched by this goal; unchanged |
+| FR-7 | out | Not touched by this goal; unchanged |
+| FR-8 | out | Not touched by this goal; unchanged |
+| FR-9 | out | Not touched by this goal; unchanged |
+| FR-10 | out | Not touched by this goal; unchanged |
+| FR-11 | out | Not touched by this goal; unchanged |
+| FR-12 | out | Not touched by this goal; unchanged |
+| FR-13 | in | Frozen at G-CONNECT |
+| FR-14 | out | Belongs to G-IMPORT |
+| FR-15 | out | Not touched by this goal; unchanged |
+| FR-16 | out | Not touched by this goal; unchanged |
+| FR-17 | out | Not touched by this goal; unchanged |
+| FR-18 | out | Not touched by this goal; unchanged |
+| FR-19 | out | Not touched by this goal; unchanged |
+| FR-20 | out | Not touched by this goal; unchanged |
+| FR-21 | out | Belongs to G-BEHAVIOR.UNSAFE |
+| FR-22 | out | Belongs to G-IMPORT.PROMISE |
+| FR-23 | out | Not touched by this goal; unchanged |
+| FR-24 | in | Frozen at G-CONNECT; partly, as there |
+| FR-25 | out | Not touched by this goal; unchanged |
+| FR-26 | out | Not touched by this goal; unchanged |
+| FR-27 | out | Not touched by this goal; unchanged |
+| FR-28 | out | Belongs to G-CHECK |
+| NFR-1 | out | Not touched by this goal; unchanged |
+| NFR-2 | out | Not touched by this goal; unchanged |
+| NFR-3 | in | Frozen at G-CONNECT |
+| NFR-4 | out | Not touched by this goal; unchanged |
+| NFR-5 | out | Not touched by this goal; unchanged |
+| NFR-6 | out | Not touched by this goal; unchanged |
+| NFR-7 | out | Not touched by this goal; unchanged |
+| NFR-8 | out | Not touched by this goal; unchanged |
+| NFR-9 | out | Not touched by this goal; unchanged |
+| NFR-10 | out | Belongs to G-CONCEPT.SPLIT |
+| NFR-11 | out | Belongs to G-CONCEPT.PROOF |
+| NFR-13 | out | Belongs to G-OVERLAY |
+| NFR-14 | out | Belongs to G-CHECK |
+| STAB-1 | out | Not touched by this goal; unchanged |
+
+## Parts
+| Part | Real or stand-in | Notes |
+|---|---|---|
+| Vocabulary, structure reader, model, structure writer | real | New: binding, relation; extended: value of an attribute |
+| Expressions of the requirement reader and writer | real | Used for the relation |
+
+## Frozen requirements
+| Requirement | Shared by | Reason |
+|---|---|---|
+
+## Agreement
+| Subgoal | Agreed by | Date |
+|---|---|---|
+
+## Phases
+| Phase | State | Record or reason |
+|---|---|---|
+| Explore | in progress | Scope given by G-CONNECT; sketch, variants 1 to 3 |
+| Plan | open |  |
+| Implement | open |  |
+| Verify | open |  |
+| Commit | open |  |
+| Deploy | open |  |
+| Validate | open |  |
+
+## Joint amendments
+| ID | Requirement | Agreed by | Date |
+|---|---|---|---|

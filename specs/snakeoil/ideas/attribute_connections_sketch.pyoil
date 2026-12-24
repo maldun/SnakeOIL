@@ -5,16 +5,24 @@ It does NOT translate today and decides nothing. What works today is in
 `attribute_connections_today.pyoil`. The lines marked `#|` are the SysML v2 text meant by
 the class above them.
 
-New in this sketch: `bind`, `invariant`, `Connection`. Known names in a new place: `connect`
-and `flow` between attributes, `Param` in a part, an attribute as a default value.
+New in this sketch: `bind`, `invariant`, `Connection` and the arrow `>>`. Known names in a
+new place: `connect` and `flow` between attributes, `Param` in a part, an attribute as a
+default value.
+
+The arrow always means "goes from out to in" (maldun, 2026-12-24). Whatever has no direction
+is written with a word: `bind`, `connect`, `flow`.
 """
 
 from snakeoil import (
+    Attribute,
+    Conjugate,
     Connection,
     In,
     Out,
     Param,
     Part,
+    Port,
+    PortDef,
     attribute,
     bind,
     connect,
@@ -91,7 +99,7 @@ class Directed(Part):
 
     motor: Motor
     gearbox: Gearbox
-    torque_flow = flow(motor.torque, gearbox.input_torque)  # noqa: F821
+    torque_flow = motor.torque >> gearbox.input_torque  # noqa: F821
 
 
 #| part def Directed {
@@ -155,6 +163,47 @@ class LinkedByType(Part):
 #|     part gearbox : Gearbox;
 #|     connection speed_link : SpeedLink
 #|         connect driving ::> motor.speed to driven ::> gearbox.input_speed;
+#| }
+
+# --- The arrow between ports -----------------------------------------------------------
+
+
+class Power(Attribute):
+    """What the shaft carries."""
+
+
+class ShaftPort(PortDef):
+    power: Port[Out, Power]
+
+
+class DrivingMotor(Part):
+    shaft: ShaftPort
+
+
+class DrivenGearbox(Part):
+    shaft: Conjugate[ShaftPort]
+
+
+class WithPorts(Part):
+    """8. Short form of `connect(...)` between ports; both ways of writing stay valid.
+
+    An error if the arrow points from in to out, or if a port both sends and receives: then
+    `connect(...)` is the right form, because it claims no direction.
+    """
+
+    motor: DrivingMotor
+    gearbox: DrivenGearbox
+    shaft_link = motor.shaft >> gearbox.shaft  # noqa: F821
+
+
+#| attribute def Power;
+#| port def ShaftPort { out power : Power; }
+#| part def DrivingMotor { port shaft : ShaftPort; }
+#| part def DrivenGearbox { port shaft : ~ShaftPort; }
+#| part def WithPorts {
+#|     part motor : DrivingMotor;
+#|     part gearbox : DrivenGearbox;
+#|     interface shaft_link connect motor.shaft to gearbox.shaft;
 #| }
 
 # --- Not a variant ---------------------------------------------------------------------
