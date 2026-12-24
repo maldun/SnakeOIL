@@ -58,6 +58,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-27 | out | G-OVERLAY |
 | FR-28 | out | G-CHECK |
 | NFR-13 | out | G-OVERLAY |
+| NFR-14 | out | Belongs to G-CHECK |
 | NFR-10 | out | Goal G-CONCEPT.SPLIT |
 | NFR-11 | out | Goal G-CONCEPT.PROOF |
 | FR-1 | out | Not touched by this goal; unchanged |

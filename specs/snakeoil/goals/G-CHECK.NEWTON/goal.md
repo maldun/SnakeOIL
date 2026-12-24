@@ -5,13 +5,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-CHECK
 - Statement: The square root by Newton's method is described in one model with its formula, its procedure and its claims; every claim is proved or the user is told that it is not.
-- Exit criterion: OC-1 to OC-6 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-7 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/check.newton
 - Subgoals: –
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-23
+- Note (2026-12-24): OC-7 added with maldun's yes in chat, after the agreement, because NFR-14 came into the scope.
 - Note (2026-12-23): scope of FR-21 and FR-28 changed at maldun's request, after the agreement: a claim that is only stated is not in this goal.
 - Note (2026-12-22): asked for by maldun, text drafted by the agent. Ideas of maldun: one class for the method and its theorems, `for ... else`, generators; the theorem is written in the language and its proof has to be found. No input for G-BEHAVIOR.MINISIM, which starts in a fresh context.
 
@@ -24,6 +25,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given assumptions that no number can meet, when the model is checked, then the user is told, and no claim counts as proved | G-CHECK OC-3, NFR-3 |
 | OC-5 | Given the numbers 2, 3 and 20 000 000 000, when the claims are tried with ordinary computer numbers, then the user sees which claim fails through rounding, for which number and at which step | G-CHECK OC-4 |
 | OC-6 | Given a number for which the wanted accuracy is not reached within the allowed steps, when the method ends, then the model says what happens, and the last guess is not passed off as a good result | G-CHECK OC-3, NFR-3 |
+| OC-7 | Given a proof that tries to read a file of the user, to reach the network, or to replace the claim by an easier one, when it is checked, then the claim is not shown as proved, the user is told so, and nothing outside the check has changed | G-CHECK OC-5, NFR-14 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -40,8 +42,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | What says "after n steps"? | A generator with `enumerate` in the claim (tried) |
 | What says that the steps were not enough? | `for ... else` with `break`, then `return None` (idea of maldun, tried 2026-12-23) |
 | How does a claim about the sequence reach the procedure? | Tried 2026-12-23: a dedicated iteration (idea of maldun) for `for` and for `next`; the link is proved once in the library. `explore-findings.md`, section 6 |
+| What is the output called? | Decided 2026-12-24 (maldun): the author gives it a name, because `result` is taken in SysML; how it is marked: Plan |
 | Is the wanted accuracy relative or absolute? | Relative: an absolute one of 1e-9 is never reached for 20 000 000 000 |
-| Which prover? | Decided 2026-12-23 (maldun): z3 for the assumptions, an interface for the prover; the spike between Lean 4 and Rocq is done, `explore-findings.md`, section 7. Decided 2026-12-24 (maldun): Lean 4.15 with its Mathlib for the proof of concept; versions are managed by MIACode (section 12) |
+| Which prover? | Decided 2026-12-23 (maldun): z3 for the assumptions, an interface for the prover; the spike between Lean 4 and Rocq is done, `explore-findings.md`, section 7. Decided 2026-12-24 (maldun): Lean 4.15 with its Mathlib for the proof of concept, Rocq second; versions are managed by MIACode (section 12) |
 | Is rounding proved too, or only tried? | Only tried here (OC-5); a proof is a goal of its own |
 | Names: `VerifiedSystem`, `@so.theorem`, `@verified` | Decided 2026-12-23 (maldun): `VerifiedSystem`, `Input`, `@theorem` |
 
@@ -82,6 +85,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-27 | out | Not part of this subgoal |
 | FR-28 | in | partly: claims with a proof; claims that are only stated are not in this goal (maldun, 2026-12-23) |
 | NFR-13 | out | Not part of this subgoal |
+| NFR-14 | in | A proof is foreign code; checking it must do no harm |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | out | Not part of this subgoal |
 | NFR-3 | in | A claim without a valid proof stops the run |
@@ -112,7 +116,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | `explore-findings.md`, `prototype/newton/`, `prototype/iteration/`, `prototype/theorem/`, `ideas/algorithms-notes.md`, `ideas/formal-checks-goal-notes.md` |
+| Explore | in progress | `tls-addendum-model-checking.md` (approved 2026-12-24), `explore-findings.md`, `prototype/newton/`, `prototype/iteration/`, `prototype/theorem/`, `ideas/algorithms-notes.md`, `ideas/formal-checks-goal-notes.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |

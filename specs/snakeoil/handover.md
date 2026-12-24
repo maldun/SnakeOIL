@@ -9,6 +9,7 @@ Explore is not finished: no gate is signed.
 **Read first:** `goals/G-CHECK.NEWTON/explore-findings.md` (summary at the top, the example in section 8). Not for MINISIM.
 
 **Decided by maldun.**
+- 2026-12-24: the form with `guesses`; Rocq second; the author names the output (`result` is taken in SysML); MIACode tests the four claims with open models.
 - The iteration is a member with a name: `self.guesses` returns `so.Iteration(first=..., step=..., max_steps=...)`. The procedure uses `for`, or `iter` and `next`. Not `for x in self`, no `islice`, no loop with variables of its own.
 - Names: `VerifiedSystem`, `Input`, `@theorem`. Every claim needs a proof; claims that are only stated are not in this goal (FR-21 out, FR-28 partly, scope table changed; "part of OC-4" removed from the parent).
 - z3 checks whether the assumptions can be met. Proofs go through an interface to a prover.
@@ -42,18 +43,14 @@ Explore is not finished: no gate is signed.
 **Nothing is running.**
 
 **Open, in this order.**
-1. The questions under "Waiting for maldun".
-2. The four claims with open models and Lean 4.15, and whether the skill for proofs helps an 8B model: both belong to MIACode now (proposal). To run here: `cd specs/snakeoil/prototype/prover-model && ATTEMPTS=1 TASKS="stays_above converges result_is_good arrives" bash run_all.sh` (one to three hours).
-3. TLS gate and prototype question, then Plan (Sonnet).
+1. Done 2026-12-24: `tls-addendum-model-checking.md` approved and merged (part Model checking, NFR-14, fingerprint `ea6493d8ccc1`; its line `Approved by` is empty). Its outcome is OC-7 in NEWTON and OC-5 in G-CHECK.
+2. **Next: prototype round 08**, signed by maldun on 2026-12-24 (`prototype/rounds/08/run.md`). On Sonnet, in the new worktree `.claude/worktrees/prototype-newton`, branch `prototype/newton` from `goal/check.newton`.
+3. Plan (Sonnet). Implement needs G-BEHAVIOR.DEMAND merged.
 
 **Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. Not committed there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
 
 **Waiting for maldun.**
-- Is the form with the member `guesses` right? Proposal: yes; it works in Python, Lean, Rocq and SysML.
-- What is the output called in SysML, where `result` is taken? Proposal: the author gives it a name.
-- Rocq as the second prover? Proposal: yes.
 - The row for NEWTON in the Agreement table of G-CHECK is empty. OC-4 of G-CHECK has no subgoal now.
-- The TLS gate and the question of a living prototype at the end of Explore.
 
 **Easy to get wrong.**
 - `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: Mathlib is read from the hard disk.

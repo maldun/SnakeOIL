@@ -6,18 +6,21 @@ Experiment: `prototype/newton/` (throwaway, Lean 4.36 without Mathlib, z3 5.4.1)
 ## Summary
 - **It works.** The square root by Newton's method stands in one class; its four claims are proved, two of them about the
   procedure. Changed models and bad proofs were refused.
-- **Form (proposed):** a dedicated iteration, idea of maldun. It is a member with a name
+- **Form (decided 2026-12-24):** a dedicated iteration, idea of maldun. It is a member with a name
   (`self.guesses`), used with `for` or with `iter` and `next`. Sections 6 and 8. It replaces forms A and B of section 1.
-- **Prover:** Lean 4.15 with Mathlib (decided 2026-12-24, section 12), Rocq second (proposed), both behind one interface. z3 checks the assumptions (decided). Section 7.
+- **Prover:** Lean 4.15 with Mathlib (decided 2026-12-24, section 12), Rocq second, both behind one interface. z3 checks the assumptions (decided). Section 7.
 - **SysML:** the iteration has a SysML form, written by hand. It calculates the same as the Python model (section 11).
 - **Not done:** the translator reads none of this.
 
-**Open for maldun**
-| # | Question | Proposal of the agent |
+**Decided by maldun on 2026-12-24**
+| # | Question | Answer |
 |---|---|---|
 | 1 | Is the form with a member `guesses` right? | yes |
-| 2 | Lean first, with Mathlib? | **decided 2026-12-24: Lean 4.15 with its Mathlib** for the proof of concept (section 12). Rocq as second: open |
+| 2 | Which prover first? | Lean 4.15 with its Mathlib (section 12); Rocq is the second |
 | 3 | What is the output called in SysML, where `result` is taken? | the author gives it a name (section 11) |
+| 4 | Who tests the four claims with open models? | MIACode |
+
+**Gate of Explore:** `tls-addendum-model-checking.md`, approved and merged on 2026-12-24. **Open:** the prototype, `prototype/rounds/08/run.md`.
 
 ## 1. How a proof reaches the procedure
 | Form | How | Extra proof | Needs EFFECT |
@@ -316,8 +319,8 @@ Both loops of section 6 would give the same SysML. No state changes, so EFFECT i
 **Limits:** `Real` is exact by its meaning, the pilot calculates with floats. That a claim is proved, and by which prover, does not stand in
 the SysML yet (OC-2 asks for the report, not for the model). The checks went up to 6 steps, one result by hand with 45.
 
-**Open for maldun:** what is the output called in SysML? Proposals: (a) the author gives it a name, which is also the clearest for the
-reader; (b) the translator renames `result` by a fixed rule and says so. The agent recommends (a).
+**Decided by maldun (2026-12-24):** the author gives the output a name. Open for Plan: how the author marks which method is the output
+(today it is known by the name `result`), and the message when a name is taken in SysML.
 
 ## 12. Version of Lean and who manages it (maldun, 2026-12-24)
 - **Lean 4.15 with its Mathlib** for the proof of concept, because open models learnt it. No 4.36 until there is a reason.

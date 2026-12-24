@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: iteration
 - Parent: –
 - Statement: A person learns from the model itself whether its rules hold, whether they contradict each other, and which of its claims are proved and which are only stated.
-- Exit criterion: OC-1 to OC-4 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-5 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/check
@@ -20,6 +20,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-2 | Given the alarm clock with its eight rules, when it is checked, then each is reported as proved; given a changed step that breaks one, then the rule is named with an example of how it comes to that | FR-7, FR-13 |
 | OC-3 | Given a numerical method with its claims, when it is checked, then the person sees for each claim whether it is proved, and a claim without a valid proof stops the run | FR-28, FR-4, FR-13 |
 | OC-4 | Given a claim that is only stated, when the result is read, then nobody can take it for proved | FR-21, NFR-3 |
+| OC-5 | Given a proof that tries to read a file of the user, to reach the network, or to replace the claim by an easier one, when it is checked, then the claim is not shown as proved, the user is told so, and nothing outside the check has changed | NFR-14 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -65,6 +66,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-27 | out | Not needed for this goal |
 | FR-28 | in | Own item of this goal |
 | NFR-13 | out | Not needed for this goal |
+| NFR-14 | in | A proof is foreign code; checking it must do no harm |
 | NFR-1 | out | Not needed for this goal |
 | NFR-2 | out | Not needed for this goal |
 | NFR-3 | in | A run without a valid proof does not look successful |

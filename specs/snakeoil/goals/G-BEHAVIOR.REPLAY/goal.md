@@ -78,6 +78,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-27 | out | Not part of this step |
 | FR-28 | out | G-CHECK |
 | NFR-13 | out | Not part of this step |
+| NFR-14 | out | Belongs to G-CHECK |
 | NFR-1 | out | Home is G-BEHAVIOR.SELF; it holds for every step |
 | NFR-2 | out | Home is G-BEHAVIOR.EFFECT; it holds for every step |
 | NFR-3 | out | Home is G-BEHAVIOR.UNSAFE; it holds for every step |

@@ -1126,7 +1126,8 @@ package SnakeOILArchitecture {
     satisfy reqRqw015Node by system.writer.requirementWriter;
 }
 
-// Overall architecture, technology free: approved by maldun on 2026-12-22 (top-level-spec.md, 4.3).
+// Overall architecture, technology free: approved by maldun on 2026-12-22,
+// Model checking on 2026-12-24 (top-level-spec.md, 4.3).
 package SnakeOILOverall {
     item def Model { doc /* what the author writes; may use Python */ }
     item def DataFile { doc /* data of the project a model is built from */ }
@@ -1136,6 +1137,10 @@ package SnakeOILOverall {
     item def Result { doc /* the SysML model */ }
     item def Problem { doc /* place in the model and what is wrong */ }
     item def Verdict { doc /* accepted or not, and why */ }
+    item def UnderstoodModel { doc /* what the Core has understood of a model */ }
+    item def Evidence { doc /* a proof for claims of a model; foreign code */ }
+    item def Finding { doc /* one claim: holds or not, and what the answer rests on */ }
+    item def Judgement { doc /* the answer of a prover for one claim */ }
 
     part def Vocabulary { out item words : Words; }
     part def Overlay {
@@ -1158,6 +1163,7 @@ package SnakeOILOverall {
         in item words : Words;
         in item models : ModelSet;
         in item draft : PlainModel;
+        out item understood : UnderstoodModel;
         out item result : Result;
         out item problems : Problem;
     }
@@ -1165,12 +1171,23 @@ package SnakeOILOverall {
         in item fromOverlay : Problem;
         in item fromFinding : Problem;
         in item fromCore : Problem;
+        in item fromChecking : Problem;
         out item shown : Problem;
     }
     part def ReferenceCheck {
         in item result : Result;
         out item verdict : Verdict;
     }
+
+    part def ModelChecking {
+        in item model : UnderstoodModel;
+        in item evidence : Evidence;
+        in item judgement : Judgement;
+        out item toJudge : Evidence;
+        out item findings : Finding;
+        out item problems : Problem;
+    }
+    part def Prover { in item toJudge : Evidence; out item judgement : Judgement; }
 
     part def SnakeOIL {
         part vocabulary : Vocabulary;
@@ -1179,6 +1196,9 @@ package SnakeOILOverall {
         part core : Core;
         part messages : Messages;
         part referenceCheck : ReferenceCheck;
+        part checking : ModelChecking;
+        flow of UnderstoodModel from core.understood to checking.model;
+        flow of Problem from checking.problems to messages.fromChecking;
 
         flow of Words from vocabulary.words to overlay.words;
         flow of Words from vocabulary.words to core.words;
@@ -1193,12 +1213,17 @@ package SnakeOILOverall {
         flow of Problem from core.problems to messages.fromCore;
     }
 
-    part def Author { out item model : Model; out item data : DataFile; in item problems : Problem; }
+    part def Author { out item evidence : Evidence; in item findings : Finding; out item model : Model; out item data : DataFile; in item problems : Problem; }
     part def CodingAgent { in item result : Result; }
     part context {
         part author : Author;
         part system : SnakeOIL;
         part codingAgent : CodingAgent;
+        part prover : Prover;
+        flow of Evidence from author.evidence to system.checking.evidence;
+        flow of Evidence from system.checking.toJudge to prover.toJudge;
+        flow of Judgement from prover.judgement to system.checking.judgement;
+        flow of Finding from system.checking.findings to author.findings;
         flow of Model from author.model to system.finding.files;
         flow of DataFile from author.data to system.overlay.data;
         flow of Problem from system.messages.shown to author.problems;

@@ -61,6 +61,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-27 | out | Not part of this subgoal |
 | FR-28 | out | G-CHECK |
 | NFR-13 | in | Own item of this subgoal |
+| NFR-14 | out | Belongs to G-CHECK |
 | NFR-1 | out | Not part of this subgoal |
 | NFR-2 | in | Same input, same plain model |
 | NFR-3 | in | Nothing written when a rule is broken |

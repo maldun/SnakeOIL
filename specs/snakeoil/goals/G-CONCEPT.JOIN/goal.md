@@ -123,6 +123,7 @@ satisfy(UseOtherFiles, by=SnakeOIL.ModelFinding)
 | NFR-10 | out | Not part of this subgoal |
 | NFR-11 | out | Not part of this subgoal |
 | NFR-13 | out | Not part of this subgoal |
+| NFR-14 | out | Belongs to G-CHECK |
 | STAB-1 | out | Not part of this subgoal |
 
 ## Parts

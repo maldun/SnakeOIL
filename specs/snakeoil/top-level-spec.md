@@ -21,7 +21,7 @@ All items of section 3, also those for later iterations. The current iteration i
 |---|---|---|---|
 | G-MVP.CORE: compile an OMG example | A programmer takes the public OMG Flashlight example (chosen by the owner 2026-11-16), writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
 | G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
-| G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28 | Needs a stable core language; separate risk (formal methods) |
+| G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28, NFR-14 | Needs a stable core language; separate risk (formal methods) |
 | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
 | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
 | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
@@ -128,6 +128,9 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
 - NFR-13 (Safety, reproducibility): Python code of a model runs only by the rules 1 to 3, 5 and 6 in section 3 of `tls-addendum-overlay.md`; rule 4 (time and chance) is part of NFR-2.
   - Outcome: Given a model whose code tries to read a file outside the project, to delete a file, or to reach the network, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.
 
+- NFR-14 (Safety): Checking a proof cannot read or change anything that was not given for the check, and a proof cannot change the claim it is meant to prove or the judgement about it.
+  - Outcome: Given a proof that tries to read a file of the user, to reach the network, or to replace the claim by an easier one, when it is checked, then the claim is not shown as proved, the user is told so, and nothing outside the check has changed.
+
 ### 3.3 Given constraints
 | Constraint | Source | Why it cannot be changed |
 |---|---|---|
@@ -174,6 +177,7 @@ No technology here: the picture stays the same if everything is built differentl
 | Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models, drafts of the Overlay to check | result, problems | exists as `reader/` and `writer/`, becomes strict |
 | Messages | Tells the author what is wrong and where | problems of the three parts above | messages | exists (`diagnostics.py`) |
 | Reference check | Asks the official tool whether it accepts a result | result | verdict | exists (`refcheck/`), learns to check files together |
+| Model checking | Finds out which claims of a model hold, and says what each answer rests on; changes neither the model nor the result | the understood model, evidence (a proof) | findings for each claim, problems | new (first form in `prototype/iteration/`) |
 
 ```text
 author ── model ──> Model finding ── files ──> Overlay <── data files ── author
@@ -181,15 +185,21 @@ author ── model ──> Model finding ── files ──> Overlay <── d
                       └──────┼── plain models ────┘
                              └── plain set ──> Core ── result ──> coding agent, Reference check
 Vocabulary ── words ──> Overlay, Core          Model finding, Overlay, Core ── problems ──> Messages ──> author
+
+Core ── understood model ──> Model checking <── evidence ── author (written by anyone, never trusted)
+Model checking <── claims and evidence, judgements ──> Prover (outside of SnakeOIL)
+Model checking ── findings ──> author          Model checking ── problems ──> Messages
 ```
 
 A model that is already plain goes from Model finding straight to the Core.
 
+Model checking gets the understood model from the Core and does not read the model a second time, so that what is proved is what is translated. The prover and whoever writes a proof are outside.
+
 The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
 
-**Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the rules of NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
+**Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the rules of NFR-13), Model finding (opens the files a model names, NFR-9), Core (takes in the text of plain models, runs nothing), and Model checking (evidence is foreign code, NFR-14).
 
-**Later parts,** drawn when their goal starts: Model checking (FR-6, FR-7, FR-22) and Way back (FR-8, SysML to a plain model). The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
+**Later parts,** drawn when their goal starts: Way back (FR-8, SysML to a plain model); with it the first level would have more than 7 parts, so the cut is looked at again then. Which part answers for FR-22 is decided with G-IMPORT.PROMISE. The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
 
 **Which part answers for what**
 
@@ -201,6 +211,7 @@ The Overlay writes no plain model that the Core would refuse: it shows the Core 
 | Core | FR-2, FR-18, FR-21, FR-27, NFR-2, NFR-5 |
 | Messages | FR-13 |
 | Reference check | FR-10 |
+| Model checking | FR-28, NFR-14; FR-6 and FR-7 when their goals start |
 | The whole system | FR-9, FR-11, FR-12, NFR-1, NFR-3, NFR-4, NFR-6, NFR-7, NFR-10, NFR-11, STAB-1 |
 
 Where two parts work on one item, the one named here answers for it. FR-24: the Overlay writes the plain model, the Core translates it. FR-26: the Overlay finds a missing promise, the Core keeps the promise in the result.
@@ -208,7 +219,7 @@ Where two parts work on one item, the one named here answers for it. FR-24: the 
 Decided cuts (maldun, 2026-12-22): reading and writing together in one Core; Model finding as a part of its own. Alternatives, open questions with their defaults and what is left to the high-level spec: `tls-addendum-overall-architecture.md`, sections 3 and 4.
 
 ### 4.4 Integration with the existing system
-The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding and Overlay are new.
+The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding, Overlay and Model checking are new.
 
 ## 5. Acceptance scenarios (end to end)
 - AC-1: A Python programmer writes the model of the snake game: board, snake, a key input, a requirement "the game ends on hitting a wall" with a formal condition and a prose hint, and three states (idle, running, over). They translate it; they get SysML v2 text with all of these, a warning that the prose hint is unverified, and the reference tooling accepts it.
@@ -216,6 +227,7 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 - AC-3: A programmer writes `engine.pyoil` (an engine with a private requirement and a private action) and `car.pyoil` (a car with a motor of that type). They translate `car`; they get a result for the car that names the engine's origin, a result for the engine, and the reference tooling accepts both together. The engine's requirement is listed in the report of the set, though the car cannot name it.
 - AC-4: The same project with `engine.pyoil` importing `car.pyoil` back (a cycle) is translated; the programmer sees both files and the line of each import, is told it is a cycle, and no result file is written.
 - AC-5: A programmer moves the project to another folder and machine and translates again; the results are identical.
+- AC-6: A programmer describes the square root by Newton's method with its claims and puts the proofs beside it. They check the model and see each claim as proved, what was assumed, and that this holds for exact numbers. They change the formula and check again: the run stops and names the claims whose proof no longer fits.
 
 ## 6. Risks and open questions
 | Risk / question | Impact | Mitigation / owner |
@@ -245,6 +257,12 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
 | OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
 | OQ-19: Are plain models kept under version control? | Low | Yes, they are what is reviewed and translated |
+| R-18: Models, provers and their libraries only fit together in certain versions; a proof may fail after an update although nothing in the model changed | Medium: FR-28 | The finding names what it was checked with; versions are managed by MIACode |
+| R-19: A claim holds for exact numbers and fails on a computer through rounding | High: FR-28 | The finding says so; the claims are also tried with ordinary numbers (OC-5 of NEWTON). A proof about rounding is a goal of its own |
+| R-20: Assumptions nobody can meet make every claim provable | High: FR-28, NFR-3 | Checked by itself before any claim counts (OC-4 of NEWTON) |
+| R-21: The official tool calls every requirement true, also a wrong one (seen 2026-12-24) | Medium: NFR-3 | Its answer about a requirement is never shown as a finding |
+| OQ-20: What is the output called in the result, where `result` already has a meaning? | Low | RESOLVED 2026-12-24 by maldun: the author gives it a name. Open for Plan: how the author marks it, and the message when the name is taken |
+| OQ-21: Where does the evidence lie, and how does it name its model? | Medium | Plan |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
@@ -257,6 +275,7 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Report: `prototype/rounds/04/prototype-report.md` |
 | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
 | Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
+| Claims with proofs (FR-28, NFR-14) | accepted | maldun 2026-12-24: round 08 (G-CHECK.NEWTON), authorized in its `run.md`; the report follows with the run |
 
 ## 7. References
 - Research notes: specs/snakeoil/research.md
@@ -284,3 +303,5 @@ Section 4.3 (overall architecture) was merged from `tls-addendum-overall-archite
 NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat: "adopt the top-level-spec text"), from the validation of prototype round 06: time and chance are allowed, and refused on request. Rule 4 moved from NFR-13 to NFR-2. Reasons: `prototype/rounds/06/prototype-report.md`.
 
 The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.
+
+The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
