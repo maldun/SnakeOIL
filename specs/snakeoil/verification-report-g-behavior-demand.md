@@ -26,13 +26,13 @@ Each was reproduced on HEAD with `translate`. "Before" is the source of `b63f62e
 | V-6 | `_single_return` in `reader/requirements.py` has no caller (P-12) | code standard | Low |
 
 ### Gaps in the specification (Phase 2 amendment, then the fix)
-In all of these something the author wrote is dropped or is ambiguous, with exit 0 and no message. No low-level requirement covers the case; FR-13 and NFR-3 do.
+In all of these something the author wrote is dropped or is ambiguous, with exit 0 and no message. No low-level requirement covers the case, except the names in V-9; FR-13 and NFR-3 do.
 
 | # | Finding | Proposed rule | Severity |
 |---|---|---|---|
 | V-7 | A version with a further base (`class Short(Long, Other)`, also `Long, Part` or an undefined name): only the first requirement base is read. Before: an error. **Not in the evidence** | error naming the class and the further base | High |
 | V-8 | A version with a `subject = Lamp` of its own over a base on `Clock`: the line is ignored. **Not in the evidence** | error naming the class; REQ-DGN-011 read strictly may already ask for it | Medium |
-| V-9 | A value given twice in one class writes two attributes of one name; the pilot accepts this only with warnings (P-10). Two requirements of one name are written twice as well, also a requirement function and a part of the same name; for two classes that was so before the goal | error naming the second one and its line | Medium |
+| V-9 | A value given twice in one class writes two attributes of one name; the pilot accepts this only with warnings (P-10). Two requirements of one name are written twice as well, also a requirement function and a part of the same name; for two classes that was so before the goal. **Corrected 2026-12-24:** the names half is no gap but an implementation defect (Phase 3), because the approved REQ-SWR-015 already asks for an error for two definitions of one name | value: error naming the second one and its line; names: as REQ-SWR-015 says, no amendment | Medium |
 | V-10 | On a requirement function an extra argument (`foo=1`), a second decorator or `@unsafe` beside the mark is ignored. Classes get errors (REQ-RQR-031, 034). Before: an error, because the function took a part (P-11, second half) | extend REQ-RQR-031 and 034 to functions | Medium |
 | V-11 | A misspelt value in a version (`longets = 5.0` over `longest`) becomes a new attribute and the old limit stays in force. A version cannot have a constraint of its own, so no condition can ever use a value that is new in a version. **Not in the evidence** | maldun decides: a warning that no constraint uses the value (proposal), or an error. An error would change the protected TC-RQT-008, which writes such a value (`pause`) | Medium |
 
@@ -110,8 +110,8 @@ The matrix of the 69 requirements and IF-006 is in the evidence. "Pass" there me
 ## Specification and code
 | Direction | Item | Destination |
 |---|---|---|
-| specified, not done | V-1 to V-5 | Phase 3 |
-| done, not specified | V-7 to V-11, P-15, P-16 | Phase 2 |
+| specified, not done | V-1 to V-5, V-9 (names) | Phase 3 |
+| done, not specified | V-7 to V-11 (V-9: values only), P-15, P-16 | Phase 2 |
 
 Human review: no `Code review: needed` mark was found in `requirements.md`, `nodes/` or `test-spec.md`.
 

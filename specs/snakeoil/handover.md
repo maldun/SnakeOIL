@@ -1,18 +1,32 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-24: Verify of G-BEHAVIOR.DEMAND says Not verified; V-1 is fixed)
+## Start here (2026-12-24: the fix task of G-BEHAVIOR.DEMAND is next)
 
-Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. Start the session inside the worktree. The sections below are older; where they differ, this one holds.
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. Start the session **inside the worktree**: from the main folder the rule `Write(.claude/**)` blocks edits here. The sections below are older; where they differ, this one holds.
 
-**State.** T-52 to T-54 are done. Verify ran in two sessions (evidence on Sonnet, judgement on Opus): `verification-evidence-g-behavior-demand.md`, `verification-report-g-behavior-demand.md`. maldun signed the verdict **Not verified**. V-1 is fixed (`reader/requirements.py`, unit test first).
+**State.** Verify says **Not verified** (`verification-report-g-behavior-demand.md`; the four accepted deviations are signed). V-1 is fixed (`277af40`). A-75 (findings V-7 to V-11) and A-76 (step 6 in `decomposition.yaml`) are signed, installed and committed. Fast tests: 1478 pass, 12 fail; the 12 are the new rules of A-75.
 
-**Next, in this order.**
-1. **Amendment batch**: done. A-75 is signed and installed (`staging/a75/`), 12 acceptance cases are red until the fix task. Several bases of a requirement belong to the overlay, later: `goals/G-OVERLAY.INHERIT/goal.md`.
-2. **One fix task** for V-2 to V-6 and the amended cases, a failing test first for each; the new tests must fail on the code before the fix (P-5). V-2 (a version above its base vanishes silently) is the serious one.
-3. **Verify again**, fresh sessions: mechanical on Sonnet, judgement on Opus.
-4. Then Commit (into `goal/behavior`), Deploy, Validate (needs a validation criterion first, P-8).
+**Now: the fix task** (skill `implement-phase`, Sonnet). It is not in `plan.md` yet: add it as T-55 and show maldun. For every item a failing test first; a new test must fail on the code before the fix (P-5 of the report).
 
-**Open for maldun.** The four lines of "Accepted deviations" in the report (P-1, P-4, P-6, P-16) are not signed; the cells are filled by hand. P-13: the secrets scan is still to run (gitleaks is not installed).
+| Item | What is wrong | Where |
+|---|---|---|
+| V-2, **the serious one** | a version written above its base vanishes: exit 0, no message (REQ-SYN-046, REQ-RQR-039, NFR-3) | `reader/requirements.py`, `version`: takes for granted that the base has reported a problem |
+| V-3 | `constraint = lambda c: ... if ... else False` gives no warning (REQ-DGN-017, REQ-RQR-050) | the lambda path in `constraint` never fills `false_lines` |
+| V-4 | a loop or `return` inside an `if` is reported as a missing `return True` when that is missing too (REQ-DGN-009, REQ-RQR-046) | `reader/demand.py`, `no_final_true` |
+| V-5 | `@snakeoil.unsafe` is reported as "has no mark" (REQ-SRD-128) | `reader/structure.py`, the check for `"unsafe"` |
+| V-6 | `_single_return` has no caller | `reader/requirements.py` |
+| V-9, names | two definitions of one name (two requirements, or a requirement and a part) are written twice; the approved REQ-SWR-015 asks for an error. **No red test exists yet** | `writer/structure.py`, `_Collisions.find` does not look at requirement definitions |
+| A-75, 12 red cases | another subject in a version (REQ-RQR-048), extras on a requirement function (031, 034), a value given twice (060), a new value in a version: warning (061), a further base (062) | `reader/requirements.py` |
+
+- The rules of A-75 were tried in a throwaway implementation: all 1490 fast tests passed, so the red cases can be met. The code is not kept. The name clash was tried the same way before the new tests were written, and broke no existing test.
+- Lines the tests expect, not stated in A-75: another subject is reported at its `subject = ...` line, a further base at the class line.
+- Report the new value of a version (warning) only when the version has no error, otherwise TC-DGN-023 gets a second message.
+- Several bases stay an error in the core. Resolving them belongs to the overlay, later: `goals/G-OVERLAY.INHERIT/goal.md`.
+
+**After it, in this order.**
+1. **Verify again**, fresh sessions: mechanical on Sonnet, judgement on Opus. All stages with the pilot steps (the pilot has not run since A-75).
+2. Before the merge or a push: the secrets scan (P-13; gitleaks is not installed).
+3. Commit (into `goal/behavior`), Deploy (user documentation and the deployment record are open, P-14), Validate (needs a validation criterion first, P-8).
 
 **Working notes.** For the stages the worktree needs a link `.venv` to `../../../.venv` and, in `third_party/`, `pilot`, `omg-examples`, `omg-ports`, `tla`; remove the links afterwards. The stage runner skips `integrate`, `accept-pilot` and `smoke` while `accept` is red. Commit only when maldun asks. Leave out `#requirements.md#`.
 
