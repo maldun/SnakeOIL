@@ -6,12 +6,14 @@
 **Before it:** `verification-report-g-behavior-demand-5.md` (V-21 to V-26). Reports 1 to 5 stay unchanged; what they closed was not checked again.
 
 ## Verdict
-**Proposal: Not verified**, because of V-27: a fix of this round broke `limits(recursion=N)` for the models that need it most. The fix is small.
+**Proposal: Not verified**, because of V-27 and V-31. V-27: a fix of this round broke `limits(recursion=N)` for the models that need it most. V-31: the overlay loses requirement functions without a message; this is older than these commits.
+
+**Corrected on 2026-12-25, after the first commit of this report (`e147637`):** V-31 added. The first version showed the overlay's results for V-27 as "written" and did not notice that the requirement was missing in them.
 
 - V-21 to V-26 are closed.
 - All 15 stages pass in a clean checkout. They do not notice V-27.
 - Protected material changed only through A-80, which maldun signed.
-- New: V-27 (medium), V-28 to V-30 (low).
+- New: V-31 (high), V-27 (medium), V-28 to V-30 (low).
 
 Proposed by: Claude Opus 5.6, 2026-12-25
 
@@ -26,6 +28,7 @@ Date:
 | V-28 | In three rare forms, `limits` is still taken for the wrong thing | REQ-DGN-030 | T-61 | Phase 3, or accept | Low |
 | V-29 | Six rules of the new module have no test that notices when they are missing | REQ-DGN-030 | T-61 | Phase 3: unit tests | Low |
 | V-30 | The texts of REQ-DGN-026 and REQ-RQR-061 ask for a warning that the code leaves out beside an error | REQ-DGN-026, REQ-RQR-061 | T-59, A-80 question 5 | Phase 2: maldun decides | Low |
+| V-31 | The overlay leaves out a requirement written as a function: exit 0, no message | not settled: T-73 checks whether an approved text covers it | older than these commits | Phase 3: an error, before the merge; support later in G-OVERLAY | High |
 
 ### V-27: the limit in the file comes too late
 ```python
@@ -43,8 +46,8 @@ def r(c: Clock) -> bool:
 | Case | `4363c55` | `1e48ba3` (T-61) | `53a0b91` (T-62) | `50b05bd` |
 |---|---|---|---|---|
 | translate the model above, 990 terms | written | exit 2 | exit 2 | exit 2 |
-| overlay, 990 or 1200 terms, without `limits` | written | written | exit 2 | exit 2 |
-| overlay, 1200 terms, with `limits(recursion=50000)` | written | written | exit 2 | exit 2 |
+| overlay, 990 or 1200 terms, without `limits` | written, but without R1 (V-31) | written, but without R1 | exit 2 | exit 2 |
+| overlay, 1200 terms, with `limits(recursion=50000)` | written, but without R1 (V-31) | written, but without R1 | exit 2 | exit 2 |
 
 - **Cause:** the translator must find the call of `limits` before it can raise the recursion limit. Until T-61 that search (`ast.walk`) needed no recursion. The new walk in `limits_calls.py` calls itself for each level of an expression, so it runs into the limit of 1000 first. The overlay does the same walk since T-62.
 - **What the author sees:** "change the limit with --recursion-limit N or limits(recursion=N)", although the file has that call. The option still works. The overlay has no such option, so there is no way around it there.
@@ -75,6 +78,20 @@ The code is right in all six places. A test named "global" exists, but it passes
 
 ### V-30: the open question of A-80
 `warn_new_values` gives no warning beside an error of the same version. maldun decided that on 2026-12-25, but A-80 changed only the texts of REQ-DGN-017 and REQ-RQR-050 and asked about these two (question 5). Until they change, the code does less than the approved text asks for. Probed: `longets = 5.0` alone gives the warning; beside a wrong value in the same version there is only the error.
+
+### V-31: the overlay loses requirement functions
+```python
+@requirement(id="R1")
+def r(c: Clock) -> bool:
+    return c.limit > 1.0
+```
+| Form | Overlay, `43ceee7` and `50b05bd` | Translator |
+|---|---|---|
+| function, with or without building code | exit 0, "wrote ...", the plain model has no R1 | R1 written |
+| class with a lambda | kept ("is plain already") | R2 written |
+| class with a method `constraint` and a value; a version of it | refused: "the rule cannot be read back" | written |
+
+A-71 says that the overlay needs extending for requirement functions, but nothing tells the author. Found by the agent that drafted A-81, confirmed here. Wanted: an error that names the requirement and its line, and nothing written.
 
 ## V-21 to V-26
 | # | State | Evidence of this session |
@@ -124,7 +141,7 @@ Specification checks, compared with `4363c55`: SysML parse by the pilot 0 errors
 ## Before the merge
 | Point | State |
 |---|---|
-| V-27 | fix |
+| V-27, V-31 | fix |
 | V-28 to V-30 | accept below, or the way back |
 | Verdict of report 5, and "Accepted by" for the two deviations in report 2 | wait for maldun |
 | `goal.md` phase table, CI run | open |
@@ -139,8 +156,9 @@ Specification checks, compared with `4363c55`: SysML parse by the pilot 0 errors
 
 ## Way back
 1. V-27: one small fix task, failing tests first: a sum of 1000 terms with `limits(recursion=N)` in the same file, for the translator and for the overlay. V-28 and V-29 fit into it, since the same module is rewritten.
-2. V-30: an amendment of two texts, if maldun agrees.
-3. All stages again, and a review of those commits only.
+2. V-31: a small task of its own, failing test first.
+3. V-30: an amendment of two texts, if maldun agrees.
+4. All stages again, and a review of those commits only.
 
 ## Not checked
 CI run; the deferred scans (report 2); the pilot on the probes; the handover, which still says that this review is next.
