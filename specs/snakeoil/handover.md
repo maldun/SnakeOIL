@@ -1,5 +1,9 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25, latest): T-64 of G-CONNECT.VALUE is done
+
+Branch `goal/connect.value`, not pushed. **maldun first:** `bash specs/snakeoil/staging/connect-value/install.sh` from the root of the worktree `connect`, then commit `decomposition.yaml` (`node-borders` is red until then). **Next: T-65** (`plan.md`, last section). Open questions for Verify: entry T-64 in `implementation-log.md`.
+
 ## Start here (2026-12-25, later): red tests of G-CONNECT.VALUE are committed
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, committed and not pushed; maldun installed the tests. Binding map (`binding-map.md`) and task plan (T-64 to T-71, end of `plan.md`) are drafted. Binding map, test code, approvals, waivers and VAL-005 are done (2026-12-25). The shared requirements stay unfrozen until G-CONNECT.LINK is planned (`plan.md`, item 5). The plan of G-CONNECT.VALUE is signed (2026-12-25). **Next: T-64** (`plan.md`, last section; skill `implement-phase`, Sonnet).

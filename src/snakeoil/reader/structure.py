@@ -37,6 +37,7 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
+from snakeoil.reader.connections import is_own_value
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
@@ -868,8 +869,7 @@ class _Reader:
         ):
             return self.subscripted(statement, name, annotation.value.id, annotation)
         if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
-            self.no_value(statement, name)
-            return PortUsage(name, annotation.id, False, statement.lineno)
+            return self.port_usage(statement, name, annotation.id, False)
         type_name = self.type_name(annotation, name)
         if type_name is None:
             return None
@@ -877,7 +877,18 @@ class _Reader:
             message = f"member '{name}' has the type '{type_name}', which is no part: write attribute[{type_name}]"
             self.problem(statement, name, message)
             return None
-        return self.marked(statement, PartUsage(name, type_name, statement.lineno))
+        usage = PartUsage(name, type_name, statement.lineno)
+        if is_own_value(statement.value, type_name):
+            return usage
+        return self.marked(statement, usage)
+
+    def port_usage(
+        self, statement: ast.AnnAssign, name: str, definition: str, conjugated: bool
+    ) -> PortUsage:
+        """A port member typed by a port definition; its one value is `P()`."""
+        if not is_own_value(statement.value, definition):
+            self.no_value(statement, name)
+        return PortUsage(name, definition, conjugated, statement.lineno)
 
     def marked(
         self, statement: ast.AnnAssign, usage: PartUsage | None
@@ -1046,8 +1057,7 @@ class _Reader:
         self, statement: ast.AnnAssign, name: str, inner: ast.expr
     ) -> PortUsage | None:
         if isinstance(inner, ast.Name) and inner.id in self.port_defs:
-            self.no_value(statement, name)
-            return PortUsage(name, inner.id, True, statement.lineno)
+            return self.port_usage(statement, name, inner.id, True)
         if isinstance(inner, ast.Name) and inner.id in self.known:
             message = f"Conjugate needs a port definition, '{inner.id}' is none"
             self.problem(inner, inner.id, message)

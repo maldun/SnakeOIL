@@ -8,6 +8,7 @@ tree, so nothing here has to do real work.
 
 import inspect
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 # The lower-case name is part of the language: `attribute[int]` (REQ-LIB-002).
@@ -24,6 +25,19 @@ class _Member:
             if name.startswith("__"):
                 raise AttributeError(name)
             return _Member()
+
+
+@dataclass(frozen=True)
+class _Placeholder:
+    """An annotated member of a part value, as `motor.speed` (REQ-LIB-042)."""
+
+    instance: object
+    name: str
+
+
+def _annotated(cls: type, name: str) -> bool:
+    """The class or a general class of it annotates the name."""
+    return any(name in inspect.get_annotations(owner) for owner in cls.__mro__)
 
 
 class _Body(dict[str, object]):
@@ -46,9 +60,8 @@ class _Members(type):
             return _Body()
 
         def __getattr__(cls, name):
-            for owner in cls.__mro__:
-                if name in inspect.get_annotations(owner):
-                    return _Member()
+            if _annotated(cls, name):
+                return _Member()
             message = f"type object '{cls.__name__}' has no attribute '{name}'"
             raise AttributeError(message)
 
@@ -61,6 +74,14 @@ class Part(metaclass=_Members):
 
     def __init__(self, **usages: "Part") -> None:
         self.usages = usages
+
+    if not TYPE_CHECKING:  # a type checker must still see a wrong name as wrong
+
+        def __getattr__(self, name):
+            if _annotated(type(self), name):
+                return _Placeholder(self, name)
+            message = f"'{type(self).__name__}' object has no attribute '{name}'"
+            raise AttributeError(message, name=name, obj=self)
 
 
 class In:
@@ -214,6 +235,14 @@ def connect(first: object, second: object, *, perform: object = None) -> Interfa
     return Interface()
 
 
+def bind(first: object, second: object) -> None:
+    """Bind two values or two ports: `bind(motor.speed, gearbox.input_speed)`.
+
+    A statement in a part class (REQ-LIB-041). The reader looks at the syntax only; the
+    arguments are never evaluated in a translation.
+    """
+
+
 class Action(metaclass=_Members):
     """Base class of the action definitions: `class IlluminateRegion(Action)` (REQ-LIB-018).
 
@@ -356,6 +385,7 @@ __all__ = [
     "abstract",
     "always",
     "attribute",
+    "bind",
     "comment",
     "connect",
     "doc",
