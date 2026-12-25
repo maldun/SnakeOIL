@@ -994,3 +994,12 @@ Approved by: maldun, 2026-11-2
   - `connect` takes only ports typed by a port definition, as before for nested parts; `bind` also takes `Port[...]` and `@port`;
   - the error of an end of `connect` now reads "is no port of a nested part or of a part member declared before".
 - Not covered yet: `Motor.speed` with a member without a value is accepted (TC-CON-004); T-69 (REQ-DGN-033) must not refuse the class form.
+
+## T-68 (G-CONNECT.VALUE): own ports and the OMG statements (2026-12-25)
+- Status: done. Slice 1 (T-64 to T-68) is complete.
+- Done: an end of `bind` may be the plain name of a port member declared before in the same part class (`binding_end` in `reader/connections.py`), written by that name. Typed ports, `Port[...]` members and `@port` functions count.
+- Tests reported green: TC-CON-005, 011 (stage 1 and the pilot), 025; unit `test_connect_own_ports.py`; all unit (614) and integration tests; `-m large` of unit, acceptance, integration, smoke: 39 pass, 52 skip (ported OMG examples not fetched). Stage 0 and 1 checks, run one by one with the venv of the main checkout and `PYTHONPATH=src`: all pass but `accept` (16 red checks of TC-CON-016 to 022, T-69 and T-70).
+- Decisions not stated by a requirement, for Verify:
+  - an inherited port is no own end (REQ-SYN-069 says "of the same part class"; the same question as for T-65);
+  - an own port without a value is accepted until T-69 (REQ-DGN-034);
+  - any other plain name keeps the message "is no value or port of a part member declared before" (T-69 refines it).

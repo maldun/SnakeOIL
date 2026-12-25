@@ -1,5 +1,9 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25, latest): T-68 is done, slice 1 is complete
+
+Branch `goal/connect.value`, not pushed. Every form of G-CONNECT.VALUE translates (own ports, the OMG statements; TC-CON-005, 011, 025). **Next for maldun:** write a model of your own with these forms and translate it, then the relax checkpoint. **Next task: T-69** (faults of the ends; `plan.md`, last section; Sonnet). Open points: entries T-65 to T-68 in `implementation-log.md`.
+
 ## Start here (2026-12-25, latest): T-67 is done, T-68 is next
 
 Branch `goal/connect.value`, not pushed. Ends by class and `connect` through a part member work (TC-CON-004, 008, 013, 015). **Next: T-68** (own ports, the OMG statements; `plan.md`, last section; Sonnet). Open points: entry T-67 in `implementation-log.md`.

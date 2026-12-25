@@ -29,6 +29,9 @@ End = tuple[str | None, str]
 Feature = AttributeDef | PortUsage | PortDecl | SignaturePort
 """What can stand behind the dot of an end."""
 
+OwnPort = PortUsage | PortDecl | SignaturePort
+"""What an own port of a part class can be."""
+
 
 class Report(Protocol):
     """How a problem is reported: the problem method of the structure reader."""
@@ -86,8 +89,7 @@ class EndResolver:
 
         Requirements: REQ-SRD-131, REQ-SRD-133, REQ-SRD-134.
         """
-        what = "value or port of a part member declared before"
-        first, second = (self.end(arg, before, Feature, what) for arg in call.args)
+        first, second = (self.binding_end(arg, before) for arg in call.args)
         if first is None or second is None:
             return None
         if first == second:
@@ -95,6 +97,16 @@ class EndResolver:
             message = f"both ends of bind are the same: '{shown}'"
             self.report(call, shown, message, "warning")
         return Binding((first, second), call.lineno)
+
+    def binding_end(self, arg: ast.expr, before: Sequence[Member]) -> End | None:
+        """An own port by its name, else (member, feature) of a part member.
+
+        Requirements: REQ-SYN-069.
+        """
+        if isinstance(arg, ast.Name) and _is_own_port(arg.id, before):
+            return None, arg.id
+        what = "value or port of a part member declared before"
+        return self.end(arg, before, Feature, what)
 
     def bind_value(
         self, attribute: Member | None, value: ast.Attribute, before: Sequence[Member]
@@ -209,6 +221,12 @@ def _features(members: Sequence[Member]) -> Iterator[Feature]:
     for member in members:
         if isinstance(member, Feature):
             yield member
+
+
+def _is_own_port(name: str, members: Sequence[Member]) -> bool:
+    """A port member of the part class itself, the last declaration of the name."""
+    named = [m for m in members if getattr(m, "name", None) == name]
+    return bool(named) and isinstance(named[-1], OwnPort)
 
 
 def is_own_value(value: ast.expr | None, type_name: str) -> bool:
