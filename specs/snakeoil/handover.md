@@ -1,5 +1,19 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26: G-BEHAVIOR.DEMAND is verified and signed; next is the merge into `goal/behavior`)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** maldun signed the verification reports 2 to 8 and the tasks T-55 to T-75. Verdict: Verified with accepted deviations (reports 7 and 8).
+- **Decided by maldun (chat, 2026-12-26):** local stage runs are accepted in place of CI for this merge; there is no CI setup. `merge_gate.py` therefore runs with `--allow-local`.
+- **Merge request:** `merge-request-g-behavior-demand.md`, with the open points and the commands.
+- **Findings for later:** `goals/G-OVERLAY/goal.md`, "Findings taken over". Left here: tests for `limits_calls.py` (V-37).
+
+**Next, in this order:**
+1. maldun merges into `goal/behavior`. Then set Commit to done in `goal.md`, with the commit.
+2. `goal/connect.value` and `goal/check.newton` take over the new state of `goal/behavior`, if they build on it.
+3. Deploy (P-14: user documentation of the demand forms, `unsafe`, `limits`, `--max-parts` and `--recursion-limit`), Validate (P-8: the validation criterion).
+
 ## Start here (2026-12-25: T-75 is done; next are maldun's verdicts and the merge)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

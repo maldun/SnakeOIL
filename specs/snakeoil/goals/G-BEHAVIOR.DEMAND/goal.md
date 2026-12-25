@@ -102,9 +102,9 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | Explore | in progress | `ideas/alarm-clock-gaps.md`, `prototype/proof/README.md`, `draft-rule-forms.md` (decisions signed 2026-12-22) |
 | Plan | done | `plan.md` (T-52 to T-54), approved by maldun in chat 2026-12-23; tag `plan-baseline-behavior.demand` |
-| Implement | done | T-52 to T-54 (`dc8b39f`, `3d3d759`, `21ea724`); `implementation-log.md` |
-| Verify | open | |
-| Commit | open | |
+| Implement | done | T-52 to T-54 (`dc8b39f`, `3d3d759`, `21ea724`); after the reviews T-55 to T-63 and T-72 to T-75 (`5d1ff79`); `implementation-log.md` |
+| Verify | done | Verified with accepted deviations: `verification-report-g-behavior-demand-7.md` and `-8.md`, signed by maldun 2026-12-26; reports 1 to 6 before them. Local runs, accepted by maldun in place of CI |
+| Commit | in progress | `merge-request-g-behavior-demand.md`; the merge into `goal/behavior` is done by maldun |
 | Deploy | open | |
 | Validate | open | |
 
