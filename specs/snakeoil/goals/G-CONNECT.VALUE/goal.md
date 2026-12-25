@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
+- Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below; **not in the scope yet**, maldun decides (questions 8 and 9 of `goals/G-CONNECT/goal.md`).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -103,6 +104,30 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Commit | open |  |
 | Deploy | open |  |
 | Validate | open |  |
+
+## Findings: `bind` between ports (2026-12-25)
+From `concept/development_workflow.pyoil` of the repository SnakeOILSalesmanSkill; background and all tries in `ideas/subsystem-boundary-notes.md`. `VerificationSkill` must stay a class of its own, so that it can be reused (maldun). Its own ports go to parts inside:
+
+```python
+bind(reader, AnalyseWorkflow.pipeline)    # bind reader = AnalyseWorkflow.pipeline;
+bind(feedback, QASkill.feedback)          # bind feedback = QASkill.feedback;
+```
+
+What is new compared with variant 1: the ends are ports, and one end is a member of the part itself, not of a part inside.
+
+| Tried (source of `b45229d`, pilot 2026-09.1; `bind` as a stand-in function) | Result |
+|---|---|
+| Translator, `connect` with an own port as an end | refused, there is no form for it today |
+| Pilot, `bind` between ports of the same definition and direction | accepted |
+| Pilot, `bind` between ports of opposite direction | accepted **without a warning** |
+| Pilot, `bind` between ports of different definitions, also if one carries a type derived from the other's | accepted with a warning ("Bound features should have conforming types") |
+| Run as ordinary Python; `mypy --strict` | no error |
+| ruff | F821 for the own port (`reader`), as for `motor.speed` |
+| pyright | "is unbound" for the own port |
+
+What follows, if ports are taken in:
+- The translator has to check the direction itself: both ends have the same one (in and in, out and out). This is the opposite of `connect`, where they differ.
+- OC-5 ("none of them reports an error") needs the same answer as for `motor.speed`: `# noqa: F821` or another way to name the own port.
 
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |

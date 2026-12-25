@@ -130,3 +130,5 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | 5 | Is a public OMG example with these forms compared as well (FR-10)? | both | Look for one in Explore; if there is one, take FR-10 in | |
 | 6 | An arrow between ports that both send and receive | LINK | An error that names `connect(a, b)` | |
 | 7 | A directed attribute is no plain number for the type checker, so `motor.torque + 1.0` fails in mypy | LINK | Settle in Plan whether a formula may use it and how | |
+| 8 | Is `bind` between ports taken in, so that a part can hand its own port on to a part inside (closed subsystem)? Findings: `goals/G-CONNECT.VALUE/goal.md`, `ideas/subsystem-boundary-notes.md` | VALUE | Yes, in VALUE: same word, same SysML `bind`. The statement of this goal ("without defining a port"), the split check and FR-3 then have to name it | |
+| 9 | Is `connect` to a port of a reused part taken in (`verifier_skill: VerificationSkill`, then `verifier_skill.reader`)? Refused today; the pilot accepts the SysML | VALUE or LINK | Yes, together with question 1, which settles the name; the model of maldun uses the member | |
