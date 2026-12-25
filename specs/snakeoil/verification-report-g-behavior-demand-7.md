@@ -17,9 +17,9 @@
 
 Proposed by: Claude Opus 5.6, 2026-12-25
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck
 
-Date:
+Date: 2026-12-26
 
 ## New findings
 | # | Finding | Requirement | From | Destination | Severity |
