@@ -1,5 +1,18 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-61 for V-21 and V-26 is done and committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.
+
+- **State:** V-21 is fixed (new module `limits_calls.py`); V-26 and the lambda at the limit have tests. Details and the stage results: `implementation-log.md`, T-61. `examples/` unchanged.
+- **Found in T-61, not fixed:** the overlay still matches `limits` by name, so an author's own `limits` called in building code is refused (log, T-61). maldun decides whether it is fixed or accepted.
+- **Not touched:** V-22 to V-25, the signature of report 5, the two cells "Accepted by" in report 2.
+
+**Next, in this order:**
+1. T-61 is committed (2026-12-25).
+2. V-22: a small fix task. V-23 to V-25 and the exception for REQ-DGN-017 and REQ-RQR-050: one amendment (skill `plan-phase`, Sonnet). Or maldun accepts them in report 5.
+3. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as in the section below.
+
 ## Start here (2026-12-25: the review of T-59, A-78 and T-60 is done; maldun decides on V-21 to V-26)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.

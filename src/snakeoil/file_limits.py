@@ -11,7 +11,8 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 
-from snakeoil.constants import HIGHEST_LIMIT, LANGUAGE, LOWEST_LIMITS
+from snakeoil.constants import HIGHEST_LIMIT, LOWEST_LIMITS
+from snakeoil.limits_calls import library_calls
 
 _DEFINITIONS = (
     ast.ClassDef,
@@ -53,44 +54,6 @@ def recursion_limit_kept() -> Generator[None]:
         sys.setrecursionlimit(before)
 
 
-def _names(tree: ast.Module) -> set[str]:
-    """What `limits` is called in this file: `limits`, `so.limits`, ..."""
-    names = set[str]()
-    for node in tree.body:
-        if isinstance(node, ast.Import):
-            modules = [a.asname or a.name for a in node.names if a.name == LANGUAGE]
-            names |= {f"{module}.limits" for module in modules}
-        elif isinstance(node, ast.ImportFrom) and node.module == LANGUAGE:
-            offered = [a for a in node.names if a.name in ("limits", "*")]
-            names |= {a.asname or "limits" for a in offered}
-    return names
-
-
-def _calls(tree: ast.Module) -> list[ast.Call]:
-    """The calls of `limits` in source order."""
-    names = _names(tree)
-    if not names:
-        return []
-    found = [
-        node
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name | ast.Attribute)
-        and _dotted(node.func) in names
-    ]
-    return sorted(found, key=lambda call: (call.lineno, call.col_offset))
-
-
-def _dotted(node: ast.expr) -> str:
-    """`so.limits` as text; "" for anything but a name or `name.name`."""
-    match node:
-        case ast.Name(id=name):
-            return name
-        case ast.Attribute(value=ast.Name(id=module), attr=name):
-            return f"{module}.{name}"
-    return ""
-
-
 def _places(tree: ast.Module) -> dict[int, int]:
     """The calls above the first definition: id of the call -> index of its statement."""
     places = dict[int, int]()
@@ -129,7 +92,7 @@ def read_limits(tree: ast.Module) -> tuple[Limits, int | None]:
 
     Raises WrongLimits at the first wrong call (REQ-DGN-030).
     """
-    calls, places = _calls(tree), _places(tree)
+    calls, places = library_calls(tree), _places(tree)
     limits, index = Limits(), None
     for call in calls:
         if id(call) not in places:

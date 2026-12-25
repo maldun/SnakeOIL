@@ -192,3 +192,174 @@ def test_limits_from_a_star_import_are_read(tmp_path: Path) -> None:
     # Then it is an error like any other
     assert code == 1
     assert "m.pyoil:3:1: error: 'limits' takes" in messages
+
+
+STAR = "from snakeoil import *\n"
+FROM = "from snakeoil import limits\n"
+MODULE = "import snakeoil as so\n"
+
+
+@pytest.mark.req("REQ-DGN-030")
+@pytest.mark.parametrize(
+    "text",
+    [
+        STAR + "\n@unsafe\ndef limits(x): ...\n"
+        "@unsafe\ndef helper(x):\n    return limits(x)\n",
+        MODULE + "\ndef helper(so):\n    return so.limits(3)\n",
+        FROM + "\n\ndef helper(limits):\n    return limits(3)\n",
+        FROM + "\n\ndef limits(x): ...\n\n\nlimits(3)\n",
+        FROM + "\n\ndef helper(x):\n    def limits(y): ...\n\n    return limits(x)\n",
+        FROM + "\n\ndef helper(x):\n    return limits(x)\n\n\ndef limits(y): ...\n",
+        MODULE + "\n\ndef outer(so):\n    def inner():\n        return so.limits(3)\n",
+        FROM + "\n\ndef helper(x):\n    return lambda limits: limits(x)\n",
+        FROM + "\n\ndef helper(x):\n    return [limits(1) for limits in x]\n",
+        FROM + "\n\ndef helper(x):\n    limits = x\n    return limits(1)\n",
+        FROM + "\n\nclass Bell:\n    limits = print\n    limits(3)\n",
+    ],
+    ids=[
+        "own below a star import",
+        "parameter so",
+        "parameter limits",
+        "own beside the import",
+        "own in a function",
+        "own further down",
+        "parameter of the outer function",
+        "parameter of a lambda",
+        "comprehension",
+        "local variable",
+        "class body",
+    ],
+)
+def test_another_limits_is_no_wrong_call(tmp_path: Path, text: str) -> None:
+    """Only the function of the library is checked (V-21).
+
+    Example: `def helper(so): return so.limits(3)`, where `so` is the parameter.
+    """
+    # Given / When a model that calls something else of this name
+    _, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then there is no error of `limits`; an ignored own call may be warned of
+    errors = [line for line in messages.splitlines() if ": error: " in line]
+    assert not [line for line in errors if "[limits]" in line]
+
+
+@pytest.mark.req("REQ-DGN-030")
+@pytest.mark.parametrize(
+    ("text", "line"),
+    [
+        (STAR + "limits(max_parts=0)\n", 2),
+        (MODULE + "so.limits(max_parts=0)\n", 2),
+        ("from snakeoil import limits as cap\ncap(max_parts=0)\n", 2),
+        (FROM + "\n\nclass Bell:\n    pass\n\n\nlimits(max_parts=2000)\n", 8),
+        (FROM + "limits(max_parts=2000)\nlimits(max_parts=2000)\n", 3),
+        (FROM + "\n\ndef helper(x):\n    return limits(max_parts=x)\n", 5),
+        (MODULE + "\n\ndef helper(x):\n    return so.limits(x)\n", 5),
+        (FROM + "\n\nhelper = lambda x: limits(x)\n", 4),
+        (FROM + "\n\nclass Bell:\n    limits(3)\n", 5),
+        (FROM + "\n\nclass Bell:\n    limits = 1\n\n    def f(self):\n"
+         "        limits(3)\n", 8),
+        (FROM + "\n\ndef helper(x):\n    global limits\n    limits(x)\n"
+         "    limits = 1\n", 6),
+        (FROM + "limits(max_parts=0)\n\n\ndef limits(y): ...\n", 2),
+        (STAR + "\n\ndef limits(y): ...\n\n\n" + STAR + "limits(3)\n", 8),
+        (FROM + "\n\ndef helper(x):\n    limits(x)\n\n\ndef limits(y): ...\n\n\n"
+         + FROM, 5),
+        (FROM + "from parts import *\nlimits(max_parts=0)\n", 3),
+        (FROM + "\n\nlimits: int\nlimits(max_parts=0)\n", 5),
+    ],
+    ids=[
+        "star import",
+        "module alias",
+        "name alias",
+        "too low down",
+        "second call",
+        "in a function",
+        "module in a function",
+        "in a lambda",
+        "in a class body",
+        "method beside a class name",
+        "global",
+        "above the own definition",
+        "imported again",
+        "imported again, in a function",
+        "below another star import",
+        "annotation without a value",
+    ],
+)  # fmt: skip
+def test_every_wrong_call_of_the_library_stays_an_error(
+    tmp_path: Path, text: str, line: int
+) -> None:
+    """Counter cases of V-21.
+
+    Example: `def helper(x): return so.limits(x)` below `import snakeoil as so`.
+    """
+    # Given an imported file for the star import, and a wrong call of the library
+    (tmp_path / "parts.pyoil").write_text(HEAD + "\n\n" + CLOCK)
+
+    # When the model is translated
+    code, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then it is an error at the line of the call
+    assert code == 1
+    assert f"m.pyoil:{line}:" in messages
+    assert "[limits]" in messages
+
+
+def condition_of_an_if(names: int) -> str:
+    """A requirement whose doubling local names stand only in the condition of an if."""
+    lines = [f"    a{i} = a{i - 1} + a{i - 1}\n" for i in range(1, names)]
+    return (
+        '\n\n@requirement(id="R1")\ndef doubled(c: Clock) -> bool:\n    a0 = c.limit\n'
+        + "".join(lines)
+        + f"    if a{names - 1} > 1.0:\n        assert c.limit > 0.0\n    return True\n"
+    )
+
+
+@pytest.mark.req("REQ-DGN-029")
+@pytest.mark.req("REQ-RQR-064")
+def test_the_condition_of_an_if_counts(tmp_path: Path) -> None:
+    """The guard is part of each assert below it (V-26).
+
+    The model is small: without the count it is translated, it does not hang.
+
+    Example: 13 doubling names, about 16000 parts, only in the `if`.
+    """
+    # Given / When a large condition above a small assert
+    text = HEAD + "\n\n" + CLOCK + condition_of_an_if(14)
+    code, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then the constraint is too large
+    assert code == 1
+    assert "more than 10000 parts" in messages
+
+
+def lambda_model(size: int) -> str:
+    """A lambda constraint of this many parts, at least 6."""
+    # a chain of `n` additions and one comparison has 2n + 3 parts, `not` adds one
+    negations = 1 + (size % 2 == 0)
+    additions = (size - negations - 2) // 2
+    chain = "c.limit" + " + 1.0" * additions
+    text = "not " * (negations - 1) + f"({chain} > 1.0)"
+    return (
+        HEAD
+        + "\n\n"
+        + CLOCK
+        + '\n\n@requirement(id="R1")\nclass R:\n'
+        + f"    subject = Clock\n    constraint = lambda c: {text}\n"
+    )
+
+
+@pytest.mark.req("REQ-DGN-029")
+@pytest.mark.parametrize(("size", "expected"), [(10_000, 0), (10_001, 1)])
+def test_a_lambda_at_the_limit(tmp_path: Path, size: int, expected: int) -> None:
+    """The limit itself is allowed.
+
+    Example: 10000 parts pass, 10001 are one too many.
+    """
+    # Given / When a lambda of this size, with a recursion limit that allows the depth
+    model = tmp_path / "m.pyoil"
+    code, messages = call(model, lambda_model(size), "--recursion-limit", "100000")
+
+    # Then only the larger one is refused
+    assert code == expected, messages
+    assert ("too large" in messages) == bool(expected)

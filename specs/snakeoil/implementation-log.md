@@ -1142,3 +1142,15 @@ Approved by: maldun, 2026-11-2
 - **The unexplained failure of T-59 came back:** with all 4 pilot steps side by side, `unit-pilot`, `integrate-pilot` and `accept-pilot` had one failure each ("pilot failed to run", exit 2 of the probe tool), `smoke` none. The three passed in full side by side without `smoke`, same code. Ruled out: the SELinux label of the shared pilot folder (16 runs on fresh copies, 4 at a time, all fine), and compiling `Check.java` (`Check.class` is of 2026-12-23). Suspected, not shown: `smoke` runs `./dev image` first, while the other steps start containers of the same image. Until this is known, run `smoke` on its own.
 - Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the first code change.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-61: Fix task after the review of T-60 (V-21, V-26), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- V-21: new module `limits_calls.py` says which calls are calls of `snakeoil.limits`: the first name (`limits`, `so`) has to mean the import at the place of the call. `file_limits.py` uses it instead of its search by name.
+- V-26 and the lambda at the limit: tests only, the code is right. On throwaway copies each fails with its mistake: `self.grow(demanded)` (the `if` test), `>=` (10000 parts) and `max_parts + 1` (10001 parts).
+- Tests first: 30 new cases in `tests/unit/test_limits.py`. On the source of `4363c55` exactly the 11 cases of V-21 fail; the 16 counter cases, the `if` and the two lambda cases pass, as they must.
+- A call of the author's own `limits` at the top level now gets the warning "this statement is not part of the model and is ignored", whose element is `left out [limits]`. That is the warning of any such statement, not an error of `limits`.
+- **Chosen here, in no requirement:** `from other import *` does not end the meaning (the translator does not know what it brings). A binding under a top-level `if` or `try` ends it, whether the branch runs or not. A function called above a later own definition would call the library when run, and is not checked.
+- **Found, not fixed (outside T-61):** the overlay matches `limits` by name too (`UNSEEN_CALLS`, `overlay/run.py`, since T-60). The author's own `limits` called in building code is refused: "'limits' inside building code would be lost". Probed on the working tree.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml`, one step after another, so `smoke` ran on its own: unit 736, accept 918, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model or specification file changed.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

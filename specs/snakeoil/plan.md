@@ -617,6 +617,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-58 | amendment A-77 (V-15, V-16) | the 5 red cases, the new unit tests, all stages | T-57 |
 | T-59 | findings V-19 and V-20 of the review of T-58 | the new unit tests, all stages | T-58 |
 | T-60 | amendment A-78 (V-18) | the 48 red cases, the new unit tests, all stages | T-59 |
+| T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
 
 ## Tasks
 
@@ -813,3 +814,35 @@ Approved by maldun in the chat (2026-12-25).
 
 - Approved by: Mal'Dun Finsterschreck
 - Date: 2026-12-25
+
+### T-61: Fix task after the review of T-60
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-030, REQ-SYN-064 (V-21); tests for REQ-DGN-029, REQ-RQR-064 (V-26 and the lambda at the limit), all of `verification-report-g-behavior-demand-5.md`
+- Reproduced on the branch before any change (2026-12-25): exit 1 with "'limits' must stand at the top level" for both models of V-21, for a local `def limits` in a function beside `from snakeoil import limits`, and for a module-level `def limits` below that import.
+- Cause: `_names` (`file_limits.py`) takes every call of the imported name in the whole file, whatever the name means at the place of the call.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test |
+|---|---|---|---|
+| 1 | V-21: a call of something else named `limits` | A call is one of `snakeoil.limits` only if its first name (`limits`, `so`) still means the import at that place (rule below) | new, `tests/unit/test_limits.py`, failing first: own `limits` below a star import; a parameter `so`; a parameter `limits`; own `limits` beside `from snakeoil import limits`, at the top level and inside a function |
+| 2 | Counter cases of V-21: the real call stays checked | none | same file, passing before and after: wrong value, wrong place, second call, call inside a function, a lambda and a class body; `limits`, `so.limits` and another alias; a call above the own definition; the import again below the own definition |
+| 3 | V-26: the condition of an `if` counts | none, the code is right | same file: a small model (13 doubling names, about 16000 parts) with the last name only in the condition. It passes at once; shown to fail on a throwaway copy with `self.grow(demanded)`. It cannot hang: without the count it is translated in full |
+| 4 | A lambda at the limit | none, the code is right | same file: a lambda with exactly 10000 parts is allowed, 10001 is an error. Shown to fail on a throwaway copy with `>=` in place of `>`, and with the limit one higher |
+
+- Rule of item 1, as Python resolves names:
+  - In a function or lambda, the name is something else if it is a parameter or is bound anywhere in that function or an enclosing one (assignment, `def`, `class`, import, loop, `with`), unless declared `global`.
+  - In a class body the same holds for that body only, not for the functions in it.
+  - At the top level the order counts: an own binding ends the meaning from there on, the import of `snakeoil` gives it back.
+  - In a function, a name of the file means what the last top-level binding says, since the function runs later.
+  - An import of `snakeoil` inside a function or class is left as before.
+- Stays as it is: `from other import *` does not end the meaning, because the translator does not know what it brings; a wrong call below it is an error as before.
+- Not part of it: V-22 to V-25.
+- Touches: `file_limits.py` (the rule in a new module if the complexity or size needs it), `tests/unit/test_limits.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`, `reader/demand.py` (only on the throwaway copy)
+- Depends on: T-60
+- Demonstrator after this task: a model with its own `limits` below `from snakeoil import *` is translated; `limits(max_parts=0)` of the library is still an error.
+- Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
