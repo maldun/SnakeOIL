@@ -1,8 +1,8 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-25, after the review of T-66): A-83 waits for maldun
+## Start here (2026-12-25, after the review of T-66): T-67 is next
 
-`amendment-a83-inherited-features.md` (REQ-SRD-133): sign it, then `bash specs/snakeoil/staging/a83/install.sh`. Settle it before T-67. The port bug found by the review is fixed (`7ed0e02`).
+A-83 is installed (`2bc55c7`): only the feature of an end may be inherited or imported, the part member is declared in the same class. The port bug found by the review is fixed (`7ed0e02`). **Next: T-67** (`plan.md`, last section).
 
 ## Start here (2026-12-25, latest): T-66 of G-CONNECT.VALUE is done
 
