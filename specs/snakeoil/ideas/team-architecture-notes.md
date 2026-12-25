@@ -81,3 +81,50 @@ Gap 1 matters most: without it, `CTL-1` cannot be derived from `SYS-1` across fi
 1. May a team add ports or attributes to the lead's part? Inheritance allows it.
 2. Is an open part an error, or a line in a report? While the teams work, open parts are normal.
 3. Must requirement IDs be unique over all files, or does each file have a prefix of its own?
+
+## Appendix: the variants for linking a part to code outside the model
+Sketches from the discussion of 2026-12-25, none of them exists. Kept in case that a part has to be linked to ordinary Python code later; for parts in `.pyoil` the way above is enough.
+
+**A: a member in the class**
+```python
+class SpeedController(Part):
+    speed: attribute[float]
+    implementation = "pid_lib.control:PID"
+```
+Everything in one place. But it looks like a property of the part, its name can clash with a real attribute, and the architecture changes with the implementation.
+
+**B: a decorator**
+```python
+@implemented_by("pid_lib.control:PID")
+class SpeedController(Part):
+    speed: attribute[float]
+```
+Separate from the properties, in the style of `@requirement(...)`. But the architecture changes with the implementation, and a part has only one. Dropped by maldun: if the code exists already, it can be imported.
+
+**C: a file of its own**
+```python
+# product.pyoil
+from architecture import SpeedController
+
+implemented_by(SpeedController, "pid_lib.control:PID")
+```
+The architecture stays unchanged, several links side by side are possible (a mock, own code, a library), and it works for code that nobody can change. But the architecture does not show what is linked. First called `bind`; that word is planned for ports and means something else in SysML v2.
+
+**D: the code points to the architecture**
+```python
+# control.pyoil, written after the architecture
+from architecture import SpeedController
+
+@implements(SpeedController)
+class PID: ...
+```
+The form of maldun, with a real import instead of a string: a wrong name is noticed at once, and the architecture knows nothing of the code. It does not work for code that nobody can change, unless a class is written around it.
+
+| | Architecture unchanged | Several per part | Code that cannot be changed | Seen in the architecture |
+|---|---|---|---|---|
+| A | no | no | yes | yes, but like a property |
+| B | no | no | yes | yes |
+| C | yes | yes | yes | no |
+| D | yes | yes | only with a class around it | no |
+
+Today an imported class without a base class such as `Part` is refused ("'PID' has no base class"), so C and D need new code in the translator.
