@@ -20,6 +20,7 @@ from snakeoil.model import (
     ActionUsage,
     AttributeDef,
     AttributeType,
+    Binding,
     Interface,
     Member,
     NestedAction,
@@ -112,8 +113,8 @@ def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
 
 
 def member_name(member: Member) -> str:
-    if isinstance(member, Perform):
-        return ""  # a perform has no name
+    if isinstance(member, Perform | Binding):
+        return ""  # a perform and a binding have no name
     return member.name
 
 
@@ -168,11 +169,22 @@ def _interface_lines(member: Interface, pad: str, name: str) -> list[str]:
     ]
 
 
+def _binding_line(binding: Binding, pad: str) -> str:
+    """`bind a = b;` with quoted names (REQ-SWR-068)."""
+    first, second = (
+        ".".join(quote(name) for name in end if name is not None)
+        for end in binding.ends
+    )
+    return f"{pad}bind {first} = {second};"
+
+
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     if isinstance(member, Perform):
         return perform_lines(member, INDENT * depth)
     pad = INDENT * depth
+    if isinstance(member, Binding):
+        return [_binding_line(member, pad)]
     name = quote(member.name)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
@@ -356,7 +368,7 @@ class _Collisions:
             [
                 (member_name(m), source_label(owner, m), m.line)
                 for m in members
-                if not isinstance(m, Perform)
+                if not isinstance(m, Perform | Binding)
             ],
             where,
         )
@@ -413,6 +425,8 @@ def _action_member_name(member: ActionMember) -> str:
 def source_label(owner: str, member: Member) -> str:
     """How a member is named in a collision message; interfaces say so."""
     suffix = " (interface)" if isinstance(member, Interface) else ""
+    if isinstance(member, Binding):
+        return f"{owner}.bind"
     name = "perform" if isinstance(member, Perform) else member.name
     return f"{owner}.{name}{suffix}"
 
@@ -420,7 +434,7 @@ def source_label(owner: str, member: Member) -> str:
 def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -> None:
     """Warn for member names the SysML libraries use, also in nested parts (REQ-SWR-012)."""
     for member in members:
-        if not isinstance(member, Perform):
+        if not isinstance(member, Perform | Binding):
             diagnostics.check_name(member.name, file, member.line, 1)
         if isinstance(member, NestedPart):
             check_reserved(member.members, diagnostics, file)

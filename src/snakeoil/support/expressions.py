@@ -6,6 +6,7 @@ import math
 
 from snakeoil.model import (
     AttributeDef,
+    Binding,
     BinOp,
     BoolOp,
     Compare,
@@ -133,7 +134,7 @@ class Expressions:
     def member_of(self, node: ast.Attribute, part: PartDef, name: str) -> Member:
         """The member `name` of a part; a Stop if there is none."""
         for member in part.members:
-            if not isinstance(member, Perform) and member.name == name:
+            if not isinstance(member, Perform | Binding) and member.name == name:
                 return member
         raise Stop(node, name, f"unknown member '{name}' of part '{part.name}'")
 

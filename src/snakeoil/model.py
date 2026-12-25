@@ -115,8 +115,7 @@ class Interface:
 class Binding:
     """A binding: `bind(a, b)`; an end is (member name or None, name) (IF-002 v11).
 
-    The member name is None for an own port of the part. Not a `Member` yet: the reader
-    and the writer of G-CONNECT.VALUE add it.
+    The member name is None for an own port of the part. A binding has no name.
     """
 
     ends: tuple[tuple[str | None, str], tuple[str | None, str]]
@@ -213,6 +212,7 @@ Member = (
     | NestedPart
     | Interface
     | Perform
+    | Binding
 )
 
 

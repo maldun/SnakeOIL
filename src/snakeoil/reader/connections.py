@@ -1,10 +1,124 @@
 # SPDX-License-Identifier: MPL-2.0
 """The connecting forms of the structure reader (N-2.1, G-CONNECT.VALUE).
 
-So far: the value a member has so that its name exists in Python.
+The value a member has so that its name exists in Python, and the `bind` statement
+with its ends.
 """
 
 import ast
+from collections.abc import Iterator, Mapping, Sequence
+from typing import Protocol
+
+from snakeoil.model import (
+    AttributeDef,
+    Binding,
+    Member,
+    NestedPart,
+    PartDef,
+    PartUsage,
+    PortDecl,
+    PortUsage,
+    SignaturePort,
+)
+
+End = tuple[str | None, str]
+"""An end of a binding (IF-002 v11): (member name or None, feature name)."""
+
+
+class Report(Protocol):
+    """How a problem is reported: the problem method of the structure reader."""
+
+    def __call__(
+        self, node: ast.AST, name: str, message: str, kind: str = "error"
+    ) -> None: ...
+
+
+def is_bind(statement: ast.stmt) -> ast.Call | None:
+    """The call of a statement `bind(first, second)`; None for any other statement."""
+    if not (isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call)):
+        return None
+    call = statement.value
+    named = isinstance(call.func, ast.Name) and call.func.id == "bind"
+    return call if named and len(call.args) == 2 and not call.keywords else None
+
+
+class EndResolver:
+    """Resolves the ends of connections against the members declared before them."""
+
+    def __init__(
+        self, parts: Mapping[str, PartDef], many: set[int], report: Report
+    ) -> None:
+        """Keep the parts that can type a member.
+
+        Args:
+            parts: the parts of the file read so far and the imported ones, by name.
+            many: the ids of the usages written with `Many`; they are no ends.
+            report: the problem method of the reader.
+        """
+        self.parts = parts
+        self.many = many
+        self.report = report
+
+    def binding(self, call: ast.Call, before: Sequence[Member]) -> Binding | None:
+        """`bind(a, b)` as a binding, or None after the errors of its ends.
+
+        Requirements: REQ-SRD-131, REQ-SRD-133, REQ-SRD-134.
+        """
+        first, second = (self.end(arg, before) for arg in call.args)
+        if first is None or second is None:
+            return None
+        if first == second:
+            shown = ast.unparse(call.args[0])
+            message = f"both ends of bind are the same: '{shown}'"
+            self.report(call, shown, message, "warning")
+        return Binding((first, second), call.lineno)
+
+    def end(self, arg: ast.expr, before: Sequence[Member]) -> End | None:
+        """`member.name` with a single part member declared before and its feature."""
+        if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name):
+            member = arg.value.id
+            if any(
+                feature.name == arg.attr for feature in self.features_of(member, before)
+            ):
+                return member, arg.attr
+        shown = ast.unparse(arg)
+        message = f"'{shown}' is no value or port of a part member declared before"
+        self.report(arg, shown, message)
+        return None
+
+    def features_of(
+        self, name: str, before: Sequence[Member]
+    ) -> Iterator[AttributeDef | PortUsage | PortDecl | SignaturePort]:
+        """The values and ports of the single part member of that name, if any."""
+        for member in before:
+            if isinstance(member, NestedPart) and member.name == name:
+                yield from _features(member.members)
+            elif isinstance(member, PartUsage) and self.is_single(member, name):
+                yield from self.inherited_features(member.type, set())
+
+    def is_single(self, usage: PartUsage, name: str) -> bool:
+        """The part member of that name, not a `Ref` or `Many` one (REQ-SYN-067)."""
+        return usage.name == name and not usage.reference and id(usage) not in self.many
+
+    def inherited_features(
+        self, name: str, seen: set[str]
+    ) -> Iterator[AttributeDef | PortUsage | PortDecl | SignaturePort]:
+        """The values and ports of a part and of its general types."""
+        part = self.parts.get(name)
+        if part is None or name in seen:
+            return
+        seen.add(name)
+        yield from _features(part.members)
+        for general in part.general_types:
+            yield from self.inherited_features(general, seen)
+
+
+def _features(
+    members: Sequence[Member],
+) -> Iterator[AttributeDef | PortUsage | PortDecl | SignaturePort]:
+    for member in members:
+        if isinstance(member, AttributeDef | PortUsage | PortDecl | SignaturePort):
+            yield member
 
 
 def is_own_value(value: ast.expr | None, type_name: str) -> bool:

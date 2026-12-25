@@ -12,6 +12,7 @@ from contextlib import AbstractContextManager
 from typing import Protocol
 
 from snakeoil.model import (
+    Binding,
     ContextMember,
     ContextRef,
     DerivationDef,
@@ -327,7 +328,7 @@ class DerivationReader:
         if function in self.derivations:
             return True
         if target is None:
-            return bool(function) and function not in ("connect", "perform")
+            return bool(function) and function not in ("bind", "connect", "perform")
         return function in ("ref", "satisfy")
 
     def part_member(
@@ -341,7 +342,7 @@ class DerivationReader:
         found = self.host.nested_or_member(statement, owner, parts)
         if found is None:
             return None
-        if not isinstance(found, Perform):  # a perform is named after its action
+        if not isinstance(found, Perform | Binding):  # these have no name of their own
             if found.name in names:
                 message = f"the name '{found.name}' is used twice in this context"
                 self.host.problem(statement, found.name, message)

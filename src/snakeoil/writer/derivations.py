@@ -7,6 +7,7 @@
 from collections.abc import Callable
 
 from snakeoil.model import (
+    Binding,
     ContextMember,
     ContextRef,
     DerivationDef,
@@ -113,7 +114,7 @@ def context_names(context: UsageContext) -> list[tuple[str, str, int]]:
 
 
 def _member_entry(owner: str, member: ContextMember) -> tuple[str, str, int] | None:
-    if isinstance(member, Perform) or member.name is None:
+    if isinstance(member, Perform | Binding) or member.name is None:
         return None
     name = member.name
     return name, f"{owner}.{member.name}", member.line

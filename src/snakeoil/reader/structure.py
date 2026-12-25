@@ -37,7 +37,7 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
-from snakeoil.reader.connections import is_own_value
+from snakeoil.reader.connections import EndResolver, is_bind, is_own_value
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
@@ -134,6 +134,9 @@ class _Reader:
         self.marks: list[_Mark] = []
         self.pending: list[_Pending] = []
         self.packages = PackageReader(self.problem)
+        self.known_parts = dict(imports.parts)
+        self.many_usages: set[int] = set()
+        self.ends = EndResolver(self.known_parts, self.many_usages, self.problem)
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -671,6 +674,9 @@ class _Reader:
             return self.nested_part(statement)
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
+        bind = is_bind(statement)
+        if bind is not None:
+            return self.ends.binding(bind, before)
         if isinstance(statement, ast.Expr) and _call_named(statement.value, "perform"):
             return self.actions.perform(statement, self.part_ports(owner))
         return self.member(statement, owner.name)
@@ -714,7 +720,9 @@ class _Reader:
     ) -> None:
         """A class that is a part, unit type, attribute or port definition."""
         if kind == "part":
-            model.parts.append(self.part(node))
+            part = self.part(node)
+            model.parts.append(part)
+            self.known_parts[part.name] = part
         elif kind == "unit":
             unit = UnitType(
                 node.name, _base_names(node)[0], node.lineno, self.documentation(node)
@@ -1051,7 +1059,9 @@ class _Reader:
             )
             self.problem(statement, name, message)
             return None
-        return PartUsage(name, type_name, statement.lineno, lower=lower, upper=upper)
+        usage = PartUsage(name, type_name, statement.lineno, lower=lower, upper=upper)
+        self.many_usages.add(id(usage))
+        return usage
 
     def conjugated(
         self, statement: ast.AnnAssign, name: str, inner: ast.expr

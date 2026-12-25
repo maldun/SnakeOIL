@@ -14,6 +14,7 @@ from snakeoil.model import (
     ActionMember,
     ActionParam,
     AttributeDef,
+    Binding,
     ContextMember,
     ContextRef,
     DerivationDef,
@@ -234,8 +235,8 @@ class Scopes:
             name = self.spell.usage(member.name)
             self.captured(scope, "ref", name, member.name, member.line)
             return
-        if isinstance(member, Perform):
-            self.perform(scope, member)
+        if isinstance(member, Perform | Binding):
+            self.nameless(scope, member)
             return
         scope.used |= self.looked_up(port_owner, member)
         if isinstance(member, SatisfyDecl):
@@ -259,6 +260,11 @@ class Scopes:
             self.spell.member(member.name), member.name, member.line, own_type
         )
         scope.entries.append(entry)
+
+    def nameless(self, scope: Scope, member: Perform | Binding) -> None:
+        """A perform; the ends of a binding name members of this part and hide nothing."""
+        if isinstance(member, Perform):
+            self.perform(scope, member)
 
     def perform(self, scope: Scope, member: Perform) -> None:
         """A `perform`: its action is used, and its bindings are looked up."""

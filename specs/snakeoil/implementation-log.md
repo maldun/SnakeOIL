@@ -959,3 +959,15 @@ Approved by: maldun, 2026-11-2
   - REQ-LIB-042: a member with a default value returns the default, not a placeholder (`__getattr__` is asked for missing names only).
   - `Ref[Motor] = Motor()` and `Many[Motor] = Motor()` stay errors: only the plain part member takes the value.
   - The overlay (`overlay/`, another node) does not list `bind` among the calls it would lose: a `bind` in building code is probably dropped there without a message (not tried). Proposal: add `bind` to `UNSEEN_CALLS` and `LANGUAGE_CALLS` in a task of its own.
+
+## T-65 (G-CONNECT.VALUE): bind of two values (2026-12-25)
+- Status: done.
+- Done: the statement `bind(a.x, b.y)` in a part class, nested part or `@usage` context is read as a `Binding` (now a `Member`) and written as `bind a.x = b.y;`. `EndResolver` in `reader/connections.py` resolves `member.name` against the members declared before; features may be inherited or come from an imported part. A `Ref` or `Many` member is no end, also `Many[P, Literal[1]]`.
+- Tests reported green: TC-CON-001, 003, 024; unit `test_connect_bind.py`, the whole unit, integration and smoke suites. Stage 0 and stage 1 (run one by one after the fail-fast stop) pass but `accept`: 27 checks of T-66 to T-70 are red.
+- TC-CON-011 (REQ-STR-044, REQ-SWR-068) is still red: its second `bind` joins an own port, which is T-68.
+- Not covered yet: `bind` with the wrong shape or at the top level still gives the old messages (T-69); an end that fails has a general message (T-69 refines it).
+- Decisions not stated by a requirement, for Verify:
+  - a member that is a nested part class is an end holder like a part member (`Inner.pipe` of a nested `class Inner(Part)`);
+  - any attribute or port of the holder is a feature (typed, `Port[...]` and `@port`); a part inside it is none;
+  - the inherited member itself (`motor` from a general type of the class that binds) is no end: the class body does not see the name in Python (REQ-SYN-067 says "in the same part class"). REQ-SRD-133 can be read as including it: please confirm.
+
