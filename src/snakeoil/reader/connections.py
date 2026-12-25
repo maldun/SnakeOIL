@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
 """The connecting forms of the structure reader (N-2.1, G-CONNECT.VALUE).
 
-The value a member has so that its name exists in Python, and the `bind` statement
-with its ends.
+The value a member has so that its name exists in Python, the `bind` statement with
+its ends, and the value an attribute is declared from.
 """
 
 import ast
@@ -42,6 +42,23 @@ def is_bind(statement: ast.stmt) -> ast.Call | None:
     return call if named and len(call.args) == 2 and not call.keywords else None
 
 
+def bound_value(statement: ast.stmt) -> tuple[ast.AnnAssign, ast.Attribute] | None:
+    """`x: attribute[T] = a.b`: the statement without its value, and the value."""
+    if not isinstance(statement, ast.AnnAssign):
+        return None
+    value, annotation = statement.value, statement.annotation
+    if not (
+        isinstance(value, ast.Attribute)
+        and isinstance(value.value, ast.Name)
+        and isinstance(annotation, ast.Subscript)
+        and isinstance(annotation.value, ast.Name)
+        and annotation.value.id == "attribute"
+    ):
+        return None
+    plain = ast.AnnAssign(statement.target, annotation, None, statement.simple)
+    return ast.copy_location(plain, statement), value
+
+
 class EndResolver:
     """Resolves the ends of connections against the members declared before them."""
 
@@ -73,16 +90,37 @@ class EndResolver:
             self.report(call, shown, message, "warning")
         return Binding((first, second), call.lineno)
 
-    def end(self, arg: ast.expr, before: Sequence[Member]) -> End | None:
-        """`member.name` with a single part member declared before and its feature."""
+    def bind_value(
+        self, attribute: Member | None, value: ast.Attribute, before: Sequence[Member]
+    ) -> Member | None:
+        """Give an attribute the value of a part member it is declared from.
+
+        Requirements: REQ-SRD-132, REQ-SRD-133.
+        """
+        if isinstance(attribute, AttributeDef):
+            end = self.end(value, before, values_only=True)
+            if end is not None and end[0] is not None:
+                attribute.bound = (end[0], end[1])
+        return attribute
+
+    def end(
+        self, arg: ast.expr, before: Sequence[Member], values_only: bool = False
+    ) -> End | None:
+        """`member.name` with a single part member declared before and its feature.
+
+        With `values_only` the feature is a value: a port is none.
+        """
         if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name):
             member = arg.value.id
             if any(
-                feature.name == arg.attr for feature in self.features_of(member, before)
+                feature.name == arg.attr
+                and (not values_only or isinstance(feature, AttributeDef))
+                for feature in self.features_of(member, before)
             ):
                 return member, arg.attr
         shown = ast.unparse(arg)
-        message = f"'{shown}' is no value or port of a part member declared before"
+        kind = "value" if values_only else "value or port"
+        message = f"'{shown}' is no {kind} of a part member declared before"
         self.report(arg, shown, message)
         return None
 

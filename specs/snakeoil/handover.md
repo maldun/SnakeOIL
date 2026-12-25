@@ -1,6 +1,10 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-25, latest): T-65 of G-CONNECT.VALUE is done
+## Start here (2026-12-25, latest): T-66 of G-CONNECT.VALUE is done
+
+Branch `goal/connect.value`, not pushed. Declared values work end to end (TC-CON-002, 012). **Next: T-67** (ends by class, connect through a part member; `plan.md`, last section; Sonnet). Open points: entries T-65 and T-66 in `implementation-log.md`.
+
+## Start here (2026-12-25, earlier): T-65 of G-CONNECT.VALUE is done
 
 Branch `goal/connect.value`, not pushed. `bind` of two values works end to end (TC-CON-001, 003, 024). **Next: T-66** (declared values; `plan.md`, last section; Sonnet). One question on REQ-SRD-133 for maldun or Verify: entry T-65 in `implementation-log.md`.
 

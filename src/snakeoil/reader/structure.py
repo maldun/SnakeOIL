@@ -37,7 +37,12 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
-from snakeoil.reader.connections import EndResolver, is_bind, is_own_value
+from snakeoil.reader.connections import (
+    EndResolver,
+    bound_value,
+    is_bind,
+    is_own_value,
+)
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
@@ -679,7 +684,17 @@ class _Reader:
             return self.ends.binding(bind, before)
         if isinstance(statement, ast.Expr) and _call_named(statement.value, "perform"):
             return self.actions.perform(statement, self.part_ports(owner))
-        return self.member(statement, owner.name)
+        return self.declared(statement, owner.name, before)
+
+    def declared(
+        self, statement: ast.stmt, part: str, before: list[Member]
+    ) -> Member | None:
+        """A declared member; its value may be that of a part member before it."""
+        bound = bound_value(statement)
+        if bound is None:
+            return self.member(statement, part)
+        plain, value = bound
+        return self.ends.bind_value(self.member(plain, part), value, before)
 
     def part_ports(self, owner: ast.ClassDef) -> dict[str, str]:
         """The ports of a part class: name -> port definition, in the class body."""

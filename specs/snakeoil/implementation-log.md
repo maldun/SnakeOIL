@@ -971,3 +971,13 @@ Approved by: maldun, 2026-11-2
   - any attribute or port of the holder is a feature (typed, `Port[...]` and `@port`); a part inside it is none;
   - the inherited member itself (`motor` from a general type of the class that binds) is no end: the class body does not see the name in Python (REQ-SYN-067 says "in the same part class"). REQ-SRD-133 can be read as including it: please confirm.
 
+
+## T-66 (G-CONNECT.VALUE): declared values (2026-12-25)
+- Status: done.
+- Done: `x: attribute[T] = member.name` in a part class, nested part or `@usage` context is read into `AttributeDef.bound` (`bound_value` and `EndResolver.bind_value` in `reader/connections.py`, the same rule for ends as `bind`, values only) and written as `attribute x : T = member.name;` with quoted names.
+- Tests reported green: TC-CON-002, 012 (stage 1 and the pilot); unit `test_connect_bound.py` and the whole unit and integration suites. No `.venv` in this worktree: the stage steps were run one by one with the venv of the main checkout and `PYTHONPATH=src`; all of format to unit pass. `accept`: 23 checks fail, all in `test_connect_*` of T-67 to T-70; the pilot check of TC-CON-011 is red (own port, T-68). Smoke was not run.
+- Decisions not stated by a requirement, for Verify:
+  - a port is no declared value (`= motor.plug` is an error);
+  - a value `a.b` that names no part member now gives "is no value of a part member declared before" in place of "unsupported default value" (T-69 refines the message);
+  - deeper names (`a.b.c`), formulas and values in attribute definitions keep "unsupported default value".
+- Not covered yet: the types of the two values are not compared (T-70). The overlay (another node) was not tried with a declared value.

@@ -204,6 +204,8 @@ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
         text = f"attribute {name} : {sysml_type(member.type)}"
         if member.default is not None:
             text += f" = {literal(member.default)}"
+        if member.bound is not None:
+            text += f" = {'.'.join(quote(name) for name in member.bound)}"
         return text
     return part_usage(name, member)
 
