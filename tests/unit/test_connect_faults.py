@@ -118,3 +118,41 @@ def test_every_malformed_bind_is_one_error_naming_it(
     """
     # Given a malformed bind / When translated / Then one error naming bind
     assert "bind" in only_message(tmp_path, MOTOR + statement)
+
+
+@pytest.mark.parametrize(
+    ("statement", "ends"),
+    [
+        ("bind(motor.speed, motor.speed)", ["'motor.speed'"]),
+        ("bind(motor.speed, motor.plug)", ["'motor.speed'", "'motor.plug'"]),
+    ],
+    ids=["same end", "two features"],
+)
+def test_one_bind_through_one_member_without_a_value_is_one_message(
+    tmp_path: Path, statement: str, ends: list[str]
+) -> None:
+    """Both ends lack the same value: one message names them (REQ-DGN-033).
+
+    Example: `bind(motor.speed, motor.speed)` with `motor: Motor`.
+    """
+    # Given a member without a value behind both ends / When bound
+    message = only_message(tmp_path, f"    motor: Motor\n    {statement}\n")
+
+    # Then the value and every end are named once
+    assert "motor: Motor = Motor()" in message
+    assert [message.count(end) for end in ends] == [1] * len(ends)
+
+
+def test_an_unknown_second_end_keeps_its_own_message(tmp_path: Path) -> None:
+    """Only the same fault is merged (REQ-DGN-031, REQ-DGN-033).
+
+    Example: `bind(motor.speed, motor.sped)` with `motor: Motor`.
+    """
+    # Given one known and one unknown end through the member / When translated
+    code, lines = translate(
+        tmp_path, "    motor: Motor\n    bind(motor.speed, motor.sped)\n"
+    )
+
+    # Then each fault has its message
+    assert code == 1
+    assert len(lines) == 2

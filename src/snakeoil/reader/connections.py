@@ -123,6 +123,8 @@ class EndResolver:
 
         Requirements: REQ-SRD-131, REQ-SRD-133, REQ-SRD-134, REQ-DGN-038.
         """
+        if self.lacks_for_both(call, before):
+            return None
         first, second = (self.binding_end(arg, before) for arg in call.args)
         if first is None or second is None:
             return None
@@ -137,6 +139,24 @@ class EndResolver:
             message = f"both ends of bind are the same: '{shown}'"
             self.report(call, shown, message, "warning")
         return Binding((first[0], second[0]), call.lineno)
+
+    def lacks_for_both(self, call: ast.Call, before: Sequence[Member]) -> bool:
+        """Report once if both ends go through one part member without a value.
+
+        Requirements: REQ-DGN-033.
+        """
+        names = {_through(arg) for arg in call.args}
+        name = names.pop() if len(names) == 1 else None
+        usage = None if name is None else self.without_value(name, before)
+        if usage is None:
+            return False
+        known = {feature.name for feature in self.features_of(usage.name, before)}
+        ends = [arg for arg in call.args if isinstance(arg, ast.Attribute)]
+        if not all(end.attr in known for end in ends):
+            return False
+        shown = list(dict.fromkeys(ast.unparse(end) for end in ends))
+        self.missing(call, shown, usage.name, _part_value(usage))
+        return True
 
     def binding_end(
         self, arg: ast.expr, before: Sequence[Member]
@@ -164,15 +184,30 @@ class EndResolver:
         """
         if isinstance(port, PortUsage) and id(port) in self.valueless:
             kind = f"Conjugate[{port.type}]" if port.conjugated else port.type
-            self.missing(arg, port.name, f"{port.name}: {kind} = {port.type}()")
+            value = f"{port.name}: {kind} = {port.type}()"
+            self.missing(arg, [port.name], port.name, value)
             return None
         return (None, port.name), False
 
-    def missing(self, arg: ast.expr, name: str, wanted: str) -> None:
-        """Report a member an end names that has no value."""
-        shown = ast.unparse(arg)
-        message = f"'{shown}' needs a value of '{name}': write {wanted}"
-        self.report(arg, shown, message)
+    def missing(
+        self, node: ast.AST, ends: Sequence[str], name: str, wanted: str
+    ) -> None:
+        """Report a member the ends name that has no value."""
+        shown = " and ".join(f"'{end}'" for end in ends)
+        verb = "needs" if len(ends) == 1 else "need"
+        message = f"{shown} {verb} a value of '{name}': write {wanted}"
+        self.report(node, ends[0], message)
+
+    def without_value(self, name: str, before: Sequence[Member]) -> PartUsage | None:
+        """The part member of that name, if it was written without a value."""
+        for usage in before:
+            if (
+                isinstance(usage, PartUsage)
+                and usage.name == name
+                and id(usage) in self.valueless
+            ):
+                return usage
+        return None
 
     def bind_value(
         self, attribute: Member | None, value: ast.Attribute, before: Sequence[Member]
@@ -249,15 +284,10 @@ class EndResolver:
 
         Requirements: REQ-DGN-033.
         """
-        for usage in before:
-            if (
-                isinstance(usage, PartUsage)
-                and usage.name == written
-                and id(usage) in self.valueless
-            ):
-                wanted = f"{written}: {usage.type} = {usage.type}()"
-                self.missing(arg, written, wanted)
-                return None
+        usage = self.without_value(written, before)
+        if usage is not None:
+            self.missing(arg, [ast.unparse(arg)], written, _part_value(usage))
+            return None
         return Resolved((member, arg.attr), feature)
 
     def holder(
@@ -317,6 +347,18 @@ class EndResolver:
         for general in part.general_types:
             inherited = self.inherited_features(general, seen)
             yield from (feature for feature in inherited if feature.name not in own)
+
+
+def _through(arg: ast.expr) -> str | None:
+    """The name before the dot of an end written `name.feature`."""
+    if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name):
+        return arg.value.id
+    return None
+
+
+def _part_value(usage: PartUsage) -> str:
+    """The declaration of a part member with the value to add."""
+    return f"{usage.name}: {usage.type} = {usage.type}()"
 
 
 def _features(members: Sequence[Member]) -> Iterator[Feature]:
