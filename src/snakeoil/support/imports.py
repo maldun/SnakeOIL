@@ -33,11 +33,13 @@ class FileImports:
     """The names a file imports, and every part of the files it can reach.
 
     `parts` is for looking up members along a path or a general type only: a part that
-    is not in `names` cannot be named by the file.
+    is not in `names` cannot be named by the file. `unit_bases` likewise names every
+    unit type of those files with its base, for the types of their values.
     """
 
     names: list[ImportedName] = field(default_factory=list)
     parts: dict[str, PartDef] = field(default_factory=dict)
+    unit_bases: dict[str, str] = field(default_factory=dict)
 
     def of(self, kind: type[Definition]) -> set[str]:
         """The imported names of one kind of definition."""

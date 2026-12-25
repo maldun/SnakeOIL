@@ -172,7 +172,8 @@ class ModelSet:
 
         ModuleNames(found.modules, use).visit(tree)
         names = sorted(found.names.values(), key=lambda n: (n.module, n.name))
-        return ParsedFile(tree, FileImports(names, self.reachable(names)))
+        imports = FileImports(names, self.reachable(names), self.unit_bases(names))
+        return ParsedFile(tree, imports)
 
     def reachable(self, names: list[ImportedName]) -> dict[str, PartDef]:
         """The parts of the imported files and of the files below; named ones win."""
@@ -184,6 +185,15 @@ class ModelSet:
             below = {p.name: p for p in loaded.model.parts} | loaded.imports.parts
             parts = below | parts
         return parts
+
+    def unit_bases(self, names: list[ImportedName]) -> dict[str, str]:
+        """The unit types of the imported files and of the files below, with bases."""
+        bases: dict[str, str] = {}
+        for module in dict.fromkeys(n.module for n in names):
+            loaded = self.files[module]
+            bases |= loaded.imports.unit_bases
+            bases |= {u.name: u.base for u in loaded.model.unit_types}
+        return bases
 
     def use(
         self,

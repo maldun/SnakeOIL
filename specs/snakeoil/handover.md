@@ -1,5 +1,9 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26): T-70 is done, T-71 is next
+
+Branch `goal/connect.value`, not pushed. Types and directions are checked (TC-CON-018 to 020), so all TC-CON checks are green. **Next: T-71** (examples, documents, all stages; `plan.md`, last section; Sonnet). Open points: entry T-70 in `implementation-log.md`; the question on REQ-DGN-034 (entry T-69) is still open.
+
 ## Start here (2026-12-26): T-69 is done, T-70 is next
 
 Branch `goal/connect.value`, not pushed. The faults of the ends are reported (TC-CON-014, 016, 017, 021, 022). **Next: T-70** (types and directions, TC-CON-018 to 020; `plan.md`, last section; Sonnet). **For maldun:** one question on REQ-DGN-034 (ports written `Port[...]` or `@port` cannot take a value): entry T-69 in `implementation-log.md`.

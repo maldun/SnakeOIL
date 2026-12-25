@@ -142,8 +142,14 @@ class _Reader:
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
         self.valueless: set[int] = set()  # part and port members without a value
+        # value type -> the type it specializes, itself if none
+        self.type_bases = dict(imports.unit_bases)
         self.ends = EndResolver(
-            self.known_parts, self.many_usages, self.valueless, self.problem
+            self.known_parts,
+            self.many_usages,
+            self.valueless,
+            self.type_bases,
+            self.problem,
         )
 
     def problem(
@@ -208,6 +214,8 @@ class _Reader:
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         ) | set(self.packages.imported)
+        self.type_bases |= {name: name for name in attribute_names}
+        self.type_bases |= {c.name: base for c in classes if (base := _unit_base(c))}
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
         derived = self.derived_classes()

@@ -6,6 +6,14 @@ from typing import Final
 
 SCALARS: Final = ("int", "float", "bool", "str")
 
+# The names of the SysML library ScalarValues for the scalars (REQ-LIB-030).
+SCALAR_ALIASES: Final = MappingProxyType(
+    {"Integer": "int", "Real": "float", "Boolean": "bool", "String": "str"}
+)
+
+# The scalar a scalar specializes, as Integer specializes Real in SysML (REQ-DGN-035).
+SCALAR_BASES: Final = MappingProxyType({"int": "float"})
+
 ALLOWED_MODULES: Final = (
     "snakeoil",
     "typing",

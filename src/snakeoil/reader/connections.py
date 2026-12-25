@@ -22,6 +22,7 @@ from snakeoil.model import (
     SignaturePort,
 )
 from snakeoil.support.source import source_name
+from snakeoil.support.value_types import fits
 
 End = tuple[str | None, str]
 """An end of a binding (IF-002 v11): (member name or None, feature name)."""
@@ -83,6 +84,7 @@ class EndResolver:
         parts: Mapping[str, PartDef],
         many: set[int],
         valueless: set[int],
+        type_bases: Mapping[str, str],
         report: Report,
     ) -> None:
         """Keep the parts that can type a member.
@@ -91,11 +93,13 @@ class EndResolver:
             parts: the parts of the file read so far and the imported ones, by name.
             many: the ids of the usages written with `Many`; they are no ends.
             valueless: the ids of the part and port members written without a value.
+            type_bases: each value type and the type it specializes.
             report: the problem method of the reader.
         """
         self.parts = parts
         self.many = many
         self.valueless = valueless
+        self.type_bases = type_bases
         self.report = report
 
     def statement(
@@ -128,17 +132,44 @@ class EndResolver:
         first, second = (self.binding_end(arg, before) for arg in call.args)
         if first is None or second is None:
             return None
-        shown = ast.unparse(call.args[0])
-        if first[1] != second[1]:
-            other = ast.unparse(call.args[1])
-            value, port = (shown, other) if first[1] else (other, shown)
-            message = f"bind joins the value '{value}' and the port '{port}'"
-            self.report(call, shown, message)
+        shown = [ast.unparse(arg) for arg in call.args]
+        fault = self.mismatch(shown, first[1], second[1])
+        if fault is not None:
+            self.report(call, shown[0], fault)
             return None
         if first[0] == second[0]:
-            message = f"both ends of bind are the same: '{shown}'"
-            self.report(call, shown, message, "warning")
+            message = f"both ends of bind are the same: '{shown[0]}'"
+            self.report(call, shown[0], message, "warning")
         return Binding((first[0], second[0]), call.lineno)
+
+    def mismatch(
+        self, shown: Sequence[str], first: Feature, second: Feature
+    ) -> str | None:
+        """Why the two ends do not fit, or None.
+
+        Requirements: REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038.
+        """
+        a, b = shown
+        if isinstance(first, AttributeDef) and isinstance(second, AttributeDef):
+            return self.unrelated_values(shown, first.type, second.type)
+        if isinstance(first, AttributeDef) or isinstance(second, AttributeDef):
+            value, port = (a, b) if isinstance(first, AttributeDef) else (b, a)
+            return f"bind joins the value '{value}' and the port '{port}'"
+        if isinstance(first, PortUsage) and isinstance(second, PortUsage):
+            return _port_fault(shown, first, second)
+        return None
+
+    def unrelated_values(
+        self, shown: Sequence[str], first: str, second: str
+    ) -> str | None:
+        """The fault of two values of which neither type fits the other."""
+        bases = self.type_bases
+        if fits(first, second, bases) or fits(second, first, bases):
+            return None
+        return (
+            f"bind joins '{shown[0]}' of type '{first}' and '{shown[1]}' of the "
+            f"unrelated type '{second}'"
+        )
 
     def lacks_for_both(self, call: ast.Call, before: Sequence[Member]) -> bool:
         """Report once if both ends go through one part member without a value.
@@ -160,8 +191,8 @@ class EndResolver:
 
     def binding_end(
         self, arg: ast.expr, before: Sequence[Member]
-    ) -> tuple[End, bool] | None:
-        """An end of `bind` and whether it is a value; None after an error.
+    ) -> tuple[End, Feature] | None:
+        """An end of `bind` and its feature; None after an error.
 
         An own port by its name, else (member, feature) of a part member.
 
@@ -172,12 +203,9 @@ class EndResolver:
             if port is not None:
                 return self.own_end(arg, port)
         what = "value or port of a part member declared before"
-        found = self.end(arg, before, Feature, what)
-        if found is None:
-            return None
-        return found.end, isinstance(found.feature, AttributeDef)
+        return self.end(arg, before, Feature, what)
 
-    def own_end(self, arg: ast.Name, port: OwnPort) -> tuple[End, bool] | None:
+    def own_end(self, arg: ast.Name, port: OwnPort) -> tuple[End, Feature] | None:
         """An own port as an end, if it has the value it can have.
 
         Requirements: REQ-DGN-034.
@@ -187,7 +215,7 @@ class EndResolver:
             value = f"{port.name}: {kind} = {port.type}()"
             self.missing(arg, [port.name], port.name, value)
             return None
-        return (None, port.name), False
+        return (None, port.name), port
 
     def missing(
         self, node: ast.AST, ends: Sequence[str], name: str, wanted: str
@@ -214,13 +242,31 @@ class EndResolver:
     ) -> Member | None:
         """Give an attribute the value of a part member it is declared from.
 
-        Requirements: REQ-SRD-132, REQ-SRD-133.
+        Requirements: REQ-SRD-132, REQ-SRD-133, REQ-DGN-035.
         """
         if isinstance(attribute, AttributeDef):
             what = "value of a part member declared before"
             found = self.end(value, before, AttributeDef, what)
-            attribute.bound = None if found is None else found.end
+            if found is not None:
+                attribute.bound = self.fitting(value, found, attribute)
         return attribute
+
+    def fitting(
+        self, value: ast.Attribute, found: Resolved, target: AttributeDef
+    ) -> tuple[str, str] | None:
+        """The end of a declared value, if its type fits the attribute."""
+        source = found.feature
+        if isinstance(source, AttributeDef) and not fits(
+            source.type, target.type, self.type_bases
+        ):
+            shown = ast.unparse(value)
+            message = (
+                f"'{shown}' of type '{source.type}' does not fit '{target.name}' "
+                f"of type '{target.type}'"
+            )
+            self.report(value, shown, message)
+            return None
+        return found.end
 
     def connect_end(
         self, arg: ast.expr, before: Sequence[Member]
@@ -347,6 +393,21 @@ class EndResolver:
         for general in part.general_types:
             inherited = self.inherited_features(general, seen)
             yield from (feature for feature in inherited if feature.name not in own)
+
+
+def _port_fault(
+    shown: Sequence[str], first: PortUsage, second: PortUsage
+) -> str | None:
+    """Why two ports cannot be bound, or None: the definitions before the direction."""
+    a, b = shown
+    if first.type != second.type:
+        return (
+            f"bind joins '{a}' of the port definition '{first.type}' and '{b}' of "
+            f"the unrelated definition '{second.type}'"
+        )
+    if first.conjugated != second.conjugated:
+        return f"only one of the ports '{a}' and '{b}' is conjugated"
+    return None
 
 
 def _through(arg: ast.expr) -> str | None:

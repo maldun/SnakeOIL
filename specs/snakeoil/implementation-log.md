@@ -1015,3 +1015,19 @@ Approved by: maldun, 2026-11-2
   - `Class.name` of a member without a value stays accepted (TC-CON-004);
   - both ends through members without a value give one error each;
   - any `bind(...)` call at the top level or assigned is an error, without looking at where `bind` was imported from (as for `connect`).
+
+## T-69, after review: one message for one bind (2026-12-26)
+- Both ends of one `bind` through the same part member without a value gave the message twice; now one message names both ends (maldun's decision; commit `14c1674`). Unchanged: two different members give two messages; `connect` still reports each end; `bind(p, p)` with an own port without a value still gives two.
+
+## T-70 (G-CONNECT.VALUE): types and directions (2026-12-26)
+- Status: done.
+- Done: errors for values of unrelated types (`bind`), for a declared value that does not fit its attribute, for ports of different definitions and for ports of which only one is conjugated. The rule for types is `support/value_types.py`; the checks are in `reader/connections.py`.
+- Tests reported green: TC-CON-018, 019, 020; unit `test_connect_types.py`; unit, acceptance, integration and smoke with `-m ""`: 1528 pass, 52 skip (ported OMG examples not fetched), 1 fails on the untracked scratch file `examples/my_drive.pyoil` (unused imports). Format, lint, types, pyright, ty, constants, complexity and node-borders pass (run one by one with a temporary link to the venv of the main checkout, `PYTHONPATH=src`).
+- Touched beyond the plan's list: `support/imports.py` (`FileImports.unit_bases`) and `model_set.py`, so that a unit type of an imported part keeps its base although the file does not import it. No interface of `contracts/` names `FileImports`.
+- Decisions not stated by a requirement, for Verify:
+  - `bool` and `int` are unrelated (as in SysML; mypy accepts a `bool` as an `int`);
+  - a `ScalarValues` name is the Python type it stands for (`Integer` = `int`, `Real` = `float`), and `isq.TorqueValue` = `TorqueValue`;
+  - ports that differ in definition and conjugation give one message, about the definitions.
+- Not covered, for maldun or Verify:
+  - ends that are `Port[...]` members or `@port` functions are not checked for type or direction: they have no port definition and no conjugation (REQ-DGN-036 and 037 speak of those);
+  - port definitions, attribute definitions and unit types are compared by their bare name: two of the same name from different model files count as one.
