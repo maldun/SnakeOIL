@@ -703,11 +703,14 @@ Every task: protected material is not touched; a finding gets a unit test first;
 - Done when: all stages green
 
 ## Open before the plan gate (maldun)
-Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waivers, VAL-005). Open: 5 and 7.
+Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waivers, VAL-005). Item 5 is decided. Open: 7.
 1. Sign `binding-map.md` (three rows to decide). `Binding: fixed` is then written on those requirements.
 2. Review the test code of TC-CON-001 to 025.
 3. Approve the low-level requirements that become fixed (all eight are still Draft).
 4. Prototype tests: none ran for these requirements. Proposal: waive them in `prototype-tests.yaml`, because the forms were tried against the checkers and the pilot on 2026-12-25 (goal record).
-5. `goal_check.py`: shared requirements of G-CONNECT are not frozen yet (2368 errors over all goals). Proposal: settle as in A-42.
+5. `goal_check.py`, shared requirements not frozen: **left until G-CONNECT.LINK is planned** (maldun, 2026-12-25, chat); 325 such errors are accepted until then. Freezing as in A-42 does not work: 80 of them are already `Frozen: G-MVP`, a requirement holds one value, and the others would all count as fixed (25 % to 68 %, dry run). The six rows of top-level items were removed from the Frozen table of G-CONNECT.
 6. The goal's exit criterion still says `VAL-nnn`: a validation criterion is to be written (proposal: maldun states a drive with a reused part in a model of their own and reads the result).
 7. Merge order: G-BEHAVIOR.DEMAND changes the same reader and `model.py`, `plan.md` and `binding-map.md`. Expect conflicts at the merge of the second of the two.
+
+Approved by:
+Date:

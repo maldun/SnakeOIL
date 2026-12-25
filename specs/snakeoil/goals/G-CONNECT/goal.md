@@ -97,12 +97,6 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Frozen requirements
 | Requirement | Shared by | Reason |
 |---|---|---|
-| FR-1 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name a value of a part |
-| FR-2 | G-CONNECT.VALUE, G-CONNECT.LINK | Same meaning in the result |
-| FR-3 | G-CONNECT.VALUE, G-CONNECT.LINK | Both extend what can be connected |
-| FR-13 | G-CONNECT.VALUE, G-CONNECT.LINK | Same form of message |
-| FR-24 | G-CONNECT.VALUE, G-CONNECT.LINK | Same rule for every new form |
-| NFR-3 | G-CONNECT.VALUE, G-CONNECT.LINK | Same failure rule |
 | REQ-SYN-067 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
 | REQ-SYN-068 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
 | REQ-SYN-070 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
