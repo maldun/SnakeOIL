@@ -619,3 +619,28 @@
 | REQ-DGN-038 | requirement | 98439aef2729 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
 | REQ-DGN-039 | requirement | f24aa2361fb2 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
 | REQ-DGN-040 | requirement | 247560efec5e | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| TC-CON-001 | check | f42881ebc672 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-002 | check | fd5c6cfc254b | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-003 | check | 52c4d0e0dd0e | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-004 | check | 60d16e5e4959 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-005 | check | 267745b0339c | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-006 | check | e6ad9c5e9d49 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-007 | check | 4034b4254460 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-008 | check | ad5720032533 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-009 | check | 881a405a6b94 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-010 | check | 1ce4c24268f1 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-011 | check | 4ff557bd79ff | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-012 | check | 6ac67a79514a | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-013 | check | cec0df1d85ff | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-014 | check | 3583617dcb2d | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-015 | check | d2cc12c8fa46 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-016 | check | 4b4d5b3652f1 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-017 | check | 6e05034c5617 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-018 | check | d7eb09fabc88 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-019 | check | 87bafe2f4d5c | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-020 | check | ae6627b69e6d | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-021 | check | c03270314020 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-022 | check | fc3255913df3 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-023 | check | 811ee6f74b60 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-024 | check | d3bccb366eb8 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-025 | check | b24d15badae9 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
