@@ -1383,6 +1383,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-003
+- Binding: fixed
 - Status: Draft
 - History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 
@@ -1396,6 +1397,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-024
+- Binding: fixed
 - Status: Draft
 - History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 

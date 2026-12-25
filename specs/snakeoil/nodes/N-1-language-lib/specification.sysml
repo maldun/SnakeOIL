@@ -715,6 +715,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-009";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Draft";
             attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
         }

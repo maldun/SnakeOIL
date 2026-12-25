@@ -1925,6 +1925,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-003";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Draft";
             attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
         }
@@ -1943,6 +1944,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-024";
+            attribute 'Binding' = "fixed";
             attribute 'Status' = "Draft";
             attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
         }

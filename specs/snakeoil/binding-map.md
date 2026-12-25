@@ -8,13 +8,6 @@ No prototype was built for this goal, so there are no probes (step 2). The witne
 
 Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
 
-## Decide these (the short list)
-| To decide | Proposal | Question |
-|---|---|---|
-| REQ-LIB-042 | open → **fixed** | The red test asks the placeholder of `motor.speed` for `.instance` and `.name`, names I chose. Keep them fixed, or shall the test ask only that the model runs and an unknown name raises? |
-| REQ-SRD-133 | open → **fixed** | An end may be an inherited member (REQ-SYN-067 says "declared earlier in the same part class"). Imported members are in the text and have no check; a unit test comes in T-65. |
-| REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
-
 ## Map
 | Requirement | Subject | Traces to | Pre-sort | Evidence | Witness | Binding | Decided by |
 |---|---|---|---|---|---|---|---|
@@ -50,12 +43,19 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 
 | REQ-SWR-068 | StructureWriter | FR-1, FR-3, FR-2 | candidate fixed | the line is held by REQ-STR-044; quoting of an end gets a unit test | TC-CON-011 | open | |
 | REQ-SWR-069 | StructureWriter | FR-1, FR-3, FR-2 | candidate fixed | held by REQ-STR-045 (TC-CON-012) | TC-CON-012 | open | |
 
+## Decide these (the short list)
+| To decide | Proposal | Question |
+|---|---|---|
+| REQ-LIB-042 | open → **fixed** | The red test asks the placeholder of `motor.speed` for `.instance` and `.name`, names I chose. Keep them fixed, or shall the test ask only that the model runs and an unknown name raises? |
+| REQ-SRD-133 | open → **fixed** | An end may be an inherited member (REQ-SYN-067 says "declared earlier in the same part class"). Imported members are in the text and have no check; a unit test comes in T-65. |
+| REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
+
 Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 23 requirements of the root node are all fixed.
 
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
 
-Reviewed by:
-Date:
+Reviewed by: Mal'Dun Finsterschreck
+Date: 2026-12-25
 Iteration: 0 (plan gate)
