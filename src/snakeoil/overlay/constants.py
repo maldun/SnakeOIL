@@ -126,6 +126,17 @@ SEED_RANGE: Final = 10**9
 STRICT: Final = "strict"  # words of the call of the child
 SEEDED: Final = "seeded"
 
+# --- requirements that the plain model cannot hold (REQ-DGN-041) ----------------------
+
+NO_FUNCTION: Final = (
+    "requirement '{name}': the overlay cannot write a requirement function into the "
+    "plain model"
+)
+NO_INNER_CLASS: Final = (
+    "requirement '{name}': the overlay cannot write a class inside a class that is "
+    "not copied"
+)
+
 # --- the watch on `limits` (REQ-SYN-064) ----------------------------------------------
 
 # the numbers for tools of `sys.monitoring`, those Python reserves for no one first

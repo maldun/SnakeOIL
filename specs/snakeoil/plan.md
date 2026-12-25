@@ -621,7 +621,8 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
 | T-63 | finding V-23 (A-80) | the 2 red cases of TC-TRN-020, all stages | T-62, A-80 |
 | T-72 | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
-| T-73 (draft) | finding V-31, before the merge | the new unit tests, all stages | T-72 |
+| T-73 | amendment A-82 (V-31) | the 4 red cases, the new unit tests, all stages | T-72, A-82 |
+| T-74 | a version without the decorator (found in T-73) | the new unit tests, all stages | T-73 |
 
 ## Tasks
 
@@ -926,6 +927,8 @@ The numbers T-64 to T-71 are used on `goal/connect.value`.
 ### T-73: The overlay refuses a requirement that it cannot write, and names it
 Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
 
+**State (2026-12-25):** done, not committed; all 15 stages green on the dirty tree. Beyond the table below: a requirement class inside a class that is not copied is refused too, and `overlay/emit.py` is touched to pass the name on (log, T-73).
+
 - Finding: V-31 of `verification-report-g-behavior-demand-6.md`. `@requirement(id="R1") def r(c: Clock) -> bool: ...`: the overlay ends with exit code 0 and "wrote ...", and the plain model has no R1; with and without building code. A method `constraint`, with or without values, and a version of it are refused with a `RuleError` that gives the line but does not name the requirement.
 - Implements: REQ-DGN-041 (A-82, with its three decisions), TC-DGN-041
 - Cause: `_read` (`overlay/run.py`) reads rules of classes only (`"constraint" not in vars(cls)`), and a `def` statement is not copied.
@@ -942,6 +945,22 @@ Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
 - Must not touch: protected material, `model.py`, `writer/`
 - Depends on: T-72, A-82 signed and installed
 - Demonstrator after this task: the overlay refuses a model with a requirement function instead of losing it.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
+
+- Approved by:
+- Date:
+
+### T-74: The overlay refuses a version without the decorator
+Ordered by maldun in the chat (2026-12-25).
+
+- Finding (T-73): a class that derives from a requirement class but has no `@requirement(...)` is left out of the plain model, exit code 0, no message. The translator reports such a class with "has no id", so the overlay hides a mistake that is easy to make.
+- Implements: REQ-DGN-041 (A-82)
+- Work: the failing unit tests first, then the fix: an error that names the class and its line and says that the decorator is missing; no file. Counter cases, passing before and after: a version with the decorator, a class that is no requirement, such a class in an imported file.
+- Not part of it, left to G-OVERLAY: a requirement function that an imported file marks when the named file calls it; `requirement(...)` of the named file on something of an imported file.
+- Touches: `overlay/run.py`, `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-73
+- Demonstrator after this task: the overlay refuses a version whose decorator was forgotten.
 - Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
 
 - Approved by:

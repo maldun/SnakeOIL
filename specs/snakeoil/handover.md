@@ -1,5 +1,19 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-73 is done and committed; T-74 is next, then verification report 7)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** T-73 is done: the overlay refuses a requirement function and names it (V-31), every refused rule names its requirement, and a requirement class inside a class that is not copied is refused too. All 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged with the translator and the overlay. Details: `implementation-log.md`, T-73.
+- **Found in T-73, decided by maldun (chat, 2026-12-25):** the overlay still leaves out, without a message, a version without the decorator: fixed in T-74. Left to G-OVERLAY: a function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file.
+- **Found in T-72, not fixed:** a model that frees the overlay's monitoring tool number ends with a traceback of the overlay; nothing is written.
+- **Waits for maldun:** the verdicts and "Accepted by" cells of reports 5 and 6 and report 2; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. T-74 (skill `implement-phase`, Sonnet; failing tests first).
+2. All stages in a clean checkout, and a review of the commits since report 6 (from `6f24048` on: A-81, T-72, A-82, T-73, T-74) in a fresh session (Opus), as verification report 7.
+3. Then Commit, Deploy, Validate as further below.
+
 ## Start here (2026-12-25: T-72 is done and committed; A-82 is signed and installed; T-73 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

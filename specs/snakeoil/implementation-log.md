@@ -1203,3 +1203,20 @@ Approved by: maldun, 2026-11-2
 - Source: V-31 of `verification-report-g-behavior-demand-6.md`. Text: `amendment-a82-overlay-refuses-lost-requirements.md`; installed with `staging/a82/install.sh`.
 - Change: new REQ-DGN-041 and TC-DGN-041 in one new protected test file. Four of its six cases are red until T-73.
 - Decided by: maldun (signature in the amendment)
+
+## T-73: The overlay refuses a requirement that it cannot write (A-82, V-31), 2026-12-25
+- Status: done, committed when maldun asked. Ordered by maldun (chat, 2026-12-25).
+- Requirement functions (`overlay/run.py`): `requirement(...)` of the run now notes a function, too, and the statement that made it ends with an error that names the function and the line of its `def`. It is judged after the statement, so a model cannot catch the refusal. A function counts if it is of the named file, or if the decorator stands there.
+- Refused rules (`overlay/rules.py`): every message starts with "requirement 'Name':"; the line is as before. `overlay/emit.py` passes the name on (not in "Touches": it is the other caller of `read_rule`).
+- **Found by probing, fixed (REQ-DGN-041 covers it, the plan did not name it):** a requirement class inside a class that is not copied (a class without a base class, also one in a loop) was left out without a message. It is now an error at its line.
+- Tests first: `tests/unit/test_overlay_requirement_a82.py` (26 cases). Before the code its 22 refusal cases and the 4 red cases of TC-DGN-041 failed; 5 counter cases passed. One case of mine expected the wrong refusal (a model that catches the `RuleError` is refused by the check for a class without a name, which is older); it was replaced by a rule that is added after the decorator.
+- **Chosen here, in no requirement:** the two message texts (`NO_FUNCTION`, `NO_INNER_CLASS`); a function without a name of its own is called `<lambda>`; one made by `exec` is reported at the line of the `exec`.
+- **Found, not fixed** (each written without the requirement, exit code 0):
+  - a function that an imported file defines and marks when the named file calls it (`parts.make()`);
+  - `requirement(id=...)` applied in the named file to a function or a class of an imported file;
+  - a version of a requirement class without the decorator (the translator says "has no id").
+- **Found, not changed:** a rule that is too deep to be read still says "the model is too large or too deeply nested" without a name (A-81, decision 7). Some refusals of a built class name another thing than the requirement, or give the line of the building statement.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change, and so are the overlay's messages, exit codes and plain models (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 769, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify: the forms above that are not fixed.

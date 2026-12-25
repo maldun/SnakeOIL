@@ -90,11 +90,11 @@ class Refusal:
 
     file: str
     line: int
+    name: str  # of the requirement
 
     def __call__(self, reason: str) -> RuleError:
-        return RuleError(
-            self.file, self.line, f"the rule cannot be read back: {reason}"
-        )
+        text = f"requirement '{self.name}': the rule cannot be read back: {reason}"
+        return RuleError(self.file, self.line, text)
 
 
 def _loop_names(loop: ast.AST) -> set[str]:
@@ -234,18 +234,21 @@ def read_rule(
     value: object,
     trees: dict[str, ast.Module],
     place: tuple[str, int],
+    name: str,
     running: frozenset[int] = frozenset(),
 ) -> Rule:
     """The finished rule of a constraint; `place` is file and line of the requirement."""
     function = value.__func__ if isinstance(value, staticmethod) else value
     if not isinstance(function, FunctionType):
-        raise Refusal(*place)(f"'{value!r}' is no function written in a file")
+        raise Refusal(*place, name)(f"'{value!r}' is no function written in a file")
     code = function.__code__
-    refuse = Refusal(code.co_filename, code.co_firstlineno)
+    refuse = Refusal(code.co_filename, code.co_firstlineno, name)
     tree = _tree(code.co_filename, trees)
     node = _find(tree, code) if tree else None
     if tree is None or node is None:
-        raise Refusal(*place)("its source cannot be found (made by exec or eval?)")
+        raise Refusal(*place, name)(
+            "its source cannot be found (made by exec or eval?)"
+        )
     parameter = _subject_parameter(function, refuse)
     written = _written(node, refuse)
     if any(isinstance(n, ast.NamedExpr) for n in ast.walk(written)):
