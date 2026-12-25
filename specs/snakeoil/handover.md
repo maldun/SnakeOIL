@@ -1,5 +1,33 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26, latest): G-CONNECT.VALUE, T-64 to T-70 done, T-71 next
+
+Read this section; the ones below are the history of each task.
+
+**Where.** Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. The worktree has no `.venv`: use the main checkout's (`../../../.venv`, a temporary link for stage runs) with `PYTHONPATH=src`.
+
+**Next: T-71** (example model, documents, all stages; `plan.md`, last section; skill `implement-phase`, Sonnet). Then Verify of G-CONNECT.VALUE (Opus, fresh session).
+
+**State.** All TC-CON checks are reported green. Last full run (T-70, not re-run since): 1528 passed, 52 skipped (ported OMG examples not fetched here), 1 failed only because of a scratch file that maldun has removed since. These are the sessions' own runs; only T-66 had a separate review.
+
+**maldun's part, open.**
+- Slice 1 was to be followed by a model of maldun's own and the relax checkpoint. A starter is in `ideas/my_drive.pyoil` (untracked, maldun's; so is `OUT.sysml` in the root); no additions to it were seen. No decision of a relax checkpoint is recorded.
+- Proposed for it, not decided: REQ-LIB-042 (a member with a default returns the default, not a placeholder): keep the code, fix the wording by an amendment.
+
+**Decided in this session (maldun).**
+- A-83 installed: only the feature of an end may be inherited or imported; the part member is declared in the same class.
+- `Port[...]` and `@port` ports stay usable as ends without a value (REQ-DGN-034 says otherwise: wording open).
+- One `bind` through a member without a value gives one message.
+- G-CONNECT.LINK got variant 9, `interface def` with named port ends (commit `435c558`). Both goals were agreed again in chat; the `Accepted by` lines stay empty until the merge.
+
+**For Verify**, besides the entries T-64 to T-70 in `implementation-log.md`:
+- Same-named types or port definitions from different files count as one (a mismatch could pass).
+- The overlay probably drops a `bind` in building code without a message (not tried). Proposal: a task of its own.
+- `bind(p, p)` with an own port without a value still gives its message twice; `connect` reports each end.
+- T-65 to T-70 touched files beyond their plan entries in places (T-70: `model_set.py`, `support/imports.py`).
+
+**Unrelated.** `specs/snakeoil/#requirements.md#` shows as deleted: it was so before these sessions; it looks like a tracked Emacs autosave file. Untouched.
+
 ## Start here (2026-12-26): T-70 is done, T-71 is next
 
 Branch `goal/connect.value`, not pushed. Types and directions are checked (TC-CON-018 to 020), so all TC-CON checks are green. **Next: T-71** (examples, documents, all stages; `plan.md`, last section; Sonnet). Open points: entry T-70 in `implementation-log.md`; the question on REQ-DGN-034 (entry T-69) is still open.
