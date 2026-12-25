@@ -1,5 +1,9 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25, after the review of T-66): A-83 waits for maldun
+
+`amendment-a83-inherited-features.md` (REQ-SRD-133): sign it, then `bash specs/snakeoil/staging/a83/install.sh`. Settle it before T-67. The port bug found by the review is fixed (`7ed0e02`).
+
 ## Start here (2026-12-25, latest): T-66 of G-CONNECT.VALUE is done
 
 Branch `goal/connect.value`, not pushed. Declared values work end to end (TC-CON-002, 012). **Next: T-67** (ends by class, connect through a part member; `plan.md`, last section; Sonnet). Open points: entries T-65 and T-66 in `implementation-log.md`.
