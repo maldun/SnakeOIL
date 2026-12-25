@@ -97,6 +97,7 @@ decomposition:
     - src/snakeoil/reader/actions.py
     - src/snakeoil/reader/packages.py
     - src/snakeoil/reader/derivations.py
+    - src/snakeoil/reader/connections.py
     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
     status: Planned
     children: []
