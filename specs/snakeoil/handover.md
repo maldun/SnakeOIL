@@ -1,5 +1,23 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: the review of T-59, A-78 and T-60 is done; maldun decides on V-21 to V-26)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-5.md`, proposed verdict "Verified with accepted deviations", **not signed**. V-18, V-19 and V-20 are closed. All 15 stages pass on `e997664` in a clean checkout, `smoke` on its own (not a CI run). Only documents changed since.
+- **New, all low:** V-21, an author's own `limits` is refused as a wrong call of `snakeoil.limits`. V-22, a setting twice in one call is accepted. V-23, the message for a too deeply nested imported file names the main file. V-24, exit 1 instead of 2 for two limits of the parser. V-25, the highest limit is in no requirement. V-26, no test covers that the condition of an `if` counts for the size.
+
+**Waits for maldun:**
+- V-21 to V-26: accept in report 5, or send back; then the signature of its verdict. Proposal of the reviewer: fix V-21 and V-26 before the merge.
+- The two cells "Accepted by" in report 2 (scans deferred to G-CONCEPT.DIST), still empty.
+- Whether the texts of REQ-DGN-017 and REQ-RQR-050 get the exception "no warning beside an error" (decided with T-59, not in the texts).
+
+**Next, in this order:**
+1. What is sent back: V-21, V-22 and V-26 as one small fix task, the next free number (skill `implement-phase`, Sonnet; failing tests first); V-23 to V-25 and the exception above as one amendment (skill `plan-phase`, Sonnet), V-23 with a code change after it. Then all stages in a clean checkout, and a review of those commits only (Opus, fresh session).
+2. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14; the user documentation should name `--max-parts`, `--recursion-limit` and `limits`), Validate (P-8).
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. One after another they take about 12 minutes; run `smoke` on its own (log, T-60). The SysML parse (`sysml_check.py`) takes about 4 minutes more. The checkout used for the review is removed.
+
 ## Start here (2026-12-25: T-59 is done and committed; A-78 and T-60 for V-18 are done)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
