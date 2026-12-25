@@ -1031,3 +1031,6 @@ Approved by: maldun, 2026-11-2
 - Not covered, for maldun or Verify:
   - ends that are `Port[...]` members or `@port` functions are not checked for type or direction: they have no port definition and no conjugation (REQ-DGN-036 and 037 speak of those);
   - port definitions, attribute definitions and unit types are compared by their bare name: two of the same name from different model files count as one.
+
+## Decision on the question of T-69 (REQ-DGN-034), 2026-12-26
+- maldun (chat): own ports written `Port[...]` or `@port` stay usable as ends without a value ("yes keep Port[...] behavior"). The wording of REQ-DGN-034, which asks for an error for any own port without a value, is for Verify or a later amendment.
