@@ -1,5 +1,31 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-59 is done and committed; the amendment for V-18 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-19 and V-20 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details, open points and an unexplained failure of the pilot that did not come back: `implementation-log.md`, T-59.
+- **Decided (maldun, 2026-12-25, chat):** the warnings of REQ-RQR-050 and REQ-RQR-061 follow V-20 too: no warning beside an error of the same requirement.
+
+**Next, in this order:**
+1. **V-18:** the amendment (skill `plan-phase`, Sonnet; prompt below). maldun signs and installs it; then a fix task of its own.
+2. All stages in a clean checkout, and a review of the commits since report 4 only, in a fresh session (Opus).
+3. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14), Validate (P-8).
+
+**Signed (maldun, 2026-12-25):** the verdicts of reports 2 and 4. Report 4 stands for Not verified, because V-18 to V-20 were sent back and its table "Accepted deviations" is empty.
+
+**Waits for maldun:** the two cells "Accepted by" in the table of report 2 (scans deferred to G-CONCEPT.DIST), still empty; the limit of V-18, in the amendment.
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. One after another they take about 12 minutes; the 4 pilot steps side by side about 6.
+
+### Prompt for the amendment of V-18 (Sonnet, after T-59)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Draft the amendment for V-18 of G-BEHAVIOR.DEMAND (skill plan-phase). Start with the top section of specs/snakeoil/handover.md and the finding V-18 in specs/snakeoil/verification-report-g-behavior-demand-4.md. Use the next free amendment number, checked over all branches, and the form of amendment-a77-unused-name-type-parameters.md. Propose what is measured (the size of a constraint after the local names are replaced), a limit with the measurements behind it, the message and its line, and the test cases; show that no file in examples/ comes near the limit. Stage the protected changes in specs/snakeoil/staging/ with an install script for me. Change no code. Commit only when I ask, by path.
+```
+
 ## Start here (written 2026-12-24 for the next day: the review of T-57, A-77 and T-58 is done; V-18 to V-20 are sent back)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.

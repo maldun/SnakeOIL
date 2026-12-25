@@ -15,9 +15,9 @@ Both were errors before the goal. The first report was "Not verified" for the sa
 
 Proposed by: Claude Opus 5.6, 2026-12-24
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck
 
-Date:
+Date: 2026-12-25
 
 ## New findings
 Each was reproduced on HEAD with `python -m snakeoil translate`. All of them were already there at `7e6107c`; T-55 did not cause them, and the first verification missed them. "Before" is the source of `b63f62e`, before the goal.
