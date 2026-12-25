@@ -5,13 +5,15 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-CONNECT
 - Statement: A person states in the model that a value is passed from one part to another, or that two values are linked, also by a kind of link they defined themselves.
-- Exit criterion: OC-1 to OC-5 hold for variants 4 to 8 of the sketch; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-6 hold for variants 4 to 8 of the sketch; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect.link
 - Subgoals: –
-- Status: Proposed
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-25
 - Note (2026-12-24): variants 4 (directed flow), 5 (flow without directions), 6 (plain connection), 7 (connection with a definition of its own) and 8 (arrow between ports) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
+- Decided (maldun, 2026-12-25; questions 2 to 4, 6 and 7 of `goals/G-CONNECT/goal.md`): the self-defined link derives from `Connection`; types that do not fit are an error; a flow without directions is translated with a warning; an arrow between ports that both send and receive is an error that names `connect(a, b)`; whether a formula may use a directed attribute is settled in Plan.
 - Starts after G-CONNECT.VALUE (proposed): the way to name a value is settled there.
 
 ## Outcome criteria

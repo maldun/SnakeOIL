@@ -1,6 +1,6 @@
 # Notes: closed subsystems (ports at the boundary of a part)
 
-Status: wanted by maldun (2026-12-25), **not planned yet**: no goal, no requirement, no amendment.
+Status: both gaps were taken into G-CONNECT.VALUE by maldun (2026-12-25, questions 8 and 9 of `goals/G-CONNECT/goal.md`); no requirement yet. The text below is from before that decision.
 
 ## What maldun wants
 A part is a closed subsystem: others see only its own ports, and what arrives there goes to parts inside. Found in `concept/development_workflow.pyoil` of the repository SnakeOILSalesmanSkill, where `VerificationSkill` takes in a specification (`reader`) and gives back a verdict (`feedback`).
@@ -71,6 +71,6 @@ The model of maldun now says `connect(ExploreSkill.out_code, VerificationSkill.r
 - Gap 2 is its open question 1 (`motor.speed` or `Motor.speed`), here for ports.
 
 ## Open questions (from the agent, not decided)
-1. Do both gaps go into G-CONNECT, or into a goal of their own?
-2. Is a `bind` between ports of different direction or type an error? The pilot does not check this reliably (G-CONNECT, question 3).
+1. Do both gaps go into G-CONNECT, or into a goal of their own? **Decided:** into G-CONNECT.VALUE.
+2. Is a `bind` between ports of different direction or type an error? The pilot does not check this reliably (G-CONNECT, question 3). **Decided for the type:** an error. An error for the direction too is drafted in OC-4 of G-CONNECT.VALUE.
 3. Is an own port that is handed on to nothing inside reported, for example as a warning?

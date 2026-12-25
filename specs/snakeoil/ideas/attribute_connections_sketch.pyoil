@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: MPL-2.0
 """Attributes connected without ports: SKETCH of how SnakeOIL could read.
 
-It does NOT translate today and decides nothing. What works today is in
+It does NOT translate today; the decisions are in `goals/G-CONNECT/goal.md`. What works today is in
 `attribute_connections_today.pyoil`. The lines marked `#|` are the SysML v2 text meant by
 the class above them.
 
-New in this sketch: `bind`, `invariant`, `Connection` and the arrow `>>`. Known names in a
-new place: `connect` and `flow` between attributes, `Param` in a part, an attribute as a
+New in this sketch: `bind`, `assert_constraint`, `Connection` and the arrow `>>`. Known names
+in a new place: `connect` and `flow` between attributes, `Param` in a part, an attribute as a
 default value.
+
+The names are decided (maldun, 2026-12-25). An end may also be named by its class
+(`Motor.speed`), if only one member has that class.
 
 The arrow always means "goes from out to in" (maldun, 2026-12-24). Whatever has no direction
 is written with a word: `bind`, `connect`, `flow`.
@@ -23,11 +26,11 @@ from snakeoil import (
     Part,
     Port,
     PortDef,
+    assert_constraint,
     attribute,
     bind,
     connect,
     flow,
-    invariant,
 )
 
 
@@ -81,7 +84,7 @@ class Geared(Part):
     motor: Motor
     gearbox: Gearbox
     ratio: attribute[float]
-    geared = invariant(lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed)
+    geared = assert_constraint(lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed)
 
 
 #| part def Geared {

@@ -4,17 +4,19 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 
 - Kind: iteration
 - Parent: –
-- Statement: A person connects attributes of parts directly, without defining a port for each, and says which kind of connection is meant: the values are equal or related, a value is passed on, or the two are only linked.
-- Exit criterion: OC-1 to OC-5 hold for the eight variants of the sketch; VAL-nnn to be set in Plan.
+- Statement: A person connects attributes of parts directly, without defining a port for each, and says which kind of connection is meant: the values are equal or related, a value is passed on, or the two are only linked. A closed, reusable part can hand its own port on to a part inside, and its ports can be connected wherever it is used.
+- Exit criterion: OC-1 to OC-5 hold for the eight variants of the sketch, and OC-6 and OC-7 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect
 - Subgoals: G-CONNECT.VALUE, G-CONNECT.LINK
-- Status: Proposed
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-25
 - Note (2026-12-24): asked for by maldun, drafted by the agent. The variants and their numbers are those of `ideas/attribute_connections_sketch.pyoil`; what works today is in `ideas/attribute_connections_today.pyoil`. The spellings there are proposals.
 - Order (proposed): VALUE first; it settles how a value of a part is named, which LINK uses too.
 - Arrow (maldun, 2026-12-24): `a >> b` is used only where there is a direction (ports, directed attributes) and means "goes from out to in"; everything else is written with a word. This adds variant 8, the arrow between ports, to LINK.
-- No new top-level item: FR-3 already names attributes and connections.
+- Note (2026-12-25): maldun decided questions 1 to 9 (table at the end). Statement, OC-6, OC-7, split check and FR-3 were widened for the ports of reusable parts (questions 8 and 9) and for the public examples (question 5); the wording is the agent's draft.
+- No new top-level item: FR-3 already names attributes, ports and connections.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -24,6 +26,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-3 | Given one model per variant, when the results are given to the reference tooling, then each is accepted without an error or a warning | FR-2 |
 | OC-4 | Given each of these faults in turn (an end that does not exist, two ends whose types do not fit, an arrow or a flow against the stated directions), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
 | OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
+| OC-6 | Given a part with ports of its own that is defined once and used in two architectures, when it hands a port on to a part inside and each architecture connects to its ports, then the result has all these connections and the part had to be written only once | FR-2, FR-3 |
+| OC-7 | Given the statements of public example models that use these forms, when a person writes them in the language, then the result states the same as the original | FR-10 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -36,20 +40,21 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|---|
 | Variants 1 to 3 (equal, value at the declaration, relation) and 4 to 8 (flows, links, arrow between ports) | split: VALUE and LINK | maldun: one subgoal for the first three, one for the rest. The first three say something about the values, the others do not say that they are equal | 2026-12-24 |
 | Attribute connected to a port | open, not in this goal | Not one of the variants; ports keep the form they have | 2026-12-24 |
+| Ports of reusable parts: `bind` between ports, `connect` through a member | keep together, in VALUE | maldun: same word and same SysML `bind`; the way to name an end is settled in VALUE, for values and ports at once | 2026-12-25 |
 
 ## Scope
 | Item | In/Out | Reason |
 |---|---|---|
 | FR-1 | in | The new forms stay ordinary Python |
 | FR-2 | in |  |
-| FR-3 | in | partly: connections between attributes, and the arrow between ports; `connect` between ports stays valid |
+| FR-3 | in | partly: connections between attributes, the arrow between ports, `bind` between ports, and `connect` to a port of a reused part; `connect` between ports as it is today stays valid |
 | FR-4 | out | A relation between values is part of the architecture here, not a requirement with an ID |
 | FR-5 | out | Flows between actions stay as they are |
 | FR-6 | out | Not touched by this goal; unchanged |
 | FR-7 | out | Not touched by this goal; unchanged |
 | FR-8 | out | Later goal G-REVERSE |
 | FR-9 | out | Not touched by this goal; unchanged |
-| FR-10 | out | Open question 5: compare with a public example that uses these forms |
+| FR-10 | in | partly: the forms of VALUE; for flows and links between attributes no public example was found (`ideas/connect-omg-examples.md`) |
 | FR-11 | out | Not touched by this goal; unchanged |
 | FR-12 | out | Not touched by this goal; unchanged |
 | FR-13 | in | partly: messages about the new forms |
@@ -102,8 +107,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-CONNECT.VALUE |  |  |
-| G-CONNECT.LINK |  |  |
+| G-CONNECT.VALUE | owner | 2026-12-25 |
+| G-CONNECT.LINK | owner | 2026-12-25 |
 
 ## Phases
 | Phase | State | Record or reason |
@@ -123,12 +128,13 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Open questions
 | No. | Question | Goal | Proposal of the agent | Decision (maldun) |
 |---|---|---|---|---|
-| 1 | How is a value of a part named: by the member (`motor.speed`) or by the class (`Motor.speed`, as `connect` does for ports today)? | both | By the member: it also works for two parts of the same type. Costs `# noqa: F821` on each such line, as `perform` does | |
-| 2 | Names of the new words | both | `bind`, `invariant`, `Connection`; `bind(a, b)` as a call. `a @ bind @ b` works too, but says nothing more than the call | 2026-12-24: `bind(a, b)` and `connect(a, b)` as calls for connections without a direction, no `@`. Still open: the names `invariant` and `Connection` |
-| 3 | Two ends whose types do not fit: the pilot only warns for a binding and says nothing for a link | both | An error in all variants | |
-| 4 | A flow between two values without a direction (variant 5) | LINK | Translate it, with a warning that the direction is missing | |
-| 5 | Is a public OMG example with these forms compared as well (FR-10)? | both | Look for one in Explore; if there is one, take FR-10 in | |
-| 6 | An arrow between ports that both send and receive | LINK | An error that names `connect(a, b)` | |
-| 7 | A directed attribute is no plain number for the type checker, so `motor.torque + 1.0` fails in mypy | LINK | Settle in Plan whether a formula may use it and how | |
-| 8 | Is `bind` between ports taken in, so that a part can hand its own port on to a part inside (closed subsystem)? Findings: `goals/G-CONNECT.VALUE/goal.md`, `ideas/subsystem-boundary-notes.md` | VALUE | Yes, in VALUE: same word, same SysML `bind`. The statement of this goal ("without defining a port"), the split check and FR-3 then have to name it | |
-| 9 | Is `connect` to a port of a reused part taken in (`verifier_skill: VerificationSkill`, then `verifier_skill.reader`)? Refused today; the pilot accepts the SysML | VALUE or LINK | Yes, together with question 1, which settles the name; the model of maldun uses the member | |
+| 1 | How is a value of a part named: by the member (`motor.speed`) or by the class (`Motor.speed`, as `connect` does for ports today)? | both | By the member: it also works for two parts of the same type. Costs `# noqa: F821` on each such line, as `perform` does | 2026-12-25: both forms are allowed; the class form is an error if two members have the same type |
+| 2 | Names of the new words | both | `bind`, `invariant`, `Connection`; `bind(a, b)` as a call. `a @ bind @ b` works too, but says nothing more than the call | 2026-12-24: `bind(a, b)` and `connect(a, b)` as calls for connections without a direction, no `@`. 2026-12-25: `assert_constraint` (proposed by maldun, instead of `invariant`; it is the SysML word) and `Connection` |
+| 3 | Two ends whose types do not fit: the pilot only warns for a binding and says nothing for a link | both | An error in all variants | 2026-12-25: as proposed |
+| 4 | A flow between two values without a direction (variant 5) | LINK | Translate it, with a warning that the direction is missing | 2026-12-25: as proposed |
+| 5 | Is a public OMG example with these forms compared as well (FR-10)? | both | Look for one in Explore; if there is one, take FR-10 in | 2026-12-25: as proposed. Searched the same day: examples for VALUE and for variant 8, none for variants 4 to 6, see `ideas/connect-omg-examples.md`; FR-10 is in |
+| 6 | An arrow between ports that both send and receive | LINK | An error that names `connect(a, b)` | 2026-12-25: as proposed |
+| 7 | A directed attribute is no plain number for the type checker, so `motor.torque + 1.0` fails in mypy | LINK | Settle in Plan whether a formula may use it and how | 2026-12-25: as proposed, settled in Plan |
+| 8 | Is `bind` between ports taken in, so that a part can hand its own port on to a part inside (closed subsystem)? Findings: `goals/G-CONNECT.VALUE/goal.md`, `ideas/subsystem-boundary-notes.md` | VALUE | Yes, in VALUE: same word, same SysML `bind`. The statement of this goal ("without defining a port"), the split check and FR-3 then have to name it | 2026-12-25: yes, in VALUE |
+| 9 | Is `connect` to a port of a reused part taken in (`verifier_skill: VerificationSkill`, then `verifier_skill.reader`)? Refused today; the pilot accepts the SysML | VALUE or LINK | Yes, together with question 1, which settles the name; the model of maldun uses the member | 2026-12-25: yes, in VALUE |
+| 10 | OC-5 ("none of them reports an error") does not hold for the member form (question 1) or for an own port in `bind` (question 8): ruff reports F821, pyright "is unbound". Is there an exception, or another way? | both | Look for a way in Plan; if there is none, OC-5 names `# noqa: F821` and the message of pyright as an exception | 2026-12-25: as proposed |

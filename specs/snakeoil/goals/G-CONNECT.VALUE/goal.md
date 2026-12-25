@@ -4,15 +4,17 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 
 - Kind: subgoal
 - Parent: G-CONNECT
-- Statement: A person states in the model that two values are equal, that a new value equals an existing one, or that values are related by a formula.
-- Exit criterion: OC-1 to OC-5 hold for variants 1 to 3 of the sketch; VAL-nnn to be set in Plan.
+- Statement: A person states in the model that two values are equal, that a new value equals an existing one, or that values are related by a formula. A closed, reusable part hands its own port on to a part inside, and its ports can be connected wherever it is used.
+- Exit criterion: OC-1 to OC-5 hold for variants 1 to 3 of the sketch, and OC-6 to OC-8 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect.value
 - Subgoals: –
-- Status: Proposed
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-25
 - Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
-- Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below; **not in the scope yet**, maldun decides (questions 8 and 9 of `goals/G-CONNECT/goal.md`).
+- Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below. maldun took it into this subgoal on the same day, together with `connect` to a port of a reused part (questions 8 and 9 of `goals/G-CONNECT/goal.md`); the wording of statement, OC-4 and OC-6 to OC-8 is the agent's draft.
+- Names (maldun, 2026-12-25): the end of a connection is named by the member (`motor.speed`) or by the class (`Motor.speed`), the class only if one member has that type; the relation is written `assert_constraint(...)`.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -20,8 +22,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-1 | Given a motor and a gearbox in one drive, when a person states that the two speeds are equal, then the result says that both have the same value at all times | FR-2, FR-3 |
 | OC-2 | Given a drive that shows the speed of its motor, when the shown value is declared as the speed of the motor, then the result has the new value and says that it equals the speed | FR-2, FR-3 |
 | OC-3 | Given a drive with a ratio, when a person states the speed of the gearbox as ratio times the speed of the motor, then the result asserts this relation for every such drive, not as a requirement that may be missed | FR-2, FR-3 |
-| OC-4 | Given a value that does not exist, or a text set equal to a number, when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
+| OC-4 | Given each of these faults in turn (a value or port that does not exist, a text set equal to a number, a part named by its class although two members have that class, an own port handed on to a port of another type or of the opposite direction), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
 | OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
+| OC-6 | Given a part with a port of its own and a part inside with a matching port, when a person hands the port on, then the result says that both are the same port, and the reference tooling accepts it without an error or a warning | FR-2, FR-3 |
+| OC-7 | Given a part that is defined on its own and used twice in one architecture, when a person connects to a port of one of the two, then the result has the connection to exactly that one | FR-2, FR-3 |
+| OC-8 | Given the statements of public example models that use these forms, when a person writes them in the language, then the result states the same as the original | FR-10 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -39,14 +44,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | FR-1 | in | Frozen at G-CONNECT |
 | FR-2 | in | Frozen at G-CONNECT |
-| FR-3 | in | Frozen at G-CONNECT; here: equal and related values |
+| FR-3 | in | Frozen at G-CONNECT; here: equal and related values, `bind` between ports, `connect` to a port of a reused part |
 | FR-4 | out | Not touched by this goal; unchanged |
 | FR-5 | out | Not touched by this goal; unchanged |
 | FR-6 | out | Not touched by this goal; unchanged |
 | FR-7 | out | Not touched by this goal; unchanged |
 | FR-8 | out | Not touched by this goal; unchanged |
 | FR-9 | out | Not touched by this goal; unchanged |
-| FR-10 | out | Not touched by this goal; unchanged |
+| FR-10 | in | partly: the statements proposed in `ideas/connect-omg-examples.md`; whether an excerpt is enough is settled in Plan |
 | FR-11 | out | Not touched by this goal; unchanged |
 | FR-12 | out | Not touched by this goal; unchanged |
 | FR-13 | in | Frozen at G-CONNECT |
@@ -83,7 +88,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Parts
 | Part | Real or stand-in | Notes |
 |---|---|---|
-| Vocabulary, structure reader, model, structure writer | real | New: binding, relation; extended: value of an attribute |
+| Vocabulary, structure reader, model, structure writer | real | New: binding (values and ports), relation; extended: value of an attribute, ends of `connect` |
 | Expressions of the requirement reader and writer | real | Used for the relation |
 
 ## Frozen requirements
@@ -125,9 +130,9 @@ What is new compared with variant 1: the ends are ports, and one end is a member
 | ruff | F821 for the own port (`reader`), as for `motor.speed` |
 | pyright | "is unbound" for the own port |
 
-What follows, if ports are taken in:
+What follows (ports are taken in, maldun, 2026-12-25):
 - The translator has to check the direction itself: both ends have the same one (in and in, out and out). This is the opposite of `connect`, where they differ.
-- OC-5 ("none of them reports an error") needs the same answer as for `motor.speed`: `# noqa: F821` or another way to name the own port.
+- OC-5 ("none of them reports an error") needs the same answer as for `motor.speed`: `# noqa: F821` or another way to name the own port (question 10 of `goals/G-CONNECT/goal.md`, open).
 
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |
