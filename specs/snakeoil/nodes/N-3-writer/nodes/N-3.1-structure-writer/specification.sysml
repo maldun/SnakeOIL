@@ -1154,8 +1154,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SWR-068:Parent:REQ-STR-044' from 'REQ-SWR-068' to 'REQ-STR-044';
         dependency 'REQ-SWR-068:Verified by:TC-CON-011' from 'REQ-SWR-068' to 'TC-CON-011';
@@ -1172,8 +1172,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-012";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SWR-069:Parent:REQ-STR-045' from 'REQ-SWR-069' to 'REQ-STR-045';
         dependency 'REQ-SWR-069:Verified by:TC-CON-012' from 'REQ-SWR-069' to 'TC-CON-012';

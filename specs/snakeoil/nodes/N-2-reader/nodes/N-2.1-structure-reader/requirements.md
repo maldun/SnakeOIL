@@ -1357,8 +1357,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-011
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-SRD-132 – Read a bound value
 - Level: low   Subject: StructureReader
@@ -1370,8 +1370,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-012
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-SRD-133 – Resolve ends
 - Level: low   Subject: StructureReader
@@ -1384,8 +1384,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-003
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-SRD-134 – Bind of an end with itself
 - Level: low   Subject: StructureReader
@@ -1398,8 +1398,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-024
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ## Assumptions
 

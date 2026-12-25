@@ -1889,8 +1889,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-011";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SRD-131:Parent:REQ-SYN-065' from 'REQ-SRD-131' to 'REQ-SYN-065';
         dependency 'REQ-SRD-131:Verified by:TC-CON-011' from 'REQ-SRD-131' to 'TC-CON-011';
@@ -1907,8 +1907,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-012";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SRD-132:Parent:REQ-SYN-066' from 'REQ-SRD-132' to 'REQ-SYN-066';
         dependency 'REQ-SRD-132:Verified by:TC-CON-012' from 'REQ-SRD-132' to 'TC-CON-012';
@@ -1926,8 +1926,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-003";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SRD-133:Parent:REQ-SYN-067' from 'REQ-SRD-133' to 'REQ-SYN-067';
         dependency 'REQ-SRD-133:Verified by:TC-CON-003' from 'REQ-SRD-133' to 'TC-CON-003';
@@ -1945,8 +1945,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-024";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-SRD-134:Parent:REQ-SYN-065' from 'REQ-SRD-134' to 'REQ-SYN-065';
         dependency 'REQ-SRD-134:Verified by:TC-CON-024' from 'REQ-SRD-134' to 'TC-CON-024';

@@ -811,8 +811,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-011
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-SWR-069 – Write a bound attribute
 - Level: low   Subject: StructureWriter
@@ -824,8 +824,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-012
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ## Assumptions
 

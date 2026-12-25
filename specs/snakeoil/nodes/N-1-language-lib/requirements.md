@@ -488,8 +488,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-001
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-LIB-042 – Named attributes of a part value
 - Level: high   Subject: LanguageLib
@@ -502,8 +502,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-009
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ## Assumptions
 
