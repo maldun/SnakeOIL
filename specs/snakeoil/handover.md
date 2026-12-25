@@ -24,7 +24,7 @@ Read this section; the ones below are the history of each task.
 - Same-named types or port definitions from different files count as one (a mismatch could pass).
 - The overlay probably drops a `bind` in building code without a message (not tried). Proposal: a task of its own.
 - `bind(p, p)` with an own port without a value still gives its message twice; `connect` reports each end.
-- T-65 to T-70 touched files beyond their plan entries in places (T-70: `model_set.py`, `support/imports.py`).
+- T-70 touched files beyond its plan entry: `model_set.py`, `support/imports.py` (so that unit types of imported parts are checked).
 
 **Unrelated.** `specs/snakeoil/#requirements.md#` shows as deleted: it was so before these sessions; it looks like a tracked Emacs autosave file. Untouched.
 
