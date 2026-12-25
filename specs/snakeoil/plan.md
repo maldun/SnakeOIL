@@ -591,3 +591,122 @@ Next steps: requirements and scenarios (small review batches), test requirements
 - Touches: `reader/source.py`, `reader/states.py`
 - Demonstrator after this task: `@snakeoil.private` on a part gives a private part definition again.
 - Done when: TC-SRD-114 and TC-SRD-124 green, whole suite green, stage 3 green
+
+---
+
+# G-CONNECT.VALUE: values and ports connected (variants 1, 2 and the ports)
+
+Sign with: M-x requirement-sign
+
+**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
+
+Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `binding-map.md`. Design: variant B (`goals/G-CONNECT.VALUE/architecture-b.pyoil`), the connecting forms of the reader in `reader/connections.py`; IF-002 v11. Variant 3 and formulas in declared values are not in this plan; they are planned after G-BEHAVIOR.DEMAND is merged.
+
+**Split check.** 31 requirements (the split signal is 25) and 8 tasks. Proposal: keep as one goal. All forms share one rule for ends and one reader module, and the parts already decided to be later (variant 3) are out.
+
+**Models.** Sonnet for all tasks.
+
+## Deployment and feedback (M51)
+- Environment for the current-state deployment: the owner's machine, unchanged.
+- Deploy command (works from any commit): `PYTHONPATH=src <venv>/bin/python -m snakeoil translate MODEL.pyoil -o OUT.sysml` (in a worktree `<venv>` is that of the main checkout). No new environment or deploy task.
+- Refresh cadence: after every green task, by hand; record: `specs/snakeoil/deployment/current-state.md`.
+- Feedback slices: **Slice 1 = T-64 to T-68** (every form translates; maldun writes a model of their own, then a relax checkpoint). **Slice 2 = T-69 to T-71** (the faults, examples).
+- Living prototype (M46): none: no prototype was built, the goal is small; reuse map: none.
+- Source of each fact (P26): the requirement files; `architecture.sysml` holds the written links.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-64 | bind, placeholder, values on members | TC-CON-006, 007, 009, 010, 023 | – |
+| T-65 | bind of two values, end to end | TC-CON-001, 003, 024 | T-64 |
+| T-66 | declared values | TC-CON-002, 012 | T-65 |
+| T-67 | ends by class, connect through a member | TC-CON-004, 008, 013, 015 | T-66 |
+| T-68 | own ports, the OMG statements | TC-CON-005, 011, 025 | T-65, T-67 |
+| T-69 | faults of the ends | TC-CON-014, 016, 017, 021, 022 | T-68 |
+| T-70 | types and directions | TC-CON-018, 019, 020 | T-68 |
+| T-71 | examples, documents, all stages | all of TC-CON, all stages | T-69, T-70 |
+
+A check can turn green before its task; it is listed where its requirement is finished. The tasks cut across the nodes on purpose, so that each one shows something.
+
+## Tasks (G-CONNECT.VALUE)
+
+Every task: protected material is not touched; a finding gets a unit test first; `format`, `lint`, `types`, `pyright`, `ty`, `constants`, `complexity` and `unit` are green; one commit by path; no `status.md` row (no prototype).
+
+### T-64: The vocabulary and the values on members
+- Implements: REQ-LIB-041, REQ-LIB-042, REQ-SYN-070, 071, 073, 074, REQ-DGN-040
+- Tests to turn green: TC-CON-006, 007, 009, 010, 023
+- Touches: `vocabulary.py`, `__init__.py`, `reader/structure.py`, new `reader/connections.py`
+- Depends on: –
+- Demonstrator after this task: `motor: Motor = Motor()` runs, passes the four checkers and translates; `motor: Motor = Gearbox()` is refused.
+- Done when: listed tests green, all other tests unchanged
+- Notes: the placeholder must leave the class-level `_Member` and the overlay as they are. Check what a member or class named `bind` does in a model that imports `bind`. maldun then runs `staging/connect-value/install.sh` (node of `connections.py`), and `node-borders` is green.
+
+### T-65: Bind of two values
+- Implements: REQ-SYN-065, 067, REQ-SRD-131, 133, 134, REQ-STR-044, REQ-SWR-068
+- Tests to turn green: TC-CON-001, 003, 024
+- Touches: `reader/connections.py`, `reader/structure.py`, `model.py` (`Binding` joins `Member`), `writer/structure.py`
+- Depends on: T-64
+- Demonstrator after this task: the drive translates to `bind motor.speed = gearbox.input_speed;`.
+- Done when: listed tests green, others unchanged
+- Notes: ends resolve against members declared before, inherited and imported ones included; unit tests for an imported member, the quoting of an end and the fields of IF-002 v11.
+
+### T-66: Declared values
+- Implements: REQ-SYN-066, REQ-SRD-132, REQ-STR-045, REQ-SWR-069
+- Tests to turn green: TC-CON-002, 012 (stage 1 and 4)
+- Touches: `reader/connections.py`, `reader/structure.py`, `writer/structure.py`
+- Depends on: T-65
+- Demonstrator after this task: a drive shows the speed of its motor as `attribute shown_speed : Real = motor.speed;`.
+- Done when: listed tests green, others unchanged
+- Notes: only a single value; a formula stays an error.
+
+### T-67: Ends by class, connect through a part member
+- Implements: REQ-SYN-068, 072, REQ-STR-046, REQ-DGN-032, REQ-SRD-020 (A-79)
+- Tests to turn green: TC-CON-004, 008, 013, 015
+- Touches: `reader/connections.py`, `reader/structure.py` (`interface_end`)
+- Depends on: T-66
+- Demonstrator after this task: a part defined on its own, used twice, is connected at exactly one of the two.
+- Done when: listed tests green, TC-SRD-020, 023 and the F-6 tests unchanged
+- Notes: one rule resolves the ends of `bind`, of declared values and of `connect`.
+
+### T-68: Own ports and the OMG statements
+- Implements: REQ-SYN-069
+- Tests to turn green: TC-CON-005, 011 (stage 1 and 4), 025
+- Touches: `reader/connections.py`
+- Depends on: T-65, T-67
+- Demonstrator after this task: **slice 1 complete**: a closed part hands its port on, and the four OMG statements come out as in the original.
+- Done when: listed tests green, the pilot accepts without a warning
+- Notes: TC-CON-025 needs `third_party/omg-examples`.
+
+### T-69: Faults of the ends
+- Implements: REQ-DGN-031, 033, 034, 038, 039
+- Tests to turn green: TC-CON-014, 016, 017, 021, 022
+- Touches: `reader/connections.py`, constants in `support/`
+- Depends on: T-68
+- Demonstrator after this task: a misspelt or missing end stops the run with its name, line and the value to add.
+- Done when: listed tests green, others unchanged, each fault gives one message only
+
+### T-70: Types and directions
+- Implements: REQ-DGN-035, 036, 037
+- Tests to turn green: TC-CON-018, 019, 020
+- Touches: `reader/connections.py`
+- Depends on: T-68
+- Demonstrator after this task: a text bound to a number, and two ports of opposite direction, are refused. The pilot accepts the second without a warning.
+- Done when: listed tests green, others unchanged
+- Notes: unit types and general types, attribute definitions and imported types; no judging by mypy or the pilot (TR-CON-008).
+
+### T-71: Examples, documents, all stages
+- Implements: the measures HR-009 and HR-011 (examples in the repository)
+- Tests to turn green: all TC-CON, the checks of the shipped examples, all stages incl. stage 4
+- Touches: `examples/` (one original model of the forms), `README.md`, `docs/`, `CHANGELOG.md`, `deployment/current-state.md`
+- Depends on: T-69, T-70
+- Demonstrator after this task: **slice 2 complete**: the shipped example translates, is accepted by the pilot and passes the checkers.
+- Done when: all stages green
+
+## Open before the plan gate (maldun)
+1. Sign `binding-map.md` (three rows to decide). `Binding: fixed` is then written on those requirements.
+2. Review the test code of TC-CON-001 to 025.
+3. Approve the low-level requirements that become fixed (all eight are still Draft).
+4. Prototype tests: none ran for these requirements. Proposal: waive them in `prototype-tests.yaml`, because the forms were tried against the checkers and the pilot on 2026-12-25 (goal record).
+5. `goal_check.py`: shared requirements of G-CONNECT are not frozen yet (2368 errors over all goals). Proposal: settle as in A-42.
+6. The goal's exit criterion still says `VAL-nnn`: a validation criterion is to be written (proposal: maldun states a drive with a reused part in a model of their own and reads the result).
+7. Merge order: G-BEHAVIOR.DEMAND changes the same reader and `model.py`, `plan.md` and `binding-map.md`. Expect conflicts at the merge of the second of the two.
