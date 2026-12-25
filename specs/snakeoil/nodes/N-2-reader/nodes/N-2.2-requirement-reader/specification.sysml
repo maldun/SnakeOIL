@@ -1076,7 +1076,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-060:Parent:REQ-RDR-009' from 'REQ-RQR-060' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-061'> ReqRqr061 {
-            doc /* If a version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line. */
+            doc /* If an error-free version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line. */
             attribute '@Title' = "New value in a version";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -1088,7 +1088,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)";
         }
         dependency 'REQ-RQR-061:Parent:REQ-RDR-009' from 'REQ-RQR-061' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-062'> ReqRqr062 {

@@ -534,16 +534,16 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-DGN-023 | REQ-DGN-023 | component | a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it | one error each, naming `c` and the line | exact (stage 1) |
 | TC-DGN-024 | REQ-DGN-024 | component | a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5` | an error naming `count` and its line for the first two | exact (stage 1) |
 | TC-DGN-025 | REQ-DGN-025 | component | `x = 1.0` and `x = 2.0` in one requirement, and the same in a version | one error each, naming `x` and the line of the second one | exact (stage 1) |
-| TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0` | one warning naming `longets` and its line, none for `longest` | exact (stage 1) |
+| TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement | one warning naming `longets` and its line, none for `longest`; the error alone in the first case, the warning and the error in the second | exact (stage 1) |
 | TC-DGN-027 | REQ-DGN-027 | component | `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)` | one error each, naming `Short` and the further base | exact (stage 1) |
 | TC-DGN-028 | REQ-DGN-028 | component | a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)` | one warning naming `late` and its line; no message for the counter cases | exact (stage 1) |
 | TC-DGN-029 | REQ-DGN-029 | component | local names that each use the one before twice, 14 of them, in a constraint method and in a requirement function; 60 of them; asserts with 10001 parts; a lambda with 12 nested chained comparisons; counter cases: 13 such names (8193 parts) and asserts with exactly 10000 parts | one error at the constraint naming the requirement, the limit 10000, `--max-parts` and `limits`, and nothing is written; no message for the counter cases | exact (stage 1) |
 | TC-TRN-019 | REQ-TRN-009 | component | a constraint of 16385 parts; the limits 16385 and 16384 as option, in the file, and both together; the same constraint in an imported file, with the limit raised in one of the two files | written with 16385, with 16384 an error naming it; the option goes before the file; only the limit of the file with the constraint counts | exact (stage 1) |
-| TC-TRN-020 | REQ-TRN-010, REQ-TRN-011 | component | 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another | without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits` | exact (stage 1) |
+| TC-TRN-020 | REQ-TRN-010, REQ-TRN-011 | component | 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file | without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits`; the sum is written without a message | exact (stage 1) |
 | TC-TRN-021 | REQ-TRN-012 | component | a sum of 200000 terms, and a number with 200000 signs; counter cases: 201 nested parentheses and 100 levels of indentation | exit code 2 and a message that names the file and the parser of Python, but no option; the counter cases are syntax errors with a line, exit code 1 | exact (stage 1) |
 | TC-TRN-022 | REQ-TRN-013 | component | each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options | exit code 2 and the usage with both options; the counter case is written; 2147483647 is accepted, 2147483648 gives the usage | exact (stage 1) |
 | TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
-| TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648 | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call | exact (stage 1) |
+| TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit | exact (stage 1) |
 | TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
 | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
@@ -3965,10 +3965,11 @@ package Snake {
 
 ### TC-DGN-026 – New value in a version
 - Verifies: REQ-DGN-026
-- Given: a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`
+- Given: a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement
 - When: it is translated
 - Then: one warning naming `longets` and its line, none for `longest`
 - And: the exit code is 0 and the result is written
+- And: the error alone in the first case, the warning and the error in the second
 
 ### TC-DGN-027 – Version with a further base
 - Verifies: REQ-DGN-027
@@ -3999,11 +4000,12 @@ package Snake {
 
 ### TC-TRN-020 – Recursion limit
 - Verifies: REQ-TRN-010, REQ-TRN-011
-- Given: 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another
+- Given: 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file
 - When: it is translated
 - Then: without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file
 - And: after the call Python has its old recursion limit
 - And: the message names the file with the names; for the imported one also the named file as the place for `limits`
+- And: the sum is written without a message
 
 ### TC-TRN-021 – Limit of the parser
 - Verifies: REQ-TRN-012
@@ -4027,10 +4029,11 @@ package Snake {
 
 ### TC-DGN-030 – Wrong call of limits
 - Verifies: REQ-DGN-030
-- Given: a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648
+- Given: a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint
 - When: each is translated
 - Then: one error at the line of the call that names `limits` and what is wrong with it, and nothing is written
 - And: for these too one error at the line of the call
+- And: a counter case gives the one message of its place, none of `limits`, and no limit
 
 ### TC-LIB-040 – Limits in the library
 - Verifies: REQ-LIB-040

@@ -1805,8 +1805,8 @@
 ### REQ-DGN-026 – New value in a version
 - Level: top   Subject: SnakeOILSystem
 - Group: Value mistakes
-- Text: If a version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line.
-- Rationale: A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`.
+- Text: If an error-free version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line.
+- Rationale: A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`. A warning waits until the error is repaired, as for REQ-DGN-017. Error-free: no error is reported between the first decorator and the last line of the version while the file is read.
 - Parent: FR-13, NFR-3
 - Priority: Must
 - Verification method: Test
@@ -1814,7 +1814,7 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
-- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+- History: 2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
 
 ### REQ-DGN-027 – Version with a further base
 - Level: top   Subject: SnakeOILSystem
@@ -1937,8 +1937,8 @@
 ### REQ-SYN-064 – Limits in the file
 - Level: top   Subject: SnakeOILSystem
 - Group: Limits of the translator
-- Text: The SnakeOILSystem shall accept one call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it.
-- Rationale: A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`.
+- Text: The SnakeOILSystem shall accept one top-level call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it.
+- Rationale: A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`. A top-level call is a statement at the top level of the file that is nothing but the call. Only it is a setting. A call anywhere else sets nothing and gets no error of `limits`; the message of its place says what happens to it.
 - Parent: FR-1, NFR-3
 - Priority: Must
 - Verification method: Test
@@ -1947,13 +1947,13 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
-- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
 
 ### REQ-DGN-030 – Wrong call of limits
 - Level: top   Subject: SnakeOILSystem
 - Group: Limits of the translator
-- Text: If a call of `snakeoil.limits` stands in another place, stands twice, gives a setting twice or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line.
-- Rationale: A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run.
+- Text: If a top-level call of `snakeoil.limits` is a second one, follows a definition, repeats a setting or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line.
+- Rationale: A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run. Calls elsewhere are not searched for: the search through every expression was itself stopped by the recursion limit that the file raises (V-27).
 - Parent: FR-13, NFR-3
 - Priority: Must
 - Verification method: Test
@@ -1962,7 +1962,7 @@
 - Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
 - Binding: fixed
 - Status: Approved
-- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem

@@ -435,18 +435,6 @@ _PLACE = "above the first definition"
             "second",
         ),
         (with_limits(), _FINE + "so.limits(max_parts=5)\n", "so.limits(", _PLACE),
-        (
-            with_limits("if True:", "    so.limits(max_parts=5)"),
-            _FINE,
-            "so.limits(",
-            _PLACE,
-        ),
-        (
-            with_limits(),
-            "class Bell(Part):\n    so.limits(max_parts=5)\n",
-            "so.limits(",
-            _PLACE,
-        ),
         *(
             (
                 with_limits(f"so.limits({arguments})"),
@@ -469,8 +457,6 @@ _PLACE = "above the first definition"
     ids=[
         "twice",
         "below a definition",
-        "inside an if",
-        "inside a class",
         "no argument",
         "no keyword",
         "unknown keyword",

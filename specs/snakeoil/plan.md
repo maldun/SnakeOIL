@@ -620,6 +620,8 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
 | T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
 | T-63 | finding V-23 (A-80) | the 2 red cases of TC-TRN-020, all stages | T-62, A-80 |
+| T-72 (draft) | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
+| T-73 (draft) | finding V-31, before the merge | the new unit tests, all stages | T-72 |
 
 ## Tasks
 
@@ -887,6 +889,62 @@ Ordered by maldun in the chat ("fix V-23", 2026-12-25).
 - Depends on: T-62, A-80
 - Demonstrator after this task: a too deeply nested imported file is named in the message.
 - Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
+
+- Approved by:
+- Date:
+
+### T-72: Only a top-level call sets limits
+Ordered by maldun in the chat (2026-12-25), after A-81 was signed.
+
+The numbers T-64 to T-71 are used on `goal/connect.value`.
+
+- Implements: REQ-DGN-030, REQ-SYN-064 and REQ-DGN-026 as changed by A-81; REQ-TRN-010 (V-27)
+- Cause (V-27): `library_calls` (`limits_calls.py`) walks every expression by recursion, before the recursion limit of the file is set.
+- Work, in this order: the unit tests of `staging/a81/drafts/test_limits_a81.py` move to `tests/unit/` and are shown red with the protected cases; then the fix.
+
+| # | Item | Fix | Test (drafts, `test_limits_a81.py`) |
+|---|---|---|---|
+| 1 | V-27, translator; the new rule | `limits_calls.py`: only top-level calls (`settings_calls`); the walk through scopes goes | protected, `test_translate_limits_a81.py`, red |
+| 2 | V-27, overlay | before the run, the recursion limit of the file's top-level call | the sum of 1000 terms, red |
+| 3 | A call in building code, or computed away in a rule | watch `snakeoil.limits` with `sys.monitoring`; refuse (decisions 3 and 4) | the computed call, red |
+| 4 | A tool number that is already taken, also with `--pdb` | first free of 4, 3, 5, 2, 1, 0 (`overlay/constants.py`); none: refuse. Numbers held by the model: its own error | preferred number taken (green before the fix, a guard); none free (red); model takes all, plain and `--pdb` (red) |
+| 5 | A left-out call that never ran | warning in `overlay/plain.py` (decision 5) | three cases red, one counter case |
+| 6 | A too deep rule keeps its message and exit code 2 (decision 7) | a `RecursionError` while a rule is read passes `execute` unwrapped | the deep lambda (green before the fix, a guard) |
+| 7 | Tests that check nothing or the old rule | `tests/unit/test_limits.py`: remove the 7 failing and the 10 needless cases listed in A-81 | – |
+
+- Touches: `limits_calls.py`, `file_limits.py`, `overlay/run.py`, `overlay/plain.py`, `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-63, A-81 signed and installed
+- Demonstrator after this task: a model with a sum of 1000 terms and `limits(recursion=20000)` is translated; a `limits` inside a function is no error of `limits`.
+- Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
+
+- Approved by:
+- Date:
+
+### T-73: The overlay says that it cannot write a requirement function (draft, before the merge)
+- Finding: V-31 of `verification-report-g-behavior-demand-6.md`. `@requirement(id="R1") def r(c: Clock) -> bool: ...`: the overlay ends with exit code 0 and "wrote ...", and the plain model has no R1. Older than G-BEHAVIOR.DEMAND's last tasks; with and without building code. A method `constraint` that uses values, and a version, are refused with a `RuleError`, so they are not lost in silence.
+- Cause: `_read` (`overlay/run.py`) reads rules of classes only (`"constraint" not in vars(cls)`), and a `def` statement is not copied.
+- Wanted: an error that names the requirement and the line of the function, nothing written, exit code 1. Full support is later work of G-OVERLAY (A-71 notes it).
+- Requirement: no approved text clearly covers it. NFR-3 ("unsupported input never produces output that looks valid") and FR-24 rule the loss out at the top level. REQ-DGN-003 speaks of "a construct outside the supported subset", and a requirement function is inside the subset that the translator supports. The overlay has no low-level requirements. So a text is needed, or maldun says that REQ-DGN-003 covers it.
+- Work: the failing unit tests first, shown red, then the fix. Only functions of the named file: an imported file is not rewritten.
+
+| # | Item | Test that fails first |
+|---|---|---|
+| 1 | the error, without building code | new, `tests/unit/`: exit code 1, the id and the line, no file |
+| 2 | the same with building code | same file |
+| 3 | counter case, passing before and after: a requirement class with a lambda is kept | same file |
+
+- Seen with a trial refusal (throwaway clone, not kept): it refuses the two forms, and no existing test outside the slow markers and `pilot` changes its result.
+- After it, a model with a requirement function cannot go through the overlay at all, also one that needs no building code; the translator still takes it.
+- Touches: `overlay/run.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-72 (same file)
+- Demonstrator after this task: the overlay refuses a model with a requirement function instead of losing it.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged.
+
+| Open question | Proposal |
+|---|---|
+| Does an approved text cover the refusal? | No. A new REQ-DGN item (its number at the amendment; 031 to 033 are used on `goal/connect.value`), an amendment of its own, not A-81: "If the overlay cannot write a requirement of a model into the plain model, then the SnakeOILSystem shall report an error naming the requirement and its line, and write no file." |
 
 - Approved by:
 - Date:

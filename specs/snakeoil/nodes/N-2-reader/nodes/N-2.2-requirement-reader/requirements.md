@@ -780,14 +780,14 @@
 ### REQ-RQR-061 – New value in a version
 - Level: low   Subject: RequirementReader
 - Group: Value problems
-- Text: If a version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line.
+- Text: If an error-free version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line.
 - Rationale: DGN-026.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+- History: 2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
 
 ### REQ-RQR-062 – Version with a further base
 - Level: low   Subject: RequirementReader

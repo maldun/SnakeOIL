@@ -846,3 +846,10 @@
 | TC-TRN-020 | check | 44fb52445327 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
 | TC-TRN-021 | check | 0326ad4a3953 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
 | TC-TRN-022 | check | 602e499035b9 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-SYN-064 | requirement | 8efb1af45f89 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| REQ-DGN-030 | requirement | 48b5a4704079 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| REQ-DGN-026 | requirement | e243cf14098e | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| REQ-RQR-061 | requirement | 5f2a776d2ac3 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| TC-DGN-030 | check | a5f059509c53 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| TC-TRN-020 | check | d98a4e2c62a5 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| TC-DGN-026 | check | 4b0b891be302 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |

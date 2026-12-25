@@ -1178,3 +1178,9 @@ Approved by: maldun, 2026-11-2
 - Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the change.
 - Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 932, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## Amendment A-81 (drafted 2026-12-25): top-level limits and one warning
+- Source: V-27, V-28 and V-30 of `verification-report-g-behavior-demand-6.md`. Text: `amendment-a81-top-level-limits-and-version-warning.md`; installed with `staging/a81/install.sh`.
+- Change: texts of REQ-SYN-064, REQ-DGN-026 and 030; more cases for TC-DGN-026, TC-DGN-030 and TC-TRN-020 in one new protected test file; two cases of `test_translate_limits_a78.py` removed. Six new cases are red until T-72.
+- LLS change log: REQ-RQR-061 (open) gets the exception of REQ-DGN-017.
+- Decided by: maldun (signature in the amendment)

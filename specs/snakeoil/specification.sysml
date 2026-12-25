@@ -2577,13 +2577,13 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-025:Parent:FR-13' from 'REQ-DGN-025' to 'FR-13';
         dependency 'REQ-DGN-025:Parent:NFR-3' from 'REQ-DGN-025' to 'NFR-3';
         requirement def <'REQ-DGN-026'> ReqDgn026 {
-            doc /* If a version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line. */
+            doc /* If an error-free version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line. */
             attribute '@Title' = "New value in a version";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Value mistakes";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`.";
+            attribute 'Rationale' = "A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`. A warning waits until the error is repaired, as for REQ-DGN-017. Error-free: no error is reported between the first decorator and the last line of the version while the file is read.";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2591,7 +2591,7 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)";
         }
         dependency 'REQ-DGN-026:Parent:FR-13' from 'REQ-DGN-026' to 'FR-13';
         dependency 'REQ-DGN-026:Parent:NFR-3' from 'REQ-DGN-026' to 'NFR-3';
@@ -2759,13 +2759,13 @@ package Spec_snakeoil {
         dependency 'REQ-TRN-013:Parent:FR-13' from 'REQ-TRN-013' to 'FR-13';
         dependency 'REQ-TRN-013:Verified by:TC-TRN-022' from 'REQ-TRN-013' to 'TC-TRN-022';
         requirement def <'REQ-SYN-064'> ReqSyn064 {
-            doc /* The SnakeOILSystem shall accept one call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it. */
+            doc /* The SnakeOILSystem shall accept one top-level call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it. */
             attribute '@Title' = "Limits in the file";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`.";
+            attribute 'Rationale' = "A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`. A top-level call is a statement at the top level of the file that is nothing but the call. Only it is a setting. A call anywhere else sets nothing and gets no error of `limits`; the message of its place says what happens to it.";
             attribute 'Parent' = "FR-1, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2774,19 +2774,19 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)";
         }
         dependency 'REQ-SYN-064:Parent:FR-1' from 'REQ-SYN-064' to 'FR-1';
         dependency 'REQ-SYN-064:Parent:NFR-3' from 'REQ-SYN-064' to 'NFR-3';
         dependency 'REQ-SYN-064:Verified by:TC-SYN-064' from 'REQ-SYN-064' to 'TC-SYN-064';
         requirement def <'REQ-DGN-030'> ReqDgn030 {
-            doc /* If a call of `snakeoil.limits` stands in another place, stands twice, gives a setting twice or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line. */
+            doc /* If a top-level call of `snakeoil.limits` is a second one, follows a definition, repeats a setting or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line. */
             attribute '@Title' = "Wrong call of limits";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run.";
+            attribute 'Rationale' = "A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run. Calls elsewhere are not searched for: the search through every expression was itself stopped by the recursion limit that the file raises (V-27).";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2795,7 +2795,7 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)";
         }
         dependency 'REQ-DGN-030:Parent:FR-13' from 'REQ-DGN-030' to 'FR-13';
         dependency 'REQ-DGN-030:Parent:NFR-3' from 'REQ-DGN-030' to 'NFR-3';
@@ -11324,8 +11324,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-DGN-026";
             attribute 'Verifies' = "REQ-DGN-026";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`";
-            attribute 'Expected result' = "one warning naming `longets` and its line, none for `longest`";
+            attribute 'Setup / inputs' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement";
+            attribute 'Expected result' = "one warning naming `longets` and its line, none for `longest`; the error alone in the first case, the warning and the error in the second";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-DGN-026'; }
@@ -11379,8 +11379,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-TRN-020";
             attribute 'Verifies' = "REQ-TRN-010, REQ-TRN-011";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another";
-            attribute 'Expected result' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits`";
+            attribute 'Setup / inputs' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file";
+            attribute 'Expected result' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits`; the sum is written without a message";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-TRN-010'; verify requirement : 'REQ-TRN-011'; }
@@ -11423,8 +11423,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-DGN-030";
             attribute 'Verifies' = "REQ-DGN-030";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648";
-            attribute 'Expected result' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call";
+            attribute 'Setup / inputs' = "a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint";
+            attribute 'Expected result' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-DGN-030'; }
@@ -16631,10 +16631,11 @@ package Spec_snakeoil {
         verification def <'TC-DGN-026#scenario'> TcDgn026Scenario {
             attribute '@Title' = "New value in a version";
             attribute 'Verifies' = "REQ-DGN-026";
-            attribute 'Given' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`";
+            attribute 'Given' = "a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement";
             attribute 'When' = "it is translated";
             attribute 'Then' = "one warning naming `longets` and its line, none for `longest`";
             attribute 'And' = "the exit code is 0 and the result is written";
+            attribute 'And#2' = "the error alone in the first case, the warning and the error in the second"; // repeat
             // derived
             objective { verify requirement : 'REQ-DGN-026'; }
         }
@@ -16680,11 +16681,12 @@ package Spec_snakeoil {
         verification def <'TC-TRN-020#scenario'> TcTrn020Scenario {
             attribute '@Title' = "Recursion limit";
             attribute 'Verifies' = "REQ-TRN-010, REQ-TRN-011";
-            attribute 'Given' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another";
+            attribute 'Given' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file";
             attribute 'When' = "it is translated";
             attribute 'Then' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file";
             attribute 'And' = "after the call Python has its old recursion limit";
             attribute 'And#2' = "the message names the file with the names; for the imported one also the named file as the place for `limits`"; // repeat
+            attribute 'And#3' = "the sum is written without a message"; // repeat
             // derived
             objective { verify requirement : 'REQ-TRN-010'; verify requirement : 'REQ-TRN-011'; }
         }
@@ -16720,10 +16722,11 @@ package Spec_snakeoil {
         verification def <'TC-DGN-030#scenario'> TcDgn030Scenario {
             attribute '@Title' = "Wrong call of limits";
             attribute 'Verifies' = "REQ-DGN-030";
-            attribute 'Given' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648";
+            attribute 'Given' = "a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint";
             attribute 'When' = "each is translated";
             attribute 'Then' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written";
             attribute 'And' = "for these too one error at the line of the call";
+            attribute 'And#2' = "a counter case gives the one message of its place, none of `limits`, and no limit"; // repeat
             // derived
             objective { verify requirement : 'REQ-DGN-030'; }
         }

@@ -1,5 +1,17 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: A-81 is signed and installed; T-72 is next, then T-73)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report 6 found V-27 to V-31. `amendment-a81-top-level-limits-and-version-warning.md` is signed and installed; its 6 red cases wait for T-72: only a top-level call sets limits, the overlay watches `snakeoil.limits` and warns of a left-out call that never ran, and no warning beside an error for REQ-DGN-026 and REQ-RQR-061. Unit test drafts for T-72 in `staging/a81/drafts/`. T-72 is ordered by maldun. T-73 (V-31: the overlay loses requirement functions) in `plan.md` is a draft; maldun agreed in the chat to the requirement text proposed there, which needs a small amendment of its own.
+- **Waits for maldun:** the signature of the amendment for T-73, once it is drafted; the verdicts and "Accepted by" cells of reports 5 and 6 and report 2.
+
+**Next, in this order:**
+1. T-72 (skill `implement-phase`, Sonnet; failing tests first).
+2. The amendment for T-73 (maldun signs it), then T-73 in the same way. Both before the merge.
+3. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as further below.
+
 ## Start here (2026-12-25: A-80 is signed and applied; T-63 for V-23 is done)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
