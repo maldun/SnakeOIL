@@ -834,3 +834,15 @@
 | TC-SYN-064 | check | ce8830ed9d0a | maldun | 2026-12-25 | approved | amendment A-78, signed by maldun, recorded by install script |
 | TC-DGN-030 | check | d8315b9deab2 | maldun | 2026-12-25 | approved | amendment A-78, signed by maldun, recorded by install script |
 | TC-LIB-040 | check | 4d0ed3146c33 | maldun | 2026-12-25 | approved | amendment A-78, signed by maldun, recorded by install script |
+| REQ-DGN-017 | requirement | f0b595a5f2b1 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-RQR-050 | requirement | 09795af591eb | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-DGN-030 | requirement | c12569df3de8 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-TRN-009 | requirement | 8659927c2773 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-TRN-010 | requirement | 88531ed7ff45 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-TRN-011 | requirement | 94c531508083 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| REQ-TRN-012 | requirement | 9a5c71f1f2fe | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| TC-DGN-017 | check | 77bd01221b8d | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| TC-DGN-030 | check | b435f6713ec2 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| TC-TRN-020 | check | 44fb52445327 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| TC-TRN-021 | check | 0326ad4a3953 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |
+| TC-TRN-022 | check | 602e499035b9 | maldun | 2026-12-25 | approved | amendment A-80, signed by maldun, recorded by install script |

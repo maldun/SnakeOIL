@@ -896,7 +896,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         }
         dependency 'REQ-RQR-049:Parent:REQ-RDR-009' from 'REQ-RQR-049' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-050'> ReqRqr050 {
-            doc /* If a constraint has the constant False as one of its possible results, then the RequirementReader shall report a warning naming the requirement and the line. */
+            doc /* If a constraint of an error-free requirement has the constant False as a possible result, then the RequirementReader shall report a warning naming the requirement and the line. */
             attribute '@Title' = "Written False";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -908,7 +908,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-RQR-050:Parent:REQ-RDR-009' from 'REQ-RQR-050' to 'REQ-RDR-009';
         requirement def <'REQ-RQR-051'> ReqRqr051 {

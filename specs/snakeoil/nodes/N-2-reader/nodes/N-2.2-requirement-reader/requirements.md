@@ -645,14 +645,14 @@
 ### REQ-RQR-050 – Written False
 - Level: low   Subject: RequirementReader
 - Group: Demand problems
-- Text: If a constraint has the constant False as one of its possible results, then the RequirementReader shall report a warning naming the requirement and the line.
+- Text: If a constraint of an error-free requirement has the constant False as a possible result, then the RequirementReader shall report a warning naming the requirement and the line.
 - Rationale: DGN-017.
 - Parent: REQ-RDR-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
-- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-25 changed by amendment A-80 (signed by maldun)
 
 ### REQ-RQR-051 – Version without id
 - Level: low   Subject: RequirementReader

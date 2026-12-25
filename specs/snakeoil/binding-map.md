@@ -126,6 +126,12 @@ Share fixed: 34 of 71 (48%)
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
+| 0 | 2026-12-25 | REQ-DGN-017 | relax | verification report 5 | A-80 | maldun |
+| 0 | 2026-12-25 | REQ-DGN-030 | tighten | verification report 5 | A-80 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-009 | tighten | verification report 5 | A-80 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-010 | tighten | verification report 5 | A-80 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-011 | tighten | verification report 5 | A-80 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-012 | relax | verification report 5 | A-80 | maldun |
 | 0 | 2026-12-25 | REQ-DGN-029 | new → fixed | verification V-18 | A-78 | maldun |
 | 0 | 2026-12-25 | REQ-TRN-009 | new → fixed | verification V-18 | A-78 | maldun |
 | 0 | 2026-12-25 | REQ-TRN-010 | new → fixed | verification V-18 | A-78 | maldun |

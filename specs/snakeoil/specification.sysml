@@ -2407,13 +2407,13 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-012:Parent:FR-13' from 'REQ-DGN-012' to 'FR-13';
         requirement def <'REQ-DGN-017'> ReqDgn017 {
-            doc /* If a constraint has the constant False as one of its possible results, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line. */
+            doc /* If a constraint of an error-free requirement has the constant False as a possible result, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line. */
             attribute '@Title' = "Requirement that can be False by its text";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Demand mistakes";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false.";
+            attribute 'Rationale' = "Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false. A warning waits until the error is repaired. Error-free: no error is reported between the first decorator and the last line of the requirement while the file is read. A name clash of two definitions is found later and keeps the warning.";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2421,7 +2421,7 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+            attribute 'History' = "2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-DGN-017:Parent:FR-13' from 'REQ-DGN-017' to 'FR-13';
         dependency 'REQ-DGN-017:Parent:NFR-3' from 'REQ-DGN-017' to 'NFR-3';
@@ -2655,7 +2655,7 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-029:Parent:NFR-3' from 'REQ-DGN-029' to 'NFR-3';
         dependency 'REQ-DGN-029:Verified by:TC-DGN-029' from 'REQ-DGN-029' to 'TC-DGN-029';
         requirement def <'REQ-TRN-009'> ReqTrn009 {
-            doc /* The SnakeOILSystem shall take the part limit of a file from the option `--max-parts N` (N at least 1), else from `limits(max_parts=N)` in that file, else 10000. */
+            doc /* The SnakeOILSystem shall take the part limit of a file from the option `--max-parts N` (N from 1 to 2147483647), else from `limits(max_parts=N)` in that file, else 10000. */
             attribute '@Title' = "Part limit";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -2670,19 +2670,19 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-TRN-009:Parent:FR-2' from 'REQ-TRN-009' to 'FR-2';
         dependency 'REQ-TRN-009:Parent:NFR-3' from 'REQ-TRN-009' to 'NFR-3';
         dependency 'REQ-TRN-009:Verified by:TC-TRN-019' from 'REQ-TRN-009' to 'TC-TRN-019';
         requirement def <'REQ-TRN-010'> ReqTrn010 {
-            doc /* The SnakeOILSystem shall translate with the recursion limit of the option `--recursion-limit N` (N at least 1000), else of `limits(recursion=N)` in the named file, else of Python. */
+            doc /* The SnakeOILSystem shall translate with the recursion limit of the option `--recursion-limit N` (N from 1000 to 2147483647), else of `limits(recursion=N)` in the named file, else of Python. */
             attribute '@Title' = "Recursion limit";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "How deeply Python may nest depends on the machine; its default is 1000. The option decides only what is refused, never what is written.";
+            attribute 'Rationale' = "How deeply Python may nest depends on the machine; its default is 1000. The option decides only what is refused, never what is written. Python takes no larger one than 2147483647.";
             attribute 'Parent' = "FR-2, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2691,19 +2691,19 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-TRN-010:Parent:FR-2' from 'REQ-TRN-010' to 'FR-2';
         dependency 'REQ-TRN-010:Parent:NFR-3' from 'REQ-TRN-010' to 'NFR-3';
         dependency 'REQ-TRN-010:Verified by:TC-TRN-020' from 'REQ-TRN-010' to 'TC-TRN-020';
         requirement def <'REQ-TRN-011'> ReqTrn011 {
-            doc /* If a translation reaches the recursion limit of Python, then the SnakeOILSystem shall name the file, the limit and how to change it, and end with exit code 2. */
+            doc /* If a translation reaches the recursion limit of Python, then the SnakeOILSystem shall name the file it is reading or writing, the limit and how to change it, and end with exit code 2. */
             attribute '@Title' = "Recursion limit reached";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The author learns the cause and the way out. Example: 400 local names that each add 1 to the one before.";
+            attribute 'Rationale' = "The author learns the cause and the way out. Example: 400 local names that each add 1 to the one before. For an imported file the message also says that `limits(recursion=N)` belongs in the translated file, the only one where it counts.";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2712,19 +2712,19 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-TRN-011:Parent:FR-13' from 'REQ-TRN-011' to 'FR-13';
         dependency 'REQ-TRN-011:Parent:NFR-3' from 'REQ-TRN-011' to 'NFR-3';
         dependency 'REQ-TRN-011:Verified by:TC-TRN-020' from 'REQ-TRN-011' to 'TC-TRN-020';
         requirement def <'REQ-TRN-012'> ReqTrn012 {
-            doc /* If the parser of Python cannot read a model because it is nested too deeply, then the SnakeOILSystem shall name the file and the parser, and end with exit code 2. */
+            doc /* If the parser of Python refuses a model as nested too deeply without a syntax error, then the SnakeOILSystem shall name the file and the parser, and end with exit code 2. */
             attribute '@Title' = "Limit of the parser";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "The parser has a limit of its own that no option raises, so the message must not name one. Example: a sum of 200000 terms.";
+            attribute 'Rationale' = "The parser has a limit of its own that no option raises, so the message must not name one. Example: a sum of 200000 terms. More than 200 nested parentheses or 99 levels of indentation are syntax errors with a line in Python 3.12, reported as such with exit code 1.";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2733,7 +2733,7 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-TRN-012:Parent:FR-13' from 'REQ-TRN-012' to 'FR-13';
         dependency 'REQ-TRN-012:Parent:NFR-3' from 'REQ-TRN-012' to 'NFR-3';
@@ -2780,13 +2780,13 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-064:Parent:NFR-3' from 'REQ-SYN-064' to 'NFR-3';
         dependency 'REQ-SYN-064:Verified by:TC-SYN-064' from 'REQ-SYN-064' to 'TC-SYN-064';
         requirement def <'REQ-DGN-030'> ReqDgn030 {
-            doc /* If a call of `snakeoil.limits` stands in another place, stands twice or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line. */
+            doc /* If a call of `snakeoil.limits` stands in another place, stands twice, gives a setting twice or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line. */
             attribute '@Title' = "Wrong call of limits";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Limits of the translator";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options.";
+            attribute 'Rationale' = "A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run.";
             attribute 'Parent' = "FR-13, NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2795,7 +2795,7 @@ package Spec_snakeoil {
             attribute 'Whole-node' = "needs reader and writer together; decided on the whole translator at integration step 6 of N-0";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)";
         }
         dependency 'REQ-DGN-030:Parent:FR-13' from 'REQ-DGN-030' to 'FR-13';
         dependency 'REQ-DGN-030:Parent:NFR-3' from 'REQ-DGN-030' to 'NFR-3';
@@ -11225,8 +11225,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-DGN-017";
             attribute 'Verifies' = "REQ-DGN-017";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`";
-            attribute 'Expected result' = "a warning naming the first requirement and its line, none for the second";
+            attribute 'Setup / inputs' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`; a written False beside an error of the same requirement, and beside an error of another one";
+            attribute 'Expected result' = "a warning naming the first requirement and its line, none for the second; the error alone in the first case, the warning and the error in the second";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-DGN-017'; }
@@ -11379,8 +11379,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-TRN-020";
             attribute 'Verifies' = "REQ-TRN-010, REQ-TRN-011";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other";
-            attribute 'Expected result' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file";
+            attribute 'Setup / inputs' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another";
+            attribute 'Expected result' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits`";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-TRN-010'; verify requirement : 'REQ-TRN-011'; }
@@ -11390,8 +11390,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-TRN-021";
             attribute 'Verifies' = "REQ-TRN-012";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "a sum of 200000 terms, and a number with 200000 signs";
-            attribute 'Expected result' = "exit code 2 and a message that names the file and the parser of Python, but no option";
+            attribute 'Setup / inputs' = "a sum of 200000 terms, and a number with 200000 signs; counter cases: 201 nested parentheses and 100 levels of indentation";
+            attribute 'Expected result' = "exit code 2 and a message that names the file and the parser of Python, but no option; the counter cases are syntax errors with a line, exit code 1";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-TRN-012'; }
@@ -11401,8 +11401,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-TRN-022";
             attribute 'Verifies' = "REQ-TRN-013";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts";
-            attribute 'Expected result' = "exit code 2 and the usage with both options; the counter case is written";
+            attribute 'Setup / inputs' = "each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options";
+            attribute 'Expected result' = "exit code 2 and the usage with both options; the counter case is written; 2147483647 is accepted, 2147483648 gives the usage";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-TRN-013'; }
@@ -11423,8 +11423,8 @@ package Spec_snakeoil {
             attribute 'Test ID' = "TC-DGN-030";
             attribute 'Verifies' = "REQ-DGN-030";
             attribute 'Level' = "component";
-            attribute 'Setup / inputs' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression";
-            attribute 'Expected result' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written";
+            attribute 'Setup / inputs' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648";
+            attribute 'Expected result' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-DGN-030'; }
@@ -16540,10 +16540,11 @@ package Spec_snakeoil {
         verification def <'TC-DGN-017#scenario'> TcDgn017Scenario {
             attribute '@Title' = "Requirement that can be False by its text";
             attribute 'Verifies' = "REQ-DGN-017";
-            attribute 'Given' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`";
+            attribute 'Given' = "`return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`; a written False beside an error of the same requirement, and beside an error of another one";
             attribute 'When' = "it is translated";
             attribute 'Then' = "a warning naming the first requirement and its line, none for the second";
             attribute 'And' = "the exit code is 0";
+            attribute 'And#2' = "the error alone in the first case, the warning and the error in the second"; // repeat
             // derived
             objective { verify requirement : 'REQ-DGN-017'; }
         }
@@ -16679,28 +16680,31 @@ package Spec_snakeoil {
         verification def <'TC-TRN-020#scenario'> TcTrn020Scenario {
             attribute '@Title' = "Recursion limit";
             attribute 'Verifies' = "REQ-TRN-010, REQ-TRN-011";
-            attribute 'Given' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other";
+            attribute 'Given' = "400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another";
             attribute 'When' = "it is translated";
             attribute 'Then' = "without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file";
             attribute 'And' = "after the call Python has its old recursion limit";
+            attribute 'And#2' = "the message names the file with the names; for the imported one also the named file as the place for `limits`"; // repeat
             // derived
             objective { verify requirement : 'REQ-TRN-010'; verify requirement : 'REQ-TRN-011'; }
         }
         verification def <'TC-TRN-021#scenario'> TcTrn021Scenario {
             attribute '@Title' = "Limit of the parser";
             attribute 'Verifies' = "REQ-TRN-012";
-            attribute 'Given' = "a sum of 200000 terms, and a number with 200000 signs";
+            attribute 'Given' = "a sum of 200000 terms, and a number with 200000 signs; counter cases: 201 nested parentheses and 100 levels of indentation";
             attribute 'When' = "each is translated with `--recursion-limit 20000`";
             attribute 'Then' = "exit code 2 and a message that names the file and the parser of Python, but no option";
+            attribute 'And' = "the counter cases are syntax errors with a line, exit code 1";
             // derived
             objective { verify requirement : 'REQ-TRN-012'; }
         }
         verification def <'TC-TRN-022#scenario'> TcTrn022Scenario {
             attribute '@Title' = "Bad limit";
             attribute 'Verifies' = "REQ-TRN-013";
-            attribute 'Given' = "each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts";
+            attribute 'Given' = "each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options";
             attribute 'When' = "a valid model is translated";
             attribute 'Then' = "exit code 2 and the usage with both options; the counter case is written";
+            attribute 'And' = "2147483647 is accepted, 2147483648 gives the usage";
             // derived
             objective { verify requirement : 'REQ-TRN-013'; }
         }
@@ -16716,9 +16720,10 @@ package Spec_snakeoil {
         verification def <'TC-DGN-030#scenario'> TcDgn030Scenario {
             attribute '@Title' = "Wrong call of limits";
             attribute 'Verifies' = "REQ-DGN-030";
-            attribute 'Given' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression";
+            attribute 'Given' = "a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648";
             attribute 'When' = "each is translated";
             attribute 'Then' = "one error at the line of the call that names `limits` and what is wrong with it, and nothing is written";
+            attribute 'And' = "for these too one error at the line of the call";
             // derived
             objective { verify requirement : 'REQ-DGN-030'; }
         }
