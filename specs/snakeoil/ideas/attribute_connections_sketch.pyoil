@@ -21,6 +21,7 @@ from snakeoil import (
     Conjugate,
     Connection,
     In,
+    Interface,
     Out,
     Param,
     Part,
@@ -211,3 +212,33 @@ class WithPorts(Part):
 
 # --- Not a variant ---------------------------------------------------------------------
 # An `interface` between attributes is an error in SysML v2: its ends must be ports.
+
+
+# --- A definition of an interface (variant 9, proposed 2026-12-25) ---------------------
+# `Interface` is today only what `connect` returns; here a model derives from it. The
+# ends are port members, not attributes as in variant 7.
+
+
+class Shaft(Interface):
+    driver: ShaftPort
+    driven: Conjugate[ShaftPort]
+
+
+class WithDefinition(Part):
+    """9. Interface with a definition of its own, which names the two port ends."""
+
+    motor: DrivingMotor = DrivingMotor()
+    gearbox: DrivenGearbox = DrivenGearbox()
+    shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)
+
+
+#| interface def Shaft {
+#|     end port driver : ShaftPort;
+#|     end port driven : ~ShaftPort;
+#| }
+#| part def WithDefinition {
+#|     part motor : DrivingMotor;
+#|     part gearbox : DrivenGearbox;
+#|     interface shaft_link : Shaft
+#|         connect driver ::> motor.shaft to driven ::> gearbox.shaft;
+#| }

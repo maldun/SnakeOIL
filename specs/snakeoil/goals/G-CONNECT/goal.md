@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: iteration
 - Parent: –
 - Statement: A person connects attributes of parts directly, without defining a port for each, and says which kind of connection is meant: the values are equal or related, a value is passed on, or the two are only linked. A closed, reusable part can hand its own port on to a part inside, and its ports can be connected wherever it is used.
-- Exit criterion: OC-1 to OC-5 hold for the eight variants of the sketch, and OC-6 and OC-7 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-5 hold for the nine variants of the sketch, and OC-6 and OC-7 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect
@@ -17,6 +17,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Arrow (maldun, 2026-12-24): `a >> b` is used only where there is a direction (ports, directed attributes) and means "goes from out to in"; everything else is written with a word. This adds variant 8, the arrow between ports, to LINK.
 - Note (2026-12-25): maldun decided questions 1 to 9 (table at the end). Statement, OC-6, OC-7, split check and FR-3 were widened for the ports of reusable parts (questions 8 and 9) and for the public examples (question 5); the wording is the agent's draft.
 - No new top-level item: FR-3 already names attributes, ports and connections.
+- **Change (2026-12-25, agreed by maldun):** variant 9, a definition of an interface with named port ends, in G-CONNECT.LINK. The exit criterion counts nine variants.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

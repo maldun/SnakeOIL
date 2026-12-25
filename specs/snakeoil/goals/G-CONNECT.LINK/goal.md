@@ -4,8 +4,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 
 - Kind: subgoal
 - Parent: G-CONNECT
-- Statement: A person states in the model that a value is passed from one part to another, or that two values are linked, also by a kind of link they defined themselves.
-- Exit criterion: OC-1 to OC-6 hold for variants 4 to 8 of the sketch; VAL-nnn to be set in Plan.
+- Statement: A person states in the model that a value is passed from one part to another, or that two values are linked, also by a kind of link or of interface they defined themselves.
+- Exit criterion: OC-1 to OC-7 hold for variants 4 to 9 of the sketch; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect.link
@@ -15,6 +15,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Note (2026-12-24): variants 4 (directed flow), 5 (flow without directions), 6 (plain connection), 7 (connection with a definition of its own) and 8 (arrow between ports) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
 - Decided (maldun, 2026-12-25; questions 2 to 4, 6 and 7 of `goals/G-CONNECT/goal.md`): the self-defined link derives from `Connection`; types that do not fit are an error; a flow without directions is translated with a warning; an arrow between ports that both send and receive is an error that names `connect(a, b)`; whether a formula may use a directed attribute is settled in Plan.
 - Starts after G-CONNECT.VALUE (proposed): the way to name a value is settled there.
+- **Change (2026-12-25, agreed by maldun):** `interface def` is added as variant 9, drafted by the agent. It changes the Statement, the Exit criterion, OC-7, the FR-3 row and the Parts row. In it: a definition with two named port ends, and its use. Not in it: attributes, constraints and flows inside the definition. The pinned pilot accepts the SysML of the sketch (tried 2026-12-25); directions and types at the ends are for the translator to check, as for `connect`. Open for Plan: `Interface` is today the result of `connect` in the library.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -25,6 +26,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given each of these faults in turn (an arrow or a flow against the directions, an arrow between ports that both send and receive, an end that does not exist, a named end left out or given twice, types that do not fit), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
 | OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
 | OC-6 | Given two parts with matching ports, when a person draws an arrow from the sending to the receiving port, then the result is the same as with the longer form that exists today | FR-2, FR-3 |
+| OC-7 | Given two parts with matching ports, when a person defines a kind of interface with two named port ends in the model and uses it between them, then the result has that definition and an interface of that kind, with which port is at which end | FR-2, FR-3 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -42,7 +44,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | FR-1 | in | Frozen at G-CONNECT |
 | FR-2 | in | Frozen at G-CONNECT |
-| FR-3 | in | Frozen at G-CONNECT; here: flows and links between values, directed attributes, arrow between ports |
+| FR-3 | in | Frozen at G-CONNECT; here: flows and links between values, directed attributes, arrow between ports; interface definitions with port ends |
 | FR-4 | out | Not touched by this goal; unchanged |
 | FR-5 | out | Not touched by this goal; unchanged |
 | FR-6 | out | Not touched by this goal; unchanged |
@@ -86,7 +88,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Parts
 | Part | Real or stand-in | Notes |
 |---|---|---|
-| Vocabulary, structure reader, model, structure writer | real | New: directed attribute, flow and connection between values, definition of a connection |
+| Vocabulary, structure reader, model, structure writer | real | New: directed attribute, flow and connection between values, definition of a connection; definition of an interface |
 
 ## Frozen requirements
 | Requirement | Shared by | Reason |
