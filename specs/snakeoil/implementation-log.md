@@ -980,4 +980,5 @@ Approved by: maldun, 2026-11-2
   - a port is no declared value (`= motor.plug` is an error);
   - a value `a.b` that names no part member now gives "is no value of a part member declared before" in place of "unsupported default value" (T-69 refines the message);
   - deeper names (`a.b.c`), formulas and values in attribute definitions keep "unsupported default value".
-- Not covered yet: the types of the two values are not compared (T-70). The overlay (another node) was not tried with a declared value.
+- Not covered yet: the types of the two values are not compared (T-70). A declared value from a part member without a value (`motor: Motor`) is accepted until T-69 (REQ-DGN-033). The overlay (another node) was not tried with a declared value.
+- After the review (2026-12-25): a part that redeclares an inherited attribute as a port offered it as a value; fixed, the nearest declaration of a name counts (for `bind` too). Unit tests added for that, for a nested part and for a `@usage` context. More behavior that no requirement states, for Verify: names of a declared value are quoted like those of `bind`; a nested part class can be the source (`= Inner.speed`); a `redefines` member as the source translates, but the model raises `AttributeError` in Python; with an unknown attribute type and a wrong value only the type is reported.

@@ -141,14 +141,19 @@ class EndResolver:
     def inherited_features(
         self, name: str, seen: set[str]
     ) -> Iterator[AttributeDef | PortUsage | PortDecl | SignaturePort]:
-        """The values and ports of a part and of its general types."""
+        """The values and ports of a part and of its general types.
+
+        A name the part declares itself hides that name of a general type.
+        """
         part = self.parts.get(name)
         if part is None or name in seen:
             return
         seen.add(name)
         yield from _features(part.members)
+        own = {getattr(member, "name", None) for member in part.members}
         for general in part.general_types:
-            yield from self.inherited_features(general, seen)
+            inherited = self.inherited_features(general, seen)
+            yield from (feature for feature in inherited if feature.name not in own)
 
 
 def _features(

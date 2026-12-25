@@ -120,3 +120,59 @@ def test_an_attribute_definition_takes_no_bound_value(tmp_path: Path) -> None:
     # Then it is an error
     assert code == 1
     assert "'x'" in err
+
+
+def test_a_port_that_redeclares_an_inherited_value_is_none(tmp_path: Path) -> None:
+    """The nearest declaration of a name counts, not one of a general type.
+
+    Example: `x` is an attribute of `Base` and a port of `Motor(Base)`.
+    """
+    # Given a name that the special part declares as a port
+    source = (
+        HEADER
+        + "class P(PortDef):\n    signal: Port[Out, float]\n\n\n"
+        + "class Base(Part):\n    x: attribute[float]\n\n\n"
+        + "class Motor(Base):\n    x: P\n\n\n"
+        + "class Drive(Part):\n    motor: Motor = Motor()\n"
+        + "    shown: attribute[float] = motor.x\n"
+    )
+
+    # When it is translated
+    code, err, _ = translate(tmp_path, source)
+
+    # Then one error names it
+    assert code == 1
+    assert "motor.x" in err
+    assert len(err.splitlines()) == 1
+
+
+@pytest.mark.parametrize(
+    "owner",
+    [
+        "class Drive(Part):\n    class inner(Part):\n",
+        "@usage\nclass drive(Part):\n    class inner(Part):\n",
+    ],
+    ids=["nested part", "usage context"],
+)
+def test_a_value_is_bound_inside_a_nested_part_and_a_context(
+    tmp_path: Path, owner: str
+) -> None:
+    """The rule is the same wherever a part body is (REQ-SRD-132).
+
+    Example: `shown: attribute[float] = motor.speed` in a nested part.
+    """
+    # Given the declared value one level down
+    source = (
+        "from snakeoil import Part, attribute, usage\n\n\n"
+        + MOTOR
+        + owner
+        + "        motor: Motor = Motor()\n"
+        + "        shown: attribute[float] = motor.speed\n"
+    )
+
+    # When it is translated
+    code, err, text = translate(tmp_path, source)
+
+    # Then the attribute has the value
+    assert (code, err) == (0, "")
+    assert "attribute shown : Real = motor.speed;" in text
