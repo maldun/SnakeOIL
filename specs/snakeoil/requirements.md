@@ -1866,8 +1866,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-001
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-066 – Value declared from a value
 - Level: top   Subject: SnakeOILSystem
@@ -1880,8 +1880,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-002
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-067 – End named by the member
 - Level: top   Subject: SnakeOILSystem
@@ -1895,8 +1895,8 @@
 - Verified by: TC-CON-003
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-068 – End named by the class
 - Level: top   Subject: SnakeOILSystem
@@ -1910,8 +1910,8 @@
 - Verified by: TC-CON-004
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-069 – Own port as an end
 - Level: top   Subject: SnakeOILSystem
@@ -1924,8 +1924,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-005
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-070 – Value of a part member
 - Level: top   Subject: SnakeOILSystem
@@ -1939,8 +1939,8 @@
 - Verified by: TC-CON-006
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-071 – Value of an own port
 - Level: top   Subject: SnakeOILSystem
@@ -1953,8 +1953,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-007
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-072 – Connect through a part member
 - Level: top   Subject: SnakeOILSystem
@@ -1967,8 +1967,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-008
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-073 – Runs as Python
 - Level: top   Subject: SnakeOILSystem
@@ -1981,8 +1981,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-009
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-SYN-074 – Passes the ordinary checkers
 - Level: top   Subject: SnakeOILSystem
@@ -1995,8 +1995,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-010
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-STR-044 – Binding in the result
 - Level: top   Subject: SnakeOILSystem
@@ -2009,8 +2009,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-011
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-STR-045 – Bound attribute in the result
 - Level: top   Subject: SnakeOILSystem
@@ -2023,8 +2023,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-012
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-STR-046 – Ends written by the member
 - Level: top   Subject: SnakeOILSystem
@@ -2037,8 +2037,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-013
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
 
 ### REQ-DGN-031 – Unknown end
 - Level: top   Subject: SnakeOILSystem
@@ -2052,8 +2052,8 @@
 - Verified by: TC-CON-014
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-032 – Ambiguous class
 - Level: top   Subject: SnakeOILSystem
@@ -2067,8 +2067,8 @@
 - Verified by: TC-CON-015
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-033 – Part member without a value
 - Level: top   Subject: SnakeOILSystem
@@ -2082,8 +2082,8 @@
 - Verified by: TC-CON-016
 - Frozen: G-CONNECT
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-034 – Own port without a value
 - Level: top   Subject: SnakeOILSystem
@@ -2096,8 +2096,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-017
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-035 – Value types do not fit
 - Level: top   Subject: SnakeOILSystem
@@ -2110,8 +2110,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-018
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-036 – Port definitions are unrelated
 - Level: top   Subject: SnakeOILSystem
@@ -2124,8 +2124,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-019
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-037 – Opposite directions
 - Level: top   Subject: SnakeOILSystem
@@ -2138,8 +2138,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-020
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-038 – Value bound to a port
 - Level: top   Subject: SnakeOILSystem
@@ -2152,8 +2152,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-021
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-039 – Malformed bind
 - Level: top   Subject: SnakeOILSystem
@@ -2166,8 +2166,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-022
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ### REQ-DGN-040 – Wrong value of a member
 - Level: top   Subject: SnakeOILSystem
@@ -2180,8 +2180,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-023
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
 
 ## Assumptions
 

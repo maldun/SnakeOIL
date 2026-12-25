@@ -1036,7 +1036,7 @@
 - Rationale: An expected value copied from the reader passes whatever the reader does.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-002 – Expected SysML text is written from the language, not from the writer
 - Applies to: TC-CON-005, TC-CON-008, TC-CON-011, TC-CON-012, TC-CON-013
@@ -1047,7 +1047,7 @@
 - Rationale: A golden file made by the writer proves only that the writer repeats itself; the order of the members is part of the requirement.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-003 – The real pilot judges the results
 - Applies to: TC-CON-011, TC-CON-012
@@ -1058,7 +1058,7 @@
 - Rationale: Only the pilot is an independent judge (HR-002); a run that skips or cannot report a warning would show 0 warnings for anything.
 - Credibility aspect: stand-in fidelity
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-004 – The real checkers, with the project's settings
 - Applies to: TC-CON-010
@@ -1069,7 +1069,7 @@
 - Rationale: A suppressed or unchecked file passes by definition; without the values three of the checkers report the names (tried 2026-12-25).
 - Credibility aspect: measurement conditions
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-005 – The models are run by a real interpreter
 - Applies to: TC-CON-009
@@ -1080,7 +1080,7 @@
 - Rationale: A stand-in function or a placeholder of the test would hide the lookup that the library has to provide.
 - Credibility aspect: stand-in fidelity
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-006 – A value changes nothing in the result
 - Applies to: TC-CON-006, TC-CON-007
@@ -1091,7 +1091,7 @@
 - Rationale: Two empty or two failed results are also equal.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-007 – Each fault is the only fault
 - Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023
@@ -1102,7 +1102,7 @@
 - Rationale: With two faults in a model, or a second unexpected message, a wrong rule can still give the expected line; an output written beside an error is the failure NFR-3 forbids.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-008 – The type verdicts come from the requirement
 - Applies to: TC-CON-018, TC-CON-019
@@ -1113,7 +1113,7 @@
 - Rationale: The three judge differently on purpose: the pilot accepts a `Real` value in an `Integer` attribute, the translator does not.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-009 – A warning is counted
 - Applies to: TC-CON-024
@@ -1124,7 +1124,7 @@
 - Rationale: A check that only looks for exit code 0 passes without the warning.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-010 – Isolation of the connecting checks
 - Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025
@@ -1135,7 +1135,7 @@
 - Rationale: A result left by another check could be read in place of a missing one.
 - Credibility aspect: measurement conditions
 - Verified by: inspection
-- Status: Draft
+- Status: Approved
 
 ### TR-CON-011 – The OMG statements come from the fetched original
 - Applies to: TC-CON-025
@@ -1146,4 +1146,4 @@
 - Rationale: A statement typed into the check could differ from the original, and the example is what HR-012 compares with.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
-- Status: Draft
+- Status: Approved

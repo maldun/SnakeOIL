@@ -2686,8 +2686,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-001";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-065:Parent:HR-005' from 'REQ-SYN-065' to 'HR-005';
         dependency 'REQ-SYN-065:Verified by:TC-CON-001' from 'REQ-SYN-065' to 'TC-CON-001';
@@ -2705,8 +2705,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-002";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-066:Parent:HR-005' from 'REQ-SYN-066' to 'HR-005';
         dependency 'REQ-SYN-066:Verified by:TC-CON-002' from 'REQ-SYN-066' to 'TC-CON-002';
@@ -2725,8 +2725,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-003";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-067:Parent:HR-006' from 'REQ-SYN-067' to 'HR-006';
         dependency 'REQ-SYN-067:Verified by:TC-CON-003' from 'REQ-SYN-067' to 'TC-CON-003';
@@ -2745,8 +2745,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-004";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-068:Parent:HR-006' from 'REQ-SYN-068' to 'HR-006';
         dependency 'REQ-SYN-068:Verified by:TC-CON-004' from 'REQ-SYN-068' to 'TC-CON-004';
@@ -2764,8 +2764,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-005";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-069:Parent:HR-006' from 'REQ-SYN-069' to 'HR-006';
         dependency 'REQ-SYN-069:Verified by:TC-CON-005' from 'REQ-SYN-069' to 'TC-CON-005';
@@ -2784,8 +2784,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-006";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-070:Parent:HR-007' from 'REQ-SYN-070' to 'HR-007';
         dependency 'REQ-SYN-070:Verified by:TC-CON-006' from 'REQ-SYN-070' to 'TC-CON-006';
@@ -2803,8 +2803,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-007";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-071:Parent:HR-007' from 'REQ-SYN-071' to 'HR-007';
         dependency 'REQ-SYN-071:Verified by:TC-CON-007' from 'REQ-SYN-071' to 'TC-CON-007';
@@ -2822,8 +2822,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-008";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-072:Parent:HR-006' from 'REQ-SYN-072' to 'HR-006';
         dependency 'REQ-SYN-072:Verified by:TC-CON-008' from 'REQ-SYN-072' to 'TC-CON-008';
@@ -2841,8 +2841,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-009";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-073:Parent:HR-011' from 'REQ-SYN-073' to 'HR-011';
         dependency 'REQ-SYN-073:Verified by:TC-CON-009' from 'REQ-SYN-073' to 'TC-CON-009';
@@ -2860,8 +2860,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-010";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-SYN-074:Parent:HR-011' from 'REQ-SYN-074' to 'HR-011';
         dependency 'REQ-SYN-074:Verified by:TC-CON-010' from 'REQ-SYN-074' to 'TC-CON-010';
@@ -2879,8 +2879,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-011";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-STR-044:Parent:HR-005' from 'REQ-STR-044' to 'HR-005';
         dependency 'REQ-STR-044:Parent:HR-009' from 'REQ-STR-044' to 'HR-009';
@@ -2899,8 +2899,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-012";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-STR-045:Parent:HR-005' from 'REQ-STR-045' to 'HR-005';
         dependency 'REQ-STR-045:Parent:HR-009' from 'REQ-STR-045' to 'HR-009';
@@ -2919,8 +2919,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-013";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
         }
         dependency 'REQ-STR-046:Parent:HR-006' from 'REQ-STR-046' to 'HR-006';
         dependency 'REQ-STR-046:Parent:HR-009' from 'REQ-STR-046' to 'HR-009';
@@ -2940,8 +2940,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-014";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-031:Parent:HR-008' from 'REQ-DGN-031' to 'HR-008';
         dependency 'REQ-DGN-031:Verified by:TC-CON-014' from 'REQ-DGN-031' to 'TC-CON-014';
@@ -2960,8 +2960,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-015";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-032:Parent:HR-008' from 'REQ-DGN-032' to 'HR-008';
         dependency 'REQ-DGN-032:Verified by:TC-CON-015' from 'REQ-DGN-032' to 'TC-CON-015';
@@ -2980,8 +2980,8 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-016";
             attribute 'Frozen' = "G-CONNECT";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-033:Parent:HR-007' from 'REQ-DGN-033' to 'HR-007';
         dependency 'REQ-DGN-033:Parent:HR-008' from 'REQ-DGN-033' to 'HR-008';
@@ -3000,8 +3000,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-017";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-034:Parent:HR-007' from 'REQ-DGN-034' to 'HR-007';
         dependency 'REQ-DGN-034:Parent:HR-008' from 'REQ-DGN-034' to 'HR-008';
@@ -3020,8 +3020,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-018";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-035:Parent:HR-008' from 'REQ-DGN-035' to 'HR-008';
         dependency 'REQ-DGN-035:Verified by:TC-CON-018' from 'REQ-DGN-035' to 'TC-CON-018';
@@ -3039,8 +3039,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-019";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-036:Parent:HR-008' from 'REQ-DGN-036' to 'HR-008';
         dependency 'REQ-DGN-036:Verified by:TC-CON-019' from 'REQ-DGN-036' to 'TC-CON-019';
@@ -3058,8 +3058,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-020";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-037:Parent:HR-008' from 'REQ-DGN-037' to 'HR-008';
         dependency 'REQ-DGN-037:Verified by:TC-CON-020' from 'REQ-DGN-037' to 'TC-CON-020';
@@ -3077,8 +3077,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-021";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-038:Parent:HR-008' from 'REQ-DGN-038' to 'HR-008';
         dependency 'REQ-DGN-038:Verified by:TC-CON-021' from 'REQ-DGN-038' to 'TC-CON-021';
@@ -3096,8 +3096,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-022";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-039:Parent:HR-008' from 'REQ-DGN-039' to 'HR-008';
         dependency 'REQ-DGN-039:Verified by:TC-CON-022' from 'REQ-DGN-039' to 'TC-CON-022';
@@ -3115,8 +3115,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-023";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
         }
         dependency 'REQ-DGN-040:Parent:HR-007' from 'REQ-DGN-040' to 'HR-007';
         dependency 'REQ-DGN-040:Parent:HR-008' from 'REQ-DGN-040' to 'HR-008';
@@ -5607,7 +5607,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "An expected value copied from the reader passes whatever the reader does.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-001:Applies to:TC-CON-001' from 'TR-CON-001' to 'TC-CON-001';
         dependency 'TR-CON-001:Applies to:TC-CON-002' from 'TR-CON-001' to 'TC-CON-002';
@@ -5626,7 +5626,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A golden file made by the writer proves only that the writer repeats itself; the order of the members is part of the requirement.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-002:Applies to:TC-CON-005' from 'TR-CON-002' to 'TC-CON-005';
         dependency 'TR-CON-002:Applies to:TC-CON-008' from 'TR-CON-002' to 'TC-CON-008';
@@ -5645,7 +5645,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Only the pilot is an independent judge (HR-002); a run that skips or cannot report a warning would show 0 warnings for anything.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-003:Applies to:TC-CON-011' from 'TR-CON-003' to 'TC-CON-011';
         dependency 'TR-CON-003:Applies to:TC-CON-012' from 'TR-CON-003' to 'TC-CON-012';
@@ -5661,7 +5661,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A suppressed or unchecked file passes by definition; without the values three of the checkers report the names (tried 2026-12-25).";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-004:Applies to:TC-CON-010' from 'TR-CON-004' to 'TC-CON-010';
         dependency 'TR-CON-004:Requirement:REQ-SYN-074' from 'TR-CON-004' to 'REQ-SYN-074';
@@ -5676,7 +5676,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A stand-in function or a placeholder of the test would hide the lookup that the library has to provide.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-005:Applies to:TC-CON-009' from 'TR-CON-005' to 'TC-CON-009';
         dependency 'TR-CON-005:Requirement:REQ-SYN-073' from 'TR-CON-005' to 'REQ-SYN-073';
@@ -5691,7 +5691,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Two empty or two failed results are also equal.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-006:Applies to:TC-CON-006' from 'TR-CON-006' to 'TC-CON-006';
         dependency 'TR-CON-006:Applies to:TC-CON-007' from 'TR-CON-006' to 'TC-CON-007';
@@ -5707,7 +5707,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "With two faults in a model, or a second unexpected message, a wrong rule can still give the expected line; an output written beside an error is the failure NFR-3 forbids.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-007:Applies to:TC-CON-014' from 'TR-CON-007' to 'TC-CON-014';
         dependency 'TR-CON-007:Applies to:TC-CON-015' from 'TR-CON-007' to 'TC-CON-015';
@@ -5731,7 +5731,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The three judge differently on purpose: the pilot accepts a `Real` value in an `Integer` attribute, the translator does not.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-008:Applies to:TC-CON-018' from 'TR-CON-008' to 'TC-CON-018';
         dependency 'TR-CON-008:Applies to:TC-CON-019' from 'TR-CON-008' to 'TC-CON-019';
@@ -5747,7 +5747,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A check that only looks for exit code 0 passes without the warning.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-009:Applies to:TC-CON-024' from 'TR-CON-009' to 'TC-CON-024';
         dependency 'TR-CON-009:Requirement:REQ-SRD-134' from 'TR-CON-009' to 'REQ-SRD-134';
@@ -5762,7 +5762,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A result left by another check could be read in place of a missing one.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-CON-010:Applies to:TC-CON-001' from 'TR-CON-010' to 'TC-CON-001';
         dependency 'TR-CON-010:Applies to:TC-CON-002' from 'TR-CON-010' to 'TC-CON-002';
@@ -5801,7 +5801,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A statement typed into the check could differ from the original, and the example is what HR-012 compares with.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-CON-011:Applies to:TC-CON-025' from 'TR-CON-011' to 'TC-CON-025';
