@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-25, latest): T-64 of G-CONNECT.VALUE is done
 
-Branch `goal/connect.value`, not pushed. **maldun first:** `bash specs/snakeoil/staging/connect-value/install.sh` from the root of the worktree `connect`, then commit `decomposition.yaml` (`node-borders` is red until then). **Next: T-65** (`plan.md`, last section). Open questions for Verify: entry T-64 in `implementation-log.md`.
+Branch `goal/connect.value`, not pushed. The node of `reader/connections.py` is installed (`node-borders` green). **Next: T-65** (`plan.md`, last section). Open questions for Verify: entry T-64 in `implementation-log.md`.
 
 ## Start here (2026-12-25, later): red tests of G-CONNECT.VALUE are committed
 

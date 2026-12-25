@@ -949,7 +949,7 @@ Approved by: maldun, 2026-11-2
 - Date: 2026-12-22
 
 ## T-64 (G-CONNECT.VALUE): the vocabulary and the values on members (2026-12-25)
-- Status: implemented; `node-borders` fails (B4) until maldun runs `staging/connect-value/install.sh`, which adds `reader/connections.py` to node N-2.1.
+- Status: done; maldun ran `staging/connect-value/install.sh` (commit `0673443`), `node-borders` green.
 - Done: `bind` in the library; an instance of a part class gives a placeholder (instance, name) for an annotated member; `motor: Motor = Motor()` and `P()` on a port member are accepted (`reader/connections.py`).
 - Tests reported green: TC-CON-006, 007, 009, 010, 023; unit `test_connect_values.py`. Stages 0 and 1: all pass but `accept` (the red checks of T-65 to T-70) and `node-borders`; `integrate` skipped because it needs `accept`.
 - Changed unit test: `test_lost_port_values.py` expected `a: P = P()` to be an error; REQ-SYN-071 makes it a value, the case is now `a: P = P(1)`.
