@@ -712,5 +712,5 @@ Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waive
 6. The goal's exit criterion still says `VAL-nnn`: a validation criterion is to be written (proposal: maldun states a drive with a reused part in a model of their own and reads the result).
 7. Merge order: G-BEHAVIOR.DEMAND changes the same reader and `model.py`, `plan.md` and `binding-map.md`. Expect conflicts at the merge of the second of the two.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-25

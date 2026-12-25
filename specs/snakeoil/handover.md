@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-25, later): red tests of G-CONNECT.VALUE are committed
 
-Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, committed and not pushed; maldun installed the tests. Binding map (`binding-map.md`) and task plan (T-64 to T-71, end of `plan.md`) are drafted. Binding map, test code, approvals, waivers and VAL-005 are done (2026-12-25). The shared requirements stay unfrozen until G-CONNECT.LINK is planned (`plan.md`, item 5). Next: maldun signs the plan; then T-64 (Sonnet).
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, committed and not pushed; maldun installed the tests. Binding map (`binding-map.md`) and task plan (T-64 to T-71, end of `plan.md`) are drafted. Binding map, test code, approvals, waivers and VAL-005 are done (2026-12-25). The shared requirements stay unfrozen until G-CONNECT.LINK is planned (`plan.md`, item 5). The plan of G-CONNECT.VALUE is signed (2026-12-25). **Next: T-64** (`plan.md`, last section; skill `implement-phase`, Sonnet).
 
 - **Tests** (also in `staging/connect-value/tree`): `tests/helpers/connect_models.py`, six `test_connect_*.py` files for TC-CON-001 to 025. **Stubs** in `src/snakeoil/model.py`: `Binding`, `AttributeDef.bound`; no `bind` in the library.
 - **Red run** (scratch copy): 53 failed, 3 passed (TC-CON-009 `skills`, TC-CON-010 `shown` and `skills`: no `bind` in them), 2 pilot checks (stage 4) fail at the translation; the 1373 other tests of acceptance, integration and unit pass.
