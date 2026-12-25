@@ -33,6 +33,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055, REQ-RQR-063 |
         //| | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
         //| | 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059, REQ-RQR-060, REQ-RQR-061 |
+        //| | 9 | Limits of the translator | The part limit, at the reader. Suggestion: accept – repeats the approved message | REQ-RQR-064 |
         //|
         //| ## Requirements
         //|
@@ -1122,6 +1123,24 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'History' = "2026-12-24 added by amendment A-77 (signed by maldun)";
         }
         dependency 'REQ-RQR-063:Parent:REQ-RDR-009' from 'REQ-RQR-063' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-064'> ReqRqr064 {
+            doc /* If a written-out constraint has more parts than the part limit, then the RequirementReader shall report an error naming the requirement, the limit, how to change it and the line of the constraint. */
+            attribute '@Title' = "Constraint that is too large";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Limits of the translator";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-029. The size is counted without writing the constraint out.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-029";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-064:Parent:REQ-RDR-009' from 'REQ-RQR-064' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-064:Verified by:TC-DGN-029' from 'REQ-RQR-064' to 'TC-DGN-029';
         //| ## Assumptions
         //|
         //| none
@@ -1190,5 +1209,6 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-061 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
         //| | REQ-RQR-062 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
         //| | REQ-RQR-063 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-064 | low | REQ-RDR-009 | RequirementReader | – | – | TC-DGN-029 | Approved |
     }
 }

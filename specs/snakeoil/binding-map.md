@@ -64,6 +64,14 @@ Share fixed: 34 of 71 (48%)
 | REQ-DGN-026 | New value in a version | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-027 | Version with a further base | SnakeOILSystem | fixed | what the author is told |
 | REQ-DGN-028 | Local name that is not used | SnakeOILSystem | fixed | what the author is told |
+| REQ-DGN-029 | Constraint that is too large | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-TRN-009 | Part limit | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-TRN-010 | Recursion limit | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-TRN-011 | Recursion limit reached | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-TRN-012 | Limit of the parser | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-TRN-013 | Bad limit | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-SYN-064 | Limits in the file | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-DGN-030 | Wrong call of limits | SnakeOILSystem | fixed | what the author is told or can set |
 | IF-006 | Requirement model interface | Reader | fixed | interface between reader and writer |
 | REQ-RQR-055 | Form of a requirement function | RequirementReader | fixed | an error the author sees, with no top-level item |
 | REQ-RQR-057 | Float values | RequirementReader | fixed | decides Real or Integer in the output, no top-level item |
@@ -73,6 +81,7 @@ Share fixed: 34 of 71 (48%)
 | REQ-LIB-037 | Unsafe mark in the library | LanguageLib | open | covered by the fixed forms (REQ-SYN) |
 | REQ-LIB-038 | Demand forms pass the checks | LanguageLib | fixed | what the model author notices; witness OC-5 |
 | REQ-LIB-039 | Misspelt name found by the type check | LanguageLib | fixed | what the model author notices; witness OC-5 |
+| REQ-LIB-040 | Limits in the library | LanguageLib | fixed | what the model author writes |
 | REQ-RDR-017 | Demand forms in the model | Reader | open | restates a fixed top-level item |
 | REQ-RDR-018 | Unmarked functions | Reader | open | restates a fixed top-level item |
 | REQ-RQR-036 | Requirement function | RequirementReader | open | internal step; its effect is held by a fixed item |
@@ -101,6 +110,7 @@ Share fixed: 34 of 71 (48%)
 | REQ-RQR-061 | New value in a version | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-062 | Version with a further base | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-RQR-063 | Local name that is not used | RequirementReader | open | internal step; its effect is held by a fixed item |
+| REQ-RQR-064 | Constraint that is too large | RequirementReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-128 | Unsafe function | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-129 | Function without a mark | StructureReader | open | internal step; its effect is held by a fixed item |
 | REQ-SRD-130 | Version class left to the requirement reader | StructureReader | open | internal step; its effect is held by a fixed item |
@@ -116,6 +126,16 @@ Share fixed: 34 of 71 (48%)
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
+| 0 | 2026-12-25 | REQ-DGN-029 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-009 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-010 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-011 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-012 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-TRN-013 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-SYN-064 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-DGN-030 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-LIB-040 | new → fixed | verification V-18 | A-78 | maldun |
+| 0 | 2026-12-25 | REQ-RQR-064 | new → open | verification V-18 | A-78 | maldun |
 | 0 | 2026-12-24 | REQ-DGN-028 | new → fixed | verification V-15 | A-77 | maldun |
 | 0 | 2026-12-24 | REQ-RQR-063 | new → open | verification V-15 | A-77 | maldun |
 | 0 | 2026-12-24 | REQ-DGN-025 to 027 | new → fixed | verification V-7, V-9, V-11 | A-75 | maldun |

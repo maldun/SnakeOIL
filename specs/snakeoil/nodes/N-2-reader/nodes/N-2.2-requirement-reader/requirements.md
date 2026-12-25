@@ -15,6 +15,7 @@
 | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055, REQ-RQR-063 |
 | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
 | 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059, REQ-RQR-060, REQ-RQR-061 |
+| 9 | Limits of the translator | The part limit, at the reader. Suggestion: accept – repeats the approved message | REQ-RQR-064 |
 
 ## Requirements
 
@@ -812,6 +813,19 @@
 - Status: Approved
 - History: 2026-12-24 added by amendment A-77 (signed by maldun)
 
+### REQ-RQR-064 – Constraint that is too large
+- Level: low   Subject: RequirementReader
+- Group: Limits of the translator
+- Text: If a written-out constraint has more parts than the part limit, then the RequirementReader shall report an error naming the requirement, the limit, how to change it and the line of the constraint.
+- Rationale: DGN-029. The size is counted without writing the constraint out.
+- Parent: REQ-RDR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-029
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
 ## Assumptions
 
 none
@@ -880,3 +894,4 @@ none
 | REQ-RQR-061 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
 | REQ-RQR-062 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
 | REQ-RQR-063 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+| REQ-RQR-064 | low | REQ-RDR-009 | RequirementReader | – | – | TC-DGN-029 | Approved |

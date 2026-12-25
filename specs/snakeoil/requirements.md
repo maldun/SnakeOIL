@@ -33,6 +33,7 @@
 | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
 | 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024, REQ-DGN-025, REQ-DGN-026 |
 | 26 | Version mistakes | Errors for versions the core cannot read clearly. Suggestion: discuss – these are messages the author sees | REQ-DGN-027 |
+| 27 | Limits of the translator | What is too large or too deep, the message, and the option and the call that change the limit. Suggestion: discuss – the author sees and writes them | REQ-DGN-029, REQ-TRN-009, REQ-TRN-010, REQ-TRN-011, REQ-TRN-012, REQ-TRN-013, REQ-SYN-064, REQ-DGN-030 |
 
 ## Requirements
 
@@ -1843,6 +1844,126 @@
 - Status: Approved
 - History: 2026-12-24 added by amendment A-77 (signed by maldun)
 
+### REQ-DGN-029 – Constraint that is too large
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a written-out constraint has more parts than the part limit, then the SnakeOILSystem shall report an error naming the requirement, the limit, how to change it and the line of the constraint.
+- Rationale: Every use of a local name is written out again (SYN-049), so a few lines can double the result each time and the translator seems to hang. A part is a value, an attribute path or an operator; a chain of `and` or of `or` is one operator, and the condition of an `if` counts for each assert in it. Example: `a1 = a0 + a0`, `a2 = a1 + a1` and so on, up to `a13`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-029
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-009 – Part limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall take the part limit of a file from the option `--max-parts N` (N at least 1), else from `limits(max_parts=N)` in that file, else 10000.
+- Rationale: What is too large depends on the machine and on the checker that reads the result. Near 10000 parts the pilot takes about half a minute for one requirement (measured 2026-12-25). The option decides only what is refused, never what is written.
+- Parent: FR-2, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-019
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-010 – Recursion limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall translate with the recursion limit of the option `--recursion-limit N` (N at least 1000), else of `limits(recursion=N)` in the named file, else of Python.
+- Rationale: How deeply Python may nest depends on the machine; its default is 1000. The option decides only what is refused, never what is written.
+- Parent: FR-2, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-020
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-011 – Recursion limit reached
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a translation reaches the recursion limit of Python, then the SnakeOILSystem shall name the file, the limit and how to change it, and end with exit code 2.
+- Rationale: The author learns the cause and the way out. Example: 400 local names that each add 1 to the one before.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-020
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-012 – Limit of the parser
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If the parser of Python cannot read a model because it is nested too deeply, then the SnakeOILSystem shall name the file and the parser, and end with exit code 2.
+- Rationale: The parser has a limit of its own that no option raises, so the message must not name one. Example: a sum of 200000 terms.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-021
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-013 – Bad limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If an option for a limit is given twice or without an allowed whole number, then the SnakeOILSystem shall print the usage and end with exit code 2.
+- Rationale: As for every bad call. A recursion limit below the default of Python only breaks models.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-022
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-SYN-064 – Limits in the file
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall accept one call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it.
+- Rationale: A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`.
+- Parent: FR-1, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-SYN-064
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-DGN-030 – Wrong call of limits
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a call of `snakeoil.limits` stands in another place, stands twice or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line.
+- Rationale: A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-030
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
 - Group: Reproducibility and environment
@@ -2461,6 +2582,14 @@
 | REQ-DGN-026 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-027 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
 | REQ-DGN-028 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-029 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-DGN-029 | Approved |
+| REQ-TRN-009 | top | FR-2, NFR-3 | SnakeOILSystem | – | – | TC-TRN-019 | Approved |
+| REQ-TRN-010 | top | FR-2, NFR-3 | SnakeOILSystem | – | – | TC-TRN-020 | Approved |
+| REQ-TRN-011 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-020 | Approved |
+| REQ-TRN-012 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-021 | Approved |
+| REQ-TRN-013 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-022 | Approved |
+| REQ-SYN-064 | top | FR-1, NFR-3 | SnakeOILSystem | – | – | TC-SYN-064 | Approved |
+| REQ-DGN-030 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-DGN-030 | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

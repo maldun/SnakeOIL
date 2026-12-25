@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-25: T-59 is done and committed; the amendment for V-18 is next)
+## Start here (2026-12-25: T-59 is done and committed; A-78 for V-18 is installed, T-60 is next)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
 
@@ -8,13 +8,14 @@ Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`gi
 - **Decided (maldun, 2026-12-25, chat):** the warnings of REQ-RQR-050 and REQ-RQR-061 follow V-20 too: no warning beside an error of the same requirement.
 
 **Next, in this order:**
-1. **V-18:** the amendment (skill `plan-phase`, Sonnet; prompt below). maldun signs and installs it; then a fix task of its own.
-2. All stages in a clean checkout, and a review of the commits since report 4 only, in a fresh session (Opus).
-3. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14), Validate (P-8).
+1. A-78 (V-18) is signed, installed and committed (2026-12-25). The 48 red cases are those of A-78; all other fast acceptance tests pass.
+2. **T-60**, the fix task for A-78: drafted in `plan.md`, waits for maldun's approval. Then skill `implement-phase`, Sonnet.
+3. All stages in a clean checkout, and a review of the commits since report 4 only, in a fresh session (Opus).
+4. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14), Validate (P-8).
 
 **Signed (maldun, 2026-12-25):** the verdicts of reports 2 and 4. Report 4 stands for Not verified, because V-18 to V-20 were sent back and its table "Accepted deviations" is empty.
 
-**Waits for maldun:** the two cells "Accepted by" in the table of report 2 (scans deferred to G-CONCEPT.DIST), still empty; the limit of V-18, in the amendment.
+**Waits for maldun:** the two cells "Accepted by" in the table of report 2 (scans deferred to G-CONCEPT.DIST), still empty; the approval of T-60.
 
 For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. One after another they take about 12 minutes; the 4 pilot steps side by side about 6.
 

@@ -616,6 +616,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-57 | finding V-17 of the review of T-56 | the new unit tests, all stages | T-56 |
 | T-58 | amendment A-77 (V-15, V-16) | the 5 red cases, the new unit tests, all stages | T-57 |
 | T-59 | findings V-19 and V-20 of the review of T-58 | the new unit tests, all stages | T-58 |
+| T-60 | amendment A-78 (V-18) | the 48 red cases, the new unit tests, all stages | T-59 |
 
 ## Tasks
 
@@ -781,6 +782,31 @@ Approved by maldun in the chat (2026-12-25).
 - Must not touch: protected material, `model.py`, `writer/`
 - Depends on: T-58
 - Demonstrator after this task: `bool = c.limit > 9.0` gives the warning; a requirement with `@final` and an unused name gives the error alone.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-60: Limits of the translator (A-78)
+- Implements: REQ-DGN-029, REQ-DGN-030, REQ-SYN-064, REQ-TRN-009 to 013, REQ-RQR-064, REQ-LIB-040
+- Red on the branch before any change (2026-12-25): 48 of the 50 cases of A-78; the other 870 fast acceptance tests pass.
+- Work, in this order: the failing unit tests first, then the code.
+
+| # | Item | Work | Turns green |
+|---|---|---|---|
+| 1 | Library | `limits(*, max_parts=None, recursion=None)` in `vocabulary.py` and `__init__.py`; does nothing when run | TC-LIB-040 |
+| 2 | Size of a constraint | `reader/demand.py` counts the parts, each shared expression once, so counting stays fast; error above the limit. It has to run before `is_false`, which walks the written-out expression too. The lambda form gets the same check | TC-DGN-029 |
+| 3 | The call in the file | a new module (not `limits.py`: it would hide the function `snakeoil.limits`) reads the call right after the file is parsed, before its imports; `model_set.py` keeps the part limit per file and takes `recursion` only from the named file | TC-SYN-064, TC-DGN-030, part of TC-TRN-019 and 020 |
+| 4 | Options | `translate.py`: `--max-parts`, `--recursion-limit`, usage text; the option goes before the file; the old recursion limit is put back in every case | TC-TRN-019, 020, 022 |
+| 5 | Messages | recursion limit and parser told apart: the error of the parser is caught where the file is parsed | TC-TRN-020, 021 |
+| 6 | Overlay | the plain model keeps the line: `limits` in `LANGUAGE_CALLS` and `UNSEEN_CALLS` (`overlay/constants.py`) | new unit test |
+
+- New unit tests: the overlay keeps the line; `recursion` in an imported file has no effect (the gap named in A-78); a program that calls the translator with a deep model has its recursion limit back also after an error.
+- Tried on a throwaway copy (2026-12-25): with items 1 to 6 all 1634 fast tests passed and `examples/` gave the same output; `constraint` in `reader/requirements.py` came to complexity 9, so it has to be cut. The code is not kept.
+- Touches: `vocabulary.py`, `__init__.py`, `constants.py`, `translate.py`, `model_set.py`, the new module, `reader/demand.py`, `reader/requirements.py`, `overlay/constants.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-59, A-78 installed
+- Demonstrator after this task: 23 doubling names end with a clear error instead of hanging; `so.limits(max_parts=20000)` or `--max-parts 20000` changes the limit.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:

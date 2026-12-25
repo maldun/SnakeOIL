@@ -15,7 +15,7 @@
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 | 8 | Interface contracts | What the node hands to others | IF-001 |
-| 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039 |
+| 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
 
 ## Requirements
 
@@ -528,6 +528,20 @@
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
 
+### REQ-LIB-040 – Limits in the library
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide a function `limits` with the optional keyword arguments `max_parts` and `recursion`, both whole numbers.
+- Rationale: Editors and mypy find a misspelt setting without the translator (FR-1).
+- Parent: REQ-SYN-064
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-040
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
 ## Assumptions
 
 none
@@ -574,6 +588,7 @@ none
 | REQ-LIB-037 | high | REQ-SYN-062 | LanguageLib | – | – | – | Approved |
 | REQ-LIB-038 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
 | REQ-LIB-039 | high | REQ-SYN-044 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-040 | high | REQ-SYN-064 | LanguageLib | – | – | TC-LIB-040 | Approved |
 
 ### IF-001 – Model vocabulary interface
 - Level: high   Subject: LanguageLib

@@ -33,7 +33,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
         //| | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
         //| | 8 | Interface contracts | What the node hands to others | IF-001 |
-        //| | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039 |
+        //| | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
         //|
         //| ## Requirements
         //|
@@ -750,6 +750,25 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
         }
         dependency 'REQ-LIB-039:Parent:REQ-SYN-044' from 'REQ-LIB-039' to 'REQ-SYN-044';
+        requirement def <'REQ-LIB-040'> ReqLib040 {
+            doc /* The LanguageLib shall provide a function `limits` with the optional keyword arguments `max_parts` and `recursion`, both whole numbers. */
+            attribute '@Title' = "Limits in the library";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Editors and mypy find a misspelt setting without the translator (FR-1).";
+            attribute 'Parent' = "REQ-SYN-064";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-040";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+        }
+        dependency 'REQ-LIB-040:Parent:REQ-SYN-064' from 'REQ-LIB-040' to 'REQ-SYN-064';
+        dependency 'REQ-LIB-040:Verified by:TC-LIB-040' from 'REQ-LIB-040' to 'TC-LIB-040';
         //| ## Assumptions
         //|
         //| none
@@ -796,6 +815,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-037 | high | REQ-SYN-062 | LanguageLib | – | – | – | Approved |
         //| | REQ-LIB-038 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
         //| | REQ-LIB-039 | high | REQ-SYN-044 | LanguageLib | – | – | – | Approved |
+        //| | REQ-LIB-040 | high | REQ-SYN-064 | LanguageLib | – | – | TC-LIB-040 | Approved |
         //|
         requirement def <'IF-001'> If001 {
             doc /* The LanguageLib shall provide the names Part, Port, Requirement, StateMachine, implies and always for import from the package snakeoil. */

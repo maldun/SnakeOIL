@@ -1123,3 +1123,8 @@ Approved by: maldun, 2026-11-2
   - The warning stays beside a name clash of two definitions: the writer finds the clash after the reader.
   - "has no constraint" and "this string is ignored" still appear beside an error; they were not part of the question.
   - Whether the exception for REQ-RQR-050 should also go into the requirement text, for example with the amendment for V-18.
+
+## Amendment A-78 (drafted 2026-12-25): limits of the translator
+- Source: V-18 of `verification-report-g-behavior-demand-4.md`, and maldun's wishes: a clear message at the recursion limit, options for both limits, and `limits` in the file. Text: `amendment-a78-limits-of-the-translator.md`; installed with `staging/a78/install.sh`.
+- Change: new REQ-DGN-029 and 030, REQ-TRN-009 to 013, REQ-SYN-064, REQ-RQR-064 and REQ-LIB-040; new TC-DGN-029 and 030, TC-SYN-064, TC-LIB-040 and TC-TRN-019 to 022 in two new protected test files. The new checks are red until the fix task.
+- Decided by: maldun (signature in the amendment)

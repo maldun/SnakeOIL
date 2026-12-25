@@ -537,6 +537,14 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0` | one warning naming `longets` and its line, none for `longest` | exact (stage 1) |
 | TC-DGN-027 | REQ-DGN-027 | component | `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)` | one error each, naming `Short` and the further base | exact (stage 1) |
 | TC-DGN-028 | REQ-DGN-028 | component | a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)` | one warning naming `late` and its line; no message for the counter cases | exact (stage 1) |
+| TC-DGN-029 | REQ-DGN-029 | component | local names that each use the one before twice, 14 of them, in a constraint method and in a requirement function; 60 of them; asserts with 10001 parts; a lambda with 12 nested chained comparisons; counter cases: 13 such names (8193 parts) and asserts with exactly 10000 parts | one error at the constraint naming the requirement, the limit 10000, `--max-parts` and `limits`, and nothing is written; no message for the counter cases | exact (stage 1) |
+| TC-TRN-019 | REQ-TRN-009 | component | a constraint of 16385 parts; the limits 16385 and 16384 as option, in the file, and both together; the same constraint in an imported file, with the limit raised in one of the two files | written with 16385, with 16384 an error naming it; the option goes before the file; only the limit of the file with the constraint counts | exact (stage 1) |
+| TC-TRN-020 | REQ-TRN-010, REQ-TRN-011 | component | 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other | without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file | exact (stage 1) |
+| TC-TRN-021 | REQ-TRN-012 | component | a sum of 200000 terms, and a number with 200000 signs | exit code 2 and a message that names the file and the parser of Python, but no option | exact (stage 1) |
+| TC-TRN-022 | REQ-TRN-013 | component | each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts | exit code 2 and the usage with both options; the counter case is written | exact (stage 1) |
+| TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
+| TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written | exact (stage 1) |
+| TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
 | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
 | TC-RQR-057 | REQ-RQR-057 | unit | `longest: float = 60`, and `longest = 5` in a version of it | both values are the float 60.0 and 5.0 | exact (stage 1) |
@@ -3974,6 +3982,57 @@ package Snake {
 - When: it is translated
 - Then: one warning naming `late` and its line; no message for the counter cases
 - And: the exit code is 0 and the result is written
+
+### TC-DGN-029 – Constraint that is too large
+- Verifies: REQ-DGN-029
+- Given: local names that each use the one before twice, 14 of them, in a constraint method and in a requirement function; 60 of them; asserts with 10001 parts; a lambda with 12 nested chained comparisons; counter cases: 13 such names (8193 parts) and asserts with exactly 10000 parts
+- When: it is translated
+- Then: one error at the constraint naming the requirement, the limit 10000, `--max-parts` and `limits`, and nothing is written; no message for the counter cases
+- And: the case with 60 names ends within 20 s
+
+### TC-TRN-019 – Part limit as an option
+- Verifies: REQ-TRN-009
+- Given: a constraint of 16385 parts; the limits 16385 and 16384 as option, in the file, and both together; the same constraint in an imported file, with the limit raised in one of the two files
+- When: it is translated
+- Then: written with 16385, with 16384 an error naming it; the option goes before the file; only the limit of the file with the constraint counts
+
+### TC-TRN-020 – Recursion limit
+- Verifies: REQ-TRN-010, REQ-TRN-011
+- Given: 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other
+- When: it is translated
+- Then: without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file
+- And: after the call Python has its old recursion limit
+
+### TC-TRN-021 – Limit of the parser
+- Verifies: REQ-TRN-012
+- Given: a sum of 200000 terms, and a number with 200000 signs
+- When: each is translated with `--recursion-limit 20000`
+- Then: exit code 2 and a message that names the file and the parser of Python, but no option
+
+### TC-TRN-022 – Bad limit
+- Verifies: REQ-TRN-013
+- Given: each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts
+- When: a valid model is translated
+- Then: exit code 2 and the usage with both options; the counter case is written
+
+### TC-SYN-064 – Limits in the file
+- Verifies: REQ-SYN-064
+- Given: a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits`
+- When: it is translated
+- Then: no message, and the same result as without the call
+
+### TC-DGN-030 – Wrong call of limits
+- Verifies: REQ-DGN-030
+- Given: a call of `limits` a second time, below a definition, inside an `if` and inside a class; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression
+- When: each is translated
+- Then: one error at the line of the call that names `limits` and what is wrong with it, and nothing is written
+
+### TC-LIB-040 – Limits in the library
+- Verifies: REQ-LIB-040
+- Given: calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword
+- When: strict mypy checks them
+- Then: no complaint about the first three; an error at the line of each of the others
+- And: Python runs the call without an error
 
 ### TC-IFC-009 – Requirement model interface
 - Verifies: IF-006
