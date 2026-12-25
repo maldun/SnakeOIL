@@ -103,6 +103,12 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-13 | G-CONNECT.VALUE, G-CONNECT.LINK | Same form of message |
 | FR-24 | G-CONNECT.VALUE, G-CONNECT.LINK | Same rule for every new form |
 | NFR-3 | G-CONNECT.VALUE, G-CONNECT.LINK | Same failure rule |
+| REQ-SYN-067 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
+| REQ-SYN-068 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
+| REQ-SYN-070 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
+| REQ-DGN-031 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
+| REQ-DGN-032 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
+| REQ-DGN-033 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
 
 ## Agreement
 | Subgoal | Agreed by | Date |
@@ -137,4 +143,4 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | 7 | A directed attribute is no plain number for the type checker, so `motor.torque + 1.0` fails in mypy | LINK | Settle in Plan whether a formula may use it and how | 2026-12-25: as proposed, settled in Plan |
 | 8 | Is `bind` between ports taken in, so that a part can hand its own port on to a part inside (closed subsystem)? Findings: `goals/G-CONNECT.VALUE/goal.md`, `ideas/subsystem-boundary-notes.md` | VALUE | Yes, in VALUE: same word, same SysML `bind`. The statement of this goal ("without defining a port"), the split check and FR-3 then have to name it | 2026-12-25: yes, in VALUE |
 | 9 | Is `connect` to a port of a reused part taken in (`verifier_skill: VerificationSkill`, then `verifier_skill.reader`)? Refused today; the pilot accepts the SysML | VALUE or LINK | Yes, together with question 1, which settles the name; the model of maldun uses the member | 2026-12-25: yes, in VALUE |
-| 10 | OC-5 ("none of them reports an error") does not hold for the member form (question 1) or for an own port in `bind` (question 8): ruff reports F821, pyright "is unbound". Is there an exception, or another way? | both | Look for a way in Plan; if there is none, OC-5 names `# noqa: F821` and the message of pyright as an exception | 2026-12-25: as proposed |
+| 10 | OC-5 ("none of them reports an error") does not hold for the member form (question 1) or for an own port in `bind` (question 8): ruff reports F821, pyright "is unbound". Is there an exception, or another way? | both | Look for a way in Plan; if there is none, OC-5 names `# noqa: F821` and the message of pyright as an exception | 2026-12-25: as proposed. In Plan of VALUE, same day: a way was found, no exception: the member has a value (`motor: Motor = Motor()`), demanded by the core, added by the overlay |

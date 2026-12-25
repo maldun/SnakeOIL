@@ -1,0 +1,135 @@
+--- a/specs/snakeoil/test-requirements.md	2026-12-25 18:11:52.639248401 +0100
++++ b/specs/snakeoil/test-requirements.md	2026-12-25 18:13:13.236296655 +0100
+@@ -15,6 +15,7 @@
+ | 10 | Smoke | – | TR-SL2-007 |
+ | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
+ | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
++| 13 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
+ 
+ 
+ ### TR-ENV-001 – Fake tools credibility
+@@ -1025,3 +1026,124 @@
+ - Credibility aspect: reference accuracy
+ - Verified by: known answer
+ - Status: Approved
++
++### TR-CON-001 – Expected results of the forms come from outside the code
++- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005
++- Requirement: REQ-SYN-065
++- Group: Connecting checks
++- Kind: unit
++- Text: The expected bindings, member names, names in messages and lines shall be taken from the scenario and counted in the source text of the check, not from a run of the reader; each check shall be shown to fail on the code before the change.
++- Rationale: An expected value copied from the reader passes whatever the reader does.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-002 – Expected SysML text is written from the language, not from the writer
++- Applies to: TC-CON-005, TC-CON-008, TC-CON-011, TC-CON-012, TC-CON-013
++- Requirement: REQ-STR-044
++- Group: Connecting checks
++- Kind: unit
++- Text: The expected `bind`, `attribute` and `interface` lines shall be written from the SysML v2 forms (the `#|` comments of the sketch and the pilot probes), not copied from a run of the writer, and compared as whole lines in their order.
++- Rationale: A golden file made by the writer proves only that the writer repeats itself; the order of the members is part of the requirement.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-003 – The real pilot judges the results
++- Applies to: TC-CON-011, TC-CON-012
++- Requirement: REQ-STR-044
++- Group: Connecting checks
++- Kind: setup
++- Text: The acceptance shall come from the pinned pilot release on the freshly translated text; an unavailable pilot shall fail the check and not skip it; the same check shall be shown to report the warning of a planted bind between a text and a number.
++- Rationale: Only the pilot is an independent judge (HR-002); a run that skips or cannot report a warning would show 0 warnings for anything.
++- Credibility aspect: stand-in fidelity
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-004 – The real checkers, with the project's settings
++- Applies to: TC-CON-010
++- Requirement: REQ-SYN-074
++- Group: Connecting checks
++- Kind: setup
++- Text: ruff, mypy `--strict`, pyright and ty shall run at the versions of `requirements-dev.lock` with the project's configuration on the model files, which shall hold no `noqa` or `type: ignore`; the check shall be shown to fail on the same model without the values.
++- Rationale: A suppressed or unchecked file passes by definition; without the values three of the checkers report the names (tried 2026-12-25).
++- Credibility aspect: measurement conditions
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-005 – The models are run by a real interpreter
++- Applies to: TC-CON-009
++- Requirement: REQ-SYN-073
++- Group: Connecting checks
++- Kind: setup
++- Text: Each model shall be run as a file by Python 3.12 in a process of its own with the library of the tree under test, and no stand-in for `bind` or for the part classes; a model that raises shall fail the check.
++- Rationale: A stand-in function or a placeholder of the test would hide the lookup that the library has to provide.
++- Credibility aspect: stand-in fidelity
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-006 – A value changes nothing in the result
++- Applies to: TC-CON-006, TC-CON-007
++- Requirement: REQ-SYN-070
++- Group: Connecting checks
++- Kind: unit
++- Text: The two results shall be compared byte for byte after both runs ended with exit code 0, and the compared text shall be shown to hold the member.
++- Rationale: Two empty or two failed results are also equal.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-007 – Each fault is the only fault
++- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023
++- Requirement: REQ-DGN-031
++- Group: Connecting checks
++- Kind: unit
++- Text: Each fault shall have a model of its own, whose corrected form translates without a message; the check shall require exactly the listed errors at the counted lines, exit code 1, and no output file.
++- Rationale: With two faults in a model, or a second unexpected message, a wrong rule can still give the expected line; an output written beside an error is the failure NFR-3 forbids.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-008 – The type verdicts come from the requirement
++- Applies to: TC-CON-018, TC-CON-019
++- Requirement: REQ-DGN-035
++- Group: Connecting checks
++- Kind: unit
++- Text: Each pair of types shall be checked in a model of its own, with the verdict taken from REQ-DGN-035 or REQ-DGN-036 and not from a run of mypy, of the pilot or of the reader.
++- Rationale: The three judge differently on purpose: the pilot accepts a `Real` value in an `Integer` attribute, the translator does not.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-009 – A warning is counted
++- Applies to: TC-CON-024
++- Requirement: REQ-SRD-134
++- Group: Connecting checks
++- Kind: unit
++- Text: The check shall require exactly one warning, exit code 0 and the written `bind` line.
++- Rationale: A check that only looks for exit code 0 passes without the warning.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft
++
++### TR-CON-010 – Isolation of the connecting checks
++- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025
++- Requirement: REQ-SYN-065
++- Group: Connecting checks
++- Kind: setup
++- Text: Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone.
++- Rationale: A result left by another check could be read in place of a missing one.
++- Credibility aspect: measurement conditions
++- Verified by: inspection
++- Status: Draft
++
++### TR-CON-011 – The OMG statements come from the fetched original
++- Applies to: TC-CON-025
++- Requirement: REQ-STR-044
++- Group: Connecting checks
++- Kind: unit
++- Text: Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it.
++- Rationale: A statement typed into the check could differ from the original, and the example is what HR-012 compares with.
++- Credibility aspect: reference accuracy
++- Verified by: known answer
++- Status: Draft

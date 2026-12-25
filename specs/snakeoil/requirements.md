@@ -26,6 +26,9 @@
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
 | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+| 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
+| 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
+| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040 |
 
 ## Requirements
 
@@ -1851,6 +1854,334 @@
 - Whole-node: needs the model of a translation and the graph comparison together; decided on the whole translator at integration step 6 of N-0
 - Status: Approved
 - History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
+
+### REQ-SYN-065 – Bind statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the statement bind(first, second) in a part class as a binding of two values or of two ports.
+- Rationale: Variant 1 and the handing on of a port. Example: `bind(motor.speed, gearbox.input_speed)`, `bind(reader, analyse.pipeline)`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-001
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-066 – Value declared from a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept an attribute member whose value names a value of a part member as an attribute that equals that value.
+- Rationale: Variant 2. Example: `shown_speed: attribute[float] = motor.speed`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-002
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-067 – End named by the member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the form member.name as an end, where member is a single part member declared earlier in the same part class.
+- Rationale: Example: `motor.speed`. A `Ref` or `Many` member is not an end.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-003
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-068 – End named by the class
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the form Class.name as an end if exactly one part member of the part class has the type Class.
+- Rationale: Question 1. Example: `Motor.speed` with one `motor: Motor`.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-004
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-069 – Own port as an end
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the name of a port member of the same part class as an end of bind.
+- Rationale: A closed part hands its port on. `connect` ends stay `part.port`. An own attribute is not an end: variant 2 covers it.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-005
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-070 – Value of a part member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept a part member whose value is a call of its own class without arguments, with the same result as without a value.
+- Rationale: Makes the member name exist for editors and for Python. Example: `motor: Motor = Motor()`.
+- Parent: HR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-006
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-071 – Value of an own port
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept a port member typed by a port definition whose value is a call of that definition without arguments, with the same result.
+- Rationale: Example: `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`.
+- Parent: HR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-007
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-072 – Connect through a part member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept in connect an end member.port where member is a part member typed by a part class of the model.
+- Rationale: A reused part defined on its own, used twice. Example: `connect(ExploreSkill.out_code, verifier.reader)`. Changes REQ-SRD-020 (A-79).
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-008
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-073 – Runs as Python
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall let a model that uses the connecting forms run as an ordinary Python program without an exception.
+- Rationale: Today `motor.speed` on a `Motor()` value raises AttributeError (tried 2026-12-25).
+- Parent: HR-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-009
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SYN-074 – Passes the ordinary checkers
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall let a model that uses the connecting forms pass ruff, mypy --strict, pyright and ty without findings.
+- Rationale: Example: the forms of HR-005 with the values of HR-007 (tried 2026-12-25).
+- Parent: HR-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-010
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-STR-044 – Binding in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write each bind statement as a SysML bind of its two ends in the part definition, in source order.
+- Rationale: Example: `bind motor.speed = gearbox.input_speed;` with the names as written in the model.
+- Parent: HR-005, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-011
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-STR-045 – Bound attribute in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write an attribute that takes a value from a part member as an attribute usage with that value.
+- Rationale: Example: `attribute shown_speed : Real = motor.speed;`.
+- Parent: HR-005, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-012
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-STR-046 – Ends written by the member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write an end that is named by its class with the name of the part member.
+- Rationale: SysML names the usage, not the definition: `motor.speed` for `Motor.speed`.
+- Parent: HR-006, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-013
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-031 – Unknown end
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names a member, value or port that does not exist, then the SnakeOILSystem shall report an error naming the end and its line.
+- Rationale: OC-4. Example: `bind(motor.sped, gearbox.input_speed)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-014
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-032 – Ambiguous class
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names a class that two or more part members have, then the SnakeOILSystem shall report an error that names the members.
+- Rationale: Question 1. Example: `Motor.speed` with `left` and `right`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-015
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-033 – Part member without a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end or a value names a part member by its name and the member has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+- Rationale: HR-007. The message shows `motor: Motor = Motor()`.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-016
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-034 – Own port without a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names a port member of the same part class that has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+- Rationale: HR-007, for `reader`.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-017
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-035 – Value types do not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the types of two bound values are unrelated, or the type of a declared value does not fit its attribute, then the SnakeOILSystem shall report an error naming both types.
+- Rationale: A type fits itself and the types it specializes: `int` fits `float`, a unit type fits its base. Unrelated means neither fits the other. A declared value has a direction: `int` into `float` is fine, `float` into `int` is not (as mypy says; the pilot is silent). Pilot tried 2026-12-25: it warns only for unrelated types.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-018
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)
+
+### REQ-DGN-036 – Port definitions are unrelated
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the port definitions of the two ends of a bind are unrelated, then the SnakeOILSystem shall report an error naming both definitions.
+- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-019
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)
+
+### REQ-DGN-037 – Opposite directions
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If only one of the two ports of a bind is conjugated, then the SnakeOILSystem shall report an error naming both ports.
+- Rationale: Handing on keeps the direction; the pilot accepts the opposite without a warning.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-020
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-038 – Value bound to a port
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If one end of a bind is a value and the other is a port, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: Ends that do not fit.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-021
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-039 – Malformed bind
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If bind is not a statement in a part class with exactly two ends, then the SnakeOILSystem shall report an error naming the statement and its line.
+- Rationale: Covers an assigned result and a bind at the top level of a file.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-022
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-DGN-040 – Wrong value of a member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the value of a part or port member is a call of another class, or has arguments, then the SnakeOILSystem shall report an error naming the member.
+- Rationale: Example: `motor: Motor = Gearbox()`. The marks subsets and redefines stay valid.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-023
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 
 ## Assumptions
 

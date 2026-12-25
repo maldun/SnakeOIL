@@ -15,6 +15,10 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
 - Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below. maldun took it into this subgoal on the same day, together with `connect` to a port of a reused part (questions 8 and 9 of `goals/G-CONNECT/goal.md`); the wording of statement, OC-4 and OC-6 to OC-8 is the agent's draft.
 - Names (maldun, 2026-12-25): the end of a connection is named by the member (`motor.speed`) or by the class (`Motor.speed`), the class only if one member has that type; the relation is written `assert_constraint(...)`.
+- Decided (maldun, 2026-12-25, chat, start of Plan): a member or own port that a connection names has a value of its own class (`motor: Motor = Motor()`); the core demands it, and the overlay is to add a missing one (G-OVERLAY, not part of this goal). OC-5 then holds without an exception. An excerpt of the OMG examples is enough for FR-10. G-BEHAVIOR.DEMAND is merged before variant 3 is planned; variants 1, 2 and the ports are planned now. An own port that is handed on to nothing is not reported. The added fault in OC-4 is the agent's draft.
+- Architecture (maldun, 2026-12-25, chat): variant B (`architecture-b.pyoil`): the structure reader takes the connecting forms, in a module of its own (`reader/connections.py`); variant A, a node of its own, is not taken.
+- Decided (maldun, 2026-12-25, chat): a declared value may also be a formula (`total: attribute[float] = a + b.mass`, as in `vehicle2` of `Derivation Constraints`). It is planned with `assert_constraint` (variant 3) after G-BEHAVIOR.DEMAND is merged; until then REQ-SYN-066 takes a single value. The scope then has: an amendment of statement and OC-2, requirements, scenarios, and the two `Derivation Constraints` statements of HR-012.
+- Prototype: none was built in Explore and none is planned: the goal is small (agent's proposal).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -22,7 +26,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-1 | Given a motor and a gearbox in one drive, when a person states that the two speeds are equal, then the result says that both have the same value at all times | FR-2, FR-3 |
 | OC-2 | Given a drive that shows the speed of its motor, when the shown value is declared as the speed of the motor, then the result has the new value and says that it equals the speed | FR-2, FR-3 |
 | OC-3 | Given a drive with a ratio, when a person states the speed of the gearbox as ratio times the speed of the motor, then the result asserts this relation for every such drive, not as a requirement that may be missed | FR-2, FR-3 |
-| OC-4 | Given each of these faults in turn (a value or port that does not exist, a text set equal to a number, a part named by its class although two members have that class, an own port handed on to a port of another type or of the opposite direction), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
+| OC-4 | Given each of these faults in turn (a value or port that does not exist, a text set equal to a number, a part named by its class although two members have that class, a member named in a connection without a value of its own, an own port handed on to a port of another type or of the opposite direction), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
 | OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |
 | OC-6 | Given a part with a port of its own and a part inside with a matching port, when a person hands the port on, then the result says that both are the same port, and the reference tooling accepts it without an error or a warning | FR-2, FR-3 |
 | OC-7 | Given a part that is defined on its own and used twice in one architecture, when a person connects to a port of one of the two, then the result has the connection to exactly that one | FR-2, FR-3 |
@@ -32,7 +36,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
 |---|---|---|
 | Reference check of G-MVP | real |  |
-| G-BEHAVIOR.DEMAND | in Verify, not merged | Form of the relation in OC-3 |
+| G-BEHAVIOR.DEMAND | in Verify, not merged | Form of the relation in OC-3; merged before variant 3 is planned |
+| HR-005 to HR-012 | Draft | `high-level-spec.md`, for maldun's approval |
 
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
@@ -132,7 +137,7 @@ What is new compared with variant 1: the ends are ports, and one end is a member
 
 What follows (ports are taken in, maldun, 2026-12-25):
 - The translator has to check the direction itself: both ends have the same one (in and in, out and out). This is the opposite of `connect`, where they differ.
-- OC-5 ("none of them reports an error") needs the same answer as for `motor.speed`: `# noqa: F821` or another way to name the own port (question 10 of `goals/G-CONNECT/goal.md`, open).
+- OC-5 ("none of them reports an error") needs the same answer as for `motor.speed`: `# noqa: F821` or another way to name the own port (question 10 of `goals/G-CONNECT/goal.md`; decided 2026-12-25: a value at the declaration).
 
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |

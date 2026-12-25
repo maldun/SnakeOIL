@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Architecture of G-CONNECT.VALUE, written in SnakeOIL. Variant B: the structure reader takes the connecting forms itself.
+
+Proposal for maldun, not approved. Only today's forms are used: `bind` does not translate yet,
+so a port handed on inwards is not stated here; the pictures show each part's ports.
+"""
+
+from snakeoil import Attribute, Conjugate, Out, Part, Port, PortDef, connect
+
+
+class Words(Attribute):
+    """The names a model is written with. NEW: `bind`; a part value answers `motor.speed`."""
+
+
+class Structure(Attribute):
+    """The structure model (IF-002). CHANGED: bindings and bound attributes."""
+
+
+class Problem(Attribute):
+    """The place in the model and what is wrong (IF-004)."""
+
+
+class Text(Attribute):
+    """SysML v2 text (IF-003)."""
+
+
+class WordsPort(PortDef):
+    words: Port[Out, Words]
+
+
+class StructurePort(PortDef):
+    structure: Port[Out, Structure]
+
+
+class ProblemPort(PortDef):
+    problem: Port[Out, Problem]
+
+
+class TextPort(PortDef):
+    text: Port[Out, Text]
+
+
+class SnakeOil(Part):
+    """The parts that the connecting forms pass through (N-2.x: the reader; N-3.x: the writer)."""
+
+    class LanguageLib(Part):
+        """N-1. CHANGED: `bind`; a part value gives its annotated names."""
+
+        words: WordsPort
+
+    class StructureReader(Part):
+        """N-2.1. CHANGED: values of members and ports; NEW: reads bind, resolves ends, checks types and directions."""
+
+        words: Conjugate[WordsPort]
+        structure: StructurePort
+        problems: ProblemPort
+
+    class RequirementReader(Part):
+        """N-2.2. Unchanged."""
+
+        words: Conjugate[WordsPort]
+        problems: ProblemPort
+
+    class BehaviorReader(Part):
+        """N-2.3. Unchanged."""
+
+        words: Conjugate[WordsPort]
+        problems: ProblemPort
+
+    class StructureWriter(Part):
+        """N-3.1. CHANGED: writes bind and bound attributes."""
+
+        structure: Conjugate[StructurePort]
+        text: TextPort
+        problems: ProblemPort
+
+    class Diagnostics(Part):
+        """N-4. Unchanged; the new messages come from the reader."""
+
+        problems: Conjugate[ProblemPort]
+
+    class ReferenceCheck(Part):
+        """N-5. To check: the model comparison must see bind ends and values."""
+
+        text: Conjugate[TextPort]
+
+    words_to_structure = connect(LanguageLib.words, StructureReader.words)
+    words_to_requirement = connect(LanguageLib.words, RequirementReader.words)
+    words_to_behavior = connect(LanguageLib.words, BehaviorReader.words)
+    structure_problems = connect(StructureReader.problems, Diagnostics.problems)
+    requirement_problems = connect(RequirementReader.problems, Diagnostics.problems)
+    behavior_problems = connect(BehaviorReader.problems, Diagnostics.problems)
+    writer_problems = connect(StructureWriter.problems, Diagnostics.problems)
+    structure_to_writer = connect(StructureReader.structure, StructureWriter.structure)
+    text_to_check = connect(StructureWriter.text, ReferenceCheck.text)

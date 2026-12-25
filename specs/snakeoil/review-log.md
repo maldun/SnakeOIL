@@ -593,3 +593,29 @@
 | TR-A23-003 | test requirement | 09098be5ccff | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
 | TR-A23-004 | test requirement | ec8983780a62 | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
 | TR-A23-005 | test requirement | f9cc2c69c42c | maldun | 2026-12-05 | approved | A-23 review in chat 2026-12-05 |
+| group:Connecting forms | group | 0e97a1e4b25a | maldun | 2026-12-25 | approved | approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-065 | requirement | 9bea29fbc74a | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-066 | requirement | f51b19f0467a | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-067 | requirement | 4a52fbcc9c3f | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-068 | requirement | f088ca9a16e6 | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-069 | requirement | a0dc5fcfe383 | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-070 | requirement | c4e1c97fc7bf | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-071 | requirement | 5a713e08f562 | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-072 | requirement | 3782b010bf59 | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-073 | requirement | 03eaa9ae7cec | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-SYN-074 | requirement | 72fb773b2c30 | maldun | 2026-12-25 | approved | group verdict group:Connecting forms: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| group:Connecting translation | group | acb2b0909e7b | maldun | 2026-12-25 | approved | approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-STR-044 | requirement | 8a93996b6885 | maldun | 2026-12-25 | approved | group verdict group:Connecting translation: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-STR-045 | requirement | 2f73511a3a96 | maldun | 2026-12-25 | approved | group verdict group:Connecting translation: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-STR-046 | requirement | 7720f90fa973 | maldun | 2026-12-25 | approved | group verdict group:Connecting translation: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| group:Connection problems | group | 96d6d51120ae | maldun | 2026-12-25 | approved | approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-031 | requirement | 28bd81dd1a6e | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-032 | requirement | 9f25ca824137 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-033 | requirement | 5b87f627f750 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-034 | requirement | d169e607a30e | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-035 | requirement | b0bf744270ac | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-036 | requirement | 297b69664d2b | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-037 | requirement | 22018369cce1 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-038 | requirement | 98439aef2729 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-039 | requirement | f24aa2361fb2 | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |
+| REQ-DGN-040 | requirement | 247560efec5e | maldun | 2026-12-25 | approved | group verdict group:Connection problems: approved by maldun in chat 2026-12-25, recorded by agent at their request |

@@ -18,6 +18,7 @@
 | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
 | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
 | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
+| 12 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
 
 ## Requirements
 
@@ -271,7 +272,7 @@
 ### REQ-SRD-020 – Unknown interface end
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line.
+- Text: If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line.
 - Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -279,7 +280,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-020, TC-SRD-023
 - Status: Approved
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end
 
 ### REQ-SRD-021 – Conjugate of a non-port
 - Level: low   Subject: StructureReader
@@ -1345,6 +1346,58 @@
 - Verified by: TC-SRD-134
 - Status: Approved
 - History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22
+
+### REQ-SRD-131 – Read bind
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall read a bind statement as a binding with its two resolved ends and its line.
+- Rationale: An end is a member name with a feature name, or an own port.
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-011
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SRD-132 – Read a bound value
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall read an attribute value that names a value of a part member as the bound end of that attribute.
+- Rationale: Literal defaults stay as they are.
+- Parent: REQ-SYN-066
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-012
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SRD-133 – Resolve ends
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall resolve an end against the members declared before it, including inherited and imported ones, and give the member name.
+- Rationale: One rule for bind, declared values and connect. Inherited members follow the rules of the general types.
+- Parent: REQ-SYN-067
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-003
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SRD-134 – Bind of an end with itself
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: If both ends of a bind are the same, then the StructureReader shall read the binding and report a warning naming it and its line.
+- Rationale: As for connect (REQ-SRD-025).
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-024
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 
 ## Assumptions
 

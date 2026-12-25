@@ -19,3 +19,23 @@ Decided in direction by maldun on 2026-12-22 (chat, during the try-out of G-IMPO
 3. RESOLVED 2026-12-22 by maldun: it runs Python code, with rules, so that a model can for example build classes from JSON files. Its output is a stricter file for the compiler, suggested name `.pure.pyoil`.
 
 Next: `tls-addendum-overlay.md` (draft requirements and rules) and `goals/G-OVERLAY/goal.md`.
+
+## Connections built by code (maldun, 2026-12-25)
+
+maldun wants `connect_all(edges)` in the overlay: parts in a list, connections as pairs, one `connect` (later `bind`, `>>`) per pair. maldun's proposal: an object stores what a connection was called with, and the overlay writes it as text in the right namespace.
+
+Tried 2026-12-25 (source of `goal/connect.value`): refused today, because `connect` returns an `Interface` that keeps nothing, and a built definition may hold only annotated scalar values.
+
+Needed: `Interface` keeps its two ends; an end keeps its owner and name (`p1.c1`); the overlay finds the owner among the members of the enclosing class and stops if it is none; names for the connections are generated or come from a dictionary.
+
+## Libraries in the overlay, e.g. networkx (maldun, 2026-12-25)
+
+maldun asked whether the overlay can import `networkx`, load edges and build the connections from the graph.
+
+Tried 2026-12-25 (source of `goal/connect.value`, `networkx` 3.4, pure Python):
+- Possible today: a copy in `lib/` next to the model, and `sys.path.insert(0, str(Path(__file__).parent / "lib"))` in the model. A part per graph node was built.
+- A plain `import` of an installed package or of a package next to the model fails: the box starts Python with `-S -P`.
+- Drawbacks: a copy in the project; every library file gets its own `overlay-input` line (559 in a file of 568 non-empty lines); no version is named.
+- Not yet possible: the connections (G-OVERLAY.BUILD OC-4). Not tried: compiled libraries such as `numpy`.
+
+A possible convenience, not decided: the project names allowed libraries with pinned versions, they are mounted read-only into the box, and the plain model records one line per library. It would belong to G-OVERLAY.RULES, which governs the box.

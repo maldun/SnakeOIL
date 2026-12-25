@@ -33,6 +33,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
         //| | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
         //| | 8 | Interface contracts | What the node hands to others | IF-001 |
+        //| | 9 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
         //|
         //| ## Requirements
         //|
@@ -683,6 +684,42 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-035:Parent:REQ-SYN-003' from 'REQ-LIB-035' to 'REQ-SYN-003';
         dependency 'REQ-LIB-035:Verified by:TC-LIB-035' from 'REQ-LIB-035' to 'TC-LIB-035';
+        requirement def <'REQ-LIB-041'> ReqLib041 {
+            doc /* The LanguageLib shall provide the function bind(first, second), which returns nothing. */
+            attribute '@Title' = "Bind function";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Connecting vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A statement in a class body. Example: `bind(motor.speed, gearbox.input_speed)`.";
+            attribute 'Parent' = "REQ-SYN-065";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-001";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-LIB-041:Parent:REQ-SYN-065' from 'REQ-LIB-041' to 'REQ-SYN-065';
+        dependency 'REQ-LIB-041:Verified by:TC-CON-001' from 'REQ-LIB-041' to 'TC-CON-001';
+        requirement def <'REQ-LIB-042'> ReqLib042 {
+            doc /* When an instance of a part class is asked for a name that its class annotates, the LanguageLib shall return a placeholder that keeps the instance and the name. */
+            attribute '@Title' = "Named attributes of a part value";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Connecting vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).";
+            attribute 'Parent' = "REQ-SYN-073";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-009";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-LIB-042:Parent:REQ-SYN-073' from 'REQ-LIB-042' to 'REQ-SYN-073';
+        dependency 'REQ-LIB-042:Verified by:TC-CON-009' from 'REQ-LIB-042' to 'TC-CON-009';
         //| ## Assumptions
         //|
         //| none

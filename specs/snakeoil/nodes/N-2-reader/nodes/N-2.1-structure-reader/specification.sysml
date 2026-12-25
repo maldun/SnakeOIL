@@ -36,6 +36,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
         //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
         //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
+        //| | 12 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
         //|
         //| ## Requirements
         //|
@@ -384,7 +385,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-019:Parent:REQ-RDR-011' from 'REQ-SRD-019' to 'REQ-RDR-011';
         dependency 'REQ-SRD-019:Verified by:TC-SRD-019' from 'REQ-SRD-019' to 'TC-SRD-019';
         requirement def <'REQ-SRD-020'> ReqSrd020 {
-            doc /* If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
+            doc /* If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
             attribute '@Title' = "Unknown interface end";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -397,7 +398,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-020, TC-SRD-023";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end";
         }
         dependency 'REQ-SRD-020:Parent:REQ-RDR-006' from 'REQ-SRD-020' to 'REQ-RDR-006';
         dependency 'REQ-SRD-020:Verified by:TC-SRD-020' from 'REQ-SRD-020' to 'TC-SRD-020';
@@ -1875,6 +1876,78 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-127:Parent:REQ-RDR-006' from 'REQ-SRD-127' to 'REQ-RDR-006';
         dependency 'REQ-SRD-127:Verified by:TC-SRD-134' from 'REQ-SRD-127' to 'TC-SRD-134';
+        requirement def <'REQ-SRD-131'> ReqSrd131 {
+            doc /* The StructureReader shall read a bind statement as a binding with its two resolved ends and its line. */
+            attribute '@Title' = "Read bind";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An end is a member name with a feature name, or an own port.";
+            attribute 'Parent' = "REQ-SYN-065";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-011";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SRD-131:Parent:REQ-SYN-065' from 'REQ-SRD-131' to 'REQ-SYN-065';
+        dependency 'REQ-SRD-131:Verified by:TC-CON-011' from 'REQ-SRD-131' to 'TC-CON-011';
+        requirement def <'REQ-SRD-132'> ReqSrd132 {
+            doc /* The StructureReader shall read an attribute value that names a value of a part member as the bound end of that attribute. */
+            attribute '@Title' = "Read a bound value";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Literal defaults stay as they are.";
+            attribute 'Parent' = "REQ-SYN-066";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-012";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SRD-132:Parent:REQ-SYN-066' from 'REQ-SRD-132' to 'REQ-SYN-066';
+        dependency 'REQ-SRD-132:Verified by:TC-CON-012' from 'REQ-SRD-132' to 'TC-CON-012';
+        requirement def <'REQ-SRD-133'> ReqSrd133 {
+            doc /* The StructureReader shall resolve an end against the members declared before it, including inherited and imported ones, and give the member name. */
+            attribute '@Title' = "Resolve ends";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One rule for bind, declared values and connect. Inherited members follow the rules of the general types.";
+            attribute 'Parent' = "REQ-SYN-067";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-003";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SRD-133:Parent:REQ-SYN-067' from 'REQ-SRD-133' to 'REQ-SYN-067';
+        dependency 'REQ-SRD-133:Verified by:TC-CON-003' from 'REQ-SRD-133' to 'TC-CON-003';
+        requirement def <'REQ-SRD-134'> ReqSrd134 {
+            doc /* If both ends of a bind are the same, then the StructureReader shall read the binding and report a warning naming it and its line. */
+            attribute '@Title' = "Bind of an end with itself";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As for connect (REQ-SRD-025).";
+            attribute 'Parent' = "REQ-SYN-065";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-024";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SRD-134:Parent:REQ-SYN-065' from 'REQ-SRD-134' to 'REQ-SYN-065';
+        dependency 'REQ-SRD-134:Verified by:TC-CON-024' from 'REQ-SRD-134' to 'TC-CON-024';
         //| ## Assumptions
         //|
         //| none

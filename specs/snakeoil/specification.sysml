@@ -44,6 +44,9 @@ package Spec_snakeoil {
         //| | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
         //| | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
         //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+        //| | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
+        //| | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
+        //| | 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040 |
         //|
         //| ## Requirements
         //|
@@ -2669,6 +2672,455 @@ package Spec_snakeoil {
         dependency 'REQ-REF-016:Parent:FR-2' from 'REQ-REF-016' to 'FR-2';
         dependency 'REQ-REF-016:Verified by:TC-REF-024' from 'REQ-REF-016' to 'TC-REF-024';
         dependency 'REQ-REF-016:Verified by:TC-REF-025' from 'REQ-REF-016' to 'TC-REF-025';
+        requirement def <'REQ-SYN-065'> ReqSyn065 {
+            doc /* The SnakeOILSystem shall accept the statement bind(first, second) in a part class as a binding of two values or of two ports. */
+            attribute '@Title' = "Bind statement";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 1 and the handing on of a port. Example: `bind(motor.speed, gearbox.input_speed)`, `bind(reader, analyse.pipeline)`.";
+            attribute 'Parent' = "HR-005";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-001";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-065:Parent:HR-005' from 'REQ-SYN-065' to 'HR-005';
+        dependency 'REQ-SYN-065:Verified by:TC-CON-001' from 'REQ-SYN-065' to 'TC-CON-001';
+        requirement def <'REQ-SYN-066'> ReqSyn066 {
+            doc /* The SnakeOILSystem shall accept an attribute member whose value names a value of a part member as an attribute that equals that value. */
+            attribute '@Title' = "Value declared from a value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 2. Example: `shown_speed: attribute[float] = motor.speed`.";
+            attribute 'Parent' = "HR-005";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-002";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-066:Parent:HR-005' from 'REQ-SYN-066' to 'HR-005';
+        dependency 'REQ-SYN-066:Verified by:TC-CON-002' from 'REQ-SYN-066' to 'TC-CON-002';
+        requirement def <'REQ-SYN-067'> ReqSyn067 {
+            doc /* The SnakeOILSystem shall accept the form member.name as an end, where member is a single part member declared earlier in the same part class. */
+            attribute '@Title' = "End named by the member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `motor.speed`. A `Ref` or `Many` member is not an end.";
+            attribute 'Parent' = "HR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-003";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-067:Parent:HR-006' from 'REQ-SYN-067' to 'HR-006';
+        dependency 'REQ-SYN-067:Verified by:TC-CON-003' from 'REQ-SYN-067' to 'TC-CON-003';
+        requirement def <'REQ-SYN-068'> ReqSyn068 {
+            doc /* The SnakeOILSystem shall accept the form Class.name as an end if exactly one part member of the part class has the type Class. */
+            attribute '@Title' = "End named by the class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 1. Example: `Motor.speed` with one `motor: Motor`.";
+            attribute 'Parent' = "HR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-004";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-068:Parent:HR-006' from 'REQ-SYN-068' to 'HR-006';
+        dependency 'REQ-SYN-068:Verified by:TC-CON-004' from 'REQ-SYN-068' to 'TC-CON-004';
+        requirement def <'REQ-SYN-069'> ReqSyn069 {
+            doc /* The SnakeOILSystem shall accept the name of a port member of the same part class as an end of bind. */
+            attribute '@Title' = "Own port as an end";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A closed part hands its port on. `connect` ends stay `part.port`. An own attribute is not an end: variant 2 covers it.";
+            attribute 'Parent' = "HR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-005";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-069:Parent:HR-006' from 'REQ-SYN-069' to 'HR-006';
+        dependency 'REQ-SYN-069:Verified by:TC-CON-005' from 'REQ-SYN-069' to 'TC-CON-005';
+        requirement def <'REQ-SYN-070'> ReqSyn070 {
+            doc /* The SnakeOILSystem shall accept a part member whose value is a call of its own class without arguments, with the same result as without a value. */
+            attribute '@Title' = "Value of a part member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Makes the member name exist for editors and for Python. Example: `motor: Motor = Motor()`.";
+            attribute 'Parent' = "HR-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-006";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-070:Parent:HR-007' from 'REQ-SYN-070' to 'HR-007';
+        dependency 'REQ-SYN-070:Verified by:TC-CON-006' from 'REQ-SYN-070' to 'TC-CON-006';
+        requirement def <'REQ-SYN-071'> ReqSyn071 {
+            doc /* The SnakeOILSystem shall accept a port member typed by a port definition whose value is a call of that definition without arguments, with the same result. */
+            attribute '@Title' = "Value of an own port";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`.";
+            attribute 'Parent' = "HR-007";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-007";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-071:Parent:HR-007' from 'REQ-SYN-071' to 'HR-007';
+        dependency 'REQ-SYN-071:Verified by:TC-CON-007' from 'REQ-SYN-071' to 'TC-CON-007';
+        requirement def <'REQ-SYN-072'> ReqSyn072 {
+            doc /* The SnakeOILSystem shall accept in connect an end member.port where member is a part member typed by a part class of the model. */
+            attribute '@Title' = "Connect through a part member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A reused part defined on its own, used twice. Example: `connect(ExploreSkill.out_code, verifier.reader)`. Changes REQ-SRD-020 (A-79).";
+            attribute 'Parent' = "HR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-008";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-072:Parent:HR-006' from 'REQ-SYN-072' to 'HR-006';
+        dependency 'REQ-SYN-072:Verified by:TC-CON-008' from 'REQ-SYN-072' to 'TC-CON-008';
+        requirement def <'REQ-SYN-073'> ReqSyn073 {
+            doc /* The SnakeOILSystem shall let a model that uses the connecting forms run as an ordinary Python program without an exception. */
+            attribute '@Title' = "Runs as Python";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Today `motor.speed` on a `Motor()` value raises AttributeError (tried 2026-12-25).";
+            attribute 'Parent' = "HR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-009";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-073:Parent:HR-011' from 'REQ-SYN-073' to 'HR-011';
+        dependency 'REQ-SYN-073:Verified by:TC-CON-009' from 'REQ-SYN-073' to 'TC-CON-009';
+        requirement def <'REQ-SYN-074'> ReqSyn074 {
+            doc /* The SnakeOILSystem shall let a model that uses the connecting forms pass ruff, mypy --strict, pyright and ty without findings. */
+            attribute '@Title' = "Passes the ordinary checkers";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting forms";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: the forms of HR-005 with the values of HR-007 (tried 2026-12-25).";
+            attribute 'Parent' = "HR-011";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-010";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-SYN-074:Parent:HR-011' from 'REQ-SYN-074' to 'HR-011';
+        dependency 'REQ-SYN-074:Verified by:TC-CON-010' from 'REQ-SYN-074' to 'TC-CON-010';
+        requirement def <'REQ-STR-044'> ReqStr044 {
+            doc /* The SnakeOILSystem shall write each bind statement as a SysML bind of its two ends in the part definition, in source order. */
+            attribute '@Title' = "Binding in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `bind motor.speed = gearbox.input_speed;` with the names as written in the model.";
+            attribute 'Parent' = "HR-005, HR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-011";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-STR-044:Parent:HR-005' from 'REQ-STR-044' to 'HR-005';
+        dependency 'REQ-STR-044:Parent:HR-009' from 'REQ-STR-044' to 'HR-009';
+        dependency 'REQ-STR-044:Verified by:TC-CON-011' from 'REQ-STR-044' to 'TC-CON-011';
+        requirement def <'REQ-STR-045'> ReqStr045 {
+            doc /* The SnakeOILSystem shall write an attribute that takes a value from a part member as an attribute usage with that value. */
+            attribute '@Title' = "Bound attribute in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute shown_speed : Real = motor.speed;`.";
+            attribute 'Parent' = "HR-005, HR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-012";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-STR-045:Parent:HR-005' from 'REQ-STR-045' to 'HR-005';
+        dependency 'REQ-STR-045:Parent:HR-009' from 'REQ-STR-045' to 'HR-009';
+        dependency 'REQ-STR-045:Verified by:TC-CON-012' from 'REQ-STR-045' to 'TC-CON-012';
+        requirement def <'REQ-STR-046'> ReqStr046 {
+            doc /* The SnakeOILSystem shall write an end that is named by its class with the name of the part member. */
+            attribute '@Title' = "Ends written by the member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connecting translation";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "SysML names the usage, not the definition: `motor.speed` for `Motor.speed`.";
+            attribute 'Parent' = "HR-006, HR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-013";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-STR-046:Parent:HR-006' from 'REQ-STR-046' to 'HR-006';
+        dependency 'REQ-STR-046:Parent:HR-009' from 'REQ-STR-046' to 'HR-009';
+        dependency 'REQ-STR-046:Verified by:TC-CON-013' from 'REQ-STR-046' to 'TC-CON-013';
+        requirement def <'REQ-DGN-031'> ReqDgn031 {
+            doc /* If an end names a member, value or port that does not exist, then the SnakeOILSystem shall report an error naming the end and its line. */
+            attribute '@Title' = "Unknown end";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4. Example: `bind(motor.sped, gearbox.input_speed)`.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-014";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-031:Parent:HR-008' from 'REQ-DGN-031' to 'HR-008';
+        dependency 'REQ-DGN-031:Verified by:TC-CON-014' from 'REQ-DGN-031' to 'TC-CON-014';
+        requirement def <'REQ-DGN-032'> ReqDgn032 {
+            doc /* If an end names a class that two or more part members have, then the SnakeOILSystem shall report an error that names the members. */
+            attribute '@Title' = "Ambiguous class";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 1. Example: `Motor.speed` with `left` and `right`.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-015";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-032:Parent:HR-008' from 'REQ-DGN-032' to 'HR-008';
+        dependency 'REQ-DGN-032:Verified by:TC-CON-015' from 'REQ-DGN-032' to 'TC-CON-015';
+        requirement def <'REQ-DGN-033'> ReqDgn033 {
+            doc /* If an end or a value names a part member by its name and the member has no value, then the SnakeOILSystem shall report an error that shows the value to add. */
+            attribute '@Title' = "Part member without a value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "HR-007. The message shows `motor: Motor = Motor()`.";
+            attribute 'Parent' = "HR-007, HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-016";
+            attribute 'Frozen' = "G-CONNECT";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-033:Parent:HR-007' from 'REQ-DGN-033' to 'HR-007';
+        dependency 'REQ-DGN-033:Parent:HR-008' from 'REQ-DGN-033' to 'HR-008';
+        dependency 'REQ-DGN-033:Verified by:TC-CON-016' from 'REQ-DGN-033' to 'TC-CON-016';
+        requirement def <'REQ-DGN-034'> ReqDgn034 {
+            doc /* If an end names a port member of the same part class that has no value, then the SnakeOILSystem shall report an error that shows the value to add. */
+            attribute '@Title' = "Own port without a value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "HR-007, for `reader`.";
+            attribute 'Parent' = "HR-007, HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-017";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-034:Parent:HR-007' from 'REQ-DGN-034' to 'HR-007';
+        dependency 'REQ-DGN-034:Parent:HR-008' from 'REQ-DGN-034' to 'HR-008';
+        dependency 'REQ-DGN-034:Verified by:TC-CON-017' from 'REQ-DGN-034' to 'TC-CON-017';
+        requirement def <'REQ-DGN-035'> ReqDgn035 {
+            doc /* If the types of two bound values are unrelated, or the type of a declared value does not fit its attribute, then the SnakeOILSystem shall report an error naming both types. */
+            attribute '@Title' = "Value types do not fit";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A type fits itself and the types it specializes: `int` fits `float`, a unit type fits its base. Unrelated means neither fits the other. A declared value has a direction: `int` into `float` is fine, `float` into `int` is not (as mypy says; the pilot is silent). Pilot tried 2026-12-25: it warns only for unrelated types.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-018";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)";
+        }
+        dependency 'REQ-DGN-035:Parent:HR-008' from 'REQ-DGN-035' to 'HR-008';
+        dependency 'REQ-DGN-035:Verified by:TC-CON-018' from 'REQ-DGN-035' to 'TC-CON-018';
+        requirement def <'REQ-DGN-036'> ReqDgn036 {
+            doc /* If the port definitions of the two ends of a bind are unrelated, then the SnakeOILSystem shall report an error naming both definitions. */
+            attribute '@Title' = "Port definitions are unrelated";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-019";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat)";
+        }
+        dependency 'REQ-DGN-036:Parent:HR-008' from 'REQ-DGN-036' to 'HR-008';
+        dependency 'REQ-DGN-036:Verified by:TC-CON-019' from 'REQ-DGN-036' to 'TC-CON-019';
+        requirement def <'REQ-DGN-037'> ReqDgn037 {
+            doc /* If only one of the two ports of a bind is conjugated, then the SnakeOILSystem shall report an error naming both ports. */
+            attribute '@Title' = "Opposite directions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Handing on keeps the direction; the pilot accepts the opposite without a warning.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-020";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-037:Parent:HR-008' from 'REQ-DGN-037' to 'HR-008';
+        dependency 'REQ-DGN-037:Verified by:TC-CON-020' from 'REQ-DGN-037' to 'TC-CON-020';
+        requirement def <'REQ-DGN-038'> ReqDgn038 {
+            doc /* If one end of a bind is a value and the other is a port, then the SnakeOILSystem shall report an error naming both ends. */
+            attribute '@Title' = "Value bound to a port";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Ends that do not fit.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-021";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-038:Parent:HR-008' from 'REQ-DGN-038' to 'HR-008';
+        dependency 'REQ-DGN-038:Verified by:TC-CON-021' from 'REQ-DGN-038' to 'TC-CON-021';
+        requirement def <'REQ-DGN-039'> ReqDgn039 {
+            doc /* If bind is not a statement in a part class with exactly two ends, then the SnakeOILSystem shall report an error naming the statement and its line. */
+            attribute '@Title' = "Malformed bind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Covers an assigned result and a bind at the top level of a file.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-022";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-039:Parent:HR-008' from 'REQ-DGN-039' to 'HR-008';
+        dependency 'REQ-DGN-039:Verified by:TC-CON-022' from 'REQ-DGN-039' to 'TC-CON-022';
+        requirement def <'REQ-DGN-040'> ReqDgn040 {
+            doc /* If the value of a part or port member is a call of another class, or has arguments, then the SnakeOILSystem shall report an error naming the member. */
+            attribute '@Title' = "Wrong value of a member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `motor: Motor = Gearbox()`. The marks subsets and redefines stay valid.";
+            attribute 'Parent' = "HR-007, HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-023";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE";
+        }
+        dependency 'REQ-DGN-040:Parent:HR-007' from 'REQ-DGN-040' to 'HR-007';
+        dependency 'REQ-DGN-040:Parent:HR-008' from 'REQ-DGN-040' to 'HR-008';
+        dependency 'REQ-DGN-040:Verified by:TC-CON-023' from 'REQ-DGN-040' to 'TC-CON-023';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -2852,6 +3304,7 @@ package Spec_snakeoil {
         //| | 10 | Smoke | – | TR-SL2-007 |
         //| | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
         //| | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
+        //| | 13 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -5140,10 +5593,219 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-A66-001:Applies to:TC-SRD-134' from 'TR-A66-001' to 'TC-SRD-134';
         dependency 'TR-A66-001:Requirement:REQ-SRD-127' from 'TR-A66-001' to 'REQ-SRD-127';
+        requirement def <'TR-CON-001'> TrCon001 {
+            doc /* The expected bindings, member names, names in messages and lines shall be taken from the scenario and counted in the source text of the check, not from a run of the reader; each check shall be shown to fail on the code before the change. */
+            attribute '@Title' = "Expected results of the forms come from outside the code";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005";
+            attribute 'Requirement' = "REQ-SYN-065";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An expected value copied from the reader passes whatever the reader does.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-001:Applies to:TC-CON-001' from 'TR-CON-001' to 'TC-CON-001';
+        dependency 'TR-CON-001:Applies to:TC-CON-002' from 'TR-CON-001' to 'TC-CON-002';
+        dependency 'TR-CON-001:Applies to:TC-CON-003' from 'TR-CON-001' to 'TC-CON-003';
+        dependency 'TR-CON-001:Applies to:TC-CON-004' from 'TR-CON-001' to 'TC-CON-004';
+        dependency 'TR-CON-001:Applies to:TC-CON-005' from 'TR-CON-001' to 'TC-CON-005';
+        dependency 'TR-CON-001:Requirement:REQ-SYN-065' from 'TR-CON-001' to 'REQ-SYN-065';
+        requirement def <'TR-CON-002'> TrCon002 {
+            doc /* The expected `bind`, `attribute` and `interface` lines shall be written from the SysML v2 forms (the `#|` comments of the sketch and the pilot probes), not copied from a run of the writer, and compared as whole lines in their order. */
+            attribute '@Title' = "Expected SysML text is written from the language, not from the writer";
+            attribute 'Applies to' = "TC-CON-005, TC-CON-008, TC-CON-011, TC-CON-012, TC-CON-013";
+            attribute 'Requirement' = "REQ-STR-044";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A golden file made by the writer proves only that the writer repeats itself; the order of the members is part of the requirement.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-002:Applies to:TC-CON-005' from 'TR-CON-002' to 'TC-CON-005';
+        dependency 'TR-CON-002:Applies to:TC-CON-008' from 'TR-CON-002' to 'TC-CON-008';
+        dependency 'TR-CON-002:Applies to:TC-CON-011' from 'TR-CON-002' to 'TC-CON-011';
+        dependency 'TR-CON-002:Applies to:TC-CON-012' from 'TR-CON-002' to 'TC-CON-012';
+        dependency 'TR-CON-002:Applies to:TC-CON-013' from 'TR-CON-002' to 'TC-CON-013';
+        dependency 'TR-CON-002:Requirement:REQ-STR-044' from 'TR-CON-002' to 'REQ-STR-044';
+        requirement def <'TR-CON-003'> TrCon003 {
+            doc /* The acceptance shall come from the pinned pilot release on the freshly translated text; an unavailable pilot shall fail the check and not skip it; the same check shall be shown to report the warning of a planted bind between a text and a number. */
+            attribute '@Title' = "The real pilot judges the results";
+            attribute 'Applies to' = "TC-CON-011, TC-CON-012";
+            attribute 'Requirement' = "REQ-STR-044";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Only the pilot is an independent judge (HR-002); a run that skips or cannot report a warning would show 0 warnings for anything.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-003:Applies to:TC-CON-011' from 'TR-CON-003' to 'TC-CON-011';
+        dependency 'TR-CON-003:Applies to:TC-CON-012' from 'TR-CON-003' to 'TC-CON-012';
+        dependency 'TR-CON-003:Requirement:REQ-STR-044' from 'TR-CON-003' to 'REQ-STR-044';
+        requirement def <'TR-CON-004'> TrCon004 {
+            doc /* ruff, mypy `--strict`, pyright and ty shall run at the versions of `requirements-dev.lock` with the project's configuration on the model files, which shall hold no `noqa` or `type: ignore`; the check shall be shown to fail on the same model without the values. */
+            attribute '@Title' = "The real checkers, with the project's settings";
+            attribute 'Applies to' = "TC-CON-010";
+            attribute 'Requirement' = "REQ-SYN-074";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A suppressed or unchecked file passes by definition; without the values three of the checkers report the names (tried 2026-12-25).";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-004:Applies to:TC-CON-010' from 'TR-CON-004' to 'TC-CON-010';
+        dependency 'TR-CON-004:Requirement:REQ-SYN-074' from 'TR-CON-004' to 'REQ-SYN-074';
+        requirement def <'TR-CON-005'> TrCon005 {
+            doc /* Each model shall be run as a file by Python 3.12 in a process of its own with the library of the tree under test, and no stand-in for `bind` or for the part classes; a model that raises shall fail the check. */
+            attribute '@Title' = "The models are run by a real interpreter";
+            attribute 'Applies to' = "TC-CON-009";
+            attribute 'Requirement' = "REQ-SYN-073";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A stand-in function or a placeholder of the test would hide the lookup that the library has to provide.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-005:Applies to:TC-CON-009' from 'TR-CON-005' to 'TC-CON-009';
+        dependency 'TR-CON-005:Requirement:REQ-SYN-073' from 'TR-CON-005' to 'REQ-SYN-073';
+        requirement def <'TR-CON-006'> TrCon006 {
+            doc /* The two results shall be compared byte for byte after both runs ended with exit code 0, and the compared text shall be shown to hold the member. */
+            attribute '@Title' = "A value changes nothing in the result";
+            attribute 'Applies to' = "TC-CON-006, TC-CON-007";
+            attribute 'Requirement' = "REQ-SYN-070";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two empty or two failed results are also equal.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-006:Applies to:TC-CON-006' from 'TR-CON-006' to 'TC-CON-006';
+        dependency 'TR-CON-006:Applies to:TC-CON-007' from 'TR-CON-006' to 'TC-CON-007';
+        dependency 'TR-CON-006:Requirement:REQ-SYN-070' from 'TR-CON-006' to 'REQ-SYN-070';
+        requirement def <'TR-CON-007'> TrCon007 {
+            doc /* Each fault shall have a model of its own, whose corrected form translates without a message; the check shall require exactly the listed errors at the counted lines, exit code 1, and no output file. */
+            attribute '@Title' = "Each fault is the only fault";
+            attribute 'Applies to' = "TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023";
+            attribute 'Requirement' = "REQ-DGN-031";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With two faults in a model, or a second unexpected message, a wrong rule can still give the expected line; an output written beside an error is the failure NFR-3 forbids.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-007:Applies to:TC-CON-014' from 'TR-CON-007' to 'TC-CON-014';
+        dependency 'TR-CON-007:Applies to:TC-CON-015' from 'TR-CON-007' to 'TC-CON-015';
+        dependency 'TR-CON-007:Applies to:TC-CON-016' from 'TR-CON-007' to 'TC-CON-016';
+        dependency 'TR-CON-007:Applies to:TC-CON-017' from 'TR-CON-007' to 'TC-CON-017';
+        dependency 'TR-CON-007:Applies to:TC-CON-018' from 'TR-CON-007' to 'TC-CON-018';
+        dependency 'TR-CON-007:Applies to:TC-CON-019' from 'TR-CON-007' to 'TC-CON-019';
+        dependency 'TR-CON-007:Applies to:TC-CON-020' from 'TR-CON-007' to 'TC-CON-020';
+        dependency 'TR-CON-007:Applies to:TC-CON-021' from 'TR-CON-007' to 'TC-CON-021';
+        dependency 'TR-CON-007:Applies to:TC-CON-022' from 'TR-CON-007' to 'TC-CON-022';
+        dependency 'TR-CON-007:Applies to:TC-CON-023' from 'TR-CON-007' to 'TC-CON-023';
+        dependency 'TR-CON-007:Requirement:REQ-DGN-031' from 'TR-CON-007' to 'REQ-DGN-031';
+        requirement def <'TR-CON-008'> TrCon008 {
+            doc /* Each pair of types shall be checked in a model of its own, with the verdict taken from REQ-DGN-035 or REQ-DGN-036 and not from a run of mypy, of the pilot or of the reader. */
+            attribute '@Title' = "The type verdicts come from the requirement";
+            attribute 'Applies to' = "TC-CON-018, TC-CON-019";
+            attribute 'Requirement' = "REQ-DGN-035";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The three judge differently on purpose: the pilot accepts a `Real` value in an `Integer` attribute, the translator does not.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-008:Applies to:TC-CON-018' from 'TR-CON-008' to 'TC-CON-018';
+        dependency 'TR-CON-008:Applies to:TC-CON-019' from 'TR-CON-008' to 'TC-CON-019';
+        dependency 'TR-CON-008:Requirement:REQ-DGN-035' from 'TR-CON-008' to 'REQ-DGN-035';
+        requirement def <'TR-CON-009'> TrCon009 {
+            doc /* The check shall require exactly one warning, exit code 0 and the written `bind` line. */
+            attribute '@Title' = "A warning is counted";
+            attribute 'Applies to' = "TC-CON-024";
+            attribute 'Requirement' = "REQ-SRD-134";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that only looks for exit code 0 passes without the warning.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-009:Applies to:TC-CON-024' from 'TR-CON-009' to 'TC-CON-024';
+        dependency 'TR-CON-009:Requirement:REQ-SRD-134' from 'TR-CON-009' to 'REQ-SRD-134';
+        requirement def <'TR-CON-010'> TrCon010 {
+            doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
+            attribute '@Title' = "Isolation of the connecting checks";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025";
+            attribute 'Requirement' = "REQ-SYN-065";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A result left by another check could be read in place of a missing one.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-CON-010:Applies to:TC-CON-001' from 'TR-CON-010' to 'TC-CON-001';
+        dependency 'TR-CON-010:Applies to:TC-CON-002' from 'TR-CON-010' to 'TC-CON-002';
+        dependency 'TR-CON-010:Applies to:TC-CON-003' from 'TR-CON-010' to 'TC-CON-003';
+        dependency 'TR-CON-010:Applies to:TC-CON-004' from 'TR-CON-010' to 'TC-CON-004';
+        dependency 'TR-CON-010:Applies to:TC-CON-005' from 'TR-CON-010' to 'TC-CON-005';
+        dependency 'TR-CON-010:Applies to:TC-CON-006' from 'TR-CON-010' to 'TC-CON-006';
+        dependency 'TR-CON-010:Applies to:TC-CON-007' from 'TR-CON-010' to 'TC-CON-007';
+        dependency 'TR-CON-010:Applies to:TC-CON-008' from 'TR-CON-010' to 'TC-CON-008';
+        dependency 'TR-CON-010:Applies to:TC-CON-009' from 'TR-CON-010' to 'TC-CON-009';
+        dependency 'TR-CON-010:Applies to:TC-CON-010' from 'TR-CON-010' to 'TC-CON-010';
+        dependency 'TR-CON-010:Applies to:TC-CON-011' from 'TR-CON-010' to 'TC-CON-011';
+        dependency 'TR-CON-010:Applies to:TC-CON-012' from 'TR-CON-010' to 'TC-CON-012';
+        dependency 'TR-CON-010:Applies to:TC-CON-013' from 'TR-CON-010' to 'TC-CON-013';
+        dependency 'TR-CON-010:Applies to:TC-CON-014' from 'TR-CON-010' to 'TC-CON-014';
+        dependency 'TR-CON-010:Applies to:TC-CON-015' from 'TR-CON-010' to 'TC-CON-015';
+        dependency 'TR-CON-010:Applies to:TC-CON-016' from 'TR-CON-010' to 'TC-CON-016';
+        dependency 'TR-CON-010:Applies to:TC-CON-017' from 'TR-CON-010' to 'TC-CON-017';
+        dependency 'TR-CON-010:Applies to:TC-CON-018' from 'TR-CON-010' to 'TC-CON-018';
+        dependency 'TR-CON-010:Applies to:TC-CON-019' from 'TR-CON-010' to 'TC-CON-019';
+        dependency 'TR-CON-010:Applies to:TC-CON-020' from 'TR-CON-010' to 'TC-CON-020';
+        dependency 'TR-CON-010:Applies to:TC-CON-021' from 'TR-CON-010' to 'TC-CON-021';
+        dependency 'TR-CON-010:Applies to:TC-CON-022' from 'TR-CON-010' to 'TC-CON-022';
+        dependency 'TR-CON-010:Applies to:TC-CON-023' from 'TR-CON-010' to 'TC-CON-023';
+        dependency 'TR-CON-010:Applies to:TC-CON-024' from 'TR-CON-010' to 'TC-CON-024';
+        dependency 'TR-CON-010:Applies to:TC-CON-025' from 'TR-CON-010' to 'TC-CON-025';
+        dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
+        requirement def <'TR-CON-011'> TrCon011 {
+            doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
+            attribute '@Title' = "The OMG statements come from the fetched original";
+            attribute 'Applies to' = "TC-CON-025";
+            attribute 'Requirement' = "REQ-STR-044";
+            attribute 'Group' = "Connecting checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A statement typed into the check could differ from the original, and the example is what HR-012 compares with.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-CON-011:Applies to:TC-CON-025' from 'TR-CON-011' to 'TC-CON-025';
+        dependency 'TR-CON-011:Requirement:REQ-STR-044' from 'TR-CON-011' to 'REQ-STR-044';
     }
     // file: test-spec.md
     package test_spec {
@@ -10052,6 +10714,256 @@ package Spec_snakeoil {
             attribute 'c6' = "the text equals the expected file of the Snake model; the pilot accepts it";
             attribute 'c7' = "verdict (stage 1 and 3)";
         }
+        verification def <'TC-CON-001'> TcCon001 {
+            // style: row
+            attribute 'c1' = "TC-CON-001";
+            attribute 'c2' = "REQ-SYN-065, REQ-LIB-041";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)`";
+            attribute 'c6' = "exit code 0 and no message; `Bound` holds one binding of the two speeds";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-002'> TcCon002 {
+            // style: row
+            attribute 'c1' = "TC-CON-002";
+            attribute 'c2' = "REQ-SYN-066";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed`";
+            attribute 'c6' = "exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-003'> TcCon003 {
+            // style: row
+            attribute 'c1' = "TC-CON-003";
+            attribute 'c2' = "REQ-SYN-067, REQ-SRD-133";
+            attribute 'c3' = "component";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor`";
+            attribute 'c6' = "the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-004'> TcCon004 {
+            // style: row
+            attribute 'c1' = "TC-CON-004";
+            attribute 'c2' = "REQ-SYN-068";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)`";
+            attribute 'c6' = "exit code 0 and no message; the binding names `motor`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-005'> TcCon005 {
+            // style: row
+            attribute 'c1' = "TC-CON-005";
+            attribute 'c2' = "REQ-SYN-069";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute";
+            attribute 'c6' = "the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-006'> TcCon006 {
+            // style: row
+            attribute 'c1' = "TC-CON-006";
+            attribute 'c2' = "REQ-SYN-070";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection";
+            attribute 'c6' = "the two results are the same, without a message";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-007'> TcCon007 {
+            // style: row
+            attribute 'c1' = "TC-CON-007";
+            attribute 'c2' = "REQ-SYN-071";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection";
+            attribute 'c6' = "the two results are the same, without a message";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-008'> TcCon008 {
+            // style: row
+            attribute 'c1' = "TC-CON-008";
+            attribute 'c2' = "REQ-SYN-072";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)`";
+            attribute 'c6' = "exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-009'> TcCon009 {
+            // style: row
+            attribute 'c1' = "TC-CON-009";
+            attribute 'c2' = "REQ-SYN-073, REQ-LIB-042";
+            attribute 'c3' = "unit";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the models of TC-CON-001, 002, 005 and 008";
+            attribute 'c6' = "no exception";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-010'> TcCon010 {
+            // style: row
+            attribute 'c1' = "TC-CON-010";
+            attribute 'c2' = "REQ-SYN-074";
+            attribute 'c3' = "component";
+            attribute 'c4' = "2";
+            attribute 'c5' = "the models of TC-CON-001, 002, 005 and 008";
+            attribute 'c6' = "no finding";
+            attribute 'c7' = "exact (stage 2)";
+        }
+        verification def <'TC-CON-011'> TcCon011 {
+            // style: row
+            attribute 'c1' = "TC-CON-011";
+            attribute 'c2' = "REQ-STR-044, REQ-SRD-131, REQ-SWR-068";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the drive of TC-CON-001, with a second `bind` of two ports after the first";
+            attribute 'c6' = "`part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-012'> TcCon012 {
+            // style: row
+            attribute 'c1' = "TC-CON-012";
+            attribute 'c2' = "REQ-STR-045, REQ-SRD-132, REQ-SWR-069";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the model of TC-CON-002";
+            attribute 'c6' = "`part def Shown` holds `attribute shown_speed : Real = motor.speed;`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-013'> TcCon013 {
+            // style: row
+            attribute 'c1' = "TC-CON-013";
+            attribute 'c2' = "REQ-STR-046";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member";
+            attribute 'c6' = "the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-014'> TcCon014 {
+            // style: row
+            attribute 'c1' = "TC-CON-014";
+            attribute 'c2' = "REQ-DGN-031";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error naming the end and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-015'> TcCon015 {
+            // style: row
+            attribute 'c1' = "TC-CON-015";
+            attribute 'c2' = "REQ-DGN-032";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-016'> TcCon016 {
+            // style: row
+            attribute 'c1' = "TC-CON-016";
+            attribute 'c2' = "REQ-DGN-033";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-017'> TcCon017 {
+            // style: row
+            attribute 'c1' = "TC-CON-017";
+            attribute 'c2' = "REQ-DGN-034";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-018'> TcCon018 {
+            // style: row
+            attribute 'c1' = "TC-CON-018";
+            attribute 'c2' = "REQ-DGN-035";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int`";
+            attribute 'c6' = "for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-019'> TcCon019 {
+            // style: row
+            attribute 'c1' = "TC-CON-019";
+            attribute 'c2' = "REQ-DGN-036";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-020'> TcCon020 {
+            // style: row
+            attribute 'c1' = "TC-CON-020";
+            attribute 'c2' = "REQ-DGN-037";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-021'> TcCon021 {
+            // style: row
+            attribute 'c1' = "TC-CON-021";
+            attribute 'c2' = "REQ-DGN-038";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`bind(motor.speed, inner.pipe)`, and the reverse order";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line naming both ends";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-022'> TcCon022 {
+            // style: row
+            attribute 'c1' = "TC-CON-022";
+            attribute 'c2' = "REQ-DGN-039";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error naming the statement and its line";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-023'> TcCon023 {
+            // style: row
+            attribute 'c1' = "TC-CON-023";
+            attribute 'c2' = "REQ-DGN-040";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()`";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-024'> TcCon024 {
+            // style: row
+            attribute 'c1' = "TC-CON-024";
+            attribute 'c2' = "REQ-SRD-134";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`bind(motor.speed, motor.speed)`";
+            attribute 'c6' = "exit code 0, one warning naming the end and its line, and the binding is in the result";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-025'> TcCon025 {
+            // style: row
+            attribute 'c1' = "TC-CON-025";
+            attribute 'c2' = "REQ-STR-044, REQ-SYN-072";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original";
+            attribute 'c6' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
+            attribute 'c7' = "0 differences (stage 1)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -14827,9 +15739,240 @@ package Spec_snakeoil {
             attribute 'When' = "the pilot resolves them and the graphs are compared with the model";
             attribute 'Then' = "no difference for either copy";
             attribute 'And' = "the names that differ between matching elements are listed";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-REF-016'; }
+        }
+        verification def <'TC-CON-001#scenario'> TcCon001Scenario {
+            attribute '@Title' = "A bind statement";
+            attribute 'Verifies' = "REQ-SYN-065, REQ-LIB-041";
+            attribute 'Given' = "the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; `Bound` holds one binding of the two speeds";
+            // derived
+            objective { verify requirement : 'REQ-SYN-065'; verify requirement : 'REQ-LIB-041'; }
+        }
+        verification def <'TC-CON-002#scenario'> TcCon002Scenario {
+            attribute '@Title' = "A value declared from a value";
+            attribute 'Verifies' = "REQ-SYN-066";
+            attribute 'Given' = "the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-066'; }
+        }
+        verification def <'TC-CON-003#scenario'> TcCon003Scenario {
+            attribute '@Title' = "An end named by the member";
+            attribute 'Verifies' = "REQ-SYN-067, REQ-SRD-133";
+            attribute 'Given' = "a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor`";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line";
+            // derived
+            objective { verify requirement : 'REQ-SYN-067'; verify requirement : 'REQ-SRD-133'; }
+        }
+        verification def <'TC-CON-004#scenario'> TcCon004Scenario {
+            attribute '@Title' = "An end named by the class";
+            attribute 'Verifies' = "REQ-SYN-068";
+            attribute 'Given' = "the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; the binding names `motor`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-068'; }
+        }
+        verification def <'TC-CON-005#scenario'> TcCon005Scenario {
+            attribute '@Title' = "An own port as an end";
+            attribute 'Verifies' = "REQ-SYN-069";
+            attribute 'Given' = "`Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end";
+            // derived
+            objective { verify requirement : 'REQ-SYN-069'; }
+        }
+        verification def <'TC-CON-006#scenario'> TcCon006Scenario {
+            attribute '@Title' = "A value on a part member";
+            attribute 'Verifies' = "REQ-SYN-070";
+            attribute 'Given' = "two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection";
+            attribute 'When' = "both are translated";
+            attribute 'Then' = "the two results are the same, without a message";
+            // derived
+            objective { verify requirement : 'REQ-SYN-070'; }
+        }
+        verification def <'TC-CON-007#scenario'> TcCon007Scenario {
+            attribute '@Title' = "A value on an own port";
+            attribute 'Verifies' = "REQ-SYN-071";
+            attribute 'Given' = "two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection";
+            attribute 'When' = "both are translated";
+            attribute 'Then' = "the two results are the same, without a message";
+            // derived
+            objective { verify requirement : 'REQ-SYN-071'; }
+        }
+        verification def <'TC-CON-008#scenario'> TcCon008Scenario {
+            attribute '@Title' = "Connect through a part member";
+            attribute 'Verifies' = "REQ-SYN-072";
+            attribute 'Given' = "`VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-072'; }
+        }
+        verification def <'TC-CON-009#scenario'> TcCon009Scenario {
+            attribute '@Title' = "The forms run as Python";
+            attribute 'Verifies' = "REQ-SYN-073, REQ-LIB-042";
+            attribute 'Given' = "the models of TC-CON-001, 002, 005 and 008";
+            attribute 'When' = "each is run by Python";
+            attribute 'Then' = "no exception";
+            attribute 'And' = "`Motor().speed` gives a placeholder that keeps that instance and the name `speed`; `Motor().nothing` raises AttributeError";
+            // derived
+            objective { verify requirement : 'REQ-SYN-073'; verify requirement : 'REQ-LIB-042'; }
+        }
+        verification def <'TC-CON-010#scenario'> TcCon010Scenario {
+            attribute '@Title' = "The forms pass the checkers";
+            attribute 'Verifies' = "REQ-SYN-074";
+            attribute 'Given' = "the models of TC-CON-001, 002, 005 and 008";
+            attribute 'When' = "ruff, `mypy --strict`, pyright and ty check them";
+            attribute 'Then' = "no finding";
+            // derived
+            objective { verify requirement : 'REQ-SYN-074'; }
+        }
+        verification def <'TC-CON-011#scenario'> TcCon011Scenario {
+            attribute '@Title' = "A binding in the result";
+            attribute 'Verifies' = "REQ-STR-044, REQ-SRD-131, REQ-SWR-068";
+            attribute 'Given' = "the drive of TC-CON-001, with a second `bind` of two ports after the first";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written";
+            attribute 'And' = "the pilot accepts the result with 0 errors and 0 warnings (stage 3)";
+            // derived
+            objective { verify requirement : 'REQ-STR-044'; verify requirement : 'REQ-SRD-131'; verify requirement : 'REQ-SWR-068'; }
+        }
+        verification def <'TC-CON-012#scenario'> TcCon012Scenario {
+            attribute '@Title' = "A bound attribute in the result";
+            attribute 'Verifies' = "REQ-STR-045, REQ-SRD-132, REQ-SWR-069";
+            attribute 'Given' = "the model of TC-CON-002";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`part def Shown` holds `attribute shown_speed : Real = motor.speed;`";
+            attribute 'And' = "the pilot accepts the result with 0 errors and 0 warnings (stage 3)";
+            // derived
+            objective { verify requirement : 'REQ-STR-045'; verify requirement : 'REQ-SRD-132'; verify requirement : 'REQ-SWR-069'; }
+        }
+        verification def <'TC-CON-013#scenario'> TcCon013Scenario {
+            attribute '@Title' = "An end given by class is written by the member";
+            attribute 'Verifies' = "REQ-STR-046";
+            attribute 'Given' = "`bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name";
+            // derived
+            objective { verify requirement : 'REQ-STR-046'; }
+        }
+        verification def <'TC-CON-014#scenario'> TcCon014Scenario {
+            attribute '@Title' = "An end that does not exist";
+            attribute 'Verifies' = "REQ-DGN-031";
+            attribute 'Given' = "the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error naming the end and its line";
+            // derived
+            objective { verify requirement : 'REQ-DGN-031'; }
+        }
+        verification def <'TC-CON-015#scenario'> TcCon015Scenario {
+            attribute '@Title' = "A class held by two members";
+            attribute 'Verifies' = "REQ-DGN-032";
+            attribute 'Given' = "`left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-032'; }
+        }
+        verification def <'TC-CON-016#scenario'> TcCon016Scenario {
+            attribute '@Title' = "A part member without a value";
+            attribute 'Verifies' = "REQ-DGN-033";
+            attribute 'Given' = "`motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-033'; }
+        }
+        verification def <'TC-CON-017#scenario'> TcCon017Scenario {
+            attribute '@Title' = "An own port without a value";
+            attribute 'Verifies' = "REQ-DGN-034";
+            attribute 'Given' = "`reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-034'; }
+        }
+        verification def <'TC-CON-018#scenario'> TcCon018Scenario {
+            attribute '@Title' = "Value types that do not fit";
+            attribute 'Verifies' = "REQ-DGN-035";
+            attribute 'Given' = "bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types";
+            attribute 'And' = "the three other cases end with exit code 0 and no message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-035'; }
+        }
+        verification def <'TC-CON-019#scenario'> TcCon019Scenario {
+            attribute '@Title' = "Port definitions that are unrelated";
+            attribute 'Verifies' = "REQ-DGN-036";
+            attribute 'Given' = "ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-036'; }
+        }
+        verification def <'TC-CON-020#scenario'> TcCon020Scenario {
+            attribute '@Title' = "Opposite directions";
+            attribute 'Verifies' = "REQ-DGN-037";
+            attribute 'Given' = "`reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-037'; }
+        }
+        verification def <'TC-CON-021#scenario'> TcCon021Scenario {
+            attribute '@Title' = "A value bound to a port";
+            attribute 'Verifies' = "REQ-DGN-038";
+            attribute 'Given' = "`bind(motor.speed, inner.pipe)`, and the reverse order";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line naming both ends";
+            // derived
+            objective { verify requirement : 'REQ-DGN-038'; }
+        }
+        verification def <'TC-CON-022#scenario'> TcCon022Scenario {
+            attribute '@Title' = "A malformed bind";
+            attribute 'Verifies' = "REQ-DGN-039";
+            attribute 'Given' = "`x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error naming the statement and its line";
+            // derived
+            objective { verify requirement : 'REQ-DGN-039'; }
+        }
+        verification def <'TC-CON-023#scenario'> TcCon023Scenario {
+            attribute '@Title' = "A wrong value of a member";
+            attribute 'Verifies' = "REQ-DGN-040";
+            attribute 'Given' = "`motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it";
+            attribute 'And' = "`subsets(\"name\")` and `redefines(Class.member)` as values stay without an error";
+            // derived
+            objective { verify requirement : 'REQ-DGN-040'; }
+        }
+        verification def <'TC-CON-024#scenario'> TcCon024Scenario {
+            attribute '@Title' = "A binding of an end with itself";
+            attribute 'Verifies' = "REQ-SRD-134";
+            attribute 'Given' = "`bind(motor.speed, motor.speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0, one warning naming the end and its line, and the binding is in the result";
+            // derived
+            objective { verify requirement : 'REQ-SRD-134'; }
+        }
+        verification def <'TC-CON-025#scenario'> TcCon025Scenario {
+            attribute '@Title' = "Statements of the OMG example";
+            attribute 'Verifies' = "REQ-STR-044, REQ-SYN-072";
+            attribute 'Given' = "the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
+            attribute 'And' = "each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-STR-044'; verify requirement : 'REQ-SYN-072'; }
         }
     }
     // file: top-level-spec.md
@@ -14870,7 +16013,7 @@ package Spec_snakeoil {
         //| |---|---|---|---|
         //| | G-MVP.CORE: compile an OMG example | A programmer takes the public OMG Flashlight example (chosen by the owner 2026-11-16), writes it in the language, and gets SysML v2 text accepted by the reference tooling | FR-1, FR-2, FR-3, FR-4, FR-10, FR-13 (only the constructs that example needs) | Checks the central risk, the syntax mapping, against an official example before anything else |
         //| | G-MVP.SNAKE: snake prototype | The snake game model (structure, requirement, states, guards) translates to valid SysML v2 | FR-3, FR-4, FR-5, FR-11 (game, model only) | Own subgoal: exercises behavior (states, guards) that the OMG example may not need; no implementation by an agent yet |
-        //| | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28 | Needs a stable core language; separate risk (formal methods) |
+        //| | G-CHECK: formal checks | Contradicting requirements and unreachable or unsafe behavior are reported before coding | FR-6, FR-7, FR-28, NFR-14 | Needs a stable core language; separate risk (formal methods) |
         //| | G-SNAKE: agent-ready demo | The game is implemented by an agent from the model alone | FR-9, FR-11 (game), FR-12 | Proves the model is complete enough; first end-to-end check |
         //| | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
         //| | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
@@ -15110,6 +16253,13 @@ package Spec_snakeoil {
             attribute 'Outcome' = "Given a model whose code tries to read a file outside the project, to delete a file, or to reach the network, when it is processed, then the user is told what was tried and where, no plain model is written, and nothing outside has changed.";
         }
         //|
+        requirement def <'NFR-14'> Nfr14 {
+            // style: bullet
+            doc /* Checking a proof cannot read or change anything that was not given for the check, and a proof cannot change the claim it is meant to prove or the judgement about it. */
+            attribute '@Label' = "Safety";
+            attribute 'Outcome' = "Given a proof that tries to read a file of the user, to reach the network, or to replace the claim by an easier one, when it is checked, then the claim is not shown as proved, the user is told so, and nothing outside the check has changed.";
+        }
+        //|
         //| ### 3.3 Given constraints
         //| | Constraint | Source | Why it cannot be changed |
         //| |---|---|---|
@@ -15156,6 +16306,7 @@ package Spec_snakeoil {
         //| | Core | Turns plain models into the result; never runs anything and refuses what has no place in the result | words, set of plain models, drafts of the Overlay to check | result, problems | exists as `reader/` and `writer/`, becomes strict |
         //| | Messages | Tells the author what is wrong and where | problems of the three parts above | messages | exists (`diagnostics.py`) |
         //| | Reference check | Asks the official tool whether it accepts a result | result | verdict | exists (`refcheck/`), learns to check files together |
+        //| | Model checking | Finds out which claims of a model hold, and says what each answer rests on; changes neither the model nor the result | the understood model, evidence (a proof) | findings for each claim, problems | new (first form in `prototype/iteration/`) |
         //|
         //| ```text
         //| author ── model ──> Model finding ── files ──> Overlay <── data files ── author
@@ -15163,15 +16314,21 @@ package Spec_snakeoil {
         //|                       └──────┼── plain models ────┘
         //|                              └── plain set ──> Core ── result ──> coding agent, Reference check
         //| Vocabulary ── words ──> Overlay, Core          Model finding, Overlay, Core ── problems ──> Messages ──> author
+        //|
+        //| Core ── understood model ──> Model checking <── evidence ── author (written by anyone, never trusted)
+        //| Model checking <── claims and evidence, judgements ──> Prover (outside of SnakeOIL)
+        //| Model checking ── findings ──> author          Model checking ── problems ──> Messages
         //| ```
         //|
         //| A model that is already plain goes from Model finding straight to the Core.
         //|
+        //| Model checking gets the understood model from the Core and does not read the model a second time, so that what is proved is what is translated. The prover and whoever writes a proof are outside.
+        //|
         //| The Overlay writes no plain model that the Core would refuse: it shows the Core a draft first, and turns a refusal into a message about the author's own line.
         //|
-        //| **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the rules of NFR-13), Model finding (opens the files a model names, NFR-9), and Core (takes in the text of plain models, runs nothing).
+        //| **Untrusted input enters at** Overlay (runs the model's code, reads data files; held by the rules of NFR-13), Model finding (opens the files a model names, NFR-9), Core (takes in the text of plain models, runs nothing), and Model checking (evidence is foreign code, NFR-14).
         //|
-        //| **Later parts,** drawn when their goal starts: Model checking (FR-6, FR-7, FR-22) and Way back (FR-8, SysML to a plain model). The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
+        //| **Later parts,** drawn when their goal starts: Way back (FR-8, SysML to a plain model); with it the first level would have more than 7 parts, so the cut is looked at again then. Which part answers for FR-22 is decided with G-IMPORT.PROMISE. The library of modules (FR-20) and the sketching application (FR-11) are products of their own.
         //|
         //| **Which part answers for what**
         //|
@@ -15183,6 +16340,7 @@ package Spec_snakeoil {
         //| | Core | FR-2, FR-18, FR-21, FR-27, NFR-2, NFR-5 |
         //| | Messages | FR-13 |
         //| | Reference check | FR-10 |
+        //| | Model checking | FR-28, NFR-14; FR-6 and FR-7 when their goals start |
         //| | The whole system | FR-9, FR-11, FR-12, NFR-1, NFR-3, NFR-4, NFR-6, NFR-7, NFR-10, NFR-11, STAB-1 |
         //|
         //| Where two parts work on one item, the one named here answers for it. FR-24: the Overlay writes the plain model, the Core translates it. FR-26: the Overlay finds a missing promise, the Core keeps the promise in the result.
@@ -15190,7 +16348,7 @@ package Spec_snakeoil {
         //| Decided cuts (maldun, 2026-12-22): reading and writing together in one Core; Model finding as a part of its own. Alternatives, open questions with their defaults and what is left to the high-level spec: `tls-addendum-overall-architecture.md`, sections 3 and 4.
         //|
         //| ### 4.4 Integration with the existing system
-        //| The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding and Overlay are new.
+        //| The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node tree of version 0.1.0 (N-1 to N-6), made before this section. Plan refines the overall architecture into it: reader (N-2) and writer (N-3) come under Core; Model finding, Overlay and Model checking are new.
         //|
         //| ## 5. Acceptance scenarios (end to end)
         //| - AC-1: A Python programmer writes the model of the snake game: board, snake, a key input, a requirement "the game ends on hitting a wall" with a formal condition and a prose hint, and three states (idle, running, over). They translate it; they get SysML v2 text with all of these, a warning that the prose hint is unverified, and the reference tooling accepts it.
@@ -15198,6 +16356,7 @@ package Spec_snakeoil {
         //| - AC-3: A programmer writes `engine.pyoil` (an engine with a private requirement and a private action) and `car.pyoil` (a car with a motor of that type). They translate `car`; they get a result for the car that names the engine's origin, a result for the engine, and the reference tooling accepts both together. The engine's requirement is listed in the report of the set, though the car cannot name it.
         //| - AC-4: The same project with `engine.pyoil` importing `car.pyoil` back (a cycle) is translated; the programmer sees both files and the line of each import, is told it is a cycle, and no result file is written.
         //| - AC-5: A programmer moves the project to another folder and machine and translates again; the results are identical.
+        //| - AC-6: A programmer describes the square root by Newton's method with its claims and puts the proofs beside it. They check the model and see each claim as proved, what was assumed, and that this holds for exact numbers. They change the formula and check again: the run stops and names the claims whose proof no longer fits.
         //|
         //| ## 6. Risks and open questions
         //| | Risk / question | Impact | Mitigation / owner |
@@ -15227,6 +16386,12 @@ package Spec_snakeoil {
         //| | R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
         //| | OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
         //| | OQ-19: Are plain models kept under version control? | Low | Yes, they are what is reviewed and translated |
+        //| | R-18: Models, provers and their libraries only fit together in certain versions; a proof may fail after an update although nothing in the model changed | Medium: FR-28 | The finding names what it was checked with; versions are managed by MIACode |
+        //| | R-19: A claim holds for exact numbers and fails on a computer through rounding | High: FR-28 | The finding says so; the claims are also tried with ordinary numbers (OC-5 of NEWTON). A proof about rounding is a goal of its own |
+        //| | R-20: Assumptions nobody can meet make every claim provable | High: FR-28, NFR-3 | Checked by itself before any claim counts (OC-4 of NEWTON) |
+        //| | R-21: The official tool calls every requirement true, also a wrong one (seen 2026-12-24) | Medium: NFR-3 | Its answer about a requirement is never shown as a finding |
+        //| | OQ-20: What is the output called in the result, where `result` already has a meaning? | Low | RESOLVED 2026-12-24 by maldun: the author gives it a name. Open for Plan: how the author marks it, and the message when the name is taken |
+        //| | OQ-21: Where does the evidence lie, and how does it name its model? | Medium | Plan |
         //|
         //| ### Prototype decisions
         //| | Item | Decision | Report or reason |
@@ -15239,6 +16404,7 @@ package Spec_snakeoil {
         //| | Imports, hiding, folders (FR-14 to FR-19) | accepted | maldun 2026-12-21: one living prototype for G-IMPORT, built up round by round from the subgoals' examples (round per example, in the order of the table in section 2); every example tried and accepted becomes an accepted case. Report: `prototype/rounds/04/prototype-report.md` |
         //| | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
         //| | Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
+        //| | Claims with proofs (FR-28, NFR-14) | accepted | maldun 2026-12-24: round 08 (G-CHECK.NEWTON), authorized in its `run.md`; the report follows with the run |
         //|
         //| ## 7. References
         //| - Research notes: specs/snakeoil/research.md
@@ -15266,6 +16432,8 @@ package Spec_snakeoil {
         //| NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat: "adopt the top-level-spec text"), from the validation of prototype round 06: time and chance are allowed, and refused on request. Rule 4 moved from NFR-13 to NFR-2. Reasons: `prototype/rounds/06/prototype-report.md`.
         //|
         //| The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.
+        //|
+        //| The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
     }
     // file: high-level-spec.md
     package high_level_spec {
@@ -15372,11 +16540,116 @@ package Spec_snakeoil {
             attribute 'Depends on' = "DEP-2, DEP-3, DEP-4, DEP-6, DEP-8";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
-            //|
-            //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
         dependency 'HR-004:Parent:NFR-2' from 'HR-004' to 'NFR-2';
         dependency 'HR-004:Parent:NFR-7' from 'HR-004' to 'NFR-7';
+        requirement def <'HR-005'> Hr005 {
+            doc /* The language shall state equal and related values with `bind(a, b)`, with a value at an attribute declaration, and with `assert_constraint(formula)`. */
+            attribute '@Title' = "Forms for equal and related values";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-1, FR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decided by maldun (2026-12-24, 2026-12-25). `bind` takes two values or two ports. One formula per `assert_constraint`, written as a lambda or in the longer form of G-BEHAVIOR.DEMAND; it is planned after DEMAND is merged (maldun, 2026-12-25). An own port that is handed on to nothing is not reported (maldun, 2026-12-25).";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-005:Parent:FR-1' from 'HR-005' to 'FR-1';
+        dependency 'HR-005:Parent:FR-3' from 'HR-005' to 'FR-3';
+        requirement def <'HR-006'> Hr006 {
+            doc /* The translator shall accept as an end a member of a part (`motor.speed`), an own port by its name, or the class (`Motor.speed`) if exactly one member has that class. */
+            attribute '@Title' = "How an end is named";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 1 of G-CONNECT (2026-12-25). The same rule for `bind` and for `connect` to a port of a reused part.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-006:Parent:FR-3' from 'HR-006' to 'FR-3';
+        requirement def <'HR-007'> Hr007 {
+            doc /* The core shall require a value of its own class for every member or own port that a connecting form names by its member name. */
+            attribute '@Title' = "A member named in a connection has a value";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-1";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decided by maldun (2026-12-25, question 10 of G-CONNECT): `motor: Motor = Motor()`, likewise `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`. Without it ruff, pyright and ty report the name as undefined (tried 2026-12-25; with it ruff, mypy --strict, pyright and ty report nothing). Run as ordinary Python, the language library must also give the object the named attribute. The class form needs no value. The overlay is to add a missing value by itself; that belongs to G-OVERLAY.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-007:Parent:FR-1' from 'HR-007' to 'FR-1';
+        requirement def <'HR-008'> Hr008 {
+            doc /* The translator shall stop, naming file, line and name, for an end that does not exist, ends whose types do not fit, an ambiguous class, a port handed on to the opposite direction, and a missing value. */
+            attribute '@Title' = "Faults in connections stop the run";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 3 of G-CONNECT and OC-4 of G-CONNECT.VALUE. The pilot accepts several of these (tried 2026-12-24 and 2026-12-25), so the translator checks them.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-008:Parent:FR-13' from 'HR-008' to 'FR-13';
+        dependency 'HR-008:Parent:NFR-3' from 'HR-008' to 'NFR-3';
+        requirement def <'HR-009'> Hr009 {
+            doc /* Each connecting form of an example model shall appear in the result as the expected SysML v2 statement, accepted by the reference tooling. */
+            attribute '@Title' = "Measure: the result of the connecting forms";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-2, FR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Golden files say what the meaning is; the pilot says that it is valid SysML.";
+            attribute 'Method' = "One example model per form (variant 1, variant 2, `bind` between ports, `connect` to a port of a reused part; variant 3 after DEMAND); translate, compare with the golden file, run the pilot.";
+            attribute 'Metric' = "Every model equal to its golden file; pilot reports 0 errors and 0 warnings.";
+            attribute 'Reference' = "Pinned pilot release 2026-09.1; examples in the repository.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-009:Parent:FR-2' from 'HR-009' to 'FR-2';
+        dependency 'HR-009:Parent:FR-3' from 'HR-009' to 'FR-3';
+        requirement def <'HR-010'> Hr010 {
+            doc /* Each fault of HR-008 shall stop the run with a message that names its place. */
+            attribute '@Title' = "Measure: faults in connections";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One faulty model per fault makes the list checkable.";
+            attribute 'Method' = "One faulty model per fault of HR-008, translated by the command.";
+            attribute 'Metric' = "All of them: exit code not 0, the message names file, line and name, 0 output files.";
+            attribute 'Reference' = "Python 3.12; fixtures in the tests.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-010:Parent:FR-13' from 'HR-010' to 'FR-13';
+        dependency 'HR-010:Parent:NFR-3' from 'HR-010' to 'NFR-3';
+        requirement def <'HR-011'> Hr011 {
+            doc /* The example models with the connecting forms shall pass the ordinary tools and run as ordinary programs. */
+            attribute '@Title' = "Measure: ordinary tools";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-1, FR-24";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5 of G-CONNECT.VALUE, without an exception (question 10).";
+            attribute 'Method' = "The models of HR-009, each run by Python and checked by ruff, mypy --strict, pyright and ty.";
+            attribute 'Metric' = "0 findings of the four checkers and no exception when run.";
+            attribute 'Reference' = "Versions of `requirements-dev.lock`; the project's `ruff.toml`.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-011:Parent:FR-1' from 'HR-011' to 'FR-1';
+        dependency 'HR-011:Parent:FR-24' from 'HR-011' to 'FR-24';
+        requirement def <'HR-012'> Hr012 {
+            doc /* The chosen statements of two OMG examples, written in the language, shall state the same as the originals. */
+            attribute '@Title' = "Measure: statements of the public examples";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-10";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An excerpt is enough (maldun, 2026-12-25); the whole files need forms outside this goal.";
+            attribute 'Method' = "The asserted relation and the declared value of `Derivation Constraints`, and the `bind` and `connect` lines of `2a-Parts Interconnection`, written in the language and compared with the originals statement by statement.";
+            attribute 'Metric' = "0 differences in the chosen statements.";
+            attribute 'Reference' = "`third_party/omg-examples`, release 2026-09.1, fetched, not committed.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+            //|
+            //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
+        }
+        dependency 'HR-012:Parent:FR-10' from 'HR-012' to 'FR-10';
         //| ## 4. Split proposal
         //|
         //| ### Nodes (decomposition)

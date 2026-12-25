@@ -17,6 +17,7 @@
 | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
 | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064, REQ-SWR-066, REQ-SWR-067 |
 | 10 | Interface contracts | What the node hands to others | IF-008 |
+| 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
 
 ## Requirements
 
@@ -799,6 +800,32 @@
 - Verified by: TC-SWR-087, TC-SWR-088, TC-SWR-090
 - Status: Approved
 - History: A-35 proposed 2026-12-19; A-36 proposed 2026-12-20; Approved in batch in Emacs on 2026-12-20
+
+### REQ-SWR-068 – Write a binding
+- Level: low   Subject: StructureWriter
+- Group: Connection writing
+- Text: The StructureWriter shall write each binding as `bind a = b;` with quoted names where SysML needs them.
+- Rationale: Same quoting as for interfaces.
+- Parent: REQ-STR-044
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-011
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-SWR-069 – Write a bound attribute
+- Level: low   Subject: StructureWriter
+- Group: Connection writing
+- Text: The StructureWriter shall write a bound attribute as `attribute name : Type = member.name;`.
+- Rationale: Example: `attribute shown_speed : Real = motor.speed;`.
+- Parent: REQ-STR-045
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-012
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 
 ## Assumptions
 

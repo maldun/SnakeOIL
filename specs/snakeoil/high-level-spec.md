@@ -76,6 +76,82 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-12-20
 
+### HR-005 – Forms for equal and related values
+- Kind: design
+- Parent: FR-1, FR-3
+- Text: The language shall state equal and related values with `bind(a, b)`, with a value at an attribute declaration, and with `assert_constraint(formula)`.
+- Rationale: Decided by maldun (2026-12-24, 2026-12-25). `bind` takes two values or two ports. One formula per `assert_constraint`, written as a lambda or in the longer form of G-BEHAVIOR.DEMAND; it is planned after DEMAND is merged (maldun, 2026-12-25). An own port that is handed on to nothing is not reported (maldun, 2026-12-25).
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-006 – How an end is named
+- Kind: rule
+- Parent: FR-3
+- Text: The translator shall accept as an end a member of a part (`motor.speed`), an own port by its name, or the class (`Motor.speed`) if exactly one member has that class.
+- Rationale: Question 1 of G-CONNECT (2026-12-25). The same rule for `bind` and for `connect` to a port of a reused part.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-007 – A member named in a connection has a value
+- Kind: rule
+- Parent: FR-1
+- Text: The core shall require a value of its own class for every member or own port that a connecting form names by its member name.
+- Rationale: Decided by maldun (2026-12-25, question 10 of G-CONNECT): `motor: Motor = Motor()`, likewise `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`. Without it ruff, pyright and ty report the name as undefined (tried 2026-12-25; with it ruff, mypy --strict, pyright and ty report nothing). Run as ordinary Python, the language library must also give the object the named attribute. The class form needs no value. The overlay is to add a missing value by itself; that belongs to G-OVERLAY.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-008 – Faults in connections stop the run
+- Kind: rule
+- Parent: FR-13, NFR-3
+- Text: The translator shall stop, naming file, line and name, for an end that does not exist, ends whose types do not fit, an ambiguous class, a port handed on to the opposite direction, and a missing value.
+- Rationale: Question 3 of G-CONNECT and OC-4 of G-CONNECT.VALUE. The pilot accepts several of these (tried 2026-12-24 and 2026-12-25), so the translator checks them.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-009 – Measure: the result of the connecting forms
+- Kind: measure
+- Parent: FR-2, FR-3
+- Text: Each connecting form of an example model shall appear in the result as the expected SysML v2 statement, accepted by the reference tooling.
+- Rationale: Golden files say what the meaning is; the pilot says that it is valid SysML.
+- Method: One example model per form (variant 1, variant 2, `bind` between ports, `connect` to a port of a reused part; variant 3 after DEMAND); translate, compare with the golden file, run the pilot.
+- Metric: Every model equal to its golden file; pilot reports 0 errors and 0 warnings.
+- Reference: Pinned pilot release 2026-09.1; examples in the repository.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-010 – Measure: faults in connections
+- Kind: measure
+- Parent: FR-13, NFR-3
+- Text: Each fault of HR-008 shall stop the run with a message that names its place.
+- Rationale: One faulty model per fault makes the list checkable.
+- Method: One faulty model per fault of HR-008, translated by the command.
+- Metric: All of them: exit code not 0, the message names file, line and name, 0 output files.
+- Reference: Python 3.12; fixtures in the tests.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-011 – Measure: ordinary tools
+- Kind: measure
+- Parent: FR-1, FR-24
+- Text: The example models with the connecting forms shall pass the ordinary tools and run as ordinary programs.
+- Rationale: OC-5 of G-CONNECT.VALUE, without an exception (question 10).
+- Method: The models of HR-009, each run by Python and checked by ruff, mypy --strict, pyright and ty.
+- Metric: 0 findings of the four checkers and no exception when run.
+- Reference: Versions of `requirements-dev.lock`; the project's `ruff.toml`.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-012 – Measure: statements of the public examples
+- Kind: measure
+- Parent: FR-10
+- Text: The chosen statements of two OMG examples, written in the language, shall state the same as the originals.
+- Rationale: An excerpt is enough (maldun, 2026-12-25); the whole files need forms outside this goal.
+- Method: The asserted relation and the declared value of `Derivation Constraints`, and the `bind` and `connect` lines of `2a-Parts Interconnection`, written in the language and compared with the originals statement by statement.
+- Metric: 0 differences in the chosen statements.
+- Reference: `third_party/omg-examples`, release 2026-09.1, fetched, not committed.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 
 ## 4. Split proposal

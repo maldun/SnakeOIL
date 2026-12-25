@@ -5,13 +5,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-OVERLAY
 - Statement: A programmer builds parts and requirements from a data file with Python code and gets a plain model that a person can read.
-- Exit criterion: OC-1 to OC-3 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-4 hold; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/overlay.build
 - Subgoals: –
 - Status: Proposed
 - Note (2026-12-22): step 1 of four, order decided by maldun. Main risk: finished rules out of running code. Until RULES is done, only our own models are processed.
+- Note (2026-12-25): OC-4 added at maldun's request (chat); the wording is the agent's draft. Idea and findings: `ideas/overlay-notes.md`, "Connections built by code". `connect` between ports can be done as it is; `bind` needs G-CONNECT.VALUE, `>>` needs G-CONNECT.LINK.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -19,6 +20,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-1 | Given a data file with three sensors (name, unit, limit) and a model that builds a part and a requirement for each, when it is processed, then the plain model holds three parts and three requirements with the numbers of the data file, and the reference tooling accepts the result | FR-1, FR-2, FR-25 |
 | OC-2 | Given a fourth sensor in the data file, when the model is processed again, then the plain model has it too and the model was not changed | FR-2, FR-25 |
 | OC-3 | Given code in the model that fails, or a rule that cannot be read back, when it is processed, then the user is told file, line and reason, and nothing is written | NFR-3, FR-13 |
+| OC-4 | Given parts and a list of their connections, when the model is processed, then the plain model holds one connection per pair, between the right parts; and an end that is no member of the enclosing part is reported with its place, and nothing is written | FR-2, FR-25, NFR-3, FR-13 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |

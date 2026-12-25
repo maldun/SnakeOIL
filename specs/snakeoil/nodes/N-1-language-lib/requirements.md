@@ -15,6 +15,7 @@
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 | 8 | Interface contracts | What the node hands to others | IF-001 |
+| 9 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
 
 ## Requirements
 
@@ -476,6 +477,32 @@
 - Verified by: TC-LIB-035
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
+
+### REQ-LIB-041 – Bind function
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: The LanguageLib shall provide the function bind(first, second), which returns nothing.
+- Rationale: A statement in a class body. Example: `bind(motor.speed, gearbox.input_speed)`.
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-001
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
+
+### REQ-LIB-042 – Named attributes of a part value
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: When an instance of a part class is asked for a name that its class annotates, the LanguageLib shall return a placeholder that keeps the instance and the name.
+- Rationale: So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).
+- Parent: REQ-SYN-073
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-009
+- Status: Draft
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE
 
 ## Assumptions
 

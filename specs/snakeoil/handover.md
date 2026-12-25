@@ -1,6 +1,16 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-25): the three goals of G-CONNECT are agreed
+## Start here (2026-12-25): Plan of G-CONNECT.VALUE is started, the high-level items wait for maldun
+
+Worktree `.claude/worktrees/connect`, now on branch `goal/connect.value` (from `goal/connect`); the plan work of 2026-12-25 is committed, not pushed. Next: red tests in a fresh session (Sonnet).
+
+- **Done:** maldun's four decisions (goal record of VALUE); HR-005 to HR-012 approved by maldun in Emacs; draft requirements for variants 1, 2 and the ports (REQ-SYN-065 to 074, REQ-STR-044 to 046, REQ-DGN-031 to 040 fixed; REQ-LIB-041/042, REQ-SRD-131 to 134, REQ-SWR-068/069 open) and `amendment-a79-connect-through-member.md` (changes REQ-SRD-020). Lint: 0 errors.
+- **Approved (maldun, chat, 2026-12-25):** the three system groups (review log; the Status lines are still Draft until signed in Emacs) and A-79 (installed in REQ-SRD-020; no protected test changes).
+- **Architecture:** variant B chosen by maldun. `architecture.sysml` is the file to build on: links for the new requirements, IF-002 v11 in `contracts/`. `staging/connect-value/install.sh` adds `reader/connections.py` to `decomposition.yaml` (run it when the module exists).
+- **Next (Sonnet):** maldun reads the scenarios TC-CON-001 to 024 (`test-spec.md`, written; full `sysml_check` 0 errors); TR-CON-001 to 011 installed by maldun (Status Draft, trace_check 0 errors); TC-CON-025 covers only the `bind`/`connect` part of HR-012; binding map, red tests, task plan. After G-BEHAVIOR.DEMAND is merged: variant 3 and formulas in declared values (maldun, 2026-12-25), with the rest of HR-012.
+- **Found:** today's translator refuses `motor: Motor = Motor()`; `motor.speed` on that value raises at run time; `goal_check` counts shared requirements as not frozen (2368, settled as in A-42); no `glossary.md` for the lint.
+
+## Start here (2026-12-25, earlier): the three goals of G-CONNECT are agreed
 
 On this branch (`goal/connect`) the next work is G-CONNECT, see its section below. The section after this one is from 2026-12-24; its table and numbers were updated.
 

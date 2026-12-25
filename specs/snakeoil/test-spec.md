@@ -499,6 +499,31 @@
 | TC-INT-013 | IF-002, IF-003 | integration | 1 | N-3 step 1: real structure writer: the structure stand-in of the thermostat | the text equals the expected file of the thermostat structure | exact (stage 1) |
 | TC-INT-014 | IF-006, IF-008 | integration | 1 | N-3 step 2: real requirement writer: the requirement stand-in and its structure model | the requirement definitions come after the part definitions, as the blocks of the requirement writer, and each requirement prose gives a warning | exact (stage 1) |
 | TC-INT-015 | IF-007, IF-008, REQ-WRT-003 | integration | 3 | N-3 step 3: real behavior writer: the Snake structure model with the behavior stand-in's machines | the text equals the expected file of the Snake model; the pilot accepts it | verdict (stage 1 and 3) |
+| TC-CON-001 | REQ-SYN-065, REQ-LIB-041 | end-to-end | 1 | the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)` | exit code 0 and no message; `Bound` holds one binding of the two speeds | exact (stage 1) |
+| TC-CON-002 | REQ-SYN-066 | end-to-end | 1 | the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed` | exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed` | exact (stage 1) |
+| TC-CON-003 | REQ-SYN-067, REQ-SRD-133 | component | 1 | a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor` | the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line | exact (stage 1) |
+| TC-CON-004 | REQ-SYN-068 | end-to-end | 1 | the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)` | exit code 0 and no message; the binding names `motor` | exact (stage 1) |
+| TC-CON-005 | REQ-SYN-069 | end-to-end | 1 | `Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute | the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end | exact (stage 1) |
+| TC-CON-006 | REQ-SYN-070 | end-to-end | 1 | two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection | the two results are the same, without a message | exact (stage 1) |
+| TC-CON-007 | REQ-SYN-071 | end-to-end | 1 | two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection | the two results are the same, without a message | exact (stage 1) |
+| TC-CON-008 | REQ-SYN-072 | end-to-end | 1 | `VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)` | exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second` | exact (stage 1) |
+| TC-CON-009 | REQ-SYN-073, REQ-LIB-042 | unit | 1 | the models of TC-CON-001, 002, 005 and 008 | no exception | exact (stage 1) |
+| TC-CON-010 | REQ-SYN-074 | component | 2 | the models of TC-CON-001, 002, 005 and 008 | no finding | exact (stage 2) |
+| TC-CON-011 | REQ-STR-044, REQ-SRD-131, REQ-SWR-068 | end-to-end | 1 | the drive of TC-CON-001, with a second `bind` of two ports after the first | `part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written | exact (stage 1) |
+| TC-CON-012 | REQ-STR-045, REQ-SRD-132, REQ-SWR-069 | end-to-end | 1 | the model of TC-CON-002 | `part def Shown` holds `attribute shown_speed : Real = motor.speed;` | exact (stage 1) |
+| TC-CON-013 | REQ-STR-046 | end-to-end | 1 | `bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member | the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name | exact (stage 1) |
+| TC-CON-014 | REQ-DGN-031 | end-to-end | 1 | the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped` | the run ends with exit code 1, writes no output, and reports one error naming the end and its line | exact (stage 1) |
+| TC-CON-015 | REQ-DGN-032 | end-to-end | 1 | `left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)` | the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right` | exact (stage 1) |
+| TC-CON-016 | REQ-DGN-033 | end-to-end | 1 | `motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect` | the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()` | exact (stage 1) |
+| TC-CON-017 | REQ-DGN-034 | end-to-end | 1 | `reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)` | the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()` | exact (stage 1) |
+| TC-CON-018 | REQ-DGN-035 | end-to-end | 1 | bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int` | for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types | exact (stage 1) |
+| TC-CON-019 | REQ-DGN-036 | end-to-end | 1 | ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind` | the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q` | exact (stage 1) |
+| TC-CON-020 | REQ-DGN-037 | end-to-end | 1 | `reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case | the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe` | exact (stage 1) |
+| TC-CON-021 | REQ-DGN-038 | end-to-end | 1 | `bind(motor.speed, inner.pipe)`, and the reverse order | the run ends with exit code 1, writes no output, and reports one error at that line naming both ends | exact (stage 1) |
+| TC-CON-022 | REQ-DGN-039 | end-to-end | 1 | `x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file | the run ends with exit code 1, writes no output, and reports one error naming the statement and its line | exact (stage 1) |
+| TC-CON-023 | REQ-DGN-040 | end-to-end | 1 | `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()` | the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it | exact (stage 1) |
+| TC-CON-024 | REQ-SRD-134 | end-to-end | 1 | `bind(motor.speed, motor.speed)` | exit code 0, one warning naming the end and its line, and the binding is in the result | exact (stage 1) |
+| TC-CON-025 | REQ-STR-044, REQ-SYN-072 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order | 0 differences (stage 1) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -3695,3 +3720,159 @@ package Snake {
 - When: the pilot resolves them and the graphs are compared with the model
 - Then: no difference for either copy
 - And: the names that differ between matching elements are listed
+
+### TC-CON-001 – A bind statement
+- Verifies: REQ-SYN-065, REQ-LIB-041
+- Given: the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: exit code 0 and no message; `Bound` holds one binding of the two speeds
+
+### TC-CON-002 – A value declared from a value
+- Verifies: REQ-SYN-066
+- Given: the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed`
+- When: it is translated
+- Then: exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed`
+
+### TC-CON-003 – An end named by the member
+- Verifies: REQ-SYN-067, REQ-SRD-133
+- Given: a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor`
+- When: each is read
+- Then: the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line
+
+### TC-CON-004 – An end named by the class
+- Verifies: REQ-SYN-068
+- Given: the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: exit code 0 and no message; the binding names `motor`
+
+### TC-CON-005 – An own port as an end
+- Verifies: REQ-SYN-069
+- Given: `Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute
+- When: each is translated
+- Then: the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end
+
+### TC-CON-006 – A value on a part member
+- Verifies: REQ-SYN-070
+- Given: two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection
+- When: both are translated
+- Then: the two results are the same, without a message
+
+### TC-CON-007 – A value on an own port
+- Verifies: REQ-SYN-071
+- Given: two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection
+- When: both are translated
+- Then: the two results are the same, without a message
+
+### TC-CON-008 – Connect through a part member
+- Verifies: REQ-SYN-072
+- Given: `VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)`
+- When: it is translated
+- Then: exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second`
+
+### TC-CON-009 – The forms run as Python
+- Verifies: REQ-SYN-073, REQ-LIB-042
+- Given: the models of TC-CON-001, 002, 005 and 008
+- When: each is run by Python
+- Then: no exception
+- And: `Motor().speed` gives a placeholder that keeps that instance and the name `speed`; `Motor().nothing` raises AttributeError
+
+### TC-CON-010 – The forms pass the checkers
+- Verifies: REQ-SYN-074
+- Given: the models of TC-CON-001, 002, 005 and 008
+- When: ruff, `mypy --strict`, pyright and ty check them
+- Then: no finding
+
+### TC-CON-011 – A binding in the result
+- Verifies: REQ-STR-044, REQ-SRD-131, REQ-SWR-068
+- Given: the drive of TC-CON-001, with a second `bind` of two ports after the first
+- When: it is translated
+- Then: `part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written
+- And: the pilot accepts the result with 0 errors and 0 warnings (stage 3)
+
+### TC-CON-012 – A bound attribute in the result
+- Verifies: REQ-STR-045, REQ-SRD-132, REQ-SWR-069
+- Given: the model of TC-CON-002
+- When: it is translated
+- Then: `part def Shown` holds `attribute shown_speed : Real = motor.speed;`
+- And: the pilot accepts the result with 0 errors and 0 warnings (stage 3)
+
+### TC-CON-013 – An end given by class is written by the member
+- Verifies: REQ-STR-046
+- Given: `bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member
+- When: it is translated
+- Then: the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name
+
+### TC-CON-014 – An end that does not exist
+- Verifies: REQ-DGN-031
+- Given: the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error naming the end and its line
+
+### TC-CON-015 – A class held by two members
+- Verifies: REQ-DGN-032
+- Given: `left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right`
+
+### TC-CON-016 – A part member without a value
+- Verifies: REQ-DGN-033
+- Given: `motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()`
+
+### TC-CON-017 – An own port without a value
+- Verifies: REQ-DGN-034
+- Given: `reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()`
+
+### TC-CON-018 – Value types that do not fit
+- Verifies: REQ-DGN-035
+- Given: bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int`
+- When: each is translated
+- Then: for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types
+- And: the three other cases end with exit code 0 and no message
+
+### TC-CON-019 – Port definitions that are unrelated
+- Verifies: REQ-DGN-036
+- Given: ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q`
+
+### TC-CON-020 – Opposite directions
+- Verifies: REQ-DGN-037
+- Given: `reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe`
+
+### TC-CON-021 – A value bound to a port
+- Verifies: REQ-DGN-038
+- Given: `bind(motor.speed, inner.pipe)`, and the reverse order
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends
+
+### TC-CON-022 – A malformed bind
+- Verifies: REQ-DGN-039
+- Given: `x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line
+
+### TC-CON-023 – A wrong value of a member
+- Verifies: REQ-DGN-040
+- Given: `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it
+- And: `subsets("name")` and `redefines(Class.member)` as values stay without an error
+
+### TC-CON-024 – A binding of an end with itself
+- Verifies: REQ-SRD-134
+- Given: `bind(motor.speed, motor.speed)`
+- When: it is translated
+- Then: exit code 0, one warning naming the end and its line, and the binding is in the result
+
+### TC-CON-025 – Statements of the OMG example
+- Verifies: REQ-STR-044, REQ-SYN-072
+- Given: the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original
+- When: it is translated
+- Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order
+- And: each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)
