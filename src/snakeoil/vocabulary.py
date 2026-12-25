@@ -330,6 +330,10 @@ def requirement[C: Callable[..., object]](*, id: str) -> Callable[[C], C]:
     return decorate
 
 
+def limits(*, max_parts: int | None = None, recursion: int | None = None) -> None:
+    """The limits of the translator for this file (REQ-LIB-040); no effect when run."""
+
+
 def implies(a: bool, b: bool) -> bool:
     """Implication: false only if a is true and b is false (REQ-LIB-010)."""
     return (not a) or b
@@ -366,6 +370,7 @@ __all__ = [
     "doc",
     "flow",
     "implies",
+    "limits",
     "perform",
     "port",
     "private",

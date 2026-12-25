@@ -6,6 +6,9 @@ results of the imported files go next to the output file, as `<module>.sysml`. W
 `-o` only the result of the named file is printed.
 
     python -m snakeoil translate MODEL.pyoil [-o OUT.sysml]
+        [--max-parts N] [--recursion-limit N]
+
+The two limits can also stand in the file, as `limits(...)`; the option goes first (A-78).
 
 Exit code 0: no error. 1: the model has an error, nothing is written.
 2: the translator itself failed (missing or unreadable file, bad call).
@@ -13,12 +16,15 @@ Exit code 0: no error. 1: the model has an error, nothing is written.
 
 import contextlib
 import os
+import sys
 from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO
 
-from snakeoil.constants import USAGE
+from snakeoil.constants import HIGHEST_LIMIT, MAX_PARTS, USAGE
 from snakeoil.diagnostics import Diagnostics
+from snakeoil.file_limits import Limits, allowed, recursion_limit_kept
 from snakeoil.model import RequirementModel, StructureModel
 from snakeoil.model_set import (
     ImportProblem,
@@ -36,19 +42,59 @@ from snakeoil.writer import write_structure
 OK, MODEL_ERROR, FAILED = 0, 1, 2
 
 
-def parse(argv: Sequence[str]) -> tuple[Path, Path | None] | None:
-    """The model path and the optional output path; None for a bad call."""
+@dataclass(frozen=True)
+class Call:
+    """What the command line says."""
+
+    path: Path
+    output: Path | None
+    limits: Limits
+
+
+class _BadCall(Exception):
+    pass
+
+
+def _take(arguments: list[str], option: str) -> str | None:
+    """Take an option and its value out of the arguments; None if it is not there."""
+    if option not in arguments:
+        return None
+    index = arguments.index(option)
+    if index + 1 >= len(arguments):
+        raise _BadCall
+    value = arguments[index + 1]
+    del arguments[index : index + 2]
+    return value
+
+
+def _take_limit(arguments: list[str], option: str, name: str) -> int | None:
+    """Take a limit; a _BadCall if it is given twice or is not allowed (REQ-TRN-013)."""
+    text = _take(arguments, option)
+    if text is None:
+        return None
+    short = len(text) <= len(str(HIGHEST_LIMIT))
+    whole = short and text.isascii() and text.isdigit()
+    if not whole or not allowed(name, int(text)) or option in arguments:
+        raise _BadCall
+    return int(text)
+
+
+def parse(argv: Sequence[str]) -> Call | None:
+    """The call; None for a bad one."""
     arguments = list(argv)
-    output: Path | None = None
-    if "-o" in arguments:
-        index = arguments.index("-o")
-        if index + 1 >= len(arguments):
-            return None
-        output = Path(arguments[index + 1])
-        del arguments[index : index + 2]
+    try:
+        output = _take(arguments, "-o")
+        limits = Limits(
+            _take_limit(arguments, "--max-parts", "max_parts"),
+            _take_limit(arguments, "--recursion-limit", "recursion"),
+        )
+    except _BadCall:
+        return None
     if len(arguments) != 1:
         return None
-    return Path(arguments[0]), output
+    return Call(
+        Path(arguments[0]), Path(output) if output is not None else None, limits
+    )
 
 
 def write_file(output: Path, data: bytes) -> None:
@@ -85,16 +131,25 @@ def _put_back(output: Path, old: bytes) -> bool:
 
 
 def read_file(
-    source: str, file: str, parsed: ParsedFile | None, diagnostics: Diagnostics
+    source: str,
+    file: str,
+    parsed: ParsedFile | None,
+    diagnostics: Diagnostics,
+    max_parts: int = MAX_PARTS,
 ) -> tuple[StructureModel, RequirementModel]:
     """Read one file of the set: its structure, then its requirements."""
     model = read_source(source, file, diagnostics, parsed=parsed)
-    return model, read_requirements(source, file, model, diagnostics, parsed=parsed)
+    requirements = read_requirements(
+        source, file, model, diagnostics, parsed=parsed, max_parts=max_parts
+    )
+    return model, requirements
 
 
-def load(path: Path, diagnostics: Diagnostics, stderr: TextIO) -> list[ModelFile]:
+def load(
+    path: Path, diagnostics: Diagnostics, stderr: TextIO, limits: Limits
+) -> list[ModelFile]:
     """The file after the files it imports; empty after an error in the diagnostics."""
-    files = ModelSet(path.parent, read_file, diagnostics)
+    files = ModelSet(path.parent, read_file, diagnostics, limits)
     try:
         files.load(path)
     except ImportProblem as stop:
@@ -113,20 +168,38 @@ def say_notes(paths: list[Path], stderr: TextIO) -> None:
 
 
 def read_and_write_set(
-    path: Path, diagnostics: Diagnostics, stderr: TextIO
+    path: Path,
+    diagnostics: Diagnostics,
+    stderr: TextIO,
+    limits: Limits | None = None,
 ) -> list[tuple[ModelFile, str]] | None:
     """The SysML text of each file, the named one last; None after a message when a
-    file cannot be read."""
+    file cannot be read. The recursion limit of Python is the old one afterwards."""
+    with recursion_limit_kept():
+        return _read_and_write_set(path, diagnostics, stderr, limits or Limits())
+
+
+def _read_and_write_set(
+    path: Path, diagnostics: Diagnostics, stderr: TextIO, limits: Limits
+) -> list[tuple[ModelFile, str]] | None:
     try:
+        if limits.recursion:
+            sys.setrecursionlimit(limits.recursion)
         return [
             (f, write_structure(f.model, diagnostics, f.requirements, str(f.path)))
-            for f in load(path, diagnostics, stderr)
+            for f in load(path, diagnostics, stderr, limits)
         ]
     except UnreadableFile as error:
         print(f"cannot read {error.path}: {error.reason}{error.chain}", file=stderr)
-    except (RecursionError, MemoryError):
-        reason = "the model is too large or too deeply nested"
+    except RecursionError:
+        reason = (
+            "it is nested too deeply for the recursion limit of Python "
+            f"({sys.getrecursionlimit()}); change the limit with --recursion-limit N "
+            "or limits(recursion=N)"
+        )
         print(f"cannot read {path}: {reason}", file=stderr)
+    except MemoryError:
+        print(f"cannot read {path}: it is too large for the memory", file=stderr)
     return None
 
 
@@ -211,11 +284,11 @@ def main(argv: Sequence[str], *, stdout: TextIO, stderr: TextIO) -> int:
     if call is None:
         print(USAGE, file=stderr)
         return FAILED
-    path, output = call
+    path, output = call.path, call.output
     if not usable(path, output, stderr):
         return FAILED
     diagnostics = Diagnostics()
-    results = read_and_write_set(path, diagnostics, stderr)
+    results = read_and_write_set(path, diagnostics, stderr, call.limits)
     if results is None:
         return FAILED
     for problem in diagnostics.problems:

@@ -8,6 +8,7 @@ A requirement with a problem is reported once and left out of the model.
 
 import ast
 
+from snakeoil.constants import MAX_PARTS
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     Const,
@@ -18,7 +19,14 @@ from snakeoil.model import (
     RequirementValue,
     StructureModel,
 )
-from snakeoil.reader.demand import Body, BodyReader, constant_value, is_false
+from snakeoil.reader.demand import (
+    Body,
+    BodyReader,
+    constant_value,
+    is_false,
+    parts,
+    too_large,
+)
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.imports import FileImports, ParsedFile
 from snakeoil.support.source import (
@@ -105,8 +113,9 @@ class _Reader:
         structure: StructureModel,
         diagnostics: Diagnostics,
         imports: FileImports,
+        max_parts: int,
     ) -> None:
-        self.file = file
+        self.file, self.max_parts = file, max_parts
         self.parts = imports.parts | {part.name: part for part in structure.parts}
         self.diagnostics = diagnostics
         self.pending: list[Problem] = []  # reported in line order by flush()
@@ -543,10 +552,17 @@ class _Reader:
             raise unsupported(
                 member.value, "constraint: a function or a lambda is needed"
             )
-        parameter, tree, always = self.lambda_(member.value, subject)
+        return self.lambda_constraint(member, member.value, node.name, subject)
+
+    def lambda_constraint(
+        self, member: ast.Assign, value: ast.Lambda, owner: str, subject: PartDef
+    ) -> tuple[str, Body]:
+        parameter, tree, always = self.lambda_(value, subject)
+        if parts(tree) > self.max_parts:
+            raise too_large(member, owner, self.max_parts)
         body = Body(constraint=tree, always=always)
         if is_false(tree):
-            body.false_lines.append(member.value.body.lineno)
+            body.false_lines.append(value.body.lineno)
         return parameter, body
 
     def function(
@@ -565,7 +581,7 @@ class _Reader:
         expressions = Expressions(argument.arg, subject, self.parts)
         expressions.self_name, expressions.values = own, values
         taken = {argument.arg, own or argument.arg}
-        reader = BodyReader(function, expressions, taken, owner)
+        reader = BodyReader(function, expressions, taken, owner, self.max_parts)
         return argument.arg, reader.read()
 
     def subject_parameter(
@@ -830,14 +846,18 @@ def read_requirements(
     diagnostics: Diagnostics,
     *,
     parsed: ParsedFile | None = None,
+    max_parts: int = MAX_PARTS,
 ) -> RequirementModel:
-    """Read the requirement classes of a model; problems go to the diagnostics."""
+    """Read the requirement classes of a model; problems go to the diagnostics.
+
+    A constraint of more than `max_parts` parts is an error (REQ-RQR-064).
+    """
     try:
         parsed = parsed or ParsedFile(ast.parse(source, filename=file))
     except SyntaxError:
         return RequirementModel()  # the structure reader has reported it
     tree = parsed.tree
-    reader = _Reader(file, structure, diagnostics, parsed.imports)
+    reader = _Reader(file, structure, diagnostics, parsed.imports, max_parts)
     model = RequirementModel()
     top = {id(node) for node in tree.body}
     classes = [node for node in tree.body if isinstance(node, ast.ClassDef)]

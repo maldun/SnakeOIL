@@ -788,6 +788,8 @@ Approved by maldun in the chat (2026-12-25).
 - Date:
 
 ### T-60: Limits of the translator (A-78)
+Approved by maldun in the chat (2026-12-25).
+
 - Implements: REQ-DGN-029, REQ-DGN-030, REQ-SYN-064, REQ-TRN-009 to 013, REQ-RQR-064, REQ-LIB-040
 - Red on the branch before any change (2026-12-25): 48 of the 50 cases of A-78; the other 870 fast acceptance tests pass.
 - Work, in this order: the failing unit tests first, then the code.
@@ -809,5 +811,5 @@ Approved by maldun in the chat (2026-12-25).
 - Demonstrator after this task: 23 doubling names end with a clear error instead of hanging; `so.limits(max_parts=20000)` or `--max-parts 20000` changes the limit.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-25

@@ -15,8 +15,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import snakeoil
-from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
+from snakeoil.constants import LANGUAGE, MAX_PARTS, OTHER_MODULES, SUFFIX
 from snakeoil.diagnostics import Diagnostics, Problem
+from snakeoil.file_limits import Limits, WrongLimits, read_limits
 from snakeoil.model import PartDef, RequirementModel, StructureModel
 from snakeoil.module_names import ModuleNames
 from snakeoil.support.constants import PURE
@@ -31,9 +32,11 @@ from snakeoil.support.source import module_name
 _IMPORT_LINE = re.compile(r"\s*(?:from|import)\s+(?P<module>[^\s,;#]+)")
 
 Read = Callable[
-    [str, str, ParsedFile | None, Diagnostics], tuple[StructureModel, RequirementModel]
+    [str, str, ParsedFile | None, Diagnostics, int],
+    tuple[StructureModel, RequirementModel],
 ]
-"""Reads one file: (source, file, parsed file or None if it is no valid Python)."""
+"""Reads one file: (source, file, parsed file or None if it is no valid Python,
+diagnostics, part limit)."""
 
 
 @dataclass
@@ -81,12 +84,23 @@ class _File:
 
 
 class ModelSet:
-    """Loads a file with everything it imports."""
+    """Loads a file with everything it imports.
 
-    def __init__(self, folder: Path, read: Read, diagnostics: Diagnostics) -> None:
+    `limits` are those of the call; they go before the limits of the files (A-78). A
+    file can set the recursion limit of Python: the caller puts the old one back.
+    """
+
+    def __init__(
+        self,
+        folder: Path,
+        read: Read,
+        diagnostics: Diagnostics,
+        limits: Limits | None = None,
+    ) -> None:
         self.folder = folder
         self.read = read
         self.diagnostics = diagnostics
+        self.limits = limits or Limits()
         self.files: dict[str, ModelFile] = {}  # module -> file, in dependency order
         self.steps: list[_Step] = []
 
@@ -111,17 +125,21 @@ class ModelSet:
         """Read the file after everything it imports; None if it has errors."""
         self.steps.append(_Step(path))
         source = self.source(path)
+        max_parts = MAX_PARTS
         try:
-            tree = ast.parse(source, filename=str(path))
+            tree = self.parse(source, path)
         except SyntaxError as error:
             self.check_module_syntax(source, error)
             parsed, class_names = None, dict[str, str]()
         else:
+            max_parts = self.take_limits(tree)
             class_names = _class_names(tree)
             parsed = self.resolve(tree, class_names)
         if self.diagnostics.has_errors:
             return None
-        model, requirements = self.read(source, str(path), parsed, self.diagnostics)
+        model, requirements = self.read(
+            source, str(path), parsed, self.diagnostics, max_parts
+        )
         if self.diagnostics.has_errors:
             return None
         imports = parsed.imports if parsed else FileImports()
@@ -129,6 +147,31 @@ class ModelSet:
         self.files[module_name(str(path))] = loaded
         self.steps.pop()
         return loaded
+
+    def parse(self, source: str, path: Path) -> ast.Module:
+        """The syntax tree; the parser of Python has a nesting limit of its own, which
+        no setting changes (REQ-TRN-012)."""
+        try:
+            return ast.parse(source, filename=str(path))
+        except (RecursionError, MemoryError):
+            reason = "it is nested too deeply for the parser of Python"
+            raise UnreadableFile(path, reason, self.chain()) from None
+
+    def take_limits(self, tree: ast.Module) -> int:
+        """Apply the call `limits(...)` of the file; returns its part limit.
+
+        The recursion limit counts only in the named file: Python has one for the run.
+        """
+        try:
+            own, index = read_limits(tree)
+        except WrongLimits as error:
+            raise self.stop(error.call, "limits", error.message) from None
+        if index is not None:
+            tree.body[index] = _nothing(tree.body[index])
+        named = len(self.steps) == 1
+        if own.recursion and named and not self.limits.recursion:
+            sys.setrecursionlimit(own.recursion)
+        return self.limits.max_parts or own.max_parts or MAX_PARTS
 
     def source(self, path: Path) -> str:
         try:
@@ -359,7 +402,7 @@ def _class_names(tree: ast.Module) -> dict[str, str]:
 
 
 def _nothing(statement: ast.stmt) -> ast.stmt:
-    """An import that says nothing, in the place of one that is done with.
+    """An import that says nothing, in the place of a statement that is done with.
 
     The statement stays, so that a string after it does not become the docstring.
     """

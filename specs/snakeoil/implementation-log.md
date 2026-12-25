@@ -1128,3 +1128,17 @@ Approved by: maldun, 2026-11-2
 - Source: V-18 of `verification-report-g-behavior-demand-4.md`, and maldun's wishes: a clear message at the recursion limit, options for both limits, and `limits` in the file. Text: `amendment-a78-limits-of-the-translator.md`; installed with `staging/a78/install.sh`.
 - Change: new REQ-DGN-029 and 030, REQ-TRN-009 to 013, REQ-SYN-064, REQ-RQR-064 and REQ-LIB-040; new TC-DGN-029 and 030, TC-SYN-064, TC-LIB-040 and TC-TRN-019 to 022 in two new protected test files. The new checks are red until the fix task.
 - Decided by: maldun (signature in the amendment)
+
+## T-60: Limits of the translator (A-78, V-18), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- Library: `limits(*, max_parts=None, recursion=None)`. New module `file_limits.py` reads the call from the syntax tree; `ModelSet.take_limits` applies it after the file is parsed and before its imports are followed.
+- Size: `parts` (`reader/demand.py`) looks at each object once and without recursion; the check runs before `is_false`. The model of V-18 (23 doubling names) ends with the error after 0.3 s.
+- Nesting: `read_and_write_set` puts the old recursion limit back in every case. The error of Python's parser is caught where the file is parsed (`ModelSet.parse`).
+- Overlay: the plain model keeps the line. **Not in the plan:** `overlay/build.py` puts the recursion limit back too, because its check of the plain model reads the line.
+- **Chosen here, not in A-78:** the highest value of both limits is 2147483647, for the option and in the file. Python takes no larger recursion limit and would fail with an OverflowError. The message names the value. A wrong `limits` stops the run at the first one, like a wrong import.
+- The message for too little memory is now "it is too large for the memory"; it was shared with the recursion limit before.
+- Tests first: the 48 red cases of A-78, and 10 new cases in `tests/unit/test_limits.py`, all failing before the code; an 11th (star import) was added with its code and not seen failing.
+- Reported green (working tree, dirty, not a CI run), with the commands from `stages.yaml`: the 11 fast steps (unit 706, accept 918, integrate 21), `smoke` (18), `unit-pilot` (2), `integrate-pilot` (13), `accept-pilot` (59).
+- **The unexplained failure of T-59 came back:** with all 4 pilot steps side by side, `unit-pilot`, `integrate-pilot` and `accept-pilot` had one failure each ("pilot failed to run", exit 2 of the probe tool), `smoke` none. The three passed in full side by side without `smoke`, same code. Ruled out: the SELinux label of the shared pilot folder (16 runs on fresh copies, 4 at a time, all fine), and compiling `Check.java` (`Check.class` is of 2026-12-23). Suspected, not shown: `smoke` runs `./dev image` first, while the other steps start containers of the same image. Until this is known, run `smoke` on its own.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the first code change.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

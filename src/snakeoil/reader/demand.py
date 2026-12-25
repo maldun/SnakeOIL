@@ -3,7 +3,7 @@
 
 import ast
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any
 
 from snakeoil.model import BoolOp, Cond, Condition, Const, Expr, Implies, Not
@@ -78,6 +78,41 @@ def constant_value(node: ast.expr, name: str) -> Const:
         message = f"the value '{name}' is not a constant: {ast.unparse(node)}"
         raise Stop(node, name, message)
     return Const(result)
+
+
+def _inner(expression: Expr) -> list[Expr]:
+    """The expressions right inside this one."""
+    members = [getattr(expression, f.name) for f in fields(expression)]
+    flat = [e for m in members for e in (m if isinstance(m, list) else [m])]
+    return [e for e in flat if isinstance(e, Expr)]
+
+
+def parts(expression: Expr) -> int:
+    """The number of parts of the written-out expression (REQ-RQR-064).
+
+    Local names share their expression, which counts again for each use. Each object is
+    looked at once and without recursion, so the count is fast for any size and depth.
+    """
+    counted: dict[int, int] = {}
+    waiting = [expression]
+    while waiting:
+        inner = _inner(waiting[-1])
+        missing = [e for e in inner if id(e) not in counted]
+        if missing:
+            waiting += missing
+        else:
+            counted[id(waiting.pop())] = 1 + sum(counted[id(e)] for e in inner)
+    return counted[id(expression)]
+
+
+def too_large(constraint: ast.AST, owner: str, limit: int) -> Stop:
+    """The error for a constraint above the part limit (REQ-DGN-029)."""
+    message = (
+        f"the constraint of '{owner}' is too large: written out it has more than "
+        f"{limit} parts, and each use of a local name counts again; change the limit "
+        "with --max-parts N or limits(max_parts=N)"
+    )
+    return Stop(constraint, owner, message)
 
 
 def is_false(expression: Expr) -> bool:
@@ -187,10 +222,12 @@ class BodyReader:
         expressions: Expressions,
         taken: set[str],
         owner: str,
+        max_parts: int,
     ) -> None:
         self.function, self.expressions, self.taken = function, expressions, taken
         self.owner = owner  # the name of the requirement
         self.body = Body()
+        self.size, self.max_parts = 0, max_parts
 
     def read(self) -> Body:
         statements = list(self.function.body)
@@ -238,11 +275,21 @@ class BodyReader:
             statements = statements[1:]
         return statements
 
+    def grow(self, expression: Expr) -> None:
+        """Count a demanded expression; a Stop above the limit.
+
+        Called before anything walks the expression as if it were written out.
+        """
+        self.size += parts(expression)
+        if self.size > self.max_parts:
+            raise too_large(self.function, self.owner, self.max_parts)
+
     def single(self, value: ast.expr) -> Body:
         if _is_true(ast.Return(value=value)):
             message = "the constraint demands nothing"
             raise Stop(self.function, self.function.name, message)
         self.body.constraint, self.body.always = _demanded(value, self.expressions)
+        self.grow(self.body.constraint)
         if is_false(self.body.constraint):
             self.body.false_lines.append(value.lineno)
         return self.body
@@ -268,9 +315,11 @@ class BodyReader:
         if isinstance(statement.test, ast.Tuple):
             raise unsupported(statement, "assert of a tuple: it is always true")
         expression, always = _demanded(statement.test, self.expressions)
-        if is_false(expression):
-            self.body.false_lines.append(statement.lineno)
+        demanded = expression
         if guards:
             guard = guards[0] if len(guards) == 1 else BoolOp("and", guards)
-            expression = Implies(guard, expression)
+            expression = Implies(guard, demanded)
+        self.grow(expression)
+        if is_false(demanded):
+            self.body.false_lines.append(statement.lineno)
         self.body.conditions.append(Condition(expression, always, statement.lineno))

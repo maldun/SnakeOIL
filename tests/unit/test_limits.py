@@ -1,0 +1,194 @@
+# SPDX-License-Identifier: MPL-2.0
+"""The limits of the translator (T-60, A-78): what the acceptance tests leave open."""
+
+import io
+import sys
+from pathlib import Path
+
+import pytest
+
+from snakeoil.model import BinOp, Const, Expr
+from snakeoil.model import Path as AttributePath
+from snakeoil.overlay.build import main as overlay
+from snakeoil.reader.demand import parts
+from snakeoil.translate import main
+
+CLOCK = "class Clock(Part):\n    limit: attribute[float]\n"
+HEAD = "from snakeoil import Part, attribute, requirement\nimport snakeoil as so\n"
+
+
+def deep(names: int = 400) -> str:
+    """A requirement whose local names each add 1 to the one before."""
+    lines = [f"    a{i} = a{i - 1} + 1.0\n" for i in range(1, names)]
+    return (
+        '\n\n@requirement(id="R1")\ndef deep(c: Clock) -> bool:\n    a0 = c.limit\n'
+        + "".join(lines)
+        + f"    return a{names - 1} > 1.0\n"
+    )
+
+
+def call(model: Path, text: str, *options: str) -> tuple[int, str]:
+    """Exit code and messages of a translation of the text."""
+    model.write_text(text, encoding="utf-8")
+    err = io.StringIO()
+    code = main([str(model), *options], stdout=io.StringIO(), stderr=err)
+    return code, err.getvalue()
+
+
+@pytest.mark.req("REQ-SYN-064")
+def test_the_overlay_keeps_the_limits(tmp_path: Path) -> None:
+    """The plain model of a large model needs the same limits.
+
+    Example: `so.limits(max_parts=20000, recursion=5000)` above code that builds a part.
+    """
+    # Given a model with limits and a part that code builds, and the recursion limit
+    model = tmp_path / "m.pyoil"
+    model.write_text(
+        HEAD + "\nso.limits(max_parts=20000, recursion=5000)\n\n\n"
+        "def build(name):\n"
+        "    globals()[name] = type(\n"
+        '        name, (Part,), {"__annotations__": {"v": attribute[float]}}\n'
+        "    )\n\n\n"
+        'build("Bell")\n',
+        encoding="utf-8",
+    )
+    before = sys.getrecursionlimit()
+
+    # When the overlay makes the plain model
+    err = io.StringIO()
+    code = overlay([str(model)], stderr=err)
+
+    # Then the call is in it, and this process has its old recursion limit
+    assert code == 0, err.getvalue()
+    text = (tmp_path / "m.pure.pyoil").read_text()
+    assert "limits(max_parts=20000, recursion=5000)" in text
+    assert sys.getrecursionlimit() == before
+
+
+@pytest.mark.req("REQ-TRN-010")
+def test_the_recursion_limit_of_an_imported_file_does_not_count(tmp_path: Path) -> None:
+    """Python has one limit for the run: the one of the named file.
+
+    Example: `parts.pyoil` says 20000, `m.pyoil` imports it and is nested 400 deep.
+    """
+    # Given an imported file with a recursion limit
+    parts_file = tmp_path / "parts.pyoil"
+    parts_file.write_text(HEAD + "\nso.limits(recursion=20000)\n\n\n" + CLOCK)
+
+    # When a deep model that imports it is translated
+    text = "from snakeoil import requirement\nfrom parts import Clock\n" + deep()
+    code, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then the limit of Python counts
+    assert code == 2
+    assert "recursion limit of Python (1000)" in messages
+
+
+@pytest.mark.req("REQ-TRN-010")
+@pytest.mark.parametrize(
+    ("line", "options"),
+    [("", ("--recursion-limit", "1001")), ("so.limits(recursion=1001)\n", ())],
+    ids=["option", "file"],
+)
+def test_the_old_recursion_limit_is_back_after_an_error(
+    tmp_path: Path, line: str, options: tuple[str, ...]
+) -> None:
+    """A program that calls the translator keeps its own limit.
+
+    Example: 1001 is too low for 400 names; afterwards the old limit is there again.
+    """
+    # Given / When a call that fails at a recursion limit of its own
+    before = sys.getrecursionlimit()
+    text = HEAD + line + "\n\n" + CLOCK + deep()
+    code, messages = call(tmp_path / "m.pyoil", text, *options)
+
+    # Then the message names that limit, and the old one is back
+    assert code == 2
+    assert "(1001)" in messages
+    assert sys.getrecursionlimit() == before
+
+
+@pytest.mark.req("REQ-DGN-030")
+@pytest.mark.req("REQ-TRN-013")
+@pytest.mark.parametrize("setting", ["max_parts", "recursion"])
+def test_a_number_that_python_cannot_take(tmp_path: Path, setting: str) -> None:
+    """Python takes a recursion limit up to 2 ** 31 - 1; more is no crash.
+
+    Example: `--recursion-limit 2147483648`.
+    """
+    # Given a number one above the largest
+    number = str(2**31)
+    option = {"max_parts": "--max-parts", "recursion": "--recursion-limit"}[setting]
+    line = f"so.limits({setting}={number})\n"
+
+    # When it stands in the file, and in the call
+    in_file = call(tmp_path / "m.pyoil", HEAD + line + "\n\n" + CLOCK)
+    in_call = call(tmp_path / "m.pyoil", HEAD + "\n\n" + CLOCK, option, number)
+
+    # Then it is refused like any other wrong value
+    assert in_file[0] == 1
+    assert "whole number" in in_file[1]
+    assert in_call[0] == 2
+    assert in_call[1].startswith("usage: ")
+
+
+@pytest.mark.req("REQ-SYN-064")
+@pytest.mark.parametrize(
+    "above",
+    [
+        '"""What the model is about."""\nimport snakeoil as so\n',
+        (
+            "import snakeoil as so\nfrom snakeoil import public_import\n"
+            "from snakeoil.lib.isq import TorqueValue\npublic_import(TorqueValue)\n"
+        ),
+        "import snakeoil as so\nimport typing\nif typing.TYPE_CHECKING:\n    pass\n",
+    ],
+    ids=["docstring", "public import", "an if"],
+)
+def test_what_may_stand_above_the_limits(tmp_path: Path, above: str) -> None:
+    """Only a definition ends the place of the call.
+
+    Example: a docstring above `so.limits(max_parts=20000)`.
+    """
+    # Given / When a model with something else above the call
+    call_line = "so.limits(max_parts=20000)\n"
+    tail = "\n\nclass Bell(so.Part):\n    pass\n"
+    code, messages = call(tmp_path / "m.pyoil", above + call_line + tail)
+
+    # Then the call is accepted
+    assert code == 0, messages
+    assert "limits" not in messages
+
+
+@pytest.mark.req("REQ-RQR-064")
+def test_parts_are_counted_again_for_each_use() -> None:
+    """A shared expression counts at every use, and depth is no obstacle.
+
+    Example: 100000 additions on one value: 2 * 100000 + 1 parts.
+    """
+    # Given a value added to itself 60 times over, and a chain of 100000 additions
+    doubled: Expr = AttributePath(["c", "limit"])
+    for _ in range(60):
+        doubled = BinOp("+", doubled, doubled)
+    chain: Expr = Const(1.0)
+    for _ in range(100_000):
+        chain = BinOp("+", chain, Const(1.0))
+
+    # When / Then: 60 levels of a full binary tree, and two parts for each addition
+    assert parts(doubled) == 2**61 - 1
+    assert parts(chain) == 200_001
+
+
+@pytest.mark.req("REQ-DGN-030")
+def test_limits_from_a_star_import_are_read(tmp_path: Path) -> None:
+    """No setting is ignored in silence, however `limits` was imported.
+
+    Example: `from snakeoil import *` and `limits(max_parts=0)`.
+    """
+    # Given / When a wrong setting below a star import
+    text = "from snakeoil import *\n\nlimits(max_parts=0)\n\n\n" + CLOCK
+    code, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then it is an error like any other
+    assert code == 1
+    assert "m.pyoil:3:1: error: 'limits' takes" in messages
