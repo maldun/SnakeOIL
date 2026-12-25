@@ -687,8 +687,8 @@ Approved by maldun in the chat (2026-12-24).
 - Demonstrator after this task: the mistakes of V-2 to V-5, V-9 and A-75 give a message instead of silence or a wrong one.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: Verify follows in fresh sessions. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-56: Fix task after the second verification
 Approved by maldun in the chat (2026-12-24).
@@ -712,8 +712,8 @@ Approved by maldun in the chat (2026-12-24).
 - Demonstrator after this task: the mistakes of V-12 and V-13 give a message and the translator ends; V-14 names both definitions.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text and messages of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-57: Fix task after the review of T-56
 Approved by maldun in the chat (2026-12-24).
@@ -742,8 +742,8 @@ Approved by maldun in the chat (2026-12-24).
 - Demonstrator after this task: the input of V-17 gives an error at `class Setting(Setting)` and exit 1.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-58: Unused local name and type parameters (A-77)
 Approved by maldun in the chat (2026-12-24).
@@ -764,8 +764,8 @@ Approved by maldun in the chat (2026-12-24).
 - Demonstrator after this task: the V-15 input gives the warning, the V-16 input an error.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-59: Fix task after the review of T-58
 Approved by maldun in the chat (2026-12-25).
@@ -791,8 +791,8 @@ Approved by maldun in the chat (2026-12-25).
 - Demonstrator after this task: `bool = c.limit > 9.0` gives the warning; a requirement with `@final` and an unused name gives the error alone.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-60: Limits of the translator (A-78)
 Approved by maldun in the chat (2026-12-25).
@@ -850,8 +850,8 @@ Approved by maldun in the chat (2026-12-25).
 - Demonstrator after this task: a model with its own `limits` below `from snakeoil import *` is translated; `limits(max_parts=0)` of the library is still an error.
 - Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-62: A setting twice, and `limits` in the overlay
 Approved by maldun in the chat (2026-12-25).
@@ -876,8 +876,8 @@ Approved by maldun in the chat (2026-12-25).
 - Demonstrator after this task: `so.limits(max_parts=0, max_parts=20000)` is an error; the overlay translates a model that calls its own `limits` while building, and refuses `so.limits` there.
 - Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-63: The file that is too deep (V-23)
 Ordered by maldun in the chat ("fix V-23", 2026-12-25).
@@ -892,8 +892,8 @@ Ordered by maldun in the chat ("fix V-23", 2026-12-25).
 - Demonstrator after this task: a too deeply nested imported file is named in the message.
 - Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-72: Only a top-level call sets limits
 Ordered by maldun in the chat (2026-12-25), after A-81 was signed.
@@ -922,8 +922,8 @@ The numbers T-64 to T-71 are used on `goal/connect.value`.
 - Demonstrator after this task: a model with a sum of 1000 terms and `limits(recursion=20000)` is translated; a `limits` inside a function is no error of `limits`.
 - Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-73: The overlay refuses a requirement that it cannot write, and names it
 Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
@@ -948,8 +948,8 @@ Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
 - Demonstrator after this task: the overlay refuses a model with a requirement function instead of losing it.
 - Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-74: The overlay refuses a version without the decorator
 Ordered by maldun in the chat (2026-12-25).
@@ -964,8 +964,8 @@ Ordered by maldun in the chat (2026-12-25).
 - Demonstrator after this task: the overlay refuses a version whose decorator was forgotten.
 - Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
 
 ### T-75: Long chains of versions are fast again
 Ordered by maldun in the chat (2026-12-25).
@@ -980,5 +980,5 @@ Ordered by maldun in the chat (2026-12-25).
 - Demonstrator after this task: a chain of 400 versions is written in about a second.
 - Done when: all stages of `stages.yaml` green; `examples/` unchanged with the overlay.
 
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
