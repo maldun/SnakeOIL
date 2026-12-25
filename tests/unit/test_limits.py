@@ -363,3 +363,98 @@ def test_a_lambda_at_the_limit(tmp_path: Path, size: int, expected: int) -> None
     # Then only the larger one is refused
     assert code == expected, messages
     assert ("too large" in messages) == bool(expected)
+
+
+@pytest.mark.req("REQ-DGN-030")
+@pytest.mark.parametrize(
+    "settings",
+    [
+        "max_parts=0, max_parts=20000",
+        "max_parts=20000, max_parts=30000",
+        "recursion=2000, max_parts=20000, recursion=3000",
+    ],
+    ids=["a wrong one first", "two allowed ones", "recursion"],
+)
+def test_a_setting_twice_in_one_call(tmp_path: Path, settings: str) -> None:
+    """Python refuses a repeated keyword only when it compiles (V-22).
+
+    Example: `so.limits(max_parts=0, max_parts=20000)`.
+    """
+    # Given / When a call with one setting written twice
+    text = HEAD + f"\nso.limits({settings})\n\n\n" + CLOCK
+    code, messages = call(tmp_path / "m.pyoil", text)
+
+    # Then it is an error of `limits` at its line
+    assert code == 1
+    assert "m.pyoil:4:1: error: 'limits' takes each setting once" in messages
+
+
+BUILD = (
+    "def build(name):\n"
+    "    globals()[name] = type(\n"
+    '        name, (Part,), {"__annotations__": {"v": attribute[float]}}\n'
+    "    )\n\n\n"
+)
+PARTS = "from snakeoil import Part, attribute\n"
+
+
+def plain(model: Path, text: str) -> tuple[int, str]:
+    """Exit code and messages of the overlay for the text."""
+    model.write_text(text, encoding="utf-8")
+    err = io.StringIO()
+    return overlay([str(model)], stderr=err), err.getvalue()
+
+
+@pytest.mark.req("REQ-SYN-064")
+@pytest.mark.parametrize(
+    "text",
+    [
+        PARTS + "\n\ndef limits(x):\n    return x\n\n\n" + BUILD
+        + 'for n in ("Bell",):\n    limits(n)\n    build(n)\n',
+        "import snakeoil as so\n" + PARTS + "\n\nclass Own:\n    def limits(self, x):\n"
+        "        return x\n\n\ndef helper(so, n):\n    so.limits(n)\n\n\n" + BUILD
+        + 'for n in ("Bell",):\n    helper(Own(), n)\n    build(n)\n',
+    ],
+    ids=["own function", "parameter so"],
+)  # fmt: skip
+def test_the_overlay_lets_another_limits_build(tmp_path: Path, text: str) -> None:
+    """Only the function of the library would be lost.
+
+    Example: a loop that calls the author's own `limits(n)` and builds a part.
+    """
+    # Given / When building code that calls something else of this name
+    code, messages = plain(tmp_path / "m.pyoil", text)
+
+    # Then the plain model is written
+    assert code == 0, messages
+    assert "Bell" in (tmp_path / "m.pure.pyoil").read_text()
+
+
+@pytest.mark.req("REQ-SYN-064")
+@pytest.mark.parametrize(
+    "text",
+    [
+        "from snakeoil import limits\n" + PARTS + "\n\n" + BUILD
+        + 'for n in ("Bell",):\n    limits(max_parts=2000)\n    build(n)\n',
+        "import snakeoil as so\n" + PARTS + "\n\n" + BUILD
+        + 'for n in ("Bell",):\n    so.limits(max_parts=2000)\n    build(n)\n',
+        "import snakeoil as so\n" + PARTS
+        + "\n\ndef helper():\n    so.limits(max_parts=2000)\n\n\n" + BUILD
+        + 'for n in ("Bell",):\n    helper()\n    build(n)\n',
+    ],
+    ids=["by name", "by module", "in a helper"],
+)  # fmt: skip
+def test_the_overlay_refuses_the_library_call_in_building_code(
+    tmp_path: Path, text: str
+) -> None:
+    """The plain model would lose the call, and the translator refuses the file.
+
+    Example: `so.limits(max_parts=2000)` in the loop that builds the parts.
+    """
+    # Given / When building code with a call of `snakeoil.limits`
+    code, messages = plain(tmp_path / "m.pyoil", text)
+
+    # Then nothing is written and the message names the call
+    assert code == 1, messages
+    assert "'limits' inside building code would be lost" in messages
+    assert not (tmp_path / "m.pure.pyoil").exists()

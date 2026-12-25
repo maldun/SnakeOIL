@@ -1,5 +1,14 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-62 for V-22 and the overlay is done and committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.
+
+- **State:** V-21, V-22, V-26 (T-61, T-62) and the overlay finding of T-61 are fixed. Details and stage results: `implementation-log.md`.
+- **Open:** V-23 to V-25 and the exception "no warning beside an error" in REQ-DGN-017 and REQ-RQR-050: one amendment (skill `plan-phase`, Sonnet), maldun signs it; V-23 then needs code. The signature of report 5 and the two cells "Accepted by" in report 2.
+
+**Next:** the amendment; all stages in a clean checkout and a review of the commits since report 5 only (Opus, fresh session); then Commit, Deploy, Validate as further below.
+
 ## Start here (2026-12-25: T-61 for V-21 and V-26 is done and committed)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.

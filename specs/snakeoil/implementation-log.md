@@ -1154,3 +1154,13 @@ Approved by: maldun, 2026-11-2
 - Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change.
 - Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml`, one step after another, so `smoke` ran on its own: unit 736, accept 918, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model or specification file changed.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-62: A setting twice, and `limits` in the overlay, 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- V-22: a setting written twice in one call is an error: "'limits' takes each setting once".
+- Overlay: it takes the calls of `library_calls` (T-61) instead of the name `limits`; `limits` left `UNSEEN_CALLS`. Before, a `so.limits(...)` in building code or in its helper gave exit 0 and a plain model without the call.
+- Tests first: 8 new cases in `tests/unit/test_limits.py`. 6 failed before the code. Two passed, as counter cases: `limits` imported by name in building code, and the parameter `so`. The plan named the parameter as a red case; the old check never saw `so.limits`, so it guards the new rule only.
+- Stays: `comment`, `doc` and `public_import` are still matched by name in the overlay (read in the code, not probed).
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml`, one step after another, so `smoke` ran on its own: unit 744, accept 918, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

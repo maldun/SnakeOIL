@@ -25,7 +25,7 @@ TAKEN: Final = frozenset(snakeoil.__all__) | frozenset(dir(builtins))
 SCALAR_TYPES: Final = (bool, int, float, str)
 
 # calls that leave nothing behind when they run, so building code would lose them
-UNSEEN_CALLS: Final = frozenset({"comment", "doc", "limits", "public_import"})
+UNSEEN_CALLS: Final = frozenset({"comment", "doc", "public_import"})
 
 # marks of the vocabulary that a built class carries, in the order they are written
 MARKS: Final = ("abstract", "private", "public", "usage")

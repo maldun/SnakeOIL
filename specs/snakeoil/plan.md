@@ -618,6 +618,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-59 | findings V-19 and V-20 of the review of T-58 | the new unit tests, all stages | T-58 |
 | T-60 | amendment A-78 (V-18) | the 48 red cases, the new unit tests, all stages | T-59 |
 | T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
+| T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
 
 ## Tasks
 
@@ -842,6 +843,32 @@ Approved by maldun in the chat (2026-12-25).
 - Must not touch: protected material, `model.py`, `writer/`, `reader/demand.py` (only on the throwaway copy)
 - Depends on: T-60
 - Demonstrator after this task: a model with its own `limits` below `from snakeoil import *` is translated; `limits(max_parts=0)` of the library is still an error.
+- Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-62: A setting twice, and `limits` in the overlay
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-030 (V-22 of `verification-report-g-behavior-demand-5.md`); A-78 with T-60, item 6, and REQ-SYN-064 (the overlay, found in T-61)
+- Reproduced on the branch before any change (2026-12-25): `so.limits(max_parts=0, max_parts=20000)` gives exit 0 (report 5). In the overlay, building code that calls an own `limits` is refused (log, T-61). Building code that calls `so.limits(...)`, directly or in a helper function, gives exit 0 and a plain model without the call, although the translator refuses the same file.
+- Cause: V-22: `_settings` (`file_limits.py`) collects the settings by name, so the last one counts. Overlay: `_unseen` (`overlay/run.py`) knows a call only by a plain name: it takes every `limits` for the library's and sees no `so.limits`.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-22: a setting twice in one call | an error of `limits` at the line of the call, saying that each setting stands once | new, `tests/unit/test_limits.py`: `max_parts` twice with a wrong first value and with two allowed values, `recursion` twice |
+| 2 | Overlay: an own `limits` in building code | `_unseen` takes the calls of `library_calls` (T-61) instead of the name `limits` | new, same file: own function, parameter `so` |
+| 3 | Overlay: the library's `limits` in building code is not seen | the same change | same file: `so.limits` directly and in a helper function; counter case, passing before and after: `limits` imported by name is refused |
+
+- Read with "stands twice" of REQ-DGN-030, which means the call: V-22 falls under "anything but allowed whole numbers". The amendment for V-23 to V-25 can say "a setting twice" in the text.
+- Stays as it is: `comment`, `doc` and `public_import` are still matched by name in the overlay. From the code, not probed: the same two mistakes are possible there, older than A-78.
+- Not part of it: V-23 to V-25.
+- Touches: `file_limits.py`, `overlay/run.py`, `overlay/constants.py`, `tests/unit/test_limits.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-61
+- Demonstrator after this task: `so.limits(max_parts=0, max_parts=20000)` is an error; the overlay translates a model that calls its own `limits` while building, and refuses `so.limits` there.
 - Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:

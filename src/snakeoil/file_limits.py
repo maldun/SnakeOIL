@@ -75,6 +75,10 @@ def _number(keyword: ast.keyword) -> int | None:
 
 
 def _settings(call: ast.Call) -> Limits:
+    names = [k.arg for k in call.keywords if k.arg]
+    if len(names) > len(set(names)):
+        # Python refuses this only when it compiles; the call is never run
+        raise WrongLimits(call, "'limits' takes each setting once")
     numbers = {str(k.arg): _number(k) for k in call.keywords}
     if call.args or not numbers or None in numbers.values():
         lowest = LOWEST_LIMITS

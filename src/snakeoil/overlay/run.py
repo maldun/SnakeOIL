@@ -23,6 +23,7 @@ from types import CodeType, ModuleType
 import snakeoil
 from snakeoil import vocabulary
 from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
+from snakeoil.limits_calls import library_calls
 from snakeoil.overlay.constants import LANGUAGE_CALLS, UNSEEN_CALLS
 from snakeoil.overlay.problems import DefinitionError, ModelCodeError, OverlayError
 from snakeoil.overlay.rules import Rule, read_rule
@@ -73,6 +74,7 @@ class Run:
     steps: list[Step] = field(default_factory=list)
     trees: dict[str, ast.Module] = field(default_factory=dict)
     rules: dict[type, Rule] = field(default_factory=dict)
+    limits_calls: frozenset[ast.Call] = frozenset()  # those of `snakeoil.limits`
 
 
 @contextmanager
@@ -279,8 +281,12 @@ def _is_kept(run: Run, node: ast.stmt) -> bool:
 
 def _unseen(run: Run, node: ast.stmt) -> None:
     for call in ast.walk(node):
-        name = getattr(call.func, "id", "") if isinstance(call, ast.Call) else ""
-        if name in UNSEEN_CALLS:
+        if not isinstance(call, ast.Call):
+            continue
+        # `limits` is known by its meaning, so an author's own function passes
+        library = call in run.limits_calls
+        name = "limits" if library else getattr(call.func, "id", "")
+        if library or name in UNSEEN_CALLS:
             reason = f"'{name}' inside building code would be lost: write it at the top level"
             raise DefinitionError(str(run.path), getattr(call, "lineno", 0), reason)
 
@@ -354,6 +360,7 @@ def run_steps(run: Run) -> None:
     snapshots: list[tuple[Step, type, object]] = []
     nameless: dict[type, int] = {}
     run.trees[str(run.path)] = run.tree
+    run.limits_calls = frozenset(library_calls(run.tree))
     with _reading_rules(run):
         for node in run.tree.body:
             step = _step(run, node, seen)
