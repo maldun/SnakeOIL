@@ -1,5 +1,14 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25, later): red tests of G-CONNECT.VALUE are committed
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, committed and not pushed; maldun installed the tests. Next: maldun reviews the test code (part of the Plan gate), then the binding map and the task plan.
+
+- **Tests** (also in `staging/connect-value/tree`): `tests/helpers/connect_models.py`, six `test_connect_*.py` files for TC-CON-001 to 025. **Stubs** in `src/snakeoil/model.py`: `Binding`, `AttributeDef.bound`; no `bind` in the library.
+- **Red run** (scratch copy): 53 failed, 3 passed (TC-CON-009 `skills`, TC-CON-010 `shown` and `skills`: no `bind` in them), 2 pilot checks (stage 4) fail at the translation; the 1373 other tests of acceptance, integration and unit pass.
+- **Chosen by the agent:** the placeholder of REQ-LIB-042 has the attributes `instance` and `name`.
+- `third_party/omg-examples` and `third_party/pilot` in this worktree are links to the main checkout (ignored by git).
+
 ## Start here (2026-12-25): Plan of G-CONNECT.VALUE is started, the high-level items wait for maldun
 
 Worktree `.claude/worktrees/connect`, now on branch `goal/connect.value` (from `goal/connect`); the plan work of 2026-12-25 is committed, not pushed. Next: red tests in a fresh session (Sonnet).

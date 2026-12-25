@@ -25,6 +25,7 @@ class AttributeDef:
     type: str
     default: int | float | str | bool | None
     line: int
+    bound: tuple[str, str] | None = None  # IF-002 v11: (member name, attribute name)
 
 
 @dataclass
@@ -108,6 +109,18 @@ class Interface:
     ends: tuple[tuple[str, str], tuple[str, str]]
     line: int
     perform: tuple[str, str] | None = None
+
+
+@dataclass
+class Binding:
+    """A binding: `bind(a, b)`; an end is (member name or None, name) (IF-002 v11).
+
+    The member name is None for an own port of the part. Not a `Member` yet: the reader
+    and the writer of G-CONNECT.VALUE add it.
+    """
+
+    ends: tuple[tuple[str | None, str], tuple[str | None, str]]
+    line: int
 
 
 @dataclass
