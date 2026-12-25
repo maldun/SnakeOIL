@@ -13,6 +13,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-22
 - Note (2026-12-22): wished by maldun, text drafted by the agent. Comes after G-BEHAVIOR.EVENT and before G-BEHAVIOR.RUNS, which needs readable runs. Replaces the error of A-66 (REQ-SRD-127).
+- Note (2026-12-25): maldun adds that a run can verify a requirement, see "Addition" below. The text above and OC-1 to OC-5 are unchanged since the agreement; the addition still has to be agreed.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -22,6 +23,30 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-3 | Given an example run that expects something the model does not do, when it is checked, then the user is told the first line where they disagree and the state the system is in there | FR-9, G-BEHAVIOR OC-6 |
 | OC-4 | Given an example run that waits, when a person reads the language description, then it is clear whether a timer that ends exactly then has already gone off, and what happens when several end during one wait | FR-9 |
 | OC-5 | Given the same model and run, when it is checked twice, then the answer is the same and comes without real waiting | FR-9, G-BEHAVIOR OC-5 |
+
+## Addition: a run verifies a requirement (maldun, 2026-12-25, to be agreed)
+An acceptance criterion about a sequence ("after the start with 5 seconds and 5 seconds of waiting, it rings") cannot be written as a `constraint`, which compares values of one moment. An example run can show it, if it says which requirement it is about. Background and tries: `ideas/outcomes-acceptance-notes.md` (branch `docs/idea-notes`).
+
+**Decided by maldun:** it belongs to this goal, and a run keeps its `assert` lines; it does not return a `bool`. An `assert` also shows at which step the run failed.
+
+Outcome criteria proposed by the agent, not in the table above until agreed:
+| ID | Expected outcome | Derived from |
+|---|---|---|
+| OC-6 | Given an example run that names the requirement it verifies, when it is translated, then the result says that this run verifies this requirement, and other tools accept the result | FR-9 |
+| OC-7 | Given such a run, when it is checked, then the user is told for the requirement whether the run passed, and if not, the first `assert` that failed; and the message does not claim that the requirement always holds | FR-9 |
+
+Form, a sketch of the agent (`verifies` is a proposal):
+```python
+@so.verifies(RingsOnTime)
+def one_use(use: Usage) -> None:
+    use.start(so.seconds(5))
+    use.wait(so.seconds(5))
+    assert use.state is Usage.Alarm
+```
+
+- The run points to the requirement; the requirement does not call the run. A `constraint` holds always, a run shows one course of events.
+- `@requirement` on a function is taken: there the `return` is a condition that always holds (`ideas/alarm-clock-gaps.md`, gap 14).
+- SysML: a `verification def` with steps, `verify requirement` and a verdict (`return verdict : VerdictKind = PassIf(...)`) is accepted by the pilot 2026-09.1 (tried by hand, 2026-12-25). How several `assert` lines become one verdict is open.
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -40,6 +65,10 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Form in SysML | Not tried yet; first task of the prototype |
 | A run without a type (`def one_use(use):`) | Stays silent today (A-66, decision 2); to look at again |
 | `use.start(...)` for editors and type checkers: `start` expects the part, not the machine | Open |
+| Name of the mark that links a run to its requirement | `verifies`, after the word in SysML |
+| May a run verify several requirements, and a requirement have several runs? | Yes to both |
+| May a run verify a requirement that is only prose (an outcome)? | Yes; the run is then the only exact statement about it |
+| Is a requirement without a run reported? | Not by the translator; a matter of the workflow |
 
 ## Split check
 | Suggestion | Decision (split / keep together) | Reason | Date |
