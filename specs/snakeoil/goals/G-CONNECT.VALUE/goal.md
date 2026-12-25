@@ -5,13 +5,14 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-CONNECT
 - Statement: A person states in the model that two values are equal, that a new value equals an existing one, or that values are related by a formula. A closed, reusable part hands its own port on to a part inside, and its ports can be connected wherever it is used.
-- Exit criterion: OC-1 to OC-5 hold for variants 1 to 3 of the sketch, and OC-6 to OC-8 hold; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-5 hold for variants 1 to 3 of the sketch, and OC-6 to OC-8 hold; VAL-005 (variant 3 is added when it is planned).
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect.value
 - Subgoals: –
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-25
+- Note (2026-12-25): VAL-005 set in the exit criterion (maldun, signed `plan-gate-proposals.md`).
 - Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
 - Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below. maldun took it into this subgoal on the same day, together with `connect` to a port of a reused part (questions 8 and 9 of `goals/G-CONNECT/goal.md`); the wording of statement, OC-4 and OC-6 to OC-8 is the agent's draft.
 - Names (maldun, 2026-12-25): the end of a connection is named by the member (`motor.speed`) or by the class (`Motor.speed`), the class only if one member has that type; the relation is written `assert_constraint(...)`.

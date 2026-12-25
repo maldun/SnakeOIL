@@ -558,6 +558,7 @@ none in slice 1 (no performance bound; HR decision).
 | VAL-004 | The list of SysML keywords that must be quoted (123 words rejected by pilot 2026-09.1) is complete for the models people write; further words are added when found | Owner reviews pilot rejections of real models | Stefan Reiterer | descriptive |
 | VAL-001 | The owner can run `./dev check <file>`-style checks on a SysML file and trusts the verdict | Owner runs the pilot on two own SysML files and compares with the pilot's GUI | Stefan Reiterer | descriptive |
 | VAL-002 | The OMG ports (the Flashlight and the six further examples) and the Snake model say the same as the OMG originals or the intended model, and the pilot accepts them | Owner's review of the nine ports (M-A of `manual-tests.md`, A-49), the graph comparison `tools/model_graph.py` and the acceptance checks of the ports | Stefan Reiterer | descriptive |
+| VAL-005 | A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant | maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
 
 ## Scenarios
 

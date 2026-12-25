@@ -36,4 +36,130 @@
         covers: [REQ-SYN-029, REQ-STR-027, REQ-WRT-009]
         what: "the real pilot accepts a redefinition with the same name as the redefined member (`part cyl : Cylinder[4] redefines cyl;`), the form of the Python member `cyl = redefines(Engine.cyl)`"
         command: ".venv/bin/python -m snakeoil.refcheck check specs/snakeoil/prototype/runs/prt-17-redefinition-same-name.sysml"
-    waivers: {}
+    waivers:
+    # G-CONNECT.VALUE (goals/G-CONNECT.VALUE/plan-gate-proposals.md, signed 2026-12-25). T1: forms tried against the
+    # checkers, Python and the pilot (goal record, HR-007). T2: tried with a throwaway bind, scratch files not kept.
+      REQ-DGN-031:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-032:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-033:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-034:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-035:
+        reason: "tried: T1 (the pilot warns only for unrelated types and accepts opposite directions, so the translator checks); the checks themselves are untried"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-036:
+        reason: "tried: T1 (the pilot warns only for unrelated types and accepts opposite directions, so the translator checks); the checks themselves are untried"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-037:
+        reason: "tried: T1 (the pilot warns only for unrelated types and accepts opposite directions, so the translator checks); the checks themselves are untried"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-038:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-039:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-DGN-040:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-LIB-041:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-LIB-042:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SRD-131:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SRD-132:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SRD-133:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SRD-134:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-STR-044:
+        reason: "tried: T2 (the pilot accepts the target SysML); REQ-STR-046 changes only the written name"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-STR-045:
+        reason: "tried: T2 (the pilot accepts the target SysML); REQ-STR-046 changes only the written name"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-STR-046:
+        reason: "tried: T2 (the pilot accepts the target SysML); REQ-STR-046 changes only the written name"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SWR-068:
+        reason: "tried: T2 (the pilot accepts the target SysML); REQ-STR-046 changes only the written name"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SWR-069:
+        reason: "tried: T2 (the pilot accepts the target SysML); REQ-STR-046 changes only the written name"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-065:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-066:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-067:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-068:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-069:
+        reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-070:
+        reason: "tried: T1, T2 (runs and passes the checkers with the values)"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-071:
+        reason: "tried: T1, T2 (runs and passes the checkers with the values)"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-072:
+        reason: "tried: T2 (connect through a part member)"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-073:
+        reason: "tried: T1, T2 (runs and passes the checkers with the values)"
+        decided_by: "maldun"
+        decided: 2026-12-25
+      REQ-SYN-074:
+        reason: "tried: T1, T2 (runs and passes the checkers with the values)"
+        decided_by: "maldun"
+        decided: 2026-12-25

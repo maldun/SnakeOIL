@@ -703,6 +703,7 @@ Every task: protected material is not touched; a finding gets a unit test first;
 - Done when: all stages green
 
 ## Open before the plan gate (maldun)
+Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waivers, VAL-005). Open: 5 and 7.
 1. Sign `binding-map.md` (three rows to decide). `Binding: fixed` is then written on those requirements.
 2. Review the test code of TC-CON-001 to 025.
 3. Approve the low-level requirements that become fixed (all eight are still Draft).

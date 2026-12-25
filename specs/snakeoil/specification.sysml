@@ -11089,6 +11089,14 @@ package Spec_snakeoil {
             attribute 'Who' = "Stefan Reiterer";
             attribute 'Agreement' = "descriptive";
         }
+        requirement def <'VAL-005'> Val005 {
+            // style: row
+            attribute 'ID' = "VAL-005";
+            attribute 'Criterion' = "A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant";
+            attribute 'How we check' = "maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation";
+            attribute 'Who' = "maldun";
+            attribute 'Agreement' = "descriptive";
+        }
         //|
         //| ## Scenarios
         //|
