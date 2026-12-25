@@ -113,7 +113,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | `ideas/attribute_connections_sketch.pyoil`, `ideas/attribute_connections_today.pyoil`; open questions below |
+| Explore | done | `ideas/attribute_connections_sketch.pyoil`, `ideas/attribute_connections_today.pyoil`, `ideas/subsystem-boundary-notes.md`, `ideas/connect-omg-examples.md`; questions 1 to 10 below are decided; closed by maldun in the chat, 2026-12-25 |
 | Plan | open |  |
 | Implement | open |  |
 | Verify | open |  |

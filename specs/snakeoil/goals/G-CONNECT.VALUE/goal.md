@@ -102,7 +102,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | Scope given by G-CONNECT; sketch, variants 1 to 3 |
+| Explore | done | Scope given by G-CONNECT; sketch, variants 1 to 3; closed by maldun in the chat, 2026-12-25 |
 | Plan | open |  |
 | Implement | open |  |
 | Verify | open |  |

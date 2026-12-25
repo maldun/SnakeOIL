@@ -17,7 +17,7 @@ On this branch (`goal/connect`) the next work is G-CONNECT, see its section belo
 | Line | State | Next |
 |---|---|---|
 | New topic | not started | Explore, Opus |
-| G-CONNECT, `goal/connect` | Explore: goal and both subgoals agreed 2026-12-25 | close Explore, then Plan of VALUE (Sonnet) |
+| G-CONNECT, `goal/connect` | Explore done, goal and both subgoals agreed (2026-12-25) | Plan of VALUE (Sonnet) |
 | G-CHECK.NEWTON, `goal/check.newton` | Explore: gate signed, only the prototype is left | round 08 (Sonnet), maldun tries it, then Plan (Sonnet) |
 | G-BEHAVIOR.DEMAND, `goal/behavior.demand` | 2026-12-25: fix task T-60 (amendment A-78) in work | its own handover has the state |
 | MIACode, `~/prog/Python/MIA-code` | our handover file there is committed and pushed | tests the four claims with open models |
@@ -31,7 +31,7 @@ If the new topic changes requirements or given constraints of the top-level spec
 
 Whether this is the "new topic" above was not said: ask maldun.
 
-**Next:** close Explore (its phase row in the three goal files still says "in progress"), then Plan of G-CONNECT.VALUE (skill `plan-phase`, Sonnet). Variant 3 waits for G-BEHAVIOR.DEMAND; the rest of VALUE does not.
+**Next:** Explore is done (2026-12-25). Plan of G-CONNECT.VALUE (skill `plan-phase`, Sonnet). Variant 3 waits for G-BEHAVIOR.DEMAND; the rest of VALUE does not.
 
 **Read first:** `goals/G-CONNECT/goal.md` (ten questions with maldun's decisions at the end), then `ideas/attribute_connections_sketch.pyoil` (eight variants, does not translate, the intended SysML is in the `#|` comments). What works today: `ideas/attribute_connections_today.pyoil`. For ports of reusable parts: `ideas/subsystem-boundary-notes.md`; for the OMG examples: `ideas/connect-omg-examples.md`. Subgoals: `G-CONNECT.VALUE` (variants 1 to 3 and ports of reusable parts), then `G-CONNECT.LINK` (4 to 8).
 
