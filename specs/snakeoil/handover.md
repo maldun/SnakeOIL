@@ -1,5 +1,18 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-74 is done and committed; next is verification report 7)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-27 to V-31 of report 6 are fixed or answered (A-81, T-72, A-82, T-73, T-74). T-74: the overlay refuses a version whose `@requirement(...)` was forgotten. All 15 stages pass on the dirty tree (not a CI run). Details: `implementation-log.md`.
+- **Left to G-OVERLAY (maldun, chat, 2026-12-25):** requirement functions are refused, not written; still left out without a message are a function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file.
+- **Open, for report 7 to judge:** a model that frees the overlay's monitoring tool number (log, T-72); the message "too deeply nested" does not name the requirement (A-81 against REQ-DGN-041); the overlay is slow with many requirements (log, T-74), older than A-81.
+- **Waits for maldun:** the verdicts and "Accepted by" cells of reports 5 and 6 and report 2; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. All stages in a clean checkout, and a review of the commits since report 6 (from `6f24048` on) in a fresh session (Opus), as verification report 7.
+2. Then Commit (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy, Validate as further below.
+
 ## Start here (2026-12-25: T-73 is done and committed; T-74 is next, then verification report 7)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

@@ -242,3 +242,166 @@ def test_every_refusal_of_a_rule_names_the_requirement(
     assert (code, written) == (1, None), messages
     assert f'm.pyoil", line {line_of(text, at)}' in messages
     assert "RuleError: requirement 'Long': the rule cannot be read back" in messages
+
+
+# --- a version without the decorator (T-74) ---------------------------------------
+
+BASE = (
+    MARK + "class Long:\n    subject = Clock\n    longest = 1.0\n"
+    "    constraint = lambda c: c.limit > 0.0\n\n\n"
+)
+BARE = "class Stricter(Long):\n    longest = 0.5\n"
+DECORATED = '@requirement(id="R2")\n' + BARE
+BUILD = (
+    "\n\ndef build(name):\n"
+    "    globals()[name] = type(\n"
+    '        name, (Part,), {"__annotations__": {"v": attribute[float]}}\n'
+    "    )\n\n\n"
+    'build("Bell")\n'
+)
+TYPED = 'type("Stricter", (Long,), {"longest": 0.5})\n'
+
+# text behind the base, the start of the line that is named, the name
+VERSIONS = {
+    "written": (BARE, "class Stricter", "Stricter"),
+    "beside building code": (BARE + BUILD, "class Stricter", "Stricter"),
+    "of a version": (
+        DECORATED + "\n\nclass Third(Stricter):\n    longest = 0.2\n",
+        "class Third",
+        "Third",
+    ),
+    "below another": (
+        BARE + '\n\n@requirement(id="R3")\nclass Third(Stricter):\n    pass\n',
+        "class Stricter",
+        "Stricter",
+    ),
+    "in a loop": (
+        "for n in (1,):\n" + indented(BARE),
+        "class Stricter",
+        "Stricter",
+    ),
+    "by type": ("Stricter = " + TYPED, "Stricter = type", "Stricter"),
+    "by type in a loop": (
+        "for n in (1,):\n    Stricter = " + TYPED,
+        "for n",
+        "Stricter",
+    ),
+    "by type without a name": (TYPED, "type(", "Stricter"),
+    "in a class": ("class Box:\n" + indented(BARE), "class Stricter", "Stricter"),
+    "in a helper": (
+        "def make():\n" + indented(BARE) + "\n\nmake()\n",
+        "class Stricter",
+        "Stricter",
+    ),
+    "overwritten later": (BARE + "\n\nStricter = 3\n", "class Stricter", "Stricter"),
+    "deleted and collected": (
+        BARE + "\n\ndel Stricter\nimport gc\n\ngc.collect()\n",
+        "class Stricter",
+        "Stricter",
+    ),
+    "beside a second base": (
+        "class Extra:\n    pass\n\n\nclass Stricter(Extra, Long):\n    pass\n",
+        "class Stricter",
+        "Stricter",
+    ),
+}
+
+
+@pytest.mark.req("REQ-DGN-041")
+@pytest.mark.parametrize(("body", "at", "name"), VERSIONS.values(), ids=VERSIONS.keys())
+def test_a_version_without_the_decorator_is_named(
+    tmp_path: Path, body: str, at: str, name: str
+) -> None:
+    """The class, its line and the missing decorator are said, nothing is written.
+
+    Example: `class Stricter(Long)` without `@requirement(id="R2")`.
+    """
+    # Given a version that has no decorator
+    text = HEAD + BASE + body
+
+    # When
+    code, messages, written = plain(tmp_path, text)
+
+    # Then
+    assert (code, written) == (1, None), messages
+    assert f'm.pyoil", line {line_of(text, at)}' in messages
+    assert f"requirement '{name}': this version has no @requirement" in messages
+
+
+@pytest.mark.req("REQ-DGN-041")
+def test_a_version_of_an_imported_requirement_is_named(tmp_path: Path) -> None:
+    """The version stands in the named file, its base in another one.
+
+    Example: `from parts import Long` and `class Stricter(Long)`.
+    """
+    # Given
+    (tmp_path / "parts.pyoil").write_text(HEAD + BASE, encoding="utf-8")
+    text = "from parts import Long\n\n\n" + BARE
+
+    # When
+    code, messages, written = plain(tmp_path, text)
+
+    # Then
+    assert (code, written) == (1, None), messages
+    assert f'm.pyoil", line {line_of(text, "class Stricter")}' in messages
+    assert "requirement 'Stricter': this version has no @requirement" in messages
+
+
+@pytest.mark.req("REQ-DGN-041")
+def test_a_version_with_the_decorator_is_not_refused(tmp_path: Path) -> None:
+    """Counter case: a written version stays as it is.
+
+    Example: `@requirement(id="R2")` above `class Stricter(Long)`.
+    """
+    # Given / When
+    code, messages, written = plain(tmp_path, HEAD + BASE + DECORATED + BUILD)
+
+    # Then
+    assert code == 0, messages
+    assert written is not None
+    assert "class Stricter(Long):" in written
+
+
+NO_VERSIONS = {
+    "a part below a part": "class Other(Clock):\n    pass\n",
+    "classes of a helper": (
+        "def make():\n    class A:\n        pass\n\n"
+        "    class B(A):\n        pass\n\n\nmake()\n"
+    ),
+    "a version that never runs": "if False:\n" + indented(BARE),
+}
+
+
+@pytest.mark.req("REQ-DGN-041")
+@pytest.mark.parametrize("body", NO_VERSIONS.values(), ids=NO_VERSIONS.keys())
+def test_a_class_that_is_no_version_is_not_refused(tmp_path: Path, body: str) -> None:
+    """Counter case: only a class that derives from a requirement is looked at.
+
+    Example: `class Other(Clock)`, a part below a part.
+    """
+    # Given / When
+    code, messages, _ = plain(tmp_path, HEAD + BASE + body)
+
+    # Then
+    assert code == 0, messages
+
+
+@pytest.mark.req("REQ-DGN-041")
+def test_a_version_in_an_imported_file_is_left_to_the_check(tmp_path: Path) -> None:
+    """Counter case: the overlay looks at its own file, the core at the imported one.
+
+    Example: `parts.pyoil` with `class Stricter(Long)`, imported by `m.pyoil`.
+    """
+    # Given
+    (tmp_path / "parts.pyoil").write_text(HEAD + BASE + BARE, encoding="utf-8")
+
+    # When
+    code, messages, written = plain(
+        tmp_path,
+        "from snakeoil import Part, attribute\nfrom parts import Clock\n" + BUILD,
+    )
+
+    # Then the error is the core's, at the imported file
+    assert (code, written) == (1, None), messages
+    assert "PlainModelError: 'Stricter' is a version of a requirement" in messages
+    assert "parts.pyoil" in messages

@@ -1209,7 +1209,7 @@ Approved by: maldun, 2026-11-2
 - Requirement functions (`overlay/run.py`): `requirement(...)` of the run now notes a function, too, and the statement that made it ends with an error that names the function and the line of its `def`. It is judged after the statement, so a model cannot catch the refusal. A function counts if it is of the named file, or if the decorator stands there.
 - Refused rules (`overlay/rules.py`): every message starts with "requirement 'Name':"; the line is as before. `overlay/emit.py` passes the name on (not in "Touches": it is the other caller of `read_rule`).
 - **Found by probing, fixed (REQ-DGN-041 covers it, the plan did not name it):** a requirement class inside a class that is not copied (a class without a base class, also one in a loop) was left out without a message. It is now an error at its line.
-- Tests first: `tests/unit/test_overlay_requirement_a82.py` (26 cases). Before the code its 22 refusal cases and the 4 red cases of TC-DGN-041 failed; 5 counter cases passed. One case of mine expected the wrong refusal (a model that catches the `RuleError` is refused by the check for a class without a name, which is older); it was replaced by a rule that is added after the decorator.
+- Tests first: `tests/unit/test_overlay_requirement_a82.py` (25 cases). Before the code its 22 refusal cases and the 4 red cases of TC-DGN-041 failed; 5 counter cases passed. One case of mine expected the wrong refusal (a model that catches the `RuleError` is refused by the check for a class without a name, which is older); it was replaced by a rule that is added after the decorator (seen red on the old source later, with the other 21).
 - **Chosen here, in no requirement:** the two message texts (`NO_FUNCTION`, `NO_INNER_CLASS`); a function without a name of its own is called `<lambda>`; one made by `exec` is reported at the line of the `exec`.
 - **Found, not fixed** (each written without the requirement, exit code 0):
   - a function that an imported file defines and marks when the named file calls it (`parts.make()`);
@@ -1220,3 +1220,17 @@ Approved by: maldun, 2026-11-2
 - Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 769, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 - Open for Verify: the forms above that are not fixed.
+
+## T-74: The overlay refuses a version without the decorator (REQ-DGN-041), 2026-12-25
+- Status: done. Ordered by maldun (chat, 2026-12-25).
+- `overlay/run.py`: after each statement, every class of the model that derives from a marked requirement class is noted with its line. At the end of the run, one without `@requirement(...)` is an error that names the class and says that the decorator is missing; no file. It is judged at the end, because a later statement may still apply the decorator.
+- Tests first: 19 new cases in `tests/unit/test_overlay_requirement_a82.py`. On the source of `68362e9` the 14 refusal cases failed; the 5 counter cases passed.
+- Probed (31 models): also refused are a version of a version, one built by `type(...)`, in a loop, in a helper, nested in a class, of an imported requirement, with a second base, deleted or overwritten later. Not refused: a decorated version, a base class that is no requirement, a plain class, a part below a part.
+- **Stays without a message in the overlay:** a version in code that never runs (`if False`, a helper that is not called). It is no part of the model that ran; the translator reports it.
+- **Stricter than the translator:** a version built by `type(...)` is refused; the translator accepts such a file, because it leaves the statement out with a warning.
+- **Chosen here, in no requirement:** the message text (`NO_DECORATOR`); a version built without a `class` statement is reported at the line of the statement that built it.
+- Examples: the messages, exit codes and results of all 19 files in `examples/` are the same as before, with the translator and the overlay (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 788, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- **Slower:** a chain of versions, each from the one before: 200 of them take 4.3 s instead of 1.0 s. Independent requirements are not slower.
+- **Found, older than A-81, not fixed:** the overlay reads the whole file again for each requirement class with a rule: 200 of them take about 20 s, 1000 are not finished after 55 s; the same on the source of `50b05bd` (report 6).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

@@ -28,6 +28,7 @@ from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
 from snakeoil.file_limits import WrongLimits, read_limits
 from snakeoil.overlay.constants import (
     LANGUAGE_CALLS,
+    NO_DECORATOR,
     NO_FUNCTION,
     NO_INNER_CLASS,
     NO_TOOL,
@@ -95,6 +96,8 @@ class Run:
     # what `requirement(...)` met that may have no place in the plain model
     functions: list[tuple[int, str]] = field(default_factory=list)  # line, name
     inner: dict[type, int] = field(default_factory=dict)  # class in a class -> line
+    requirements: list[type] = field(default_factory=list)  # all that are marked
+    derived: dict[type, int] = field(default_factory=dict)  # from one of them -> line
 
 
 @contextmanager
@@ -211,6 +214,7 @@ def _note_inner(run: Run, cls: type, frame: FrameType) -> None:
 def _declared(run: Run, target: Callable[..., object], frame: FrameType) -> None:
     """Take up what `requirement(...)` was applied to: a class or a function."""
     if isinstance(target, type):
+        run.requirements.append(target)
         _note_inner(run, target, frame)
         _read(run, target)
     else:
@@ -452,12 +456,45 @@ def _check_functions(run: Run) -> None:
         raise DefinitionError(str(run.path), line, NO_FUNCTION.format(name=name))
 
 
+def _class_line(node: ast.stmt, tree: ast.Module, cls: type) -> int:
+    """The line of the `class` that the statement ran; else that of the statement.
+
+    A class made by a function is looked for in the whole file.
+    """
+    places = [node, tree] if "<locals>" in cls.__qualname__ else [node]
+    for place in places:
+        lines = [
+            n.lineno
+            for n in ast.walk(place)
+            if isinstance(n, ast.ClassDef) and n.name == cls.__name__
+        ]
+        if len(lines) == 1:
+            return lines[0]
+    return node.lineno
+
+
+def _note_derived(run: Run, node: ast.stmt) -> None:
+    """Note each class of the model that derives from a requirement class.
+
+    It is noted after the statement that made it, so that the model cannot drop it.
+    """
+    own = run.namespace["__name__"]
+    pending = list(run.requirements)
+    while pending:
+        below: list[type] = type.__subclasses__(pending.pop())
+        pending += below
+        for cls in below:
+            if cls.__module__ == own and cls not in run.derived:
+                run.derived[cls] = _class_line(node, run.tree, cls)
+
+
 def _step(run: Run, node: ast.stmt, seen: set[type]) -> Step:
     before = set(run.namespace)
     run.limits_lines.clear()
     run.inner.clear()
     execute(run, node)
     _check_functions(run)
+    _note_derived(run, node)
     step = Step(node, _is_kept(run, node), _defined(run, seen))
     _check_limits(run, step)
     if not step.kept:
@@ -501,6 +538,17 @@ def _lost_inner(run: Run, seen: set[type], inner: dict[type, int]) -> None:
             raise DefinitionError(str(run.path), line, reason)
 
 
+def _lost_versions(run: Run) -> None:
+    """A version without the decorator would be left out silently (REQ-DGN-041).
+
+    Judged at the end: a later statement may still apply the decorator.
+    """
+    for cls, line in run.derived.items():
+        if "__snakeoil_requirement__" not in vars(cls):
+            reason = NO_DECORATOR.format(name=cls.__name__)
+            raise DefinitionError(str(run.path), line, reason)
+
+
 def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
     for step, cls, state in snapshots:
         if run.namespace.get(cls.__name__) is not cls:
@@ -536,6 +584,7 @@ def run_steps(run: Run) -> None:
                 inner.update(run.inner)
             run.steps.append(step)
             snapshots += [(step, cls, _state(cls)) for cls in step.classes]
+    _lost_versions(run)
     _changes(run, snapshots)
     _lost_inner(run, seen, inner)
     _lost_classes(run, seen, nameless)

@@ -136,6 +136,10 @@ NO_INNER_CLASS: Final = (
     "requirement '{name}': the overlay cannot write a class inside a class that is "
     "not copied"
 )
+NO_DECORATOR: Final = (
+    "requirement '{name}': this version has no @requirement(id=...) decorator, so "
+    "the plain model would leave it out"
+)
 
 # --- the watch on `limits` (REQ-SYN-064) ----------------------------------------------
 
