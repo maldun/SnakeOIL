@@ -786,7 +786,7 @@ class _Reader:
             perform = self.actions.interface_perform(statement, performs[0])
             if perform is None:
                 return None
-        ends = [self.interface_end(arg, before) for arg in call.args]
+        ends = [self.ends.connect_end(arg, before) for arg in call.args]
         if ends[0] is None or ends[1] is None:
             return None
         if ends[0] == ends[1]:
@@ -808,24 +808,6 @@ class _Reader:
             )
             return None
         return performs
-
-    def interface_end(
-        self, arg: ast.expr, before: list[Member]
-    ) -> tuple[str, str] | None:
-        """(nested part, port) of `Part.port`, or None after reporting an error."""
-        if not (isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name)):
-            self.problem(arg, source_name(arg), "an end of connect must be Part.port")
-            return None
-        part, port = arg.value.id, arg.attr
-        nested = [m for m in before if isinstance(m, NestedPart) and m.name == part]
-        if nested and any(
-            isinstance(m, PortUsage) and m.name == port for m in nested[0].members
-        ):
-            return part, port
-        self.problem(
-            arg, f"{part}.{port}", f"'{part}.{port}' is no port of a nested part"
-        )
-        return None
 
     def member(self, statement: ast.stmt, part: str) -> Member | None:
         if isinstance(statement, ast.AnnAssign) and isinstance(

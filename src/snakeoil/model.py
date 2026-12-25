@@ -100,7 +100,7 @@ class PortUsage:
 
 @dataclass
 class Interface:
-    """An interface: `connect(A.p, B.q)`; an end is (nested part name, port name).
+    """An interface: `connect(A.p, B.q)`; an end is (nested part or part member name, port).
 
     `perform` is (action usage name, flow name) for `perform=u.f` (IF-002 v3).
     """

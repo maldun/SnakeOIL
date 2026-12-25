@@ -1,6 +1,10 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-25, after the review of T-66): T-67 is next
+## Start here (2026-12-25, latest): T-67 is done, T-68 is next
+
+Branch `goal/connect.value`, not pushed. Ends by class and `connect` through a part member work (TC-CON-004, 008, 013, 015). **Next: T-68** (own ports, the OMG statements; `plan.md`, last section; Sonnet). Open points: entry T-67 in `implementation-log.md`.
+
+## Start here (2026-12-25, after the review of T-66)
 
 A-83 is installed (`2bc55c7`): only the feature of an end may be inherited or imported, the part member is declared in the same class. The port bug found by the review is fixed (`7ed0e02`). **Next: T-67** (`plan.md`, last section).
 

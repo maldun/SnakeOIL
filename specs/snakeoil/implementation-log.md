@@ -982,3 +982,15 @@ Approved by: maldun, 2026-11-2
   - deeper names (`a.b.c`), formulas and values in attribute definitions keep "unsupported default value".
 - Not covered yet: the types of the two values are not compared (T-70). A declared value from a part member without a value (`motor: Motor`) is accepted until T-69 (REQ-DGN-033). The overlay (another node) was not tried with a declared value.
 - After the review (2026-12-25): a part that redeclares an inherited attribute as a port offered it as a value; fixed, the nearest declaration of a name counts (for `bind` too). Unit tests added for that, for a nested part and for a `@usage` context. More behavior that no requirement states, for Verify: names of a declared value are quoted like those of `bind`; a nested part class can be the source (`= Inner.speed`); a `redefines` member as the source translates, but the model raises `AttributeError` in Python; with an unknown attribute type and a wrong value only the type is reported.
+
+## T-67 (G-CONNECT.VALUE): ends by class, connect through a part member (2026-12-25)
+- Status: done.
+- Done: one rule (`EndResolver.end` and `holder` in `reader/connections.py`) resolves the ends of `bind`, of declared values and of `connect`. `Class.name` names the only single part member of that class and is written with the member name. `connect` reaches a port of a single part member (A-79), the port may be inherited or imported (A-83). A class that two members have is an error naming them. `_Reader.interface_end` became `EndResolver.connect_end`.
+- Tests reported green: TC-CON-004, 008, 013, 015; unit `test_connect_ends.py`; TC-SRD-020, 023 and the F-6 tests. Stages 0 and 1, run one by one with the venv of the main checkout and `PYTHONPATH=src` (node-borders with `/usr/bin/python3`): all pass but `accept` (19 red checks of T-68 to T-70). `-m large` of unit, acceptance, integration, smoke: 38 pass, 52 skip (ported OMG examples not fetched), 1 fails (TC-CON-011, own port, T-68).
+- Decisions not stated by a requirement, for Verify:
+  - a name before the dot is first a member of that name (as Python reads it), only then a class;
+  - `Ref` and `Many` members do not count for `Class.name`: `motor: Motor` beside `spare: Ref[Motor]` is not ambiguous (REQ-SYN-068 says "part member", REQ-DGN-032 "two or more part members");
+  - the class must be the declared type of the member: `Motor.speed` does not name a member of a special type of `Motor`;
+  - `connect` takes only ports typed by a port definition, as before for nested parts; `bind` also takes `Port[...]` and `@port`;
+  - the error of an end of `connect` now reads "is no port of a nested part or of a part member declared before".
+- Not covered yet: `Motor.speed` with a member without a value is accepted (TC-CON-004); T-69 (REQ-DGN-033) must not refuse the class form.
