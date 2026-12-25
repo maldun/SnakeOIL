@@ -1184,3 +1184,17 @@ Approved by: maldun, 2026-11-2
 - Change: texts of REQ-SYN-064, REQ-DGN-026 and 030; more cases for TC-DGN-026, TC-DGN-030 and TC-TRN-020 in one new protected test file; two cases of `test_translate_limits_a78.py` removed. Six new cases are red until T-72.
 - LLS change log: REQ-RQR-061 (open) gets the exception of REQ-DGN-017.
 - Decided by: maldun (signature in the amendment)
+
+## T-72: Only a top-level call sets limits (A-81, V-27, V-29), 2026-12-25
+- Status: done, not committed. Ordered by maldun (chat, 2026-12-25).
+- Translator: `limits_calls.py` looks at top-level statements only (`settings_calls`); the walk through scopes is gone, and with it the recursion that came before the recursion limit of the file (V-27).
+- Overlay (`overlay/run.py`): it watches `snakeoil.limits` with `sys.monitoring` and takes the recursion limit of the file before the run. A rule that is too deep passes as before (exit code 2). `overlay/plain.py` warns of a call that never ran. Tool numbers and messages are in `overlay/constants.py`.
+- Tests first: the drafts of `staging/a81/drafts/` moved to `tests/unit/test_limits_a81.py`. Before the code 8 unit cases and the 6 protected cases failed (14 of 24, as A-81 says). Removed from `tests/unit/test_limits.py`: the 7 failing and the 10 needless cases of A-81.
+- **Finding, fixed:** the design tried for A-81 refused by the statement that ran. A helper with the call, run by a kept statement (`satisfy(R1, by=h())`), was written, and the warning said the call "never ran". That is against decisions 4 and 5. A call in a statement that is not copied is now refused, whichever statement runs it. Test: `test_the_overlay_refuses_a_helper_that_a_kept_statement_runs`, failing before the fix.
+- **Found, not fixed (A-81 does not cover it):** a model that frees the tool number of the overlay (`sys.monitoring.free_tool_id(4)`) ends with a traceback of `overlay/run.py`, "the run of the model gave no result", exit code 2. Nothing is written. A model that frees it and takes it again could hide a call (from the code, not probed).
+- **Chosen here, in no requirement:** "no monitoring tool of Python is free" is reported at line 1. The recursion limit set by `run_steps` is not put back: the child process ends after its one run (a program that calls `run_steps` itself keeps the file's limit).
+- Speed: a part with 10000 attributes, best of 5 translations in one process: 0.59 s before T-61 (`4363c55`), 1.86 s at `2b9a35a`, 0.60 s now.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change, and so are the overlay's messages, exit codes and plain models (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 938, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model file changed.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify: the new limit of A-81 (a model cannot use the tool number that the overlay holds); the finding above that is not fixed.

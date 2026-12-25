@@ -8,11 +8,13 @@ Kept statements are copied as written; building code is replaced by what it buil
 import ast
 import copy
 import itertools
+from collections.abc import Iterator
 from dataclasses import dataclass, field, replace
 
 from snakeoil.constants import LANGUAGE
+from snakeoil.limits_calls import calls_in, imported_calls
 from snakeoil.module_names import ModuleNames
-from snakeoil.overlay.constants import HEADER
+from snakeoil.overlay.constants import HEADER, NEVER_RAN
 from snakeoil.overlay.emit import Emitter
 from snakeoil.overlay.problems import DefinitionError
 from snakeoil.overlay.run import Run, Step
@@ -188,7 +190,19 @@ class _Writer:
         plain = _joined(top, parts, self.run.path.name, self.changed)
         rules = self.run.rules.values()
         said = sorted({(r.line, r.warning) for r in rules if r.warning})
-        return replace(plain, warnings=said)
+        return replace(plain, warnings=sorted({*said, *self.lost_limits()}))
+
+    def lost_limits(self) -> Iterator[tuple[int, str]]:
+        """The calls of `limits` in code that is not copied (REQ-SYN-064).
+
+        One that ran was refused before, so these never ran.
+        """
+        names = imported_calls(self.run.tree)
+        for step in self.run.steps:
+            if step.kept and not any(self.unfinished(c) for c in step.classes):
+                continue
+            for call in calls_in(step.node, names):
+                yield call.lineno, NEVER_RAN
 
     def top_comments(self) -> list[str]:
         """The comment lines at the head of the file, such as the licence line."""

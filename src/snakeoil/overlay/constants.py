@@ -125,3 +125,13 @@ UNREPEATABLE: Final = (
 SEED_RANGE: Final = 10**9
 STRICT: Final = "strict"  # words of the call of the child
 SEEDED: Final = "seeded"
+
+# --- the watch on `limits` (REQ-SYN-064) ----------------------------------------------
+
+# the numbers for tools of `sys.monitoring`, those Python reserves for no one first
+TOOL_NUMBERS: Final = (4, 3, 5, 2, 1, 0)
+TOOL_NAME: Final = "snakeoil.overlay"
+NO_TOOL: Final = (
+    "no monitoring tool of Python is free: calls of 'limits' cannot be watched"
+)
+NEVER_RAN: Final = "this call of 'limits' never ran and is not in the plain model"

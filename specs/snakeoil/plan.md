@@ -620,7 +620,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
 | T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
 | T-63 | finding V-23 (A-80) | the 2 red cases of TC-TRN-020, all stages | T-62, A-80 |
-| T-72 (draft) | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
+| T-72 | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
 | T-73 (draft) | finding V-31, before the merge | the new unit tests, all stages | T-72 |
 
 ## Tasks
@@ -895,6 +895,8 @@ Ordered by maldun in the chat ("fix V-23", 2026-12-25).
 
 ### T-72: Only a top-level call sets limits
 Ordered by maldun in the chat (2026-12-25), after A-81 was signed.
+
+**State (2026-12-25):** done, not committed; all 15 stages green on the dirty tree. One addition to the table below: a helper with the call that a kept statement runs is refused too (log, T-72).
 
 The numbers T-64 to T-71 are used on `goal/connect.value`.
 

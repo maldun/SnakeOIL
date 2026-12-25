@@ -1,5 +1,17 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-72 is done and committed; A-82 for T-73 is signed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** T-72 is done: V-27 and V-29 are fixed, V-28 and V-30 are answered by A-81. All 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged with the translator and the overlay. Details: `implementation-log.md`, T-72.
+- **Found in T-72, not fixed:** a model that frees the overlay's monitoring tool number ends with a traceback of the overlay; nothing is written. maldun decides whether it is fixed or accepted.
+- **Waits for maldun:** the install script of A-82; the verdicts and "Accepted by" cells of reports 5 and 6 and report 2.
+
+**Next, in this order:**
+1. Install A-82 (`staging/a82/install.sh`), then T-73 (skill `implement-phase`, Sonnet; failing tests first). Both before the merge.
+2. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as further below.
+
 ## Start here (2026-12-25: A-81 is signed and installed; T-72 is next, then T-73)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

@@ -1,8 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Draft unit tests for the fix task of A-81; the install script does not copy them.
-
-The task moves them to `tests/unit/`, red before its first code change.
-"""
+"""Top-level limits (T-72, A-81): what the acceptance tests leave open."""
 
 import io
 import sys
@@ -104,6 +101,29 @@ def test_the_overlay_warns_of_a_call_that_never_ran(tmp_path: Path, code: str) -
     line = text[: text.index(CALL)].count("\n") + 1
     assert status == 0, messages
     assert f"m.pyoil:{line}: {NEVER_RAN}" in messages
+
+
+@pytest.mark.req("REQ-SYN-064")
+def test_the_overlay_refuses_a_helper_that_a_kept_statement_runs(
+    tmp_path: Path,
+) -> None:
+    """The helper is building code, whichever statement runs it.
+
+    Example: `satisfy(R1, by=helper())`, where `helper` calls `so.limits`.
+    """
+    # Given a helper with the call, run by a statement that the plain model copies
+    helper = f"def helper():\n    {CALL}\n    return Clock\n\n\n"
+    kept = "\n\nso.satisfy(R1, by=helper())\n"
+    text = PARTS + CLOCK + helper + rule("c.limit > 0.0") + kept
+
+    # When the overlay makes the plain model
+    status, messages = plain(tmp_path / "m.pyoil", text)
+
+    # Then nothing is written: the call ran, it is not one that never did
+    assert status == 1, messages
+    assert "'limits' inside building code would be lost" in messages
+    assert "never ran" not in messages
+    assert not (tmp_path / "m.pure.pyoil").exists()
 
 
 @pytest.mark.req("REQ-SYN-064")

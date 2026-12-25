@@ -23,8 +23,14 @@ from types import CodeType, ModuleType
 import snakeoil
 from snakeoil import vocabulary
 from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
-from snakeoil.limits_calls import library_calls
-from snakeoil.overlay.constants import LANGUAGE_CALLS, UNSEEN_CALLS
+from snakeoil.file_limits import WrongLimits, read_limits
+from snakeoil.overlay.constants import (
+    LANGUAGE_CALLS,
+    NO_TOOL,
+    TOOL_NAME,
+    TOOL_NUMBERS,
+    UNSEEN_CALLS,
+)
 from snakeoil.overlay.problems import DefinitionError, ModelCodeError, OverlayError
 from snakeoil.overlay.rules import Rule, read_rule
 from snakeoil.support.constants import PURE
@@ -54,6 +60,10 @@ _USAGES = (
 )
 
 
+class _TooDeep(RecursionError):
+    """A rule that is too deep to be read, not a failure of the model's code."""
+
+
 @dataclass
 class Step:
     """One top-level statement after it ran."""
@@ -74,7 +84,35 @@ class Run:
     steps: list[Step] = field(default_factory=list)
     trees: dict[str, ast.Module] = field(default_factory=dict)
     rules: dict[type, Rule] = field(default_factory=dict)
-    limits_calls: frozenset[ast.Call] = frozenset()  # those of `snakeoil.limits`
+    limits_lines: list[int] = field(default_factory=list)  # of calls of `limits` ran
+
+
+@contextmanager
+def _watching_limits(run: Run) -> Generator[None]:
+    """Note the line where code of the model calls `snakeoil.limits`.
+
+    The function itself is watched, so a call counts however it is reached.
+    """
+    watch = sys.monitoring
+    tool = next((n for n in TOOL_NUMBERS if watch.get_tool(n) is None), None)
+    if tool is None:
+        raise DefinitionError(str(run.path), 1, NO_TOOL)
+    started, code = watch.events.PY_START, vocabulary.limits.__code__
+
+    def note(*_: object) -> None:
+        caller = sys._getframe(1).f_back  # above this function and `limits`
+        if caller and caller.f_code.co_filename == str(run.path):
+            run.limits_lines.append(caller.f_lineno)
+
+    watch.use_tool_id(tool, TOOL_NAME)
+    watch.register_callback(tool, started, note)
+    watch.set_local_events(tool, code, started)
+    try:
+        yield
+    finally:
+        watch.set_local_events(tool, code, watch.events.NO_EVENTS)
+        watch.register_callback(tool, started, None)
+        watch.free_tool_id(tool)
 
 
 @contextmanager
@@ -113,7 +151,10 @@ def _read(run: Run, cls: type) -> None:
         if frame.f_code.co_filename == path
     )
     place = (path, max(lines, default=0))
-    run.rules[cls] = read_rule(vars(cls)["constraint"], run.trees, place, lines)
+    try:
+        run.rules[cls] = read_rule(vars(cls)["constraint"], run.trees, place, lines)
+    except RecursionError as error:
+        raise _TooDeep from error
 
 
 def model_file(folder: Path, module: str) -> Path:
@@ -207,7 +248,7 @@ def execute(run: Run, node: ast.stmt) -> None:
     code = compile(module, str(run.path), "exec", dont_inherit=True)
     try:
         exec(code, run.namespace)  # noqa: S102 - running the model is the overlay's job (maldun)
-    except (KeyboardInterrupt, OverlayError):
+    except (KeyboardInterrupt, OverlayError, _TooDeep):
         raise
     except BaseException as error:
         raise _failure(run.path, node, error) from error
@@ -283,12 +324,14 @@ def _unseen(run: Run, node: ast.stmt) -> None:
     for call in ast.walk(node):
         if not isinstance(call, ast.Call):
             continue
-        # `limits` is known by its meaning, so an author's own function passes
-        library = call in run.limits_calls
-        name = "limits" if library else getattr(call.func, "id", "")
-        if library or name in UNSEEN_CALLS:
-            reason = f"'{name}' inside building code would be lost: write it at the top level"
-            raise DefinitionError(str(run.path), getattr(call, "lineno", 0), reason)
+        name = getattr(call.func, "id", "")
+        if name in UNSEEN_CALLS:
+            raise _lost(run, name, call.lineno)
+
+
+def _lost(run: Run, name: str, line: int) -> DefinitionError:
+    reason = f"'{name}' inside building code would be lost: write it at the top level"
+    return DefinitionError(str(run.path), line, reason)
 
 
 def _usages(run: Run, node: ast.stmt, before: set[str]) -> None:
@@ -310,10 +353,26 @@ def _state(cls: type) -> list[tuple[str, str, int]]:
     return [*plain, *[(k, "type", id(v)) for k, v in notes.items()], doc]
 
 
+def _check_limits(run: Run, step: Step) -> None:
+    """Refuse a call of `limits` that ran and is not in the plain model.
+
+    That is one in a statement that is not copied, such as a helper, whichever
+    statement ran it, and one that a rule computed away.
+    """
+    computed = any(c in run.rules and run.rules[c].changed for c in step.classes)
+    left_out = [s.node for s in [*run.steps, step] if not s.kept]
+    for line in run.limits_lines:
+        inside = any(n.lineno <= line <= (n.end_lineno or 0) for n in left_out)
+        if computed or not step.kept or inside:
+            raise _lost(run, "limits", line)
+
+
 def _step(run: Run, node: ast.stmt, seen: set[type]) -> Step:
     before = set(run.namespace)
+    run.limits_lines.clear()
     execute(run, node)
     step = Step(node, _is_kept(run, node), _defined(run, seen))
+    _check_limits(run, step)
     if not step.kept:
         _unseen(run, node)
         _usages(run, node, before)
@@ -355,13 +414,23 @@ def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
             raise DefinitionError(str(run.path), step.node.lineno, reason)
 
 
+def _set_recursion_limit(tree: ast.Module) -> None:
+    """Take the recursion limit of the file, as the translator does (REQ-TRN-010)."""
+    try:
+        recursion = read_limits(tree)[0].recursion
+    except WrongLimits:
+        return  # the check of the plain model says what is wrong
+    if recursion:
+        sys.setrecursionlimit(recursion)
+
+
 def run_steps(run: Run) -> None:
     seen: set[type] = set()
     snapshots: list[tuple[Step, type, object]] = []
     nameless: dict[type, int] = {}
     run.trees[str(run.path)] = run.tree
-    run.limits_calls = frozenset(library_calls(run.tree))
-    with _reading_rules(run):
+    _set_recursion_limit(run.tree)  # for the whole run: the process is the model's own
+    with _watching_limits(run), _reading_rules(run):
         for node in run.tree.body:
             step = _step(run, node, seen)
             if not step.kept:

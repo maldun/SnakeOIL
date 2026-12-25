@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from snakeoil.constants import HIGHEST_LIMIT, LOWEST_LIMITS
-from snakeoil.limits_calls import library_calls
+from snakeoil.limits_calls import settings_calls
 
 _DEFINITIONS = (
     ast.ClassDef,
@@ -96,7 +96,7 @@ def read_limits(tree: ast.Module) -> tuple[Limits, int | None]:
 
     Raises WrongLimits at the first wrong call (REQ-DGN-030).
     """
-    calls, places = library_calls(tree), _places(tree)
+    calls, places = settings_calls(tree), _places(tree)
     limits, index = Limits(), None
     for call in calls:
         if id(call) not in places:
