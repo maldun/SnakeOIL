@@ -623,6 +623,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-72 | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
 | T-73 | amendment A-82 (V-31) | the 4 red cases, the new unit tests, all stages | T-72, A-82 |
 | T-74 | a version without the decorator (found in T-73) | the new unit tests, all stages | T-73 |
+| T-75 | finding V-36 (report 7) | the new unit test, all stages | T-74 |
 
 ## Tasks
 
@@ -962,6 +963,22 @@ Ordered by maldun in the chat (2026-12-25).
 - Depends on: T-73
 - Demonstrator after this task: the overlay refuses a version whose decorator was forgotten.
 - Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
+
+- Approved by:
+- Date:
+
+### T-75: Long chains of versions are fast again
+Ordered by maldun in the chat (2026-12-25).
+
+- Finding (V-36, report 7): since T-74 the overlay follows all versions below every requirement again after each statement. A chain of 400 versions takes 20.9 s instead of 1.1 s.
+- Implements: REQ-DGN-041 (A-82), no change of behavior
+- Work: the failing unit test first, then the fix: a class that is marked itself is not followed a second time.
+- Not part of it: the other overlay findings of report 7, moved to `goals/G-OVERLAY/goal.md`.
+- Touches: `overlay/run.py`, `tests/unit/`, `goals/G-OVERLAY/goal.md`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-74
+- Demonstrator after this task: a chain of 400 versions is written in about a second.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the overlay.
 
 - Approved by:
 - Date:

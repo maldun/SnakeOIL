@@ -22,6 +22,21 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given a step that uses a function of a Python module, when its promise is missing, then the user is told where; with the promise, the result shows it as not proven | FR-21, FR-13, FR-26 |
 | OC-5 | Given a plain model that still contains a Python feature, when it is translated, then it is refused with file and line, and nothing of it has run | NFR-3, FR-13, FR-27 |
 
+## Findings taken over
+From the verification of G-BEHAVIOR.DEMAND, moved here by maldun (chat, 2026-12-25). Details: `verification-report-g-behavior-demand-7.md`; the points without a number: `implementation-log.md`, T-73 and T-74. The subgoal of each is set in Plan.
+
+| Finding | What the overlay does today | To do |
+|---|---|---|
+| V-33 | A requirement class whose `@requirement` was forgotten is left out: exit code 0, no message | first of these, because the mistake is easy to make; needs a requirement |
+| V-32 | Loses a requirement class without a message in three forms: a class below `Requirement` inside a class without a base; a class made in a helper that a copied statement runs; a class that a helper of an imported file makes with `type(...)` | message, or write it (REQ-DGN-041) |
+| T-73, two forms | Loses a requirement function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file | message, or write it (REQ-DGN-041) |
+| V-35 | `limits` called through `exec`, `eval` or a thread is lost without a message | message |
+| V-34 | "too large or too deeply nested" names no requirement and no line | A-81 (decision 7) and REQ-DGN-041 contradict each other: settle the text, then the message |
+| T-74, speed | Walks the syntax tree again for each requirement class with a rule: 200 classes take about 20 s | walk it once |
+| V-37, overlay part | Rules of the overlay that no test guards (list in the report) | unit tests |
+
+Proposed by the agent, for Plan: one general rule in place of single forms. Whatever the overlay leaves out and could be part of the model gets a message.
+
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
 |---|---|---|

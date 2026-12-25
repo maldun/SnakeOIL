@@ -479,10 +479,12 @@ def _note_derived(run: Run, node: ast.stmt) -> None:
     It is noted after the statement that made it, so that the model cannot drop it.
     """
     own = run.namespace["__name__"]
+    marked = set(run.requirements)
     pending = list(run.requirements)
     while pending:
         below: list[type] = type.__subclasses__(pending.pop())
-        pending += below
+        # a marked one is in the list already; following it again makes chains slow
+        pending += [cls for cls in below if cls not in marked]
         for cls in below:
             if cls.__module__ == own and cls not in run.derived:
                 run.derived[cls] = _class_line(node, run.tree, cls)

@@ -1,5 +1,18 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: T-75 is done; next are maldun's verdicts and the merge)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** verification report 7 proposes "Verified with accepted deviations". Its finding V-36 (slow chains of versions) is fixed in T-75, after the report. Details: `implementation-log.md`.
+- **Moved to G-OVERLAY (maldun, chat, 2026-12-25):** the overlay findings V-32 to V-35, the overlay part of V-37, the two forms of T-73 and the speed with many requirement classes. List: `goals/G-OVERLAY/goal.md`, "Findings taken over".
+- **Left of report 7:** V-37, the part on `limits_calls.py` (translator): rules without a test; the code was right where probed.
+- **Waits for maldun:** the verdicts of reports 5, 6 and 7; the "Accepted by" cells of reports 2, 6 and 7; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. A short check of T-75 (report 7 was written before it), and the verdicts.
+2. Then Commit (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy, Validate as further below.
+
 ## Start here (2026-12-25: T-74 is done and committed; next is verification report 7)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

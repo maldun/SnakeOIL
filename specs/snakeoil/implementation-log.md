@@ -1234,3 +1234,12 @@ Approved by: maldun, 2026-11-2
 - **Slower:** a chain of versions, each from the one before: 200 of them take 4.3 s instead of 1.0 s. Independent requirements are not slower.
 - **Found, older than A-81, not fixed:** the overlay reads the whole file again for each requirement class with a rule: 200 of them take about 20 s, 1000 are not finished after 55 s; the same on the source of `50b05bd` (report 6).
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-75: Long chains of versions are fast again (V-36), 2026-12-25
+- Status: done. Ordered by maldun (chat, 2026-12-25).
+- `overlay/run.py`, `_note_derived`: a class that is marked itself is not followed again from the class above it. Classes without a mark are still followed.
+- Test first: one case in `tests/unit/test_overlay_requirement_a82.py`. It counts how often the overlay looks below a class, so it does not depend on the speed of the machine. It failed before the fix.
+- Measured: a chain of 100 versions takes 0.4 s, 200 take 0.6 s, 400 take 1.2 s (20.9 s before, report 7).
+- The other overlay findings of report 7 are moved to `goals/G-OVERLAY/goal.md` (maldun, chat, 2026-12-25).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 789, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. `examples/`: all 19 files the same as before, translator and overlay.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

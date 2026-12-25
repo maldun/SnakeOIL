@@ -7,12 +7,15 @@ where the plain model has no place for it.
 The overlay runs a model only in a box: Linux and the program bwrap.
 """
 
+import ast
 import io
+import sys
 from pathlib import Path
 
 import pytest
 
 from snakeoil.overlay.build import main as overlay
+from snakeoil.overlay.run import Run, _note_derived
 
 HEAD = (
     "from snakeoil import Part, attribute, requirement, unsafe\n\n\n"
@@ -405,3 +408,38 @@ def test_a_version_in_an_imported_file_is_left_to_the_check(tmp_path: Path) -> N
     assert (code, written) == (1, None), messages
     assert "PlainModelError: 'Stricter' is a version of a requirement" in messages
     assert "parts.pyoil" in messages
+
+
+# --- long chains of versions (T-75) -----------------------------------------------
+
+
+@pytest.mark.req("REQ-DGN-041")
+def test_a_chain_of_versions_is_followed_once(tmp_path: Path) -> None:
+    """The work after a statement grows with the versions, not with their square.
+
+    Example: 50 versions, each from the one before; every class is looked at once.
+    """
+    # Given a chain in which every class has the decorator
+    namespace: dict[str, object] = {"__name__": "chain"}
+    classes: list[type] = [type("V0", (), {"__module__": "chain"})]
+    for number in range(1, 50):
+        classes.append(type(f"V{number}", (classes[-1],), {"__module__": "chain"}))
+    tree = ast.parse("pass")
+    run = Run(tmp_path / "m.pyoil", "pass", tree, namespace, requirements=classes)
+    looked = 0
+
+    def count(_frame: object, event: str, called: object) -> None:
+        nonlocal looked
+        name = getattr(called, "__name__", "")
+        looked += event == "c_call" and name == "__subclasses__"
+
+    # When
+    sys.setprofile(count)
+    try:
+        _note_derived(run, tree.body[0])
+    finally:
+        sys.setprofile(None)
+
+    # Then every version is noted, and no class was looked at twice
+    assert set(run.derived) == set(classes[1:])
+    assert looked == len(classes)
