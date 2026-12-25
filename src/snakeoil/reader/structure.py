@@ -39,8 +39,8 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.connections import (
     EndResolver,
+    bind_call,
     bound_value,
-    is_bind,
     is_own_value,
 )
 from snakeoil.reader.derivations import DerivationReader
@@ -141,7 +141,10 @@ class _Reader:
         self.packages = PackageReader(self.problem)
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
-        self.ends = EndResolver(self.known_parts, self.many_usages, self.problem)
+        self.valueless: set[int] = set()  # part and port members without a value
+        self.ends = EndResolver(
+            self.known_parts, self.many_usages, self.valueless, self.problem
+        )
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -336,6 +339,9 @@ class _Reader:
         Returns the action usage of an assignment `x = X()`; the rest is ignored.
         """
         if self.packages.claims(statement):
+            return None
+        if bind_call(statement) is not None:
+            self.ends.malformed(statement)  # REQ-DGN-039: not in a part class
             return None
         if isinstance(statement, ast.Assign):
             usage = self.actions.usage(statement)
@@ -679,9 +685,9 @@ class _Reader:
             return self.nested_part(statement)
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
-        bind = is_bind(statement)
+        bind = bind_call(statement)
         if bind is not None:
-            return self.ends.binding(bind, before)
+            return self.ends.statement(statement, bind, before)
         if isinstance(statement, ast.Expr) and _call_named(statement.value, "perform"):
             return self.actions.perform(statement, self.part_ports(owner))
         return self.declared(statement, owner.name, before)
@@ -883,6 +889,8 @@ class _Reader:
             self.problem(statement, name, message)
             return None
         usage = PartUsage(name, type_name, statement.lineno)
+        if statement.value is None:
+            self.valueless.add(id(usage))
         if is_own_value(statement.value, type_name):
             return usage
         return self.marked(statement, usage)
@@ -893,7 +901,10 @@ class _Reader:
         """A port member typed by a port definition; its one value is `P()`."""
         if not is_own_value(statement.value, definition):
             self.no_value(statement, name)
-        return PortUsage(name, definition, conjugated, statement.lineno)
+        usage = PortUsage(name, definition, conjugated, statement.lineno)
+        if statement.value is None:
+            self.valueless.add(id(usage))
+        return usage
 
     def marked(
         self, statement: ast.AnnAssign, usage: PartUsage | None

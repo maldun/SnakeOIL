@@ -1003,3 +1003,15 @@ Approved by: maldun, 2026-11-2
   - an inherited port is no own end (REQ-SYN-069 says "of the same part class"; the same question as for T-65);
   - an own port without a value is accepted until T-69 (REQ-DGN-034);
   - any other plain name keeps the message "is no value or port of a part member declared before" (T-69 refines it).
+
+## T-69 (G-CONNECT.VALUE): faults of the ends (2026-12-26)
+- Status: done.
+- Done: errors for a part member without a value named by `bind`, a declared value or `connect`; for an own typed port without a value; for a `bind` that joins a value and a port; for a `bind` of another shape or at the top level (`reader/connections.py`, `reader/structure.py`). The reader remembers the members written without a value in a set of ids, as for `Many`; IF-002 is unchanged. The messages are inline, so nothing was added in `support/`.
+- Tests reported green: TC-CON-014, 016, 017, 021, 022; unit `test_connect_faults.py`. Stage 0 and 1 checks, run one by one with the venv of the main checkout and `PYTHONPATH=src`: all pass but `accept` (8 red checks of TC-CON-018 to 020, T-70) and `unit` (1 check on the untracked scratch file `examples/my_drive.pyoil`: unused imports). Unit, integration, acceptance and smoke with `-m ""`: 1504 pass, 52 skip, those 9 fail.
+- Question for maldun or Verify (REQ-DGN-034, fixed): an own port written `Port[direction, T]` or as `@port` cannot be given a value (the reader refuses one), so the error is raised for typed ports only and these two stay ends without a value, as in T-68. Such a `Port[...]` model may not pass the type checkers of REQ-SYN-074 (not tried). To decide: keep, refuse these ports as ends, or accept a value for them.
+- Decisions not stated by a requirement, for Verify:
+  - "no value" means nothing is written after the annotation; `subsets(...)` and `redefines(...)` count as a value here;
+  - an end that does not exist is reported as unknown even if its member has no value (one message);
+  - `Class.name` of a member without a value stays accepted (TC-CON-004);
+  - both ends through members without a value give one error each;
+  - any `bind(...)` call at the top level or assigned is an error, without looking at where `bind` was imported from (as for `connect`).
