@@ -619,6 +619,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-60 | amendment A-78 (V-18) | the 48 red cases, the new unit tests, all stages | T-59 |
 | T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
 | T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
+| T-63 | finding V-23 (A-80) | the 2 red cases of TC-TRN-020, all stages | T-62, A-80 |
 
 ## Tasks
 
@@ -870,6 +871,22 @@ Approved by maldun in the chat (2026-12-25).
 - Depends on: T-61
 - Demonstrator after this task: `so.limits(max_parts=0, max_parts=20000)` is an error; the overlay translates a model that calls its own `limits` while building, and refuses `so.limits` there.
 - Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-63: The file that is too deep (V-23)
+Ordered by maldun in the chat ("fix V-23", 2026-12-25).
+
+- Implements: REQ-TRN-011 as changed by A-80
+- Cause: the one handler of `RecursionError` (`translate.py`) knew only the translated file.
+- Work: the limit is caught where the file is known: while loading (the file that is being read) and while writing. For an imported file the message also says that `limits(recursion=N)` counts in the translated file.
+- Tests: the two red cases of `tests/acceptance/translate/test_translate_limits_a80.py` (one fails while loading, one while writing), written and shown red with A-80.
+- Touches: `translate.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-62, A-80
+- Demonstrator after this task: a too deeply nested imported file is named in the message.
+- Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
 
 - Approved by:
 - Date:

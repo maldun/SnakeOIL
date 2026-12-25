@@ -1,5 +1,14 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-25: A-80 is signed and applied; T-63 for V-23 is done)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-23 to V-25 and the exception for REQ-DGN-017 and REQ-RQR-050 are in A-80; V-23 is fixed in T-63. So V-18 to V-26 are fixed or answered. All 15 stages pass on the dirty tree (not a CI run).
+- **Waits for maldun:** the signature of report 5 and the two cells "Accepted by" in report 2. Open question of A-80: whether REQ-DGN-026 and REQ-RQR-061 get the same exception in their texts.
+
+**Next:** all stages in a clean checkout and a review of the commits since report 5 only (Opus, fresh session); then Commit, Deploy, Validate as further below.
+
 ## Start here (2026-12-25: T-62 for V-22 and the overlay is done and committed)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.

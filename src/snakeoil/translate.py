@@ -156,6 +156,9 @@ def load(
         diagnostics.report(stop.problem)
     except ImportStopped as stop:
         print(f"stopped at an error in an imported file{stop.chain}", file=stderr)
+    except RecursionError:
+        # a file that was not read stays the last step
+        raise _too_deep(files.steps[-1].path, path) from None
     say_notes([f.path for f in files.files.values()] or [path], stderr)
     return [] if diagnostics.has_errors else list(files.files.values())
 
@@ -165,6 +168,31 @@ def say_notes(paths: list[Path], stderr: TextIO) -> None:
     for path in paths:
         for note in notes(path):
             print(f"{path}: warning: {note}", file=stderr)
+
+
+def _too_deep(file: Path, named: Path) -> UnreadableFile:
+    """The recursion limit was reached in `file` while `named` was translated.
+
+    Requirements: REQ-TRN-011
+    """
+    reason = (
+        "it is nested too deeply for the recursion limit of Python "
+        f"({sys.getrecursionlimit()}); change the limit with --recursion-limit N "
+        "or limits(recursion=N)"
+    )
+    if file != named:
+        reason += f" in {named}"  # only the limit of the translated file counts
+    return UnreadableFile(file, reason, "")
+
+
+def _write(file: ModelFile, diagnostics: Diagnostics, named: Path) -> str:
+    """The SysML text of one file of the set that `named` begins."""
+    try:
+        return write_structure(
+            file.model, diagnostics, file.requirements, str(file.path)
+        )
+    except RecursionError:
+        raise _too_deep(file.path, named) from None
 
 
 def read_and_write_set(
@@ -186,18 +214,11 @@ def _read_and_write_set(
         if limits.recursion:
             sys.setrecursionlimit(limits.recursion)
         return [
-            (f, write_structure(f.model, diagnostics, f.requirements, str(f.path)))
+            (f, _write(f, diagnostics, path))
             for f in load(path, diagnostics, stderr, limits)
         ]
     except UnreadableFile as error:
         print(f"cannot read {error.path}: {error.reason}{error.chain}", file=stderr)
-    except RecursionError:
-        reason = (
-            "it is nested too deeply for the recursion limit of Python "
-            f"({sys.getrecursionlimit()}); change the limit with --recursion-limit N "
-            "or limits(recursion=N)"
-        )
-        print(f"cannot read {path}: {reason}", file=stderr)
     except MemoryError:
         print(f"cannot read {path}: it is too large for the memory", file=stderr)
     return None

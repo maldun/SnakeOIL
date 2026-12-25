@@ -1170,3 +1170,11 @@ Approved by: maldun, 2026-11-2
 - Change: texts of REQ-DGN-017 and 030, REQ-TRN-009 to 012; more cases for TC-DGN-017, TC-DGN-030 and TC-TRN-020 to 022 in one new protected test file. The cases of V-23 are red until the fix task.
 - LLS change log: REQ-RQR-050 (open) gets the exception of REQ-DGN-017.
 - Decided by: maldun (signature in the amendment)
+
+## T-63: The file that is too deep (V-23), 2026-12-25
+- Status: done, committed when maldun asked. Ordered by maldun (chat, "fix V-23"); the plan entry was not shown before the code.
+- V-23: the message of the recursion limit names the file that is being loaded or written; for an imported file it says that `limits(recursion=N)` counts in the translated file. The one handler in `translate.py` became two, `load` and `_write`, with `_too_deep`.
+- Tests first: the two cases of TC-TRN-020 from A-80 failed before the code (one while loading, one while writing).
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 932, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
