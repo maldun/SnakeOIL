@@ -1,18 +1,22 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26: G-BEHAVIOR.DEMAND is merged into `goal/behavior`; next is Deploy)
+## Start here (2026-12-26: G-BEHAVIOR.DEMAND is merged and pushed; next is Deploy, the user documentation)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
 
-- **State:** maldun signed the verification reports 2 to 8 and the tasks T-55 to T-75. Verdict: Verified with accepted deviations (reports 7 and 8).
-- **Decided by maldun (chat, 2026-12-26):** local stage runs are accepted in place of CI for this merge; there is no CI setup. `merge_gate.py` therefore runs with `--allow-local`.
-- **Merge request:** `merge-request-g-behavior-demand.md`, with the open points and the commands.
-- **Findings for later:** `goals/G-OVERLAY/goal.md`, "Findings taken over". Left here: tests for `limits_calls.py` (V-37).
+- **State:** Verify and Commit are done. Verdict: Verified with accepted deviations (reports 7 and 8, signed by maldun). maldun merged into `goal/behavior` (gate PASS on `5d91726`, then one documentation commit) and pushed both branches at `4dce32a`. Not merged into `main`; that comes with G-BEHAVIOR.
+- **Decided by maldun (chat, 2026-12-26):** local stage runs are accepted in place of CI for this merge, because there is no CI setup. For the next merge this is to be decided again. `merge_gate.py` needs `--allow-local` and a stage run on exactly the merge commit in a clean checkout (`run_stages.py --log` writes into the log of the worktree).
+- **Moved to G-OVERLAY (maldun, chat, 2026-12-25):** the overlay findings of reports 7 and 8: `goals/G-OVERLAY/goal.md`, "Findings taken over". First of them: a forgotten `@requirement` (V-33).
 
 **Next, in this order:**
-1. Done: maldun merged into `goal/behavior` (`5d91726`, fast-forward). `git status -sb` shows if it is pushed.
-2. `goal/connect.value` and `goal/check.newton` take over the new state of `goal/behavior`, if they build on it.
-3. Deploy (P-14: user documentation of the demand forms, `unsafe`, `limits`, `--max-parts` and `--recursion-limit`), Validate (P-8: the validation criterion).
+1. **Deploy (P-14), for Sonnet, not started, waits for maldun's go:** user documentation of the demand forms and their versions, `unsafe` and the message on a helper that is left out, `limits(...)`, `--max-parts` and `--recursion-limit`, and what the overlay refuses and still loses (V-32, V-33). Run every example through the translator. `deployment/current-state.md` still describes G-MVP.
+2. **Validate (P-8):** maldun decides the validation criterion; `goal.md` still says "VAL-nnn to be set in Plan".
+
+**Beside it:**
+- `goal/connect.value` and `goal/check.newton` lack the merged state of `goal/behavior`; each takes it over in its own session and runs all stages. Conflicts are likely in `plan.md`, `handover.md` and `implementation-log.md`.
+- The history is on GitHub without a secrets scan (deferred to G-CONCEPT.DIST, accepted in report 2). The agent advises to run it soon.
+- Tests for some rules of `limits_calls.py` are missing (V-37); the code was right where probed.
+- `REQ-SRD-077`, frozen by G-MVP, got one more sentence in its rationale through A-75. There is no entry in "Joint amendments" of `goals/G-MVP/goal.md`; see the merge request.
 
 ## Start here (2026-12-25: T-75 is done; next are maldun's verdicts and the merge)
 
