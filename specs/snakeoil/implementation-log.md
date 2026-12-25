@@ -1109,3 +1109,17 @@ Approved by: maldun, 2026-11-2
 - Open for Verify:
   - A local name read only by an unused name gets no warning of its own (A-77, proposal 2).
 
+## T-59: Warnings of an unused name (V-19, V-20), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- Fixed (V-19): `_names_read` (`reader/demand.py`) looks for reads only in the statements of the constraint function, without the annotations of local names.
+- Fixed (V-20): `has_error` (`reader/requirements.py`): no warning if an error is reported between the first decorator and the last line of the requirement. Errors of the structure reader count too (type parameters, `@private`; not in the report).
+- Decided by maldun (chat, 2026-12-25): the warnings of REQ-RQR-050 (written `False`) and REQ-RQR-061 (new value in a version) follow the same rule. For 050 this is an exception that the approved texts of REQ-DGN-017 and REQ-RQR-050 do not name.
+- Tests first: 24 cases in `tests/unit/test_demand_reading.py`; 23 failed before the fix, the counter case (an error in another requirement keeps the warning) passed, as it must.
+- Reported green (working tree, dirty, not a CI run): the 11 fast steps with `run_stages.py`; the 4 pilot steps with their commands from `stages.yaml`, side by side.
+- **Seen on the way:** in the first parallel run of the pilot steps `unit-pilot`, `integrate-pilot` and `accept-pilot` had one failure each. Two said "pilot failed to run", the third ended with exit 2 of the probe tool. The three tests passed alone, and the three steps passed in full in a second parallel run, with the same code. The cause is not known; 8 overlapping checks did not show it again.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - The warning stays beside a name clash of two definitions: the writer finds the clash after the reader.
+  - "has no constraint" and "this string is ignored" still appear beside an error; they were not part of the question.
+  - Whether the exception for REQ-RQR-050 should also go into the requirement text, for example with the amendment for V-18.

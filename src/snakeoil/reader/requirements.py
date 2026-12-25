@@ -208,7 +208,7 @@ class _Reader:
             body = Body()
             message = f"requirement '{node.name}' has no constraint"
             self.report(node, node.name, message, "warning")
-        self.warn_body(node.name, body)
+        self.warn_body(node, body)
         return RequirementDef(
             requirement_id,
             node.name,
@@ -231,10 +231,29 @@ class _Reader:
                 return True, annotated
         return declared, subject
 
-    def warn_body(self, owner: str, body: Body) -> None:
+    def has_error(
+        self, node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
+    ) -> bool:
+        """An error was reported between the first decorator and the last line.
+
+        Then its warnings wait for the repair (A-77, decision 4; V-20). The errors of
+        the structure reader count too: it runs before and reports to the same place.
+        """
+        first = min([node.lineno, *(d.lineno for d in node.decorator_list)])
+        last = node.end_lineno or node.lineno
+        return any(
+            p.kind == "error" and p.file == self.file and first <= p.line <= last
+            for p in [*self.diagnostics.problems, *self.pending]
+        )
+
+    def warn_body(
+        self, node: ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef, body: Body
+    ) -> None:
         """The warnings of a constraint that was read (REQ-RQR-050, 063)."""
+        if self.has_error(node):
+            return
         for line in body.false_lines:
-            self.warn_false(owner, line)
+            self.warn_false(node.name, line)
         for local, statement in body.unused:
             message = f"the local name '{local}' is not used: is an assert missing?"
             self.report(statement, local, message, "warning")
@@ -275,7 +294,7 @@ class _Reader:
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
-        self.warn_new_values(values, self.inherited(base))
+        self.warn_new_values(node, values, self.inherited(base))
         return RequirementDef(
             requirement_id,
             node.name,
@@ -328,9 +347,14 @@ class _Reader:
         return False
 
     def warn_new_values(
-        self, values: list[RequirementValue], inherited: dict[str, object]
+        self,
+        node: ast.ClassDef,
+        values: list[RequirementValue],
+        inherited: dict[str, object],
     ) -> None:
         """A version has no constraint that could use a new value (REQ-RQR-061)."""
+        if self.has_error(node):
+            return
         for value in values:
             if value.name not in inherited:
                 message = (
@@ -601,7 +625,7 @@ class _Reader:
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return None
-        self.warn_body(node.name, body)
+        self.warn_body(node, body)
         return RequirementDef(
             requirement_id,
             node.name,

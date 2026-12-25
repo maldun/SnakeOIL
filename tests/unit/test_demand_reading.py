@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
 """Reading demands: the mistakes found while implementing T-53."""
 
+from collections.abc import Callable
+
 import pytest
 
 from snakeoil.diagnostics import Diagnostics, Problem
@@ -488,3 +490,142 @@ def test_type_parameters_on_a_requirement_function_are_an_error() -> None:
     ]
     assert "has type parameters, which are not read" in problems[0].message
     assert model.requirements == []
+
+
+def _function(*statements: str) -> str:
+    """A requirement function with the given lines."""
+    lines = "".join(f"    {s}\n" for s in statements)
+    return f'@requirement(id="R1")\ndef checked(c: Clock) -> bool:\n{lines}'
+
+
+@pytest.mark.req("REQ-DGN-028")
+@pytest.mark.req("REQ-RQR-063")
+@pytest.mark.parametrize(
+    ("body", "name"),
+    [
+        (_method("bool = c.limit > 9.0", _DEMAND, "return True"), "bool"),
+        (_method("Clock = c.limit > 9.0", _DEMAND, "return True"), "Clock"),
+        (
+            _function("requirement = c.limit > 9.0", _DEMAND, "return True"),
+            "requirement",
+        ),
+        (_method("late: late = c.limit > 9.0", _DEMAND, "return True"), "late"),
+        (
+            _method(
+                _UNUSED,
+                "other: late = c.limit > 8.0",
+                "assert other",
+                "return True",
+            ),
+            "late",
+        ),
+    ],
+    ids=["return annotation", "parameter", "decorator", "its own", "another local"],
+)
+def test_a_name_in_an_annotation_or_the_decorator_is_not_read(
+    body: str, name: str
+) -> None:
+    """V-19.
+
+    Example: `bool = c.limit > 9.0` in a function with `-> bool`.
+    """
+    # Given a local name that is written again only in an annotation or the decorator
+    # When it is read
+    model, problems = _read(body)
+    # Then one warning names it at its line, and the requirement is read
+    line = _line(body, f"{name} = " if f"{name} = " in body else f"{name}: ")
+    assert [(p.kind, p.name, p.line) for p in problems] == [("warning", name, line)]
+    assert "is an assert missing?" in problems[0].message
+    assert len(model.requirements) == 1
+
+
+def _read_as_translated(body: str) -> list[Problem]:
+    """All problems of HEADER + body; both readers report to the same place."""
+    source = _HEADER + body
+    diagnostics = Diagnostics()
+    structure = read_source(source, "m.pyoil", diagnostics)
+    read_requirements(source, "m.pyoil", structure, diagnostics)
+    return diagnostics.problems
+
+
+_MARK = '@requirement(id="R1")\n'
+_FALSE = "assert c.limit > 0.0 if c.limit > 1.0 else False"
+_IN_CLASS = "class Checked:\n"
+_LOOP = "    for _ in ():\n        pass\n\n"
+# How a requirement gets an error that does not stop the reading: what is replaced, by what
+_ERRORS_OF_A_CLASS = {
+    "another decorator": (_MARK, f"{_MARK}@final\n"),
+    "a further argument": (_MARK, '@requirement(id="R1", x=1)\n'),
+    "a class keyword": (_IN_CLASS, "class Checked(metaclass=type):\n"),
+    "a statement": (_IN_CLASS, _IN_CLASS + _LOOP),
+    "type parameters": (_IN_CLASS, "class Checked[T]:\n"),
+    "private": (_MARK, f"{_MARK}@private\n"),
+}
+_ERRORS_OF_A_FUNCTION = ("another decorator", "a further argument")
+
+
+@pytest.mark.req("REQ-DGN-028")
+@pytest.mark.req("REQ-DGN-017")
+@pytest.mark.parametrize("demand", [_UNUSED, _FALSE], ids=["unused name", "False"])
+@pytest.mark.parametrize(
+    ("write", "error"),
+    [
+        *((_method, error) for error in _ERRORS_OF_A_CLASS),
+        *((_function, error) for error in _ERRORS_OF_A_FUNCTION),
+    ],
+)
+def test_a_requirement_with_an_error_gives_the_error_alone(
+    write: Callable[..., str], error: str, demand: str
+) -> None:
+    """V-20.
+
+    Example: an unused `late` in a requirement that also has `@final`.
+    """
+    # Given a requirement that gives one warning
+    body = write(demand, _DEMAND, "return True")
+    assert [p.kind for p in _read_as_translated(body)] == ["warning"]
+    # When it also has an error that does not stop the reading
+    old, new = _ERRORS_OF_A_CLASS[error]
+    assert old in body
+    problems = _read_as_translated(body.replace(old, new))
+    # Then there is only the error
+    assert [p.kind for p in problems] == ["error"]
+
+
+@pytest.mark.req("REQ-DGN-026")
+@pytest.mark.parametrize("error", ["another decorator", "a statement"])
+def test_a_new_value_in_a_version_with_an_error_gives_the_error_alone(
+    error: str,
+) -> None:
+    """V-20, for a version.
+
+    Example: `longets = 5.0` in a version that also has `@final`.
+    """
+    # Given a version that gives a new value, which alone is a warning
+    body = _version("longets = 5.0")
+    assert [p.kind for p in _read_as_translated(body)] == ["warning"]
+    # When it also has an error that does not stop the reading
+    if error == "a statement":
+        body += _LOOP
+    else:
+        body = body.replace("class Version", "@final\nclass Version")
+    problems = _read_as_translated(body)
+    # Then there is only the error
+    assert [p.kind for p in problems] == ["error"]
+
+
+@pytest.mark.req("REQ-DGN-028")
+def test_an_error_elsewhere_keeps_the_warning() -> None:
+    """V-20, counter case.
+
+    Example: `@final` on another requirement, above or below the one with `late`.
+    """
+    # Given a requirement with an unused local name between two others with an error
+    wrong = '@requirement(id="{0}")\n@final\nclass {0}(Base):\n    pass\n\n\n'
+    base = _BASE.replace('"R1"', '"R0"')
+    middle = _method(_UNUSED, _DEMAND, "return True") + "\n\n"
+    body = base + wrong.format("Above") + middle + wrong.format("Below")
+    # When they are read
+    problems = _read_as_translated(body)
+    # Then the warning is still there
+    assert [p.kind for p in problems] == ["error", "warning", "error"]

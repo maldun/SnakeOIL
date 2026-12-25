@@ -615,6 +615,7 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 | T-56 | findings V-12 to V-14 of the second verification | a new unit test per finding, all stages | T-55 |
 | T-57 | finding V-17 of the review of T-56 | the new unit tests, all stages | T-56 |
 | T-58 | amendment A-77 (V-15, V-16) | the 5 red cases, the new unit tests, all stages | T-57 |
+| T-59 | findings V-19 and V-20 of the review of T-58 | the new unit tests, all stages | T-58 |
 
 ## Tasks
 
@@ -753,6 +754,33 @@ Approved by maldun in the chat (2026-12-24).
 - Must not touch: protected material, `model.py`, `writer/`
 - Depends on: T-57, A-77
 - Demonstrator after this task: the V-15 input gives the warning, the V-16 input an error.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by:
+- Date:
+
+### T-59: Fix task after the review of T-58
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-028, REQ-RQR-063 (V-19); A-77, decision 4 (V-20), both of `verification-report-g-behavior-demand-4.md`
+- Reproduced on the branch before any change (2026-12-25): the five inputs of V-19 give exit 0 and no message; those of V-20 give the error and the warning. **Not in the report:** the warning also appears beside errors of the structure reader (type parameters or `@private` on a requirement class).
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-19: a name in an annotation or the decorator counts as read | `BodyReader.locals` (`reader/demand.py`) looks for reads only in the statements of the function, without the annotations of local names. Decorator, parameters and return annotation are not statements, so they fall out | new, `tests/unit/test_demand_reading.py`: local names `bool`, `Clock`, `requirement` (function), `late: late = ...`, and `other: late = ...` below `late` |
+| 2 | V-20: the warning of an unused name beside an error | `reader/requirements.py` gives it only if no error is reported between the first decorator and the last line of the requirement, whichever reader reported it | new, same file: `@final` and a further argument, each on a class and a function; a class keyword; an unsupported statement in the class; type parameters and `@private` on a class |
+| 3 | The same rule for REQ-RQR-050 (written `False`) and REQ-RQR-061 (new value in a version) (decided below) | the same check | new, same file: each warning beside `@final` and beside an unsupported statement |
+
+- **Question for maldun:** shall the warnings of REQ-RQR-050 and REQ-RQR-061 follow V-20 too? Proposal: yes, both. Then one rule holds for all three, and the warning comes in the next run, after the repair of the error. For 061 T-55 (item 10) already says so. For 050 it is new: the approved texts of REQ-DGN-017 and REQ-RQR-050 name no exception, so the decision is recorded here and in the log.
+  - Answer: yes, both (maldun, chat, 2026-12-25).
+- Tried on a throwaway copy with items 1 to 3 (2026-12-25): all 1539 fast tests pass, all inputs above behave as wanted. The new unit tests are not written yet; format, types, complexity and the pilot were not run on it. The code is not kept.
+- Stays as it is: the warning beside a name clash of two definitions (the writer finds it, after the reader); the warnings "has no constraint" and "this string is ignored" beside an error.
+- Not part of it: V-18.
+- Touches: `reader/demand.py`, `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-58
+- Demonstrator after this task: `bool = c.limit > 9.0` gives the warning; a requirement with `@final` and an unused name gives the error alone.
 - Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
 
 - Approved by:

@@ -128,6 +128,24 @@ def _local(statement: ast.stmt) -> tuple[str, ast.expr] | None:
     return None
 
 
+def _names_read(statements: list[ast.stmt]) -> set[str]:
+    """The names that the statements read; an annotation reads none (REQ-RQR-063)."""
+    nodes = [node for statement in statements for node in ast.walk(statement)]
+    annotations = {
+        id(inner)
+        for node in nodes
+        if isinstance(node, ast.AnnAssign)
+        for inner in ast.walk(node.annotation)
+    }
+    return {
+        node.id
+        for node in nodes
+        if isinstance(node, ast.Name)
+        and isinstance(node.ctx, ast.Load)
+        and id(node) not in annotations
+    }
+
+
 def _demanded(node: ast.expr, expressions: Expressions) -> tuple[Expr, bool]:
     """An expression, unwrapped from `always(...)`."""
     match node:
@@ -208,11 +226,7 @@ class BodyReader:
 
         A name that nothing in the function reads is noted (REQ-RQR-063).
         """
-        read = {
-            node.id
-            for node in ast.walk(self.function)
-            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)
-        }
+        read = _names_read(statements)
         while statements and (found := _local(statements[0])) is not None:
             name, value = found
             if name in self.taken or name in self.expressions.names:
