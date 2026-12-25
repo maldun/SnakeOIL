@@ -123,9 +123,9 @@ Specification checks, compared with `1cf04f3`: SysML parse by the pilot 0 errors
 ### Accepted deviations
 | Deviation | Reason proposed | Accepted by | Date |
 |---|---|---|---|
-| V-18, growth of the result | unusual input, nothing is lost; a limit needs an amendment |  |  |
-| V-19, missed warning | only with names nobody is likely to choose |  |  |
-| V-20, warning beside an error | the warning is true, nothing is written |  |  |
+| V-18, growth of the result | unusual input, nothing is lost; a limit needs an amendment | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-19, missed warning | only with names nobody is likely to choose | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-20, warning beside an error | the warning is true, nothing is written | Mal'Dun Finsterschreck | 2026-12-26 |
 
 ## Way back, if they are not accepted
 1. V-19 and V-20: one small task, failing tests first. V-19: leave annotations and decorators out of the names that are read. V-20: no warning if the requirement has an error; decide whether REQ-RQR-050 (written `False`) and 061 follow.

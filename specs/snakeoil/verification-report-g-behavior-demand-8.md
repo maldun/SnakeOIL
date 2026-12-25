@@ -76,9 +76,9 @@ Clean detached checkout of `10f6d0c`, new Python 3.12 environment from `requirem
 ### Accepted deviations
 | Deviation | Reason proposed | Accepted by | Date |
 |---|---|---|---|
-| V-38, metaclass that cannot be hashed | hardly anybody writes this; nothing is lost silently |  |  |
-| V-39, missing test | the code is right where probed |  |  |
-| V-40, three points missing in the list | they stand in report 7 and in the log |  |  |
+| V-38, metaclass that cannot be hashed | hardly anybody writes this; nothing is lost silently | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-39, missing test | the code is right where probed | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-40, three points missing in the list | they stand in report 7 and in the log | Mal'Dun Finsterschreck | 2026-12-26 |
 
 ## Not checked
 - CI run; the SysML parse; the pilot on my probes

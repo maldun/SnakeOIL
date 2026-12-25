@@ -102,8 +102,8 @@ The four deviations signed in the first report (P-1, P-4, P-6, P-16) stay in for
 
 | Deviation | Reason | Accepted by |
 |---|---|---|
-| P-13 secrets scan not run | deferred to G-CONCEPT.DIST (maldun, 2026-12-24; noted in its `goal.md`). The branch may be merged and pushed without it. Risk: a secret in the history would be public after a push | |
-| bandit, semgrep, pip-audit not run again | deferred to G-CONCEPT.DIST likewise. They were clean at `7e6107c`; five source files changed since, the lock file did not. The ruff `S` rules pass | |
+| P-13 secrets scan not run | deferred to G-CONCEPT.DIST (maldun, 2026-12-24; noted in its `goal.md`). The branch may be merged and pushed without it. Risk: a secret in the history would be public after a push |owner |
+| bandit, semgrep, pip-audit not run again | deferred to G-CONCEPT.DIST likewise. They were clean at `7e6107c`; five source files changed since, the lock file did not. The ruff `S` rules pass |owner |
 
 ## Automated checks (local run, no CI)
 | Check | Result |

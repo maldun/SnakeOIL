@@ -133,13 +133,13 @@ Specification checks, compared with `50b05bd`: SysML parse by the pilot 0 errors
 ### Accepted deviations
 | Deviation | Reason proposed | Accepted by | Date |
 |---|---|---|---|
-| V-32, three forms of a lost class | unusual forms, older; G-OVERLAY |  |  |
-| V-33, requirement class without its decorator | no approved text covers it, older; G-OVERLAY |  |  |
-| The two forms of T-73 with an imported file | left to G-OVERLAY in the chat, says the handover |  |  |
-| V-34, message of a rule that is too deep | nothing is lost; A-81 decided it |  |  |
-| V-35, `limits` through `exec` or a thread | hardly anybody writes this |  |  |
-| V-36, slow chains of versions | hundreds of versions in one chain are rare |  |  |
-| V-37, missing tests | the code is right where probed |  |  |
+| V-32, three forms of a lost class | unusual forms, older; G-OVERLAY | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-33, requirement class without its decorator | no approved text covers it, older; G-OVERLAY | Mal'Dun Finsterschreck | 2026-12-26 |
+| The two forms of T-73 with an imported file | left to G-OVERLAY in the chat, says the handover | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-34, message of a rule that is too deep | nothing is lost; A-81 decided it | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-35, `limits` through `exec` or a thread | hardly anybody writes this | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-36, slow chains of versions | hundreds of versions in one chain are rare | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-37, missing tests | the code is right where probed | Mal'Dun Finsterschreck | 2026-12-26 |
 
 ## Way back
 If maldun does not accept V-32 or V-33: one small task in `overlay/run.py`, failing tests first.

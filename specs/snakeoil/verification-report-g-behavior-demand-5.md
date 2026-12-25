@@ -15,9 +15,9 @@
 
 Proposed by: Claude Opus 5.6, 2026-12-25
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck
 
-Date:
+Date: 2026-12-26
 
 ## New findings
 | # | Finding | Requirement | From | Destination | Severity |
@@ -124,12 +124,12 @@ Specification checks, compared with `43ceee7`: SysML parse by the pilot 0 errors
 ### Accepted deviations
 | Deviation | Reason proposed | Accepted by | Date |
 |---|---|---|---|
-| V-21, another `limits` is refused | rare; an error, nothing is lost |  |  |
-| V-22, a setting twice | rare; Python itself refuses the file |  |  |
-| V-23, the named file in the message | the advice in it is right |  |  |
-| V-24, exit 1 for two limits of the parser | the message is better than the one asked for |  |  |
-| V-25, highest value not in the text | no model needs more |  |  |
-| V-26, missing test | the code is right |  |  |
+| V-21, another `limits` is refused | rare; an error, nothing is lost | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-22, a setting twice | rare; Python itself refuses the file | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-23, the named file in the message | the advice in it is right | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-24, exit 1 for two limits of the parser | the message is better than the one asked for | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-25, highest value not in the text | no model needs more | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-26, missing test | the code is right | Mal'Dun Finsterschreck | 2026-12-26 |
 
 ## Way back, if they are not accepted
 1. V-21, V-22 and V-26: one small task, failing tests first (V-26: a test that fails with the mistake described above).

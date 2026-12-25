@@ -17,9 +17,9 @@
 
 Proposed by: Claude Opus 5.6, 2026-12-25
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck
 
-Date:
+Date: 2026-12-26
 
 ## New findings
 | # | Finding | Requirement | From | Destination | Severity |
@@ -150,9 +150,9 @@ Specification checks, compared with `4363c55`: SysML parse by the pilot 0 errors
 ### Accepted deviations
 | Deviation | Reason proposed | Accepted by | Date |
 |---|---|---|---|
-| V-28, three rare forms | nothing is lost without a message |  |  |
-| V-29, missing tests | the code is right |  |  |
-| V-30, texts of two requirements | decided in the chat; only the texts are behind |  |  |
+| V-28, three rare forms | nothing is lost without a message | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-29, missing tests | the code is right | Mal'Dun Finsterschreck | 2026-12-26 |
+| V-30, texts of two requirements | decided in the chat; only the texts are behind | Mal'Dun Finsterschreck | 2026-12-26 |
 
 ## Way back
 1. V-27: one small fix task, failing tests first: a sum of 1000 terms with `limits(recursion=N)` in the same file, for the translator and for the overlay. V-28 and V-29 fit into it, since the same module is rewritten.

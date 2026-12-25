@@ -15,9 +15,9 @@ This is the kind of loss for which the first two reports said "Not verified". Th
 
 Proposed by: Claude Opus 5.6, 2026-12-24
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck
 
-Date:
+Date: 2026-12-26
 
 ## New finding
 | # | Finding | Requirement | Destination | Severity |
