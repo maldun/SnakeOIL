@@ -1376,8 +1376,8 @@
 ### REQ-SRD-133 – Resolve ends
 - Level: low   Subject: StructureReader
 - Group: Connection reading
-- Text: The StructureReader shall resolve an end against the members declared before it, including inherited and imported ones, and give the member name.
-- Rationale: One rule for bind, declared values and connect. Inherited members follow the rules of the general types.
+- Text: The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported.
+- Rationale: One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.
 - Parent: REQ-SYN-067
 - Priority: Must
 - Verification method: Test
@@ -1385,7 +1385,7 @@
 - Verified by: TC-CON-003
 - Binding: fixed
 - Status: Approved
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83
 
 ### REQ-SRD-134 – Bind of an end with itself
 - Level: low   Subject: StructureReader

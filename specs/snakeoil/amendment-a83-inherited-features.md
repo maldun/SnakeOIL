@@ -1,6 +1,6 @@
-# Amendment A-83: only the feature of an end may be inherited (proposed)
+# Amendment A-83: only the feature of an end may be inherited (approved)
 
-Status: proposed. Raised by the review of T-66 and the session of T-65 (G-CONNECT.VALUE, 2026-12-25). Kind: relax.
+Status: approved. Raised by the review of T-66 and the session of T-65 (G-CONNECT.VALUE, 2026-12-25). Kind: relax.
 
 ## Why
 REQ-SRD-133 says an end resolves against the members declared before it, "including inherited and imported ones". Its parent REQ-SYN-067 limits the end to a member "declared earlier in the same part class". With `motor` declared in `Base`, `class D(Base)` cannot write `bind(motor.speed, ...)` or `= motor.speed`: Python raises `NameError`, because a class body does not see inherited names. A model accepted by the translator could then not run (REQ-SYN-073).
@@ -17,5 +17,5 @@ No code change: the translator already does this. No protected check changes: TC
 ## Install
 After signing, from the root of the worktree: `bash specs/snakeoil/staging/a83/install.sh`
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-25

@@ -1913,13 +1913,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-132:Parent:REQ-SYN-066' from 'REQ-SRD-132' to 'REQ-SYN-066';
         dependency 'REQ-SRD-132:Verified by:TC-CON-012' from 'REQ-SRD-132' to 'TC-CON-012';
         requirement def <'REQ-SRD-133'> ReqSrd133 {
-            doc /* The StructureReader shall resolve an end against the members declared before it, including inherited and imported ones, and give the member name. */
+            doc /* The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported. */
             attribute '@Title' = "Resolve ends";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Connection reading";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "One rule for bind, declared values and connect. Inherited members follow the rules of the general types.";
+            attribute 'Rationale' = "One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.";
             attribute 'Parent' = "REQ-SYN-067";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1927,7 +1927,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verified by' = "TC-CON-003";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83";
         }
         dependency 'REQ-SRD-133:Parent:REQ-SYN-067' from 'REQ-SRD-133' to 'REQ-SYN-067';
         dependency 'REQ-SRD-133:Verified by:TC-CON-003' from 'REQ-SRD-133' to 'TC-CON-003';

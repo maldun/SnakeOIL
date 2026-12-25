@@ -47,7 +47,7 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 
 | To decide | Proposal | Question |
 |---|---|---|
 | REQ-LIB-042 | open → **fixed** | The red test asks the placeholder of `motor.speed` for `.instance` and `.name`, names I chose. Keep them fixed, or shall the test ask only that the model runs and an unknown name raises? |
-| REQ-SRD-133 | open → **fixed** | An end may be an inherited member (REQ-SYN-067 says "declared earlier in the same part class"). Imported members are in the text and have no check; a unit test comes in T-65. |
+| REQ-SRD-133 | open → **fixed** | The feature of an end may be inherited; the part member itself is declared earlier in the same part class (REQ-SYN-067; A-83). Imported features have a unit test (T-65). |
 | REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
 
 Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 23 requirements of the root node are all fixed.
