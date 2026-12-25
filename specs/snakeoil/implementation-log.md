@@ -1186,7 +1186,7 @@ Approved by: maldun, 2026-11-2
 - Decided by: maldun (signature in the amendment)
 
 ## T-72: Only a top-level call sets limits (A-81, V-27, V-29), 2026-12-25
-- Status: done, not committed. Ordered by maldun (chat, 2026-12-25).
+- Status: done, committed when maldun asked (`510b2b5`). Ordered by maldun (chat, 2026-12-25).
 - Translator: `limits_calls.py` looks at top-level statements only (`settings_calls`); the walk through scopes is gone, and with it the recursion that came before the recursion limit of the file (V-27).
 - Overlay (`overlay/run.py`): it watches `snakeoil.limits` with `sys.monitoring` and takes the recursion limit of the file before the run. A rule that is too deep passes as before (exit code 2). `overlay/plain.py` warns of a call that never ran. Tool numbers and messages are in `overlay/constants.py`.
 - Tests first: the drafts of `staging/a81/drafts/` moved to `tests/unit/test_limits_a81.py`. Before the code 8 unit cases and the 6 protected cases failed (14 of 24, as A-81 says). Removed from `tests/unit/test_limits.py`: the 7 failing and the 10 needless cases of A-81.
@@ -1198,3 +1198,8 @@ Approved by: maldun, 2026-11-2
 - Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 938, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model file changed.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 - Open for Verify: the new limit of A-81 (a model cannot use the tool number that the overlay holds); the finding above that is not fixed.
+
+## Amendment A-82 (drafted 2026-12-25): requirements the overlay cannot write
+- Source: V-31 of `verification-report-g-behavior-demand-6.md`. Text: `amendment-a82-overlay-refuses-lost-requirements.md`; installed with `staging/a82/install.sh`.
+- Change: new REQ-DGN-041 and TC-DGN-041 in one new protected test file. Four of its six cases are red until T-73.
+- Decided by: maldun (signature in the amendment)

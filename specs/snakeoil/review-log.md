@@ -853,3 +853,5 @@
 | TC-DGN-030 | check | a5f059509c53 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
 | TC-TRN-020 | check | d98a4e2c62a5 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
 | TC-DGN-026 | check | 4b0b891be302 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
+| REQ-DGN-041 | requirement | 6f6cea496ffd | maldun | 2026-12-25 | approved | amendment A-82, signed by maldun, recorded by install script |
+| TC-DGN-041 | check | 7bddb6af8c22 | maldun | 2026-12-25 | approved | amendment A-82, signed by maldun, recorded by install script |

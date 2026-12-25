@@ -544,6 +544,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-TRN-022 | REQ-TRN-013 | component | each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options | exit code 2 and the usage with both options; the counter case is written; 2147483647 is accepted, 2147483648 gives the usage | exact (stage 1) |
 | TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
 | TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit | exact (stage 1) |
+| TC-DGN-041 | REQ-DGN-041 | component | a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file | one error that names the class or function and its line, exit code 1, and no file; the counter cases are written | exact (stage 1) |
 | TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
 | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
@@ -4034,6 +4035,12 @@ package Snake {
 - Then: one error at the line of the call that names `limits` and what is wrong with it, and nothing is written
 - And: for these too one error at the line of the call
 - And: a counter case gives the one message of its place, none of `limits`, and no limit
+
+### TC-DGN-041 – Requirement that the overlay cannot write
+- Verifies: REQ-DGN-041
+- Given: a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file
+- When: the overlay makes the plain model
+- Then: one error that names the class or function and its line, exit code 1, and no file; the counter cases are written
 
 ### TC-LIB-040 – Limits in the library
 - Verifies: REQ-LIB-040

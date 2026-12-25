@@ -923,30 +923,26 @@ The numbers T-64 to T-71 are used on `goal/connect.value`.
 - Approved by:
 - Date:
 
-### T-73: The overlay says that it cannot write a requirement function (draft, before the merge)
-- Finding: V-31 of `verification-report-g-behavior-demand-6.md`. `@requirement(id="R1") def r(c: Clock) -> bool: ...`: the overlay ends with exit code 0 and "wrote ...", and the plain model has no R1. Older than G-BEHAVIOR.DEMAND's last tasks; with and without building code. A method `constraint` that uses values, and a version, are refused with a `RuleError`, so they are not lost in silence.
+### T-73: The overlay refuses a requirement that it cannot write, and names it
+Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
+
+- Finding: V-31 of `verification-report-g-behavior-demand-6.md`. `@requirement(id="R1") def r(c: Clock) -> bool: ...`: the overlay ends with exit code 0 and "wrote ...", and the plain model has no R1; with and without building code. A method `constraint`, with or without values, and a version of it are refused with a `RuleError` that gives the line but does not name the requirement.
+- Implements: REQ-DGN-041 (A-82, with its three decisions), TC-DGN-041
 - Cause: `_read` (`overlay/run.py`) reads rules of classes only (`"constraint" not in vars(cls)`), and a `def` statement is not copied.
-- Wanted: an error that names the requirement and the line of the function, nothing written, exit code 1. Full support is later work of G-OVERLAY (A-71 notes it).
-- Requirement: no approved text clearly covers it. NFR-3 ("unsupported input never produces output that looks valid") and FR-24 rule the loss out at the top level. REQ-DGN-003 speaks of "a construct outside the supported subset", and a requirement function is inside the subset that the translator supports. The overlay has no low-level requirements. So a text is needed, or maldun says that REQ-DGN-003 covers it.
-- Work: the failing unit tests first, shown red, then the fix. Only functions of the named file: an imported file is not rewritten.
+- Work: the failing unit tests first, shown red together with the 4 red cases of `tests/acceptance/translate/test_overlay_requirement_a82.py`, then the fix. Only functions of the named file: an imported file is not rewritten. Full support is later work of G-OVERLAY (A-71 notes it).
 
-| # | Item | Test that fails first |
+| # | Item | Test |
 |---|---|---|
-| 1 | the error, without building code | new, `tests/unit/`: exit code 1, the id and the line, no file |
-| 2 | the same with building code | same file |
-| 3 | counter case, passing before and after: a requirement class with a lambda is kept | same file |
+| 1 | a requirement function is an error that names the function and the line of its `def`; exit code 1, no file | protected, red: function, with and without building code |
+| 2 | every refusal of a rule starts with "requirement 'Name':"; the line stays as it is | protected, red: method with a value, version; a unit test for a method without values and for a refused lambda |
+| 3 | counter cases, passing before and after | protected: a class with a lambda, a requirement function in an imported file |
 
-- Seen with a trial refusal (throwaway clone, not kept): it refuses the two forms, and no existing test outside the slow markers and `pilot` changes its result.
 - After it, a model with a requirement function cannot go through the overlay at all, also one that needs no building code; the translator still takes it.
-- Touches: `overlay/run.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Touches: `overlay/run.py`, if needed `overlay/rules.py` and `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
 - Must not touch: protected material, `model.py`, `writer/`
-- Depends on: T-72 (same file)
+- Depends on: T-72, A-82 signed and installed
 - Demonstrator after this task: the overlay refuses a model with a requirement function instead of losing it.
-- Done when: all stages of `stages.yaml` green; `examples/` unchanged.
-
-| Open question | Proposal |
-|---|---|
-| Does an approved text cover the refusal? | No. A new REQ-DGN item (its number at the amendment; 031 to 033 are used on `goal/connect.value`), an amendment of its own, not A-81: "If the overlay cannot write a requirement of a model into the plain model, then the SnakeOILSystem shall report an error naming the requirement and its line, and write no file." |
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
 
 - Approved by:
 - Date:

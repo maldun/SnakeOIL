@@ -72,6 +72,7 @@ Share fixed: 34 of 71 (48%)
 | REQ-TRN-013 | Bad limit | SnakeOILSystem | fixed | what the author is told or can set |
 | REQ-SYN-064 | Limits in the file | SnakeOILSystem | fixed | what the author is told or can set |
 | REQ-DGN-030 | Wrong call of limits | SnakeOILSystem | fixed | what the author is told or can set |
+| REQ-DGN-041 | Requirement that the overlay cannot write | SnakeOILSystem | fixed | what the author is told |
 | IF-006 | Requirement model interface | Reader | fixed | interface between reader and writer |
 | REQ-RQR-055 | Form of a requirement function | RequirementReader | fixed | an error the author sees, with no top-level item |
 | REQ-RQR-057 | Float values | RequirementReader | fixed | decides Real or Integer in the output, no top-level item |
@@ -126,6 +127,7 @@ Share fixed: 34 of 71 (48%)
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
+| 0 | 2026-12-25 | REQ-DGN-041 | new → fixed | verification V-31 | A-82 | maldun |
 | 0 | 2026-12-25 | REQ-DGN-030 | relax | verification report 6 | A-81 | maldun |
 | 0 | 2026-12-25 | REQ-DGN-026 | relax | verification report 6 | A-81 | maldun |
 | 0 | 2026-12-25 | REQ-DGN-017 | relax | verification report 5 | A-80 | maldun |

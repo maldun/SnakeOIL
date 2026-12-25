@@ -1202,6 +1202,8 @@ package SnakeOILArchitecture {
     satisfy reqSyn064 by system;
     requirement reqDgn030 : Spec_snakeoil::requirements::ReqDgn030;
     satisfy reqDgn030 by system.diagnostics;
+    requirement reqDgn041 : Spec_snakeoil::requirements::ReqDgn041;
+    satisfy reqDgn041 by system.diagnostics;
     requirement reqLib036Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib036;
     satisfy reqLib036Node by system.languageLibrary;
     requirement reqLib037Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib037;
