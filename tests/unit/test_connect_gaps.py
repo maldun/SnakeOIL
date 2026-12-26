@@ -79,8 +79,7 @@ def test_a_unit_type_reached_through_two_files_keeps_its_base(tmp_path: Path) ->
         "units": "class Speed(float):\n    pass\n",
         "motors": "from units import Speed\n\n\n"
         "class Motor(Part):\n    speed: attribute[Speed]\n",
-        "gears": "from motors import Motor\n\n\n"
-        "class Gear(Motor):\n    pass\n",
+        "gears": "from motors import Motor\n\n\nclass Gear(Motor):\n    pass\n",
         "main": "from gears import Gear\n\n\n"
         "class Box(Part):\n    gear: Gear = Gear()\n"
         "    total: attribute[float] = gear.speed\n",
