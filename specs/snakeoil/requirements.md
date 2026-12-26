@@ -2208,8 +2208,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-028
 - Binding: fixed
-- Status: Draft
-- History: new by A-86, 2026-12-26
+- Status: Approved
+- History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
 
 ### REQ-DGN-044 – Connected ports of different definitions
 - Level: top   Subject: SnakeOILSystem
@@ -2222,8 +2222,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-025, TC-CON-029
 - Binding: fixed
-- Status: Draft
-- History: new by A-86, 2026-12-26
+- Status: Approved
+- History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
 
 ## Assumptions
 

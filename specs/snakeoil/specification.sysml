@@ -3155,8 +3155,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-028";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-86, 2026-12-26";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26";
         }
         dependency 'REQ-DGN-043:Parent:HR-008' from 'REQ-DGN-043' to 'HR-008';
         dependency 'REQ-DGN-043:Verified by:TC-CON-028' from 'REQ-DGN-043' to 'TC-CON-028';
@@ -3174,8 +3174,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-025, TC-CON-029";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-86, 2026-12-26";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26";
         }
         dependency 'REQ-DGN-044:Parent:HR-008' from 'REQ-DGN-044' to 'HR-008';
         dependency 'REQ-DGN-044:Verified by:TC-CON-025' from 'REQ-DGN-044' to 'TC-CON-025';
