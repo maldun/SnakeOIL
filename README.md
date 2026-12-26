@@ -16,6 +16,7 @@ A part class can say that two values or ports are the same, or connect the ports
 - A member or own port that is named this way has a value of its own class: `motor: Motor = Motor()`, `reader: Conjugate[P] = P()`.
 - `Motor.speed` names the member of class `Motor` if the class has exactly one such member.
 - Both ends of a `bind` are values or both are ports, with types that fit and, for ports, the same definition and direction.
+- `connect` joins two partners: two ports of one definition need `Conjugate[...]` on exactly one of them, else it is an error. Ports of different definitions are a warning and the interface is written.
 - A type or port definition is the one of its file: two files that each define `Speed` define two types.
 - A port written `Port[...]` or `@port` has a definition of its own: `bind(a.r, b.r)` works for the same port of the same class only, and an own port of this kind cannot be an end (type it by a `PortDef`).
 - Not yet: formulas (`a + b`), deeper paths (`a.b.c`), `assert_constraint`.
