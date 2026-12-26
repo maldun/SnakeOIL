@@ -2194,8 +2194,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-026
 - Binding: fixed
-- Status: Draft
-- History: new by A-84, 2026-12-26
+- Status: Approved
+- History: new by A-84, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
 
 ## Assumptions
 
