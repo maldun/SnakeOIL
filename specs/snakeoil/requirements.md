@@ -13,7 +13,7 @@
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
-| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007, REQ-DGN-041 |
+| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007, REQ-DGN-041, REQ-DGN-045 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008 |
@@ -27,7 +27,7 @@
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
 | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
 | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061, REQ-SYN-063 |
-| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
+| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050, REQ-SYN-075 |
 | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
 | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022, REQ-DGN-028 |
 | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
@@ -758,6 +758,20 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-25 added by amendment A-82 (signed by maldun)
+
+### REQ-DGN-045 – One name from two general types
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a part class inherits members with the same name from two general types of which neither derives from the other, and does not declare that name itself, then the SnakeOILSystem shall report a warning naming the class, the member and both general types.
+- Rationale: Python takes the first one, SysML has no order and keeps both. Example: `class A(K, L)` with `x` in `K` and in `L`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-045
+- Binding: fixed
+- Status: Draft
+- History: new by A-87, 2026-12-26
 
 ### REQ-DGN-008 – Missing return True
 - Level: top   Subject: SnakeOILSystem
@@ -2148,6 +2162,20 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-075 – Inherited members in constraints and guards
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall accept in a constraint or a guard a member that a part inherits from a general type.
+- Rationale: A common base class with values is ordinary Python. Example: `assert a.mass < 1.0` with `mass` declared in the general class of `A`.
+- Parent: FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SYN-075
+- Binding: fixed
+- Status: Draft
+- History: new by A-87, 2026-12-26
 
 ### REQ-SYN-061 – Name and prose of a requirement function
 - Level: top   Subject: SnakeOILSystem

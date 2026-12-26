@@ -1914,7 +1914,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-132:Parent:REQ-SYN-066' from 'REQ-SRD-132' to 'REQ-SYN-066';
         dependency 'REQ-SRD-132:Verified by:TC-CON-012' from 'REQ-SRD-132' to 'TC-CON-012';
         requirement def <'REQ-SRD-133'> ReqSrd133 {
-            doc /* The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported. */
+            doc /* The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported; of several inherited members with that name it is the one Python finds. */
             attribute '@Title' = "Resolve ends";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1925,13 +1925,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-CON-003";
+            attribute 'Verified by' = "TC-CON-003, TC-CON-030";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83; text changed by A-87";
         }
         dependency 'REQ-SRD-133:Parent:REQ-SYN-067' from 'REQ-SRD-133' to 'REQ-SYN-067';
         dependency 'REQ-SRD-133:Verified by:TC-CON-003' from 'REQ-SRD-133' to 'TC-CON-003';
+        dependency 'REQ-SRD-133:Verified by:TC-CON-030' from 'REQ-SRD-133' to 'TC-CON-030';
         requirement def <'REQ-SRD-134'> ReqSrd134 {
             doc /* If both ends of a bind are the same, then the StructureReader shall read the binding and report a warning naming it and its line. */
             attribute '@Title' = "Bind of an end with itself";

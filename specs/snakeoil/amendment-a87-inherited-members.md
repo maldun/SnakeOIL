@@ -1,8 +1,8 @@
-# Amendment A-87: inherited members, one rule for all uses (proposed)
+# Amendment A-87: inherited members, one rule for all uses (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. Raised by FB-05 and FB-06; F-22 of the third Verify is included. Decided by maldun in chat, 2026-12-26: Python's order plus a warning, and before variant 3. Kind: tighten (FB-05), new requirement (FB-06), test requirement corrected (F-22).
+Status: approved. Raised by FB-05 and FB-06; F-22 of the third Verify is included. Decided by maldun in chat, 2026-12-26: Python's order plus a warning, and before variant 3. Kind: tighten (FB-05), new requirement (FB-06), test requirement corrected (F-22).
 
 ## Why
 **FB-05.** Two unrelated general classes may use one name for different things:

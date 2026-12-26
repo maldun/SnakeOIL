@@ -273,7 +273,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-013:Parent:REQ-RDR-008' from 'REQ-RQR-013' to 'REQ-RDR-008';
         dependency 'REQ-RQR-013:Verified by:TC-RQR-013' from 'REQ-RQR-013' to 'TC-RQR-013';
         requirement def <'REQ-RQR-014'> ReqRqr014 {
-            doc /* If an attribute path names a member that the part does not have, then the RequirementReader shall report an error naming the member. */
+            doc /* If an attribute path names a member that the part neither has nor inherits, then the RequirementReader shall report an error naming the member. */
             attribute '@Title' = "Unknown member";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -286,7 +286,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-014";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; text changed by A-87";
         }
         dependency 'REQ-RQR-014:Parent:REQ-RDR-009' from 'REQ-RQR-014' to 'REQ-RDR-009';
         dependency 'REQ-RQR-014:Verified by:TC-RQR-014' from 'REQ-RQR-014' to 'TC-RQR-014';

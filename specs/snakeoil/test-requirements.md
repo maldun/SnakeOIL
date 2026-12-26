@@ -1117,18 +1117,18 @@
 - Status: Approved
 
 ### TR-CON-009 – A warning is counted
-- Applies to: TC-CON-024
-- Requirement: REQ-SRD-134
+- Applies to: TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045
+- Requirement: REQ-SRD-134, REQ-DGN-044, REQ-DGN-045
 - Group: Connecting checks
 - Kind: unit
-- Text: The check shall require exactly one warning, exit code 0 and the written `bind` line.
+- Text: The check shall require exactly the warnings that its scenario names, exit code 0 and, where the scenario has one, the written statement. For TC-CON-030 this is the second model.
 - Rationale: A check that only looks for exit code 0 passes without the warning.
 - Credibility aspect: reference accuracy
 - Verified by: known answer
 - Status: Approved
 
 ### TR-CON-010 – Isolation of the connecting checks
-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030
 - Requirement: REQ-SYN-065
 - Group: Connecting checks
 - Kind: setup
@@ -1150,7 +1150,7 @@
 - Status: Approved
 
 ### TR-DEM-001 – Expected results of the demand forms come from the requirements
-- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057
+- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057, TC-SYN-075
 - Requirement: REQ-RQT-006
 - Group: Demand checks
 - Kind: unit
@@ -1161,7 +1161,7 @@
 - Status: Approved
 
 ### TR-DEM-002 – Problems are checked by kind, line, name and effect
-- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-RQR-055, TC-RQW-024
+- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-RQR-055, TC-RQW-024, TC-SYN-075, TC-DGN-045
 - Requirement: REQ-DGN-008
 - Group: Demand checks
 - Kind: unit
@@ -1172,7 +1172,7 @@
 - Status: Approved
 
 ### TR-DEM-003 – The new checks can fail
-- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039
+- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039, TC-SYN-075, TC-DGN-045
 - Requirement: REQ-SYN-043
 - Group: Demand checks
 - Kind: setup

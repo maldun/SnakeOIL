@@ -191,7 +191,7 @@
 ### REQ-RQR-014 – Unknown member
 - Level: low   Subject: RequirementReader
 - Group: Problems
-- Text: If an attribute path names a member that the part does not have, then the RequirementReader shall report an error naming the member.
+- Text: If an attribute path names a member that the part neither has nor inherits, then the RequirementReader shall report an error naming the member.
 - Rationale: Example: `t.speed` where Thermostat has no member speed.
 - Parent: REQ-RDR-009
 - Priority: Must
@@ -199,7 +199,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RQR-014
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; text changed by A-87
 
 ### REQ-RQR-015 – Unsupported expression
 - Level: low   Subject: RequirementReader

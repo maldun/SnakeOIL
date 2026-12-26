@@ -1054,6 +1054,10 @@ package SnakeOILArchitecture {
     satisfy reqDgn043 by system.reader.structureReader;
     requirement reqDgn044 : Spec_snakeoil::requirements::ReqDgn044;
     satisfy reqDgn044 by system.reader.structureReader;
+    requirement reqDgn045 : Spec_snakeoil::requirements::ReqDgn045;
+    satisfy reqDgn045 by system.reader.structureReader;
+    requirement reqSyn075 : Spec_snakeoil::requirements::ReqSyn075;
+    satisfy reqSyn075 by system.reader.requirementReader;
     requirement reqLib041Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib041;
     satisfy reqLib041Node by system.languageLibrary;
     requirement reqLib042Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib042;

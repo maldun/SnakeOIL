@@ -528,6 +528,7 @@
 | TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
 | TC-CON-028 | REQ-DGN-043 | end-to-end | 1 | a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own | the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message | exact (stage 1) |
 | TC-CON-029 | REQ-DGN-044 | end-to-end | 1 | definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]` | each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q` | exact (stage 1) |
+| TC-CON-030 | REQ-SRD-133 | end-to-end | 1 | `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)` | the first: exit code 1, no output, an error at the line of the `connect` naming `a.x`; the second: exit code 0, the interface is written, only the warning of REQ-DGN-045 | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
 
@@ -543,6 +544,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-SYN-048 | REQ-SYN-048 | component | a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0` | the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0` | exact (stage 1) |
 | TC-SYN-049 | REQ-SYN-049 | component | a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late` | the block `not (c.elapsed > c.limit)` | exact (stage 1) |
 | TC-SYN-050 | REQ-SYN-050 | component | the same condition once as `p` and once as `always(p)` | the two blocks are equal | exact (stage 1) |
+| TC-SYN-075 | REQ-SYN-075 | component | a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares | the first two: exit code 0, the result holds `a.mass < 1.0`; the third: exit code 1, no output, one error at that line naming `weight` | exact (stage 1) |
 | TC-SYN-061 | REQ-SYN-061 | component | a requirement function `limit_is_positive` with the docstring `The limit is above zero.` | the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */` | exact (stage 1) |
 | TC-SYN-062 | REQ-SYN-062 | component | a top-level function `third` decorated with `unsafe` next to a part and a requirement | one warning naming `third` and its line, saying unsafe code remains | exact (stage 1) |
 | TC-SYN-063 | REQ-SYN-063 | component | values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False` | `default = 86400.0` with type `Real` and `default = true` with type `Boolean` | exact (stage 1) |
@@ -574,6 +576,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
 | TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit | exact (stage 1) |
 | TC-DGN-041 | REQ-DGN-041 | component | a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file | one error that names the class or function and its line, exit code 1, and no file; the counter cases are written | exact (stage 1) |
+| TC-DGN-045 | REQ-DGN-045 | component | classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A` | both: exit code 0; the first: exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second: no message | exact (stage 1) |
 | TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
 | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
 | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
@@ -3981,6 +3984,12 @@ package Snake {
 - When: each is translated
 - Then: each ends with exit code 0, holds the interface, and reports one warning at that line naming both ends, `P` and `Q`
 
+### TC-CON-030 – The inherited member Python finds
+- Verifies: REQ-SRD-133
+- Given: `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)`
+- When: each is translated
+- Then: the first ends with exit code 1, writes no output, and reports an error at the line of the `connect` naming `a.x`; the second ends with exit code 0, holds the interface, and reports only the warning of REQ-DGN-045
+
 ### TC-SYN-043 – Requirement as a function
 - Verifies: REQ-SYN-043
 - Given: `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0`
@@ -4032,6 +4041,12 @@ package Snake {
 - When: it is translated
 - Then: the two blocks are equal
 - And: only the second has `// always` above it
+
+### TC-SYN-075 – Inherited members in constraints and guards
+- Verifies: REQ-SYN-075
+- Given: a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares
+- When: each is translated
+- Then: the first two end with exit code 0 and hold `a.mass < 1.0`; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`
 
 ### TC-SYN-061 – Name and prose of a requirement function
 - Verifies: REQ-SYN-061
@@ -4251,6 +4266,12 @@ package Snake {
 - Given: a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file
 - When: the overlay makes the plain model
 - Then: one error that names the class or function and its line, exit code 1, and no file; the counter cases are written
+
+### TC-DGN-045 – One name from two general types
+- Verifies: REQ-DGN-045
+- Given: classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A`
+- When: each is translated
+- Then: both end with exit code 0; the first reports exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second reports no message
 
 ### TC-LIB-040 – Limits in the library
 - Verifies: REQ-LIB-040

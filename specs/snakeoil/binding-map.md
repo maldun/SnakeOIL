@@ -31,6 +31,8 @@
 | REQ-DGN-042 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-84 | scenario is the witness | TC-CON-026 | fixed |  |  |
 | REQ-DGN-043 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-028 | fixed |  |  |
 | REQ-DGN-044 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-025, TC-CON-029 | fixed |  |  |
+| REQ-DGN-045 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-87 | scenario is the witness | TC-DGN-045 | fixed |  |  |
+| REQ-SYN-075 |  | SnakeOILSystem | FR-1 | set by A-87 | scenario is the witness | TC-SYN-075 | fixed |  |  |
 | REQ-LIB-041 |  | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open |  |  |
 | REQ-LIB-042 |  | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed |  |  |
 | REQ-SRD-131 |  | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open |  |  |

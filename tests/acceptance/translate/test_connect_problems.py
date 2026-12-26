@@ -601,3 +601,60 @@ def test_tc_con_029_ports_of_different_definitions(tmp_path: Path, other: str) -
     assert result.text is not None
     joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result.text)
     assert joined == [("left.socket", "right.socket")]
+
+
+CONNECT_X = "link = connect(a.x, b.r)"
+
+
+def two_general_classes(order: str) -> str:
+    """`A(order)` with `x` an attribute in `K` and a port in `L`; `Box` connects it."""
+    return (
+        HEADER
+        + PORT_P
+        + "class K(Part):\n    x: attribute[float]\n\n\n"
+        + "class L(Part):\n    x: P\n\n\n"
+        + f"class A({order}): ...\n\n\n"
+        + "class B(Part):\n    r: Conjugate[P]\n\n\n"
+        + "class Box(Part):\n    a: A = A()\n    b: B = B()\n"
+        + f"    {CONNECT_X}\n"
+    )
+
+
+@pytest.mark.req("REQ-SRD-133")
+def test_tc_con_030_the_inherited_member_python_finds(tmp_path: Path) -> None:
+    """TC-CON-030: of two inherited `x` the end is the one that Python finds.
+
+    Example: `connect(a.x, b.r)`; `class A(K, L)` finds the attribute of `K`,
+    `class A(L, K)` the port of `L`.
+    """
+    # Given `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x`
+    # with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)`
+    attribute_first = two_general_classes("K, L")
+    port_first = two_general_classes("L, K")
+
+    # When each is translated
+    refused = translate(tmp_path / "attribute", attribute_first)
+    accepted = translate(tmp_path / "port", port_first)
+
+    # Then the first ends with exit code 1, writes no output, and reports an error at
+    # the line of the `connect` naming `a.x`
+    assert refused.code == 1, refused.err
+    assert refused.text is None
+    ((line, message),) = [
+        (line, message)
+        for line, kind, message in problems(refused.err)
+        if kind == "error"
+    ]
+    assert line == line_of(attribute_first, CONNECT_X), message
+    assert re.search(r"\ba\.x\b", message), message
+
+    # And the second ends with exit code 0, holds the interface, and reports only
+    # the warning of REQ-DGN-045
+    assert accepted.code == 0, accepted.err
+    assert accepted.text is not None
+    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", accepted.text)
+    assert joined == [("a.x", "b.r")]
+    ((line, kind, message),) = problems(accepted.err)
+    assert (line, kind) == (line_of(port_first, "class A(L, K)"), "warning")
+    for name in ("A", "x", "K", "L"):
+        assert re.search(rf"\b{name}\b", message), message
