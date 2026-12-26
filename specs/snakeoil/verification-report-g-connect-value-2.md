@@ -128,9 +128,9 @@ Fresh clone of `4b69640`, environment of the main checkout, links to `third_part
 ## Proposed deviations (for maldun to accept)
 | Deviation | Reason | Accepted by |
 |---|---|---|
-| F-14: the overlay loses a `bind` whose name is made inside a function | rare; the lasting solution belongs to G-OVERLAY | |
-| F-9, F-12: a model that Python itself stops is accepted | every run and every checker shows the fault | |
-| F-8, F-11, F-15 to F-17 | no wrong result; backlog or next amendment | |
+| F-14: the overlay loses a `bind` whose name is made inside a function | rare; the lasting solution belongs to G-OVERLAY | maldun, for now, 2026-12-26 (in chat; recorded by the agent) |
+| F-9, F-12: a model that Python itself stops is accepted | every run and every checker shows the fault | maldun, for now, 2026-12-26 (in chat; recorded by the agent) |
+| F-8, F-11, F-15 to F-17 | no wrong result; backlog or next amendment | maldun, for now, 2026-12-26 (in chat; recorded by the agent) |
 
 ## Notes for Phase 7
 VAL-005 and the relax checkpoint after slice 1 are open. The notes of the first report stay valid.

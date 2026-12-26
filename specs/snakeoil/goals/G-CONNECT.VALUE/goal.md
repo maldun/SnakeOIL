@@ -112,7 +112,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Plan | done | Plan package in `plan.md` (T-64 to T-71), signed by maldun 2026-12-25 |
 | Implement | done | T-64 to T-71, `implementation-log.md`, 2026-12-26; variant 3 is not planned yet |
 | Verify | open | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26; open again for variant 3, which is not planned yet |
-| Commit | open |  |
+| Commit | open | Variants 1, 2 and the ports: merged into `goal/connect` by maldun on 2026-12-26 (fast-forward to `04fe3d3`); `merge_gate.py --allow-local` PASS, approved by maldun; local runs, no CI. Open again for variant 3 |
 | Deploy | open |  |
 | Validate | open |  |
 

@@ -1,12 +1,12 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26, latest): G-CONNECT.VALUE without variant 3 is verified, merge into goal/connect next
+## Start here (2026-12-26, latest): G-CONNECT.VALUE without variant 3 is verified and merged into goal/connect
 
-Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report: `verification-report-g-connect-value-2.md`, "verified with accepted deviations" for variants 1, 2 and the ports; verdict approved by maldun (2026-12-26). The column "Accepted by" of its deviations is empty.
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report: `verification-report-g-connect-value-2.md`, "verified with accepted deviations" for variants 1, 2 and the ports; verdict approved by maldun (2026-12-26). maldun accepted its deviations "for now": they are still to be fixed.
 
-**Next:** maldun merges into `goal/connect` (fast-forward). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
+**Merged:** by maldun into `goal/connect`, fast-forward to `04fe3d3`, both branches pushed. The gate passed with local runs on a clean clone (`--allow-local`, no CI). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
 
-**Then:** G-BEHAVIOR.DEMAND and this line change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
+**Next:** VAL-005 (maldun, a model of their own) and the merge with G-BEHAVIOR.DEMAND, before variant 3 is planned. Both lines change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
 
 **Backlog:** F-8, F-9, F-11, F-12, F-14 to F-17 of the second report; `feedback/FB-01.md` (parts of the same name from two files, for G-IMPORT).
 
