@@ -1,6 +1,10 @@
 # SnakeOIL - Snake Outcome and Intent Language
 A agent friendly Meta Language based on SysML V2 and Python
 
+## Documentation
+
+* [Writing requirements](docs/requirements.md)
+
 ## License
 
 Copyright (C) 2026 Stefan Reiterer

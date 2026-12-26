@@ -1,5 +1,12 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26, later: Deploy done, next is Validate)
+
+- **Deploy (P-14):** `docs/requirements.md` (user documentation) and `deployment/current-state.md` for `4dce32a`: smoke 18 passed with the real pilot, 19 example files translate.
+- **Next:** Validate (P-8): maldun decides the validation criterion (`goal.md`: "VAL-nnn to be set in Plan").
+- **Note for sessions:** work with the worktree as the session's directory. From the project root the worktree falls under the `.claude/**` deny rule and edits are refused.
+- The other points under the next heading still hold.
+
 ## Start here (2026-12-26: G-BEHAVIOR.DEMAND is merged and pushed; next is Deploy, the user documentation)
 
 Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.

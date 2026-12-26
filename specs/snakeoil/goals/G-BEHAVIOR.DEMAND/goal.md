@@ -105,7 +105,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Implement | done | T-52 to T-54 (`dc8b39f`, `3d3d759`, `21ea724`); after the reviews T-55 to T-63 and T-72 to T-75 (`5d1ff79`); `implementation-log.md` |
 | Verify | done | Verified with accepted deviations: `verification-report-g-behavior-demand-7.md` and `-8.md`, signed by maldun 2026-12-26; reports 1 to 6 before them. Local runs, accepted by maldun in place of CI |
 | Commit | done | merged into `goal/behavior` by maldun as `5d91726` (2026-12-26, fast-forward); merge gate PASS on `5d91726` (local stage logs, no CI), approved by maldun; `merge-request-g-behavior-demand.md` |
-| Deploy | open | |
+| Deploy | done | Current-state deployment of `4dce32a`, no release: `deployment/current-state.md`; user documentation `docs/requirements.md` (P-14) |
 | Validate | open | |
 
 ## Joint amendments
