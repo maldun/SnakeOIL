@@ -1,10 +1,12 @@
 """A small release line: a specification is planned, checked, built and released.
 
-The same model as release_line.pyoil, with the wished forms of FB-02 (attribute
-types that derive from each other) and FB-03 (nested definitions, @usage). It does
-NOT translate yet and does not run in Python either: a nested class does not see
-its neighbours (`Entry` the name `Limits`). It is a target for planning both.
+The same model as release_line.pyoil, with the wished forms of the core language:
+FB-02 (attribute types that derive from each other) and FB-03 (nested definitions,
+neighbours named by their full path, `@usage` for a part that is only used). It runs
+in Python and passes the checkers, but does NOT translate yet.
 """
+
+from __future__ import annotations
 
 from snakeoil import (
     Attribute,
@@ -89,7 +91,7 @@ class TextCheck(Part):
     class Entry(Part):
         """One entry of a specification."""
 
-        limits: Limits = Limits()
+        limits: TextCheck.Limits
         words: attribute[int]
         sentences: attribute[int]
         provisional: attribute[bool]
@@ -99,7 +101,7 @@ class TextCheck(Part):
     class ShortEntry:
         """An entry stays within the limits for words and sentences."""
 
-        subject = Entry
+        subject: TextCheck.Entry
         constraint = lambda e: always(
             e.words <= e.limits.max_words and e.sentences <= e.limits.max_sentences
         )
@@ -108,7 +110,7 @@ class TextCheck(Part):
     class NoProvisionalDecision:
         """An entry that decides on data is never provisional."""
 
-        subject = Entry
+        subject: TextCheck.Entry
         constraint = lambda e: always(implies(e.decides_on_data, not e.provisional))
 
 
@@ -173,8 +175,7 @@ class Workshop(Part):
     proofs: Conjugate[ProofPort] = ProofPort()
     corrected: SpecPort = SpecPort()
 
-    # defined and used: the workshop contains one prototype
-    @usage
+    # defined here, used by the member below
     class Prototype(Part):
         """A first version of the product."""
 
@@ -182,13 +183,21 @@ class Workshop(Part):
         gate_closed: attribute[bool]
         verified: attribute[bool]
 
-    bind(gate, Prototype.gate)
+    prototype: Prototype = Prototype()
+    bind(gate, prototype.gate)
+
+    # only used: the workshop contains one archive, and there is no definition
+    @usage
+    class Archive(Part):
+        """Keeps the older versions."""
+
+        versions: attribute[int]
 
     @requirement(id="REL-003")
     class VerifiedAtTheGate:
         """The prototype is verified when the gate is closed."""
 
-        subject = Prototype
+        subject: Workshop.Prototype
         constraint = lambda p: always(implies(p.gate_closed, p.verified))
 
 
