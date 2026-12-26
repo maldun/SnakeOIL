@@ -703,13 +703,13 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         dependency 'REQ-LIB-041:Parent:REQ-SYN-065' from 'REQ-LIB-041' to 'REQ-SYN-065';
         dependency 'REQ-LIB-041:Verified by:TC-CON-001' from 'REQ-LIB-041' to 'TC-CON-001';
         requirement def <'REQ-LIB-042'> ReqLib042 {
-            doc /* When an instance of a part class is asked for a name that its class annotates, the LanguageLib shall return a placeholder that keeps the instance and the name. */
+            doc /* When an instance of a part class is asked for a name that its class annotates without a value, the LanguageLib shall return a placeholder that keeps the instance and the name. */
             attribute '@Title' = "Named attributes of a part value";
             attribute 'Level' = "high";
             attribute 'Subject' = "LanguageLib"; // joined
             attribute 'Group' = "Connecting vocabulary";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).";
+            attribute 'Rationale' = "So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. A name with a value gives that value, as in Python. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).";
             attribute 'Parent' = "REQ-SYN-073";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -717,7 +717,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Verified by' = "TC-CON-009";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-85";
         }
         dependency 'REQ-LIB-042:Parent:REQ-SYN-073' from 'REQ-LIB-042' to 'REQ-SYN-073';
         dependency 'REQ-LIB-042:Verified by:TC-CON-009' from 'REQ-LIB-042' to 'TC-CON-009';

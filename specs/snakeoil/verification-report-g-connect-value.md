@@ -22,7 +22,7 @@ Scope: variant 3 (`assert_constraint`, OC-3) and formulas are not planned yet, s
 | F-2 | **The overlay loses a `bind` in building code without a message.** A class built in a function with `bind(Motor.speed, Gearbox.input_speed)` gives a plain model without the `bind`, exit code 0. Against NFR-3. With members that have values, or with a declared value, the overlay stops with an error, so only the class form is lost. Cause: `bind` is missing in `UNSEEN_CALLS` and `LANGUAGE_CALLS` (`overlay/constants.py`). | major | Phase 3, a task of its own (node of the overlay) |
 | F-3 | **Ends written `Port[...]` or `@port` are not checked.** `bind(a.r, b.s)` with `r: Port[In, float]` and `s: Port[Out, str]`: exit code 0, no message; the pilot warns. Against OC-4 ("a port of another type or of the opposite direction"); no requirement covers these ports. In addition an own `Port[...]` port as an end is reported by ruff (F821), pyright and ty, against REQ-SYN-074. | major | Phase 2 (A-84), then Phase 3 |
 | F-4 | **A member with `subsets(...)` or `redefines(...)` is accepted as an end, but the model does not run.** `main: Motor = subsets("motors")` with `bind(main.speed, other.speed)` translates; Python raises `AttributeError: 'NoneType' object has no attribute 'speed'`. Against REQ-SYN-073 (fixed). | major | Phase 3 |
-| F-5 | REQ-LIB-042 (fixed) asks for a placeholder for every annotated name; an attribute with a default gives the default (`3.0`). An attribute named `usages` gives `{}`, because `Part.__init__` sets that name. | minor | Phase 2 amendment of the wording |
+| F-5 | REQ-LIB-042 (fixed) asks for a placeholder for every annotated name; an attribute with a default gives the default (`3.0`). An attribute named `usages` gives `{}`, because `Part.__init__` sets that name. | minor | wording: done, A-85; `usages`: Phase 3 |
 | F-6 | REQ-DGN-034 (fixed) says any own port without a value is an error; by maldun's decision of 2026-12-26 `Port[...]` and `@port` stay usable. The text still says otherwise. | minor | Phase 2 (A-84) |
 | F-7 | `contracts/IF-002-structure-model.md` still says "v11 planned by G-CONNECT.VALUE, not built". | minor | Phase 3 |
 | F-8 | `bind(p, p)` with an own port without a value gives the message twice; T-69 asks for one message for each fault. | minor | backlog |
@@ -81,7 +81,7 @@ All checks ran in stage 1; TC-CON-011 and 012 also in stage 4.
 | REQ-DGN-034 | TC-CON-017 | met for typed ports; wording open (F-6) |
 | REQ-DGN-035, 036 | TC-CON-018, 019; tried with two files | **not met** for same-named types of two files (F-1) |
 | REQ-LIB-041 | TC-CON-001 | met |
-| REQ-LIB-042 | TC-CON-009; tried by hand | not met as worded (F-5) |
+| REQ-LIB-042 | TC-CON-009; tried by hand | met as worded by A-85, except for an attribute named `usages` (F-5) |
 | REQ-SRD-020 (A-79), 131 to 134 | TC-CON-001, 003, 011, 012, 024, TC-SRD-020 | met |
 | REQ-SWR-068, 069 | TC-CON-011, 012 | met; quoted names tried by hand, pilot accepts |
 

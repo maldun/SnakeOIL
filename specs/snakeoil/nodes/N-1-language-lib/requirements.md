@@ -494,8 +494,8 @@
 ### REQ-LIB-042 – Named attributes of a part value
 - Level: high   Subject: LanguageLib
 - Group: Connecting vocabulary
-- Text: When an instance of a part class is asked for a name that its class annotates, the LanguageLib shall return a placeholder that keeps the instance and the name.
-- Rationale: So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).
+- Text: When an instance of a part class is asked for a name that its class annotates without a value, the LanguageLib shall return a placeholder that keeps the instance and the name.
+- Rationale: So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. A name with a value gives that value, as in Python. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).
 - Parent: REQ-SYN-073
 - Priority: Must
 - Verification method: Test
@@ -503,7 +503,7 @@
 - Verified by: TC-CON-009
 - Binding: fixed
 - Status: Approved
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-85
 
 ## Assumptions
 
