@@ -911,3 +911,6 @@
 | TC-CON-025 | check | 2c1c5d4516b5 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
 | TC-CON-028 | check | 2955ed79f532 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
 | TC-CON-029 | check | e785488a57b0 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
+| TC-SYN-075 | check | 12daa3b56694 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
+| TC-DGN-045 | check | ca9caf07b3d5 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
+| TC-CON-030 | check | d4caf0e19e55 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |

@@ -770,8 +770,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-045
 - Binding: fixed
-- Status: Draft
-- History: new by A-87, 2026-12-26
+- Status: Approved
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
 
 ### REQ-DGN-008 – Missing return True
 - Level: top   Subject: SnakeOILSystem
@@ -2174,8 +2174,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SYN-075
 - Binding: fixed
-- Status: Draft
-- History: new by A-87, 2026-12-26
+- Status: Approved
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
 
 ### REQ-SYN-061 – Name and prose of a requirement function
 - Level: top   Subject: SnakeOILSystem

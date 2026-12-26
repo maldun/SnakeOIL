@@ -91,6 +91,10 @@
         reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically (A-86)"
         decided_by: "maldun"
         decided: 2026-12-26
+      REQ-DGN-045:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically (A-87)"
+        decided_by: "maldun"
+        decided: 2026-12-27
       REQ-LIB-041:
         reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
         decided_by: "maldun"
@@ -175,3 +179,7 @@
         reason: "tried: T1, T2 (runs and passes the checkers with the values)"
         decided_by: "maldun"
         decided: 2026-12-25
+      REQ-SYN-075:
+        reason: "no prototype: the lookup exists for connect and bind; tried in a throwaway copy, the pilot accepts the result (A-87)"
+        decided_by: "maldun"
+        decided: 2026-12-27

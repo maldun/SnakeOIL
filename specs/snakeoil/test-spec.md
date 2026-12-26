@@ -544,7 +544,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-SYN-048 | REQ-SYN-048 | component | a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0` | the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0` | exact (stage 1) |
 | TC-SYN-049 | REQ-SYN-049 | component | a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late` | the block `not (c.elapsed > c.limit)` | exact (stage 1) |
 | TC-SYN-050 | REQ-SYN-050 | component | the same condition once as `p` and once as `always(p)` | the two blocks are equal | exact (stage 1) |
-| TC-SYN-075 | REQ-SYN-075 | component | a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares | the first two: exit code 0, the result holds `a.mass < 1.0`; the third: exit code 1, no output, one error at that line naming `weight` | exact (stage 1) |
+| TC-SYN-075 | REQ-SYN-075 | component | a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares | the first two: exit code 0, the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third: exit code 1, no output, one error at that line naming `weight` | exact (stage 1) |
 | TC-SYN-061 | REQ-SYN-061 | component | a requirement function `limit_is_positive` with the docstring `The limit is above zero.` | the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */` | exact (stage 1) |
 | TC-SYN-062 | REQ-SYN-062 | component | a top-level function `third` decorated with `unsafe` next to a part and a requirement | one warning naming `third` and its line, saying unsafe code remains | exact (stage 1) |
 | TC-SYN-063 | REQ-SYN-063 | component | values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False` | `default = 86400.0` with type `Real` and `default = true` with type `Boolean` | exact (stage 1) |
@@ -4046,7 +4046,7 @@ package Snake {
 - Verifies: REQ-SYN-075
 - Given: a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares
 - When: each is translated
-- Then: the first two end with exit code 0 and hold `a.mass < 1.0`; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`
+- Then: the first two end with exit code 0; the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`
 
 ### TC-SYN-061 – Name and prose of a requirement function
 - Verifies: REQ-SYN-061

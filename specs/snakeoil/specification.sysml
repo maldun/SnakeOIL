@@ -1077,8 +1077,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-045";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-87, 2026-12-26";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27";
         }
         dependency 'REQ-DGN-045:Parent:HR-008' from 'REQ-DGN-045' to 'HR-008';
         dependency 'REQ-DGN-045:Verified by:TC-DGN-045' from 'REQ-DGN-045' to 'TC-DGN-045';
@@ -3066,8 +3066,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SYN-075";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-87, 2026-12-26";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27";
         }
         dependency 'REQ-SYN-075:Parent:FR-1' from 'REQ-SYN-075' to 'FR-1';
         dependency 'REQ-SYN-075:Verified by:TC-SYN-075' from 'REQ-SYN-075' to 'TC-SYN-075';
@@ -12209,7 +12209,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SYN-075";
             attribute 'Level' = "component";
             attribute 'Setup / inputs' = "a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares";
-            attribute 'Expected result' = "the first two: exit code 0, the result holds `a.mass < 1.0`; the third: exit code 1, no output, one error at that line naming `weight`";
+            attribute 'Expected result' = "the first two: exit code 0, the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third: exit code 1, no output, one error at that line naming `weight`";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-SYN-075'; }
@@ -17853,7 +17853,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SYN-075";
             attribute 'Given' = "a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares";
             attribute 'When' = "each is translated";
-            attribute 'Then' = "the first two end with exit code 0 and hold `a.mass < 1.0`; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`";
+            attribute 'Then' = "the first two end with exit code 0; the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`";
             // derived
             objective { verify requirement : 'REQ-SYN-075'; }
         }
