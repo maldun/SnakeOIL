@@ -4,13 +4,13 @@
 
 This file holds the handovers of both lines; the sections below are older, and each belongs to one of them (the name of the goal is in the heading or the branch).
 
-**State.** Branch `goal/connect.value`, worktree `.claude/worktrees/connect`. A-86 is implemented (`7b9c333`): `connect` checks port definitions (warning) and directions (error). `goal/behavior.demand` (`6d986ff`, verified and closed) is merged into this line. Variants 1, 2 and the ports of G-CONNECT.VALUE were verified before (second report). A-86 and this merge had an independent Verify (`verification-report-g-connect-value-3.md`): "verified with accepted deviations" is proposed, not signed yet; F-19 and F-22 to F-24 are open.
+**State.** Branch `goal/connect.value`, worktree `.claude/worktrees/connect`. A-86 is implemented (`7b9c333`): `connect` checks port definitions (warning) and directions (error). `goal/behavior.demand` (`6d986ff`, verified and closed) is merged into this line. Variants 1, 2 and the ports of G-CONNECT.VALUE were verified before (second report). A-86 and this merge had an independent Verify (`verification-report-g-connect-value-3.md`): "verified with accepted deviations" signed by maldun on 2026-12-26. F-19, F-23 and F-24 are done since; F-22 waits for the next amendment.
 
 **How the merge was resolved.** Both sides are kept, section by section. The merge commit mixed the two plans in `plan.md` and hid one binding map from `binding_check.py`; both were repaired after the third Verify (F-20, F-21). The group numbers of the connecting requirements moved behind those of the demands. `binding-map.md` has the rows of both maps in one table, then the two signed documents. `_unseen` and `_lost` in `overlay/run.py` were combined by hand. The mirrors are generated again.
 
 **Next:** variant 3 (`assert_constraint`) and formulas can be planned now (Plan, Sonnet).
 
-**maldun's, open:** priority and route of `feedback/FB-01.md` to `FB-03.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
+**maldun's, open:** priority and route of `feedback/FB-01.md` to `FB-06.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
 
 ## Start here (2026-12-26, earlier): G-CONNECT.VALUE without variant 3 is verified and merged into goal/connect
 
