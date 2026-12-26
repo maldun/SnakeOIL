@@ -1,29 +1,34 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26, end of the day): A-87 is staged, install it first
+## Start here (2026-12-27): write the code of A-87 (Phase 3, Sonnet)
 
-Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. `goal/connect` is at `1f9c594`, here and on GitHub; `goal/connect.value` is ahead of it and gets merged when A-87 is done.
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Start the session inside the worktree, on Sonnet (`/model`). `goal/connect` is at `1f9c594`; `goal/connect.value` is ahead of it and gets merged when A-87 is done.
 
-**Done today:** A-86, the merge with G-BEHAVIOR.DEMAND and the third Verify, all merged and pushed (details in the section below). After that maldun decided FB-05 and FB-06 and signed A-87 (`83dc30e`): inherited members follow Python's order in `bind`, `connect`, declared values, constraints and guards; one name from two unrelated classes gives a warning. Sonnet staged it (`8c2a9e2`, `staging/a87/`). It is **not installed**.
+**State.** A-87 (`amendment-a87-inherited-members.md`) is signed and installed (`5e773b4`). REQ-SYN-075 and REQ-DGN-045 and the test code are approved, the prototype test is waived, the guard sentence of TC-SYN-075 is corrected. **No code is written yet.** Exactly three tests are red and must turn green: `test_tc_syn_075_...` and `test_tc_dgn_045_...` in `tests/acceptance/translate/test_inherited_members.py`, `test_tc_con_030_...` in `test_connect_problems.py`. The other tests without the pilot pass (950 unit, 1031 acceptance and integration).
 
 **Next, in this order:**
-1. maldun installs A-87, from the root of the worktree: `! bash specs/snakeoil/staging/a87/install.sh`. It commits by itself. Tried in a fresh clone: 14 files, clean tree, mirrors clean.
-2. maldun approves REQ-SYN-075 and REQ-DGN-045 in `requirements.md` (they are `Draft`).
-3. maldun decides the correction below, reviews the test code of TC-SYN-075, TC-DGN-045 and TC-CON-030, and says whether the prototype test of the two new requirements is waived, as for A-86.
-4. Phase 3 (Sonnet): the code, with `README.md` and `CHANGELOG.md`. After the install exactly these three tests are red; 950 unit and 1031 other tests without the pilot pass.
-5. All stages in a fresh clone, merge gate and push by maldun. Then plan variant 3 (`assert_constraint`, formulas; Plan, Sonnet, fresh session).
+1. **Code of A-87**, unit tests first (list below), then `README.md`, `CHANGELOG.md` and an entry in `implementation-log.md`.
+   - The order of the classes is in `reader/connections.py` (`EndResolver.stand_in`, `ordered_features`, from the fix of F-19). It moves to `support/`, so that requirements and states can use it (node borders).
+   - `support/expressions.py`, `member_of` and `path`: also inherited members. `path` finds the class of a part by its name today; for an inherited part it must be the class that the file of the general class means.
+   - `feature_of` in `reader/connections.py`: the first member with the name decides, whatever its kind. This replaces the decision of F-19 that a name hides only the same name in the general classes of its own class.
+   - The warning of REQ-DGN-045 in `reader/structure.py`.
+2. All stages in a fresh clone, review, then merge gate and push by maldun.
+3. Decide what comes first: FB-04 (below) or variant 3 (`assert_constraint`, formulas; Plan, Sonnet, fresh session).
 
-**To correct in A-87 (fault of the agent that wrote it).** TC-SYN-075 says that the guard model holds `a.mass < 1.0`. It cannot: a guard is written from the subject reference of the machine (A-58), so the text is `_A.mass < 1.0`. The staged test asks for the right thing (`.mass < 1.0` in the guard). Proposal: after the install correct the sentence in `test-spec.md`: "the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine".
-
-**For Phase 3 of A-87, unit tests needed.** These rows of the rule table have no scenario:
+**Unit tests needed for A-87.** These rows of the rule table have no scenario:
 - the two diamonds (one or both middle classes declare the name again), and no second warning at a derived class
 - `bind` and a declared value with an inherited member of the wrong kind
-- a path through an inherited part whose class comes from another file ("To watch in the code")
+- a path through an inherited part whose class comes from another file
 - `connect` with `class A(K, L)` gives the error and also the new warning; the test of TC-CON-030 allows both
+
+**User interfaces (new direction of maldun, 2026-12-27).** Read `ideas/user-interface-notes.md`. Other tools build the interface, pyoil describes it with its look; limits are inequalities, within which coding agents may move. Examples: `ideas/button.pyoil` (translates today), `ideas/button_wished.pyoil` (the form maldun wants; runs in Python, does not translate). Order proposed by the agent, not decided: FB-04 with `default =`, a requirement as a method of a part (core), then `__init__` and `Button(lower_x=100)` in the overlay with the common base class `PyOILObject` (idea of maldun; tried in a throwaway copy, nothing breaks). Gaps: requirements cannot be imported (G-IMPORT), FB-07, FB-08.
 
 **maldun's, open, no hurry:** priority and route of `feedback/FB-01.md` to `FB-04.md`, `FB-07.md` and `FB-08.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
 
-**New topic, written down (2026-12-27):** user interfaces, `ideas/user-interface-notes.md` with the examples `ideas/button.pyoil` (today) and `button_wished.pyoil` (the form maldun wants). Direction of maldun: other tools build the interface, pyoil describes it with its look; requirements have tolerances, within which coding agents may move. Main gap: requirements cannot be imported. Order proposed after A-87: FB-04 with `default =`, a requirement as a method (core), then `__init__` (overlay) and the common base class `PyOILObject`. The `Button` module could be the guiding example of G-IMPORT.
+**Practical.**
+- The worktree has no `.venv`: use `../../../.venv/bin` with `PYTHONPATH=src`.
+- `emacsclient` reaches the Emacs that runs the server, which may not be the one of the session. The tool `requirement_open` reaches the right one, but only for files below `specs/`.
+- `OUT.sysml` and `ideas/my_drive.pyoil` are maldun's own files and not committed; leave them.
 
 ## Start here (2026-12-26, earlier): G-CONNECT.VALUE with A-86, merged with G-BEHAVIOR.DEMAND
 
