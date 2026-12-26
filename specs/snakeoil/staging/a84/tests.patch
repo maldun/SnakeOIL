@@ -1,0 +1,97 @@
+diff --git a/tests/acceptance/translate/test_connect_problems.py b/tests/acceptance/translate/test_connect_problems.py
+index 35d5c4c..36e39c8 100644
+--- a/tests/acceptance/translate/test_connect_problems.py
++++ b/tests/acceptance/translate/test_connect_problems.py
+@@ -429,3 +429,92 @@ def test_tc_con_024_a_binding_of_an_end_with_itself(tmp_path: Path) -> None:
+     assert "motor.speed" in message
+     assert result.text is not None
+     assert "        bind motor.speed = motor.speed;" in result.text.splitlines()
++
++
++def own_end(member: str) -> str:
++    """`Box` with the own port `own`, declared by `member`, bound to `inner.pipe`."""
++    return (
++        HEADER.replace("connect,", "connect, port,")
++        + PORT_P
++        + INNER
++        + "class Box(Part):\n"
++        + member
++        + "    inner: Inner = Inner()\n    bind(own, inner.pipe)\n"
++    )
++
++
++@pytest.mark.req("REQ-DGN-042")
++@pytest.mark.parametrize(
++    "member",
++    [
++        "    own: Port[In, float]\n",
++        "    @port\n    def own(self, value: float) -> None: ...\n",
++    ],
++    ids=["written with Port", "port mark"],
++)
++def test_tc_con_026_an_own_port_without_a_definition(
++    tmp_path: Path, member: str
++) -> None:
++    """TC-CON-026: the error names the port and says to type it by a `PortDef`.
++
++    Example: `bind(own, inner.pipe)` with `own: Port[In, float]`.
++    """
++    # Given an own port without a port definition; the good form types it by `P`
++    good = own_end("    own: Conjugate[P] = P()\n")
++
++    # When it is translated / Then one error at the line of bind
++    message = check_fault(tmp_path, good, own_end(member), "    bind(")
++
++    # And it names the port and what to write
++    assert re.search(r"\bown\b", message)
++    assert re.search(r"\bPortDef\b", message)
++
++
++def direct_ports(statement: str) -> str:
++    """`Box` with the members `a` and `b` of the class `A`, which has direct ports."""
++    return (
++        HEADER
++        + "class A(Part):\n"
++        + "    r: Port[In, float]\n"
++        + "    q: Port[In, float]\n"
++        + "    s: Port[Out, str]\n\n\n"
++        + "class Box(Part):\n    a: A = A()\n    b: A = A()\n"
++        + f"    {statement}\n"
++    )
++
++
++SAME_PORT = "bind(a.r, b.r)"
++
++
++@pytest.mark.req("REQ-DGN-036")
++def test_tc_con_027_the_same_direct_port_of_two_members(tmp_path: Path) -> None:
++    """TC-CON-027: the same direct port of the same class can be bound.
++
++    Example: `bind(a.r, b.r)`.
++    """
++    # Given two members of one class / When the same port is bound
++    # Then no message
++    clean(tmp_path, direct_ports(SAME_PORT))
++
++
++@pytest.mark.req("REQ-DGN-036")
++@pytest.mark.parametrize(
++    "other", ["b.q", "b.s"], ids=["same direction and type", "other direction and type"]
++)
++def test_tc_con_027_two_different_direct_ports(tmp_path: Path, other: str) -> None:
++    """TC-CON-027: two different direct ports cannot be bound.
++
++    Example: `bind(a.r, b.q)`.
++    """
++    statement = f"bind(a.r, {other})"
++
++    # Given two ports with definitions of their own / When they are bound
++    # Then one error naming both ends
++    check_fault(
++        tmp_path,
++        direct_ports(SAME_PORT),
++        direct_ports(statement),
++        statement,
++        "a.r",
++        other,
++    )

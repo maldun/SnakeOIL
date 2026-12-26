@@ -1,0 +1,221 @@
+diff --git a/specs/snakeoil/architecture.sysml b/specs/snakeoil/architecture.sysml
+index 75a9735..3c2ae5c 100644
+--- a/specs/snakeoil/architecture.sysml
++++ b/specs/snakeoil/architecture.sysml
+@@ -1048,6 +1048,8 @@ package SnakeOILArchitecture {
+     satisfy reqDgn039 by system.reader.structureReader;
+     requirement reqDgn040 : Spec_snakeoil::requirements::ReqDgn040;
+     satisfy reqDgn040 by system.reader.structureReader;
++    requirement reqDgn042 : Spec_snakeoil::requirements::ReqDgn042;
++    satisfy reqDgn042 by system.reader.structureReader;
+     requirement reqLib041Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib041;
+     satisfy reqLib041Node by system.languageLibrary;
+     requirement reqLib042Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib042;
+diff --git a/specs/snakeoil/binding-map.md b/specs/snakeoil/binding-map.md
+index d3c9f97..f5c956e 100644
+--- a/specs/snakeoil/binding-map.md
++++ b/specs/snakeoil/binding-map.md
+@@ -4,9 +4,9 @@ Sign with: M-x requirement-sign
+ 
+ Fixed: the requirement must survive a rebuild and has protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
+ 
+-No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 025; nothing is validated yet.
++No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 027; nothing is validated yet.
+ 
+-Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
++Scope: the 32 requirements this goal adds (REQ-DGN-042 by A-84), variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
+ 
+ ## Map
+ | Requirement | Subject | Traces to | Pre-sort | Evidence | Witness | Binding | Decided by |
+@@ -29,11 +29,12 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant
+ | REQ-DGN-033 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-016 | fixed | |
+ | REQ-DGN-034 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-017 | fixed | |
+ | REQ-DGN-035 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-018 | fixed | |
+-| REQ-DGN-036 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-019 | fixed | |
++| REQ-DGN-036 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-019, TC-CON-027 | fixed | |
+ | REQ-DGN-037 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-020 | fixed | |
+ | REQ-DGN-038 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-021 | fixed | |
+ | REQ-DGN-039 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-022 | fixed | |
+ | REQ-DGN-040 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-023 | fixed | |
++| REQ-DGN-042 | SnakeOILSystem | FR-13, NFR-3 | set by A-84 | scenario is the witness | TC-CON-026 | fixed | |
+ | REQ-LIB-041 | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open | |
+ | REQ-LIB-042 | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed | |
+ | REQ-SRD-131 | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open | |
+@@ -50,11 +51,12 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant
+ | REQ-SRD-133 | open → **fixed** | The feature of an end may be inherited; the part member itself is declared earlier in the same part class (REQ-SYN-067; A-83). Imported features have a unit test (T-65). |
+ | REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
+ 
+-Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 23 requirements of the root node are all fixed.
++Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 24 requirements of the root node are all fixed.
+ 
+ ## History
+ | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
+ |---|---|---|---|---|---|---|
++| 1 | 2026-12-26 | REQ-DGN-042 | new → fixed | Verify of G-CONNECT.VALUE, F-3 and F-6 | A-84 | maldun, signature of the amendment |
+ 
+ Reviewed by: Mal'Dun Finsterschreck
+ Date: 2026-12-25
+diff --git a/specs/snakeoil/plan.md b/specs/snakeoil/plan.md
+index f9d3d8d..7261451 100644
+--- a/specs/snakeoil/plan.md
++++ b/specs/snakeoil/plan.md
+@@ -598,7 +598,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
+ 
+ Sign with: M-x requirement-sign
+ 
+-**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
++**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040, 042 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
+ 
+ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `binding-map.md`. Design: variant B (`goals/G-CONNECT.VALUE/architecture-b.pyoil`), the connecting forms of the reader in `reader/connections.py`; IF-002 v11. Variant 3 and formulas in declared values are not in this plan; they are planned after G-BEHAVIOR.DEMAND is merged.
+ 
+diff --git a/specs/snakeoil/requirements.md b/specs/snakeoil/requirements.md
+index a93a78c..267b4c8 100644
+--- a/specs/snakeoil/requirements.md
++++ b/specs/snakeoil/requirements.md
+@@ -28,7 +28,7 @@
+ | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+ | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
+ | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
+-| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040 |
++| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042 |
+ 
+ ## Requirements
+ 
+@@ -1916,7 +1916,7 @@
+ ### REQ-SYN-069 – Own port as an end
+ - Level: top   Subject: SnakeOILSystem
+ - Group: Connecting forms
+-- Text: The SnakeOILSystem shall accept the name of a port member of the same part class as an end of bind.
++- Text: The SnakeOILSystem shall accept the name of a port member that is typed by a port definition in the same part class as an end of bind.
+ - Rationale: A closed part hands its port on. `connect` ends stay `part.port`. An own attribute is not an end: variant 2 covers it.
+ - Parent: HR-006
+ - Priority: Must
+@@ -1925,7 +1925,7 @@
+ - Verified by: TC-CON-005
+ - Binding: fixed
+ - Status: Approved
+-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
++- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25; text changed by A-84
+ 
+ ### REQ-SYN-070 – Value of a part member
+ - Level: top   Subject: SnakeOILSystem
+@@ -2088,7 +2088,7 @@
+ ### REQ-DGN-034 – Own port without a value
+ - Level: top   Subject: SnakeOILSystem
+ - Group: Connection problems
+-- Text: If an end names a port member of the same part class that has no value, then the SnakeOILSystem shall report an error that shows the value to add.
++- Text: If an end names an own port that is typed by a port definition and has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+ - Rationale: HR-007, for `reader`.
+ - Parent: HR-007, HR-008
+ - Priority: Must
+@@ -2097,7 +2097,7 @@
+ - Verified by: TC-CON-017
+ - Binding: fixed
+ - Status: Approved
+-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
++- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-84
+ 
+ ### REQ-DGN-035 – Value types do not fit
+ - Level: top   Subject: SnakeOILSystem
+@@ -2116,16 +2116,16 @@
+ ### REQ-DGN-036 – Port definitions are unrelated
+ - Level: top   Subject: SnakeOILSystem
+ - Group: Connection problems
+-- Text: If the port definitions of the two ends of a bind are unrelated, then the SnakeOILSystem shall report an error naming both definitions.
+-- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated.
++- Text: If the two ends of a bind are ports without the same port definition, then the SnakeOILSystem shall report an error naming both ends and each port definition that the model names.
++- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated. A port written `Port[...]` or `@port` has a definition of its own, which belongs to the class that declares the port.
+ - Parent: HR-008
+ - Priority: Must
+ - Verification method: Test
+ - Acceptance criterion: the scenario of the check passes with the stated values
+-- Verified by: TC-CON-019
++- Verified by: TC-CON-019, TC-CON-027
+ - Binding: fixed
+ - Status: Approved
+-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25
++- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25; text changed by A-84
+ 
+ ### REQ-DGN-037 – Opposite directions
+ - Level: top   Subject: SnakeOILSystem
+@@ -2183,6 +2183,20 @@
+ - Status: Approved
+ - History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+ 
++### REQ-DGN-042 – Own port without a definition
++- Level: top   Subject: SnakeOILSystem
++- Group: Connection problems
++- Text: If an end of bind names an own port that is written with Port or with the port mark, then the SnakeOILSystem shall report an error that says to type the port by a port definition.
++- Rationale: Such a port gets a definition of its own in SysML, so no other port fits it, and without a value ruff, pyright and ty report its name in bind as undefined. Example: `own: Port[In, float]` and `bind(own, inner.pipe)`.
++- Parent: HR-008
++- Priority: Must
++- Verification method: Test
++- Acceptance criterion: the scenario of the check passes with the stated values
++- Verified by: TC-CON-026
++- Binding: fixed
++- Status: Draft
++- History: new by A-84, 2026-12-26
++
+ ## Assumptions
+ 
+ ### ASM-001 – Toolchain on the owner's machine
+diff --git a/specs/snakeoil/test-requirements.md b/specs/snakeoil/test-requirements.md
+index fbc4e59..549f698 100644
+--- a/specs/snakeoil/test-requirements.md
++++ b/specs/snakeoil/test-requirements.md
+@@ -1094,7 +1094,7 @@
+ - Status: Approved
+ 
+ ### TR-CON-007 – Each fault is the only fault
+-- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023
++- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027
+ - Requirement: REQ-DGN-031
+ - Group: Connecting checks
+ - Kind: unit
+@@ -1105,7 +1105,7 @@
+ - Status: Approved
+ 
+ ### TR-CON-008 – The type verdicts come from the requirement
+-- Applies to: TC-CON-018, TC-CON-019
++- Applies to: TC-CON-018, TC-CON-019, TC-CON-027
+ - Requirement: REQ-DGN-035
+ - Group: Connecting checks
+ - Kind: unit
+@@ -1127,7 +1127,7 @@
+ - Status: Approved
+ 
+ ### TR-CON-010 – Isolation of the connecting checks
+-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025
++- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027
+ - Requirement: REQ-SYN-065
+ - Group: Connecting checks
+ - Kind: setup
+diff --git a/specs/snakeoil/test-spec.md b/specs/snakeoil/test-spec.md
+index d07292a..b33fe47 100644
+--- a/specs/snakeoil/test-spec.md
++++ b/specs/snakeoil/test-spec.md
+@@ -524,6 +524,8 @@
+ | TC-CON-023 | REQ-DGN-040 | end-to-end | 1 | `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()` | the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it | exact (stage 1) |
+ | TC-CON-024 | REQ-SRD-134 | end-to-end | 1 | `bind(motor.speed, motor.speed)` | exit code 0, one warning naming the end and its line, and the binding is in the result | exact (stage 1) |
+ | TC-CON-025 | REQ-STR-044, REQ-SYN-072 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order | 0 differences (stage 1) |
++| TC-CON-026 | REQ-DGN-042 | end-to-end | 1 | `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method | the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef` | exact (stage 1) |
++| TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
+ 
+ ## Edge inputs
+ | Rule (REQ) | Edge or pair | Test ID | Expected result |
+@@ -3877,3 +3879,15 @@ package Snake {
+ - When: it is translated
+ - Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order
+ - And: each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)
++
++### TC-CON-026 – An own port without a definition
++- Verifies: REQ-DGN-042
++- Given: `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method
++- When: each is translated
++- Then: the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef`
++
++### TC-CON-027 – Direct ports of parts inside
++- Verifies: REQ-DGN-036
++- Given: a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`
++- When: `bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own
++- Then: the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends
