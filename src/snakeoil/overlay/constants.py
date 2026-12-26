@@ -31,6 +31,7 @@ UNSEEN_CALLS: Final = frozenset({"comment", "doc", "public_import"})
 MARKS: Final = ("abstract", "private", "public", "usage")
 
 LANGUAGE_CALLS: Final = (
+    "bind",
     "comment",
     "connect",
     "doc",

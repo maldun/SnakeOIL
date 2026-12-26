@@ -277,12 +277,31 @@ def _is_kept(run: Run, node: ast.stmt) -> bool:
     return False
 
 
+def _is_bind(run: Run, func: ast.expr) -> bool:
+    """`bind` of the language: by its name, an alias or `snakeoil.bind`.
+
+    A function of the model with that name is not it.
+    """
+    if isinstance(func, ast.Name):
+        value = run.namespace.get(func.id)
+        return value is vocabulary.bind or (value is None and func.id == "bind")
+    if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
+        return func.attr == "bind" and run.namespace.get(func.value.id) is snakeoil
+    return False
+
+
 def _unseen(run: Run, node: ast.stmt) -> None:
     for call in ast.walk(node):
-        name = getattr(call.func, "id", "") if isinstance(call, ast.Call) else ""
-        if name in UNSEEN_CALLS:
+        if not isinstance(call, ast.Call):
+            continue
+        name = getattr(call.func, "id", "")
+        if _is_bind(run, call.func):
+            reason = "'bind' inside building code would be lost: write it in a class of its own at the top level"
+        elif name in UNSEEN_CALLS:
             reason = f"'{name}' inside building code would be lost: write it at the top level"
-            raise DefinitionError(str(run.path), getattr(call, "lineno", 0), reason)
+        else:
+            continue
+        raise DefinitionError(str(run.path), call.lineno, reason)
 
 
 def _usages(run: Run, node: ast.stmt, before: set[str]) -> None:
