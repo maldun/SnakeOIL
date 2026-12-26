@@ -1,0 +1,272 @@
+diff --git a/specs/snakeoil/architecture.sysml b/specs/snakeoil/architecture.sysml
+index 633b2ac..5d3f955 100644
+--- a/specs/snakeoil/architecture.sysml
++++ b/specs/snakeoil/architecture.sysml
+@@ -1054,6 +1054,10 @@ package SnakeOILArchitecture {
+     satisfy reqDgn043 by system.reader.structureReader;
+     requirement reqDgn044 : Spec_snakeoil::requirements::ReqDgn044;
+     satisfy reqDgn044 by system.reader.structureReader;
++    requirement reqDgn045 : Spec_snakeoil::requirements::ReqDgn045;
++    satisfy reqDgn045 by system.reader.structureReader;
++    requirement reqSyn075 : Spec_snakeoil::requirements::ReqSyn075;
++    satisfy reqSyn075 by system.reader.requirementReader;
+     requirement reqLib041Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib041;
+     satisfy reqLib041Node by system.languageLibrary;
+     requirement reqLib042Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib042;
+diff --git a/specs/snakeoil/binding-map.md b/specs/snakeoil/binding-map.md
+index f424669..84ce060 100644
+--- a/specs/snakeoil/binding-map.md
++++ b/specs/snakeoil/binding-map.md
+@@ -31,6 +31,8 @@
+ | REQ-DGN-042 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-84 | scenario is the witness | TC-CON-026 | fixed |  |  |
+ | REQ-DGN-043 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-028 | fixed |  |  |
+ | REQ-DGN-044 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-025, TC-CON-029 | fixed |  |  |
++| REQ-DGN-045 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-87 | scenario is the witness | TC-DGN-045 | fixed |  |  |
++| REQ-SYN-075 |  | SnakeOILSystem | FR-1 | set by A-87 | scenario is the witness | TC-SYN-075 | fixed |  |  |
+ | REQ-LIB-041 |  | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open |  |  |
+ | REQ-LIB-042 |  | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed |  |  |
+ | REQ-SRD-131 |  | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open |  |  |
+diff --git a/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md b/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md
+index 90ced80..c4edee9 100644
+--- a/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md
++++ b/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md
+@@ -1377,16 +1377,16 @@
+ ### REQ-SRD-133 – Resolve ends
+ - Level: low   Subject: StructureReader
+ - Group: Connection reading
+-- Text: The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported.
++- Text: The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported; of several inherited members with that name it is the one Python finds.
+ - Rationale: One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.
+ - Parent: REQ-SYN-067
+ - Priority: Must
+ - Verification method: Test
+ - Acceptance criterion: the scenario of the check passes with the stated values
+-- Verified by: TC-CON-003
++- Verified by: TC-CON-003, TC-CON-030
+ - Binding: fixed
+ - Status: Approved
+-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83
++- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83; text changed by A-87
+ 
+ ### REQ-SRD-134 – Bind of an end with itself
+ - Level: low   Subject: StructureReader
+diff --git a/specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader/requirements.md b/specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader/requirements.md
+index 4adf4a3..b245909 100644
+--- a/specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader/requirements.md
++++ b/specs/snakeoil/nodes/N-2-reader/nodes/N-2.2-requirement-reader/requirements.md
+@@ -191,7 +191,7 @@
+ ### REQ-RQR-014 – Unknown member
+ - Level: low   Subject: RequirementReader
+ - Group: Problems
+-- Text: If an attribute path names a member that the part does not have, then the RequirementReader shall report an error naming the member.
++- Text: If an attribute path names a member that the part neither has nor inherits, then the RequirementReader shall report an error naming the member.
+ - Rationale: Example: `t.speed` where Thermostat has no member speed.
+ - Parent: REQ-RDR-009
+ - Priority: Must
+@@ -199,7 +199,7 @@
+ - Acceptance criterion: the scenario of the check passes with the stated values
+ - Verified by: TC-RQR-014
+ - Status: Approved
+-- History: Approved in batch in Emacs on 2026-12-20
++- History: Approved in batch in Emacs on 2026-12-20; text changed by A-87
+ 
+ ### REQ-RQR-015 – Unsupported expression
+ - Level: low   Subject: RequirementReader
+diff --git a/specs/snakeoil/plan.md b/specs/snakeoil/plan.md
+index c1e8b91..cea893b 100644
+--- a/specs/snakeoil/plan.md
++++ b/specs/snakeoil/plan.md
+@@ -598,7 +598,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
+ 
+ Sign with: M-x requirement-sign
+ 
+-**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040, 042..044 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
++**Requirements:** REQ-SYN-065..075, REQ-STR-044..046, REQ-DGN-031..040, 042..045 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
+ 
+ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `binding-map.md`. Design: variant B (`goals/G-CONNECT.VALUE/architecture-b.pyoil`), the connecting forms of the reader in `reader/connections.py`; IF-002 v11. Variant 3 and formulas in declared values are not in this plan; they are planned after G-BEHAVIOR.DEMAND is merged.
+ 
+diff --git a/specs/snakeoil/requirements.md b/specs/snakeoil/requirements.md
+index 9ef9cd3..22983d2 100644
+--- a/specs/snakeoil/requirements.md
++++ b/specs/snakeoil/requirements.md
+@@ -13,7 +13,7 @@
+ | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
+ | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
+ | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
+-| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007, REQ-DGN-041 |
++| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007, REQ-DGN-041, REQ-DGN-045 |
+ | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
+ | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
+ | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008 |
+@@ -27,7 +27,7 @@
+ | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
+ | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+ | 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061, REQ-SYN-063 |
+-| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050 |
++| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050, REQ-SYN-075 |
+ | 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
+ | 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022, REQ-DGN-028 |
+ | 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
+@@ -759,6 +759,20 @@
+ - Status: Approved
+ - History: 2026-12-25 added by amendment A-82 (signed by maldun)
+ 
++### REQ-DGN-045 – One name from two general types
++- Level: top   Subject: SnakeOILSystem
++- Group: Problems and diagnostics
++- Text: If a part class inherits members with the same name from two general types of which neither derives from the other, and does not declare that name itself, then the SnakeOILSystem shall report a warning naming the class, the member and both general types.
++- Rationale: Python takes the first one, SysML has no order and keeps both. Example: `class A(K, L)` with `x` in `K` and in `L`.
++- Parent: HR-008
++- Priority: Must
++- Verification method: Test
++- Acceptance criterion: the scenario of the check passes with the stated values
++- Verified by: TC-DGN-045
++- Binding: fixed
++- Status: Draft
++- History: new by A-87, 2026-12-26
++
+ ### REQ-DGN-008 – Missing return True
+ - Level: top   Subject: SnakeOILSystem
+ - Group: Demand mistakes
+@@ -2149,6 +2163,20 @@
+ - Status: Approved
+ - History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+ 
++### REQ-SYN-075 – Inherited members in constraints and guards
++- Level: top   Subject: SnakeOILSystem
++- Group: Demand statements
++- Text: The SnakeOILSystem shall accept in a constraint or a guard a member that a part inherits from a general type.
++- Rationale: A common base class with values is ordinary Python. Example: `assert a.mass < 1.0` with `mass` declared in the general class of `A`.
++- Parent: FR-1
++- Priority: Must
++- Verification method: Test
++- Acceptance criterion: the scenario of the check passes with the stated values
++- Verified by: TC-SYN-075
++- Binding: fixed
++- Status: Draft
++- History: new by A-87, 2026-12-26
++
+ ### REQ-SYN-061 – Name and prose of a requirement function
+ - Level: top   Subject: SnakeOILSystem
+ - Group: Demand forms
+diff --git a/specs/snakeoil/test-requirements.md b/specs/snakeoil/test-requirements.md
+index 64a2a5b..8296b14 100644
+--- a/specs/snakeoil/test-requirements.md
++++ b/specs/snakeoil/test-requirements.md
+@@ -1117,18 +1117,18 @@
+ - Status: Approved
+ 
+ ### TR-CON-009 – A warning is counted
+-- Applies to: TC-CON-024
+-- Requirement: REQ-SRD-134
++- Applies to: TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045
++- Requirement: REQ-SRD-134, REQ-DGN-044, REQ-DGN-045
+ - Group: Connecting checks
+ - Kind: unit
+-- Text: The check shall require exactly one warning, exit code 0 and the written `bind` line.
++- Text: The check shall require exactly the warnings that its scenario names, exit code 0 and, where the scenario has one, the written statement. For TC-CON-030 this is the second model.
+ - Rationale: A check that only looks for exit code 0 passes without the warning.
+ - Credibility aspect: reference accuracy
+ - Verified by: known answer
+ - Status: Approved
+ 
+ ### TR-CON-010 – Isolation of the connecting checks
+-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029
++- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030
+ - Requirement: REQ-SYN-065
+ - Group: Connecting checks
+ - Kind: setup
+@@ -1150,7 +1150,7 @@
+ - Status: Approved
+ 
+ ### TR-DEM-001 – Expected results of the demand forms come from the requirements
+-- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057
++- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057, TC-SYN-075
+ - Requirement: REQ-RQT-006
+ - Group: Demand checks
+ - Kind: unit
+@@ -1161,7 +1161,7 @@
+ - Status: Approved
+ 
+ ### TR-DEM-002 – Problems are checked by kind, line, name and effect
+-- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-RQR-055, TC-RQW-024
++- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-RQR-055, TC-RQW-024, TC-SYN-075, TC-DGN-045
+ - Requirement: REQ-DGN-008
+ - Group: Demand checks
+ - Kind: unit
+@@ -1172,7 +1172,7 @@
+ - Status: Approved
+ 
+ ### TR-DEM-003 – The new checks can fail
+-- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039
++- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039, TC-SYN-075, TC-DGN-045
+ - Requirement: REQ-SYN-043
+ - Group: Demand checks
+ - Kind: setup
+diff --git a/specs/snakeoil/test-spec.md b/specs/snakeoil/test-spec.md
+index 7170844..efa6328 100644
+--- a/specs/snakeoil/test-spec.md
++++ b/specs/snakeoil/test-spec.md
+@@ -528,6 +528,7 @@
+ | TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
+ | TC-CON-028 | REQ-DGN-043 | end-to-end | 1 | a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own | the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message | exact (stage 1) |
+ | TC-CON-029 | REQ-DGN-044 | end-to-end | 1 | definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]` | each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q` | exact (stage 1) |
++| TC-CON-030 | REQ-SRD-133 | end-to-end | 1 | `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)` | the first: exit code 1, no output, an error at the line of the `connect` naming `a.x`; the second: exit code 0, the interface is written, only the warning of REQ-DGN-045 | exact (stage 1) |
+ 
+ ## Test cases of G-BEHAVIOR.DEMAND
+ 
+@@ -543,6 +544,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
+ | TC-SYN-048 | REQ-SYN-048 | component | a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0` | the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0` | exact (stage 1) |
+ | TC-SYN-049 | REQ-SYN-049 | component | a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late` | the block `not (c.elapsed > c.limit)` | exact (stage 1) |
+ | TC-SYN-050 | REQ-SYN-050 | component | the same condition once as `p` and once as `always(p)` | the two blocks are equal | exact (stage 1) |
++| TC-SYN-075 | REQ-SYN-075 | component | a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares | the first two: exit code 0, the result holds `a.mass < 1.0`; the third: exit code 1, no output, one error at that line naming `weight` | exact (stage 1) |
+ | TC-SYN-061 | REQ-SYN-061 | component | a requirement function `limit_is_positive` with the docstring `The limit is above zero.` | the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */` | exact (stage 1) |
+ | TC-SYN-062 | REQ-SYN-062 | component | a top-level function `third` decorated with `unsafe` next to a part and a requirement | one warning naming `third` and its line, saying unsafe code remains | exact (stage 1) |
+ | TC-SYN-063 | REQ-SYN-063 | component | values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False` | `default = 86400.0` with type `Real` and `default = true` with type `Boolean` | exact (stage 1) |
+@@ -574,6 +576,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
+ | TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
+ | TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit | exact (stage 1) |
+ | TC-DGN-041 | REQ-DGN-041 | component | a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file | one error that names the class or function and its line, exit code 1, and no file; the counter cases are written | exact (stage 1) |
++| TC-DGN-045 | REQ-DGN-045 | component | classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A` | both: exit code 0; the first: exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second: no message | exact (stage 1) |
+ | TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
+ | TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
+ | TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
+@@ -3981,6 +3984,12 @@ package Snake {
+ - When: each is translated
+ - Then: each ends with exit code 0, holds the interface, and reports one warning at that line naming both ends, `P` and `Q`
+ 
++### TC-CON-030 – The inherited member Python finds
++- Verifies: REQ-SRD-133
++- Given: `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)`
++- When: each is translated
++- Then: the first ends with exit code 1, writes no output, and reports an error at the line of the `connect` naming `a.x`; the second ends with exit code 0, holds the interface, and reports only the warning of REQ-DGN-045
++
+ ### TC-SYN-043 – Requirement as a function
+ - Verifies: REQ-SYN-043
+ - Given: `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0`
+@@ -4033,6 +4042,12 @@ package Snake {
+ - Then: the two blocks are equal
+ - And: only the second has `// always` above it
+ 
++### TC-SYN-075 – Inherited members in constraints and guards
++- Verifies: REQ-SYN-075
++- Given: a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares
++- When: each is translated
++- Then: the first two end with exit code 0 and hold `a.mass < 1.0`; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`
++
+ ### TC-SYN-061 – Name and prose of a requirement function
+ - Verifies: REQ-SYN-061
+ - Given: a requirement function `limit_is_positive` with the docstring `The limit is above zero.`
+@@ -4252,6 +4267,12 @@ package Snake {
+ - When: the overlay makes the plain model
+ - Then: one error that names the class or function and its line, exit code 1, and no file; the counter cases are written
+ 
++### TC-DGN-045 – One name from two general types
++- Verifies: REQ-DGN-045
++- Given: classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A`
++- When: each is translated
++- Then: both end with exit code 0; the first reports exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second reports no message
++
+ ### TC-LIB-040 – Limits in the library
+ - Verifies: REQ-LIB-040
+ - Given: calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword
