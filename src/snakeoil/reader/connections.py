@@ -6,6 +6,7 @@ its ends, and the value an attribute is declared from.
 """
 
 import ast
+from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from types import UnionType
@@ -134,6 +135,8 @@ class EndResolver:
         self.valueless = valueless
         self.types = types
         self.report = report
+        self.stand_ins: dict[tuple[int, tuple[type, ...]], type | None] = {}
+        """The stand-in of a part with these bases, made once (F-19)."""
 
     def statement(
         self, statement: ast.stmt, call: ast.Call, before: Sequence[Member]
@@ -535,28 +538,87 @@ class EndResolver:
     def usage_features(self, usage: PartUsage, name: str) -> Iterator[Feature]:
         """The features of the part member, if it has that name and is single."""
         if usage.name == name and self.is_single(usage):
-            yield from self.inherited_features(self.parts.get(usage.type), set())
+            yield from self.inherited_features(self.parts.get(usage.type))
 
     def is_single(self, usage: PartUsage) -> bool:
         """Not a `Ref` or `Many` part member (REQ-SYN-067)."""
         return not usage.reference and id(usage) not in self.many
 
-    def inherited_features(
-        self, part: PartDef | None, seen: set[int]
-    ) -> Iterator[Feature]:
+    def inherited_features(self, part: PartDef | None) -> Iterator[Feature]:
         """The values and ports of a part and of its general types.
 
-        A name the part declares itself hides that name of a general type.
+        The first of a name is the one Python finds. Classes whose order Python
+        refuses are read depth first.
+
+        Requirements: REQ-SRD-020, REQ-SRD-133.
         """
-        if part is None or id(part) in seen:
+        if part is None:
+            return
+        found = self.stand_in(part, {})
+        if found is None:
+            yield from self.depth_first_features(part, set())
+        else:
+            order = [vars(cls)["part"] for cls in found.__mro__[:-1]]  # not `object`
+            yield from self.ordered_features(order)
+
+    def stand_in(self, part: PartDef, made: dict[int, type | None]) -> type | None:
+        """An empty class with the general classes of the part, so that Python says
+        the order; None if it refuses them or if they form a cycle."""
+        if id(part) not in made:
+            made[id(part)] = None  # what a cycle meets while the bases are made
+            bases = [self.stand_in(g, made) for g in self.generals_of(part)]
+            known = tuple(base for base in bases if base is not None)
+            if len(known) == len(bases):
+                made[id(part)] = self.with_bases(part, known)
+        return made[id(part)]
+
+    def with_bases(self, part: PartDef, bases: tuple[type, ...]) -> type | None:
+        """The class of the part below these, or None if Python refuses them."""
+        key = (id(part), bases)
+        if key not in self.stand_ins:
+            self.stand_ins[key] = _new_class(part, bases)
+        return self.stand_ins[key]
+
+    def generals_of(self, part: PartDef) -> list[PartDef]:
+        """The general types of a part, as its file means their names."""
+        known = self.types.generals.get(id(part), self.parts)
+        return [known[name] for name in part.general_types if name in known]
+
+    def ordered_features(self, order: Sequence[PartDef]) -> Iterator[Feature]:
+        """The features in that order. A name a part declares itself hides that name
+        of its general types, not of an unrelated class."""
+        hidden: defaultdict[int, set[str | None]] = defaultdict(set)
+        for part in order:
+            above = hidden[id(part)]
+            yield from (f for f in _features(part.members) if f.name not in above)
+            passed = above | _names(part)
+            for general in self.generals_of(part):
+                hidden[id(general)] |= passed
+
+    def depth_first_features(self, part: PartDef, seen: set[int]) -> Iterator[Feature]:
+        """The features of classes Python refuses: each general type with all above
+        it, then the next one."""
+        if id(part) in seen:
             return
         seen.add(id(part))
         yield from _features(part.members)
-        own = {getattr(member, "name", None) for member in part.members}
-        generals = self.types.generals.get(id(part), self.parts)
-        for general in part.general_types:
-            inherited = self.inherited_features(generals.get(general), seen)
+        own = _names(part)
+        for general in self.generals_of(part):
+            inherited = self.depth_first_features(general, seen)
             yield from (feature for feature in inherited if feature.name not in own)
+
+
+def _new_class(part: PartDef, bases: tuple[type, ...]) -> type | None:
+    """A new stand-in of a part, or None if Python refuses its bases."""
+    try:
+        return type(part.name, bases, {"part": part})
+    except TypeError:
+        return None
+
+
+def _names(part: PartDef) -> set[str | None]:
+    """The names of the members of a part."""
+    return {getattr(member, "name", None) for member in part.members}
 
 
 def _named(written: str, key: str, other: str) -> str:
