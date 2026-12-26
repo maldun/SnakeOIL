@@ -216,3 +216,31 @@ def test_ends_named_by_their_class_are_shown_as_written(tmp_path: Path) -> None:
     (line,) = lines
     assert "'Left.socket'" in line
     assert "'Right.socket'" in line
+
+
+SEVERAL_LINES = "link = connect(\n        left.socket,\n        right.socket,\n    )"
+
+
+@pytest.mark.req("REQ-DGN-043")
+@pytest.mark.req("REQ-DGN-044")
+@pytest.mark.parametrize(
+    ("second", "kind"), [("P", "error"), ("Q", "warning")], ids=["error", "warning"]
+)
+def test_a_problem_of_a_connect_is_at_the_line_of_the_statement(
+    tmp_path: Path, second: str, kind: str
+) -> None:
+    """Not at the line of an end, if the call has several lines.
+
+    Example: `connect(` in one line, each end in a line of its own.
+    """
+    # Given a `connect` written over several lines
+    source = P + Q + box("P", second, SEVERAL_LINES)
+    lines = (HEADER + source).splitlines()
+    wanted = lines.index("    link = connect(") + 1
+
+    # When it is translated
+    _, said, _ = translate(tmp_path, {"main": source})
+
+    # Then the problem is placed where the statement starts
+    (line,) = said
+    assert f"main.pyoil:{wanted}:5: {kind}: " in line

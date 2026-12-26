@@ -136,3 +136,48 @@ def test_a_function_of_the_model_named_bind_is_its_own(tmp_path: Path) -> None:
     code, messages, _ = overlay(tmp_path, body)
 
     assert code == 0, messages
+
+
+@pytest.mark.parametrize("call", ["bind", "snakeoil.bind", "join"])
+def test_the_message_for_a_lost_bind_asks_for_a_class_of_its_own(
+    tmp_path: Path, call: str
+) -> None:
+    """At the top level itself `bind` is an error, so the message must not send the
+    user there (REQ-DGN-039).
+
+    Example: `bind(...)` in `make`.
+    """
+    # Given a bind in a built class / When the overlay runs
+    _, messages, _ = overlay(tmp_path, BUILT.format(call=call, ends=ENDS))
+
+    # Then the message names the place where it can be written
+    assert (
+        "'bind' inside building code would be lost: "
+        "write it in a class of its own at the top level" in messages
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "call"),
+    [
+        ("comment", 'comment("text")'),
+        ("doc", 'doc("text", about=Motor)'),
+        ("public_import", "public_import(Motor)"),
+    ],
+)
+def test_the_message_for_other_lost_calls_asks_for_the_top_level(
+    tmp_path: Path, name: str, call: str
+) -> None:
+    """These are written at the top level itself.
+
+    Example: `comment("text")` in a loop.
+    """
+    # Given such a call in building code / When the overlay runs
+    body = f"from snakeoil import {name}\n\nfor n in [1]:\n    {call}\n"
+    code, messages, _ = overlay(tmp_path, body)
+
+    # Then the message says the top level, without a class
+    assert code == 1, messages
+    wanted = f"'{name}' inside building code would be lost: write it at the top level"
+    assert wanted in messages
+    assert "class of its own" not in messages
