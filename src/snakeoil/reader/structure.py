@@ -39,6 +39,7 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.connections import (
     EndResolver,
+    ValueTypes,
     bind_call,
     bound_value,
     is_own_value,
@@ -46,7 +47,7 @@ from snakeoil.reader.connections import (
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
-from snakeoil.support.imports import FileImports, ParsedFile
+from snakeoil.support.imports import FileImports, ParsedFile, type_names
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
@@ -142,13 +143,12 @@ class _Reader:
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
         self.valueless: set[int] = set()  # part and port members without a value
-        # value type -> the type it specializes, itself if none
-        self.type_bases = dict(imports.unit_bases)
+        self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
         self.ends = EndResolver(
             self.known_parts,
             self.many_usages,
             self.valueless,
-            self.type_bases,
+            self.types,
             self.problem,
         )
 
@@ -214,8 +214,20 @@ class _Reader:
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         ) | set(self.packages.imported)
-        self.type_bases |= {name: name for name in attribute_names}
-        self.type_bases |= {c.name: base for c in classes if (base := _unit_base(c))}
+        units = {c.name: base for c in classes if (base := _unit_base(c))}
+        self.types.declare(
+            type_names(
+                model.module,
+                [
+                    *attribute_names,
+                    *self.port_defs - self.imports.of(PortDefinition),
+                    *units,
+                ],
+                self.imports.names,
+            ),
+            attribute_names,
+            units,
+        )
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
         derived = self.derived_classes()

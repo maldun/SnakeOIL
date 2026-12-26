@@ -30,22 +30,9 @@ def translate(folder: Path, source: str) -> tuple[int, str, str]:
     return code, err.getvalue(), text
 
 
-@pytest.mark.parametrize(
-    "declaration",
-    [
-        "    reader: P = P()\n",
-        "    reader: Port[Out, float]\n",
-        "    @port\n    def reader(self, value: float) -> None: ...\n",
-    ],
-    ids=["typed", "declarative", "signature"],
-)
-def test_every_kind_of_own_port_is_an_end(tmp_path: Path, declaration: str) -> None:
-    """A port member of any form is an end, written by its name alone (REQ-SYN-069).
-
-    Example: `bind(reader, inner.pipe)`.
-    """
-    # Given a box with an own port
-    source = (
+def own_port(declaration: str) -> str:
+    """A box with the own port `reader` bound to the port of a part inside."""
+    return (
         HEADER
         + PORTS
         + "class Box(Part):\n"
@@ -54,12 +41,40 @@ def test_every_kind_of_own_port_is_an_end(tmp_path: Path, declaration: str) -> N
         + "    bind(reader, inner.pipe)\n"
     )
 
-    # When it is translated
-    code, err, text = translate(tmp_path, source)
+
+def test_a_typed_own_port_is_an_end(tmp_path: Path) -> None:
+    """An own port typed by a port definition is written by its name (REQ-SYN-069).
+
+    Example: `bind(reader, inner.pipe)`.
+    """
+    # Given a box with an own port / When it is translated
+    code, err, text = translate(tmp_path, own_port("    reader: P = P()\n"))
 
     # Then the end is the plain name
     assert (code, err) == (0, "")
     assert "        bind reader = inner.pipe;" in text.splitlines()
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        "    reader: Port[Out, float]\n",
+        "    @port\n    def reader(self, value: float) -> None: ...\n",
+    ],
+    ids=["declarative", "signature"],
+)
+def test_an_own_direct_port_is_no_end(tmp_path: Path, declaration: str) -> None:
+    """A port without a definition is refused (REQ-DGN-042, A-84).
+
+    Example: `bind(reader, inner.pipe)` with `reader: Port[Out, float]`.
+    """
+    # Given a box with an own direct port / When it is translated
+    code, err, _ = translate(tmp_path, own_port(declaration))
+
+    # Then one error that says what to write
+    assert code == 1
+    (line,) = err.splitlines()
+    assert "PortDef" in line
 
 
 def test_a_port_name_that_needs_quotes_is_quoted(tmp_path: Path) -> None:

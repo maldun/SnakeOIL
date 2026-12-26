@@ -25,6 +25,8 @@ from snakeoil.support.imports import (
     ImportedName,
     ParsedFile,
     definitions,
+    feature_types,
+    type_names,
 )
 from snakeoil.support.source import module_name
 
@@ -172,7 +174,7 @@ class ModelSet:
 
         ModuleNames(found.modules, use).visit(tree)
         names = sorted(found.names.values(), key=lambda n: (n.module, n.name))
-        imports = FileImports(names, self.reachable(names), self.unit_bases(names))
+        imports = FileImports(names, self.reachable(names), *self.types(names))
         return ParsedFile(tree, imports)
 
     def reachable(self, names: list[ImportedName]) -> dict[str, PartDef]:
@@ -186,14 +188,24 @@ class ModelSet:
             parts = below | parts
         return parts
 
-    def unit_bases(self, names: list[ImportedName]) -> dict[str, str]:
-        """The unit types of the imported files and of the files below, with bases."""
+    def types(self, names: list[ImportedName]) -> tuple[dict[str, str], dict[int, str]]:
+        """The unit types with their bases, and the types of the features, of the
+        imported files and of the files below, each by its key (A-84)."""
         bases: dict[str, str] = {}
+        features: dict[int, str] = {}
         for module in dict.fromkeys(n.module for n in names):
             loaded = self.files[module]
+            model = loaded.model
+            own = [u.name for u in model.unit_types]
+            own += [a.name for a in model.attribute_types]
+            own += [d.name for d in model.port_defs]
+            keys = type_names(module, own, loaded.imports.names)
             bases |= loaded.imports.unit_bases
-            bases |= {u.name: u.base for u in loaded.model.unit_types}
-        return bases
+            bases |= {keys[u.name]: u.base for u in model.unit_types}
+            features |= loaded.imports.feature_types
+            for part in model.parts:
+                features |= feature_types(part.members, keys)
+        return bases, features
 
     def use(
         self,

@@ -2,12 +2,17 @@
 """What a model file gets from other model files (G-IMPORT.PAIR, prototype round 04)."""
 
 import ast
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 
 from snakeoil.model import (
+    AttributeDef,
     AttributeType,
+    Member,
+    NestedPart,
     PartDef,
     PortDefinition,
+    PortUsage,
     StructureModel,
     UnitType,
 )
@@ -34,12 +39,16 @@ class FileImports:
 
     `parts` is for looking up members along a path or a general type only: a part that
     is not in `names` cannot be named by the file. `unit_bases` likewise names every
-    unit type of those files with its base, for the types of their values.
+    unit type of those files with its base, for the types of their values, and
+    `feature_types` the type of every attribute and typed port of their parts, by the
+    id of the feature. A type of the model is named by its key (`type_key`): two files
+    can write the same name for different definitions.
     """
 
     names: list[ImportedName] = field(default_factory=list)
     parts: dict[str, PartDef] = field(default_factory=dict)
     unit_bases: dict[str, str] = field(default_factory=dict)
+    feature_types: dict[int, str] = field(default_factory=dict)
 
     def of(self, kind: type[Definition]) -> set[str]:
         """The imported names of one kind of definition."""
@@ -63,3 +72,30 @@ def definitions(model: StructureModel) -> dict[str, Definition]:
         *model.unit_types,
     ]
     return {d.name: d for d in found}
+
+
+def type_key(module: str, name: str) -> str:
+    """The one name of a definition of the model: the file it is in, and its name."""
+    return f"{module}/{name}"
+
+
+def type_names(
+    module: str, own: Iterable[str], imported: Iterable[ImportedName]
+) -> dict[str, str]:
+    """The keys of the names a file can write: its own definitions and the imports."""
+    keys = {n.name: type_key(n.module, n.name) for n in imported}
+    return keys | {name: type_key(module, name) for name in own}
+
+
+def feature_types(members: list[Member], keys: Mapping[str, str]) -> dict[int, str]:
+    """The key of the type of each attribute and typed port, nested parts included.
+
+    A name that is no definition of the model (a scalar, a library type) is its key.
+    """
+    found: dict[int, str] = {}
+    for member in members:
+        if isinstance(member, NestedPart):
+            found |= feature_types(member.members, keys)
+        elif isinstance(member, AttributeDef | PortUsage):
+            found[id(member)] = keys.get(member.type, member.type)
+    return found

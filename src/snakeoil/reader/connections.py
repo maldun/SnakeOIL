@@ -6,7 +6,8 @@ its ends, and the value an attribute is declared from.
 """
 
 import ast
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
 from types import UnionType
 from typing import NamedTuple, Protocol
 
@@ -39,6 +40,36 @@ class Resolved(NamedTuple):
 
     end: tuple[str, str]
     feature: Feature
+
+
+@dataclass
+class ValueTypes:
+    """Which definition the type of a feature is, and what each specializes (A-84)."""
+
+    bases: dict[str, str]
+    """Each value type of the model and the type it specializes, by key."""
+    names: dict[str, str]
+    """The type names this file writes, each with its key."""
+    imported: Mapping[int, str]
+    """The key of the type of each feature of an imported part, by its id."""
+
+    def declare(
+        self,
+        names: Mapping[str, str],
+        attribute_types: Iterable[str],
+        units: Mapping[str, str],
+    ) -> None:
+        """Take over the keys of this file, and what its value types specialize."""
+        self.names.update(names)
+        keys = [self.names[name] for name in attribute_types]
+        self.bases.update(zip(keys, keys, strict=True))
+        self.bases.update({self.names[name]: base for name, base in units.items()})
+
+    def key(self, feature: AttributeDef | PortUsage) -> str:
+        """The key of the type of a feature, as the file that declares it reads it."""
+        return self.imported.get(id(feature)) or self.names.get(
+            feature.type, feature.type
+        )
 
 
 class Report(Protocol):
@@ -84,7 +115,7 @@ class EndResolver:
         parts: Mapping[str, PartDef],
         many: set[int],
         valueless: set[int],
-        type_bases: Mapping[str, str],
+        types: ValueTypes,
         report: Report,
     ) -> None:
         """Keep the parts that can type a member.
@@ -93,13 +124,13 @@ class EndResolver:
             parts: the parts of the file read so far and the imported ones, by name.
             many: the ids of the usages written with `Many`; they are no ends.
             valueless: the ids of the part and port members written without a value.
-            type_bases: each value type and the type it specializes.
+            types: the value types and which definition a type name stands for.
             report: the problem method of the reader.
         """
         self.parts = parts
         self.many = many
         self.valueless = valueless
-        self.type_bases = type_bases
+        self.types = types
         self.report = report
 
     def statement(
@@ -151,25 +182,53 @@ class EndResolver:
         """
         a, b = shown
         if isinstance(first, AttributeDef) and isinstance(second, AttributeDef):
-            return self.unrelated_values(shown, first.type, second.type)
+            return self.unrelated_values(shown, first, second)
         if isinstance(first, AttributeDef) or isinstance(second, AttributeDef):
             value, port = (a, b) if isinstance(first, AttributeDef) else (b, a)
             return f"bind joins the value '{value}' and the port '{port}'"
-        if isinstance(first, PortUsage) and isinstance(second, PortUsage):
-            return _port_fault(shown, first, second)
-        return None
+        return self.port_fault(shown, first, second)
 
     def unrelated_values(
-        self, shown: Sequence[str], first: str, second: str
+        self, shown: Sequence[str], first: AttributeDef, second: AttributeDef
     ) -> str | None:
         """The fault of two values of which neither type fits the other."""
-        bases = self.type_bases
-        if fits(first, second, bases) or fits(second, first, bases):
+        a, b = self.types.key(first), self.types.key(second)
+        bases = self.types.bases
+        if fits(a, b, bases) or fits(b, a, bases):
             return None
         return (
-            f"bind joins '{shown[0]}' of type '{first}' and '{shown[1]}' of the "
-            f"unrelated type '{second}'"
+            f"bind joins '{shown[0]}' of type {_named(first.type, a, b)} and "
+            f"'{shown[1]}' of the unrelated type {_named(second.type, b, a)}"
         )
+
+    def port_fault(
+        self, shown: Sequence[str], first: Feature, second: Feature
+    ) -> str | None:
+        """Why two ports cannot be bound: the definitions before the direction.
+
+        A port written `Port[...]` or `@port` has a definition of its own, so it fits
+        only the same declaration.
+
+        Requirements: REQ-DGN-036, REQ-DGN-037.
+        """
+        a, b = shown
+        if not (isinstance(first, PortUsage) and isinstance(second, PortUsage)):
+            if first is second:
+                return None
+            return (
+                f"bind joins '{a}' {_definition_of(first)} and '{b}' "
+                f"{_definition_of(second)}: they have no port definition in common"
+            )
+        one, other = self.types.key(first), self.types.key(second)
+        if one != other:
+            return (
+                f"bind joins '{a}' of the port definition "
+                f"{_named(first.type, one, other)} and '{b}' of the unrelated "
+                f"definition {_named(second.type, other, one)}"
+            )
+        if first.conjugated != second.conjugated:
+            return f"only one of the ports '{a}' and '{b}' is conjugated"
+        return None
 
     def lacks_for_both(self, call: ast.Call, before: Sequence[Member]) -> bool:
         """Report once if both ends go through one part member without a value.
@@ -206,11 +265,18 @@ class EndResolver:
         return self.end(arg, before, Feature, what)
 
     def own_end(self, arg: ast.Name, port: OwnPort) -> tuple[End, Feature] | None:
-        """An own port as an end, if it has the value it can have.
+        """An own port as an end, if it is typed and has the value it can have.
 
-        Requirements: REQ-DGN-034.
+        Requirements: REQ-DGN-034, REQ-DGN-042.
         """
-        if isinstance(port, PortUsage) and id(port) in self.valueless:
+        if not isinstance(port, PortUsage):
+            message = (
+                f"'{port.name}' is written with Port or @port: type the port by a "
+                "port definition (a PortDef class) to bind it"
+            )
+            self.report(arg, port.name, message)
+            return None
+        if id(port) in self.valueless:
             kind = f"Conjugate[{port.type}]" if port.conjugated else port.type
             value = f"{port.name}: {kind} = {port.type}()"
             self.missing(arg, [port.name], port.name, value)
@@ -256,17 +322,18 @@ class EndResolver:
     ) -> tuple[str, str] | None:
         """The end of a declared value, if its type fits the attribute."""
         source = found.feature
-        if isinstance(source, AttributeDef) and not fits(
-            source.type, target.type, self.type_bases
-        ):
-            shown = ast.unparse(value)
-            message = (
-                f"'{shown}' of type '{source.type}' does not fit '{target.name}' "
-                f"of type '{target.type}'"
-            )
-            self.report(value, shown, message)
-            return None
-        return found.end
+        if not isinstance(source, AttributeDef):
+            return found.end
+        a, b = self.types.key(source), self.types.key(target)
+        if fits(a, b, self.types.bases):
+            return found.end
+        shown = ast.unparse(value)
+        message = (
+            f"'{shown}' of type {_named(source.type, a, b)} does not fit "
+            f"'{target.name}' of type {_named(target.type, b, a)}"
+        )
+        self.report(value, shown, message)
+        return None
 
     def connect_end(
         self, arg: ast.expr, before: Sequence[Member]
@@ -395,19 +462,20 @@ class EndResolver:
             yield from (feature for feature in inherited if feature.name not in own)
 
 
-def _port_fault(
-    shown: Sequence[str], first: PortUsage, second: PortUsage
-) -> str | None:
-    """Why two ports cannot be bound, or None: the definitions before the direction."""
-    a, b = shown
-    if first.type != second.type:
-        return (
-            f"bind joins '{a}' of the port definition '{first.type}' and '{b}' of "
-            f"the unrelated definition '{second.type}'"
-        )
-    if first.conjugated != second.conjugated:
-        return f"only one of the ports '{a}' and '{b}' is conjugated"
-    return None
+def _named(written: str, key: str, other: str) -> str:
+    """The type as a message names it: with its module if the other type has the
+    same name."""
+    module, _, name = key.rpartition("/")
+    if not module or name != other.rpartition("/")[2]:
+        return f"'{written}'"
+    return f"'{written}' of the module '{module}'"
+
+
+def _definition_of(port: Feature) -> str:
+    """What a message says about the port definition of one end."""
+    if isinstance(port, PortUsage):
+        return f"of the port definition '{port.type}'"
+    return "with a definition of its own (written with Port or @port)"
 
 
 def _through(arg: ast.expr) -> str | None:
