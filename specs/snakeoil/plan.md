@@ -606,12 +606,6 @@ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `bindi
 
 **Models.** Sonnet for all tasks.
 
-# Plan: G-BEHAVIOR.DEMAND (what a requirement demands is written in plain Python)
-
-**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Approved.
-
-State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 twice, TC-DGN-022 `not 5`, TC-DGN-023 twice, TC-DGN-024 twice, TC-RQR-004). `ruff format`, mypy, ty pass. Failing checks: `lint` (5 functions over complexity 8), `complexity` (4), `constants` (1: `SCALAR_TYPES`), `node-borders` (1: `reader/demand.py` is not listed in node N-2.2).
-
 ## Deployment and feedback (M51)
 - Environment for the current-state deployment: the owner's machine, unchanged.
 - Deploy command (works from any commit): `PYTHONPATH=src <venv>/bin/python -m snakeoil translate MODEL.pyoil -o OUT.sysml` (in a worktree `<venv>` is that of the main checkout). No new environment or deploy task.
@@ -619,11 +613,6 @@ State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 t
 - Feedback slices: **Slice 1 = T-64 to T-68** (every form translates; maldun writes a model of their own, then a relax checkpoint). **Slice 2 = T-69 to T-71** (the faults, examples).
 - Living prototype (M46): none: no prototype was built, the goal is small; reuse map: none.
 - Source of each fact (P26): the requirement files; `architecture.sysml` holds the written links.
-- Environment for the current-state deployment: maldun's machine (Python 3.12, rootless podman for the pilot), the repository's `.venv`.
-- Deploy command (works from any commit): `PYTHONPATH=src .venv/bin/python -m snakeoil translate MODEL.pyoil -o MODEL.sysml`; in a worktree the interpreter is `../../../.venv/bin/python`.
-- Refresh cadence: after every task, by checking out its commit; `bash specs/snakeoil/prototype/rounds/07/try/check.sh` shows the seven outcomes.
-- Feedback slices: **Slice 1 = T-52 and T-53** (a demand is written in plain Python; SysML or a message comes out). Covered: OC-1 to OC-7. Not done in the slice: the cleanup of the writer (T-54).
-- Relax checkpoint: after T-52 and after slice 1, maldun decides any fixed requirement that fails or costs too much, in one batch.
 
 ## Task list
 | Task | Implements | Green when | Depends on |
@@ -725,6 +714,21 @@ Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waive
 
 Approved by: Mal'Dun Finsterschreck
 Date: 2026-12-25
+
+---
+
+# Plan: G-BEHAVIOR.DEMAND (what a requirement demands is written in plain Python)
+
+**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Approved.
+
+State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 twice, TC-DGN-022 `not 5`, TC-DGN-023 twice, TC-DGN-024 twice, TC-RQR-004). `ruff format`, mypy, ty pass. Failing checks: `lint` (5 functions over complexity 8), `complexity` (4), `constants` (1: `SCALAR_TYPES`), `node-borders` (1: `reader/demand.py` is not listed in node N-2.2).
+
+## Deployment and feedback (M51)
+- Environment for the current-state deployment: maldun's machine (Python 3.12, rootless podman for the pilot), the repository's `.venv`.
+- Deploy command (works from any commit): `PYTHONPATH=src .venv/bin/python -m snakeoil translate MODEL.pyoil -o MODEL.sysml`; in a worktree the interpreter is `../../../.venv/bin/python`.
+- Refresh cadence: after every task, by checking out its commit; `bash specs/snakeoil/prototype/rounds/07/try/check.sh` shows the seven outcomes.
+- Feedback slices: **Slice 1 = T-52 and T-53** (a demand is written in plain Python; SysML or a message comes out). Covered: OC-1 to OC-7. Not done in the slice: the cleanup of the writer (T-54).
+- Relax checkpoint: after T-52 and after slice 1, maldun decides any fixed requirement that fails or costs too much, in one batch.
 
 ## Task list (G-BEHAVIOR.DEMAND)
 | Task | Implements | Green when | Depends on |
