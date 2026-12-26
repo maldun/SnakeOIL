@@ -16,7 +16,7 @@ No finding is blocking.
 
 Proposed by: Claude Opus 5.6, 2026-12-26.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-26
 
 Scope: the rest of both goals was verified earlier and was not looked at again. G-CONNECT.VALUE stays open (variant 3, formulas, VAL-005, relax checkpoint).
 
@@ -160,9 +160,9 @@ Two fresh clones of `927defd`, environment of the main checkout, links to `third
 ## Proposed deviations (for maldun to accept)
 | Deviation | Reason | Accepted by |
 |---|---|---|
-| F-19: wrong port in a diamond of general classes | rare; `x` can be declared again in the class | |
-| F-20, F-21: `plan.md` and `binding-map.md` are repaired after this verdict | no effect on the code; to be done before variant 3 is planned | |
-| F-22 to F-24 | no wrong result; next amendment, records and unit tests | |
+| F-19: wrong port in a diamond of general classes | rare; `x` can be declared again in the class | owner |
+| F-20, F-21: `plan.md` and `binding-map.md` are repaired after this verdict | no effect on the code; to be done before variant 3 is planned | owner |
+| F-22 to F-24 | no wrong result; next amendment, records and unit tests | owner |
 
 ## Not checked
 - The rest of both goals, and the open findings F-8, F-9, F-12 to F-17.
