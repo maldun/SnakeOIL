@@ -28,6 +28,16 @@ Tried 2026-12-25 (source of `goal/connect.value`): refused today, because `conne
 
 Needed: `Interface` keeps its two ends; an end keeps its owner and name (`p1.c1`); the overlay finds the owner among the members of the enclosing class and stops if it is none; names for the connections are generated or come from a dictionary.
 
+### `bind` reports itself (agent's proposal, 2026-12-26; not tried)
+
+Known limit today: a `bind` in building code is lost without a message if it is imported under another name inside a function (`from snakeoil import bind as tie`, then `tie(...)`). `bind` returns nothing and stores nothing, so the built class shows no trace of it. The overlay therefore searches the source for calls of `bind` (`_unseen` in `overlay/run.py`) and looks the names up at the top level of the file, where a name local to a function does not exist. `comment`, `doc` and `public_import` have the same limit, also with an alias at the top level.
+
+Proposal: while the overlay runs building code, `bind` notes each call with its two ends.
+1. First step: a note stops the run with the line of the call, whatever name was used. The search in the source is then needed only for code that did not run, where nothing is lost.
+2. Later: the overlay writes the noted `bind` into the plain model instead of stopping. It is the same need as for `connect_all(edges)` above: an end keeps its owner and name.
+
+To settle: a `bind` in a plain class at the top level is kept as text and must not be noted as lost.
+
 ## Libraries in the overlay, e.g. networkx (maldun, 2026-12-25)
 
 maldun asked whether the overlay can import `networkx`, load edges and build the connections from the graph.
