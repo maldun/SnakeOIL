@@ -382,10 +382,65 @@ class EndResolver:
         self.report(value, shown, message)
         return None
 
-    def connect_end(
-        self, arg: ast.expr, before: Sequence[Member]
+    def connected(
+        self,
+        statement: ast.stmt,
+        name: str,
+        call: ast.Call,
+        before: Sequence[Member],
+    ) -> tuple[tuple[str, str], tuple[str, str]] | None:
+        """The two ends of the `connect` named `name`; None after an error.
+
+        A port connected to itself gets that one warning and no other check.
+
+        Requirements: REQ-SRD-025, REQ-DGN-043, REQ-DGN-044.
+        """
+        first, second = (self.connect_end(arg, before) for arg in call.args)
+        if first is None or second is None:
+            return None
+        ends = (first.end, second.end)
+        if first.end == second.end:
+            message = f"both ends of '{name}' are the same port"
+            self.report(statement, name, message, "warning")
+            return ends
+        fault = self.connect_fault(call.args, first.feature, second.feature)
+        if fault is None:
+            return ends
+        message, kind = fault
+        self.report(statement, name, message, kind)
+        return None if kind == "error" else ends
+
+    def connect_fault(
+        self, args: Sequence[ast.expr], first: Feature, second: Feature
     ) -> tuple[str, str] | None:
-        """(part, port) of an end of `connect`, or None after reporting an error.
+        """What does not fit two different ports of a `connect`: message and kind.
+
+        Ports of different definitions are valid SysML, so they are only a warning.
+
+        Requirements: REQ-DGN-043, REQ-DGN-044.
+        """
+        assert isinstance(first, PortUsage) and isinstance(second, PortUsage)
+        a, b = (ast.unparse(arg) for arg in args)
+        one, other = self.types.key(first), self.types.key(second)
+        if one != other:
+            message = (
+                f"connect joins '{a}' of the port definition "
+                f"{_named(first.type, one, other)} and '{b}' of the different "
+                f"definition {_named(second.type, other, one)}"
+            )
+            return message, "warning"
+        if first.conjugated != second.conjugated:
+            return None
+        how = "both" if first.conjugated else "neither"
+        message = (
+            f"connect joins '{a}' and '{b}' of the port definition '{first.type}' "
+            f"with {how} conjugated: exactly one of the two needs "
+            f"Conjugate[{first.type}]"
+        )
+        return message, "error"
+
+    def connect_end(self, arg: ast.expr, before: Sequence[Member]) -> Resolved | None:
+        """An end of `connect` and its port, or None after reporting an error.
 
         Requirements: REQ-SRD-020.
         """
@@ -393,8 +448,7 @@ class EndResolver:
             self.report(arg, source_name(arg), "an end of connect must be Part.port")
             return None
         what = "port of a nested part or of a part member declared before"
-        found = self.end(arg, before, PortUsage, what)
-        return None if found is None else found.end
+        return self.end(arg, before, PortUsage, what)
 
     def end(
         self,

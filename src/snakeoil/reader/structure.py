@@ -814,13 +814,10 @@ class _Reader:
             perform = self.actions.interface_perform(statement, performs[0])
             if perform is None:
                 return None
-        ends = [self.ends.connect_end(arg, before) for arg in call.args]
-        if ends[0] is None or ends[1] is None:
+        ends = self.ends.connected(statement, name, call, before)
+        if ends is None:
             return None
-        if ends[0] == ends[1]:
-            message = f"both ends of '{name}' are the same port"
-            self.problem(statement, name, message, "warning")
-        return Interface(name, (ends[0], ends[1]), statement.lineno, perform)
+        return Interface(name, ends, statement.lineno, perform)
 
     def connect_performs(
         self, statement: ast.Assign, call: ast.Call, name: str
