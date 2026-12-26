@@ -1,0 +1,143 @@
+"""The verification block of the development workflow, closed and used twice.
+
+Shortened from development_workflow.pyoil (SnakeOILSalesmanSkill). The numbers
+(findings, limits) and the second verifier are made up for the try-out VAL-005.
+"""
+
+from snakeoil import (
+    Attribute,
+    Conjugate,
+    Out,
+    Part,
+    Port,
+    PortDef,
+    attribute,
+    bind,
+    connect,
+)
+
+
+class SnakeOILCode(Attribute):
+    """Code in SnakeOIL."""
+
+
+class ProofCode(Attribute):
+    """Code for a theorem prover."""
+
+
+class Report(Attribute):
+    """What a check found."""
+
+
+class SnakeOILPort(PortDef):
+    """Hands SnakeOIL code on."""
+
+    code: Port[Out, SnakeOILCode]
+
+
+class ProofPort(PortDef):
+    """Hands proofs on."""
+
+    code: Port[Out, ProofCode]
+
+
+class Verdict(PortDef):
+    """Hands a report on."""
+
+    rep: Port[Out, Report]
+
+
+# --- the parts inside the block ---
+
+
+class AnalyseWorkflow(Part):
+    """Splits the specification for the checks."""
+
+    pipeline: Conjugate[SnakeOILPort] = SnakeOILPort()
+    claims: SnakeOILPort = SnakeOILPort()
+    max_words: attribute[int]
+
+
+class TheoremProverSkill(Part):
+    """Proves the claims."""
+
+    claims: Conjugate[SnakeOILPort] = SnakeOILPort()
+    output_code: ProofPort = ProofPort()
+    verdict: Verdict = Verdict()
+
+
+class QASkill(Part):
+    """Sums up the results."""
+
+    results: Conjugate[Verdict] = Verdict()
+    feedback: Verdict = Verdict()
+    open_findings: attribute[int]
+    max_words: attribute[int]
+
+
+# --- the closed block ---
+
+
+class VerificationSkill(Part):
+    """Checks a specification; others see only its own ports and values."""
+
+    reader: Conjugate[SnakeOILPort] = SnakeOILPort()
+    feedback: Verdict = Verdict()
+    proven_code: ProofPort = ProofPort()
+
+    analyse: AnalyseWorkflow = AnalyseWorkflow()
+    prover: TheoremProverSkill = TheoremProverSkill()
+    quality: QASkill = QASkill()
+
+    # 1. own ports handed on to the parts inside
+    bind(reader, analyse.pipeline)
+    bind(feedback, quality.feedback)
+    bind(proven_code, prover.output_code)
+
+    # 2. ordinary connections inside
+    prove_claims = connect(analyse.claims, prover.claims)
+    review_claims = connect(prover.verdict, quality.results)
+
+    # 3. two equal values: both parts work with the same limit
+    bind(analyse.max_words, quality.max_words)
+
+    # 4. a shown value: the block shows a value of a part inside
+    open_findings: attribute[int] = quality.open_findings
+
+
+# --- the block in use ---
+
+
+class PlanSkill(Part):
+    """Writes the specification."""
+
+    out_code: SnakeOILPort = SnakeOILPort()
+    feedback: Conjugate[Verdict] = Verdict()
+    known_findings: attribute[int]
+
+
+class PrototypeSkill(Part):
+    """Builds the prototype and updates the specification."""
+
+    spec: SnakeOILPort = SnakeOILPort()
+    in_proofs: Conjugate[ProofPort] = ProofPort()
+
+
+class SkillArchitecture(Part):
+    """Plan and prototype, each with a verifier of its own."""
+
+    plan: PlanSkill = PlanSkill()
+    prototype: PrototypeSkill = PrototypeSkill()
+
+    # 5. the same block used twice
+    spec_verifier: VerificationSkill = VerificationSkill()
+    prototype_verifier: VerificationSkill = VerificationSkill()
+
+    # 6. connections to exactly one of the two
+    check_spec = connect(plan.out_code, spec_verifier.reader)
+    verification = connect(spec_verifier.feedback, plan.feedback)
+    check_prototype = connect(prototype.spec, prototype_verifier.reader)
+    use_proofs = connect(prototype_verifier.proven_code, prototype.in_proofs)
+
+    # 7. an end named by its class: there is only one PlanSkill
+    bind(PlanSkill.known_findings, spec_verifier.open_findings)

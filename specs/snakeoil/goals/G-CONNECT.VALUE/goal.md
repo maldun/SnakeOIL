@@ -13,6 +13,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Agreed
 - History: Agreed confirmed in Emacs on 2026-12-25
 - Note (2026-12-25): VAL-005 set in the exit criterion (maldun, signed `plan-gate-proposals.md`).
+- Note (2026-12-26): VAL-005 is postponed by maldun (in chat; recorded by the agent) until more examples are seen and written and maldun feels at home with the syntax. It has no date, maldun says when; it stays in the exit criterion.
 - Note (2026-12-24): variants 1 (binding), 2 (value at the declaration) and 3 (constraint) of `ideas/attribute_connections_sketch.pyoil`. Open questions: `goals/G-CONNECT/goal.md`.
 - Note (2026-12-25): a second use of `bind` was found, between ports: a closed, reusable subsystem hands its own port on to a part inside. Findings below. maldun took it into this subgoal on the same day, together with `connect` to a port of a reused part (questions 8 and 9 of `goals/G-CONNECT/goal.md`); the wording of statement, OC-4 and OC-6 to OC-8 is the agent's draft.
 - Names (maldun, 2026-12-25): the end of a connection is named by the member (`motor.speed`) or by the class (`Motor.speed`), the class only if one member has that type; the relation is written `assert_constraint(...)`.
@@ -114,7 +115,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Verify | open | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26; open again for variant 3, which is not planned yet |
 | Commit | open | Variants 1, 2 and the ports: merged into `goal/connect` by maldun on 2026-12-26 (fast-forward to `04fe3d3`); `merge_gate.py --allow-local` PASS, approved by maldun; local runs, no CI. Open again for variant 3 |
 | Deploy | open |  |
-| Validate | open |  |
+| Validate | open | VAL-005 postponed by maldun, 2026-12-26 (note above) |
 
 ## Findings: `bind` between ports (2026-12-25)
 From `concept/development_workflow.pyoil` of the repository SnakeOILSalesmanSkill; background and all tries in `ideas/subsystem-boundary-notes.md`. `VerificationSkill` must stay a class of its own, so that it can be reused (maldun). Its own ports go to parts inside:

@@ -6,7 +6,11 @@ Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report
 
 **Merged:** by maldun into `goal/connect`, fast-forward to `04fe3d3`, both branches pushed. The gate passed with local runs on a clean clone (`--allow-local`, no CI). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
 
-**Next:** VAL-005 (maldun, a model of their own) and the merge with G-BEHAVIOR.DEMAND, before variant 3 is planned. Both lines change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
+**VAL-005 is postponed** (maldun, 2026-12-26): first more examples, seen and written; maldun says when. Do not press for it. A first example to learn from is `ideas/verification_block.pyoil`, written by the agent, so it does not count for VAL-005.
+
+**Open question for the relax checkpoint (agent):** `connect` gives no message for unrelated port definitions or two outputs, `bind` does; the pilot accepts both. No requirement asks for a check.
+
+**Next:** the merge with G-BEHAVIOR.DEMAND, before variant 3 is planned. Both lines change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
 
 **Backlog:** F-8, F-9, F-11, F-12, F-14 to F-17 of the second report; `feedback/FB-01.md` (parts of the same name from two files, for G-IMPORT).
 
