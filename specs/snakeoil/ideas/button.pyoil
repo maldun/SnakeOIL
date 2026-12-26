@@ -1,0 +1,128 @@
+"""A button as a reusable part, and a dialog that uses it (example, 2026-12-27).
+
+Written by the agent for the notes in `user-interface-notes.md`: what translates
+today. The form maldun wants is in `button_wished.pyoil`. The first half is meant to
+become a module of its own; today requirements cannot be imported, so both halves are
+in one file.
+"""
+
+from snakeoil import (
+    Attribute,
+    Out,
+    Part,
+    Port,
+    PortDef,
+    State,
+    StateMachine,
+    attribute,
+    requirement,
+    transition,
+)
+
+# --- the module `button` -----------------------------------------------------------
+
+
+class Color(Attribute):
+    """A color, 0 to 255 for each channel."""
+
+    red: attribute[int]
+    green: attribute[int]
+    blue: attribute[int]
+
+
+class Click(PortDef):
+    """Tells that the button was pressed."""
+
+    pressed: Port[Out, bool]
+
+
+class Button(Part):
+    """A button with a place and its limits, a size, a text and a color."""
+
+    x: attribute[int]
+    lower_x: attribute[int]
+    upper_x: attribute[int]
+    y: attribute[int]
+    width: attribute[int]
+    text: attribute[str]
+    color: attribute[Color]
+    enabled: attribute[bool]
+    mouse_down: attribute[bool]
+    click: Click
+
+
+class ButtonStates(StateMachine):
+    """Up until the mouse presses it, if it is enabled."""
+
+    subject = Button
+
+    class Up(State):
+        initial = True
+
+    class Down(State): ...
+
+    @transition(Up, Down)
+    @staticmethod
+    def press(b: Button) -> bool:
+        return b.enabled and b.mouse_down
+
+    @transition(Down, Up)
+    @staticmethod
+    def release(b: Button) -> bool:
+        return not b.mouse_down
+
+
+@requirement(id="BTN-1")
+def place_x(b: Button) -> bool:
+    """The button is within its limits."""
+    return b.lower_x <= b.x <= b.upper_x
+
+
+@requirement(id="BTN-2")
+class Labelled:
+    """The button shows its text."""
+
+    label = "OK"
+
+    def constraint(self, b: Button) -> bool:
+        return b.text == self.label
+
+
+# --- a dialog that uses it ---------------------------------------------------------
+
+
+class SaveButton(Button):
+    """The button that saves; an agent may move it within these limits."""
+
+    lower_x: attribute[int] = 312
+    upper_x: attribute[int] = 328
+
+
+class SaveDialog(Part):
+    """Three buttons in a row."""
+
+    cancel: Button = Button()
+    discard: Button = Button()
+    save: SaveButton = SaveButton()
+
+
+@requirement(id="DLG-2")
+class SaveLabelled(Labelled):
+    """The save button says Save."""
+
+    label = "Save"
+
+
+@requirement(id="DLG-3")
+class SideBySide:
+    """Discard is right of cancel, with a gap, and on the same line.
+
+    `d.save.x` is refused until A-87 is built: `SaveButton` inherits its `x`.
+    """
+
+    gap = 8
+
+    def constraint(self, d: SaveDialog) -> bool:
+        assert d.discard.x >= d.cancel.x + d.cancel.width + self.gap
+        assert d.discard.y == d.cancel.y
+        return True

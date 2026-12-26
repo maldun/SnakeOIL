@@ -2,7 +2,7 @@
 
 ## Start here (2026-12-26, end of the day): A-87 is staged, install it first
 
-Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. `goal/connect` and both branches on GitHub are at `1f9c594`; the commits after it are only local.
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. `goal/connect` is at `1f9c594`, here and on GitHub; `goal/connect.value` is ahead of it and gets merged when A-87 is done.
 
 **Done today:** A-86, the merge with G-BEHAVIOR.DEMAND and the third Verify, all merged and pushed (details in the section below). After that maldun decided FB-05 and FB-06 and signed A-87 (`83dc30e`): inherited members follow Python's order in `bind`, `connect`, declared values, constraints and guards; one name from two unrelated classes gives a warning. Sonnet staged it (`8c2a9e2`, `staging/a87/`). It is **not installed**.
 
@@ -21,9 +21,9 @@ Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. `goal/connect
 - a path through an inherited part whose class comes from another file ("To watch in the code")
 - `connect` with `class A(K, L)` gives the error and also the new warning; the test of TC-CON-030 allows both
 
-**maldun's, open, no hurry:** priority and route of `feedback/FB-01.md` to `FB-04.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
+**maldun's, open, no hurry:** priority and route of `feedback/FB-01.md` to `FB-04.md`, `FB-07.md` and `FB-08.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
 
-**New topic (chat, only talked about):** user interfaces in SysML and pyoil, with the aim that a model helps to implement and does not only describe. SysML can say the structure, the events, the screens as states, and the rules, but not the look; a small model of this kind was accepted by the pilot. Biggest gap in pyoil: events with data (`item def`, `accept`). Open question to maldun: should pyoil generate interface code, or check that code fits the model? The agent proposes to check first, and one tiny example as a start. No note in `ideas/` yet.
+**New topic, written down (2026-12-27):** user interfaces, `ideas/user-interface-notes.md` with the examples `ideas/button.pyoil` (today) and `button_wished.pyoil` (the form maldun wants). Direction of maldun: other tools build the interface, pyoil describes it with its look; requirements have tolerances, within which coding agents may move. Main gap: requirements cannot be imported. Order proposed after A-87: FB-04 with `default =`, a requirement as a method (core), then `__init__` (overlay) and the common base class `PyOILObject`. The `Button` module could be the guiding example of G-IMPORT.
 
 ## Start here (2026-12-26, earlier): G-CONNECT.VALUE with A-86, merged with G-BEHAVIOR.DEMAND
 
