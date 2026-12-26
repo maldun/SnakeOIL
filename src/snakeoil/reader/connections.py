@@ -52,6 +52,8 @@ class ValueTypes:
     """The type names this file writes, each with its key."""
     imported: Mapping[int, str]
     """The key of the type of each feature of an imported part, by its id."""
+    generals: Mapping[int, Mapping[str, PartDef]]
+    """The general types of each imported part, as its file means them, by its id."""
 
     def declare(
         self,
@@ -479,25 +481,27 @@ class EndResolver:
     def usage_features(self, usage: PartUsage, name: str) -> Iterator[Feature]:
         """The features of the part member, if it has that name and is single."""
         if usage.name == name and self.is_single(usage):
-            yield from self.inherited_features(usage.type, set())
+            yield from self.inherited_features(self.parts.get(usage.type), set())
 
     def is_single(self, usage: PartUsage) -> bool:
         """Not a `Ref` or `Many` part member (REQ-SYN-067)."""
         return not usage.reference and id(usage) not in self.many
 
-    def inherited_features(self, name: str, seen: set[str]) -> Iterator[Feature]:
+    def inherited_features(
+        self, part: PartDef | None, seen: set[int]
+    ) -> Iterator[Feature]:
         """The values and ports of a part and of its general types.
 
         A name the part declares itself hides that name of a general type.
         """
-        part = self.parts.get(name)
-        if part is None or name in seen:
+        if part is None or id(part) in seen:
             return
-        seen.add(name)
+        seen.add(id(part))
         yield from _features(part.members)
         own = {getattr(member, "name", None) for member in part.members}
+        generals = self.types.generals.get(id(part), self.parts)
         for general in part.general_types:
-            inherited = self.inherited_features(general, seen)
+            inherited = self.inherited_features(generals.get(general), seen)
             yield from (feature for feature in inherited if feature.name not in own)
 
 

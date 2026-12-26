@@ -174,7 +174,8 @@ class ModelSet:
 
         ModuleNames(found.modules, use).visit(tree)
         names = sorted(found.names.values(), key=lambda n: (n.module, n.name))
-        imports = FileImports(names, self.reachable(names), *self.types(names))
+        imports = FileImports(names, self.reachable(names))
+        self.resolve_definitions(imports)
         return ParsedFile(tree, imports)
 
     def reachable(self, names: list[ImportedName]) -> dict[str, PartDef]:
@@ -188,24 +189,26 @@ class ModelSet:
             parts = below | parts
         return parts
 
-    def types(self, names: list[ImportedName]) -> tuple[dict[str, str], dict[int, str]]:
-        """The unit types with their bases, and the types of the features, of the
-        imported files and of the files below, each by its key (A-84)."""
-        bases: dict[str, str] = {}
-        features: dict[int, str] = {}
-        for module in dict.fromkeys(n.module for n in names):
+    def resolve_definitions(self, imports: FileImports) -> None:
+        """Note which definition each name of the imported files and of the files
+        below stands for: unit bases, types of features and general types (A-84)."""
+        for module in dict.fromkeys(n.module for n in imports.names):
             loaded = self.files[module]
             model = loaded.model
             own = [u.name for u in model.unit_types]
             own += [a.name for a in model.attribute_types]
             own += [d.name for d in model.port_defs]
             keys = type_names(module, own, loaded.imports.names)
-            bases |= loaded.imports.unit_bases
-            bases |= {keys[u.name]: u.base for u in model.unit_types}
-            features |= loaded.imports.feature_types
+            parts = loaded.imports.parts | {p.name: p for p in model.parts}
+            imports.unit_bases |= loaded.imports.unit_bases
+            imports.unit_bases |= {keys[u.name]: u.base for u in model.unit_types}
+            imports.feature_types |= loaded.imports.feature_types
+            imports.general_parts |= loaded.imports.general_parts
             for part in model.parts:
-                features |= feature_types(part.members, keys)
-        return bases, features
+                imports.feature_types |= feature_types(part.members, keys)
+                imports.general_parts[id(part)] = {
+                    g: parts[g] for g in part.general_types if g in parts
+                }
 
     def use(
         self,

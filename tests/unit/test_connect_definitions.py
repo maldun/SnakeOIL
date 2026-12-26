@@ -275,3 +275,59 @@ def test_an_own_direct_port_is_one_error(tmp_path: Path) -> None:
     assert code == 1
     (line,) = lines
     assert "PortDef" in line
+
+
+def inheriting(part: str, feature: str, statement: str = "") -> str:
+    """A file with a `Base` of its own that the class `part` derives from."""
+    return (
+        f"class Base(Part):\n    {feature}\n{statement}\n\n"
+        f"class {part}(Base):\n    pass\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("r: Port[In, float]", "r: Port[Out, str]"),
+        ("r: attribute[float]", "r: attribute[str]"),
+    ],
+    ids=["direct port", "value"],
+)
+def test_general_classes_of_the_same_name_in_two_files_differ(
+    tmp_path: Path, first: str, second: str
+) -> None:
+    """An inherited feature is that of the general class of its own file (A-84).
+
+    Example: `A` and `B` each derive from a `Base` of their own file.
+    """
+    # Given two parts with a general class named `Base` each
+    files = {
+        "left": inheriting("A", first),
+        "right": inheriting("B", second),
+        "main": "from left import A\nfrom right import B\n\n\n"
+        "class Both(Part):\n    a: A = A()\n    b: B = B()\n    bind(a.r, b.r)\n",
+    }
+
+    # When their features are bound / Then one error
+    code, lines = translate(tmp_path, files)
+    assert code == 1
+    assert len(lines) == 1
+
+
+def test_a_port_of_a_shared_general_class_of_another_file_fits(tmp_path: Path) -> None:
+    """Two classes of two files derive from one `Base` of a third (A-84).
+
+    Example: `bind(a.r, b.r)` with `r: Port[In, float]` in `base`.
+    """
+    # Given one general class reached by two files
+    part = "from base import Base\n\n\nclass {}(Base):\n    pass\n"
+    files = {
+        "base": "class Base(Part):\n    r: Port[In, float]\n",
+        "left": part.format("A"),
+        "right": part.format("B"),
+        "main": "from left import A\nfrom right import B\n\n\n"
+        "class Both(Part):\n    a: A = A()\n    b: B = B()\n    bind(a.r, b.r)\n",
+    }
+
+    # When bound / Then no message
+    assert translate(tmp_path, files) == (0, [])

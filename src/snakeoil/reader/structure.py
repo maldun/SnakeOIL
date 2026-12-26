@@ -143,7 +143,9 @@ class _Reader:
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
         self.valueless: set[int] = set()  # part and port members without a value
-        self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
+        self.types = ValueTypes(
+            dict(imports.unit_bases), {}, imports.feature_types, imports.general_parts
+        )
         self.ends = EndResolver(
             self.known_parts,
             self.many_usages,

@@ -42,13 +42,16 @@ class FileImports:
     unit type of those files with its base, for the types of their values, and
     `feature_types` the type of every attribute and typed port of their parts, by the
     id of the feature. A type of the model is named by its key (`type_key`): two files
-    can write the same name for different definitions.
+    can write the same name for different definitions. For the same reason
+    `general_parts` holds the general types of each of those parts, by the id of the
+    part, as its own file means them.
     """
 
     names: list[ImportedName] = field(default_factory=list)
     parts: dict[str, PartDef] = field(default_factory=dict)
     unit_bases: dict[str, str] = field(default_factory=dict)
     feature_types: dict[int, str] = field(default_factory=dict)
+    general_parts: dict[int, dict[str, PartDef]] = field(default_factory=dict)
 
     def of(self, kind: type[Definition]) -> set[str]:
         """The imported names of one kind of definition."""
