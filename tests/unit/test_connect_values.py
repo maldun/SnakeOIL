@@ -76,3 +76,25 @@ def test_a_member_of_a_general_class_gives_a_placeholder() -> None:
         "speed",
     )
     assert motor.limit == 2.0
+
+
+def test_an_annotated_member_named_usages_has_a_placeholder() -> None:
+    """A name of the model is not taken by `Part` itself (REQ-LIB-042).
+
+    Example: `Plant().usages` with `usages: attribute[float]`.
+    """
+
+    # Given a part with a member named `usages`
+    class Plant(Part):
+        usages: attribute[float]
+
+    plant = Plant()
+
+    # When it is asked for
+    placeholder: object = plant.usages
+
+    # Then it is the placeholder
+    assert (vars(placeholder)["instance"], vars(placeholder)["name"]) == (
+        plant,
+        "usages",
+    )

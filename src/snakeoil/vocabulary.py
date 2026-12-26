@@ -73,7 +73,7 @@ class Part(metaclass=_Members):
     """
 
     def __init__(self, **usages: "Part") -> None:
-        self.usages = usages
+        self._snakeoil_usages = usages  # no name a model can give a member
 
     if not TYPE_CHECKING:  # a type checker must still see a wrong name as wrong
 
