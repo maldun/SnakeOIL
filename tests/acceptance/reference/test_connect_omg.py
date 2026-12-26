@@ -9,7 +9,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
-from tests.helpers.connect_models import clean
+from tests.helpers.connect_models import line_of, problems, translate
 
 ROOT = Path(__file__).resolve().parents[3]
 ORIGINAL = (
@@ -23,6 +23,15 @@ BINDS = [
 ENDS = [
     ("engine.drivePwrPort", "transmission.clutchPort"),
     ("transmission.shaftPort_a", "rearAxleAssembly.shaftPort_d"),
+]
+
+# The two interfaces of the model: the statement, its ends and their port definitions.
+WARNED = [
+    (
+        "engine_to_transmission = connect(",
+        (*ENDS[0], "DrivePwrPort", "ClutchPort"),
+    ),
+    ("driveshaft = connect(", (*ENDS[1], "ShaftPort_a", "ShaftPort_d")),
 ]
 
 # The parts and ports the four statements need, under the names of the original.
@@ -90,6 +99,7 @@ def original() -> str:
 
 @pytest.mark.req("REQ-STR-044")
 @pytest.mark.req("REQ-SYN-072")
+@pytest.mark.req("REQ-DGN-044")
 def test_tc_con_025_the_statements_of_the_omg_example(tmp_path: Path) -> None:
     """TC-CON-025: the two binds and the two interface ends are as in the original.
 
@@ -102,10 +112,22 @@ def test_tc_con_025_the_statements_of_the_omg_example(tmp_path: Path) -> None:
     assert [e for e in ENDS if f"connect {e[0]} to {e[1]}" not in text] == []
 
     # When the model with the same parts and ports is translated
-    result = clean(tmp_path, MODEL)
+    result = translate(tmp_path, MODEL)
 
     # Then both binds are as in the original and both interfaces join the same ends
-    written = [line.strip() for line in result.splitlines()]
+    assert result.text is not None, result.err
+    written = [line.strip() for line in result.text.splitlines()]
     assert [s for s in written if s.startswith("bind ")] == list(reversed(BINDS))
-    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result)
+    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result.text)
     assert joined == ENDS
+
+    # And exit code 0 and exactly two warnings, one for each interface, naming its
+    # two definitions
+    assert result.code == 0, result.err
+    found = problems(result.err)
+    assert [(line, kind) for line, kind, _ in found] == [
+        (line_of(MODEL, statement), "warning") for statement, _ in WARNED
+    ]
+    for (_, _, message), (_, names) in zip(found, WARNED, strict=True):
+        for name in names:
+            assert re.search(rf"\b{re.escape(name)}\b", message), message

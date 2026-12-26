@@ -46,7 +46,7 @@ package Spec_snakeoil {
         //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
         //| | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
         //| | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
-        //| | 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042 |
+        //| | 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
         //|
         //| ## Requirements
         //|
@@ -3141,6 +3141,45 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-042:Parent:HR-008' from 'REQ-DGN-042' to 'HR-008';
         dependency 'REQ-DGN-042:Verified by:TC-CON-026' from 'REQ-DGN-042' to 'TC-CON-026';
+        requirement def <'REQ-DGN-043'> ReqDgn043 {
+            doc /* If the two ends of a connect are different ports with the same port definition and both or none of them is conjugated, then the SnakeOILSystem shall report an error naming both ends. */
+            attribute '@Title' = "Connected ports of the same direction";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two outputs or two inputs cannot serve each other; the pilot accepts them without a message. Example: `connect(plan.out_code, prototype.spec)`.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-028";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-86, 2026-12-26";
+        }
+        dependency 'REQ-DGN-043:Parent:HR-008' from 'REQ-DGN-043' to 'HR-008';
+        dependency 'REQ-DGN-043:Verified by:TC-CON-028' from 'REQ-DGN-043' to 'TC-CON-028';
+        requirement def <'REQ-DGN-044'> ReqDgn044 {
+            doc /* If the two ends of a connect have different port definitions, then the SnakeOILSystem shall write the interface and report a warning naming both ends and both definitions. */
+            attribute '@Title' = "Connected ports of different definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Often a mistake, but valid in SysML and usual in the OMG examples. Example: `connect(engine.drivePwrPort, transmission.clutchPort)`.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-025, TC-CON-029";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-86, 2026-12-26";
+        }
+        dependency 'REQ-DGN-044:Parent:HR-008' from 'REQ-DGN-044' to 'HR-008';
+        dependency 'REQ-DGN-044:Verified by:TC-CON-025' from 'REQ-DGN-044' to 'TC-CON-025';
+        dependency 'REQ-DGN-044:Verified by:TC-CON-029' from 'REQ-DGN-044' to 'TC-CON-029';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -5719,7 +5758,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-007'> TrCon007 {
             doc /* Each fault shall have a model of its own, whose corrected form translates without a message; the check shall require exactly the listed errors at the counted lines, exit code 1, and no output file. */
             attribute '@Title' = "Each fault is the only fault";
-            attribute 'Applies to' = "TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027";
+            attribute 'Applies to' = "TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027, TC-CON-028";
             attribute 'Requirement' = "REQ-DGN-031";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "unit";
@@ -5741,6 +5780,7 @@ package Spec_snakeoil {
         dependency 'TR-CON-007:Applies to:TC-CON-023' from 'TR-CON-007' to 'TC-CON-023';
         dependency 'TR-CON-007:Applies to:TC-CON-026' from 'TR-CON-007' to 'TC-CON-026';
         dependency 'TR-CON-007:Applies to:TC-CON-027' from 'TR-CON-007' to 'TC-CON-027';
+        dependency 'TR-CON-007:Applies to:TC-CON-028' from 'TR-CON-007' to 'TC-CON-028';
         dependency 'TR-CON-007:Requirement:REQ-DGN-031' from 'TR-CON-007' to 'REQ-DGN-031';
         requirement def <'TR-CON-008'> TrCon008 {
             doc /* Each pair of types shall be checked in a model of its own, with the verdict taken from REQ-DGN-035 or REQ-DGN-036 and not from a run of mypy, of the pilot or of the reader. */
@@ -5777,7 +5817,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -5814,6 +5854,8 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-CON-025' from 'TR-CON-010' to 'TC-CON-025';
         dependency 'TR-CON-010:Applies to:TC-CON-026' from 'TR-CON-010' to 'TC-CON-026';
         dependency 'TR-CON-010:Applies to:TC-CON-027' from 'TR-CON-010' to 'TC-CON-027';
+        dependency 'TR-CON-010:Applies to:TC-CON-028' from 'TR-CON-010' to 'TC-CON-028';
+        dependency 'TR-CON-010:Applies to:TC-CON-029' from 'TR-CON-010' to 'TC-CON-029';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -10982,11 +11024,11 @@ package Spec_snakeoil {
         verification def <'TC-CON-025'> TcCon025 {
             // style: row
             attribute 'c1' = "TC-CON-025";
-            attribute 'c2' = "REQ-STR-044, REQ-SYN-072";
+            attribute 'c2' = "REQ-STR-044, REQ-SYN-072, REQ-DGN-044";
             attribute 'c3' = "end-to-end";
             attribute 'c4' = "1";
             attribute 'c5' = "the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original";
-            attribute 'c6' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
+            attribute 'c6' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions";
             attribute 'c7' = "0 differences (stage 1)";
         }
         verification def <'TC-CON-026'> TcCon026 {
@@ -11007,6 +11049,26 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "`A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)`";
             attribute 'c6' = "the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-028'> TcCon028 {
+            // style: row
+            attribute 'c1' = "TC-CON-028";
+            attribute 'c2' = "REQ-DGN-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own";
+            attribute 'c6' = "the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-029'> TcCon029 {
+            // style: row
+            attribute 'c1' = "TC-CON-029";
+            attribute 'c2' = "REQ-DGN-044";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]`";
+            attribute 'c6' = "each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q`";
             attribute 'c7' = "exact (stage 1)";
         }
         //|
@@ -16018,13 +16080,13 @@ package Spec_snakeoil {
         }
         verification def <'TC-CON-025#scenario'> TcCon025Scenario {
             attribute '@Title' = "Statements of the OMG example";
-            attribute 'Verifies' = "REQ-STR-044, REQ-SYN-072";
+            attribute 'Verifies' = "REQ-STR-044, REQ-SYN-072, REQ-DGN-044";
             attribute 'Given' = "the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original";
             attribute 'When' = "it is translated";
-            attribute 'Then' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
+            attribute 'Then' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions";
             attribute 'And' = "each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)";
             // derived
-            objective { verify requirement : 'REQ-STR-044'; verify requirement : 'REQ-SYN-072'; }
+            objective { verify requirement : 'REQ-STR-044'; verify requirement : 'REQ-SYN-072'; verify requirement : 'REQ-DGN-044'; }
         }
         verification def <'TC-CON-026#scenario'> TcCon026Scenario {
             attribute '@Title' = "An own port without a definition";
@@ -16041,9 +16103,27 @@ package Spec_snakeoil {
             attribute 'Given' = "a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`";
             attribute 'When' = "`bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own";
             attribute 'Then' = "the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-DGN-036'; }
+        }
+        verification def <'TC-CON-028#scenario'> TcCon028Scenario {
+            attribute '@Title' = "Two ports of the same direction";
+            attribute 'Verifies' = "REQ-DGN-043";
+            attribute 'Given' = "a definition `P`; parts with ports `P` and `Conjugate[P]`; three models: `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first two end with exit code 1, write no output, and report one error at that line naming both ends; the third ends with exit code 0 and no message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-043'; }
+        }
+        verification def <'TC-CON-029#scenario'> TcCon029Scenario {
+            attribute '@Title' = "Ports of different definitions";
+            attribute 'Verifies' = "REQ-DGN-044";
+            attribute 'Given' = "definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each ends with exit code 0, holds the interface, and reports one warning at that line naming both ends, `P` and `Q`";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-DGN-044'; }
         }
     }
     // file: top-level-spec.md

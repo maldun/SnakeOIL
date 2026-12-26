@@ -1,8 +1,8 @@
-# Amendment A-86: `connect` checks port definitions and directions (proposed)
+# Amendment A-86: `connect` checks port definitions and directions (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. Raised by the first Verify of G-CONNECT.VALUE (notes, 2026-12-26) and the try-outs of the same day. Decided by maldun in chat, 2026-12-26: `connect` checks both; different definitions give a warning. Kind: tighten.
+Status: approved. Raised by the first Verify of G-CONNECT.VALUE (notes, 2026-12-26) and the try-outs of the same day. Decided by maldun in chat, 2026-12-26: `connect` checks both; different definitions give a warning. Kind: tighten.
 
 ## Why
 `bind` checks its ports, `connect` does not. Both mistakes below translate without a message, and the pilot accepts the result too, so nobody notices them:

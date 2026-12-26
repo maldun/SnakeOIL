@@ -518,3 +518,86 @@ def test_tc_con_027_two_different_direct_ports(tmp_path: Path, other: str) -> No
         "a.r",
         other,
     )
+
+
+CONNECT = "link = connect(left.socket, right.socket)"
+
+
+def connected(left: str, right: str) -> str:
+    """`Box` connecting `left.socket: left` with `right.socket: right`.
+
+    Both `P` and `Q` are port definitions with one `Port[Out, float]`.
+    """
+    return (
+        HEADER
+        + PORT_P
+        + "class Q(PortDef):\n    signal: Port[Out, float]\n\n\n"
+        + f"class Left(Part):\n    socket: {left}\n\n\n"
+        + f"class Right(Part):\n    socket: {right}\n\n\n"
+        + "class Box(Part):\n    left: Left = Left()\n    right: Right = Right()\n"
+        + f"    {CONNECT}\n"
+    )
+
+
+@pytest.mark.req("REQ-DGN-043")
+@pytest.mark.parametrize(
+    "port", ["P", "Conjugate[P]"], ids=["neither conjugated", "both conjugated"]
+)
+def test_tc_con_028_two_ports_of_the_same_direction(tmp_path: Path, port: str) -> None:
+    """TC-CON-028: two ports of one definition and one direction are not connected.
+
+    Example: `connect(left.socket, right.socket)` with two ports `P`.
+    """
+    # Given two ports of the definition `P`, both or none conjugated; the good form
+    # has one of each
+    # When it is translated
+    # Then exit code 1, no output, and one error at that line naming both ends
+    check_fault(
+        tmp_path,
+        connected("P", "Conjugate[P]"),
+        connected(port, port),
+        CONNECT,
+        "left.socket",
+        "right.socket",
+    )
+
+
+@pytest.mark.req("REQ-DGN-043")
+def test_tc_con_028_one_conjugated_port(tmp_path: Path) -> None:
+    """TC-CON-028: a port and a conjugated port of one definition are connected.
+
+    Example: `connect(left.socket, right.socket)` with `P` and `Conjugate[P]`.
+    """
+    # Given two ports of the definition `P`, exactly one of them conjugated
+    # When it is translated
+    # Then exit code 0 and no message
+    clean(tmp_path, connected("P", "Conjugate[P]"))
+
+
+@pytest.mark.req("REQ-DGN-044")
+@pytest.mark.parametrize(
+    "other", ["Q", "Conjugate[Q]"], ids=["not conjugated", "conjugated"]
+)
+def test_tc_con_029_ports_of_different_definitions(tmp_path: Path, other: str) -> None:
+    """TC-CON-029: ports of two definitions are connected with one warning.
+
+    Example: `connect(left.socket, right.socket)` with `P` and `Q`.
+    """
+    # Given a port of the definition `P` and a port of the definition `Q`
+    source = connected("P", other)
+
+    # When it is translated
+    result = translate(tmp_path, source)
+
+    # Then exit code 0, the interface, and one warning at that line naming both
+    # ends, `P` and `Q`
+    assert result.code == 0, result.err
+    ((line, kind, message),) = problems(result.err)
+    assert (line, kind) == (line_of(source, CONNECT), "warning")
+    assert "left.socket" in message
+    assert "right.socket" in message
+    assert re.search(r"\bP\b", message)
+    assert re.search(r"\bQ\b", message)
+    assert result.text is not None
+    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result.text)
+    assert joined == [("left.socket", "right.socket")]
