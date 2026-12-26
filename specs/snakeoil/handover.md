@@ -1,16 +1,39 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26, latest): G-CONNECT.VALUE with A-86, merged with G-BEHAVIOR.DEMAND
+## Start here (2026-12-26, end of the day): A-87 is staged, install it first
 
-This file holds the handovers of both lines; the sections below are older, and each belongs to one of them (the name of the goal is in the heading or the branch).
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. `goal/connect` and both branches on GitHub are at `1f9c594`; the commits after it are only local.
 
-**State.** Branch `goal/connect.value`, worktree `.claude/worktrees/connect`. A-86 is implemented (`7b9c333`): `connect` checks port definitions (warning) and directions (error). `goal/behavior.demand` (`6d986ff`, verified and closed) is merged into this line. Variants 1, 2 and the ports of G-CONNECT.VALUE were verified before (second report). A-86 and this merge had an independent Verify (`verification-report-g-connect-value-3.md`): "verified with accepted deviations" signed by maldun on 2026-12-26. F-19, F-23 and F-24 are done since; F-22 waits for the next amendment.
+**Done today:** A-86, the merge with G-BEHAVIOR.DEMAND and the third Verify, all merged and pushed (details in the section below). After that maldun decided FB-05 and FB-06 and signed A-87 (`83dc30e`): inherited members follow Python's order in `bind`, `connect`, declared values, constraints and guards; one name from two unrelated classes gives a warning. Sonnet staged it (`8c2a9e2`, `staging/a87/`). It is **not installed**.
+
+**Next, in this order:**
+1. maldun installs A-87, from the root of the worktree: `! bash specs/snakeoil/staging/a87/install.sh`. It commits by itself. Tried in a fresh clone: 14 files, clean tree, mirrors clean.
+2. maldun approves REQ-SYN-075 and REQ-DGN-045 in `requirements.md` (they are `Draft`).
+3. maldun decides the correction below, reviews the test code of TC-SYN-075, TC-DGN-045 and TC-CON-030, and says whether the prototype test of the two new requirements is waived, as for A-86.
+4. Phase 3 (Sonnet): the code, with `README.md` and `CHANGELOG.md`. After the install exactly these three tests are red; 950 unit and 1031 other tests without the pilot pass.
+5. All stages in a fresh clone, merge gate and push by maldun. Then plan variant 3 (`assert_constraint`, formulas; Plan, Sonnet, fresh session).
+
+**To correct in A-87 (fault of the agent that wrote it).** TC-SYN-075 says that the guard model holds `a.mass < 1.0`. It cannot: a guard is written from the subject reference of the machine (A-58), so the text is `_A.mass < 1.0`. The staged test asks for the right thing (`.mass < 1.0` in the guard). Proposal: after the install correct the sentence in `test-spec.md`: "the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine".
+
+**For Phase 3 of A-87, unit tests needed.** These rows of the rule table have no scenario:
+- the two diamonds (one or both middle classes declare the name again), and no second warning at a derived class
+- `bind` and a declared value with an inherited member of the wrong kind
+- a path through an inherited part whose class comes from another file ("To watch in the code")
+- `connect` with `class A(K, L)` gives the error and also the new warning; the test of TC-CON-030 allows both
+
+**maldun's, open, no hurry:** priority and route of `feedback/FB-01.md` to `FB-04.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
+
+**New topic (chat, only talked about):** user interfaces in SysML and pyoil, with the aim that a model helps to implement and does not only describe. SysML can say the structure, the events, the screens as states, and the rules, but not the look; a small model of this kind was accepted by the pilot. Biggest gap in pyoil: events with data (`item def`, `accept`). Open question to maldun: should pyoil generate interface code, or check that code fits the model? The agent proposes to check first, and one tiny example as a start. No note in `ideas/` yet.
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE with A-86, merged with G-BEHAVIOR.DEMAND
+
+This file holds the handovers of both lines (G-CONNECT and G-BEHAVIOR); the sections below are older, and each belongs to one of them (the name of the goal is in the heading or the branch).
+
+**State.** Branch `goal/connect.value`, worktree `.claude/worktrees/connect`. A-86 is implemented (`7b9c333`): `connect` checks port definitions (warning) and directions (error). `goal/behavior.demand` (`6d986ff`, verified and closed) is merged into this line. Variants 1, 2 and the ports of G-CONNECT.VALUE were verified before (second report). A-86 and this merge had an independent Verify (`verification-report-g-connect-value-3.md`): "verified with accepted deviations" signed by maldun on 2026-12-26. F-19, F-23 and F-24 are done since; F-22 is part of A-87.
 
 **How the merge was resolved.** Both sides are kept, section by section. The merge commit mixed the two plans in `plan.md` and hid one binding map from `binding_check.py`; both were repaired after the third Verify (F-20, F-21). The group numbers of the connecting requirements moved behind those of the demands. `binding-map.md` has the rows of both maps in one table, then the two signed documents. `_unseen` and `_lost` in `overlay/run.py` were combined by hand. The mirrors are generated again.
 
-**Next:** variant 3 (`assert_constraint`) and formulas can be planned now (Plan, Sonnet).
-
-**maldun's, open:** priority and route of `feedback/FB-01.md` to `FB-06.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
+**Next:** see the section above.
 
 ## Start here (2026-12-26, earlier): G-CONNECT.VALUE without variant 3 is verified and merged into goal/connect
 
