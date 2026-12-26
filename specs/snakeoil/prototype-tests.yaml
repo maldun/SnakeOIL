@@ -79,6 +79,10 @@
         reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically"
         decided_by: "maldun"
         decided: 2026-12-25
+      REQ-DGN-042:
+        reason: "no prototype: diagnostics of the reader, as for REQ-SRD-020; nothing new technically (A-84)"
+        decided_by: "maldun"
+        decided: 2026-12-26
       REQ-LIB-041:
         reason: "no prototype: forms read from the syntax tree, as the reader does for connect and perform; T2 covers running them"
         decided_by: "maldun"
