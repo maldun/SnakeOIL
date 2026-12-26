@@ -1,5 +1,11 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26, latest): G-CONNECT.VALUE is implemented, Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. T-71 is done: `examples/irrigation.pyoil`, documents, all stages pass locally (entry T-71 in `implementation-log.md`).
+
+**Next: Verify of G-CONNECT.VALUE** (skill `verify-phase`, Opus, fresh session). It takes the open points in "For Verify" of the section below. Before stage 4: `ln -s ../../../../third_party/omg-ports third_party/omg-ports`. maldun's open part in the section below is unchanged.
+
 ## Start here (2026-12-26, latest): G-CONNECT.VALUE, T-64 to T-70 done, T-71 next
 
 Read this section; the ones below are the history of each task.

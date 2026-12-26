@@ -9,6 +9,7 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
 
 ### Added
+- Connecting values and ports in a part class: `bind(first, second)` for two values or two ports, a value declared from a value of a part (`x: attribute[float] = motor.speed`), an own port handed on to a part inside, and `connect` to a port of a part defined on its own (`connect(A.p, member.port)`). Wrong ends, missing values, types that do not fit and opposite directions are errors. Example `examples/irrigation.pyoil`.
 - `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
 - Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.
 - Requirements with prose (documentation, with a warning that it is not verified) and a constraint subset.

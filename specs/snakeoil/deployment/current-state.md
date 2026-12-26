@@ -51,3 +51,4 @@ Write your own model like `examples/thermostat.pyoil`: parts (`class X(Part)`), 
 - Real run on 2026-12-25 (G-CONNECT.VALUE, T-68): the box of TC-CON-005 translates to `bind reader = inner.pipe;` without a message; the pilot accepts the bindings of TC-CON-011 (stage 4). An own port is an end of `bind` by its plain name; `connect` still needs `part.port`.
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-69): `bind(motor.speed, motor.speed)` with `motor: Motor` stops with exit code 1 and shows `motor: Motor = Motor()`.
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-70): a `bind` of a `str` with a `float` and a `bind` of `Conjugate[P]` with `P` stop with exit code 1 and name both types or both ports (checks TC-CON-018 to 020, stage 1; pilot not run on them).
+- Real run on 2026-12-26 (G-CONNECT.VALUE, T-71): `examples/irrigation.pyoil` translates and the real pilot accepts the result. All stages of `stages.yaml` pass locally.

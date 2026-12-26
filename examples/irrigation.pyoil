@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MPL-2.0
+"""Irrigation of two garden beds: an original example of the connecting forms."""
+
+from snakeoil import Conjugate, Out, Part, Port, PortDef, attribute, bind, connect
+
+
+class WaterPort(PortDef):
+    """Water leaves the side that owns the port."""
+
+    flow: Port[Out, float]
+
+
+class Meter(Part):
+    """Counts the water that passes."""
+
+    flow_rate: attribute[float]
+
+
+class Nozzle(Part):
+    """Sprays the water on the soil."""
+
+    water: Conjugate[WaterPort] = WaterPort()
+    spray_rate: attribute[float]
+
+
+class Sprinkler(Part):
+    """A closed unit: it hands its own inlet on to the nozzle inside."""
+
+    water: Conjugate[WaterPort] = WaterPort()
+    nozzle: Nozzle = Nozzle()
+    bind(water, nozzle.water)
+
+
+class Pump(Part):
+    """Feeds two lines and knows how much each one gets."""
+
+    north_line: WaterPort = WaterPort()
+    south_line: WaterPort = WaterPort()
+    delivery_rate: attribute[float]
+
+
+class Garden(Part):
+    """One pump, one meter and the same sprinkler used twice."""
+
+    pump: Pump = Pump()
+    meter: Meter = Meter()
+    north_bed: Sprinkler = Sprinkler()
+    south_bed: Sprinkler = Sprinkler()
+
+    # The meter shows the delivery of the pump, named by the class of the member.
+    bind(Pump.delivery_rate, meter.flow_rate)
+    shown_rate: attribute[float] = meter.flow_rate
+
+    north_pipe = connect(pump.north_line, north_bed.water)
+    south_pipe = connect(pump.south_line, south_bed.water)

@@ -109,8 +109,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | Scope given by G-CONNECT; sketch, variants 1 to 3; closed by maldun in the chat, 2026-12-25 |
-| Plan | open |  |
-| Implement | open |  |
+| Plan | done | Plan package in `plan.md` (T-64 to T-71), signed by maldun 2026-12-25 |
+| Implement | done | T-64 to T-71, `implementation-log.md`, 2026-12-26; variant 3 is not planned yet |
 | Verify | open |  |
 | Commit | open |  |
 | Deploy | open |  |

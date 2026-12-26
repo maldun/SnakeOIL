@@ -1034,3 +1034,10 @@ Approved by: maldun, 2026-11-2
 
 ## Decision on the question of T-69 (REQ-DGN-034), 2026-12-26
 - maldun (chat): own ports written `Port[...]` or `@port` stay usable as ends without a value ("yes keep Port[...] behavior"). The wording of REQ-DGN-034, which asks for an error for any own port without a value, is for Verify or a later amendment.
+
+## T-71 (G-CONNECT.VALUE): example, documents, all stages (2026-12-26)
+- Status: done. Slice 2 is complete.
+- Done: `examples/irrigation.pyoil` (original model with every form: `bind` of values and of an own port, `Class.name`, a declared value, `connect` to ports of one part used twice); section "Connecting values and ports" in `README.md`; entry in `CHANGELOG.md`; D-6 of `docs/deviations.md` updated for A-79.
+- Tests reported green: the example translates, the pilot says ACCEPTED, it runs with Python and has no finding of ruff, mypy --strict, pyright or ty. All 15 steps of `stages.yaml` pass, locally with a dirty tree (no CI, so no evidence for `merge_gate.py`). `accept-pilot` failed first with 43 skips because the worktree had no link to the untracked `third_party/omg-ports`; re-run with a temporary link: 58 pass, 0 skipped.
+- For Verify: link `third_party/omg-ports` of the main checkout before stage 4, otherwise the ported OMG examples are skipped (they were in the runs of T-67 to T-70).
+- Not done: no golden text of the new example was added (`tests/helpers` is protected), so no test but `test_examples_checkers.py` reads it.

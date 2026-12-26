@@ -1,6 +1,23 @@
 # SnakeOIL - Snake Outcome and Intent Language
 A agent friendly Meta Language based on SysML V2 and Python
 
+## Connecting values and ports
+
+A part class can say that two values or ports are the same, or connect the ports of its parts.
+`examples/irrigation.pyoil` uses every form; the statements are:
+
+| In a part class | SysML v2 |
+|---|---|
+| `bind(motor.speed, gearbox.input_speed)` | `bind motor.speed = gearbox.input_speed;` |
+| `shown_speed: attribute[float] = motor.speed` | `attribute shown_speed : Real = motor.speed;` |
+| `bind(reader, inner.pipe)`, `reader` a port of the class itself | `bind reader = inner.pipe;` |
+| `check = connect(ExploreSkill.out_code, verifier.reader)` | `interface check connect ExploreSkill.out_code to verifier.reader;` |
+
+- A member or own port that is named this way has a value of its own class: `motor: Motor = Motor()`, `reader: Conjugate[P] = P()`.
+- `Motor.speed` names the member of class `Motor` if the class has exactly one such member.
+- Both ends of a `bind` are values or both are ports, with types that fit and, for ports, the same definition and direction.
+- Not yet: formulas (`a + b`), deeper paths (`a.b.c`), `assert_constraint`.
+
 ## License
 
 Copyright (C) 2026 Stefan Reiterer
