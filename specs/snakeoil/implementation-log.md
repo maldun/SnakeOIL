@@ -1041,3 +1041,18 @@ Approved by: maldun, 2026-11-2
 - Tests reported green: the example translates, the pilot says ACCEPTED, it runs with Python and has no finding of ruff, mypy --strict, pyright or ty. All 15 steps of `stages.yaml` pass, locally with a dirty tree (no CI, so no evidence for `merge_gate.py`). `accept-pilot` failed first with 43 skips because the worktree had no link to the untracked `third_party/omg-ports`; re-run with a temporary link: 58 pass, 0 skipped.
 - For Verify: link `third_party/omg-ports` of the main checkout before stage 4, otherwise the ported OMG examples are skipped (they were in the runs of T-67 to T-70).
 - Not done: no golden text of the new example was added (`tests/helpers` is protected), so no test but `test_examples_checkers.py` reads it.
+
+## Fixes after Verify of G-CONNECT.VALUE (2026-12-26)
+- Status: done. F-1 (with A-84), F-2, F-4, F-5, F-7 and F-10 of `verification-report-g-connect-value.md`; F-8, F-9, F-11 are untouched.
+- Commits: `4419f8c` and `c77ef51` (F-1, A-84), `dc06fec` (F-4), `fa88dca` (F-5), `2346578` (F-2), `649e82a` (F-7), `705a603` and `2d991ce` (F-10 and its formatting).
+- Done: a type or port definition of the model is named by file and name (`support/imports.py`, `model_set.py`); a direct port is the same definition only as the same declaration, and an own one is refused as an end (REQ-DGN-042). The general class of an imported part is the one its own file means: it was looked up by bare name, found while writing the report of F-1 (a second commit). A `subsets`/`redefines` member named by its name is an error. `Part` keeps its keyword parts as `_snakeoil_usages`. The overlay stops at a `bind` in building code. IF-002 is unchanged (header only). No interface of `contracts/` names `FileImports`.
+- Tests: a failing unit test before each fix (`test_connect_definitions.py`, `test_connect_marked.py`, `test_connect_values.py`, `test_overlay_bind.py`); F-10 in `test_connect_gaps.py`, each shown to fail with its fault planted in a copy of the code. TC-CON-026 and 027 are green. `test_every_kind_of_own_port_is_an_end` became two tests (A-84). The pilot accepts the valid cases of two files without a warning.
+- Decisions not stated by a requirement, for Verify:
+  - a message names the module only when the two types or definitions have the same name;
+  - the class form is offered for a marked member only if `Class.name` names it and no member has the name of the class;
+  - a top-level `bind` in a model with building code is kept by the overlay, so the core reports it (it was dropped);
+  - in building code a `bind` is found by its name, `snakeoil.bind` or an imported alias, also in a helper that is never called (as `comment`); a function of the model named `bind` is not meant; an alias made inside a function is not found;
+  - `bind` of two own direct ports gives one error for each.
+- Not covered, for maldun or Verify:
+  - parts (not their general classes) of the same name from two files still count as one where a name is looked up in the merged table (state machine subjects, `subsets`/`redefines` checks);
+  - `comment`, `doc` and `public_import` under an alias are still lost in building code.

@@ -10,6 +10,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 
 ### Added
 - Connecting values and ports in a part class: `bind(first, second)` for two values or two ports, a value declared from a value of a part (`x: attribute[float] = motor.speed`), an own port handed on to a part inside, and `connect` to a port of a part defined on its own (`connect(A.p, member.port)`). Wrong ends, missing values, types that do not fit and opposite directions are errors. Example `examples/irrigation.pyoil`.
+- `bind` and declared values compare type and port definitions by the file they are in, not by name; a port written `Port[...]` or `@port` fits only the same port of the same class and cannot be an own end; a `subsets` or `redefines` member named as an end is an error; the overlay stops at a `bind` in building code instead of dropping it.
 - `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
 - Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.
 - Requirements with prose (documentation, with a warning that it is not verified) and a constraint subset.
