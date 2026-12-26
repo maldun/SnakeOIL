@@ -6,7 +6,7 @@ Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report
 
 **Merged:** by maldun into `goal/connect`, fast-forward to `04fe3d3`, both branches pushed. The gate passed with local runs on a clean clone (`--allow-local`, no CI). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
 
-**VAL-005 is postponed** (maldun, 2026-12-26): first more examples, seen and written; maldun says when. Do not press for it. A first example to learn from is `ideas/verification_block.pyoil`, written by the agent, so it does not count for VAL-005.
+**VAL-005 is postponed** (maldun, 2026-12-26): first more examples, seen and written; maldun says when. Do not press for it. A first example to learn from is `ideas/release_line.pyoil`, written by the agent, so it does not count for VAL-005.
 
 **Open question for the relax checkpoint (agent):** `connect` gives no message for unrelated port definitions or two outputs, `bind` does; the pilot accepts both. No requirement asks for a check.
 

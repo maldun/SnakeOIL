@@ -1,0 +1,217 @@
+"""A small release line: a specification is planned, checked, built and released.
+
+The same model as release_line.pyoil, with the wished forms of FB-02 (attribute
+types that derive from each other) and FB-03 (nested definitions, @usage). It does
+NOT translate yet and does not run in Python either: a nested class does not see
+its neighbours (`Entry` the name `Limits`). It is a target for planning both.
+"""
+
+from snakeoil import (
+    Attribute,
+    Conjugate,
+    Out,
+    Part,
+    Port,
+    PortDef,
+    always,
+    attribute,
+    bind,
+    connect,
+    implies,
+    requirement,
+    usage,
+)
+
+
+class Text(Attribute):
+    """Any text that is handed on."""
+
+
+class SpecText(Text):
+    """The text of a specification."""
+
+
+class ProofText(Text):
+    """The text of a proof."""
+
+
+class Report(Attribute):
+    """What a check found."""
+
+
+class SpecPort(PortDef):
+    """Hands a specification on."""
+
+    text: Port[Out, SpecText]
+
+
+class ProofPort(PortDef):
+    """Hands proofs on."""
+
+    text: Port[Out, ProofText]
+
+
+class ReportPort(PortDef):
+    """Hands a report on."""
+
+    report: Port[Out, Report]
+
+
+class GatePort(PortDef):
+    """Tells whether the gate is closed."""
+
+    closed: Port[Out, bool]
+
+
+class Splitter(Part):
+    """Splits a specification for the single checks."""
+
+    source: Conjugate[SpecPort] = SpecPort()
+    entries: SpecPort = SpecPort()
+    claims: SpecPort = SpecPort()
+    strictness: attribute[int]
+
+
+class TextCheck(Part):
+    """Checks the wording of the entries."""
+
+    entries: Conjugate[SpecPort] = SpecPort()
+    result: ReportPort = ReportPort()
+    strictness: attribute[int]
+
+    # only defined: a text check contains no entry
+    class Limits(Part):
+        """The limits for one entry of a specification."""
+
+        max_words: attribute[int] = 35
+        max_sentences: attribute[int] = 1
+
+    class Entry(Part):
+        """One entry of a specification."""
+
+        limits: Limits = Limits()
+        words: attribute[int]
+        sentences: attribute[int]
+        provisional: attribute[bool]
+        decides_on_data: attribute[bool]
+
+    @requirement(id="REL-001")
+    class ShortEntry:
+        """An entry stays within the limits for words and sentences."""
+
+        subject = Entry
+        constraint = lambda e: always(
+            e.words <= e.limits.max_words and e.sentences <= e.limits.max_sentences
+        )
+
+    @requirement(id="REL-002")
+    class NoProvisionalDecision:
+        """An entry that decides on data is never provisional."""
+
+        subject = Entry
+        constraint = lambda e: always(implies(e.decides_on_data, not e.provisional))
+
+
+class Prover(Part):
+    """Proves the claims."""
+
+    claims: Conjugate[SpecPort] = SpecPort()
+    proofs: ProofPort = ProofPort()
+    result: ReportPort = ReportPort()
+
+
+class Summary(Part):
+    """Sums up the results."""
+
+    text_result: Conjugate[ReportPort] = ReportPort()
+    proof_result: Conjugate[ReportPort] = ReportPort()
+    verdict: ReportPort = ReportPort()
+    open_findings: attribute[int]
+
+
+class Verifier(Part):
+    """Checks a specification; others see only its own ports and values."""
+
+    source: Conjugate[SpecPort] = SpecPort()
+    verdict: ReportPort = ReportPort()
+    proofs: ProofPort = ProofPort()
+
+    splitter: Splitter = Splitter()
+    text_check: TextCheck = TextCheck()
+    prover: Prover = Prover()
+    summary: Summary = Summary()
+
+    # own ports handed on to the parts inside
+    bind(source, splitter.source)
+    bind(verdict, summary.verdict)
+    bind(proofs, prover.proofs)
+
+    # two equal values
+    bind(splitter.strictness, text_check.strictness)
+
+    # a shown value
+    open_findings: attribute[int] = summary.open_findings
+
+    check_text = connect(splitter.entries, text_check.entries)
+    prove_claims = connect(splitter.claims, prover.claims)
+    sum_up_text = connect(text_check.result, summary.text_result)
+    sum_up_proofs = connect(prover.result, summary.proof_result)
+
+
+class Planner(Part):
+    """Writes the specification."""
+
+    spec: SpecPort = SpecPort()
+    feedback: Conjugate[ReportPort] = ReportPort()
+    known_findings: attribute[int]
+
+
+class Workshop(Part):
+    """Builds the prototype and corrects the specification."""
+
+    gate: Conjugate[GatePort] = GatePort()
+    proofs: Conjugate[ProofPort] = ProofPort()
+    corrected: SpecPort = SpecPort()
+
+    # defined and used: the workshop contains one prototype
+    @usage
+    class Prototype(Part):
+        """A first version of the product."""
+
+        gate: Conjugate[GatePort] = GatePort()
+        gate_closed: attribute[bool]
+        verified: attribute[bool]
+
+    bind(gate, Prototype.gate)
+
+    @requirement(id="REL-003")
+    class VerifiedAtTheGate:
+        """The prototype is verified when the gate is closed."""
+
+        subject = Prototype
+        constraint = lambda p: always(implies(p.gate_closed, p.verified))
+
+
+class ReleaseGate(Part):
+    """Closes when nothing is open any more."""
+
+    status: GatePort = GatePort()
+
+
+class ReleaseLine(Part):
+    """Plan, workshop and gate, with one verifier for each specification."""
+
+    planner: Planner = Planner()
+    workshop: Workshop = Workshop()
+    release_gate: ReleaseGate = ReleaseGate()
+
+    # the same block used twice
+    plan_verifier: Verifier = Verifier()
+    build_verifier: Verifier = Verifier()
+
+    check_plan = connect(planner.spec, plan_verifier.source)
+    answer_plan = connect(plan_verifier.verdict, planner.feedback)
+    check_build = connect(workshop.corrected, build_verifier.source)
+    use_proofs = connect(build_verifier.proofs, workshop.proofs)
+    close_gate = connect(release_gate.status, workshop.gate)
+    bind(planner.known_findings, plan_verifier.open_findings)
