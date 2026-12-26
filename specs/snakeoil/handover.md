@@ -1,5 +1,11 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-26, latest: G-BEHAVIOR.DEMAND is closed)
+
+- **Closed**, not validated. Suggested user tests: `goals/G-BEHAVIOR.DEMAND/validation-tests.md`. A bug or a failed test opens a new goal.
+- **maldun's, open:** `Accepted by` of the goal (`M-x requirement-sign`); the Agreement table of G-BEHAVIOR (`goal_check` GL4, an error now that a subgoal is closed).
+- **Not on `goal/behavior` yet:** the user guide, the deployment record and these records are on `goal/behavior.demand`.
+
 ## Start here (2026-12-26, later: Deploy done, next is Validate)
 
 - **Deploy (P-14):** `docs/requirements.md` (user documentation) and `deployment/current-state.md` for `4dce32a`: smoke 18 passed with the real pilot, 19 example files translate.
