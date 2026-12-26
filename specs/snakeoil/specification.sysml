@@ -3136,8 +3136,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-CON-026";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-84, 2026-12-26";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-84, 2026-12-26; Approved confirmed in Emacs on 2026-12-26";
         }
         dependency 'REQ-DGN-042:Parent:HR-008' from 'REQ-DGN-042' to 'HR-008';
         dependency 'REQ-DGN-042:Verified by:TC-CON-026' from 'REQ-DGN-042' to 'TC-CON-026';
