@@ -1365,3 +1365,17 @@ Approved by: maldun, 2026-11-2
 - The other overlay findings of report 7 are moved to `goals/G-OVERLAY/goal.md` (maldun, chat, 2026-12-25).
 - Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 789, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. `examples/`: all 19 files the same as before, translator and overlay.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-19, F-24: the feature of a diamond, two missing tests (verification report 3 of G-CONNECT.VALUE), 2026-12-26
+- Status: done, committed (`c1edc97`, `7d9373f`). Ordered through a task of the coding assistant.
+- F-19, done: `reader/connections.py` takes the general classes in the method resolution order of Python. It makes an empty class for each part class with the same bases (`stand_in`) and reads Python's `__mro__`; no model code runs. This holds for `bind`, declared values and `connect`, over one or several files.
+- Tests first: `tests/unit/test_inherited_feature_order.py`; before the code 20 of its 35 cases failed. The expected class is asked from Python.
+- F-24, done: a `connect` over several lines is reported at the line of the statement (error and warning); the overlay's message for a lost `bind` names a class of its own, that for `comment`, `doc` and `public_import` does not. In a copy, P-11 fails 2 cases and P-15 fails 3.
+- **Chosen here, in no requirement:** where Python refuses the order of the classes (inconsistent bases) or they form a cycle, they are read depth first as before, without a message. A general class that is unknown is left out, as before; the translator reports such a model anyway, and a cycle too.
+- **Chosen here, in no requirement:** a name hides the same name of the general classes of its class only, not of an unrelated class. Without a diamond the result is as before.
+- **Not covered:** two unrelated general classes with one name of different kinds (`K.x` an attribute, `L.x` a port): `connect(a.x, b.y)` takes the port of `L`, Python finds the attribute of `K`. The same as before the fix.
+- **Not covered:** constraints and guards do not see inherited members at all ("unknown member 'mass' of part 'A'"); not a fault of the order, and older.
+- The pilot accepts the SysML of the diamond of F-19, with the warning "Duplicate of inherited member name 'x'" at `L`, at `A` and at the end of the interface.
+- Also changed: an end through a chain of about 500 or more general classes stopped at the recursion limit of Python; it translates now (tried with 900).
+- All `.pyoil` files of `examples/`, `specs/snakeoil/ideas/` and `third_party/omg-ports` (38): the same text, messages and exit codes as at `583a4f4`.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
