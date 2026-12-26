@@ -3,7 +3,7 @@
 Status: both gaps were taken into G-CONNECT.VALUE by maldun (2026-12-25, questions 8 and 9 of `goals/G-CONNECT/goal.md`); no requirement yet. The text below is from before that decision.
 
 ## What maldun wants
-A part is a closed subsystem: others see only its own ports, and what arrives there goes to parts inside. Found in `concept/development_workflow.pyoil` of the repository SnakeOILSalesmanSkill, where `VerificationSkill` takes in a specification (`reader`) and gives back a verdict (`feedback`).
+A part is a closed subsystem: others see only its own ports, and what arrives there goes to parts inside. Found in a workflow model of maldun's own (another repository), where `VerificationSkill` takes in a specification (`reader`) and gives back a verdict (`feedback`).
 
 **The block must be reusable (maldun, 2026-12-25):** `VerificationSkill` stays a class of its own at the top level and is not nested in the architecture that uses it, so that other architectures can use the same block. Today's design does not allow this together with connections (gap 2).
 

@@ -118,7 +118,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Validate | open | VAL-005 postponed by maldun, 2026-12-26 (note above) |
 
 ## Findings: `bind` between ports (2026-12-25)
-From `concept/development_workflow.pyoil` of the repository SnakeOILSalesmanSkill; background and all tries in `ideas/subsystem-boundary-notes.md`. `VerificationSkill` must stay a class of its own, so that it can be reused (maldun). Its own ports go to parts inside:
+From a workflow model of maldun's own (another repository); background and all tries in `ideas/subsystem-boundary-notes.md`. `VerificationSkill` must stay a class of its own, so that it can be reused (maldun). Its own ports go to parts inside:
 
 ```python
 bind(reader, AnalyseWorkflow.pipeline)    # bind reader = AnalyseWorkflow.pipeline;
