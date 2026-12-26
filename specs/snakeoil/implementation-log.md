@@ -1056,3 +1056,16 @@ Approved by: maldun, 2026-11-2
 - Not covered, for maldun or Verify:
   - parts (not their general classes) of the same name from two files still count as one where a name is looked up in the merged table (state machine subjects, `subsets`/`redefines` checks);
   - `comment`, `doc` and `public_import` under an alias are still lost in building code.
+
+## A-86: `connect` checks port definitions and directions (2026-12-26)
+- Status: done. Commits `7b9c333` (code and unit tests) and `add0b25` (README, changelog).
+- Done: `EndResolver.connected` and `connect_fault` in `reader/connections.py`, called by `interface` in `reader/structure.py`; definitions are compared as for `bind` (`ValueTypes.key`). Two different ports of one definition with both or neither conjugated are an error; ports of different definitions give one warning and the interface is written; the same port twice keeps its one warning. The same with `perform=`. The SysML output and the messages of `bind` are unchanged.
+- Tests reported green: TC-CON-025, 028 and 029 (the five checks that were red); unit `test_connect_ports_checked.py` (12 checks; 8 failed before the code, the 4 of the same port passed before it and guard the one-warning rule). Unit, acceptance and integration suites with `-m "not large"`; ruff, mypy --strict on `src`, pyright, ty, complexipy and `constants_check.py`. The `.pyoil` files of `examples/` and `ideas/release_line.pyoil` translate to the same output and messages as before. The run of all stages follows this entry, in a fresh clone.
+- Decisions not stated by a requirement, for Verify:
+  - the same port is the same (member, port) after the ends are resolved, so `left.socket` and `Left.socket` are one port;
+  - the error names the definition as the file of the first end writes it, without a module;
+  - the warning does not say whether the two directions are the same;
+  - an end that is unknown or has no value is reported alone; the ports are then not compared.
+- Not covered:
+  - the members of two different definitions are not compared (limit of A-86);
+  - `connect` in Python (`vocabulary.py`) checks nothing, as before.
