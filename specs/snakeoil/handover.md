@@ -1,6 +1,16 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26, latest): G-CONNECT.VALUE, faults of Verify fixed, short Verify next
+## Start here (2026-12-26, latest): G-CONNECT.VALUE without variant 3 is verified, merge into goal/connect next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report: `verification-report-g-connect-value-2.md`, "verified with accepted deviations" for variants 1, 2 and the ports; verdict approved by maldun (2026-12-26). The column "Accepted by" of its deviations is empty.
+
+**Next:** maldun merges into `goal/connect` (fast-forward). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
+
+**Then:** G-BEHAVIOR.DEMAND and this line change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
+
+**Backlog:** F-8, F-9, F-11, F-12, F-14 to F-17 of the second report; `feedback/FB-01.md` (parts of the same name from two files, for G-IMPORT).
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE, faults of Verify fixed, short Verify next
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. Report: `verification-report-g-connect-value.md` (unchanged). A-84 is installed.
 

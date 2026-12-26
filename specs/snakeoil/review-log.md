@@ -644,3 +644,5 @@
 | TC-CON-023 | check | 811ee6f74b60 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
 | TC-CON-024 | check | d3bccb366eb8 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
 | TC-CON-025 | check | b24d15badae9 | maldun | 2026-12-25 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-026 | check | 461866f2178d | maldun | 2026-12-26 | approved | test code of the check, approved in chat; recorded by the agent |
+| TC-CON-027 | check | c8ee9ab3dc88 | maldun | 2026-12-26 | approved | test code of the check, approved in chat; recorded by the agent |

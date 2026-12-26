@@ -13,6 +13,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Proposed
 - Order (maldun, 2026-12-22, later the same day): runs in parallel with G-BEHAVIOR, starting with G-IMPORT.PAIR; this replaces "waits until G-BEHAVIOR is done". Only G-IMPORT.PROMISE still waits (it needs G-BEHAVIOR.UNSAFE).
 - Note (maldun, 2026-12-21): split into subgoals, one per example, in this order; the living prototype is built up from them round by round. Facts: `ideas/cross-file-imports-notes.md`. The draft items (FR-14 to FR-19, NFR-8, NFR-9, STAB-1) are in `tls-addendum-model-imports.md` and move into `top-level-spec.md` when approved.
+- Note (maldun, 2026-12-26): feedback item `feedback/FB-01.md` belongs to this goal: parts of the same name from two files are mixed up in `redefines`, guards and constraints. Subgoal and time are open.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

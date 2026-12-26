@@ -111,7 +111,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Explore | done | Scope given by G-CONNECT; sketch, variants 1 to 3; closed by maldun in the chat, 2026-12-25 |
 | Plan | done | Plan package in `plan.md` (T-64 to T-71), signed by maldun 2026-12-25 |
 | Implement | done | T-64 to T-71, `implementation-log.md`, 2026-12-26; variant 3 is not planned yet |
-| Verify | open | Run of 2026-12-26: not verified, F-1 to F-4 in `verification-report-g-connect-value.md`; fixes, then a short second run |
+| Verify | open | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26; open again for variant 3, which is not planned yet |
 | Commit | open |  |
 | Deploy | open |  |
 | Validate | open |  |
