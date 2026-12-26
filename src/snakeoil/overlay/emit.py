@@ -172,15 +172,15 @@ class Emitter:
         part = self.class_name(subject)
         lines.append(f"    subject = {part}")
         if "constraint" in members:
-            rule = self.rules.get(cls) or self.unread(members["constraint"])
+            rule = self.rules.get(cls) or self.unread(cls, members["constraint"])
             lines += self.constraint(rule, part)
             if rule.file == self.file:
                 self.rule_line = rule.line
         return lines
 
-    def unread(self, constraint: object) -> Rule:
+    def unread(self, cls: type, constraint: object) -> Rule:
         """A rule that `requirement(...)` of the run has not read: read it now."""
-        return read_rule(constraint, {}, (self.file, self.line))
+        return read_rule(constraint, {}, (self.file, self.line), cls.__name__)
 
     def constraint(self, rule: Rule, part: str) -> list[str]:
         for node in ast.walk(rule.body):

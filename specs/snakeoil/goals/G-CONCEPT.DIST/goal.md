@@ -13,6 +13,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Proposed
 - Note (maldun, 2026-12-22): G-MVP has no artifact and no CI on purpose (v0.1.0 is a checkout of the repository; CI deferred 2026-12-21, `deploy/build.sh` not planned). The format is decided only after the concept goals have advanced, because they decide what is shipped (the core as one package, or modules from G-CONCEPT.SPLIT). Place in the order: after G-CONCEPT.SPLIT (agent's reading of maldun's words; maldun to confirm).
 - Deferred into this goal (maldun, 2026-12-22): the test of M-D in `manual-tests.md` on a real second machine. G-MVP accepted a container (Ubuntu 24.04, Python 3.12) as the second environment; OC-2 below is the real one.
+- Deferred into this goal (maldun, 2026-12-24, chat): the secrets scan (gitleaks over the whole history; P-13 of the verification report of G-BEHAVIOR.DEMAND) and the security scanners outside the stage ladder (bandit, semgrep, pip-audit). Until then G-BEHAVIOR.DEMAND is merged and pushed without them. The ruff `S` rules stay in the `lint` stage.
 - Open questions for Explore (not decisions): wheel and sdist, a single file, a container image or a folder; what the reference check needs on the target (podman, the pilot download, `third_party/`); the stages `constants` and `node-borders` call scripts of the skills folder, so a runner needs them (vendored or fetched); host of the CI (GitHub Actions or other); signing and a DOI (Zenodo) for a release.
 
 ## Outcome criteria

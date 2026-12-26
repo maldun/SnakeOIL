@@ -7,10 +7,12 @@ A statement is "kept" if the plain model can hold it as it is written, else it i
 
 import ast
 import builtins
+import functools
 import gc
 import importlib.abc
 import importlib.machinery
 import importlib.util
+import inspect
 import itertools
 import sys
 import traceback
@@ -18,12 +20,22 @@ from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from types import CodeType, ModuleType
+from types import CodeType, FrameType, FunctionType, ModuleType
 
 import snakeoil
 from snakeoil import vocabulary
 from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
-from snakeoil.overlay.constants import LANGUAGE_CALLS, UNSEEN_CALLS
+from snakeoil.file_limits import WrongLimits, read_limits
+from snakeoil.overlay.constants import (
+    LANGUAGE_CALLS,
+    NO_DECORATOR,
+    NO_FUNCTION,
+    NO_INNER_CLASS,
+    NO_TOOL,
+    TOOL_NAME,
+    TOOL_NUMBERS,
+    UNSEEN_CALLS,
+)
 from snakeoil.overlay.problems import DefinitionError, ModelCodeError, OverlayError
 from snakeoil.overlay.rules import Rule, read_rule
 from snakeoil.support.constants import PURE
@@ -53,6 +65,13 @@ _USAGES = (
 )
 
 
+_Definition = ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
+
+
+class _TooDeep(RecursionError):
+    """A rule that is too deep to be read, not a failure of the model's code."""
+
+
 @dataclass
 class Step:
     """One top-level statement after it ran."""
@@ -73,6 +92,40 @@ class Run:
     steps: list[Step] = field(default_factory=list)
     trees: dict[str, ast.Module] = field(default_factory=dict)
     rules: dict[type, Rule] = field(default_factory=dict)
+    limits_lines: list[int] = field(default_factory=list)  # of calls of `limits` ran
+    # what `requirement(...)` met that may have no place in the plain model
+    functions: list[tuple[int, str]] = field(default_factory=list)  # line, name
+    inner: dict[type, int] = field(default_factory=dict)  # class in a class -> line
+    requirements: list[type] = field(default_factory=list)  # all that are marked
+    derived: dict[type, int] = field(default_factory=dict)  # from one of them -> line
+
+
+@contextmanager
+def _watching_limits(run: Run) -> Generator[None]:
+    """Note the line where code of the model calls `snakeoil.limits`.
+
+    The function itself is watched, so a call counts however it is reached.
+    """
+    watch = sys.monitoring
+    tool = next((n for n in TOOL_NUMBERS if watch.get_tool(n) is None), None)
+    if tool is None:
+        raise DefinitionError(str(run.path), 1, NO_TOOL)
+    started, code = watch.events.PY_START, vocabulary.limits.__code__
+
+    def note(*_: object) -> None:
+        caller = sys._getframe(1).f_back  # above this function and `limits`
+        if caller and caller.f_code.co_filename == str(run.path):
+            run.limits_lines.append(caller.f_lineno)
+
+    watch.use_tool_id(tool, TOOL_NAME)
+    watch.register_callback(tool, started, note)
+    watch.set_local_events(tool, code, started)
+    try:
+        yield
+    finally:
+        watch.set_local_events(tool, code, watch.events.NO_EVENTS)
+        watch.register_callback(tool, started, None)
+        watch.free_tool_id(tool)
 
 
 @contextmanager
@@ -84,8 +137,9 @@ def _reading_rules(run: Run) -> Generator[None]:
     def requirement(*, id: str) -> Callable[[type], type]:
         mark = original(id=id)
 
-        def decorate(cls: type) -> type:
-            _read(run, mark(cls))
+        def decorate[C: Callable[..., object]](cls: C) -> C:
+            mark(cls)
+            _declared(run, cls, sys._getframe(1))
             return cls
 
         return decorate
@@ -100,6 +154,73 @@ def _reading_rules(run: Run) -> Generator[None]:
             setattr(module, name, original)
 
 
+def _decorated(run: Run, frame: FrameType) -> _Definition | None:
+    """The definition of the model file whose decorator the frame applies."""
+    if frame.f_code.co_filename != str(run.path):
+        return None
+    for node in ast.walk(run.tree):
+        if isinstance(node, _Definition) and any(
+            d.lineno <= frame.f_lineno <= (d.end_lineno or 0)
+            for d in node.decorator_list
+        ):
+            return node
+    return None
+
+
+def _definition_of(run: Run, function: object) -> _Definition | None:
+    """The `def` of the model file that made this function."""
+    if not isinstance(function, FunctionType):
+        return None
+    code = function.__code__
+    if code.co_filename != str(run.path):
+        return None
+    for node in ast.walk(run.tree):
+        if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            continue
+        first = min([node.lineno, *(d.lineno for d in node.decorator_list)])
+        if (node.name, first) == (code.co_name, code.co_firstlineno):
+            return node
+    return None
+
+
+def _note_function(run: Run, target: Callable[..., object], frame: FrameType) -> None:
+    """Note a requirement function of this model (REQ-DGN-041).
+
+    It is judged after the statement, so that the model cannot catch the refusal.
+    """
+    held = target.func if isinstance(target, functools.partial) else target
+    function = inspect.unwrap(held)
+    node = _decorated(run, frame) or _definition_of(run, function)
+    if node:
+        run.functions.append((node.lineno, node.name))
+    elif getattr(function, "__module__", None) == run.namespace["__name__"]:
+        path = str(run.path)  # no `def` to be found: a lambda, or made by exec
+        stack = traceback.walk_stack(frame)
+        line = next((n for f, n in stack if f.f_code.co_filename == path), 0)
+        run.functions.append((line, getattr(function, "__name__", "?")))
+
+
+def _is_inner(cls: type) -> bool:
+    """A class written inside a class, not inside a function."""
+    return "." in cls.__qualname__ and "<locals>" not in cls.__qualname__
+
+
+def _note_inner(run: Run, cls: type, frame: FrameType) -> None:
+    if cls.__module__ == run.namespace["__name__"] and _is_inner(cls):
+        node = _decorated(run, frame)
+        run.inner[cls] = node.lineno if node else frame.f_lineno
+
+
+def _declared(run: Run, target: Callable[..., object], frame: FrameType) -> None:
+    """Take up what `requirement(...)` was applied to: a class or a function."""
+    if isinstance(target, type):
+        run.requirements.append(target)
+        _note_inner(run, target, frame)
+        _read(run, target)
+    else:
+        _note_function(run, target, frame)
+
+
 def _read(run: Run, cls: type) -> None:
     """Note the finished rule of a requirement class of this model."""
     if cls.__module__ != run.namespace["__name__"] or "constraint" not in vars(cls):
@@ -111,7 +232,11 @@ def _read(run: Run, cls: type) -> None:
         if frame.f_code.co_filename == path
     )
     place = (path, max(lines, default=0))
-    run.rules[cls] = read_rule(vars(cls)["constraint"], run.trees, place, lines)
+    try:
+        constraint = vars(cls)["constraint"]
+        run.rules[cls] = read_rule(constraint, run.trees, place, cls.__name__, lines)
+    except RecursionError as error:
+        raise _TooDeep from error
 
 
 def model_file(folder: Path, module: str) -> Path:
@@ -205,7 +330,7 @@ def execute(run: Run, node: ast.stmt) -> None:
     code = compile(module, str(run.path), "exec", dont_inherit=True)
     try:
         exec(code, run.namespace)  # noqa: S102 - running the model is the overlay's job (maldun)
-    except (KeyboardInterrupt, OverlayError):
+    except (KeyboardInterrupt, OverlayError, _TooDeep):
         raise
     except BaseException as error:
         raise _failure(run.path, node, error) from error
@@ -296,12 +421,17 @@ def _unseen(run: Run, node: ast.stmt) -> None:
             continue
         name = getattr(call.func, "id", "")
         if _is_bind(run, call.func):
-            reason = "'bind' inside building code would be lost: write it in a class of its own at the top level"
-        elif name in UNSEEN_CALLS:
-            reason = f"'{name}' inside building code would be lost: write it at the top level"
-        else:
-            continue
-        raise DefinitionError(str(run.path), call.lineno, reason)
+            place = "in a class of its own at the top level"
+            raise _lost(run, "bind", call.lineno, place)
+        if name in UNSEEN_CALLS:
+            raise _lost(run, name, call.lineno)
+
+
+def _lost(
+    run: Run, name: str, line: int, where: str = "at the top level"
+) -> DefinitionError:
+    reason = f"'{name}' inside building code would be lost: write it {where}"
+    return DefinitionError(str(run.path), line, reason)
 
 
 def _usages(run: Run, node: ast.stmt, before: set[str]) -> None:
@@ -323,10 +453,70 @@ def _state(cls: type) -> list[tuple[str, str, int]]:
     return [*plain, *[(k, "type", id(v)) for k, v in notes.items()], doc]
 
 
+def _check_limits(run: Run, step: Step) -> None:
+    """Refuse a call of `limits` that ran and is not in the plain model.
+
+    That is one in a statement that is not copied, such as a helper, whichever
+    statement ran it, and one that a rule computed away.
+    """
+    computed = any(c in run.rules and run.rules[c].changed for c in step.classes)
+    left_out = [s.node for s in [*run.steps, step] if not s.kept]
+    for line in run.limits_lines:
+        inside = any(n.lineno <= line <= (n.end_lineno or 0) for n in left_out)
+        if computed or not step.kept or inside:
+            raise _lost(run, "limits", line)
+
+
+def _check_functions(run: Run) -> None:
+    """The plain model has no place for a requirement function (REQ-DGN-041)."""
+    if run.functions:
+        line, name = run.functions[0]
+        raise DefinitionError(str(run.path), line, NO_FUNCTION.format(name=name))
+
+
+def _class_line(node: ast.stmt, tree: ast.Module, cls: type) -> int:
+    """The line of the `class` that the statement ran; else that of the statement.
+
+    A class made by a function is looked for in the whole file.
+    """
+    places = [node, tree] if "<locals>" in cls.__qualname__ else [node]
+    for place in places:
+        lines = [
+            n.lineno
+            for n in ast.walk(place)
+            if isinstance(n, ast.ClassDef) and n.name == cls.__name__
+        ]
+        if len(lines) == 1:
+            return lines[0]
+    return node.lineno
+
+
+def _note_derived(run: Run, node: ast.stmt) -> None:
+    """Note each class of the model that derives from a requirement class.
+
+    It is noted after the statement that made it, so that the model cannot drop it.
+    """
+    own = run.namespace["__name__"]
+    marked = set(run.requirements)
+    pending = list(run.requirements)
+    while pending:
+        below: list[type] = type.__subclasses__(pending.pop())
+        # a marked one is in the list already; following it again makes chains slow
+        pending += [cls for cls in below if cls not in marked]
+        for cls in below:
+            if cls.__module__ == own and cls not in run.derived:
+                run.derived[cls] = _class_line(node, run.tree, cls)
+
+
 def _step(run: Run, node: ast.stmt, seen: set[type]) -> Step:
     before = set(run.namespace)
+    run.limits_lines.clear()
+    run.inner.clear()
     execute(run, node)
+    _check_functions(run)
+    _note_derived(run, node)
     step = Step(node, _is_kept(run, node), _defined(run, seen))
+    _check_limits(run, step)
     if not step.kept:
         _unseen(run, node)
         _usages(run, node, before)
@@ -339,8 +529,7 @@ def _nameless(run: Run, seen: set[type], line: int, found: dict[type, int]) -> N
     for value in gc.get_objects():
         if not isinstance(value, type) or value.__module__ != own or value in seen:
             continue
-        nested = "." in value.__qualname__ and "<locals>" not in value.__qualname__
-        if is_definition(value) and not nested:
+        if is_definition(value) and not _is_inner(value):
             found.setdefault(value, line)
 
 
@@ -358,6 +547,28 @@ def _lost_classes(run: Run, seen: set[type], nameless: dict[type, int]) -> None:
             raise DefinitionError(str(run.path), line, reason)
 
 
+def _lost_inner(run: Run, seen: set[type], inner: dict[type, int]) -> None:
+    """A requirement class in a class that is not copied would be left out silently.
+
+    One that a later statement names in the module is written under that name.
+    """
+    for cls, line in inner.items():
+        if cls not in seen:
+            reason = NO_INNER_CLASS.format(name=cls.__name__)
+            raise DefinitionError(str(run.path), line, reason)
+
+
+def _lost_versions(run: Run) -> None:
+    """A version without the decorator would be left out silently (REQ-DGN-041).
+
+    Judged at the end: a later statement may still apply the decorator.
+    """
+    for cls, line in run.derived.items():
+        if "__snakeoil_requirement__" not in vars(cls):
+            reason = NO_DECORATOR.format(name=cls.__name__)
+            raise DefinitionError(str(run.path), line, reason)
+
+
 def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
     for step, cls, state in snapshots:
         if run.namespace.get(cls.__name__) is not cls:
@@ -368,17 +579,32 @@ def _changes(run: Run, snapshots: list[tuple[Step, type, object]]) -> None:
             raise DefinitionError(str(run.path), step.node.lineno, reason)
 
 
+def _set_recursion_limit(tree: ast.Module) -> None:
+    """Take the recursion limit of the file, as the translator does (REQ-TRN-010)."""
+    try:
+        recursion = read_limits(tree)[0].recursion
+    except WrongLimits:
+        return  # the check of the plain model says what is wrong
+    if recursion:
+        sys.setrecursionlimit(recursion)
+
+
 def run_steps(run: Run) -> None:
     seen: set[type] = set()
     snapshots: list[tuple[Step, type, object]] = []
     nameless: dict[type, int] = {}
+    inner: dict[type, int] = {}
     run.trees[str(run.path)] = run.tree
-    with _reading_rules(run):
+    _set_recursion_limit(run.tree)  # for the whole run: the process is the model's own
+    with _watching_limits(run), _reading_rules(run):
         for node in run.tree.body:
             step = _step(run, node, seen)
             if not step.kept:
                 _nameless(run, seen, node.lineno, nameless)
+                inner.update(run.inner)
             run.steps.append(step)
             snapshots += [(step, cls, _state(cls)) for cls in step.classes]
+    _lost_versions(run)
     _changes(run, snapshots)
+    _lost_inner(run, seen, inner)
     _lost_classes(run, seen, nameless)

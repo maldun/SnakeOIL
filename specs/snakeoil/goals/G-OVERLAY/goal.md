@@ -9,7 +9,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/overlay
-- Subgoals: G-OVERLAY.BUILD, G-OVERLAY.RULES, G-OVERLAY.PLAIN, G-OVERLAY.PROMISE
+- Subgoals: G-OVERLAY.BUILD, G-OVERLAY.RULES, G-OVERLAY.PLAIN, G-OVERLAY.PROMISE, G-OVERLAY.INHERIT
 - Status: Proposed
 - Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-13 come from `tls-addendum-overlay.md` (approved 2026-12-22, NFR-12 there).
 - Note (2026-12-26): maldun wants the overlay to add what the core demands: the value of a member or own port that a connection names, and a shared port definition for `Port[...]` ports that are bound (A-84, proposed). Collected in `ideas/overlay-notes.md`, last section; which subgoal takes it is open.
@@ -23,6 +23,23 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given a step that uses a function of a Python module, when its promise is missing, then the user is told where; with the promise, the result shows it as not proven | FR-21, FR-13, FR-26 |
 | OC-5 | Given a plain model that still contains a Python feature, when it is translated, then it is refused with file and line, and nothing of it has run | NFR-3, FR-13, FR-27 |
 
+## Findings taken over
+From the verification of G-BEHAVIOR.DEMAND, moved here by maldun (chat, 2026-12-25). Details: `verification-report-g-behavior-demand-7.md` and `-8.md`; the points without a number: `implementation-log.md`, T-73 and T-74. The subgoal of each is set in Plan.
+
+| Finding | What the overlay does today | To do |
+|---|---|---|
+| V-33 | A requirement class whose `@requirement` was forgotten is left out: exit code 0, no message | first of these, because the mistake is easy to make; needs a requirement |
+| V-32 | Loses a requirement class without a message in three forms: a class below `Requirement` inside a class without a base; a class made in a helper that a copied statement runs, with no building code after it; a class that a helper of an imported file makes with `type(...)`. The last two give a warning, but about something else. A part is lost in the first and the last form, too (no requirement covers that) | message, or write it (REQ-DGN-041) |
+| T-73, two forms | Loses a requirement function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file | message, or write it (REQ-DGN-041) |
+| V-35 | `limits` called through `exec`, `eval` or a thread is lost without a message | message |
+| V-34 | "too large or too deeply nested" names no requirement and no line | A-81 (decision 7) and REQ-DGN-041 contradict each other: settle the text, then the message |
+| T-74, speed | Walks the syntax tree again for each requirement class with a rule: 200 classes take about 20 s | walk it once |
+| T-73, messages | Some refusals name another thing than the requirement, or give the line of the building statement | name the requirement and its line (REQ-DGN-041) |
+| V-37, overlay part | Rules of the overlay that no test guards (list in the report) | unit tests |
+| V-39 (report 8) | No test notices when classes without a mark are no longer followed (`_note_derived`); the code is right where probed | one unit test |
+
+Proposed by the agent, for Plan: one general rule in place of single forms. Whatever the overlay leaves out and could be part of the model gets a message.
+
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
 |---|---|---|
@@ -33,6 +50,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Suggestion | Decision (split / keep together) | Reason | Date |
 |---|---|---|---|
 | Four subgoals in this order: BUILD (sensors from a data file, OC-2), RULES (OC-3), PLAIN (strict core and names through a module, OC-1 and OC-5), PROMISE (OC-4) | split (maldun) | BUILD first because it holds the main risk: getting finished rules out of running code. PROMISE last because it needs G-BEHAVIOR.UNSAFE. Until RULES is done, only our own models are processed | 2026-12-22 |
+| INHERIT: inheritance between requirements is resolved by the overlay | split (maldun) | The core stays clear; for later, place in the order open | 2026-12-24 |
 
 ## Scope
 | Item | In/Out | Reason |

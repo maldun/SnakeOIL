@@ -7,3 +7,5 @@ __pycache__/
 .stages/
 # Worktrees of prototype runs
 /.claude/worktrees/
+# Emacs auto-save files
+\#*#

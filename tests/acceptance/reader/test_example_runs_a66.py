@@ -52,15 +52,19 @@ def test_tc_srd_134_an_example_run_is_an_error(head: str) -> None:
 
 
 @pytest.mark.req("REQ-SRD-127")
+@pytest.mark.req("REQ-SRD-129")
 @pytest.mark.parametrize(
     "head",
     ["def helper(use):", "def helper(count: int) -> int:", "def helper() -> Clock:"],
     ids=["no type", "a type outside the model", "only the result"],
 )
-def test_tc_srd_134_a_helper_stays_silent(head: str) -> None:
-    """TC-SRD-134: a function without such a parameter gives no problem.
+def test_tc_srd_134_a_helper_is_no_example_run(head: str) -> None:
+    """TC-SRD-134: a function without such a parameter is no error, only unmarked.
 
     Example: `def helper(use):`, which cannot be told from a helper (A-66, decision 2).
     """
-    # Given a model with a helper / When it is read / Then nothing is reported
-    assert problems(head) == []
+    # Given a model with a helper / When it is read
+    found = problems(head)
+
+    # Then the only problem is the warning for a function without a mark (A-67)
+    assert found == [("warning", "helper", MODEL.count("\n") + 1)]

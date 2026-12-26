@@ -1,0 +1,54 @@
+"""Demand forms: a clock with a session limit."""
+
+from snakeoil import Part, Requirement, attribute, requirement, unsafe
+
+
+class Clock(Part):
+    elapsed: attribute[float]
+    limit: attribute[float]
+    ringing: attribute[bool]
+
+
+@requirement(id="R1")
+def limit_is_positive(c: Clock) -> bool:
+    """The limit is above zero."""
+    return c.limit > 0.0
+
+
+@requirement(id="R2")
+class SessionLength(Requirement):
+    """A session ends in time."""
+
+    longest: float = 60
+    one_day: float = 24 * 60 * 60
+
+    def constraint(self, c: Clock) -> bool:
+        late: bool = c.elapsed > self.longest
+        assert c.elapsed <= self.one_day
+        if c.ringing:
+            assert not late
+        else:
+            assert c.elapsed >= 0.0 if c.limit > 0.0 else True
+        return True
+
+
+@requirement(id="R3")
+class ShortSession(SessionLength):
+    """The short version."""
+
+    longest = 5.0
+    pause: float = 2 * 60
+
+
+@requirement(id="R4")
+class TinySession(ShortSession):
+    longest = 2.0
+
+
+@unsafe
+def third(x: float) -> float:
+    return x / 3
+
+
+def half(x: float) -> float:
+    return x / 2

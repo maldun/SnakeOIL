@@ -22,7 +22,7 @@ def test_tc_rqr_022_requirement_class_not_at_top_level_is_an_error() -> None:
     in_class = f'class Outer(Part):\n    @requirement(id="R2")\n    class Y:\n        subject = T\n        {LAMBDA}\n'
 
     # When they are read
-    results = [read(in_function), read(in_class)]
+    results = [read(in_function, left_out=(("f", 21),)), read(in_class)]
 
     # Then each error names its class at line 23, says top level, and nothing is in the model
     for (model, diagnostics), name in zip(results, ["X", "Y"], strict=True):

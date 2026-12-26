@@ -55,8 +55,10 @@ from snakeoil.support.source import (
     decorator_text,
     doc_lines,
     has_machine_base,
+    is_requirement_decorator,
     keyword_note,
     module_name,
+    requirement_classes,
     source_name,
     written_name,
 )
@@ -208,6 +210,7 @@ class _Reader:
         self.derivations = DerivationReader(
             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
         )
+        self.requirement_classes = requirement_classes(classes)
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
         self.port_defs = {
@@ -321,7 +324,7 @@ class _Reader:
         """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""
         for index, statement in enumerate(body):
             if isinstance(statement, ast.ClassDef) and not any(
-                _is_requirement_decorator(d) for d in statement.decorator_list
+                is_requirement_decorator(d) for d in statement.decorator_list
             ):
                 self.late_strings(statement.body)
             elif index > 0 and _is_docstring(statement):
@@ -402,6 +405,8 @@ class _Reader:
 
         A helper may hold a requirement class, which its reader reports (TC-RQR-022).
         """
+        if any(is_requirement_decorator(d) for d in function.decorator_list):
+            return  # the requirement reader's
         taken = [n for n in _parameter_types(function) if n in self.run_subjects]
         if taken:
             message = (
@@ -409,6 +414,12 @@ class _Reader:
                 "example runs are not supported yet"
             )
             self.problem(function, function.name, message)
+            return
+        if any(_is_unsafe(d) for d in function.decorator_list):
+            message = f"unsafe code remains: '{function.name}' is not checked"
+        else:
+            message = f"'{function.name}' has no mark and is left out"
+        self.problem(function, function.name, message, "warning")
 
     def check_import(self, statement: ast.Import | ast.ImportFrom) -> None:
         """Imports of other modules are not part of the model (REQ-SRD-093)."""
@@ -459,6 +470,8 @@ class _Reader:
         self, node: ast.ClassDef, names: list[str], part_names: set[str]
     ) -> str:
         """A class whose bases are all plain names: part, or other, or a problem."""
+        if set(names) & self.requirement_classes:
+            return "plain"  # a version: the requirement reader's
         if node.name in part_names:
             return "part"
         if "Part" in names or any(n in part_names for n in names):
@@ -472,14 +485,14 @@ class _Reader:
         message = f"'{node.name}' names a base class more than once"
         self.problem(node, node.name, message)
         if node.name not in part_names or any(
-            _is_requirement_decorator(d) for d in node.decorator_list
+            is_requirement_decorator(d) for d in node.decorator_list
         ):
             return "bad"
         return "part"  # still read, so a use of it is no second error
 
     def classify_without_base(self, node: ast.ClassDef) -> str:
         """Only a requirement class needs no base; any other is an error (REQ-SRD-108)."""
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return "plain"
         message = f"'{node.name}' has no base class: it needs a base class such as Part"
         self.problem(node, node.name, message)
@@ -495,7 +508,7 @@ class _Reader:
                 return "bad"
             return "context"
         if _only_base(node, "Requirement"):
-            marked = any(_is_requirement_decorator(d) for d in node.decorator_list)
+            marked = any(is_requirement_decorator(d) for d in node.decorator_list)
             return "plain" if marked else "requirement"
         return "derivation" if _only_base(node, "Derivation") else None
 
@@ -601,7 +614,7 @@ class _Reader:
         """`classify`, and the problems of the class's decorators and keywords."""
         kind = self.classify(node, part_names)
         defined = CLASS_DECORATORS.get(kind)
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             defined = None  # the requirement reader checks such a class
         if defined is not None:
             self.check_keywords(node)
@@ -737,7 +750,7 @@ class _Reader:
         return ports
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return None  # the requirement reader reports it: not at the top level
         if node.keywords or not _only_base(node, "Part"):
             self.problem(
@@ -1153,6 +1166,15 @@ class _Reader:
         return inputs
 
 
+def _is_unsafe(decorator: ast.expr) -> bool:
+    """`unsafe` or `snakeoil.unsafe`, with or without the import (REQ-SRD-128)."""
+    if isinstance(decorator, ast.Attribute):
+        base = decorator.value
+        is_library = isinstance(base, ast.Name) and base.id == "snakeoil"
+        return is_library and decorator.attr == "unsafe"
+    return written_name(decorator) == "unsafe"
+
+
 def _mark_call(value: ast.expr) -> tuple[str, ast.expr | None]:
     """The function name and the single argument of `subsets(...)` or `redefines(...)`."""
     if not isinstance(value, ast.Call):
@@ -1237,11 +1259,19 @@ def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[s
     return [name for annotation in types for name in _names_in(annotation)]
 
 
+def _plain_bases(classes: list[ast.ClassDef]) -> dict[str, list[str]]:
+    """The base names of the classes whose bases are all plain names. A class without a
+    base is left out: it is never a part, and may not hide a part of its name."""
+    return {
+        c.name: _base_names(c)
+        for c in classes
+        if c.bases and len(_base_names(c)) == len(c.bases)
+    }
+
+
 def _part_names(classes: list[ast.ClassDef], imported: set[str]) -> set[str]:
     """Imported parts, and classes derived from Part or only from parts, at any depth."""
-    bases = {
-        c.name: _base_names(c) for c in classes if len(_base_names(c)) == len(c.bases)
-    }
+    bases = _plain_bases(classes)
     names = set(imported)
     changed = True
     while changed:
@@ -1284,12 +1314,6 @@ def _literal_bound(node: ast.expr) -> int | None:
     ):
         return node.slice.value
     return None
-
-
-def _is_requirement_decorator(node: ast.expr) -> bool:
-    target = node.func if isinstance(node, ast.Call) else node
-    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
-    return name == "requirement"
 
 
 def _is_filler(statement: ast.stmt) -> bool:

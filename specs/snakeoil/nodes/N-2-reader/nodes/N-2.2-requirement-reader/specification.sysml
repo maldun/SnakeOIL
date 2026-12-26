@@ -28,7 +28,12 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | 1 | Requirement classes | What a requirement class holds | REQ-RQR-001, REQ-RQR-002, REQ-RQR-003, REQ-RQR-004, REQ-RQR-005, REQ-RQR-006 |
         //| | 2 | Constraint expressions | What a constraint may say | REQ-RQR-007, REQ-RQR-008, REQ-RQR-009, REQ-RQR-010, REQ-RQR-011, REQ-RQR-012, REQ-RQR-013 |
         //| | 3 | Problems | What is reported | REQ-RQR-014, REQ-RQR-015, REQ-RQR-016, REQ-RQR-017, REQ-RQR-018, REQ-RQR-019, REQ-RQR-020, REQ-RQR-021, REQ-RQR-022, REQ-RQR-023, REQ-RQR-024, REQ-RQR-025, REQ-RQR-026, REQ-RQR-027, REQ-RQR-028, REQ-RQR-029 |
-        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035 |
+        //| | 4 | Lost member problems | Constructs of requirement classes that would be lost | REQ-RQR-030, REQ-RQR-031, REQ-RQR-032, REQ-RQR-033, REQ-RQR-034, REQ-RQR-035, REQ-RQR-054, REQ-RQR-062 |
+        //| | 5 | Demand reading | What is read from the new forms. Suggestion: accept – internal, follows the approved top-level texts | REQ-RQR-036, REQ-RQR-037, REQ-RQR-038, REQ-RQR-039, REQ-RQR-040, REQ-RQR-041, REQ-RQR-042, REQ-RQR-043, REQ-RQR-044, REQ-RQR-056 |
+        //| | 6 | Demand problems | The demand messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-045, REQ-RQR-046, REQ-RQR-047, REQ-RQR-048, REQ-RQR-049, REQ-RQR-050, REQ-RQR-051, REQ-RQR-052, REQ-RQR-053, REQ-RQR-055, REQ-RQR-063 |
+        //| | 7 | Demand value types | The type of a value. Suggestion: accept – internal | REQ-RQR-057 |
+        //| | 8 | Value problems | The value messages, at the reader. Suggestion: accept – repeats the approved messages | REQ-RQR-058, REQ-RQR-059, REQ-RQR-060, REQ-RQR-061 |
+        //| | 9 | Limits of the translator | The part limit, at the reader. Suggestion: accept – repeats the approved message | REQ-RQR-064 |
         //|
         //| ## Requirements
         //|
@@ -88,7 +93,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-003:Parent:REQ-RDR-007' from 'REQ-RQR-003' to 'REQ-RDR-007';
         dependency 'REQ-RQR-003:Verified by:TC-RQR-003' from 'REQ-RQR-003' to 'TC-RQR-003';
         requirement def <'REQ-RQR-004'> ReqRqr004 {
-            doc /* The RequirementReader shall read the constraint from a static method named constraint that has one parameter and consists of an optional docstring and one return statement. */
+            doc /* The RequirementReader shall read the constraint from a method named constraint, static or with self, that has one subject parameter and consists of an optional docstring followed by one return statement or by the statements of SYN-047 to SYN-049 and a final return. */
             attribute '@Title' = "Constraint function";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -101,7 +106,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-004";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-004:Parent:REQ-RDR-008' from 'REQ-RQR-004' to 'REQ-RDR-008';
         dependency 'REQ-RQR-004:Verified by:TC-RQR-004' from 'REQ-RQR-004' to 'TC-RQR-004';
@@ -304,7 +309,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-015:Parent:REQ-RDR-009' from 'REQ-RQR-015' to 'REQ-RDR-009';
         dependency 'REQ-RQR-015:Verified by:TC-RQR-015' from 'REQ-RQR-015' to 'TC-RQR-015';
         requirement def <'REQ-RQR-016'> ReqRqr016 {
-            doc /* If a requirement class has no id or no subject, then the RequirementReader shall report an error naming the class. */
+            doc /* If a requirement class has no id, or gets a subject from no `subject` assignment, constraint parameter or base requirement, then the RequirementReader shall report an error naming the class. */
             attribute '@Title' = "Missing id or subject";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -317,7 +322,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-016";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-016:Parent:REQ-RDR-009' from 'REQ-RQR-016' to 'REQ-RDR-009';
         dependency 'REQ-RQR-016:Verified by:TC-RQR-016' from 'REQ-RQR-016' to 'TC-RQR-016';
@@ -341,7 +346,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-017:Verified by:TC-RQR-017' from 'REQ-RQR-017' to 'TC-RQR-017';
         dependency 'REQ-RQR-017:Verified by:TC-RQR-030' from 'REQ-RQR-017' to 'TC-RQR-030';
         requirement def <'REQ-RQR-018'> ReqRqr018 {
-            doc /* If a requirement class has no constraint that the RequirementReader recognizes, then the RequirementReader shall report a warning naming the class and its line. A misspelled or annotated constraint line is an error (REQ-RQR-030). */
+            doc /* If a requirement class has neither a constraint that the RequirementReader recognizes nor a base requirement, then the RequirementReader shall report a warning naming the class and its line. */
             attribute '@Title' = "No constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -354,7 +359,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-018";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error); Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-04 (found by the slice 3 verification, F-2), 2026-11-19; A-24 proposed 2026-12-05: rationale (the misspelled line is an error); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun)";
         }
         dependency 'REQ-RQR-018:Parent:REQ-RDR-009' from 'REQ-RQR-018' to 'REQ-RDR-009';
         dependency 'REQ-RQR-018:Verified by:TC-RQR-018' from 'REQ-RQR-018' to 'TC-RQR-018';
@@ -377,7 +382,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-019:Parent:REQ-RDR-009' from 'REQ-RQR-019' to 'REQ-RDR-009';
         dependency 'REQ-RQR-019:Verified by:TC-RQR-019' from 'REQ-RQR-019' to 'TC-RQR-019';
         requirement def <'REQ-RQR-020'> ReqRqr020 {
-            doc /* When a requirement has no constraint, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained. */
+            doc /* When a requirement has neither a constraint nor a base requirement, the RequirementReader shall name its subject parameter after the subject part as written, with the suffix _unconstrained. */
             attribute '@Title' = "Name without constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -390,7 +395,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-020";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
+            attribute 'History' = "A-05 (slice 3 verification F-7, F-8), 2026-11-19; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); 2026-12-23 changed by amendment A-70 (signed by maldun)";
         }
         dependency 'REQ-RQR-020:Parent:REQ-RDR-009' from 'REQ-RQR-020' to 'REQ-RDR-009';
         dependency 'REQ-RQR-020:Verified by:TC-RQR-020' from 'REQ-RQR-020' to 'TC-RQR-020';
@@ -449,7 +454,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-023:Parent:REQ-RDR-009' from 'REQ-RQR-023' to 'REQ-RDR-009';
         dependency 'REQ-RQR-023:Verified by:TC-RQR-023' from 'REQ-RQR-023' to 'TC-RQR-023';
         requirement def <'REQ-RQR-024'> ReqRqr024 {
-            doc /* If a constraint function is not a static method, then the RequirementReader shall report an error naming the class and the function line. */
+            doc /* If a constraint method is not a static method and its first parameter is not self, then the RequirementReader shall report an error naming the class and the function line. */
             attribute '@Title' = "Static method constraint";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -462,7 +467,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-024";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "A-06 (slice 3 verification F-4), 2026-11-19; Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-024:Parent:REQ-RDR-009' from 'REQ-RQR-024' to 'REQ-RDR-009';
         dependency 'REQ-RQR-024:Verified by:TC-RQR-024' from 'REQ-RQR-024' to 'TC-RQR-024';
@@ -540,7 +545,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         dependency 'REQ-RQR-028:Parent:REQ-RDR-009' from 'REQ-RQR-028' to 'REQ-RDR-009';
         dependency 'REQ-RQR-028:Verified by:TC-RQR-028' from 'REQ-RQR-028' to 'TC-RQR-028';
         requirement def <'REQ-RQR-029'> ReqRqr029 {
-            doc /* If a class has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming the class, with the two accepted forms, and shall not read the class. */
+            doc /* If a class or top-level function has a decorator that ends in `requirement` after a dot but is not `snakeoil.requirement`, then the RequirementReader shall report an error naming it, with the two accepted forms, and shall not read it. */
             attribute '@Title' = "Unknown decorator form";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -553,12 +558,12 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-029";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "A-09, 2026-11-19; A-24 proposed 2026-12-05: rationale (other decorators and plain classes are no longer left alone); Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-RQR-029:Parent:REQ-RDR-009' from 'REQ-RQR-029' to 'REQ-RDR-009';
         dependency 'REQ-RQR-029:Verified by:TC-RQR-029' from 'REQ-RQR-029' to 'TC-RQR-029';
         requirement def <'REQ-RQR-030'> ReqRqr030 {
-            doc /* If a requirement class body holds a statement other than its subject, its constraint, a string, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. An annotated `constraint: T = ...` is such a statement and gives one error that names the class and says to write the constraint without an annotation; the warning of REQ-RQR-018 does not repeat it. */
+            doc /* If a requirement class body holds anything but its subject, values, constraint, strings, `pass` or `...`, then the RequirementReader shall report an error naming the class and the statement. */
             attribute '@Title' = "Other member in a requirement class";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -571,14 +576,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-032, TC-TRN-011";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-68 (signed by maldun); 2026-12-23 changed by amendment A-69 (signed by maldun)";
         }
         dependency 'REQ-RQR-030:Parent:REQ-RDR-006' from 'REQ-RQR-030' to 'REQ-RDR-006';
         dependency 'REQ-RQR-030:Verified by:TC-RQR-032' from 'REQ-RQR-030' to 'TC-RQR-032';
         dependency 'REQ-RQR-030:Verified by:TC-TRN-011' from 'REQ-RQR-030' to 'TC-TRN-011';
         requirement def <'REQ-RQR-031'> ReqRqr031 {
-            doc /* If a requirement class has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class and the decorator at the decorator's line. `abstract`, `private` and `public` are reported by the structure reader and not twice. */
-            attribute '@Title' = "Extra decorator on a requirement class";
+            doc /* If a requirement class or requirement function has a decorator besides its requirement decorator, then the RequirementReader shall report an error naming the class or function and the decorator at the decorator's line. `abstract`, `private` and `public` on a class are reported by the structure reader and not twice. */
+            attribute '@Title' = "Extra decorator on a requirement";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Lost member problems";
@@ -590,7 +595,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-033";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-24 proposed 2026-12-05; Approved in batch in Emacs on 2026-12-11; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-RQR-031:Parent:REQ-RDR-006' from 'REQ-RQR-031' to 'REQ-RDR-006';
         dependency 'REQ-RQR-031:Verified by:TC-RQR-033' from 'REQ-RQR-031' to 'TC-RQR-033';
@@ -637,19 +642,19 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Subject' = "RequirementReader"; // joined
             attribute 'Group' = "Lost member problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped.";
+            attribute 'Rationale' = "Verification of A-24/A-25, F-2a: extra arguments of `@requirement(...)` were dropped. This holds for requirement functions too.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-036";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-26 proposed 2026-12-06, wording approved by maldun 2026-12-11; Approved in batch in Emacs on 2026-12-11; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-RQR-034:Parent:REQ-RDR-006' from 'REQ-RQR-034' to 'REQ-RDR-006';
         dependency 'REQ-RQR-034:Verified by:TC-RQR-036' from 'REQ-RQR-034' to 'TC-RQR-036';
         requirement def <'REQ-RQR-035'> ReqRqr035 {
-            doc /* If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter that is not annotated with the subject, then the RequirementReader shall report an error naming the method. */
+            doc /* If a `def constraint` of a requirement class has a parameter with a default, a return annotation other than `bool`, or a parameter other than self that is not annotated with the subject, then the RequirementReader shall report an error naming the method. */
             attribute '@Title' = "Form of a constraint method";
             attribute 'Level' = "low";
             attribute 'Subject' = "RequirementReader"; // joined
@@ -662,10 +667,480 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-RQR-037";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11";
+            attribute 'History' = "A-27 proposed 2026-12-11, owner decisions of 2026-12-11 (split of REQ-SRD-122, F-A7); Approved in batch in Emacs on 2026-12-11; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-RQR-035:Parent:REQ-RDR-006' from 'REQ-RQR-035' to 'REQ-RDR-006';
         dependency 'REQ-RQR-035:Verified by:TC-RQR-037' from 'REQ-RQR-035' to 'TC-RQR-037';
+        requirement def <'REQ-RQR-036'> ReqRqr036 {
+            doc /* The RequirementReader shall read each top-level function decorated with `requirement` as a requirement with its id, name, docstring as prose and the subject that its only parameter names. */
+            attribute '@Title' = "Requirement function";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `def positive(c: Clock)` gives name positive, subject Clock.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-036:Parent:REQ-RDR-017' from 'REQ-RQR-036' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-037'> ReqRqr037 {
+            doc /* The RequirementReader shall take the subject of a constraint method with self from the annotation of its second parameter. */
+            attribute '@Title' = "Subject after self";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `def constraint(self, u: Usage)` gives subject Usage.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-037:Parent:REQ-RDR-017' from 'REQ-RQR-037' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-038'> ReqRqr038 {
+            doc /* The RequirementReader shall read each assignment in a requirement class, other than subject and constraint, as a value with its name and literal, calculating a constant expression. */
+            attribute '@Title' = "Requirement values";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `longest = 60.0`.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-71 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-038:Parent:REQ-RDR-017' from 'REQ-RQR-038' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-039'> ReqRqr039 {
+            doc /* The RequirementReader shall read a requirement class derived from a requirement class with the name of the base and only the values given anew. */
+            attribute '@Title' = "Version of a requirement";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer redefines only these (RQT-008). Example: `class Short(Long): longest = 5.0`.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-039:Parent:REQ-RDR-017' from 'REQ-RQR-039' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-040'> ReqRqr040 {
+            doc /* The RequirementReader shall read each assert statement of a constraint function as one condition, in source order. */
+            attribute '@Title' = "Assert conditions";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A checker can then name the demand that fails.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-040:Parent:REQ-RDR-017' from 'REQ-RQR-040' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-041'> ReqRqr041 {
+            doc /* The RequirementReader shall read an assert inside if statements as an implication from the conditions of those statements, each negated under else. */
+            attribute '@Title' = "Conditions under if";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `if a: assert b` gives implies(a, b).";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-041:Parent:REQ-RDR-017' from 'REQ-RQR-041' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-042'> ReqRqr042 {
+            doc /* The RequirementReader shall read `b if a else c` in a constraint as a conditional expression with its three parts. */
+            attribute '@Title' = "Conditional expression";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer needs all three (RQT-007).";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-042:Parent:REQ-RDR-017' from 'REQ-RQR-042' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-043'> ReqRqr043 {
+            doc /* The RequirementReader shall replace each use of a local name of a constraint function by the expression assigned to it. */
+            attribute '@Title' = "Local names";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The model has no local names.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-043:Parent:REQ-RDR-017' from 'REQ-RQR-043' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-044'> ReqRqr044 {
+            doc /* The RequirementReader shall read `self.<name>` in a constraint as a reference to the requirement value of that name. */
+            attribute '@Title' = "Value references";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer writes it as the attribute.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-044:Parent:REQ-RDR-017' from 'REQ-RQR-044' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-045'> ReqRqr045 {
+            doc /* If a constraint function with assert statements does not end with `return True` outside every if statement, then the RequirementReader shall report an error naming the requirement and the line of the function. */
+            attribute '@Title' = "Return True missing";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-008.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-045:Parent:REQ-RDR-009' from 'REQ-RQR-045' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-046'> ReqRqr046 {
+            doc /* If a constraint function holds a statement outside assert, if, early local names and a final return, then the RequirementReader shall report an error naming the statement and its line. */
+            attribute '@Title' = "Other statement";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-009. Also a name assigned twice.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-046:Parent:REQ-RDR-009' from 'REQ-RQR-046' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-047'> ReqRqr047 {
+            doc /* If a constraint function demands nothing or an assert statement tests a tuple, then the RequirementReader shall report an error naming the line. */
+            attribute '@Title' = "Nothing demanded";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-010.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-047:Parent:REQ-RDR-009' from 'REQ-RQR-047' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-048'> ReqRqr048 {
+            doc /* If the subject assignment of a requirement class names another type than its constraint parameter or than the subject of its base, then the RequirementReader shall report an error naming both. */
+            attribute '@Title' = "Two subjects";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-011.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-048:Parent:REQ-RDR-009' from 'REQ-RQR-048' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-049'> ReqRqr049 {
+            doc /* If a constraint uses `self.<name>` that neither the requirement nor its bases define, then the RequirementReader shall report an error naming the name and the line. */
+            attribute '@Title' = "Unknown value";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-012.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-049:Parent:REQ-RDR-009' from 'REQ-RQR-049' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-050'> ReqRqr050 {
+            doc /* If a constraint of an error-free requirement has the constant False as a possible result, then the RequirementReader shall report a warning naming the requirement and the line. */
+            attribute '@Title' = "Written False";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-017.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-25 changed by amendment A-80 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-050:Parent:REQ-RDR-009' from 'REQ-RQR-050' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-051'> ReqRqr051 {
+            doc /* If a class derived from a requirement class has no requirement decorator, then the RequirementReader shall report an error naming the class. */
+            attribute '@Title' = "Version without id";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-018.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-051:Parent:REQ-RDR-009' from 'REQ-RQR-051' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-052'> ReqRqr052 {
+            doc /* If a class derived from a requirement class defines `constraint`, then the RequirementReader shall report an error naming the class and the line. */
+            attribute '@Title' = "Version with constraint";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-019.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-052:Parent:REQ-RDR-009' from 'REQ-RQR-052' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-053'> ReqRqr053 {
+            doc /* If an assert statement in a constraint function has a message, then the RequirementReader shall report an error naming the line. */
+            attribute '@Title' = "Assert with message";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-021.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-053:Parent:REQ-RDR-009' from 'REQ-RQR-053' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-054'> ReqRqr054 {
+            doc /* If a requirement class writes `constraint` with an annotation, then the RequirementReader shall report only an error naming the class and saying to write the constraint without one. */
+            attribute '@Title' = "Annotated constraint";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Split off REQ-RQR-030 (A-69). \"Only\": the warning of REQ-RQR-018 does not come on top.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-RQR-030";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-69 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-054:Parent:REQ-RDR-009' from 'REQ-RQR-054' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-054:Verified by:TC-RQR-030' from 'REQ-RQR-054' to 'TC-RQR-030';
+        requirement def <'REQ-RQR-055'> ReqRqr055 {
+            doc /* If a requirement function lacks exactly one parameter annotated with a part, or has a default, type parameters or a return annotation other than `bool`, then the RequirementReader shall report an error naming it. */
+            attribute '@Title' = "Form of a requirement function";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found in the check of 2026-12-23: REQ-RQR-035 covers only the method of a class.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-77 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-055:Parent:REQ-RDR-009' from 'REQ-RQR-055' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-056'> ReqRqr056 {
+            doc /* If a value is neither a literal nor a constant expression that has a result, then the RequirementReader shall report an error naming the value and its line. */
+            attribute '@Title' = "Value that is not constant";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-022. Only the first value problem of a requirement is reported; the next one shows after it is fixed. Nothing is written in the meantime.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-056:Parent:REQ-RDR-009' from 'REQ-RQR-056' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-057'> ReqRqr057 {
+            doc /* The RequirementReader shall read a whole number as a float where the value's annotation or the value of its base is a float. */
+            attribute '@Title' = "Float values";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand value types";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Found while drafting the writer: `longest: float = 24 * 60 * 60` would otherwise be written as Integer.";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-057:Parent:REQ-RDR-017' from 'REQ-RQR-057' to 'REQ-RDR-017';
+        requirement def <'REQ-RQR-058'> ReqRqr058 {
+            doc /* If a value has the name of the constraint parameter of its requirement or of its base, then the RequirementReader shall report an error naming the value and its line. */
+            attribute '@Title' = "Value named like the parameter";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-023.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-058:Parent:REQ-RDR-009' from 'REQ-RQR-058' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-059'> ReqRqr059 {
+            doc /* If a version gives a value a type other than the type it has in the base, then the RequirementReader shall report an error naming the value and its line. */
+            attribute '@Title' = "Value of another type in a version";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-024.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-RQR-059:Parent:REQ-RDR-009' from 'REQ-RQR-059' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-060'> ReqRqr060 {
+            doc /* If a requirement class gives a value twice, then the RequirementReader shall report an error naming the value and the line of the second one. */
+            attribute '@Title' = "Value given twice";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-025.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-060:Parent:REQ-RDR-009' from 'REQ-RQR-060' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-061'> ReqRqr061 {
+            doc /* If an error-free version gives a value that no requirement it derives from has, then the RequirementReader shall report a warning that no constraint uses the value, naming the value and its line. */
+            attribute '@Title' = "New value in a version";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Value problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-026.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-061:Parent:REQ-RDR-009' from 'REQ-RQR-061' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-062'> ReqRqr062 {
+            doc /* If a class derived from a requirement class has a further base class, then the RequirementReader shall report an error naming the class and the further base. */
+            attribute '@Title' = "Version with a further base";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Lost member problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-027.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-75 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-062:Parent:REQ-RDR-009' from 'REQ-RQR-062' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-063'> ReqRqr063 {
+            doc /* If a constraint function assigns a local name that nothing reads, then the RequirementReader shall report a warning that the name is not used, naming the name and its line. */
+            attribute '@Title' = "Local name that is not used";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Demand problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-028.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-24 added by amendment A-77 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-063:Parent:REQ-RDR-009' from 'REQ-RQR-063' to 'REQ-RDR-009';
+        requirement def <'REQ-RQR-064'> ReqRqr064 {
+            doc /* If a written-out constraint has more parts than the part limit, then the RequirementReader shall report an error naming the requirement, the limit, how to change it and the line of the constraint. */
+            attribute '@Title' = "Constraint that is too large";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "RequirementReader"; // joined
+            attribute 'Group' = "Limits of the translator";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-029. The size is counted without writing the constraint out.";
+            attribute 'Parent' = "REQ-RDR-009";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-029";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+        }
+        dependency 'REQ-RQR-064:Parent:REQ-RDR-009' from 'REQ-RQR-064' to 'REQ-RDR-009';
+        dependency 'REQ-RQR-064:Verified by:TC-DGN-029' from 'REQ-RQR-064' to 'TC-DGN-029';
         //| ## Assumptions
         //|
         //| none
@@ -706,5 +1181,34 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_2_requirement_reader {
         //| | REQ-RQR-031 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-033 | Draft |
         //| | REQ-RQR-032 | low | REQ-RDR-006 | RequirementReader | – | – | TC-RQR-034 | Draft |
         //| | REQ-RQR-033 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-035 | Draft |
+        //| | REQ-RQR-036 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-037 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-038 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-039 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-040 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-041 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-042 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-043 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-044 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-045 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-046 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-047 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-048 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-049 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-050 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-051 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-052 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-053 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-054 | low | REQ-RDR-009 | RequirementReader | – | – | TC-RQR-030 | Approved |
+        //| | REQ-RQR-055 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-056 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-057 | low | REQ-RDR-017 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-058 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-059 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-060 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-061 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-062 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-063 | low | REQ-RDR-009 | RequirementReader | – | – | – | Approved |
+        //| | REQ-RQR-064 | low | REQ-RDR-009 | RequirementReader | – | – | TC-DGN-029 | Approved |
     }
 }

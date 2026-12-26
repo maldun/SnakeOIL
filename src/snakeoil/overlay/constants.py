@@ -36,6 +36,7 @@ LANGUAGE_CALLS: Final = (
     "connect",
     "doc",
     "flow",
+    "limits",
     "public_import",
     "satisfy",
     "ref",
@@ -125,3 +126,28 @@ UNREPEATABLE: Final = (
 SEED_RANGE: Final = 10**9
 STRICT: Final = "strict"  # words of the call of the child
 SEEDED: Final = "seeded"
+
+# --- requirements that the plain model cannot hold (REQ-DGN-041) ----------------------
+
+NO_FUNCTION: Final = (
+    "requirement '{name}': the overlay cannot write a requirement function into the "
+    "plain model"
+)
+NO_INNER_CLASS: Final = (
+    "requirement '{name}': the overlay cannot write a class inside a class that is "
+    "not copied"
+)
+NO_DECORATOR: Final = (
+    "requirement '{name}': this version has no @requirement(id=...) decorator, so "
+    "the plain model would leave it out"
+)
+
+# --- the watch on `limits` (REQ-SYN-064) ----------------------------------------------
+
+# the numbers for tools of `sys.monitoring`, those Python reserves for no one first
+TOOL_NUMBERS: Final = (4, 3, 5, 2, 1, 0)
+TOOL_NAME: Final = "snakeoil.overlay"
+NO_TOOL: Final = (
+    "no monitoring tool of Python is free: calls of 'limits' cannot be watched"
+)
+NEVER_RAN: Final = "this call of 'limits' never ran and is not in the plain model"

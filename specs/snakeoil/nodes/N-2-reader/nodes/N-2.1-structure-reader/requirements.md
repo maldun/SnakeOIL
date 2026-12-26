@@ -18,7 +18,8 @@
 | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
 | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
 | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
-| 12 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+| 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
+| 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
 
 ## Requirements
 
@@ -364,14 +365,14 @@
 - Level: low   Subject: StructureReader
 - Group: Problems
 - Text: If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line.
-- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model stays silent, because it may be a helper or hold a class that the requirement reader reports itself (TC-RQR-022); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
+- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model is warned about unless it is marked (REQ-DGN-020); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-028
 - Status: Approved
-- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-SRD-028 – Default on a port definition feature
 - Level: low   Subject: StructureReader
@@ -799,7 +800,7 @@
 - Level: low   Subject: StructureReader
 - Group: Package form problems
 - Text: If private or public has arguments or marks no definition class, if both mark one class, or if `public_import` names no import, then the StructureReader shall report an error with the line.
-- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).
+- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
@@ -807,7 +808,7 @@
 - Frozen: G-MVP
 - Verified by: TC-SRD-077, TC-SRD-089
 - Status: Approved
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-SRD-078 – Alias reading
 - Level: low   Subject: StructureReader
@@ -1337,15 +1338,15 @@
 ### REQ-SRD-127 – Example run
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If a function at the top level of a file has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
-- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and stays silent (REQ-SRD-027). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
+- Text: If a function at the top level of a file without the `requirement` decorator has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
+- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and gets the warning of REQ-DGN-020 unless marked. A function with the `requirement` decorator is a requirement (REQ-SYN-043). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-134
 - Status: Approved
-- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22
+- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-SRD-131 – Read bind
 - Level: low   Subject: StructureReader
@@ -1400,6 +1401,42 @@
 - Binding: fixed
 - Status: Approved
 - History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-SRD-128 – Unsafe function
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave out a function decorated with `unsafe` that takes no part and no state machine, with a warning naming the function and its line as unsafe.
+- Rationale: SYN-062 as amended by A-72. Also `snakeoil.unsafe`. The message says that unsafe code is still in the model.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-129 – Function without a mark
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: If a top-level function that takes no part and no state machine has neither a `requirement` nor an `unsafe` decorator, then the StructureReader shall report a warning naming the function and its line.
+- Rationale: DGN-020. The message says that the function is left out. Also `async def`, and other decorators do not count as a mark.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-130 – Version class left to the requirement reader
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave a class derived from a requirement class to the RequirementReader without reporting a problem.
+- Rationale: Today `class Short(Long)` is an unsupported base class. Also without a decorator: the requirement reader reports that (REQ-RQR-051).
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
 
 ## Assumptions
 
@@ -1516,3 +1553,6 @@ none
 | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
 | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
 | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
+| REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |

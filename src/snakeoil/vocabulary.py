@@ -340,8 +340,13 @@ def port[F: Callable[..., object]](function: F) -> F:
     return function
 
 
-def requirement[C: type](*, id: str) -> Callable[[C], C]:
-    """Mark a class as a requirement of the model.
+def unsafe[F: Callable[..., object]](function: F) -> F:
+    """Mark a helper function that is not checked; the function is returned unchanged."""
+    return function
+
+
+def requirement[C: Callable[..., object]](*, id: str) -> Callable[[C], C]:
+    """Mark a class or a function as a requirement of the model.
 
     `id` becomes the short name in the SysML text. The reader looks for the
     marker `__snakeoil_requirement__`; the class itself is returned unchanged.
@@ -352,6 +357,10 @@ def requirement[C: type](*, id: str) -> Callable[[C], C]:
         return cls
 
     return decorate
+
+
+def limits(*, max_parts: int | None = None, recursion: int | None = None) -> None:
+    """The limits of the translator for this file (REQ-LIB-040); no effect when run."""
 
 
 def implies(a: bool, b: bool) -> bool:
@@ -391,6 +400,7 @@ __all__ = [
     "doc",
     "flow",
     "implies",
+    "limits",
     "perform",
     "port",
     "private",
@@ -401,5 +411,6 @@ __all__ = [
     "requirement",
     "satisfy",
     "subsets",
+    "unsafe",
     "usage",
 ]

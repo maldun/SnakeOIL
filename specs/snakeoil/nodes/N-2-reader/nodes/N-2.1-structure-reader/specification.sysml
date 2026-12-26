@@ -36,7 +36,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
         //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
         //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
-        //| | 12 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+        //| | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
+        //| | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
         //|
         //| ## Requirements
         //|
@@ -518,14 +519,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Owner decision 2026-11-24. A function that takes nothing of the model stays silent, because it may be a helper or hold a class that the requirement reader reports itself (TC-RQR-022); the others are REQ-SRD-127. Example: `y = 5` and `print(\"hi\")`. Nothing is executed (REQ-SRD-001).";
+            attribute 'Rationale' = "Owner decision 2026-11-24. A function that takes nothing of the model is warned about unless it is marked (REQ-DGN-020); the others are REQ-SRD-127. Example: `y = 5` and `print(\"hi\")`. Nothing is executed (REQ-SRD-001).";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-028";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-SRD-027:Parent:REQ-RDR-006' from 'REQ-SRD-027' to 'REQ-RDR-006';
         dependency 'REQ-SRD-027:Verified by:TC-SRD-028' from 'REQ-SRD-027' to 'TC-SRD-028';
@@ -1123,7 +1124,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).";
+            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1131,7 +1132,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SRD-077, TC-SRD-089";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-SRD-077:Parent:REQ-RDR-015' from 'REQ-SRD-077' to 'REQ-RDR-015';
         dependency 'REQ-SRD-077:Verified by:TC-SRD-077' from 'REQ-SRD-077' to 'TC-SRD-077';
@@ -1859,20 +1860,20 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-126:Parent:REQ-RDR-016' from 'REQ-SRD-126' to 'REQ-RDR-016';
         dependency 'REQ-SRD-126:Verified by:TC-SRD-133' from 'REQ-SRD-126' to 'TC-SRD-133';
         requirement def <'REQ-SRD-127'> ReqSrd127 {
-            doc /* If a function at the top level of a file has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet. */
+            doc /* If a function at the top level of a file without the `requirement` decorator has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet. */
             attribute '@Title' = "Example run";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and stays silent (REQ-SRD-027). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.";
+            attribute 'Rationale' = "NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and gets the warning of REQ-DGN-020 unless marked. A function with the `requirement` decorator is a requirement (REQ-SYN-043). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-134";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22";
+            attribute 'History' = "A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-SRD-127:Parent:REQ-RDR-006' from 'REQ-SRD-127' to 'REQ-RDR-006';
         dependency 'REQ-SRD-127:Verified by:TC-SRD-134' from 'REQ-SRD-127' to 'TC-SRD-134';
@@ -1950,6 +1951,54 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-134:Parent:REQ-SYN-065' from 'REQ-SRD-134' to 'REQ-SYN-065';
         dependency 'REQ-SRD-134:Verified by:TC-CON-024' from 'REQ-SRD-134' to 'TC-CON-024';
+        requirement def <'REQ-SRD-128'> ReqSrd128 {
+            doc /* The StructureReader shall leave out a function decorated with `unsafe` that takes no part and no state machine, with a warning naming the function and its line as unsafe. */
+            attribute '@Title' = "Unsafe function";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "SYN-062 as amended by A-72. Also `snakeoil.unsafe`. The message says that unsafe code is still in the model.";
+            attribute 'Parent' = "REQ-RDR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-128:Parent:REQ-RDR-018' from 'REQ-SRD-128' to 'REQ-RDR-018';
+        requirement def <'REQ-SRD-129'> ReqSrd129 {
+            doc /* If a top-level function that takes no part and no state machine has neither a `requirement` nor an `unsafe` decorator, then the StructureReader shall report a warning naming the function and its line. */
+            attribute '@Title' = "Function without a mark";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-020. The message says that the function is left out. Also `async def`, and other decorators do not count as a mark.";
+            attribute 'Parent' = "REQ-RDR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-129:Parent:REQ-RDR-018' from 'REQ-SRD-129' to 'REQ-RDR-018';
+        requirement def <'REQ-SRD-130'> ReqSrd130 {
+            doc /* The StructureReader shall leave a class derived from a requirement class to the RequirementReader without reporting a problem. */
+            attribute '@Title' = "Version class left to the requirement reader";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Today `class Short(Long)` is an unsupported base class. Also without a decorator: the requirement reader reports that (REQ-RQR-051).";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-130:Parent:REQ-RDR-017' from 'REQ-SRD-130' to 'REQ-RDR-017';
         //| ## Assumptions
         //|
         //| none
@@ -2065,5 +2114,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
         //| | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
         //| | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
+        //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
     }
 }

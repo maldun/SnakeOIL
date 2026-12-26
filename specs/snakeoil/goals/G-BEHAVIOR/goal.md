@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: G-BEHAVIOR.EFFECT, G-BEHAVIOR.EVENT, G-BEHAVIOR.LIST, G-BEHAVIOR.UNSAFE, G-BEHAVIOR.RUNS, G-BEHAVIOR.SELF, G-BEHAVIOR.MINISIM, G-BEHAVIOR.DEMAND, G-BEHAVIOR.REPLAY
 - Status: Proposed
 - Note (2026-12-22): drafted by the agent at maldun's request, from the discussion of `ideas/pomodoro-sketch.pyoil`. FR-21 is a draft item in `tls-addendum-promises.md`. Order (maldun, 2026-12-22): this iteration goal goes first; G-SNAKE and G-CONCEPT wait. Changed later the same day: G-IMPORT runs in parallel, starting with G-IMPORT.PAIR.
+- Note (2026-12-23, decided by maldun in chat): the requirements shared between the subgoals are frozen when the first sibling of G-BEHAVIOR.DEMAND enters Plan, not now; `goal_check` keeps reporting GL5 for them until then. Text drafted by the agent.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

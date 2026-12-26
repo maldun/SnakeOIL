@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import TextIO
 
 from snakeoil.diagnostics import Diagnostics, Problem
+from snakeoil.file_limits import recursion_limit_kept
 from snakeoil.model_set import ImportProblem, ImportStopped, ModelSet, UnreadableFile
 from snakeoil.overlay import sandbox
 from snakeoil.overlay.constants import (
@@ -81,9 +82,11 @@ def check(plain: Plain, path: Path, target: Path, stderr: TextIO) -> bool:
     diagnostics = Diagnostics()
     files = _Unwritten(target, plain.text, diagnostics)
     try:
-        loaded = files.load(target)
-        if loaded is not None:
-            write_structure(loaded.model, diagnostics, loaded.requirements, str(target))
+        with recursion_limit_kept():  # the plain model can set its own
+            loaded = files.load(target)
+            if loaded is not None:
+                requirements = loaded.requirements
+                write_structure(loaded.model, diagnostics, requirements, str(target))
     except ImportProblem as stop:
         diagnostics.report(stop.problem)
     except ImportStopped as stop:

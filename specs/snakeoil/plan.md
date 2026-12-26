@@ -1,6 +1,6 @@
 # Plan: SnakeOIL, slice 1 (N-6 dev-environment, N-5 reference-check)
 
-**Requirements:** specs/snakeoil/nodes/N-6-dev-environment/requirements.md, specs/snakeoil/nodes/N-5-reference-check/requirements.md   **Status:** Draft
+**Requirements:** specs/snakeoil/nodes/N-6-dev-environment/requirements.md, specs/snakeoil/nodes/N-5-reference-check/requirements.md   **Status:** Approved
 
 ## Deployment and feedback (M51)
 - Environment for the current-state deployment: the owner's machine (rootless podman 5.7, Python 3.12, network for the first download).
@@ -606,6 +606,12 @@ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `bindi
 
 **Models.** Sonnet for all tasks.
 
+# Plan: G-BEHAVIOR.DEMAND (what a requirement demands is written in plain Python)
+
+**Requirements:** the 70 requirements of the goal and IF-006; fixed ones in `binding-map.md`. **Tests:** `test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND". **Reuse:** `prototype/reuse-map.md`; the prototype is merged (`fc1110f`). **Line of work:** `goal/behavior.demand`. **Model:** Sonnet. **Status:** Approved.
+
+State at the plan (commit `556f722`): 1428 fast tests pass, 8 fail (TC-DGN-008 twice, TC-DGN-022 `not 5`, TC-DGN-023 twice, TC-DGN-024 twice, TC-RQR-004). `ruff format`, mypy, ty pass. Failing checks: `lint` (5 functions over complexity 8), `complexity` (4), `constants` (1: `SCALAR_TYPES`), `node-borders` (1: `reader/demand.py` is not listed in node N-2.2).
+
 ## Deployment and feedback (M51)
 - Environment for the current-state deployment: the owner's machine, unchanged.
 - Deploy command (works from any commit): `PYTHONPATH=src <venv>/bin/python -m snakeoil translate MODEL.pyoil -o OUT.sysml` (in a worktree `<venv>` is that of the main checkout). No new environment or deploy task.
@@ -613,6 +619,11 @@ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `bindi
 - Feedback slices: **Slice 1 = T-64 to T-68** (every form translates; maldun writes a model of their own, then a relax checkpoint). **Slice 2 = T-69 to T-71** (the faults, examples).
 - Living prototype (M46): none: no prototype was built, the goal is small; reuse map: none.
 - Source of each fact (P26): the requirement files; `architecture.sysml` holds the written links.
+- Environment for the current-state deployment: maldun's machine (Python 3.12, rootless podman for the pilot), the repository's `.venv`.
+- Deploy command (works from any commit): `PYTHONPATH=src .venv/bin/python -m snakeoil translate MODEL.pyoil -o MODEL.sysml`; in a worktree the interpreter is `../../../.venv/bin/python`.
+- Refresh cadence: after every task, by checking out its commit; `bash specs/snakeoil/prototype/rounds/07/try/check.sh` shows the seven outcomes.
+- Feedback slices: **Slice 1 = T-52 and T-53** (a demand is written in plain Python; SysML or a message comes out). Covered: OC-1 to OC-7. Not done in the slice: the cleanup of the writer (T-54).
+- Relax checkpoint: after T-52 and after slice 1, maldun decides any fixed requirement that fails or costs too much, in one batch.
 
 ## Task list
 | Task | Implements | Green when | Depends on |
@@ -714,3 +725,381 @@ Done on 2026-12-25: items 1 to 4 and 6 (binding map, test code, approvals, waive
 
 Approved by: Mal'Dun Finsterschreck
 Date: 2026-12-25
+
+## Task list (G-BEHAVIOR.DEMAND)
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-52 | kept parts: REQ-LIB-036 to 039, IF-006, REQ-SRD-128 to 130, REQ-RDR-018 | TC-LIB-038, TC-LIB-039, TC-IFC-009, `node-borders` | – |
+| T-53 | REQ-SYN-043 to 050, 061 to 063; REQ-DGN-008 to 012, 017 to 024; REQ-RQR-036 to 059 | the 8 red tests, `lint` and `complexity` for the reader | T-52 |
+| T-54 | REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024 | all stages, pilot steps included | T-52 |
+| T-55 | findings V-2 to V-6 and V-9 (names), amendment A-75 | the 12 red cases, a new unit test per finding, all stages | T-53, T-54 |
+| T-56 | findings V-12 to V-14 of the second verification | a new unit test per finding, all stages | T-55 |
+| T-57 | finding V-17 of the review of T-56 | the new unit tests, all stages | T-56 |
+| T-58 | amendment A-77 (V-15, V-16) | the 5 red cases, the new unit tests, all stages | T-57 |
+| T-59 | findings V-19 and V-20 of the review of T-58 | the new unit tests, all stages | T-58 |
+| T-60 | amendment A-78 (V-18) | the 48 red cases, the new unit tests, all stages | T-59 |
+| T-61 | findings V-21 and V-26 of the review of T-60 | the new unit tests, all stages | T-60 |
+| T-62 | finding V-22, and `limits` in the overlay (log, T-61) | the new unit tests, all stages | T-61 |
+| T-63 | finding V-23 (A-80) | the 2 red cases of TC-TRN-020, all stages | T-62, A-80 |
+| T-72 | amendment A-81 (V-27, V-28, V-30), V-29 | the 6 red cases, the new unit tests, all stages | T-63, A-81 |
+| T-73 | amendment A-82 (V-31) | the 4 red cases, the new unit tests, all stages | T-72, A-82 |
+| T-74 | a version without the decorator (found in T-73) | the new unit tests, all stages | T-73 |
+| T-75 | finding V-36 (report 7) | the new unit test, all stages | T-74 |
+
+## Tasks
+
+### T-52: Foundation slice
+- Implements: REQ-LIB-036 to REQ-LIB-039, IF-006, REQ-SRD-128 to REQ-SRD-130, REQ-RDR-018
+- Reuses: `vocabulary.py`, `__init__.py`, `model.py`, `reader/structure.py` (keep+tests), `rounds/07/try/`
+- Work: list `src/snakeoil/reader/demand.py` under node N-2.2 in `decomposition.yaml` (protected: staged in `specs/snakeoil/staging/demand-borders/`, installed by maldun); run every stage of `stages.yaml`, the pilot steps included, with a `.venv` reachable from the worktree; record in `implementation-log.md` which fixed requirements fail or cost too much.
+- Tests to turn green: TC-LIB-038, TC-LIB-039, TC-IFC-009 and the structure reader tests (green today)
+- Touches: `implementation-log.md`, the staging folder
+- Must not touch: protected material, `src`
+- Depends on: –
+- Demonstrator after this task: nothing new to try; it shows what of the prototype holds against the fixed set.
+- Done when: `node-borders` green, the list of failing fixed requirements written
+
+### T-53: Reading demands
+- Implements: REQ-SYN-043 to 050 and 061 to 063, REQ-DGN-008 to 012 and 017 to 024, REQ-RQR-036 to 059
+- Reuses: `reader/demand.py`, `reader/requirements.py`, `support/expressions.py` (adapt)
+- Work: the missing `return True` names the requirement (DGN-008); `not` takes only `True` and `False` (SYN-063); a value named like the parameter and a version with another value type are errors (RQR-058, 059); a `for` loop before the final return is reported as the loop (DGN-009); the functions over the complexity limit are cut; the two copies of the search for version classes become one in `support/`. A unit test in `tests/unit/` comes before each fix.
+- Tests to turn green: the 8 red tests
+- Touches: `reader/`, `support/`, `tests/unit/`, `implementation-log.md`
+- Must not touch: protected material, `writer/`, `model.py`
+- Depends on: T-52
+- Demonstrator after this task: the four wrong or missing messages above appear.
+- Done when: whole suite green; `lint` and `complexity` report nothing in the reader and in `support/expressions.py`
+
+### T-54: Writing demands
+- Implements: REQ-RQT-006 to 008, REQ-WRT-015, REQ-RQW-016 to 024
+- Reuses: `support/rendering.py`, `writer/requirements.py` (adapt)
+- Work: `level` and `render` under the complexity limit; the scalar type names in `support/writer_constants.py`; no change of the output.
+- Tests to turn green: none are red; the writer and translation tests stay green
+- Touches: `support/rendering.py`, `support/writer_constants.py`, `writer/requirements.py`, `tests/unit/`, `implementation-log.md`
+- Must not touch: protected material, `reader/`
+- Depends on: T-52
+- Demonstrator after this task: nothing new to try; the example results are byte for byte as before.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the results of all files of `examples/` unchanged
+
+### T-55: Fix task after the verification
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039 (V-2); REQ-DGN-017, REQ-RQR-050 (V-3); REQ-DGN-009, REQ-RQR-046 (V-4); REQ-SRD-128 (V-5); REQ-SWR-015 (V-9, names); REQ-RQR-031, 034, 048, 060, 061, 062 (A-75); the code standard (V-6)
+- Work, in this order. Each item: the failing test first, shown to fail on the code before its fix (P-5), then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-2: a version above its base vanishes | error at the version's class line, naming both: the base is written below it. A version above its base **without** its own decorator is dropped silently too (seen 2026-12-24, not in the report): `requirement_classes` in `support/source.py` finds it whatever the order, so the existing "needs its own requirement decorator" error reaches it | new, `tests/unit/`: both forms |
+| 2 | V-3: no warning for `False` in a lambda | the lambda path of `constraint` fills `false_lines` | new, `tests/unit/` |
+| 3 | V-4: a loop or `return` in an `if` reported as a missing `return True` | `no_final_true` looks into `if` and `else` bodies; `return True` there stays the missing return (TC-DGN-008) | new, `tests/unit/`: loop, `return` in `else` |
+| 4 | V-5: `@snakeoil.unsafe` reported as "has no mark" | `check_function` takes the written form `snakeoil.unsafe` too. It fails only in a file without `import snakeoil` (seen 2026-12-24); with the import it is right today | new, `tests/unit/` |
+| 5 | V-9, names: two definitions of one name written twice | `_Collisions.find` includes the requirement definitions; the error names the line of the later one | new, `tests/unit/`: two requirements; a requirement function and a part, both orders |
+| 6 | A-75: extras on a requirement function (031, 034) | further decorators and arguments are errors, as on a class | `test_tc_rqr_033_...` (4), `test_tc_rqr_036_...[function]` (1) |
+| 7 | A-75: a version with a further base (062) | error at the class line | `test_tc_dgn_027_...` (3) |
+| 8 | A-75: a version with another subject (048) | error at its `subject = ...` line; the subject of the base repeated is fine | `test_tc_dgn_011_...` (1) |
+| 9 | A-75: a value given twice (060) | error at the second one | `test_tc_dgn_025_...` (2) |
+| 10 | A-75: a new value in a version (061) | warning, only when the version has no error | `test_tc_dgn_026_...` (1) |
+| 11 | V-6: `_single_return` has no caller | removed | none (dead code) |
+
+- Tests to turn green: the 12 red acceptance cases (run 2026-12-24: 12 fail in the three files of A-75) and the new unit tests
+- Touches: `reader/requirements.py`, `reader/demand.py`, `reader/structure.py`, `support/source.py`, `writer/structure.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material (a needed change is only staged), `model.py`
+- Depends on: T-53, T-54
+- Demonstrator after this task: the mistakes of V-2 to V-5, V-9 and A-75 give a message instead of silence or a wrong one.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: Verify follows in fresh sessions. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-56: Fix task after the second verification
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039 (V-12); REQ-SWR-015 (V-13); REQ-SWR-015, REQ-RQR-051 (V-14); NFR-3 (V-12, V-13); Q-1 and Q-2 of the evidence
+- Reproduced on the branch before any change (2026-12-24): V-12 gives exit 0 and no message, both forms of V-13 are still running after 10 s, V-14 gives the unfitting message.
+- Work, in this order. Each item: the failing test first, shown to fail on the code before its fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-13: `class Long(Long)`, or `Long`, `S(Long)`, `Long(S)`, never ends | the first requirement of a name is the base that a name stands for, in the reader (`read`) and in the writer (`by_name`); no chain of bases can then come back to itself, and the existing name error is printed | new, `tests/unit/test_demand_names.py`: `Long(Long)`; `Long`, `S(Long)`, `Long(S)`; the latter with a further version. The translator runs in a subprocess with a time limit of 60 s (no new dependency) |
+| 2 | V-12: `class A(A)` with no `A` above it vanishes | `base_not_read` reports a base with no requirement class of that name **above** the version (the first line of each name, `>=`): "'A' is a version of itself: there is no requirement 'A' above it" | new, `tests/unit/`: `A(A)` alone; with its own subject and constraint; with a version `B(A)` |
+| 3 | V-14: a part class and a requirement class of one name | `_read_node` asks for the decorator only of a class that has a requirement class as a base. With the part written **first** there is a second wrong message ("has a base that is no part class", not in the report): `_part_names` in `reader/structure.py` lets the class without a base overwrite the part; only classes with a base count there | new, `tests/unit/test_demand_names.py`: both orders, one error that names both |
+| 4 | Q-1: six tests without an `Example:` line | the line of its own in each docstring | `test_doc_check.py` (reports 6 errors today) |
+| 5 | Q-2: no V-1 test is marked REQ-SRD-127 | the marker on the V-1 test | none (a marker) |
+
+- Not part of it: V-15, V-16.
+- Touches: `reader/requirements.py`, `reader/structure.py`, `writer/requirements.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`
+- Depends on: T-55
+- Demonstrator after this task: the mistakes of V-12 and V-13 give a message and the translator ends; V-14 names both definitions.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text and messages of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-57: Fix task after the review of T-56
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-SYN-046, REQ-RQR-039, NFR-3 (V-17 of `verification-report-g-behavior-demand-3.md`)
+- Reproduced on the branch before any change (2026-12-24): with a valid definition `X` of each of the eight kinds in item 1 above it, `X(X)` gives exit 0 and no message; so do the other forms of item 1.
+- Cause: `reader.lines` holds the first line of a name over **all** top-level classes. `base_not_read` takes a class of another kind above the version for the base, and trusts it to report a problem that it does not have.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | A definition of another kind above: `Attribute`, a unit (`class X(float)`), `PortDef`, `Action`, `StateMachine`, `@usage`, `Requirement`, `Derivation` | `read_requirements` fills `reader.lines` only from classes with a requirement decorator or a requirement class as a base. No new message, no change in `base_not_read` | new, `tests/unit/test_demand_reading.py`, for each of the 8 kinds the 4 forms in the table below. Each definition above is valid alone, and the test asserts that, so no error of its own can hide the loss |
+| 2 | A part above (`Part`, or derived from a part) | the same fix adds the right error at the requirement class. The unfitting one at the part ("'X' has a base that is no part class") stays | new, same file: `X(X)` below each of the two; asks only that the right error is there |
+
+| Form below the definition `X` | Errors expected |
+|---|---|
+| `X(X)` | `X`: "is a version of itself" |
+| `X(X)` with nothing but `pass` | the same |
+| `V(X)`, then `X(X)` | `V`: "is written below it"; `X`: "is a version of itself" |
+| `A(X)`, then `X(A)` | `A`: "is written below it". `X(A)` gets none: its base `A` has reported the problem |
+
+- Not part of it: V-15, V-16; the unfitting error at the part (maldun's choice, see the report).
+- Touches: `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-56
+- Demonstrator after this task: the input of V-17 gives an error at `class Setting(Setting)` and exit 1.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-58: Unused local name and type parameters (A-77)
+Approved by maldun in the chat (2026-12-24).
+
+- Implements: REQ-DGN-028, REQ-RQR-063 (V-15); REQ-RQR-055 (V-16)
+- State before any code change: A-77 is installed; 5 new acceptance cases are red (TC-DGN-028 four, TC-RQR-055 one).
+- Work, in this order: the failing unit tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-15: a local name that nothing reads | `BodyReader` (`reader/demand.py`) notes each local name that nothing in the constraint function reads; `reader/requirements.py` warns at its line, naming the name, for a class and a requirement function, and only when the requirement has no error | new, `tests/unit/test_demand_reading.py`: class and function; a name read only by an unused one; an unused name in a requirement with an error gives the error alone; `_` is warned |
+| 2 | V-16: `def R[T](c: Clock)` is accepted | `requirement_function` reports type parameters as an error, in the words used for classes | new, same file: one error at the `def` line, nothing read |
+
+- Message: "the local name 'late' is not used: is an assert missing?"
+- Touches: `reader/demand.py`, `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-57, A-77
+- Demonstrator after this task: the V-15 input gives the warning, the V-16 input an error.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-59: Fix task after the review of T-58
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-028, REQ-RQR-063 (V-19); A-77, decision 4 (V-20), both of `verification-report-g-behavior-demand-4.md`
+- Reproduced on the branch before any change (2026-12-25): the five inputs of V-19 give exit 0 and no message; those of V-20 give the error and the warning. **Not in the report:** the warning also appears beside errors of the structure reader (type parameters or `@private` on a requirement class).
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-19: a name in an annotation or the decorator counts as read | `BodyReader.locals` (`reader/demand.py`) looks for reads only in the statements of the function, without the annotations of local names. Decorator, parameters and return annotation are not statements, so they fall out | new, `tests/unit/test_demand_reading.py`: local names `bool`, `Clock`, `requirement` (function), `late: late = ...`, and `other: late = ...` below `late` |
+| 2 | V-20: the warning of an unused name beside an error | `reader/requirements.py` gives it only if no error is reported between the first decorator and the last line of the requirement, whichever reader reported it | new, same file: `@final` and a further argument, each on a class and a function; a class keyword; an unsupported statement in the class; type parameters and `@private` on a class |
+| 3 | The same rule for REQ-RQR-050 (written `False`) and REQ-RQR-061 (new value in a version) (decided below) | the same check | new, same file: each warning beside `@final` and beside an unsupported statement |
+
+- **Question for maldun:** shall the warnings of REQ-RQR-050 and REQ-RQR-061 follow V-20 too? Proposal: yes, both. Then one rule holds for all three, and the warning comes in the next run, after the repair of the error. For 061 T-55 (item 10) already says so. For 050 it is new: the approved texts of REQ-DGN-017 and REQ-RQR-050 name no exception, so the decision is recorded here and in the log.
+  - Answer: yes, both (maldun, chat, 2026-12-25).
+- Tried on a throwaway copy with items 1 to 3 (2026-12-25): all 1539 fast tests pass, all inputs above behave as wanted. The new unit tests are not written yet; format, types, complexity and the pilot were not run on it. The code is not kept.
+- Stays as it is: the warning beside a name clash of two definitions (the writer finds it, after the reader); the warnings "has no constraint" and "this string is ignored" beside an error.
+- Not part of it: V-18.
+- Touches: `reader/demand.py`, `reader/requirements.py`, `tests/unit/test_demand_reading.py`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-58
+- Demonstrator after this task: `bool = c.limit > 9.0` gives the warning; a requirement with `@final` and an unused name gives the error alone.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-60: Limits of the translator (A-78)
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-029, REQ-DGN-030, REQ-SYN-064, REQ-TRN-009 to 013, REQ-RQR-064, REQ-LIB-040
+- Red on the branch before any change (2026-12-25): 48 of the 50 cases of A-78; the other 870 fast acceptance tests pass.
+- Work, in this order: the failing unit tests first, then the code.
+
+| # | Item | Work | Turns green |
+|---|---|---|---|
+| 1 | Library | `limits(*, max_parts=None, recursion=None)` in `vocabulary.py` and `__init__.py`; does nothing when run | TC-LIB-040 |
+| 2 | Size of a constraint | `reader/demand.py` counts the parts, each shared expression once, so counting stays fast; error above the limit. It has to run before `is_false`, which walks the written-out expression too. The lambda form gets the same check | TC-DGN-029 |
+| 3 | The call in the file | a new module (not `limits.py`: it would hide the function `snakeoil.limits`) reads the call right after the file is parsed, before its imports; `model_set.py` keeps the part limit per file and takes `recursion` only from the named file | TC-SYN-064, TC-DGN-030, part of TC-TRN-019 and 020 |
+| 4 | Options | `translate.py`: `--max-parts`, `--recursion-limit`, usage text; the option goes before the file; the old recursion limit is put back in every case | TC-TRN-019, 020, 022 |
+| 5 | Messages | recursion limit and parser told apart: the error of the parser is caught where the file is parsed | TC-TRN-020, 021 |
+| 6 | Overlay | the plain model keeps the line: `limits` in `LANGUAGE_CALLS` and `UNSEEN_CALLS` (`overlay/constants.py`) | new unit test |
+
+- New unit tests: the overlay keeps the line; `recursion` in an imported file has no effect (the gap named in A-78); a program that calls the translator with a deep model has its recursion limit back also after an error.
+- Tried on a throwaway copy (2026-12-25): with items 1 to 6 all 1634 fast tests passed and `examples/` gave the same output; `constraint` in `reader/requirements.py` came to complexity 9, so it has to be cut. The code is not kept.
+- Touches: `vocabulary.py`, `__init__.py`, `constants.py`, `translate.py`, `model_set.py`, the new module, `reader/demand.py`, `reader/requirements.py`, `overlay/constants.py`, `tests/unit/`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-59, A-78 installed
+- Demonstrator after this task: 23 doubling names end with a clear error instead of hanging; `so.limits(max_parts=20000)` or `--max-parts 20000` changes the limit.
+- Done when: all stages of `stages.yaml` green, the pilot steps included; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-25
+
+### T-61: Fix task after the review of T-60
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-030, REQ-SYN-064 (V-21); tests for REQ-DGN-029, REQ-RQR-064 (V-26 and the lambda at the limit), all of `verification-report-g-behavior-demand-5.md`
+- Reproduced on the branch before any change (2026-12-25): exit 1 with "'limits' must stand at the top level" for both models of V-21, for a local `def limits` in a function beside `from snakeoil import limits`, and for a module-level `def limits` below that import.
+- Cause: `_names` (`file_limits.py`) takes every call of the imported name in the whole file, whatever the name means at the place of the call.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test |
+|---|---|---|---|
+| 1 | V-21: a call of something else named `limits` | A call is one of `snakeoil.limits` only if its first name (`limits`, `so`) still means the import at that place (rule below) | new, `tests/unit/test_limits.py`, failing first: own `limits` below a star import; a parameter `so`; a parameter `limits`; own `limits` beside `from snakeoil import limits`, at the top level and inside a function |
+| 2 | Counter cases of V-21: the real call stays checked | none | same file, passing before and after: wrong value, wrong place, second call, call inside a function, a lambda and a class body; `limits`, `so.limits` and another alias; a call above the own definition; the import again below the own definition |
+| 3 | V-26: the condition of an `if` counts | none, the code is right | same file: a small model (13 doubling names, about 16000 parts) with the last name only in the condition. It passes at once; shown to fail on a throwaway copy with `self.grow(demanded)`. It cannot hang: without the count it is translated in full |
+| 4 | A lambda at the limit | none, the code is right | same file: a lambda with exactly 10000 parts is allowed, 10001 is an error. Shown to fail on a throwaway copy with `>=` in place of `>`, and with the limit one higher |
+
+- Rule of item 1, as Python resolves names:
+  - In a function or lambda, the name is something else if it is a parameter or is bound anywhere in that function or an enclosing one (assignment, `def`, `class`, import, loop, `with`), unless declared `global`.
+  - In a class body the same holds for that body only, not for the functions in it.
+  - At the top level the order counts: an own binding ends the meaning from there on, the import of `snakeoil` gives it back.
+  - In a function, a name of the file means what the last top-level binding says, since the function runs later.
+  - An import of `snakeoil` inside a function or class is left as before.
+- Stays as it is: `from other import *` does not end the meaning, because the translator does not know what it brings; a wrong call below it is an error as before.
+- Not part of it: V-22 to V-25.
+- Touches: `file_limits.py` (the rule in a new module if the complexity or size needs it), `tests/unit/test_limits.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`, `reader/demand.py` (only on the throwaway copy)
+- Depends on: T-60
+- Demonstrator after this task: a model with its own `limits` below `from snakeoil import *` is translated; `limits(max_parts=0)` of the library is still an error.
+- Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-62: A setting twice, and `limits` in the overlay
+Approved by maldun in the chat (2026-12-25).
+
+- Implements: REQ-DGN-030 (V-22 of `verification-report-g-behavior-demand-5.md`); A-78 with T-60, item 6, and REQ-SYN-064 (the overlay, found in T-61)
+- Reproduced on the branch before any change (2026-12-25): `so.limits(max_parts=0, max_parts=20000)` gives exit 0 (report 5). In the overlay, building code that calls an own `limits` is refused (log, T-61). Building code that calls `so.limits(...)`, directly or in a helper function, gives exit 0 and a plain model without the call, although the translator refuses the same file.
+- Cause: V-22: `_settings` (`file_limits.py`) collects the settings by name, so the last one counts. Overlay: `_unseen` (`overlay/run.py`) knows a call only by a plain name: it takes every `limits` for the library's and sees no `so.limits`.
+- Work, in this order: the failing tests first, shown to fail on the code before the fix, then the fix.
+
+| # | Item | Fix | Test that fails first |
+|---|---|---|---|
+| 1 | V-22: a setting twice in one call | an error of `limits` at the line of the call, saying that each setting stands once | new, `tests/unit/test_limits.py`: `max_parts` twice with a wrong first value and with two allowed values, `recursion` twice |
+| 2 | Overlay: an own `limits` in building code | `_unseen` takes the calls of `library_calls` (T-61) instead of the name `limits` | new, same file: own function, parameter `so` |
+| 3 | Overlay: the library's `limits` in building code is not seen | the same change | same file: `so.limits` directly and in a helper function; counter case, passing before and after: `limits` imported by name is refused |
+
+- Read with "stands twice" of REQ-DGN-030, which means the call: V-22 falls under "anything but allowed whole numbers". The amendment for V-23 to V-25 can say "a setting twice" in the text.
+- Stays as it is: `comment`, `doc` and `public_import` are still matched by name in the overlay. From the code, not probed: the same two mistakes are possible there, older than A-78.
+- Not part of it: V-23 to V-25.
+- Touches: `file_limits.py`, `overlay/run.py`, `overlay/constants.py`, `tests/unit/test_limits.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-61
+- Demonstrator after this task: `so.limits(max_parts=0, max_parts=20000)` is an error; the overlay translates a model that calls its own `limits` while building, and refuses `so.limits` there.
+- Done when: all stages of `stages.yaml` green, `smoke` on its own; the SysML text, messages and exit codes of all files in `examples/` the same as before the first code change; results in `implementation-log.md` and `handover.md`. No verification here: a review of this commit follows in a fresh session. Commit only when maldun asks, by path.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-63: The file that is too deep (V-23)
+Ordered by maldun in the chat ("fix V-23", 2026-12-25).
+
+- Implements: REQ-TRN-011 as changed by A-80
+- Cause: the one handler of `RecursionError` (`translate.py`) knew only the translated file.
+- Work: the limit is caught where the file is known: while loading (the file that is being read) and while writing. For an imported file the message also says that `limits(recursion=N)` counts in the translated file.
+- Tests: the two red cases of `tests/acceptance/translate/test_translate_limits_a80.py` (one fails while loading, one while writing), written and shown red with A-80.
+- Touches: `translate.py`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-62, A-80
+- Demonstrator after this task: a too deeply nested imported file is named in the message.
+- Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-72: Only a top-level call sets limits
+Ordered by maldun in the chat (2026-12-25), after A-81 was signed.
+
+**State (2026-12-25):** done, not committed; all 15 stages green on the dirty tree. One addition to the table below: a helper with the call that a kept statement runs is refused too (log, T-72).
+
+The numbers T-64 to T-71 are used on `goal/connect.value`.
+
+- Implements: REQ-DGN-030, REQ-SYN-064 and REQ-DGN-026 as changed by A-81; REQ-TRN-010 (V-27)
+- Cause (V-27): `library_calls` (`limits_calls.py`) walks every expression by recursion, before the recursion limit of the file is set.
+- Work, in this order: the unit tests of `staging/a81/drafts/test_limits_a81.py` move to `tests/unit/` and are shown red with the protected cases; then the fix.
+
+| # | Item | Fix | Test (drafts, `test_limits_a81.py`) |
+|---|---|---|---|
+| 1 | V-27, translator; the new rule | `limits_calls.py`: only top-level calls (`settings_calls`); the walk through scopes goes | protected, `test_translate_limits_a81.py`, red |
+| 2 | V-27, overlay | before the run, the recursion limit of the file's top-level call | the sum of 1000 terms, red |
+| 3 | A call in building code, or computed away in a rule | watch `snakeoil.limits` with `sys.monitoring`; refuse (decisions 3 and 4) | the computed call, red |
+| 4 | A tool number that is already taken, also with `--pdb` | first free of 4, 3, 5, 2, 1, 0 (`overlay/constants.py`); none: refuse. Numbers held by the model: its own error | preferred number taken (green before the fix, a guard); none free (red); model takes all, plain and `--pdb` (red) |
+| 5 | A left-out call that never ran | warning in `overlay/plain.py` (decision 5) | three cases red, one counter case |
+| 6 | A too deep rule keeps its message and exit code 2 (decision 7) | a `RecursionError` while a rule is read passes `execute` unwrapped | the deep lambda (green before the fix, a guard) |
+| 7 | Tests that check nothing or the old rule | `tests/unit/test_limits.py`: remove the 7 failing and the 10 needless cases listed in A-81 | – |
+
+- Touches: `limits_calls.py`, `file_limits.py`, `overlay/run.py`, `overlay/plain.py`, `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-63, A-81 signed and installed
+- Demonstrator after this task: a model with a sum of 1000 terms and `limits(recursion=20000)` is translated; a `limits` inside a function is no error of `limits`.
+- Done when: all stages of `stages.yaml` green; the SysML text, messages and exit codes of all files in `examples/` unchanged.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-73: The overlay refuses a requirement that it cannot write, and names it
+Ordered by maldun in the chat (2026-12-25), after A-82 was signed.
+
+**State (2026-12-25):** done, not committed; all 15 stages green on the dirty tree. Beyond the table below: a requirement class inside a class that is not copied is refused too, and `overlay/emit.py` is touched to pass the name on (log, T-73).
+
+- Finding: V-31 of `verification-report-g-behavior-demand-6.md`. `@requirement(id="R1") def r(c: Clock) -> bool: ...`: the overlay ends with exit code 0 and "wrote ...", and the plain model has no R1; with and without building code. A method `constraint`, with or without values, and a version of it are refused with a `RuleError` that gives the line but does not name the requirement.
+- Implements: REQ-DGN-041 (A-82, with its three decisions), TC-DGN-041
+- Cause: `_read` (`overlay/run.py`) reads rules of classes only (`"constraint" not in vars(cls)`), and a `def` statement is not copied.
+- Work: the failing unit tests first, shown red together with the 4 red cases of `tests/acceptance/translate/test_overlay_requirement_a82.py`, then the fix. Only functions of the named file: an imported file is not rewritten. Full support is later work of G-OVERLAY (A-71 notes it).
+
+| # | Item | Test |
+|---|---|---|
+| 1 | a requirement function is an error that names the function and the line of its `def`; exit code 1, no file | protected, red: function, with and without building code |
+| 2 | every refusal of a rule starts with "requirement 'Name':"; the line stays as it is | protected, red: method with a value, version; a unit test for a method without values and for a refused lambda |
+| 3 | counter cases, passing before and after | protected: a class with a lambda, a requirement function in an imported file |
+
+- After it, a model with a requirement function cannot go through the overlay at all, also one that needs no building code; the translator still takes it.
+- Touches: `overlay/run.py`, if needed `overlay/rules.py` and `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-72, A-82 signed and installed
+- Demonstrator after this task: the overlay refuses a model with a requirement function instead of losing it.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-74: The overlay refuses a version without the decorator
+Ordered by maldun in the chat (2026-12-25).
+
+- Finding (T-73): a class that derives from a requirement class but has no `@requirement(...)` is left out of the plain model, exit code 0, no message. The translator reports such a class with "has no id", so the overlay hides a mistake that is easy to make.
+- Implements: REQ-DGN-041 (A-82)
+- Work: the failing unit tests first, then the fix: an error that names the class and its line and says that the decorator is missing; no file. Counter cases, passing before and after: a version with the decorator, a class that is no requirement, such a class in an imported file.
+- Not part of it, left to G-OVERLAY: a requirement function that an imported file marks when the named file calls it; `requirement(...)` of the named file on something of an imported file.
+- Touches: `overlay/run.py`, `overlay/constants.py`, `tests/unit/`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-73
+- Demonstrator after this task: the overlay refuses a version whose decorator was forgotten.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the translator and the overlay.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26
+
+### T-75: Long chains of versions are fast again
+Ordered by maldun in the chat (2026-12-25).
+
+- Finding (V-36, report 7): since T-74 the overlay follows all versions below every requirement again after each statement. A chain of 400 versions takes 20.9 s instead of 1.1 s.
+- Implements: REQ-DGN-041 (A-82), no change of behavior
+- Work: the failing unit test first, then the fix: a class that is marked itself is not followed a second time.
+- Not part of it: the other overlay findings of report 7, moved to `goals/G-OVERLAY/goal.md`.
+- Touches: `overlay/run.py`, `tests/unit/`, `goals/G-OVERLAY/goal.md`, `plan.md`, `implementation-log.md`, `handover.md`
+- Must not touch: protected material, `model.py`, `writer/`
+- Depends on: T-74
+- Demonstrator after this task: a chain of 400 versions is written in about a second.
+- Done when: all stages of `stages.yaml` green; `examples/` unchanged with the overlay.
+
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-26

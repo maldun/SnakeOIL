@@ -30,6 +30,7 @@ from snakeoil.vocabulary import (
     doc,
     flow,
     implies,
+    limits,
     on_entry,
     on_exit,
     perform,
@@ -43,6 +44,7 @@ from snakeoil.vocabulary import (
     satisfy,
     subsets,
     transition,
+    unsafe,
     usage,
 )
 
@@ -75,6 +77,7 @@ __all__ = [
     "doc",
     "flow",
     "implies",
+    "limits",
     "on_entry",
     "on_exit",
     "perform",
@@ -88,5 +91,6 @@ __all__ = [
     "satisfy",
     "subsets",
     "transition",
+    "unsafe",
     "usage",
 ]

@@ -21,6 +21,10 @@ A part class can say that two values or ports are the same, or connect the ports
 - A port written `Port[...]` or `@port` has a definition of its own: `bind(a.r, b.r)` works for the same port of the same class only, and an own port of this kind cannot be an end (type it by a `PortDef`).
 - Not yet: formulas (`a + b`), deeper paths (`a.b.c`), `assert_constraint`.
 
+## Documentation
+
+* [Writing requirements](docs/requirements.md)
+
 ## License
 
 Copyright (C) 2026 Stefan Reiterer

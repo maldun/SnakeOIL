@@ -27,6 +27,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| |---|---|---|---|
         //| | 1 | Writing | Writing the structure model as SysML | REQ-WRT-001, REQ-WRT-002, REQ-WRT-003, REQ-WRT-004, REQ-WRT-005, REQ-WRT-006, REQ-WRT-007, REQ-WRT-008, REQ-WRT-009, REQ-WRT-010, REQ-WRT-011, REQ-WRT-012, REQ-WRT-013, REQ-WRT-014 |
         //| | 2 | Interface contracts | What the node hands to others | IF-003 |
+        //| | 3 | Demand writing (node) | What the writer adds for demands. Suggestion: accept – internal | REQ-WRT-015 |
         //|
         //|
         //| ## Requirements
@@ -331,6 +332,25 @@ package Spec_snakeoil_nodes_N_3_writer {
         dependency 'REQ-WRT-014:Verified by:TC-SWR-088' from 'REQ-WRT-014' to 'TC-SWR-088';
         dependency 'REQ-WRT-014:Verified by:TC-SWR-089' from 'REQ-WRT-014' to 'TC-SWR-089';
         dependency 'REQ-WRT-014:Verified by:TC-SWR-090' from 'REQ-WRT-014' to 'TC-SWR-090';
+        requirement def <'REQ-WRT-015'> ReqWrt015 {
+            doc /* The Writer shall write the demand additions of the requirement model as SysML text accepted by the pilot. */
+            attribute '@Title' = "Demand forms in SysML";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "Writer"; // joined
+            attribute 'Group' = "Demand writing (node)";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Conditions, values, versions and the conditional expression of IF-006 v2.";
+            attribute 'Parent' = "REQ-RQT-006, REQ-RQT-007, REQ-RQT-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-WRT-015:Parent:REQ-RQT-006' from 'REQ-WRT-015' to 'REQ-RQT-006';
+        dependency 'REQ-WRT-015:Parent:REQ-RQT-007' from 'REQ-WRT-015' to 'REQ-RQT-007';
+        dependency 'REQ-WRT-015:Parent:REQ-RQT-008' from 'REQ-WRT-015' to 'REQ-RQT-008';
         //| ## Assumptions
         //|
         //| none
@@ -349,6 +369,7 @@ package Spec_snakeoil_nodes_N_3_writer {
         //| | REQ-WRT-009 | high | REQ-STR-021, REQ-STR-022, REQ-STR-023, REQ-STR-024, REQ-STR-025, REQ-STR-026, REQ-STR-027, REQ-REF-007 | Writer | – | – | TC-WRT-009 | Draft |
         //| | REQ-WRT-010 | high | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034, REQ-REF-008 | Writer | – | – | TC-WRT-010 | Draft |
         //| | REQ-WRT-011 | high | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-REF-009 | Writer | – | – | TC-WRT-011 | Draft |
+        //| | REQ-WRT-015 | high | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 | Writer | – | – | – | Approved |
         //|
         requirement def <'IF-003'> If003 {
             doc /* The Writer shall provide the translation of a model as one SysML v2 package in text with line feeds as line ends, ending with one. */

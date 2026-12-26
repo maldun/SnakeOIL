@@ -180,6 +180,24 @@ PRODUCT: Final = 8
 UNARY: Final = 9
 ATOM: Final = 10
 
+# the level of each operator of a comparison, a boolean or an arithmetic operation
+OPERATOR_LEVELS: Final = MappingProxyType(
+    {
+        "or": OR,
+        "and": AND,
+        "==": EQUALITY,
+        "!=": EQUALITY,
+        "<": ORDER,
+        "<=": ORDER,
+        ">=": ORDER,
+        ">": ORDER,
+        "+": SUM,
+        "-": SUM,
+        "*": PRODUCT,
+        "/": PRODUCT,
+    }
+)
+
 LIBRARY_PACKAGES: Final = MappingProxyType(
     {
         "isq": "ISQ",

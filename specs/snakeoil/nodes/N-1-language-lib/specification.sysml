@@ -33,7 +33,8 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
         //| | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
         //| | 8 | Interface contracts | What the node hands to others | IF-001 |
-        //| | 9 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
+        //| | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
+        //| | 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
         //|
         //| ## Requirements
         //|
@@ -721,6 +722,91 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-042:Parent:REQ-SYN-073' from 'REQ-LIB-042' to 'REQ-SYN-073';
         dependency 'REQ-LIB-042:Verified by:TC-CON-009' from 'REQ-LIB-042' to 'TC-CON-009';
+        requirement def <'REQ-LIB-036'> ReqLib036 {
+            doc /* The LanguageLib shall provide `requirement(id=...)` for a function as well as for a class, returning it unchanged with its type. */
+            attribute '@Title' = "Requirement mark on functions";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Today mypy rejects it on a function (probe 2026-12-23, `type-var`). The decorator never changes what a function returns.";
+            attribute 'Parent' = "REQ-SYN-043";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-LIB-036:Parent:REQ-SYN-043' from 'REQ-LIB-036' to 'REQ-SYN-043';
+        requirement def <'REQ-LIB-037'> ReqLib037 {
+            doc /* The LanguageLib shall provide the decorator `unsafe`, returning the function unchanged with its type. */
+            attribute '@Title' = "Unsafe mark in the library";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-001. Example: `@unsafe def half(x: float) -> float:`.";
+            attribute 'Parent' = "REQ-SYN-062";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-LIB-037:Parent:REQ-SYN-062' from 'REQ-LIB-037' to 'REQ-SYN-062';
+        requirement def <'REQ-LIB-038'> ReqLib038 {
+            doc /* The LanguageLib shall let a model that uses the forms of SYN-043 to SYN-046 pass strict mypy and ruff. */
+            attribute '@Title' = "Demand forms pass the checks";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A programmer's usual editor and style checks must accept what the language asks them to write.";
+            attribute 'Parent' = "REQ-SYN-043";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-LIB-038:Parent:REQ-SYN-043' from 'REQ-LIB-038' to 'REQ-SYN-043';
+        requirement def <'REQ-LIB-039'> ReqLib039 {
+            doc /* The LanguageLib shall let strict mypy report a member that the part does not have when a demand uses it. */
+            attribute '@Title' = "Misspelt name found by the type check";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5 of G-BEHAVIOR.DEMAND: found without the translator. Example: `c.limt` for `c.limit` (probe 2026-12-23: found in the long form).";
+            attribute 'Parent' = "REQ-SYN-044";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23";
+        }
+        dependency 'REQ-LIB-039:Parent:REQ-SYN-044' from 'REQ-LIB-039' to 'REQ-SYN-044';
+        requirement def <'REQ-LIB-040'> ReqLib040 {
+            doc /* The LanguageLib shall provide a function `limits` with the optional keyword arguments `max_parts` and `recursion`, both whole numbers. */
+            attribute '@Title' = "Limits in the library";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Demand vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Editors and mypy find a misspelt setting without the translator (FR-1).";
+            attribute 'Parent' = "REQ-SYN-064";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-LIB-040";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-25 added by amendment A-78 (signed by maldun)";
+        }
+        dependency 'REQ-LIB-040:Parent:REQ-SYN-064' from 'REQ-LIB-040' to 'REQ-SYN-064';
+        dependency 'REQ-LIB-040:Verified by:TC-LIB-040' from 'REQ-LIB-040' to 'TC-LIB-040';
         //| ## Assumptions
         //|
         //| none
@@ -763,6 +849,11 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
         //| | REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
         //| | REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |
+        //| | REQ-LIB-036 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+        //| | REQ-LIB-037 | high | REQ-SYN-062 | LanguageLib | – | – | – | Approved |
+        //| | REQ-LIB-038 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+        //| | REQ-LIB-039 | high | REQ-SYN-044 | LanguageLib | – | – | – | Approved |
+        //| | REQ-LIB-040 | high | REQ-SYN-064 | LanguageLib | – | – | TC-LIB-040 | Approved |
         //|
         requirement def <'IF-001'> If001 {
             doc /* The LanguageLib shall provide the names Part, Port, Requirement, StateMachine, implies and always for import from the package snakeoil. */

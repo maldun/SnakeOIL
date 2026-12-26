@@ -10,6 +10,7 @@
 | 1 | Reading | Reading a model into a structure model | REQ-RDR-001, REQ-RDR-002, IF-002, REQ-RDR-007, REQ-RDR-008, IF-006, REQ-RDR-011, REQ-RDR-012, REQ-RDR-013, REQ-RDR-014, REQ-RDR-015, REQ-RDR-016 |
 | 2 | Problems | What is reported and when | REQ-RDR-003, REQ-RDR-004, REQ-RDR-005, REQ-RDR-006, REQ-RDR-009, REQ-RDR-010 |
 | 3 | Interface contracts | What the node hands to others | IF-007 |
+| 4 | Demand reading (node) | What the reader hands on for a demand. Suggestion: accept – internal | REQ-RDR-017, REQ-RDR-018 |
 
 
 ## Requirements
@@ -122,15 +123,15 @@
 ### REQ-RDR-008 – Constraint expressions
 - Level: high   Subject: Reader
 - Group: Reading
-- Text: The Reader shall provide the constraint of a requirement as an expression tree over attribute paths, literals, comparisons, logic, arithmetic, implication and always.
-- Rationale: IF-006. Subset decided by the owner 2026-11-16 (OQ-9): no locals, no ports, no calls except implies and always.
+- Text: The Reader shall provide the constraint of a requirement as expression trees over attribute paths, requirement values, literals, comparisons, logic, arithmetic, implication, conditional expressions and always.
+- Rationale: IF-006. Subset decided by the owner 2026-11-16 (OQ-9): locals are replaced by their expressions (A-68), no ports, no calls except implies and always.
 - Parent: REQ-SYN-004
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-RDR-008
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-12-20
+- History: Approved in batch in Emacs on 2026-12-20; 2026-12-23 changed by amendment A-68 (signed by maldun)
 
 ### REQ-RDR-009 – Requirement problems
 - Level: high   Subject: Reader
@@ -162,7 +163,7 @@
 ### IF-006 – Requirement model interface
 - Level: high   Subject: Reader
 - Group: Reading
-- Text: The Reader shall provide the requirement model as a list of requirements, each with id, name, prose, subject, parameter, constraint expression and line, in source order.
+- Text: The Reader shall provide the requirement model as contract IF-006 v2 describes, listing the requirements in source order.
 - Rationale: Contract between reader and writer (IF-006); see contracts/IF-006-requirement-model.md.
 - Parent: REQ-RDR-007, REQ-RQT-001
 - Priority: Must
@@ -171,7 +172,7 @@
 - Verified by: TC-IFC-006
 - Whole-node: interface of the whole reader; decided at integration step 2 of N-2
 - Status: Approved
-- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request
+- History: A-23 proposed 2026-12-05: parent REQ-RQT-001 added (one level up); A-23 Approved by maldun 2026-12-05, executed by agent at their request; 2026-12-23 changed by amendment A-70 (signed by maldun)
 
 ### REQ-RDR-011 – Port, attribute and nesting forms in the model
 - Level: high   Subject: Reader
@@ -253,6 +254,30 @@
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
+### REQ-RDR-017 – Demand forms in the model
+- Level: high   Subject: Reader
+- Group: Demand reading (node)
+- Text: The Reader shall provide each requirement with its subject, its conditions in source order, its own values and the name of the requirement that it is a version of.
+- Rationale: Needs a new version of IF-006: several conditions, values, base requirement, conditional expression.
+- Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-RDR-018 – Unmarked functions
+- Level: high   Subject: Reader
+- Group: Demand reading (node)
+- Text: The Reader shall leave out each top-level function that is no part of the model, with a warning naming the function and its line.
+- Rationale: maldun, 2026-12-23: also an `unsafe` function warns. A function that takes a part or a machine stays an error (REQ-SRD-127).
+- Parent: REQ-DGN-020
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
 ## Assumptions
 
 none
@@ -278,6 +303,8 @@ none
 | REQ-RDR-014 | high | REQ-SYN-023, REQ-SYN-024, REQ-SYN-025, REQ-SYN-026, REQ-SYN-027, REQ-SYN-028, REQ-SYN-029 | Reader | – | – | TC-RDR-014 | Draft |
 | REQ-RDR-015 | high | REQ-SYN-030, REQ-SYN-031, REQ-SYN-032, REQ-SYN-033, REQ-SYN-034, REQ-SYN-035, REQ-SYN-036, REQ-SYN-037 | Reader | – | – | TC-RDR-015 | Draft |
 | REQ-RDR-016 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | Reader | – | – | TC-RDR-016 | Draft |
+| REQ-RDR-017 | high | REQ-SYN-043 | Reader | – | – | – | Approved |
+| REQ-RDR-018 | high | REQ-DGN-020 | Reader | – | – | – | Approved |
 
 ### IF-007 – Behavior model interface
 - Level: high   Subject: Reader

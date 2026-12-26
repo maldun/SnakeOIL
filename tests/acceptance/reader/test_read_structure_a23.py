@@ -115,10 +115,11 @@ def test_tc_srd_027_a_connect_outside_a_part_class() -> None:
 
 
 @pytest.mark.req("REQ-SRD-027")
+@pytest.mark.req("REQ-SRD-129")
 def test_tc_srd_028_ignored_top_level_statements() -> None:
-    """TC-SRD-028: warnings for an assignment and a call, none for a function.
+    """TC-SRD-028: warnings for an assignment, a call and an unmarked function.
 
-    Example: lines 4 and 5.
+    Example: lines 4, 5 and 6.
     """
     # Given a file with ignored and allowed statements
     source = (
@@ -129,11 +130,13 @@ def test_tc_srd_028_ignored_top_level_statements() -> None:
     # When it is read
     _, diagnostics = read(source)
 
-    # Then exactly the two warnings
+    # Then exactly the three warnings; the last is that of the function (REQ-SRD-129)
     assert [(p.kind, p.line) for p in diagnostics.problems] == [
         ("warning", 4),
         ("warning", 5),
+        ("warning", 6),
     ]
+    assert diagnostics.problems[-1].name == "helper"
 
 
 @pytest.mark.req("REQ-SRD-028")
