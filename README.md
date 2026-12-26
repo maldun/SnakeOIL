@@ -11,7 +11,7 @@ A part class can say that two values or ports are the same, or connect the ports
 | `bind(motor.speed, gearbox.input_speed)` | `bind motor.speed = gearbox.input_speed;` |
 | `shown_speed: attribute[float] = motor.speed` | `attribute shown_speed : Real = motor.speed;` |
 | `bind(reader, inner.pipe)`, `reader` a port of the class itself | `bind reader = inner.pipe;` |
-| `check = connect(ExploreSkill.out_code, verifier.reader)` | `interface check connect ExploreSkill.out_code to verifier.reader;` |
+| `check = connect(Planner.out_code, verifier.reader)` | `interface check connect Planner.out_code to verifier.reader;` |
 
 - A member or own port that is named this way has a value of its own class: `motor: Motor = Motor()`, `reader: Conjugate[P] = P()`.
 - `Motor.speed` names the member of class `Motor` if the class has exactly one such member.
