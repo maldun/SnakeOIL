@@ -231,21 +231,20 @@ class EndResolver:
         return None
 
     def lacks_for_both(self, call: ast.Call, before: Sequence[Member]) -> bool:
-        """Report once if both ends go through one part member without a value.
+        """Report once if both ends go through one part member no name can go through.
 
-        Requirements: REQ-DGN-033.
+        Requirements: REQ-DGN-033, REQ-SYN-073.
         """
         names = {_through(arg) for arg in call.args}
         name = names.pop() if len(names) == 1 else None
-        usage = None if name is None else self.without_value(name, before)
+        usage = None if name is None else self.blocked(name, before)
         if usage is None:
             return False
         known = {feature.name for feature in self.features_of(usage.name, before)}
         ends = [arg for arg in call.args if isinstance(arg, ast.Attribute)]
         if not all(end.attr in known for end in ends):
             return False
-        shown = list(dict.fromkeys(ast.unparse(end) for end in ends))
-        self.missing(call, shown, usage.name, _part_value(usage))
+        self.report_blocked(call, ends, usage, before)
         return True
 
     def binding_end(
@@ -287,21 +286,67 @@ class EndResolver:
         self, node: ast.AST, ends: Sequence[str], name: str, wanted: str
     ) -> None:
         """Report a member the ends name that has no value."""
-        shown = " and ".join(f"'{end}'" for end in ends)
+        shown = _listed(ends)
         verb = "needs" if len(ends) == 1 else "need"
         message = f"{shown} {verb} a value of '{name}': write {wanted}"
         self.report(node, ends[0], message)
 
-    def without_value(self, name: str, before: Sequence[Member]) -> PartUsage | None:
-        """The part member of that name, if it was written without a value."""
+    def blocked(self, name: str, before: Sequence[Member]) -> PartUsage | None:
+        """The part member of that name, if `name.feature` raises in Python.
+
+        It was written without a value, or with `subsets` or `redefines`, which are
+        None when the model runs.
+        """
         for usage in before:
             if (
                 isinstance(usage, PartUsage)
                 and usage.name == name
-                and id(usage) in self.valueless
+                and (id(usage) in self.valueless or _mark_of(usage) is not None)
             ):
                 return usage
         return None
+
+    def report_blocked(
+        self,
+        node: ast.AST,
+        ends: Sequence[ast.Attribute],
+        usage: PartUsage,
+        before: Sequence[Member],
+    ) -> None:
+        """Report the ends that name such a member: what to write instead.
+
+        A marked member keeps its mark: the class form is offered where it names it.
+
+        Requirements: REQ-DGN-033, REQ-SYN-073.
+        """
+        shown = list(dict.fromkeys(ast.unparse(end) for end in ends))
+        mark = _mark_of(usage)
+        if mark is None:
+            self.missing(node, shown, usage.name, _part_value(usage))
+            return
+        message = (
+            f"{_listed(shown)} cannot be used: the value {mark}(...) of "
+            f"'{usage.name}' is None when the model runs in Python"
+        )
+        if self.named_by_class(usage, before):
+            forms = list(dict.fromkeys(f"{usage.type}.{end.attr}" for end in ends))
+            message += f"; name the member by its class: {_listed(forms)}"
+        self.report(node, shown[0], message)
+
+    def named_by_class(self, usage: PartUsage, before: Sequence[Member]) -> bool:
+        """Whether `Class.name` names this member and no other."""
+        taken = any(getattr(m, "name", None) == usage.type for m in before)
+        return not taken and self.singles_of(usage.type, before) == [usage.name]
+
+    def singles_of(self, type_name: str, before: Sequence[Member]) -> list[str]:
+        """The names of the single part members of that class."""
+        return [
+            member.name
+            for member in before
+            if isinstance(member, PartUsage)
+            and member.type == type_name
+            and self.is_single(member)
+        ]
 
     def bind_value(
         self, attribute: Member | None, value: ast.Attribute, before: Sequence[Member]
@@ -393,13 +438,13 @@ class EndResolver:
         feature: Feature,
         before: Sequence[Member],
     ) -> Resolved | None:
-        """The end, unless it names by its name a part member without a value.
+        """The end, unless it names by its name a part member Python cannot go through.
 
-        Requirements: REQ-DGN-033.
+        Requirements: REQ-DGN-033, REQ-SYN-073.
         """
-        usage = self.without_value(written, before)
+        usage = self.blocked(written, before)
         if usage is not None:
-            self.missing(arg, [ast.unparse(arg)], written, _part_value(usage))
+            self.report_blocked(arg, [arg], usage, before)
             return None
         return Resolved((member, arg.attr), feature)
 
@@ -414,13 +459,7 @@ class EndResolver:
         """
         if any(getattr(member, "name", None) == name for member in before):
             return name
-        typed = [
-            member.name
-            for member in before
-            if isinstance(member, PartUsage)
-            and member.type == name
-            and self.is_single(member)
-        ]
+        typed = self.singles_of(name, before)
         if len(typed) > 1:
             shown = ast.unparse(arg)
             names = " and ".join(f"'{member}'" for member in typed)
@@ -483,6 +522,18 @@ def _through(arg: ast.expr) -> str | None:
     if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name):
         return arg.value.id
     return None
+
+
+def _mark_of(usage: PartUsage) -> str | None:
+    """`subsets` or `redefines`, if the member has such a value; else None."""
+    if usage.subsets is not None:
+        return "subsets"
+    return None if usage.redefines is None else "redefines"
+
+
+def _listed(names: Sequence[str]) -> str:
+    """`'a' and 'b'`, as a message names ends."""
+    return " and ".join(f"'{name}'" for name in names)
 
 
 def _part_value(usage: PartUsage) -> str:
