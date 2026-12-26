@@ -598,7 +598,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
 
 Sign with: M-x requirement-sign
 
-**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
+**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040, 042 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
 
 Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `binding-map.md`. Design: variant B (`goals/G-CONNECT.VALUE/architecture-b.pyoil`), the connecting forms of the reader in `reader/connections.py`; IF-002 v11. Variant 3 and formulas in declared values are not in this plan; they are planned after G-BEHAVIOR.DEMAND is merged.
 

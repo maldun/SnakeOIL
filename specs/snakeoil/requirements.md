@@ -28,7 +28,7 @@
 | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
 | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
 | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
-| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040 |
+| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042 |
 
 ## Requirements
 
@@ -1916,7 +1916,7 @@
 ### REQ-SYN-069 – Own port as an end
 - Level: top   Subject: SnakeOILSystem
 - Group: Connecting forms
-- Text: The SnakeOILSystem shall accept the name of a port member of the same part class as an end of bind.
+- Text: The SnakeOILSystem shall accept the name of a port member that is typed by a port definition in the same part class as an end of bind.
 - Rationale: A closed part hands its port on. `connect` ends stay `part.port`. An own attribute is not an end: variant 2 covers it.
 - Parent: HR-006
 - Priority: Must
@@ -1925,7 +1925,7 @@
 - Verified by: TC-CON-005
 - Binding: fixed
 - Status: Approved
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25; text changed by A-84
 
 ### REQ-SYN-070 – Value of a part member
 - Level: top   Subject: SnakeOILSystem
@@ -2088,7 +2088,7 @@
 ### REQ-DGN-034 – Own port without a value
 - Level: top   Subject: SnakeOILSystem
 - Group: Connection problems
-- Text: If an end names a port member of the same part class that has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+- Text: If an end names an own port that is typed by a port definition and has no value, then the SnakeOILSystem shall report an error that shows the value to add.
 - Rationale: HR-007, for `reader`.
 - Parent: HR-007, HR-008
 - Priority: Must
@@ -2097,7 +2097,7 @@
 - Verified by: TC-CON-017
 - Binding: fixed
 - Status: Approved
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-84
 
 ### REQ-DGN-035 – Value types do not fit
 - Level: top   Subject: SnakeOILSystem
@@ -2116,16 +2116,16 @@
 ### REQ-DGN-036 – Port definitions are unrelated
 - Level: top   Subject: SnakeOILSystem
 - Group: Connection problems
-- Text: If the port definitions of the two ends of a bind are unrelated, then the SnakeOILSystem shall report an error naming both definitions.
-- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated.
+- Text: If the two ends of a bind are ports without the same port definition, then the SnakeOILSystem shall report an error naming both ends and each port definition that the model names.
+- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated. A port written `Port[...]` or `@port` has a definition of its own, which belongs to the class that declares the port.
 - Parent: HR-008
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-CON-019
+- Verified by: TC-CON-019, TC-CON-027
 - Binding: fixed
 - Status: Approved
-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25; text changed by A-84
 
 ### REQ-DGN-037 – Opposite directions
 - Level: top   Subject: SnakeOILSystem
@@ -2182,6 +2182,20 @@
 - Binding: fixed
 - Status: Approved
 - History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-042 – Own port without a definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end of bind names an own port that is written with Port or with the port mark, then the SnakeOILSystem shall report an error that says to type the port by a port definition.
+- Rationale: Such a port gets a definition of its own in SysML, so no other port fits it, and without a value ruff, pyright and ty report its name in bind as undefined. Example: `own: Port[In, float]` and `bind(own, inner.pipe)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-026
+- Binding: fixed
+- Status: Draft
+- History: new by A-84, 2026-12-26
 
 ## Assumptions
 

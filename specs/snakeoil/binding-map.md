@@ -4,9 +4,9 @@ Sign with: M-x requirement-sign
 
 Fixed: the requirement must survive a rebuild and has protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
 
-No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 025; nothing is validated yet.
+No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 027; nothing is validated yet.
 
-Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
+Scope: the 32 requirements this goal adds (REQ-DGN-042 by A-84), variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
 
 ## Map
 | Requirement | Subject | Traces to | Pre-sort | Evidence | Witness | Binding | Decided by |
@@ -29,11 +29,12 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 
 | REQ-DGN-033 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-016 | fixed | |
 | REQ-DGN-034 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-017 | fixed | |
 | REQ-DGN-035 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-018 | fixed | |
-| REQ-DGN-036 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-019 | fixed | |
+| REQ-DGN-036 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-019, TC-CON-027 | fixed | |
 | REQ-DGN-037 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-020 | fixed | |
 | REQ-DGN-038 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-021 | fixed | |
 | REQ-DGN-039 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-022 | fixed | |
 | REQ-DGN-040 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-023 | fixed | |
+| REQ-DGN-042 | SnakeOILSystem | FR-13, NFR-3 | set by A-84 | scenario is the witness | TC-CON-026 | fixed | |
 | REQ-LIB-041 | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open | |
 | REQ-LIB-042 | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed | |
 | REQ-SRD-131 | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open | |
@@ -50,11 +51,12 @@ Scope: the 31 requirements this goal adds, variants 1, 2 and the ports. Variant 
 | REQ-SRD-133 | open → **fixed** | The feature of an end may be inherited; the part member itself is declared earlier in the same part class (REQ-SYN-067; A-83). Imported features have a unit test (T-65). |
 | REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
 
-Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 23 requirements of the root node are all fixed.
+Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 24 requirements of the root node are all fixed.
 
 ## History
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
+| 1 | 2026-12-26 | REQ-DGN-042 | new → fixed | Verify of G-CONNECT.VALUE, F-3 and F-6 | A-84 | maldun, signature of the amendment |
 
 Reviewed by: Mal'Dun Finsterschreck
 Date: 2026-12-25

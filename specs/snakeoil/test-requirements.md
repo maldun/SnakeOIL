@@ -1094,7 +1094,7 @@
 - Status: Approved
 
 ### TR-CON-007 – Each fault is the only fault
-- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023
+- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027
 - Requirement: REQ-DGN-031
 - Group: Connecting checks
 - Kind: unit
@@ -1105,7 +1105,7 @@
 - Status: Approved
 
 ### TR-CON-008 – The type verdicts come from the requirement
-- Applies to: TC-CON-018, TC-CON-019
+- Applies to: TC-CON-018, TC-CON-019, TC-CON-027
 - Requirement: REQ-DGN-035
 - Group: Connecting checks
 - Kind: unit
@@ -1127,7 +1127,7 @@
 - Status: Approved
 
 ### TR-CON-010 – Isolation of the connecting checks
-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027
 - Requirement: REQ-SYN-065
 - Group: Connecting checks
 - Kind: setup

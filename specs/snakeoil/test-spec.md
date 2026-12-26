@@ -524,6 +524,8 @@
 | TC-CON-023 | REQ-DGN-040 | end-to-end | 1 | `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()` | the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it | exact (stage 1) |
 | TC-CON-024 | REQ-SRD-134 | end-to-end | 1 | `bind(motor.speed, motor.speed)` | exit code 0, one warning naming the end and its line, and the binding is in the result | exact (stage 1) |
 | TC-CON-025 | REQ-STR-044, REQ-SYN-072 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order | 0 differences (stage 1) |
+| TC-CON-026 | REQ-DGN-042 | end-to-end | 1 | `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method | the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef` | exact (stage 1) |
+| TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -3877,3 +3879,15 @@ package Snake {
 - When: it is translated
 - Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order
 - And: each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)
+
+### TC-CON-026 – An own port without a definition
+- Verifies: REQ-DGN-042
+- Given: `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef`
+
+### TC-CON-027 – Direct ports of parts inside
+- Verifies: REQ-DGN-036
+- Given: a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`
+- When: `bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own
+- Then: the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends

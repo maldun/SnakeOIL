@@ -1,8 +1,8 @@
-# Amendment A-84: ports joined by `bind` need the same port definition (proposed)
+# Amendment A-84: ports joined by `bind` need the same port definition (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. Raised by Verify of G-CONNECT.VALUE (F-3 and F-6, 2026-12-26). Direction chosen by maldun in chat, 2026-12-26. Kind: tighten. It replaces maldun's decision of the same day that `Port[...]` and `@port` stay usable as own ends.
+Status: approved. Raised by Verify of G-CONNECT.VALUE (F-3 and F-6, 2026-12-26). Direction chosen by maldun in chat, 2026-12-26. Kind: tighten. It replaces maldun's decision of the same day that `Port[...]` and `@port` stay usable as own ends.
 
 ## Why
 A port can be written in two ways: typed by a definition (`water: WaterPort`), or directly (`r: Port[In, float]`, or a method with `@port`). `bind` checks only the first way.

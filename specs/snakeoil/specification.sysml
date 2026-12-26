@@ -46,7 +46,7 @@ package Spec_snakeoil {
         //| | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
         //| | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
         //| | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
-        //| | 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040 |
+        //| | 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042 |
         //|
         //| ## Requirements
         //|
@@ -2751,7 +2751,7 @@ package Spec_snakeoil {
         dependency 'REQ-SYN-068:Parent:HR-006' from 'REQ-SYN-068' to 'HR-006';
         dependency 'REQ-SYN-068:Verified by:TC-CON-004' from 'REQ-SYN-068' to 'TC-CON-004';
         requirement def <'REQ-SYN-069'> ReqSyn069 {
-            doc /* The SnakeOILSystem shall accept the name of a port member of the same part class as an end of bind. */
+            doc /* The SnakeOILSystem shall accept the name of a port member that is typed by a port definition in the same part class as an end of bind. */
             attribute '@Title' = "Own port as an end";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -2765,7 +2765,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-005";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25; text changed by A-84";
         }
         dependency 'REQ-SYN-069:Parent:HR-006' from 'REQ-SYN-069' to 'HR-006';
         dependency 'REQ-SYN-069:Verified by:TC-CON-005' from 'REQ-SYN-069' to 'TC-CON-005';
@@ -2987,7 +2987,7 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-033:Parent:HR-008' from 'REQ-DGN-033' to 'HR-008';
         dependency 'REQ-DGN-033:Verified by:TC-CON-016' from 'REQ-DGN-033' to 'TC-CON-016';
         requirement def <'REQ-DGN-034'> ReqDgn034 {
-            doc /* If an end names a port member of the same part class that has no value, then the SnakeOILSystem shall report an error that shows the value to add. */
+            doc /* If an end names an own port that is typed by a port definition and has no value, then the SnakeOILSystem shall report an error that shows the value to add. */
             attribute '@Title' = "Own port without a value";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -3001,7 +3001,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-017";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-84";
         }
         dependency 'REQ-DGN-034:Parent:HR-007' from 'REQ-DGN-034' to 'HR-007';
         dependency 'REQ-DGN-034:Parent:HR-008' from 'REQ-DGN-034' to 'HR-008';
@@ -3026,24 +3026,25 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-035:Parent:HR-008' from 'REQ-DGN-035' to 'HR-008';
         dependency 'REQ-DGN-035:Verified by:TC-CON-018' from 'REQ-DGN-035' to 'TC-CON-018';
         requirement def <'REQ-DGN-036'> ReqDgn036 {
-            doc /* If the port definitions of the two ends of a bind are unrelated, then the SnakeOILSystem shall report an error naming both definitions. */
+            doc /* If the two ends of a bind are ports without the same port definition, then the SnakeOILSystem shall report an error naming both ends and each port definition that the model names. */
             attribute '@Title' = "Port definitions are unrelated";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Connection problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated.";
+            attribute 'Rationale' = "As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated. A port written `Port[...]` or `@port` has a definition of its own, which belongs to the class that declares the port.";
             attribute 'Parent' = "HR-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-CON-019";
+            attribute 'Verified by' = "TC-CON-019, TC-CON-027";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25; text changed by A-84";
         }
         dependency 'REQ-DGN-036:Parent:HR-008' from 'REQ-DGN-036' to 'HR-008';
         dependency 'REQ-DGN-036:Verified by:TC-CON-019' from 'REQ-DGN-036' to 'TC-CON-019';
+        dependency 'REQ-DGN-036:Verified by:TC-CON-027' from 'REQ-DGN-036' to 'TC-CON-027';
         requirement def <'REQ-DGN-037'> ReqDgn037 {
             doc /* If only one of the two ports of a bind is conjugated, then the SnakeOILSystem shall report an error naming both ports. */
             attribute '@Title' = "Opposite directions";
@@ -3121,6 +3122,25 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-040:Parent:HR-007' from 'REQ-DGN-040' to 'HR-007';
         dependency 'REQ-DGN-040:Parent:HR-008' from 'REQ-DGN-040' to 'HR-008';
         dependency 'REQ-DGN-040:Verified by:TC-CON-023' from 'REQ-DGN-040' to 'TC-CON-023';
+        requirement def <'REQ-DGN-042'> ReqDgn042 {
+            doc /* If an end of bind names an own port that is written with Port or with the port mark, then the SnakeOILSystem shall report an error that says to type the port by a port definition. */
+            attribute '@Title' = "Own port without a definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Connection problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Such a port gets a definition of its own in SysML, so no other port fits it, and without a value ruff, pyright and ty report its name in bind as undefined. Example: `own: Port[In, float]` and `bind(own, inner.pipe)`.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-026";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-84, 2026-12-26";
+        }
+        dependency 'REQ-DGN-042:Parent:HR-008' from 'REQ-DGN-042' to 'HR-008';
+        dependency 'REQ-DGN-042:Verified by:TC-CON-026' from 'REQ-DGN-042' to 'TC-CON-026';
         //| ## Assumptions
         //|
         requirement def <'ASM-001'> Asm001 {
@@ -5699,7 +5719,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-007'> TrCon007 {
             doc /* Each fault shall have a model of its own, whose corrected form translates without a message; the check shall require exactly the listed errors at the counted lines, exit code 1, and no output file. */
             attribute '@Title' = "Each fault is the only fault";
-            attribute 'Applies to' = "TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023";
+            attribute 'Applies to' = "TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027";
             attribute 'Requirement' = "REQ-DGN-031";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "unit";
@@ -5719,11 +5739,13 @@ package Spec_snakeoil {
         dependency 'TR-CON-007:Applies to:TC-CON-021' from 'TR-CON-007' to 'TC-CON-021';
         dependency 'TR-CON-007:Applies to:TC-CON-022' from 'TR-CON-007' to 'TC-CON-022';
         dependency 'TR-CON-007:Applies to:TC-CON-023' from 'TR-CON-007' to 'TC-CON-023';
+        dependency 'TR-CON-007:Applies to:TC-CON-026' from 'TR-CON-007' to 'TC-CON-026';
+        dependency 'TR-CON-007:Applies to:TC-CON-027' from 'TR-CON-007' to 'TC-CON-027';
         dependency 'TR-CON-007:Requirement:REQ-DGN-031' from 'TR-CON-007' to 'REQ-DGN-031';
         requirement def <'TR-CON-008'> TrCon008 {
             doc /* Each pair of types shall be checked in a model of its own, with the verdict taken from REQ-DGN-035 or REQ-DGN-036 and not from a run of mypy, of the pilot or of the reader. */
             attribute '@Title' = "The type verdicts come from the requirement";
-            attribute 'Applies to' = "TC-CON-018, TC-CON-019";
+            attribute 'Applies to' = "TC-CON-018, TC-CON-019, TC-CON-027";
             attribute 'Requirement' = "REQ-DGN-035";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "unit";
@@ -5735,6 +5757,7 @@ package Spec_snakeoil {
         }
         dependency 'TR-CON-008:Applies to:TC-CON-018' from 'TR-CON-008' to 'TC-CON-018';
         dependency 'TR-CON-008:Applies to:TC-CON-019' from 'TR-CON-008' to 'TC-CON-019';
+        dependency 'TR-CON-008:Applies to:TC-CON-027' from 'TR-CON-008' to 'TC-CON-027';
         dependency 'TR-CON-008:Requirement:REQ-DGN-035' from 'TR-CON-008' to 'REQ-DGN-035';
         requirement def <'TR-CON-009'> TrCon009 {
             doc /* The check shall require exactly one warning, exit code 0 and the written `bind` line. */
@@ -5754,7 +5777,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -5789,6 +5812,8 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-CON-023' from 'TR-CON-010' to 'TC-CON-023';
         dependency 'TR-CON-010:Applies to:TC-CON-024' from 'TR-CON-010' to 'TC-CON-024';
         dependency 'TR-CON-010:Applies to:TC-CON-025' from 'TR-CON-010' to 'TC-CON-025';
+        dependency 'TR-CON-010:Applies to:TC-CON-026' from 'TR-CON-010' to 'TC-CON-026';
+        dependency 'TR-CON-010:Applies to:TC-CON-027' from 'TR-CON-010' to 'TC-CON-027';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -10964,6 +10989,26 @@ package Spec_snakeoil {
             attribute 'c6' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
             attribute 'c7' = "0 differences (stage 1)";
         }
+        verification def <'TC-CON-026'> TcCon026 {
+            // style: row
+            attribute 'c1' = "TC-CON-026";
+            attribute 'c2' = "REQ-DGN-042";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method";
+            attribute 'c6' = "the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef`";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-027'> TcCon027 {
+            // style: row
+            attribute 'c1' = "TC-CON-027";
+            attribute 'c2' = "REQ-DGN-036";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "`A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)`";
+            attribute 'c6' = "the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends";
+            attribute 'c7' = "exact (stage 1)";
+        }
         //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -15978,9 +16023,27 @@ package Spec_snakeoil {
             attribute 'When' = "it is translated";
             attribute 'Then' = "both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order";
             attribute 'And' = "each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-STR-044'; verify requirement : 'REQ-SYN-072'; }
+        }
+        verification def <'TC-CON-026#scenario'> TcCon026Scenario {
+            attribute '@Title' = "An own port without a definition";
+            attribute 'Verifies' = "REQ-DGN-042";
+            attribute 'Given' = "`own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-042'; }
+        }
+        verification def <'TC-CON-027#scenario'> TcCon027Scenario {
+            attribute '@Title' = "Direct ports of parts inside";
+            attribute 'Verifies' = "REQ-DGN-036";
+            attribute 'Given' = "a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`";
+            attribute 'When' = "`bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own";
+            attribute 'Then' = "the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-DGN-036'; }
         }
     }
     // file: top-level-spec.md
