@@ -908,3 +908,6 @@
 | TC-DGN-026 | check | 4b0b891be302 | maldun | 2026-12-25 | approved | amendment A-81, signed by maldun, recorded by install script |
 | REQ-DGN-041 | requirement | 6f6cea496ffd | maldun | 2026-12-25 | approved | amendment A-82, signed by maldun, recorded by install script |
 | TC-DGN-041 | check | 7bddb6af8c22 | maldun | 2026-12-25 | approved | amendment A-82, signed by maldun, recorded by install script |
+| TC-CON-025 | check | 2c1c5d4516b5 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
+| TC-CON-028 | check | 2955ed79f532 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
+| TC-CON-029 | check | e785488a57b0 | maldun | 2026-12-26 | approved | test code of the check (A-86), approved in chat; recorded by the agent |
