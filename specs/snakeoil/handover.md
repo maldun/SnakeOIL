@@ -1,6 +1,22 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-26, latest): G-CONNECT.VALUE is implemented, Verify next
+## Start here (2026-12-26, latest): G-CONNECT.VALUE is not verified, four faults to fix
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. Report: `verification-report-g-connect-value.md`. All stages pass; the faults lie outside the checks.
+
+**maldun first:** sign `amendment-a84-bound-ports-need-a-definition.md` (F-3, F-6: both ends of a `bind` need the same port definition; the short form comes back through the overlay, `ideas/overlay-notes.md`), and decide the wording of REQ-LIB-042 (F-5).
+
+**Then Plan (Sonnet):** stage patch, tests TC-CON-026 and 027 and the install script of A-84 in `staging/a84/`; maldun installs.
+
+**Then (skill `implement-phase`, Sonnet, fresh session), a failing unit test before each fix:**
+- F-1 together with A-84: types and port definitions of the same name from two files count as one; direct ports are not checked.
+- F-2: the overlay loses a `bind` in building code without a message.
+- F-4: a member with `subsets(...)` or `redefines(...)` is accepted as an end, but Python raises.
+- F-7 and F-10: header of IF-002, missing unit tests.
+
+**Then** a short Verify (Opus, fresh session): the fix commits and all stages. VAL-005 and the relax checkpoint stay open; variant 3 is not planned yet.
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE is implemented, Verify next
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. T-71 is done: `examples/irrigation.pyoil`, documents, all stages pass locally (entry T-71 in `implementation-log.md`).
 

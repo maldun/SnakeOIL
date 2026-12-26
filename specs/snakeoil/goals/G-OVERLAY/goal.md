@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: G-OVERLAY.BUILD, G-OVERLAY.RULES, G-OVERLAY.PLAIN, G-OVERLAY.PROMISE
 - Status: Proposed
 - Note (2026-12-22): drafted by the agent from maldun's answers. The items FR-24 to FR-27 and NFR-13 come from `tls-addendum-overlay.md` (approved 2026-12-22, NFR-12 there).
+- Note (2026-12-26): maldun wants the overlay to add what the core demands: the value of a member or own port that a connection names, and a shared port definition for `Port[...]` ports that are bound (A-84, proposed). Collected in `ideas/overlay-notes.md`, last section; which subgoal takes it is open.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

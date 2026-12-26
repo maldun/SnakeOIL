@@ -39,3 +39,24 @@ Tried 2026-12-25 (source of `goal/connect.value`, `networkx` 3.4, pure Python):
 - Not yet possible: the connections (G-OVERLAY.BUILD OC-4). Not tried: compiled libraries such as `numpy`.
 
 A possible convenience, not decided: the project names allowed libraries with pinned versions, they are mounted read-only into the box, and the plain model records one line per library. It would belong to G-OVERLAY.RULES, which governs the box.
+
+## Values and port definitions that the overlay adds (maldun, 2026-12-25 and 2026-12-26)
+
+maldun: the core demands the full form, the overlay hides it from the user. Not built; no requirement yet.
+
+| The user writes | The overlay writes into the plain model |
+|---|---|
+| `motor: Motor`, and a connection names `motor` | `motor: Motor = Motor()` |
+| `reader: Conjugate[P]`, and a `bind` names `reader` | `reader: Conjugate[P] = P()` |
+| `own: Port[In, float]` and `bind(own, a.r)` | one `PortDef` that both ports share, both ports typed by it, and the value of `own` |
+
+Why a shared definition and not only a value: the core gives every `Port[...]` a definition of its own, and the pilot warns if two different ones are bound (tried 2026-12-26, `amendment-a84-bound-ports-need-a-definition.md`).
+
+Open questions (agent's list):
+1. The port inside changes too: `r` of class `A` gets the shared definition. What if `A` comes from an imported file, or is used elsewhere?
+2. The features have different names today (`in own`, `in r`). The shared definition has one name, so paths that name a feature (`perform`, requirements) must follow.
+3. The name of the new `PortDef`, and what happens if one port is bound several times. Proposal: one definition for each group of ports that are bound together, not one for each direction and type, so that unrelated ports stay unrelated.
+4. Before it writes a definition, the overlay has to refuse ports of different direction or type.
+5. Today the overlay leaves a model without building code as it is ("is plain already"). It must also run on a model that only lacks these forms, and before the core reports them.
+
+Related: the overlay loses a `bind` in building code today (F-2 of `verification-report-g-connect-value.md`).
