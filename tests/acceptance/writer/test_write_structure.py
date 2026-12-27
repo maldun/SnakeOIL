@@ -165,7 +165,7 @@ def test_tc_swr_005_part_typed_member_becomes_part_usage() -> None:
 def test_tc_swr_006_attribute_defaults_are_written_as_sysml_literals() -> None:
     """TC-SWR-006: int and float as written, bool as true/false, str in quotes.
 
-    Example: `attribute ok : Boolean = true;`.
+    Example: `attribute ok : Boolean default = true;`.
     """
     # Given a part with four attributes with defaults
     part = one_part(
@@ -180,10 +180,10 @@ def test_tc_swr_006_attribute_defaults_are_written_as_sysml_literals() -> None:
 
     # Then the lines carry the SysML literal forms
     lines = text.splitlines()
-    assert "        attribute width : Integer = 20;" in lines
-    assert "        attribute gain : Real = -1.5;" in lines
-    assert "        attribute ok : Boolean = true;" in lines
-    assert '        attribute name : String = "a\\"b";' in lines
+    assert "        attribute width : Integer default = 20;" in lines
+    assert "        attribute gain : Real default = -1.5;" in lines
+    assert "        attribute ok : Boolean default = true;" in lines
+    assert '        attribute name : String default = "a\\"b";' in lines
 
 
 @pytest.mark.req("REQ-SWR-007")

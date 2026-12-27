@@ -1,0 +1,489 @@
+diff --git a/tests/acceptance/contract/test_if_002_v14.py b/tests/acceptance/contract/test_if_002_v14.py
+new file mode 100644
+index 0000000..a423b7a
+--- /dev/null
++++ b/tests/acceptance/contract/test_if_002_v14.py
+@@ -0,0 +1,53 @@
++"""IF-002 v14: what a member replaces (A-92)."""
++
++import pytest
++
++from snakeoil import model
++from snakeoil.diagnostics import Diagnostics
++from snakeoil.reader import read_source
++from snakeoil.writer import write_structure
++
++SOURCE = (
++    "from snakeoil import Part, attribute\n\n\n"
++    "class G(Part):\n    x: attribute[float]\n\n\n"
++    "class L(G):\n    x: attribute[float]\n"
++)
++
++
++@pytest.mark.req("REQ-SRD-138")
++def test_tc_srd_138_the_reader_records_what_is_replaced() -> None:
++    """TC-SRD-138: the member of `L` replaces the one of `G`.
++
++    Example: `replaces == ["G"]`, and empty for the member of `G`.
++    """
++    # Given a general class and a derived one with the same member
++    diagnostics = Diagnostics()
++
++    # When it is read
++    read = read_source(SOURCE, "m.pyoil", diagnostics)
++
++    # Then only the derived member records the general type
++    assert not diagnostics.problems
++    general, derived = read.parts
++    assert general.members[0].replaces == []  # type: ignore[union-attr]
++    assert derived.members[0].replaces == ["G"]  # type: ignore[union-attr]
++
++
++@pytest.mark.req("REQ-SWR-072")
++def test_tc_swr_091_the_writer_writes_one_and_two_replaced_types() -> None:
++    """TC-SWR-091: `:>> x` for one type, `:>> A::x, B::x` for two.
++
++    Example: `attribute :>> A::x, B::x : Real;`.
++    """
++    # Given a part with one member that replaces one type, one that replaces two
++    one = model.AttributeDef("x", "float", None, 3, replaces=["A"])
++    two = model.AttributeDef("y", "float", None, 4, replaces=["A", "B"])
++    part = model.PartDef("L", 2, [one, two], general_types=["A", "B"])
++
++    # When it is written
++    text = write_structure(model.StructureModel("m", [], [part]), Diagnostics())
++
++    # Then both forms are written
++    lines = text.splitlines()
++    assert "        attribute :>> x : Real;" in lines
++    assert "        attribute :>> A::y, B::y : Real;" in lines
+diff --git a/tests/acceptance/reference/test_declared_again_pilot.py b/tests/acceptance/reference/test_declared_again_pilot.py
+new file mode 100644
+index 0000000..9287a67
+--- /dev/null
++++ b/tests/acceptance/reference/test_declared_again_pilot.py
+@@ -0,0 +1,66 @@
++"""The pinned pilot accepts the redefinitions without a warning (A-92, stage 4).
++
++An unavailable pilot fails the check, it is not skipped (TR-CON-003).
++"""
++
++import io
++from pathlib import Path
++
++import pytest
++from tests.helpers import redeclared_models as models
++from tests.helpers.connect_models import clean, translate
++
++from snakeoil.refcheck.cli import main as refcheck
++
++ROOT = Path(__file__).resolve().parents[3]
++
++
++def accepted_without_warning(*arguments: str) -> None:
++    """TR-RDF-001: the pilot accepts the text and reports no warning."""
++    out = io.StringIO()
++    code = refcheck(["check", *arguments], root=ROOT, stdout=out)
++    assert code == 0, out.getvalue()
++    assert "WARNING" not in out.getvalue()
++
++
++@pytest.mark.large
++@pytest.mark.req("REQ-STR-048")
++def test_tc_str_048_the_pilot_accepts_the_redefinitions(tmp_path: Path) -> None:
++    """TC-STR-048: no warning about a duplicate member name.
++
++    Example: `port :>> plug : ~P;`.
++    """
++    clean(tmp_path, models.FITTING)
++    accepted_without_warning(str(tmp_path / "model.sysml"))
++
++
++@pytest.mark.large
++@pytest.mark.req("REQ-STR-049")
++def test_tc_str_049_the_pilot_accepts_both_redefined(tmp_path: Path) -> None:
++    """TC-STR-049: no warning when one member replaces two.
++
++    Example: `attribute :>> A::m, B::m : Real default = 3.0;`.
++    """
++    clean(tmp_path, models.TWO)
++    accepted_without_warning(str(tmp_path / "model.sysml"))
++
++
++@pytest.mark.large
++@pytest.mark.req("REQ-STR-050")
++def test_tc_str_050_the_pilot_accepts_the_two_files(tmp_path: Path) -> None:
++    """TC-STR-050: a value replaced in another file.
++
++    Example: `default = 60` in `base`, `default = 100` in `sub`.
++    """
++    # Given the class in one file and the subclass in a second one
++    (tmp_path / "base.pyoil").write_text(models.BASE_FILE)
++
++    # When both files are translated
++    for source, name in ((models.BASE_FILE, "base"), (models.SUB_FILE, "sub")):
++        result = translate(tmp_path, source, name)
++        assert (result.code, result.err) == (0, "")
++
++    # Then the pilot accepts the two results together, without a warning
++    accepted_without_warning(
++        "--together", str(tmp_path / "base.sysml"), str(tmp_path / "sub.sysml")
++    )
+diff --git a/tests/acceptance/translate/test_declared_again.py b/tests/acceptance/translate/test_declared_again.py
+new file mode 100644
+index 0000000..ca9132b
+--- /dev/null
++++ b/tests/acceptance/translate/test_declared_again.py
+@@ -0,0 +1,165 @@
++# SPDX-License-Identifier: MPL-2.0
++"""A member declared again, through the translate command (A-92, stage 1).
++
++Expected lines, messages and exit codes are written by hand from the requirement texts
++(TR-DEM-001). Problems are asserted by kind, line, name and effect (TR-DEM-002); a
++warning is counted (TR-CON-009). Each model is written into a folder of its own.
++"""
++
++import re
++from pathlib import Path
++
++import pytest
++
++from tests.helpers import redeclared_models as models
++from tests.helpers.connect_models import (
++    clean,
++    line_of,
++    only_error,
++    part_block,
++    problems,
++    translate,
++)
++
++
++def names_all(message: str, *names: str) -> None:
++    """Every name stands in the message as a word of its own."""
++    for name in names:
++        assert re.search(rf"\b{name}\b", message), (name, message)
++
++
++@pytest.mark.req("REQ-STR-048")
++def test_tc_str_048_a_member_declared_again_is_a_redefinition(tmp_path: Path) -> None:
++    """TC-STR-048: attribute, part and port of `L(G)` replace those of `G`.
++
++    Example: `attribute :>> power : Integer default = 40;`.
++    """
++    # Given a general part and a derived one that declares all three again
++    # When it is translated
++    text = clean(tmp_path, models.FITTING)
++
++    # Then the three members of the derived part are redefinitions
++    block = part_block(text, "L :> G")
++    for line in models.FITTING_LINES:
++        assert line in block, text
++
++
++@pytest.mark.req("REQ-STR-049")
++def test_tc_str_049_a_name_of_two_general_types_replaces_both(tmp_path: Path) -> None:
++    """TC-STR-049: `m` of `A` and of `B`, declared again in `L(A, B)`.
++
++    Example: `attribute :>> A::m, B::m : Real default = 3.0;`.
++    """
++    # Given two classes with `m` and a class of both that declares it again
++    # When it is translated
++    text = clean(tmp_path, models.TWO)
++
++    # Then one member redefines both
++    assert models.TWO_LINE in part_block(text, "L :> A, B"), text
++
++
++@pytest.mark.req("REQ-STR-050")
++def test_tc_str_050_a_plain_value_is_a_default(tmp_path: Path) -> None:
++    """TC-STR-050: the number is a default, the bound end is not.
++
++    Example: `attribute power : Integer default = 60;`.
++    """
++    # Given a class with a number and a bound end, and a subclass in a second file
++    (tmp_path / "base.pyoil").write_text(models.BASE_FILE)
++
++    # When each file is translated
++    base = translate(tmp_path, models.BASE_FILE, "base")
++    sub = translate(tmp_path, models.SUB_FILE, "sub")
++
++    # Then the number is written `default =`, the bound end `=`
++    assert (base.code, base.err, sub.code, sub.err) == (0, "", 0, "")
++    assert base.text is not None and sub.text is not None
++    assert "attribute power : Integer default = 60;" in base.text
++    assert "attribute shown : Real = motor.speed;" in base.text
++    assert "attribute :>> power : Integer default = 100;" in sub.text
++
++
++@pytest.mark.req("REQ-DGN-052")
++def test_tc_dgn_052_a_replacement_of_another_kind(tmp_path: Path) -> None:
++    """TC-DGN-052: an attribute declared again as a port.
++
++    Example: `x: attribute[float]` in `G`, `x: P` in `L(G)`.
++    """
++    # Given the model; When it is translated
++    source = models.OTHER_KIND
++    message = only_error(tmp_path, source, line_of(source, "x: P"))
++
++    # Then the one error names the class, the member and the general class
++    names_all(message, "L", "x", "G")
++
++
++@pytest.mark.req("REQ-DGN-053")
++@pytest.mark.parametrize(
++    ("general", "special", "old", "new"),
++    [case[1:] for case in models.MISFITS],
++    ids=[case[0] for case in models.MISFITS],
++)
++def test_tc_dgn_053_a_type_that_does_not_fit(
++    tmp_path: Path, general: str, special: str, old: str, new: str
++) -> None:
++    """TC-DGN-053: a part, a value and a port of a type that is not derived.
++
++    Example: `x: Engine` in `G`, `x: Banana` in `L(G)`.
++    """
++    # Given the model; When it is translated
++    source = models.pair(general, special)
++    message = only_error(tmp_path, source, line_of(source, f"    {special}\n"))
++
++    # Then the one error names the member and both types
++    names_all(message, "x", old, new)
++
++
++@pytest.mark.req("REQ-DGN-053")
++def test_tc_dgn_053_int_fits_float(tmp_path: Path) -> None:
++    """TC-DGN-053, fourth model: a `float` declared `int` is translated.
++
++    Example: `attribute :>> x : Integer;`.
++    """
++    # Given the model; When it is translated
++    text = clean(tmp_path, models.FITTING_INT)
++
++    # Then no message, and the member is a redefinition
++    assert "        attribute :>> x : Integer;" in part_block(text, "L :> G"), text
++
++
++@pytest.mark.req("REQ-DGN-054")
++@pytest.mark.parametrize(
++    "source", [models.BOUND, models.FORMULA], ids=["bound", "formula"]
++)
++def test_tc_dgn_054_a_formula_cannot_be_replaced(tmp_path: Path, source: str) -> None:
++    """TC-DGN-054: a bound end and a formula declared again.
++
++    Example: `x = motor.speed` in `G`, `x = 1.0` in `L(G)`.
++    """
++    # Given the model; When it is translated
++    message = only_error(tmp_path, source, line_of(source, "x: attribute[float] = 1.0"))
++
++    # Then the one error names the member and the general class
++    names_all(message, "x", "G")
++
++
++@pytest.mark.req("REQ-DGN-055")
++def test_tc_dgn_055_two_relations_of_one_name(tmp_path: Path) -> None:
++    """TC-DGN-055: both relations are written, with one warning.
++
++    Example: `positive` in `G` and again in `L(G)`.
++    """
++    # Given the model; When it is translated
++    result = translate(tmp_path, models.RELATIONS)
++
++    # Then exit code 0 and both relations are in the text
++    assert result.code == 0, result.err
++    assert result.text is not None
++    assert "assert constraint positive { x > 0.0 }" in result.text
++    assert "assert constraint positive { x > 1.0 }" in result.text
++
++    # And exactly one warning, at the line of the second, naming it
++    line = line_of(models.RELATIONS, "g.x > 1.0")
++    ((found, kind, message),) = problems(result.err)
++    assert (found, kind) == (line, "warning"), message
++    names_all(message, "positive")
+diff --git a/tests/acceptance/writer/test_write_structure.py b/tests/acceptance/writer/test_write_structure.py
+index 4d6bf47..e8014f4 100644
+--- a/tests/acceptance/writer/test_write_structure.py
++++ b/tests/acceptance/writer/test_write_structure.py
+@@ -165,7 +165,7 @@ def test_tc_swr_005_part_typed_member_becomes_part_usage() -> None:
+ def test_tc_swr_006_attribute_defaults_are_written_as_sysml_literals() -> None:
+     """TC-SWR-006: int and float as written, bool as true/false, str in quotes.
+ 
+-    Example: `attribute ok : Boolean = true;`.
++    Example: `attribute ok : Boolean default = true;`.
+     """
+     # Given a part with four attributes with defaults
+     part = one_part(
+@@ -180,10 +180,10 @@ def test_tc_swr_006_attribute_defaults_are_written_as_sysml_literals() -> None:
+ 
+     # Then the lines carry the SysML literal forms
+     lines = text.splitlines()
+-    assert "        attribute width : Integer = 20;" in lines
+-    assert "        attribute gain : Real = -1.5;" in lines
+-    assert "        attribute ok : Boolean = true;" in lines
+-    assert '        attribute name : String = "a\\"b";' in lines
++    assert "        attribute width : Integer default = 20;" in lines
++    assert "        attribute gain : Real default = -1.5;" in lines
++    assert "        attribute ok : Boolean default = true;" in lines
++    assert '        attribute name : String default = "a\\"b";' in lines
+ 
+ 
+ @pytest.mark.req("REQ-SWR-007")
+diff --git a/tests/helpers/golden/thermostat.sysml b/tests/helpers/golden/thermostat.sysml
+index 1ff1587..c61cf80 100644
+--- a/tests/helpers/golden/thermostat.sysml
++++ b/tests/helpers/golden/thermostat.sysml
+@@ -12,7 +12,7 @@ package thermostat {
+ 
+     part def TemperatureSensor {
+         doc /* Measures the room temperature. */
+-        attribute limit : Real = 30.0;
++        attribute limit : Real default = 30.0;
+         port reading : TemperatureSensor_reading_Port;
+     }
+ 
+@@ -36,7 +36,7 @@ package thermostat {
+         part sensor : TemperatureSensor;
+         part heater : Heater;
+         attribute target : Celsius;
+-        attribute hysteresis : Real = 0.5;
++        attribute hysteresis : Real default = 0.5;
+     }
+ 
+     requirement def <'REQ-T-001'> TargetBelowLimit {
+diff --git a/tests/helpers/golden/thermostat_structure.sysml b/tests/helpers/golden/thermostat_structure.sysml
+index 3fc9388..aacebdf 100644
+--- a/tests/helpers/golden/thermostat_structure.sysml
++++ b/tests/helpers/golden/thermostat_structure.sysml
+@@ -35,6 +35,6 @@ package thermostat_structure {
+         part sensor : TemperatureSensor;
+         part heater : Heater;
+         attribute target : Celsius;
+-        attribute hysteresis : Real = 0.5;
++        attribute hysteresis : Real default = 0.5;
+     }
+ }
+diff --git a/tests/helpers/redeclared_models.py b/tests/helpers/redeclared_models.py
+new file mode 100644
+index 0000000..dd4e20d
+--- /dev/null
++++ b/tests/helpers/redeclared_models.py
+@@ -0,0 +1,119 @@
++"""Models of the members declared again (A-92), the Given of TC-STR-048 to TC-DGN-055.
++
++The expected lines are written by hand from the requirement texts and the SysML v2
++forms, never taken from the translator. The pilot accepts today's text too, with a
++warning, so the pilot checks count the warnings (TR-RDF-001).
++"""
++
++
++def imports(names: str) -> str:
++    """The import line of a model: exactly the names it uses."""
++    return f"from snakeoil import {names}\n\n\n"
++
++
++PORTS = (
++    "class P(PortDef):\n    signal: Port[Out, float]\n\n\n"
++    "class Q(PortDef):\n    other: Port[Out, float]\n\n\n"
++)
++ENGINES = (
++    "class Engine(Part): ...\n\n\n"
++    "class V8(Engine): ...\n\n\n"
++    "class Banana(Part): ...\n\n\n"
++)
++
++# TC-STR-048: an attribute, a part and a port declared again
++FITTING = (
++    imports("Conjugate, Out, Part, Port, PortDef, attribute")
++    + PORTS
++    + ENGINES
++    + "class G(Part):\n"
++    + "    power: attribute[int] = 60\n"
++    + "    engine: Engine\n"
++    + "    plug: P\n\n\n"
++    + "class L(G):\n"
++    + "    power: attribute[int] = 40\n"
++    + "    engine: V8\n"
++    + "    plug: Conjugate[P]\n"
++)
++
++FITTING_LINES = [
++    "        attribute :>> power : Integer default = 40;",
++    "        part :>> engine : V8;",
++    "        port :>> plug : ~P;",
++]
++
++# TC-STR-049: one name from two general classes
++TWO = (
++    imports("Part, attribute")
++    + "class A(Part):\n    m: attribute[float] = 1.0\n\n\n"
++    + "class B(Part):\n    m: attribute[float] = 2.0\n\n\n"
++    + "class L(A, B):\n    m: attribute[float] = 3.0\n"
++)
++
++TWO_LINE = "        attribute :>> A::m, B::m : Real default = 3.0;"
++
++# TC-STR-050: the subclass is in a file of its own
++BASE_FILE = (
++    imports("Part, attribute")
++    + "class Motor(Part):\n    speed: attribute[float]\n\n\n"
++    + "class Lamp(Part):\n"
++    + "    power: attribute[int] = 60\n"
++    + "    motor: Motor = Motor()\n"
++    + "    shown: attribute[float] = motor.speed\n"
++)
++
++SUB_FILE = (
++    "from base import Lamp\n"
++    + imports("attribute")
++    + "class Bright(Lamp):\n    power: attribute[int] = 100\n"
++)
++
++
++def pair(general: str, special: str, before: str = "") -> str:
++    """A general class `G` with one member and a class `L(G)` with another."""
++    return (
++        imports("Out, Part, Port, PortDef, attribute")
++        + PORTS
++        + ENGINES
++        + before
++        + f"class G(Part):\n    {general}\n\n\n"
++        + f"class L(G):\n    {special}\n"
++    )
++
++
++# TC-DGN-052: another kind
++OTHER_KIND = pair("x: attribute[float]", "x: P")
++
++# TC-DGN-053: (name of the model, general member, new member, the two types)
++MISFITS = [
++    ("part", "x: Engine", "x: Banana", "Engine", "Banana"),
++    ("value", "x: attribute[float]", "x: attribute[str]", "float", "str"),
++    ("port", "x: P", "x: Q", "P", "Q"),
++]
++FITTING_INT = pair("x: attribute[float]", "x: attribute[int]")
++
++# TC-DGN-054: a bound end and a formula are replaced
++BOUND = pair(
++    "motor: Motor = Motor()\n    x: attribute[float] = motor.speed",
++    "x: attribute[float] = 1.0",
++    before="class Motor(Part):\n    speed: attribute[float]\n\n\n",
++)
++
++FORMULA = (
++    imports("Expression, Part, attribute")
++    + "class G(Part):\n"
++    + "    a: attribute[float]\n"
++    + "    x: attribute[float] = Expression(lambda g: g.a + g.a)\n\n\n"
++    + "class L(G):\n"
++    + "    x: attribute[float] = 1.0\n"
++)
++
++# TC-DGN-055: two relations of one name
++RELATIONS = (
++    imports("Part, assert_constraint, attribute")
++    + "class G(Part):\n"
++    + "    x: attribute[float]\n"
++    + "    positive = assert_constraint(lambda g: g.x > 0.0)\n\n\n"
++    + "class L(G):\n"
++    + "    positive = assert_constraint(lambda g: g.x > 1.0)\n"
++)

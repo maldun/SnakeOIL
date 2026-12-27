@@ -12,7 +12,7 @@ package thermostat {
 
     part def TemperatureSensor {
         doc /* Measures the room temperature. */
-        attribute limit : Real = 30.0;
+        attribute limit : Real default = 30.0;
         port reading : TemperatureSensor_reading_Port;
     }
 
@@ -36,7 +36,7 @@ package thermostat {
         part sensor : TemperatureSensor;
         part heater : Heater;
         attribute target : Celsius;
-        attribute hysteresis : Real = 0.5;
+        attribute hysteresis : Real default = 0.5;
     }
 
     requirement def <'REQ-T-001'> TargetBelowLimit {

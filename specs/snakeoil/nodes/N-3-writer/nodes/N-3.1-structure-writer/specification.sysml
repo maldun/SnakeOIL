@@ -37,6 +37,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 10 | Interface contracts | What the node hands to others | IF-008 |
         //| | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
         //| | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
+        //| | 13 | Redefinition writing | Writing what a member replaces | REQ-SWR-072 |
         //|
         //| ## Requirements
         //|
@@ -131,20 +132,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-005:Parent:REQ-WRT-001' from 'REQ-SWR-005' to 'REQ-WRT-001';
         dependency 'REQ-SWR-005:Verified by:TC-SWR-005' from 'REQ-SWR-005' to 'TC-SWR-005';
         requirement def <'REQ-SWR-006'> ReqSwr006 {
-            doc /* The StructureWriter shall write each attribute as a SysML attribute usage with its type and default value. */
+            doc /* The StructureWriter shall write each attribute as a SysML attribute usage with its type and its plain value as a default value. */
             attribute '@Title' = "Attribute usages";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `attribute width : Integer = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.";
+            attribute 'Rationale' = "Example: `attribute width : Integer default = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.";
             attribute 'Parent' = "REQ-WRT-001";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-006";
             attribute 'Status' = "Approved";
-            attribute 'History' = "Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "Approved in batch in Emacs on 2026-11-27; changed by A-92, signed by maldun 2026-12-27";
         }
         dependency 'REQ-SWR-006:Parent:REQ-WRT-001' from 'REQ-SWR-006' to 'REQ-WRT-001';
         dependency 'REQ-SWR-006:Verified by:TC-SWR-006' from 'REQ-SWR-006' to 'TC-SWR-006';
@@ -1306,9 +1307,28 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Verified by' = "TC-IFC-008";
             attribute 'Status' = "Approved";
             attribute 'History' = "A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request";
-            // blank-after: 0
         }
         dependency 'IF-008:Parent:REQ-WRT-001' from 'IF-008' to 'REQ-WRT-001';
         dependency 'IF-008:Verified by:TC-IFC-008' from 'IF-008' to 'TC-IFC-008';
+        requirement def <'REQ-SWR-072'> ReqSwr072 {
+            doc /* The StructureWriter shall write a member with one replaced type as `:>> name`, and with several as `:>> A::name, B::name`. */
+            attribute '@Title' = "Write a redefinition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Redefinition writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Both forms are accepted by the pilot (tried 2026-12-27).";
+            attribute 'Parent' = "REQ-STR-048";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SWR-091";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            // blank-after: 0
+        }
+        dependency 'REQ-SWR-072:Parent:REQ-STR-048' from 'REQ-SWR-072' to 'REQ-STR-048';
+        dependency 'REQ-SWR-072:Verified by:TC-SWR-091' from 'REQ-SWR-072' to 'TC-SWR-091';
     }
 }

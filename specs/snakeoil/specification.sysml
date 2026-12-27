@@ -57,6 +57,8 @@ package Spec_snakeoil {
         //| | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
         //| | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
         //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
+        //| | 33 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
+        //| | 34 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
         //|
         //| ## Requirements
         //|
@@ -4373,6 +4375,141 @@ package Spec_snakeoil {
         //|
         //| ## Won't (this time)
         //| - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
+        //|
+        requirement def <'REQ-STR-048'> ReqStr048 {
+            doc /* The SnakeOILSystem shall write an attribute, part or port that replaces an inherited member as a redefinition of that member. */
+            attribute '@Title' = "A member declared again";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Members declared again";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python replaces the member. Example: `attribute :>> power : Integer default = 100;` in `part def BrightLamp :> Lamp`.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-STR-048";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-STR-048:Parent:FR-2' from 'REQ-STR-048' to 'FR-2';
+        dependency 'REQ-STR-048:Verified by:TC-STR-048' from 'REQ-STR-048' to 'TC-STR-048';
+        requirement def <'REQ-STR-049'> ReqStr049 {
+            doc /* If the replaced name is inherited from two general types of which neither derives from the other, then the SnakeOILSystem shall write the member as a redefinition of both. */
+            attribute '@Title' = "Declared again over two general types";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Members declared again";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One member stands for both. Example: `attribute :>> A::m, B::m : Real default = 3.0;`.";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-STR-049";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-STR-049:Parent:FR-2' from 'REQ-STR-049' to 'FR-2';
+        dependency 'REQ-STR-049:Verified by:TC-STR-049' from 'REQ-STR-049' to 'TC-STR-049';
+        requirement def <'REQ-STR-050'> ReqStr050 {
+            doc /* The SnakeOILSystem shall write the plain value of an attribute as a default value. */
+            attribute '@Title' = "A plain value is a default";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Members declared again";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A subclass, also one in a later file, may state another value. Example: `attribute power : Integer default = 60;`. Formulas and bound ends keep `=` (REQ-SWR-069, REQ-SWR-071).";
+            attribute 'Parent' = "FR-2";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-STR-050";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-STR-050:Parent:FR-2' from 'REQ-STR-050' to 'FR-2';
+        dependency 'REQ-STR-050:Verified by:TC-STR-050' from 'REQ-STR-050' to 'TC-STR-050';
+        requirement def <'REQ-DGN-052'> ReqDgn052 {
+            doc /* If a member declares an inherited name with another kind of member, then the SnakeOILSystem shall report an error naming the class, the member and the general type. */
+            attribute '@Title' = "A replacement of another kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Replacement faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `x: attribute[float]` in the general class, `x: P` (a port) below.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-052";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-DGN-052:Parent:FR-13' from 'REQ-DGN-052' to 'FR-13';
+        dependency 'REQ-DGN-052:Verified by:TC-DGN-052' from 'REQ-DGN-052' to 'TC-DGN-052';
+        requirement def <'REQ-DGN-053'> ReqDgn053 {
+            doc /* If the type of a member that replaces an inherited one is neither the inherited type nor derived from it, then the SnakeOILSystem shall report an error naming the member and both types. */
+            attribute '@Title' = "A type that does not fit";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Replacement faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts `engine: Banana` over `engine: Engine` without a warning.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-053";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-DGN-053:Parent:FR-13' from 'REQ-DGN-053' to 'FR-13';
+        dependency 'REQ-DGN-053:Verified by:TC-DGN-053' from 'REQ-DGN-053' to 'TC-DGN-053';
+        requirement def <'REQ-DGN-054'> ReqDgn054 {
+            doc /* If a member replaces an inherited attribute that has a formula or a bound end, then the SnakeOILSystem shall report an error naming the member and the general type. */
+            attribute '@Title' = "Replacing a formula";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Replacement faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`=` holds always, and the pilot refuses to redefine it.";
+            attribute 'Parent' = "FR-13";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-054";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+        }
+        dependency 'REQ-DGN-054:Parent:FR-13' from 'REQ-DGN-054' to 'FR-13';
+        dependency 'REQ-DGN-054:Verified by:TC-DGN-054' from 'REQ-DGN-054' to 'TC-DGN-054';
+        requirement def <'REQ-DGN-055'> ReqDgn055 {
+            doc /* If a relation has the name of an inherited relation, then the SnakeOILSystem shall report a warning that both relations hold. */
+            attribute '@Title' = "A relation with an inherited name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Replacement faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python drops the old one; the pilot refuses to redefine a constraint. Both are written, as today.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-055";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            // blank-after: 0
+        }
+        dependency 'REQ-DGN-055:Parent:HR-008' from 'REQ-DGN-055' to 'HR-008';
+        dependency 'REQ-DGN-055:Verified by:TC-DGN-055' from 'REQ-DGN-055' to 'TC-DGN-055';
     }
     // file: test-requirements.md
     package test_requirements {
@@ -4409,6 +4546,7 @@ package Spec_snakeoil {
         //| | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
         //| | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
         //| | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
+        //| | 16 | Replacement checks | The checks of A-92 | TR-RDF-001 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -6848,7 +6986,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-009'> TrCon009 {
             doc /* The check shall require exactly the warnings that its scenario names, exit code 0 and, where the scenario has one, the written statement. For TC-CON-030 this is the second model. */
             attribute '@Title' = "A warning is counted";
-            attribute 'Applies to' = "TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045";
+            attribute 'Applies to' = "TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055";
             attribute 'Requirement' = "REQ-SRD-134, REQ-DGN-044, REQ-DGN-045";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "unit";
@@ -6863,13 +7001,20 @@ package Spec_snakeoil {
         dependency 'TR-CON-009:Applies to:TC-CON-029' from 'TR-CON-009' to 'TC-CON-029';
         dependency 'TR-CON-009:Applies to:TC-CON-030' from 'TR-CON-009' to 'TC-CON-030';
         dependency 'TR-CON-009:Applies to:TC-DGN-045' from 'TR-CON-009' to 'TC-DGN-045';
+        dependency 'TR-CON-009:Applies to:TC-STR-048' from 'TR-CON-009' to 'TC-STR-048';
+        dependency 'TR-CON-009:Applies to:TC-STR-049' from 'TR-CON-009' to 'TC-STR-049';
+        dependency 'TR-CON-009:Applies to:TC-STR-050' from 'TR-CON-009' to 'TC-STR-050';
+        dependency 'TR-CON-009:Applies to:TC-DGN-052' from 'TR-CON-009' to 'TC-DGN-052';
+        dependency 'TR-CON-009:Applies to:TC-DGN-053' from 'TR-CON-009' to 'TC-DGN-053';
+        dependency 'TR-CON-009:Applies to:TC-DGN-054' from 'TR-CON-009' to 'TC-DGN-054';
+        dependency 'TR-CON-009:Applies to:TC-DGN-055' from 'TR-CON-009' to 'TC-DGN-055';
         dependency 'TR-CON-009:Requirement:REQ-SRD-134' from 'TR-CON-009' to 'REQ-SRD-134';
         dependency 'TR-CON-009:Requirement:REQ-DGN-044' from 'TR-CON-009' to 'REQ-DGN-044';
         dependency 'TR-CON-009:Requirement:REQ-DGN-045' from 'TR-CON-009' to 'REQ-DGN-045';
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -6920,6 +7065,15 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-CON-039' from 'TR-CON-010' to 'TC-CON-039';
         dependency 'TR-CON-010:Applies to:TC-CON-040' from 'TR-CON-010' to 'TC-CON-040';
         dependency 'TR-CON-010:Applies to:TC-DGN-051' from 'TR-CON-010' to 'TC-DGN-051';
+        dependency 'TR-CON-010:Applies to:TC-STR-048' from 'TR-CON-010' to 'TC-STR-048';
+        dependency 'TR-CON-010:Applies to:TC-STR-049' from 'TR-CON-010' to 'TC-STR-049';
+        dependency 'TR-CON-010:Applies to:TC-STR-050' from 'TR-CON-010' to 'TC-STR-050';
+        dependency 'TR-CON-010:Applies to:TC-DGN-052' from 'TR-CON-010' to 'TC-DGN-052';
+        dependency 'TR-CON-010:Applies to:TC-DGN-053' from 'TR-CON-010' to 'TC-DGN-053';
+        dependency 'TR-CON-010:Applies to:TC-DGN-054' from 'TR-CON-010' to 'TC-DGN-054';
+        dependency 'TR-CON-010:Applies to:TC-DGN-055' from 'TR-CON-010' to 'TC-DGN-055';
+        dependency 'TR-CON-010:Applies to:TC-SRD-138' from 'TR-CON-010' to 'TC-SRD-138';
+        dependency 'TR-CON-010:Applies to:TC-SWR-091' from 'TR-CON-010' to 'TC-SWR-091';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -7163,11 +7317,30 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-DEM-005:Applies to:TC-LIB-038' from 'TR-DEM-005' to 'TC-LIB-038';
         dependency 'TR-DEM-005:Applies to:TC-LIB-039' from 'TR-DEM-005' to 'TC-LIB-039';
         dependency 'TR-DEM-005:Requirement:REQ-LIB-038' from 'TR-DEM-005' to 'REQ-LIB-038';
+        requirement def <'TR-RDF-001'> TrRdf001 {
+            doc /* The check shall require that the pilot reports no warning. */
+            attribute '@Title' = "Both sides of a replacement are seen";
+            attribute 'Applies to' = "TC-STR-048, TC-STR-049, TC-STR-050";
+            attribute 'Requirement' = "REQ-STR-048, REQ-STR-049, REQ-STR-050";
+            attribute 'Group' = "Replacement checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts today's text too, with a warning; a check on acceptance alone passes without the change.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-RDF-001:Applies to:TC-STR-048' from 'TR-RDF-001' to 'TC-STR-048';
+        dependency 'TR-RDF-001:Applies to:TC-STR-049' from 'TR-RDF-001' to 'TC-STR-049';
+        dependency 'TR-RDF-001:Applies to:TC-STR-050' from 'TR-RDF-001' to 'TC-STR-050';
+        dependency 'TR-RDF-001:Requirement:REQ-STR-048' from 'TR-RDF-001' to 'REQ-STR-048';
+        dependency 'TR-RDF-001:Requirement:REQ-STR-049' from 'TR-RDF-001' to 'REQ-STR-049';
+        dependency 'TR-RDF-001:Requirement:REQ-STR-050' from 'TR-RDF-001' to 'REQ-STR-050';
     }
     // file: test-spec.md
     package test_spec {
@@ -12476,6 +12649,96 @@ package Spec_snakeoil {
             attribute 'c6' = "the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning";
             attribute 'c7' = "exact (stage 4)";
         }
+        verification def <'TC-STR-048'> TcStr048 {
+            // style: row
+            attribute 'c1' = "TC-STR-048";
+            attribute 'c2' = "REQ-STR-048";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "4 (pilot part), 1";
+            attribute 'c5' = "a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated)";
+            attribute 'c6' = "exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-STR-049'> TcStr049 {
+            // style: row
+            attribute 'c1' = "TC-STR-049";
+            attribute 'c2' = "REQ-STR-049";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "4 (pilot part), 1";
+            attribute 'c5' = "classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again";
+            attribute 'c6' = "exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-STR-050'> TcStr050 {
+            // style: row
+            attribute 'c1' = "TC-STR-050";
+            attribute 'c2' = "REQ-STR-050";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "4 (pilot part), 1";
+            attribute 'c5' = "in one file a class with a number and a bound end; in a second file a subclass declaring the number again";
+            attribute 'c6' = "the number is written `default =`, the bound end `=`; the pilot accepts both without a warning";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-DGN-052'> TcDgn052 {
+            // style: row
+            attribute 'c1' = "TC-DGN-052";
+            attribute 'c2' = "REQ-DGN-052";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "an attribute declared again as a port";
+            attribute 'c6' = "exit code 1, no output, one error at the line of the new member naming the class, the member and the general class";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-DGN-053'> TcDgn053 {
+            // style: row
+            attribute 'c1' = "TC-DGN-053";
+            attribute 'c2' = "REQ-DGN-053";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits)";
+            attribute 'c6' = "the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-DGN-054'> TcDgn054 {
+            // style: row
+            attribute 'c1' = "TC-DGN-054";
+            attribute 'c2' = "REQ-DGN-054";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a general part with an attribute bound to a part's value, and one with a formula; each declared again";
+            attribute 'c6' = "exit code 1, no output, one error at the line naming the member and the general class";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-DGN-055'> TcDgn055 {
+            // style: row
+            attribute 'c1' = "TC-DGN-055";
+            attribute 'c2' = "REQ-DGN-055";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a named relation in the general part and a relation of the same name in the derived one";
+            attribute 'c6' = "exit code 0; both relations are in the text; exactly one warning at the line of the second, naming it";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SRD-138'> TcSrd138 {
+            // style: row
+            attribute 'c1' = "TC-SRD-138";
+            attribute 'c2' = "REQ-SRD-138";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the model of the scenario";
+            attribute 'c6' = "`replaces` as stated";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-091'> TcSwr091 {
+            // style: row
+            attribute 'c1' = "TC-SWR-091";
+            attribute 'c2' = "REQ-SWR-072";
+            attribute 'c3' = "contract";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a built structure model";
+            attribute 'c6' = "both forms of `:>>`";
+            attribute 'c7' = "exact";
+        }
         verification def <'TC-DGN-051'> TcDgn051 {
             // style: row
             attribute 'c1' = "TC-DGN-051";
@@ -13802,7 +14065,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-SWR-006";
             attribute 'Given' = "A part with width:int=20, gain:float=-1.5, ok:bool=True, name:str=\"a\\\"b\".";
             attribute 'When' = "It is written.";
-            attribute 'Then' = "The lines are `attribute width : Integer = 20;`, `attribute gain : Real = -1.5;`, `attribute ok : Boolean = true;` and `attribute name : String = \"a\\\"b\";`.";
+            attribute 'Then' = "The lines are `attribute width : Integer default = 20;`, `attribute gain : Real default = -1.5;`, `attribute ok : Boolean default = true;` and `attribute name : String default = \"a\\\"b\";`.";
             // derived
             objective { verify requirement : 'REQ-SWR-006'; }
         }
@@ -18727,9 +18990,90 @@ package Spec_snakeoil {
             attribute 'Given' = "a requirement function and a method that use `c.limt` for `c.limit`";
             attribute 'When' = "strict mypy checks the file";
             attribute 'Then' = "it reports `limt` at both lines";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-LIB-039'; }
+        }
+        verification def <'TC-STR-048#scenario'> TcStr048Scenario {
+            attribute '@Title' = "A member declared again";
+            attribute 'Verifies' = "REQ-STR-048";
+            attribute 'Given' = "a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated)";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning";
+            // derived
+            objective { verify requirement : 'REQ-STR-048'; }
+        }
+        verification def <'TC-STR-049#scenario'> TcStr049Scenario {
+            attribute '@Title' = "Declared again over two general types";
+            attribute 'Verifies' = "REQ-STR-049";
+            attribute 'Given' = "classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot";
+            // derived
+            objective { verify requirement : 'REQ-STR-049'; }
+        }
+        verification def <'TC-STR-050#scenario'> TcStr050Scenario {
+            attribute '@Title' = "A plain value is a default";
+            attribute 'Verifies' = "REQ-STR-050";
+            attribute 'Given' = "in one file a class with a number and a bound end; in a second file a subclass declaring the number again";
+            attribute 'When' = "each file is translated and both results are checked together with the pilot";
+            attribute 'Then' = "the number is written `default =`, the bound end `=`; the pilot accepts both without a warning";
+            // derived
+            objective { verify requirement : 'REQ-STR-050'; }
+        }
+        verification def <'TC-DGN-052#scenario'> TcDgn052Scenario {
+            attribute '@Title' = "A replacement of another kind";
+            attribute 'Verifies' = "REQ-DGN-052";
+            attribute 'Given' = "an attribute declared again as a port";
+            attribute 'When' = "translated";
+            attribute 'Then' = "exit code 1, no output, one error at the line of the new member naming the class, the member and the general class";
+            // derived
+            objective { verify requirement : 'REQ-DGN-052'; }
+        }
+        verification def <'TC-DGN-053#scenario'> TcDgn053Scenario {
+            attribute '@Title' = "A type that does not fit";
+            attribute 'Verifies' = "REQ-DGN-053";
+            attribute 'Given' = "one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits)";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-053'; }
+        }
+        verification def <'TC-DGN-054#scenario'> TcDgn054Scenario {
+            attribute '@Title' = "Replacing a formula";
+            attribute 'Verifies' = "REQ-DGN-054";
+            attribute 'Given' = "a general part with an attribute bound to a part's value, and one with a formula; each declared again";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1, no output, one error at the line naming the member and the general class";
+            // derived
+            objective { verify requirement : 'REQ-DGN-054'; }
+        }
+        verification def <'TC-DGN-055#scenario'> TcDgn055Scenario {
+            attribute '@Title' = "A relation with an inherited name";
+            attribute 'Verifies' = "REQ-DGN-055";
+            attribute 'Given' = "a named relation in the general part and a relation of the same name in the derived one";
+            attribute 'When' = "translated";
+            attribute 'Then' = "exit code 0; both relations are in the text; exactly one warning at the line of the second, naming it";
+            // derived
+            objective { verify requirement : 'REQ-DGN-055'; }
+        }
+        verification def <'TC-SRD-138#scenario'> TcSrd138Scenario {
+            attribute '@Title' = "What is replaced";
+            attribute 'Verifies' = "REQ-SRD-138";
+            attribute 'Given' = "`class G(Part)` with `x: attribute[float]` and `class L(G)` with `x` again";
+            attribute 'When' = "the file is read";
+            attribute 'Then' = "the member of `L` records `G`, the member of `G` records nothing, no message";
+            // derived
+            objective { verify requirement : 'REQ-SRD-138'; }
+        }
+        verification def <'TC-SWR-091#scenario'> TcSwr091Scenario {
+            attribute '@Title' = "Write a redefinition";
+            attribute 'Verifies' = "REQ-SWR-072";
+            attribute 'Given' = "a part with a member that replaces one general type and one that replaces two";
+            attribute 'When' = "the model is written";
+            attribute 'Then' = "the lines are `attribute :>> x : Real;` and `attribute :>> A::y, B::y : Real;`";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SWR-072'; }
         }
     }
     // file: top-level-spec.md

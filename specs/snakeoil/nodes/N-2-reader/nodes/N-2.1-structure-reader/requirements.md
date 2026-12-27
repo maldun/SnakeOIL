@@ -21,6 +21,7 @@
 | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
 | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
 | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
+| 15 | Replacement reading | What a member replaces | REQ-SRD-138 |
 
 ## Requirements
 
@@ -1599,3 +1600,17 @@ none
 | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
 | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
 | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
+
+### REQ-SRD-138 – What is replaced
+- Level: low   Subject: StructureReader
+- Group: Replacement reading
+- Text: If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced.
+- Rationale: The writer needs the general types; `support/inheritance.py` knows them.
+- Parent: REQ-STR-048
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-138
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27

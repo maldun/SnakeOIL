@@ -18,6 +18,7 @@
 | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
 | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
 | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
+| 16 | Replacement checks | The checks of A-92 | TR-RDF-001 |
 
 
 ### TR-ENV-001 – Fake tools credibility
@@ -1118,7 +1119,7 @@
 - Status: Approved
 
 ### TR-CON-009 – A warning is counted
-- Applies to: TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045
+- Applies to: TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055
 - Requirement: REQ-SRD-134, REQ-DGN-044, REQ-DGN-045
 - Group: Connecting checks
 - Kind: unit
@@ -1129,7 +1130,7 @@
 - Status: Approved
 
 ### TR-CON-010 – Isolation of the connecting checks
-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091
 - Requirement: REQ-SYN-065
 - Group: Connecting checks
 - Kind: setup
@@ -1237,3 +1238,14 @@
 - Credibility aspect: measurement conditions
 - Verified by: known answer
 - Status: Approved
+
+### TR-RDF-001 – Both sides of a replacement are seen
+- Applies to: TC-STR-048, TC-STR-049, TC-STR-050
+- Requirement: REQ-STR-048, REQ-STR-049, REQ-STR-050
+- Group: Replacement checks
+- Kind: setup
+- Text: The check shall require that the pilot reports no warning.
+- Rationale: The pilot accepts today's text too, with a warning; a check on acceptance alone passes without the change.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

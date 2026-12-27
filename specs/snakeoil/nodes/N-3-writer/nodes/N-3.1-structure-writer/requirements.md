@@ -19,6 +19,7 @@
 | 10 | Interface contracts | What the node hands to others | IF-008 |
 | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
 | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
+| 13 | Redefinition writing | Writing what a member replaces | REQ-SWR-072 |
 
 ## Requirements
 
@@ -90,15 +91,15 @@
 ### REQ-SWR-006 – Attribute usages
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write each attribute as a SysML attribute usage with its type and default value.
-- Rationale: Example: `attribute width : Integer = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.
+- Text: The StructureWriter shall write each attribute as a SysML attribute usage with its type and its plain value as a default value.
+- Rationale: Example: `attribute width : Integer default = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-006
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; changed by A-92, signed by maldun 2026-12-27
 
 ### REQ-SWR-007 – Member names
 - Level: low   Subject: StructureWriter
@@ -943,3 +944,17 @@ none
 - Verified by: TC-IFC-008
 - Status: Approved
 - History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request
+
+### REQ-SWR-072 – Write a redefinition
+- Level: low   Subject: StructureWriter
+- Group: Redefinition writing
+- Text: The StructureWriter shall write a member with one replaced type as `:>> name`, and with several as `:>> A::name, B::name`.
+- Rationale: Both forms are accepted by the pilot (tried 2026-12-27).
+- Parent: REQ-STR-048
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-091
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27

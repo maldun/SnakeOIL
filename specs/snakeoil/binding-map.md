@@ -147,6 +147,15 @@
 | REQ-RQW-021 | Version | RequirementWriter |  |  |  |  | open |  | internal step; its effect is held by a fixed item |
 | REQ-RQW-022 | Values of a version | RequirementWriter |  |  |  |  | open |  | internal step; its effect is held by a fixed item |
 | REQ-RQW-023 | Value reference | RequirementWriter |  |  |  |  | open |  | internal step; its effect is held by a fixed item |
+| REQ-STR-048 |  | SnakeOILSystem | FR-2 | set by A-92 | scenario is the witness | TC-STR-048 | fixed |  |  |
+| REQ-STR-049 |  | SnakeOILSystem | FR-2 | set by A-92 | scenario is the witness | TC-STR-049 | fixed |  |  |
+| REQ-STR-050 |  | SnakeOILSystem | FR-2 | set by A-92 | scenario is the witness | TC-STR-050 | fixed |  |  |
+| REQ-DGN-052 |  | SnakeOILSystem | FR-13 | set by A-92 | scenario is the witness | TC-DGN-052 | fixed |  |  |
+| REQ-DGN-053 |  | SnakeOILSystem | FR-13 | set by A-92 | scenario is the witness | TC-DGN-053 | fixed |  |  |
+| REQ-DGN-054 |  | SnakeOILSystem | FR-13 | set by A-92 | scenario is the witness | TC-DGN-054 | fixed |  |  |
+| REQ-DGN-055 |  | SnakeOILSystem | HR-008 | set by A-92 | scenario is the witness | TC-DGN-055 | fixed |  |  |
+| REQ-SRD-138 |  | StructureReader | REQ-STR-048 | set by A-92 | scenario is the witness | TC-SRD-138 | fixed |  |  |
+| REQ-SWR-072 |  | StructureWriter | REQ-STR-048 | set by A-92 | scenario is the witness | TC-SWR-091 | fixed |  |  |
 
 ---
 

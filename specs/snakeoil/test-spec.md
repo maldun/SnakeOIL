@@ -539,6 +539,15 @@
 | TC-CON-038 | REQ-STR-047 | end-to-end | 4 | `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language; the model is translated and the pilot checks the result | both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning | exact (stage 4) |
 | TC-CON-039 | REQ-DGN-047 | end-to-end | 1 | one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault; each is translated | one error at the line of the relation or the attribute and no output; the model without the fault translates without a message | exact (stage 1) |
 | TC-CON-040 | REQ-SRD-080, REQ-SWR-049 | end-to-end | 4 | a method under `@assert_constraint` with a docstring; it is translated and the pilot checks the result | the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning | exact (stage 4) |
+| TC-STR-048 | REQ-STR-048 | end-to-end | 4 (pilot part), 1 | a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated) | exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning | exact |
+| TC-STR-049 | REQ-STR-049 | end-to-end | 4 (pilot part), 1 | classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again | exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot | exact |
+| TC-STR-050 | REQ-STR-050 | end-to-end | 4 (pilot part), 1 | in one file a class with a number and a bound end; in a second file a subclass declaring the number again | the number is written `default =`, the bound end `=`; the pilot accepts both without a warning | exact |
+| TC-DGN-052 | REQ-DGN-052 | end-to-end | 1 | an attribute declared again as a port | exit code 1, no output, one error at the line of the new member naming the class, the member and the general class | exact |
+| TC-DGN-053 | REQ-DGN-053 | end-to-end | 1 | one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits) | the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message | exact |
+| TC-DGN-054 | REQ-DGN-054 | end-to-end | 1 | a general part with an attribute bound to a part's value, and one with a formula; each declared again | exit code 1, no output, one error at the line naming the member and the general class | exact |
+| TC-DGN-055 | REQ-DGN-055 | end-to-end | 1 | a named relation in the general part and a relation of the same name in the derived one | exit code 0; both relations are in the text; exactly one warning at the line of the second, naming it | exact |
+| TC-SRD-138 | REQ-SRD-138 | contract | 1 | the model of the scenario | `replaces` as stated | exact |
+| TC-SWR-091 | REQ-SWR-072 | contract | 1 | a built structure model | both forms of `:>>` | exact |
 | TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
@@ -1040,7 +1049,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-SWR-006
 - Given: A part with width:int=20, gain:float=-1.5, ok:bool=True, name:str="a\"b".
 - When: It is written.
-- Then: The lines are `attribute width : Integer = 20;`, `attribute gain : Real = -1.5;`, `attribute ok : Boolean = true;` and `attribute name : String = "a\"b";`.
+- Then: The lines are `attribute width : Integer default = 20;`, `attribute gain : Real default = -1.5;`, `attribute ok : Boolean default = true;` and `attribute name : String default = "a\"b";`.
 
 ### TC-SWR-007 – Member names as written
 - Verifies: REQ-SWR-007
@@ -4400,3 +4409,57 @@ package Snake {
 - Given: a requirement function and a method that use `c.limt` for `c.limit`
 - When: strict mypy checks the file
 - Then: it reports `limt` at both lines
+
+### TC-STR-048 – A member declared again
+- Verifies: REQ-STR-048
+- Given: a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated)
+- When: it is translated and checked with the pilot
+- Then: exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning
+
+### TC-STR-049 – Declared again over two general types
+- Verifies: REQ-STR-049
+- Given: classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again
+- When: it is translated and checked with the pilot
+- Then: exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot
+
+### TC-STR-050 – A plain value is a default
+- Verifies: REQ-STR-050
+- Given: in one file a class with a number and a bound end; in a second file a subclass declaring the number again
+- When: each file is translated and both results are checked together with the pilot
+- Then: the number is written `default =`, the bound end `=`; the pilot accepts both without a warning
+
+### TC-DGN-052 – A replacement of another kind
+- Verifies: REQ-DGN-052
+- Given: an attribute declared again as a port
+- When: translated
+- Then: exit code 1, no output, one error at the line of the new member naming the class, the member and the general class
+
+### TC-DGN-053 – A type that does not fit
+- Verifies: REQ-DGN-053
+- Given: one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits)
+- When: each is translated
+- Then: the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message
+
+### TC-DGN-054 – Replacing a formula
+- Verifies: REQ-DGN-054
+- Given: a general part with an attribute bound to a part's value, and one with a formula; each declared again
+- When: each is translated
+- Then: exit code 1, no output, one error at the line naming the member and the general class
+
+### TC-DGN-055 – A relation with an inherited name
+- Verifies: REQ-DGN-055
+- Given: a named relation in the general part and a relation of the same name in the derived one
+- When: translated
+- Then: exit code 0; both relations are in the text; exactly one warning at the line of the second, naming it
+
+### TC-SRD-138 – What is replaced
+- Verifies: REQ-SRD-138
+- Given: `class G(Part)` with `x: attribute[float]` and `class L(G)` with `x` again
+- When: the file is read
+- Then: the member of `L` records `G`, the member of `G` records nothing, no message
+
+### TC-SWR-091 – Write a redefinition
+- Verifies: REQ-SWR-072
+- Given: a part with a member that replaces one general type and one that replaces two
+- When: the model is written
+- Then: the lines are `attribute :>> x : Real;` and `attribute :>> A::y, B::y : Real;`

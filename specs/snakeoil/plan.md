@@ -1132,3 +1132,19 @@ Ordered by maldun in the chat (2026-12-25).
 | T-83 | the docstring of a relation (IF-002 v13) | TC-CON-040, IF-002 v13, all stages | T-82 |
 - Approved by:
 - Date:
+
+## Tasks of A-92 (G-REDEFINE)
+
+| Task | What | Green when | Depends on |
+|---|---|---|---|
+| T-88 | plain values written `default =`; golden files and expected texts | TC-SWR-006, the 10 tests above, all stages | A-92 |
+| T-89 | IF-002 v14, the reader records what is replaced, the writer writes `:>>` | TC-STR-048, -049, -050, TC-SRD-138, TC-SWR-091 | T-88 |
+| T-90 | the errors and the warning; README, CHANGELOG | TC-DGN-052 to -055, all stages | T-89 |
+
+G-IMPORT.PAIR also concerns redefined members (REQ-IMP-018, 019): T-89 is not built at the same time.
+
+- T-88 also updates the unit test `test_f6_default_in_attribute_member_is_kept`; the golden files and TC-SWR-006 are changed by the install script and are red until T-88.
+- T-89: IF-002 v14 needs the field `replaces` on `AttributeDef`, `PartUsage`, `PortUsage`, `PortDecl` and `SignaturePort`. The order of the classes is `Hierarchy.order` (`support/inheritance.py`).
+- Demonstrator: after T-88 a subclass may redefine a value by hand in SysML; after T-89 the translator writes `:>>`; after T-90 misfits are reported.
+- Approved by:
+- Date:

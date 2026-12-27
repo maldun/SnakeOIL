@@ -39,6 +39,8 @@
 | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
 | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
 | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
+| 33 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
+| 34 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
 
 ## Requirements
 
@@ -3152,3 +3154,101 @@
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
+
+### REQ-STR-048 – A member declared again
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: The SnakeOILSystem shall write an attribute, part or port that replaces an inherited member as a redefinition of that member.
+- Rationale: Python replaces the member. Example: `attribute :>> power : Integer default = 100;` in `part def BrightLamp :> Lamp`.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-048
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-STR-049 – Declared again over two general types
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: If the replaced name is inherited from two general types of which neither derives from the other, then the SnakeOILSystem shall write the member as a redefinition of both.
+- Rationale: One member stands for both. Example: `attribute :>> A::m, B::m : Real default = 3.0;`.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-049
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-STR-050 – A plain value is a default
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: The SnakeOILSystem shall write the plain value of an attribute as a default value.
+- Rationale: A subclass, also one in a later file, may state another value. Example: `attribute power : Integer default = 60;`. Formulas and bound ends keep `=` (REQ-SWR-069, REQ-SWR-071).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-050
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-DGN-052 – A replacement of another kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a member declares an inherited name with another kind of member, then the SnakeOILSystem shall report an error naming the class, the member and the general type.
+- Rationale: Example: `x: attribute[float]` in the general class, `x: P` (a port) below.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-052
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-DGN-053 – A type that does not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If the type of a member that replaces an inherited one is neither the inherited type nor derived from it, then the SnakeOILSystem shall report an error naming the member and both types.
+- Rationale: The pilot accepts `engine: Banana` over `engine: Engine` without a warning.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-053
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-DGN-054 – Replacing a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a member replaces an inherited attribute that has a formula or a bound end, then the SnakeOILSystem shall report an error naming the member and the general type.
+- Rationale: `=` holds always, and the pilot refuses to redefine it.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-054
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
+
+### REQ-DGN-055 – A relation with an inherited name
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a relation has the name of an inherited relation, then the SnakeOILSystem shall report a warning that both relations hold.
+- Rationale: Python drops the old one; the pilot refuses to redefine a constraint. Both are written, as today.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-055
+- Binding: fixed
+- Status: Draft
+- History: new by A-92, signed by maldun 2026-12-27
