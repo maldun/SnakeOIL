@@ -1458,6 +1458,8 @@ package SnakeOILArchitecture {
     satisfy reqImp024 by system.referenceCheck;
     requirement reqImp025 : Spec_snakeoil::requirements::ReqImp025;
     satisfy reqImp025 by system.reader;
+    requirement reqImp026 : Spec_snakeoil::requirements::ReqImp026;
+    satisfy reqImp026 by system;
 }
 
 // Overall architecture, technology free: approved by maldun on 2026-12-22,

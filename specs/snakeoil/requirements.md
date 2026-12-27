@@ -40,7 +40,7 @@
 | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
 | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
 | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
-| 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016 |
+| 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
 | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
 
 ## Requirements
@@ -3025,7 +3025,7 @@
 ### REQ-IMP-014 – Import forms that come later
 - Level: top   Subject: SnakeOILSystem
 - Group: Import faults
-- Text: If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet.
+- Text: If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module that is not Python's own or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet.
 - Rationale: These forms are wanted and move to later goals (maldun, 2026-12-27); until then nothing may be lost silently (NFR-3). Binding is open: each goal that brings a form takes it out of this list. Not meant: `import engine as e`, which works today and belongs to G-OVERLAY.PLAIN (FR-23). Example: `from engine import *`.
 - Parent: HR-016
 - Priority: Must
@@ -3200,6 +3200,21 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review; Approved confirmed in Emacs on 2026-12-27
+
+### REQ-IMP-026 – Dotted module of Python
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports from a dotted module of Python itself, then the SnakeOILSystem shall report an error saying that this import needs the overlay.
+- Rationale: The core runs nothing, so it cannot use such a module (FR-27). Example: `from collections.abc import Sequence`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-028
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 added by A-91; Approved confirmed in Emacs on 2026-12-27
 
 ## Assumptions
 

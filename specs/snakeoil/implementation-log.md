@@ -1467,3 +1467,9 @@ Approved by: maldun, 2026-11-2
 - Not changed: the value has to name the class that declares the member; `redefines(Sport.engine)` with an inherited `engine` is refused, as before.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 - Stages 0 and 1, in a copy, the parts run on their own: all pass (1036 unit, 1090 acceptance, 21 integration). Of stage 4 only the three import tests with the real pilot and the container were run; they pass.
+
+## A-91: dotted modules of Python need the overlay (G-IMPORT.PAIR), 2026-12-27
+- Status: done. Signed and installed by maldun. REQ-IMP-026; TC-IMP-028 green. In a copy with the code of T-86 both of its cases were red; the own case in `tests/unit/test_import_pair_round04.py` was red before the code too.
+- `model_set.py`, `_dotted`: "'os.path' is a module of Python: importing it needs the overlay". The overlay is unchanged and still runs such a model.
+- Stages 0 and 1, in a copy with the amendment installed: all pass (1037 unit, 1092 acceptance, 21 integration). Stage 4 not run again.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.

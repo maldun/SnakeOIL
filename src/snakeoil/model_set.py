@@ -325,11 +325,7 @@ class ModelSet:
         if top == LANGUAGE or top in OTHER_MODULES:
             return False
         if "." in module:
-            message = (
-                f"the import of '{module}' from a folder is not supported yet: "
-                "only files of the same folder can be imported"
-            )
-            raise self.stop(statement, module, message)
+            raise self.stop(statement, module, _dotted(module))
         # a Python module such as `os` stays what it is today: ignored with a warning
         return self.file_of(module).is_file() or module not in sys.stdlib_module_names
 
@@ -428,6 +424,16 @@ class ImportStopped(Exception):
     def __init__(self, chain: str) -> None:
         super().__init__(chain)
         self.chain = chain
+
+
+def _dotted(module: str) -> str:
+    """The message for a module with a dot in its name (REQ-IMP-014, REQ-IMP-026)."""
+    if module.split(".")[0] in sys.stdlib_module_names:
+        return f"'{module}' is a module of Python: importing it needs the overlay"
+    return (
+        f"the import of '{module}' from a folder is not supported yet: "
+        "only files of the same folder can be imported"
+    )
 
 
 def _later_form(module: str, alias: ast.alias) -> str:

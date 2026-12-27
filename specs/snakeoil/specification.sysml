@@ -58,7 +58,7 @@ package Spec_snakeoil {
         //| | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
         //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
         //| | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
-        //| | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016 |
+        //| | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
         //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
         //|
         //| ## Requirements
@@ -4256,7 +4256,7 @@ package Spec_snakeoil {
         dependency 'REQ-IMP-013:Parent:HR-016' from 'REQ-IMP-013' to 'HR-016';
         dependency 'REQ-IMP-013:Verified by:TC-IMP-013' from 'REQ-IMP-013' to 'TC-IMP-013';
         requirement def <'REQ-IMP-014'> ReqImp014 {
-            doc /* If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet. */
+            doc /* If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module that is not Python's own or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet. */
             attribute '@Title' = "Import forms that come later";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -4494,6 +4494,26 @@ package Spec_snakeoil {
         }
         dependency 'REQ-IMP-025:Parent:HR-017' from 'REQ-IMP-025' to 'HR-017';
         dependency 'REQ-IMP-025:Verified by:TC-IMP-027' from 'REQ-IMP-025' to 'TC-IMP-027';
+        requirement def <'REQ-IMP-026'> ReqImp026 {
+            doc /* If a model file imports from a dotted module of Python itself, then the SnakeOILSystem shall report an error saying that this import needs the overlay. */
+            attribute '@Title' = "Dotted module of Python";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The core runs nothing, so it cannot use such a module (FR-27). Example: `from collections.abc import Sequence`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-028";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 added by A-91; Approved confirmed in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-026:Parent:HR-016' from 'REQ-IMP-026' to 'HR-016';
+        dependency 'REQ-IMP-026:Verified by:TC-IMP-028' from 'REQ-IMP-026' to 'TC-IMP-028';
         //| ## Assumptions
         //|
         requirement def <'REQ-SYN-076'> ReqSyn076 {
@@ -7673,7 +7693,7 @@ package Spec_snakeoil {
         requirement def <'TR-IMP-001'> TrImp001 {
             doc /* Each check shall write its files and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the import checks";
-            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027";
+            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027, TC-IMP-028";
             attribute 'Requirement' = "REQ-IMP-001";
             attribute 'Group' = "Import checks";
             attribute 'Kind' = "setup";
@@ -7710,11 +7730,12 @@ package Spec_snakeoil {
         dependency 'TR-IMP-001:Applies to:TC-IMP-025' from 'TR-IMP-001' to 'TC-IMP-025';
         dependency 'TR-IMP-001:Applies to:TC-IMP-026' from 'TR-IMP-001' to 'TC-IMP-026';
         dependency 'TR-IMP-001:Applies to:TC-IMP-027' from 'TR-IMP-001' to 'TC-IMP-027';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-028' from 'TR-IMP-001' to 'TC-IMP-028';
         dependency 'TR-IMP-001:Requirement:REQ-IMP-001' from 'TR-IMP-001' to 'REQ-IMP-001';
         requirement def <'TR-IMP-002'> TrImp002 {
             doc /* Each set shall hold one fault; the check shall require exactly one error at the line counted in the source, exit code 1 and no new result file. */
             attribute '@Title' = "One fault for each set";
-            attribute 'Applies to' = "TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027";
+            attribute 'Applies to' = "TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027, TC-IMP-028";
             attribute 'Requirement' = "REQ-IMP-008";
             attribute 'Group' = "Import checks";
             attribute 'Kind' = "unit";
@@ -7736,6 +7757,7 @@ package Spec_snakeoil {
         dependency 'TR-IMP-002:Applies to:TC-IMP-017' from 'TR-IMP-002' to 'TC-IMP-017';
         dependency 'TR-IMP-002:Applies to:TC-IMP-018' from 'TR-IMP-002' to 'TC-IMP-018';
         dependency 'TR-IMP-002:Applies to:TC-IMP-027' from 'TR-IMP-002' to 'TC-IMP-027';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-028' from 'TR-IMP-002' to 'TC-IMP-028';
         dependency 'TR-IMP-002:Requirement:REQ-IMP-008' from 'TR-IMP-002' to 'REQ-IMP-008';
         requirement def <'TR-IMP-003'> TrImp003 {
             doc /* The expected lines and golden files shall be written from the requirement texts and the SysML v2 forms, not copied from a run of the translator. */
@@ -14003,6 +14025,18 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-IMP-025'; }
         }
+        verification def <'TC-IMP-028'> TcImp028 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-028";
+            attribute 'Verifies' = "REQ-IMP-026";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated";
+            attribute 'Expected result' = "exit code 1, one error at line 3 naming the module and the overlay, no result file";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-026'; }
+        }
         //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
@@ -19952,9 +19986,18 @@ package Spec_snakeoil {
             attribute 'When' = "each is translated";
             attribute 'Then' = "the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0";
             attribute 'And' = "a model with only `from cars import Car` and the path `c.engine.power` is translated without an error";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-IMP-025'; }
+        }
+        verification def <'TC-IMP-028#scenario'> TcImp028Scenario {
+            attribute '@Title' = "Dotted module of Python";
+            attribute 'Verifies' = "REQ-IMP-026";
+            attribute 'Given' = "one model each with `import os.path` and `from collections.abc import Sequence`, in line 3";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1, one error at line 3 that names the module and the overlay, and no result file";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-IMP-026'; }
         }
     }
     // file: top-level-spec.md

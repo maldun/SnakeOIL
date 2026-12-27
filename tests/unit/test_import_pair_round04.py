@@ -126,6 +126,11 @@ SO = "import snakeoil as so\nimport engine as e\n\n\nclass Car(so.Part):\n    mo
             ["'a.engine'", "not supported yet", "same folder"],
         ),
         (
+            {"car": "import os.path as p\n" + CAR, "engine": ENGINE},
+            "car.pyoil:1:",
+            ["'os.path' is a module of Python", "needs the overlay"],
+        ),
+        (
             {"car": CAR.replace("engine", ".engine")},
             "car.pyoil:1:",
             ["'.engine'", "not supported yet", "`from <module> import <name>`"],

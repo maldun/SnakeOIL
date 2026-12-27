@@ -9,6 +9,7 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
 
 ### Added
+- A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
 - `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
 - A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
 - `from engine import *`, `import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.

@@ -11,7 +11,7 @@ Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created fro
 2. Signed by maldun on 2026-12-27 and copied to their places: `plan.md` (T-84 to T-87, last section), `binding-map.md` (last section), `goals/G-IMPORT.PAIR/plan-gate-proposals.md` (VAL-006, waivers, 24 frozen requirements). REQ-IMP-014 stays open; its 2 errors in `goal_check` are accepted.
 3. Installed by maldun (`staging/import-pair-nodes/`): `model_set.py` and `module_names.py` belong to N-0.
 4. T-84 to T-86 are done (`implementation-log.md`); all tests of TC-IMP are green. Next: T-87, skill `implement-phase`.
-5. A-91 is signed (`amendment-a91-python-modules-need-the-overlay.md`: `import os.path` is an error that points to the overlay). Then: maldun runs `staging/a91/install.sh`, and one branch in `model_set.py` follows.
+5. A-91 is signed, installed and implemented (REQ-IMP-026, TC-IMP-028: `import os.path` is an error that points to the overlay).
 
 **Decided by maldun (2026-12-27).**
 - FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.

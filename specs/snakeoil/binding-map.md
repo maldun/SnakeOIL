@@ -172,6 +172,7 @@
 | REQ-IMP-023 |  | SnakeOILSystem | HR-018 | set at drafting | scenario is the witness | TC-IMP-023 | fixed |  |  |
 | REQ-IMP-024 |  | SnakeOILSystem | HR-018 | set at drafting | scenario is the witness | TC-IMP-024 | fixed |  |  |
 | REQ-IMP-025 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-027 | fixed |  |  |
+| REQ-IMP-026 |  | SnakeOILSystem | HR-016 | set by A-91 | scenario is the witness | TC-IMP-028 | fixed |  |  |
 
 ---
 

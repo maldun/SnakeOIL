@@ -124,6 +124,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | REQ-IMP-023 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
 | REQ-IMP-024 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
 | REQ-IMP-025 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-026 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
 
 ## Agreement
 | Subgoal | Agreed by | Date |
