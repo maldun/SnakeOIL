@@ -1483,4 +1483,4 @@ Approved by: maldun, 2026-11-2
 **For Verify.** T-84 to T-87 and A-91 have not been checked by a fresh session. Look at:
 - `redefines(Sport.engine)` with an inherited `engine` is refused, as before this goal; no requirement says so.
 - REQ-IMP-014 is open and shared, with 2 accepted errors in `goal_check`.
-- The full SysML parse of `architecture.sysml` had no result when this was written.
+- The full SysML parse of `architecture.sysml` (pilot engine, state of `b757b45`) gives 0 errors and 0 warnings. It takes about 7 minutes (405 s): allow for that in a time limit.
