@@ -34,6 +34,7 @@ First message: "Plan FB-04, a member declared again (skill plan-phase); read spe
 - Approved expected files (`tests/helpers/golden`, protected) will change if `default =` is written; look at them before the plan.
 - Free numbers on 2026-12-27, over all local branches: A-92, REQ-SYN-079, REQ-STR-048, REQ-SRD-138, REQ-SWR-072, REQ-DGN-052, T-88. Other sessions are active (`goal/import.pair`, `goal/verification-marks`), so look again.
 - `goal/verification-marks` and `goal/import.pair` may touch `reader/structure.py` too.
+- **G-IMPORT.PAIR** (from its handover): FB-04 concerns redefined members too, so it is not to be built at the same time as REQ-IMP-018 and 019. Ask maldun where that goal stands before Implement; planning can go on beside it.
 - Only maldun pushes and approves; give the commands.
 
 **Not part of FB-04, open for maldun:** the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080; `Accepted by` of G-CONNECT.VALUE; an independent check of F-35 to F-38 and of F-28, F-29, F-34.
