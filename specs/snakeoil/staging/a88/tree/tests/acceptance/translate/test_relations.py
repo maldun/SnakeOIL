@@ -102,7 +102,8 @@ def test_tc_con_033_a_wrong_member_in_a_formula(tmp_path: Path, case: str) -> No
 
     Example: `g.weight`, which no class declares.
     """
-    # Given a model with this fault
+    # Given the model without the fault, which translates, and the one with it
+    clean(tmp_path / "good", one_relation("g.motor.speed > 0.0"))
     formula, name = FAULTY_PATHS[case]
     source = one_relation(formula)
 
@@ -156,7 +157,11 @@ def test_tc_con_035_a_value_from_itself(tmp_path: Path) -> None:
 
     Example: `total` declared as `total + 1.0`.
     """
-    # Given the attribute declared from itself
+    # Given an attribute declared from another one, which translates, and from itself
+    clean(
+        tmp_path / "good",
+        one_formula("total: attribute[float] = Expression(lambda g: g.speed + 1.0)"),
+    )
     declaration = "total: attribute[float] = Expression(lambda g: g.total + 1.0)"
     source = one_formula(declaration)
 
