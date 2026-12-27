@@ -1446,6 +1446,16 @@ Approved by: maldun, 2026-11-2
 ## T-84: forms of import that come later (G-IMPORT.PAIR), 2026-12-27
 - Status: done. REQ-IMP-014; TC-IMP-014 (4 forms) green, red before. Five own cases in `tests/unit/test_import_pair_round04.py` failed before the code.
 - `model_set.py`: `import *`, `as`, a dotted and a relative import say "not supported yet" and what to write instead. The docstrings no longer call the code a prototype. No other behavior changed.
-- **Question for maldun:** `import os.path` and `from collections.abc import Sequence` (dotted modules of Python itself) are an error, as before. REQ-IMP-014 says so ("from a dotted module"); REQ-SRD-093 as changed by A-90 asks for a warning, as for `import os`. No check covers it. Proposal: the warning, with an amendment that limits REQ-IMP-014 to modules that are not Python's own.
+- **Question for maldun** (answered 2026-12-27: an error in the core, allowed in the overlay; draft A-91): `import os.path` and `from collections.abc import Sequence` (dotted modules of Python itself) are an error, as before. REQ-IMP-014 says so ("from a dotted module"); REQ-SRD-093 as changed by A-90 asks for a warning, as for `import os`. No check covers it. Proposal: the warning, with an amendment that limits REQ-IMP-014 to modules that are not Python's own.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 - Stages 0 and 1, in a copy, each step on its own: all pass except `accept` (1085 passed, 5 failed: TC-IMP-018, 019 and three cases of 027, which belong to T-85 and T-86). Stage 4 (pilot, container) not run.
+
+## T-85: a definition has to be imported to be named (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-025; TC-IMP-027 green (3 cases were red). Own tests first: `tests/unit/test_names_not_imported.py`, 6 of its cases were red.
+- `FileImports.named_parts` gives the parts a file can name; `parts` stays for paths and general types. Both readers use it. The message: "'Engine' is in another file: import it to use its name".
+- Found beyond the scenario: the parameter of a constraint method (`def constraint(self, e: Engine)`) accepted such a name too; it is refused now. `Ref[Engine]` and `Many[Engine]` were refused without naming `Engine`; they give the new message.
+- **Different from the plan:** the error of a state machine is at the line of `subject` only for a name that lacks its import. For a name that no file has it stays at the class, as REQ-SRD-052 demands.
+- `structure.MachineFactory` has a third argument (the parts that can be named). It is internal to N-2; no interface changed.
+- Amendment A-91 is drafted (`amendment-a91-python-modules-need-the-overlay.md`), not signed, not built on.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stage 0 and 1, in a copy, each step on its own: all pass except `accept` (2 failed: TC-IMP-018 and 019, which belong to T-86). Stage 4 not run.

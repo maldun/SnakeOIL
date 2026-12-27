@@ -9,6 +9,7 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
 
 ### Added
+- A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
 - `from engine import *`, `import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
 - A relation or a formula inside a method or a function is an error, and the overlay follows a renaming of `assert_constraint`, `Expression` or `bind` inside building code.
 - Checks of relations and formulas (A-89): a relation and a condition are truth values, arithmetic takes numbers, a value has the kind of its attribute; a relation that is always true is an error, one that can never hold a warning; `always` in a declared value is refused; the docstring of a relation is written as `doc`. A member named like a feature of a constraint (`result`, `that`, ...) is refused in a relation.

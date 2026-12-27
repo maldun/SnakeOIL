@@ -7,7 +7,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 import ast
 import math
 import re
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -56,7 +56,12 @@ from snakeoil.reader.connections import (
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
-from snakeoil.support.imports import FileImports, ParsedFile, type_names
+from snakeoil.support.imports import (
+    FileImports,
+    ParsedFile,
+    not_imported,
+    type_names,
+)
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
@@ -125,7 +130,7 @@ class MachineReader(Protocol):
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None: ...
 
 
-MachineFactory = Callable[["_Reader", Hierarchy], MachineReader]
+MachineFactory = Callable[["_Reader", Hierarchy, Mapping[str, PartDef]], MachineReader]
 """Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
 
 
@@ -422,7 +427,7 @@ class _Reader:
         parts = self.imports.parts | {p.name: p for p in model.parts}
         imports = self.imports
         hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
-        reader = self.machines(self, hierarchy)
+        reader = self.machines(self, hierarchy, imports.named_parts(model.parts))
         for node in nodes:
             self.formulas_in_actions(node)
             machine = reader.machine(node)
@@ -1215,7 +1220,10 @@ class _Reader:
             return inner.id
         if isinstance(inner, ast.Name) and self.alias_as_type(inner, inner.id):
             return None
-        message = f"{form} needs a part class of the model for '{name}'"
+        if isinstance(inner, ast.Name) and inner.id in self.imports.parts:
+            message = not_imported(inner.id)
+        else:
+            message = f"{form} needs a part class of the model for '{name}'"
         self.problem(inner, name, message)
         return None
 
