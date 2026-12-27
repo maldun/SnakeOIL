@@ -96,5 +96,5 @@ The pinned pilot accepts this text, also a constraint in a part that specializes
 ## Install
 After signing: the documents, the red tests and the install script are staged in `staging/a88/`; maldun runs the script.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-27
