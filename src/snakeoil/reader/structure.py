@@ -840,10 +840,8 @@ class _Reader:
         """A method under `@assert_constraint`: a relation with its name."""
         for d in function.decorator_list:
             self.check_decorator(d, function.name, ("assert_constraint",))
-        if ast.get_docstring(function) is not None:
-            message = f"the docstring of '{function.name}' is not written yet"
-            self.problem(function, function.name, message, "warning")
-        member = AssertConstraint(function.name, Const(True), function.lineno)
+        doc = doc_lines(ast.get_docstring(function, clean=False))
+        member = AssertConstraint(function.name, Const(True), function.lineno, doc)
         self.formulas.append(Formula(owner, function, member))
         return member
 

@@ -180,10 +180,17 @@ def _binding_line(binding: Binding, pad: str) -> str:
     return f"{pad}bind {first} = {second};"
 
 
-def _relation_line(relation: AssertConstraint, pad: str) -> str:
-    """`assert constraint name { formula }` (REQ-SWR-070)."""
+def _relation_lines(relation: AssertConstraint, pad: str) -> list[str]:
+    """`assert constraint name { formula }`, on several lines with a documentation.
+
+    Requirements: REQ-SWR-070, REQ-SWR-049.
+    """
     name = "" if relation.name is None else f"{quote(relation.name)} "
-    return f"{pad}assert constraint {name}{{ {render(relation.formula, '')} }}"
+    head, formula = f"{pad}assert constraint {name}{{", render(relation.formula, "")
+    if not relation.doc:
+        return [f"{head} {formula} }}"]
+    inside = pad + INDENT
+    return [head, *doc_block(relation.doc, inside), f"{inside}{formula}", f"{pad}}}"]
 
 
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
@@ -194,7 +201,7 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     if isinstance(member, Binding):
         return [_binding_line(member, pad)]
     if isinstance(member, AssertConstraint):
-        return [_relation_line(member, pad)]
+        return _relation_lines(member, pad)
     name = quote(member.name)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)

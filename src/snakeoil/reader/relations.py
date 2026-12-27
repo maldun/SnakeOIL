@@ -25,10 +25,10 @@ from snakeoil.model import (
     Path,
 )
 from snakeoil.reader.connections import Formula, Report, ValueTypes
-from snakeoil.reader.demand import BodyReader, demand_of, parts, too_large
+from snakeoil.reader.demand import BodyReader, demand_of, is_false, parts, too_large
 from snakeoil.support.expressions import Expressions, Stop, operands
 from snakeoil.support.inheritance import Hierarchy
-from snakeoil.support.reader_constants import KIND_OF_SCALAR, TRUTH
+from snakeoil.support.reader_constants import KIND_OF_SCALAR, NUMBER, TRUTH
 from snakeoil.support.rendering import render
 
 
@@ -51,30 +51,48 @@ class FormulaReader:
         Requirements: REQ-SRD-135, REQ-SRD-136, REQ-SRD-137.
         """
         member = formula.member
-        label = member.name or "assert_constraint"
         try:
             if isinstance(formula.node, ast.FunctionDef):
                 expression = self.method(part, formula.node)
             else:
-                expression = self.lambda_(part, formula.node, label)
+                expression = self.lambda_(part, formula.node, member)
             self.check(part, member, expression, formula.node)
         except Stop as stop:
             self.report(stop.node, stop.name, stop.message)
             return
         member.formula = expression
 
-    def lambda_(self, part: PartDef, call: ast.Call, label: str) -> Expr:
+    def lambda_(
+        self,
+        part: PartDef,
+        call: ast.Call,
+        member: AssertConstraint | AttributeDef,
+    ) -> Expr:
         """`(lambda g: formula)`: one argument, the lambda of one parameter."""
+        label = member.name or "assert_constraint"
         match call:
             case ast.Call(args=[ast.Lambda() as lam], keywords=[]) if _one(lam.args):
                 expressions = self.expressions(part, lam.args.args[0].arg)
-                expression, _ = demand_of(lam.body, expressions)
+                expression, always = demand_of(lam.body, expressions)
                 if parts(expression) > self.max_parts:
                     raise too_large(call, label, self.max_parts)
+                if always and isinstance(member, AttributeDef):
+                    message = f"'{label}' is a value: it holds at no special time"
+                    raise Stop(call, label, f"{message}, write it without always")
+                self.demands_something(call, label, expression)
                 return expression
         shown = call.func.id if isinstance(call.func, ast.Name) else label
         message = f"write {shown}(lambda g: ...) with one parameter"
         raise Stop(call, label, message)
+
+    def demands_something(self, call: ast.Call, label: str, expression: Expr) -> None:
+        """Warn for a relation that can never hold (REQ-DGN-051).
+
+        One that is constantly true is refused in `check`.
+        """
+        if _is_relation(call) and is_false(expression):
+            message = f"the relation '{label}' can never hold"
+            self.report(call, label, message, "warning")
 
     def method(self, part: PartDef, function: ast.FunctionDef) -> Expr:
         """The method under `@assert_constraint`, read like a constraint function.
@@ -97,6 +115,10 @@ class FormulaReader:
         for name, statement in body.unused:
             message = f"the name '{name}' is not used"
             self.report(statement, name, message, "warning")
+        for line in body.false_lines:
+            message = f"the relation '{function.name}' can never hold"
+            place = ast.Pass(lineno=line, col_offset=function.col_offset)
+            self.report(place, function.name, message, "warning")
         if body.constraint is not None:
             return body.constraint
         demands = [condition.expr for condition in body.conditions]
@@ -112,13 +134,39 @@ class FormulaReader:
         expression: Expr,
         node: ast.AST,
     ) -> None:
-        """The kinds of the values fit, and no attribute is its own value.
+        """The kinds of the values fit, and a formula says something.
 
-        Requirements: REQ-DGN-047, REQ-DGN-048.
+        Requirements: REQ-DGN-047, REQ-DGN-048, REQ-DGN-051.
         """
         kind = self.kind(part, expression, node)
         if isinstance(member, AssertConstraint):
-            return
+            self.check_relation(member, expression, kind, node)
+        else:
+            self.check_value(member, expression, kind, node)
+
+    def check_relation(
+        self,
+        member: AssertConstraint,
+        expression: Expr,
+        kind: str | None,
+        node: ast.AST,
+    ) -> None:
+        label = member.name or "assert_constraint"
+        if kind not in (None, TRUTH):
+            shown = render(expression, "")
+            message = f"'{label}' must be a truth value, but '{shown}' is {kind}"
+            raise Stop(node, label, message)
+        if _is_true(expression):
+            message = f"the relation '{label}' demands nothing"
+            raise Stop(node, label, message)
+
+    def check_value(
+        self,
+        member: AttributeDef,
+        expression: Expr,
+        kind: str | None,
+        node: ast.AST,
+    ) -> None:
         if _names(expression, member.name):
             message = f"'{member.name}' is given by a formula that names itself"
             raise Stop(node, member.name, message)
@@ -140,16 +188,41 @@ class FormulaReader:
             case Compare(left=left, right=right):
                 self.compared(part, left, right, node)
                 return TRUTH
-        kinds = [self.kind(part, child, node) for child in operands(expression)]
-        match expression:
             case BoolOp() | Not() | Implies():
-                return TRUTH
-            case Neg():
-                return kinds[0]
-            case BinOp() | Cond():
-                first, second = kinds[-2:]
-                return first if first == second else None
+                return self.of_operands(part, expression, TRUTH, node)
+            case BinOp() | Neg():
+                return self.of_operands(part, expression, NUMBER, node)
+            case Cond(condition=condition, then=then, otherwise=otherwise):
+                self.needs(part, condition, TRUTH, node)
+                return self.common(part, then, otherwise, node)
         return None
+
+    def of_operands(
+        self, part: PartDef, expression: Expr, wanted: str, node: ast.AST
+    ) -> str:
+        """An operator that takes and gives one kind."""
+        for child in operands(expression):
+            self.needs(part, child, wanted, node)
+        return wanted
+
+    def needs(self, part: PartDef, child: Expr, wanted: str, node: ast.AST) -> None:
+        """The operand is of the wanted kind, or its kind is not told."""
+        kind = self.kind(part, child, node)
+        if kind and kind != wanted:
+            shown = render(child, "")
+            message = f"'{shown}' is {kind}, where {wanted} is needed"
+            raise Stop(node, shown, message)
+
+    def common(
+        self, part: PartDef, first: Expr, second: Expr, node: ast.AST
+    ) -> str | None:
+        """The one kind of the two branches of a condition."""
+        one, other = self.kind(part, first, node), self.kind(part, second, node)
+        if one and other and one != other:
+            a, b = render(first, ""), render(second, "")
+            message = f"'{a}' is {one} and '{b}' is {other}: a value has one kind"
+            raise Stop(node, a, message)
+        return one if one == other else None
 
     def compared(self, part: PartDef, left: Expr, right: Expr, node: ast.AST) -> None:
         first = self.kind(part, left, node)
@@ -185,6 +258,17 @@ def _one(arguments: ast.arguments) -> bool:
     return len(arguments.args) == 1 and not (
         extra or arguments.vararg or arguments.kwarg
     )
+
+
+def _is_relation(call: ast.Call) -> bool:
+    return isinstance(call.func, ast.Name) and call.func.id == "assert_constraint"
+
+
+def _is_true(expression: Expr) -> bool:
+    """Constantly true: `True`, or only such demands joined with `and`."""
+    if isinstance(expression, BoolOp) and expression.op == "and":
+        return all(map(_is_true, expression.operands))
+    return isinstance(expression, Const) and expression.value is True
 
 
 def _names(expression: Expr, name: str) -> bool:

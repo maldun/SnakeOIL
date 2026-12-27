@@ -211,6 +211,7 @@ class AssertConstraint:
     name: str | None
     formula: "Expr"
     line: int
+    doc: list[str] = field(default_factory=list)  # IF-002 v13
 
 
 Member = (

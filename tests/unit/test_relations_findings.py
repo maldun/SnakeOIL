@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Findings of the fourth verification of G-CONNECT.VALUE (F-25 to F-27, F-33)."""
+"""Findings of the fourth verification of G-CONNECT.VALUE (F-25, F-26, F-33)."""
 
 import io
 from pathlib import Path
@@ -90,25 +90,6 @@ def test_such_a_name_is_free_outside_a_relation(tmp_path: Path) -> None:
 
     # When translated / Then it is written
     assert "attribute total : Real = result;" in clean(tmp_path, source)
-
-
-@pytest.mark.req("REQ-SYN-077")
-def test_a_docstring_of_a_relation_is_not_dropped_silently(tmp_path: Path) -> None:
-    """F-27: the text is not written yet, so the run says so.
-
-    Example: a docstring under `@assert_constraint`.
-    """
-    # Given a relation with a docstring
-    source = method('"""It moves."""', "return self.speed > 0.0")
-
-    # When translated
-    result = translate(tmp_path, source)
-
-    # Then it is written, with one warning about the docstring
-    assert result.code == 0, result.err
-    ((_, kind, message),) = problems(result.err)
-    assert kind == "warning"
-    assert "docstring" in message
 
 
 @pytest.mark.req("REQ-SYN-077")

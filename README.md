@@ -34,7 +34,8 @@ A part class can say that two values or ports are the same, or connect the ports
 | `total: attribute[float] = Expression(lambda g: g.chassis + g.motor.speed)` | `attribute total : Real = chassis + motor.speed;` |
 
 - A formula may name the members a part has or inherits, also through its parts (`g.motor.speed`).
-- A text is not compared with a number, and a value fits the type of its attribute; only number, text and truth value are told apart. Units are not checked.
+- A relation and a condition are truth values, arithmetic takes numbers, and a value has the kind of its attribute; only number, text and truth value are told apart. Units are not checked.
+- A relation that is always true is an error, one that can never hold a warning. The docstring of the longer form is written as `doc`.
 - `Expression` is only the value of an attribute. Both names stand in a part class of the top level.
 
 ## Documentation

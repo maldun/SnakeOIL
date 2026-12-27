@@ -1422,3 +1422,8 @@ Approved by: maldun, 2026-11-2
 - Left: F-28, F-29, F-34 (minor); F-30 to F-32 are A-89.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+## T-82, T-83: A-89, 2026-12-27
+- Status: done. Kinds of formulas (`reader/relations.py`), relations that are constantly true (error) or false (warning), `always` in a declared value refused; `AssertConstraint.doc` (IF-002 v13), written as `doc` inside the constraint. The warning of F-27 is gone; its unit test is removed (TC-CON-040 holds the behaviour).
+- **Chosen here, in no requirement:** "constantly true" is `True` or only such demands joined with `and`; "constantly false" is as for requirements (`is_false`). A declared truth value may be constant.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
