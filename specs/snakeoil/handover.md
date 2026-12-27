@@ -1,25 +1,56 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-27, night): Implement is done, Verify is next
+## Start here for G-IMPORT.PAIR (2026-12-28): Verify is next
 
-Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created from `goal/connect.value` at `337956d`, merged with it again at `02b5b4e` (after Verify 5 of G-CONNECT.VALUE, signed by maldun; the fixes of F-28, F-29 and F-34 to F-38 came later and are not verified independently). Not pushed. The sections below belong to G-CONNECT and G-BEHAVIOR.
+First message for the fresh session, started in this worktree: `/verify-phase G-IMPORT.PAIR`, then "read the first section of `specs/snakeoil/handover.md`".
 
-**State.** Goal Agreed. Approved by maldun: HR-013 to HR-021, REQ-IMP-001 to 025, the scenarios TC-IMP-001 to 027 (`test-spec.md`; approval in `review-log.md`). Signed: amendment A-90 (relative imports are an error), installed with the tests by maldun; `tls-addendum-import-scope.md`, merged into `top-level-spec.md`. T-84 to T-87 and A-91 are implemented; all stages pass.
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, pushed by maldun at `398e8b1`. Parent: `goal/connect.value`, merged last at `02b5b4e` (after its Verify 5); it has two newer commits, only documents.
 
-**Next, in this order:**
-1. Installed by maldun (`staging/a90/`); TR-IMP-001 to 006 and the reworded TC-IMP-021 are approved by maldun (`review-log.md`). Contents: A-90, TR-IMP-001 to 006, the tests of TC-IMP-001 to 027. The install also reworded the approved scenario TC-IMP-021 (`bind` cannot reach `box.drive.speed`; now the speeds share the imported unit type `Rpm`). Tried in a copy: red are TC-IMP-014, 018, 019, 027 (three of the five uses) and the set of TC-IMP-019 in TC-IMP-026 (real pilot); all others are green on the prototype code. 24 planted faults were all found. A throwaway fix turned all red ones green but two cases of TC-IMP-027 (parameter, machine subject): their messages must name `Engine`, and the one of the machine must stand at the line of `subject`.
-2. Signed by maldun on 2026-12-27 and copied to their places: `plan.md` (T-84 to T-87, last section), `binding-map.md` (last section), `goals/G-IMPORT.PAIR/plan-gate-proposals.md` (VAL-006, waivers, 24 frozen requirements). REQ-IMP-014 stays open; its 2 errors in `goal_check` are accepted.
-3. Installed by maldun (`staging/import-pair-nodes/`): `model_set.py` and `module_names.py` belong to N-0.
-4. T-84 to T-87 are done (`implementation-log.md`, with the points for Verify). Next: Verify in a fresh session, skill `verify-phase`. maldun can try VAL-006 with `docs/imports.md`.
-5. A-91 is signed, installed and implemented (REQ-IMP-026, TC-IMP-028: `import os.path` is an error that points to the overlay).
+**What to verify.** The whole import feature, not only the last commits. Most of it was written as prototype round 04 and kept.
+
+| Commits | Contents |
+|---|---|
+| `153b640` | prototype round 04: `model_set.py`, `module_names.py`, `support/imports.py`, `translate.py` (several results), `refcheck/together.py` (`check --together`), reader and writer (older than the plan) |
+| `e2654e1`, `feda6f7`, `cd1c9f2`, `7315583` | plan package, red tests, A-90; `7315583` is the signed plan and the base for the comparison of protected files (no `plan-baseline` tag was set) |
+| `548b3a6`, `0c78a6f`, `4bb8665`, `6314b81` | T-84 to T-87 |
+| `b757b45` | A-91 |
+| `398e8b1` | log only |
+
+**Measure it against.**
+- `goals/G-IMPORT.PAIR/goal.md`: OC-1 to OC-3, OC-5. VAL-006 is maldun's and belongs to Validate.
+- `requirements.md`: REQ-IMP-001 to 026; `test-spec.md`: TC-IMP-001 to 028; `test-requirements.md`: TR-IMP-001 to 006.
+- `plan.md`, last section; `binding-map.md`, last section; `goals/G-IMPORT.PAIR/plan-gate-proposals.md` (waivers, frozen requirements), signed.
+- Amendments: `amendment-a90-…` and `amendment-a91-python-modules-need-the-overlay.md`, both signed.
+- `feedback/FB-01.md`: resolved by T-86 according to the implementer; its status is still `New`.
+
+**Protected files since the signed plan.** Only `b757b45` changed any, by maldun's run of `staging/a91/install.sh`: the new `test_import_python_modules.py`, `test-requirements.md` (TC-IMP-028 in two lists), and one line each in REQ-IMP-014 and REQ-SRD-093 (frozen G-MVP, row in "Joint amendments"). Confirm it with `git diff 7315583..HEAD`.
+
+**Reported by the implementer, not proof.** Details in `implementation-log.md`, T-84 to T-87 and A-91.
+- All steps of `stages.yaml` passed in a copy, run in parts, not once through `run_stages.py`: 1047 unit, 1092 acceptance, 21 integration, 99 slow tests without a skip.
+- The parse of `architecture.sysml` gives 0 errors, 0 warnings.
+
+**Look closely at** (choices no requirement settles, or places with little evidence):
+1. `redefines(Sport.engine)` with an inherited `engine` is refused; no requirement says so.
+2. A state machine: a subject that is not imported is reported at the `subject` line, an unknown one at the class (REQ-SRD-052). The note of T-85 in the plan says the error moves to the `subject` line, without this difference.
+3. The parameter of `def constraint(self, e: Engine)` is refused if `Engine` is not imported; only a unit test covers it.
+4. `review-log.md` has no row for REQ-IMP-026 and TC-IMP-028. REQ-IMP-026 is Approved in its file; the scenario came with the signed A-91.
+5. FB-01 also names guards and constraints. They were right when tried on `337956d` without the pilot; no code was changed for them.
+
+**Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: old errors of the overlay only, none about imports.
+
+**How to run the checks.**
+- The worktree has no `.venv` and no `third_party`. Work in a clean clone or copy and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`.
+- Times, with parts run side by side: stages 0 and 1 half a minute; stage 4 six minutes in six parts; the SysML parse 405 s, so give it a limit of at least 9 minutes.
+- `run_stages.py` stops at the first red step.
+
+**Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. Commit by path; maldun pushes.
+
+**After Verify.** Merge into the parent's branch (`commit-phase`), not into `main`. Tell the FB-04 plan (branch `goal/connect.value`) the result: it touches `redefines` too and waits for REQ-IMP-018 and 019.
 
 **Decided by maldun (2026-12-27).**
 - FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.
-- FB-01 belongs to this goal. Tried on `337956d`, without the pilot: only `redefines` is still wrong; guards and constraints are right.
-- `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014, binding open).
-- `import os` stays a warning until G-OVERLAY.PLAIN.
-
-**Careful with.** FB-04 (a member declared again) concerns redefined members too: do not build it at the same time as REQ-IMP-018 and 019. The worktree has no `.venv` and no `third_party`: use `../../../.venv/bin` with `PYTHONPATH=src`.
+- `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014).
+- `import os` stays a warning until G-OVERLAY.PLAIN; `import os.path` is an error that points to the overlay (A-91).
 
 ## Start here (2026-12-27, late): variant 3 is verified and merged
 
