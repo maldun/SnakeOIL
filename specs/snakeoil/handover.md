@@ -1,5 +1,38 @@
 # Handover: SnakeOIL
 
+## Start here for G-CHECK.NEWTON (2026-12-27: prototype round 08 done, next is Plan)
+
+**State.** Round 08 is built, tried and pushed on `prototype/newton` (`5dba914`, worktree `.claude/worktrees/prototype-newton`).
+maldun's verdicts (chat, 2026-12-27): FR-28, NFR-3, FR-13, NFR-14 **met**. **Open for maldun:** the signatures of
+`prototype/rounds/08/prototype-report.md` (with its carry-over table, filled as the agent suggests) and `validation.md`.
+
+**Next: Plan of G-CHECK.NEWTON** (Sonnet, skill `plan-phase`), in this worktree. Implement still needs G-BEHAVIOR.DEMAND
+merged (not looked at on 2026-12-27).
+
+**Read first** (on `prototype/newton`, not on this branch): `rounds/08/prototype-report.md`,
+`ideas/checking-findings-notes.md`; try it with `python3 rounds/08/try/walkthrough.py STEP`.
+
+**What round 08 showed**
+- One command: assumptions (z3), proofs (Lean 4.15 with Mathlib) in the closed box, a table of the claims with floats.
+- A proof is watched with `strace` outside the box; an attempt to start a program, use the network or touch a file that
+  was not given makes every claim "not proved". No false alarm on 51 saved proofs. NFR-14 stays as written.
+- Messages: file and line of the model, what changed since all was proved, a counterexample with exact fractions, lemmas
+  named `definition__what`.
+- A claim can be true of a wrong method (`converges` limited one side only; fixed in the round's copy).
+
+**For Plan to settle**
+1. How the author marks the output (the round used `@so.output`).
+2. Is the naming of lemmas a rule or a recommendation?
+3. May the check write a record beside the model (`*.proved.json`)?
+4. How is a claim about rounded numbers written? All four have one, proved by hand: `ideas/rounding-notes.md`.
+
+**Beside the goal** (ideas, nothing decided): maldun's idea of standard questions for every numerical method (exists,
+unique, converges, correct), `ideas/numerical-defaults-notes.md`; proposed as a goal of its own under G-CHECK.
+
+**Out of date below:** the next free numbers and the table of lines of work. Other branches have moved since 2026-12-24
+(G-CONNECT.VALUE, G-IMPORT.PAIR, amendments up to at least A-90); look them up in all branches and in their handovers.
+Check too whether the top-level spec changed elsewhere before Plan.
+
 ## Start here (2026-12-24, evening): something new is explored first, NEWTON waits before Plan
 
 **Next: maldun explores another topic in a fresh session** (Opus, skill `explore-phase`). It is not written down here which one: ask. The gate of Explore for NEWTON is signed; NEWTON goes on afterwards with prototype round 08.
