@@ -1401,3 +1401,14 @@ Approved by: maldun, 2026-11-2
 - F-17: the missing Given/When/Then comments and one missing `Example:` line (`test_inherited_members_rules.py`) added. `test_doc_check.py --tests-dir tests`: 109 errors, all in other files.
 - Own run, not verification: unit 965 passed, 2 deselected; `ruff format --check` and `ruff check` on `src tools tests` clean. The other stages were not run.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-76 to T-81: relations and formulas (A-88, variant 3), 2026-12-27
+- Status: done. One commit for the six tasks, because they share the reader and the model.
+- Library `assert_constraint` and `Expression`; IF-002 v12 (`AssertConstraint`, `AttributeDef.formula`); new `reader/relations.py` (N-2, wired in `reader/__init__.py`), which reads the formulas when all parts are known and uses `BodyReader` of N-2.2; writer and overlay. `read_source` takes `max_parts`, so the limit holds for relations too.
+- Example `examples/relations.pyoil`; the pinned pilot accepts its SysML. TC-CON-038 (pilot) passed once on its own.
+- Own tests: `tests/unit/test_relations_edges.py`.
+- Protected tests, two mistakes of mine, corrected in the staged copy for maldun to install (`staging/a88/fix-tests.sh`): four checks of TC-CON-033 and 035 passed before the code (they got a counter-case); TC-CON-032 looked for `part def A {` where a subclass is written `part def A :> G {`, and its import order failed the lint.
+- **Chosen here, in no requirement:** a relation or formula in a nested part class or a `@usage` context is an error; an unused local name of the longer form is a warning; several `assert`s are joined with `and`; `always(...)` in a formula means the same as without.
+- **Not covered:** arithmetic with a text (`g.label + g.speed`) gets no message; a relation that is false whatever the values (`assert False`) gets none, unlike a requirement; two attributes whose formulas name each other get none.
+- LLS change log: no open requirement added, changed or dropped.
+

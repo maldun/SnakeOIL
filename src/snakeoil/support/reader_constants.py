@@ -64,3 +64,11 @@ CONSTANT_COMPARISONS: Final[MappingProxyType[type, Callable[[Any, Any], Any]]] =
         }
     )
 )
+
+# the kinds of values that a formula tells apart (REQ-DGN-047)
+NUMBER: Final = "a number"
+TEXT: Final = "a text"
+TRUTH: Final = "a truth value"
+KIND_OF_SCALAR: Final = MappingProxyType(
+    {"int": NUMBER, "float": NUMBER, "str": TEXT, "bool": TRUTH}
+)

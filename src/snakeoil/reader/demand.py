@@ -80,7 +80,7 @@ def constant_value(node: ast.expr, name: str) -> Const:
     return Const(result)
 
 
-def _inner(expression: Expr) -> list[Expr]:
+def operands(expression: Expr) -> list[Expr]:
     """The expressions right inside this one."""
     members = [getattr(expression, f.name) for f in fields(expression)]
     flat = [e for m in members for e in (m if isinstance(m, list) else [m])]
@@ -96,7 +96,7 @@ def parts(expression: Expr) -> int:
     counted: dict[int, int] = {}
     waiting = [expression]
     while waiting:
-        inner = _inner(waiting[-1])
+        inner = operands(waiting[-1])
         missing = [e for e in inner if id(e) not in counted]
         if missing:
             waiting += missing
@@ -181,7 +181,7 @@ def _names_read(statements: list[ast.stmt]) -> set[str]:
     }
 
 
-def _demanded(node: ast.expr, expressions: Expressions) -> tuple[Expr, bool]:
+def demand_of(node: ast.expr, expressions: Expressions) -> tuple[Expr, bool]:
     """An expression, unwrapped from `always(...)`."""
     match node:
         case ast.Call(func=ast.Name(id="always"), args=[inner], keywords=[]):
@@ -288,7 +288,7 @@ class BodyReader:
         if _is_true(ast.Return(value=value)):
             message = "the constraint demands nothing"
             raise Stop(self.function, self.function.name, message)
-        self.body.constraint, self.body.always = _demanded(value, self.expressions)
+        self.body.constraint, self.body.always = demand_of(value, self.expressions)
         self.grow(self.body.constraint)
         if is_false(self.body.constraint):
             self.body.false_lines.append(value.lineno)
@@ -314,7 +314,7 @@ class BodyReader:
             raise unsupported(statement, "assert with a message")
         if isinstance(statement.test, ast.Tuple):
             raise unsupported(statement, "assert of a tuple: it is always true")
-        expression, always = _demanded(statement.test, self.expressions)
+        expression, always = demand_of(statement.test, self.expressions)
         demanded = expression
         if guards:
             guard = guards[0] if len(guards) == 1 else BoolOp("and", guards)

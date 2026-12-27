@@ -27,6 +27,7 @@ from snakeoil import vocabulary
 from snakeoil.constants import LANGUAGE, OTHER_MODULES, SUFFIX
 from snakeoil.file_limits import WrongLimits, read_limits
 from snakeoil.overlay.constants import (
+    CLASS_FORMS,
     LANGUAGE_CALLS,
     NO_DECORATOR,
     NO_FUNCTION,
@@ -402,29 +403,44 @@ def _is_kept(run: Run, node: ast.stmt) -> bool:
     return False
 
 
-def _is_bind(run: Run, func: ast.expr) -> bool:
-    """`bind` of the language: by its name, an alias or `snakeoil.bind`.
+def _is_form(run: Run, func: ast.expr, form: str) -> bool:
+    """A name of the language: by itself, an alias or `snakeoil.<name>`.
 
     A function of the model with that name is not it.
     """
     if isinstance(func, ast.Name):
         value = run.namespace.get(func.id)
-        return value is vocabulary.bind or (value is None and func.id == "bind")
+        wanted = getattr(vocabulary, form)
+        return value is wanted or (value is None and func.id == form)
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
-        return func.attr == "bind" and run.namespace.get(func.value.id) is snakeoil
+        return func.attr == form and run.namespace.get(func.value.id) is snakeoil
     return False
 
 
 def _unseen(run: Run, node: ast.stmt) -> None:
-    for call in ast.walk(node):
-        if not isinstance(call, ast.Call):
+    for found in ast.walk(node):
+        _decorators(run, found)
+        if not isinstance(found, ast.Call):
             continue
-        name = getattr(call.func, "id", "")
-        if _is_bind(run, call.func):
-            place = "in a class of its own at the top level"
-            raise _lost(run, "bind", call.lineno, place)
+        name = getattr(found.func, "id", "")
+        _class_form(run, found.func)
         if name in UNSEEN_CALLS:
-            raise _lost(run, name, call.lineno)
+            raise _lost(run, name, found.lineno)
+
+
+def _decorators(run: Run, node: ast.AST) -> None:
+    """A method under a form of a class is that form, too."""
+    if isinstance(node, ast.FunctionDef):
+        for decorator in node.decorator_list:
+            _class_form(run, decorator)
+
+
+def _class_form(run: Run, func: ast.expr) -> None:
+    """Stop at a form of a class that building code would lose (REQ-DGN-050)."""
+    for form in CLASS_FORMS:
+        if _is_form(run, func, form):
+            place = "in a class of its own at the top level"
+            raise _lost(run, form, func.lineno, place)
 
 
 def _lost(

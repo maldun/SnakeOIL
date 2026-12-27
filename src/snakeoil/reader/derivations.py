@@ -342,7 +342,8 @@ class DerivationReader:
         found = self.host.nested_or_member(statement, owner, parts)
         if found is None:
             return None
-        if not isinstance(found, Perform | Binding):  # these have no name of their own
+        # a perform and a binding have no name of their own, nor has every relation
+        if not isinstance(found, Perform | Binding) and found.name is not None:
             if found.name in names:
                 message = f"the name '{found.name}' is used twice in this context"
                 self.host.problem(statement, found.name, message)

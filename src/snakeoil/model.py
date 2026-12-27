@@ -26,6 +26,7 @@ class AttributeDef:
     default: int | float | str | bool | None
     line: int
     bound: tuple[str, str] | None = None  # IF-002 v11: (member name, attribute name)
+    formula: "Expr | None" = None  # IF-002 v12: `Expression(lambda g: ...)`
 
 
 @dataclass
@@ -203,6 +204,15 @@ class NestedPart:
     doc: list[str] = field(default_factory=list)
 
 
+@dataclass
+class AssertConstraint:
+    """A relation that holds for every such part: `assert_constraint(...)` (IF-002 v12)."""
+
+    name: str | None
+    formula: "Expr"
+    line: int
+
+
 Member = (
     AttributeDef
     | PartUsage
@@ -213,6 +223,7 @@ Member = (
     | Interface
     | Perform
     | Binding
+    | AssertConstraint
 )
 
 

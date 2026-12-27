@@ -243,6 +243,28 @@ def bind(first: object, second: object) -> None:
     """
 
 
+def assert_constraint[F: Callable[..., bool]](formula: F) -> F:
+    """State a relation that holds for every such part (REQ-LIB-043).
+
+    `geared = assert_constraint(lambda g: g.a == g.b)`, a bare call, or over a method
+    with `self`. The reader looks at the syntax only; the formula is never evaluated in
+    a translation.
+    """
+    return formula
+
+
+class Expression:
+    """A formula as the value of an attribute (REQ-LIB-043).
+
+    `total: attribute[float] = Expression(lambda g: g.a + g.b)`. The reader looks at
+    the syntax only; the formula is never evaluated in a translation.
+    """
+
+    def __new__(cls, formula: Callable[[Any], object]) -> Any:
+        """The value that stands for the formula when the model runs as Python."""
+        return super().__new__(cls)
+
+
 class Action(metaclass=_Members):
     """Base class of the action definitions: `class IlluminateRegion(Action)` (REQ-LIB-018).
 

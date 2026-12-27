@@ -71,7 +71,9 @@ def render(expression: Expr, parameter: str) -> str:
         case ValueRef(name=name):
             return quote(name)
         case Path(names=names):
-            return ".".join(quote(n) for n in (parameter, *names))
+            # a formula of a part has no parameter in the text
+            start = (parameter,) if parameter else ()
+            return ".".join(quote(n) for n in (*start, *names))
         case Cond() | Not() | Neg():
             return _render_prefixed(expression, parameter)
         case Compare() | BinOp() | BoolOp() | Implies():

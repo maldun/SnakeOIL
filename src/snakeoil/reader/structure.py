@@ -11,13 +11,16 @@ from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, TypeGuard
 
+from snakeoil.constants import MAX_PARTS
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionUsage,
+    AssertConstraint,
     AttributeDef,
     AttributeType,
+    Const,
     ImportDecl,
     Interface,
     Member,
@@ -39,10 +42,16 @@ from snakeoil.reader.actions import (
 )
 from snakeoil.reader.connections import (
     EndResolver,
+    Formula,
+    Report,
     ValueTypes,
     bind_call,
     bound_value,
+    formula_call,
+    formula_value,
     is_own_value,
+    is_relation_decorator,
+    relation,
 )
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
@@ -120,6 +129,16 @@ MachineFactory = Callable[["_Reader", Hierarchy], MachineReader]
 """Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
 
 
+class FormulaReading(Protocol):
+    """What the structure reader needs of the formula reader (N-2, A-88)."""
+
+    def read(self, part: PartDef, formula: Formula) -> None: ...
+
+
+FormulaFactory = Callable[[Hierarchy, ValueTypes, Report, int], FormulaReading]
+"""Makes the formula reader of one file; N-2 wires it in (`reader/__init__.py`)."""
+
+
 class _Reader:
     """Reads one model file; problems go to the diagnostics."""
 
@@ -129,10 +148,14 @@ class _Reader:
         diagnostics: Diagnostics,
         machines: MachineFactory,
         imports: FileImports,
+        formulas: FormulaFactory,
+        max_parts: int,
     ) -> None:
         self.file = file
         self.imports = imports
         self.machines = machines
+        self.formula_factory, self.max_parts = formulas, max_parts
+        self.formulas: list[Formula] = []
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
@@ -248,6 +271,7 @@ class _Reader:
                 machines.append(node)
             self.read_definition(kind, node, model)
         self.report_conflicts(classes, model)
+        self.read_formulas(model)
         self.read_derivations(tree, model, derived)
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
@@ -266,6 +290,19 @@ class _Reader:
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def read_formulas(self, model: StructureModel) -> None:
+        """Read the formulas of the parts; all of their members are known now."""
+        reader = self.formula_factory(
+            self.hierarchy, self.types, self.problem, self.max_parts
+        )
+        parts = {part.name: part for part in model.parts}
+        for formula in self.formulas:
+            if formula.owner in parts:
+                reader.read(parts[formula.owner], formula)
+            else:  # a usage context
+                message = "a relation or a formula stands in a part class"
+                self.problem(formula.node, formula.owner, message)
 
     def report_conflicts(
         self, classes: list[ast.ClassDef], model: StructureModel
@@ -401,8 +438,7 @@ class _Reader:
         """
         if self.packages.claims(statement):
             return None
-        if bind_call(statement) is not None:
-            self.ends.malformed(statement)  # REQ-DGN-039: not in a part class
+        if self.out_of_place(statement):
             return None
         if isinstance(statement, ast.Assign):
             usage = self.actions.usage(statement)
@@ -417,6 +453,26 @@ class _Reader:
             return None
         self.check_other(statement)
         return None
+
+    def out_of_place(self, statement: ast.stmt) -> bool:
+        """Report a form of a part class that stands outside one."""
+        if bind_call(statement) is not None:
+            self.ends.malformed(statement)  # REQ-DGN-039
+            return True
+        return self.misplaced(statement)
+
+    def misplaced(self, statement: ast.stmt) -> bool:
+        """Report a relation or a formula outside a part class (REQ-DGN-049)."""
+        if isinstance(statement, ast.ClassDef):
+            return False
+        if isinstance(statement, ast.FunctionDef):
+            found = any(map(is_relation_decorator, statement.decorator_list))
+        else:
+            found = formula_call(statement) is not None
+        if found:
+            message = "a relation or a formula stands in a part class"
+            self.problem(statement, source_name(statement), message)
+        return found
 
     def check_other(self, statement: ast.stmt) -> None:
         if isinstance(statement, ast.Import | ast.ImportFrom):
@@ -754,6 +810,9 @@ class _Reader:
     ) -> Member | None:
         if isinstance(statement, ast.ClassDef):
             return self.nested_part(statement)
+        found = relation(statement)
+        if found is not None:
+            return self.asserted(statement, found, owner.name)
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
         bind = bind_call(statement)
@@ -763,10 +822,39 @@ class _Reader:
             return self.actions.perform(statement, self.part_ports(owner))
         return self.declared(statement, owner.name, before)
 
+    def asserted(
+        self,
+        statement: ast.stmt,
+        found: tuple[str | None, ast.Call],
+        owner: str,
+    ) -> AssertConstraint:
+        """A relation as a member; its formula is read when all parts are known."""
+        name, call = found
+        member = AssertConstraint(name, Const(True), statement.lineno)
+        self.formulas.append(Formula(owner, call, member))
+        return member
+
+    def relation_method(
+        self, function: ast.FunctionDef, owner: str
+    ) -> AssertConstraint:
+        """A method under `@assert_constraint`: a relation with its name."""
+        for d in function.decorator_list:
+            self.check_decorator(d, function.name, ("assert_constraint",))
+        member = AssertConstraint(function.name, Const(True), function.lineno)
+        self.formulas.append(Formula(owner, function, member))
+        return member
+
     def declared(
         self, statement: ast.stmt, part: str, before: list[Member]
     ) -> Member | None:
         """A declared member; its value may be that of a part member before it."""
+        formula = formula_value(statement)
+        if formula is not None:
+            plain_formula, call = formula
+            member = self.member(plain_formula, part)
+            if isinstance(member, AttributeDef):
+                self.formulas.append(Formula(part, call, member))
+            return member
         bound = bound_value(statement)
         if bound is None:
             return self.member(statement, part)
@@ -796,6 +884,12 @@ class _Reader:
                 f"{keyword_note(node)}",
             )
             return None
+        self.nested_marks(node)
+        members = self.nested_members(node)
+        return NestedPart(node.name, node.lineno, members, self.documentation(node))
+
+    def nested_marks(self, node: ast.ClassDef) -> None:
+        """A nested part class takes no mark."""
         for d in node.decorator_list:
             mark = _decorator_name(d)
             if mark in ("private", "public"):
@@ -803,9 +897,16 @@ class _Reader:
                 self.problem(d, node.name, message)
             else:
                 self.check_decorator(d, node.name, ())
-        return NestedPart(
-            node.name, node.lineno, self.members(node), self.documentation(node)
-        )
+
+    def nested_members(self, node: ast.ClassDef) -> list[Member]:
+        """The members of a nested part class; a formula in it is an error."""
+        count = len(self.formulas)
+        members = self.members(node)
+        for formula in self.formulas[count:]:
+            message = "a relation or a formula is not read in a nested part class"
+            self.problem(formula.node, node.name, message)
+        del self.formulas[count:]
+        return members
 
     def read_definition(
         self, kind: str, node: ast.ClassDef, model: StructureModel
@@ -912,6 +1013,8 @@ class _Reader:
 
     def method(self, statement: ast.FunctionDef, part: str) -> Member | None:
         """A method of a part body: read when it is a `@port`."""
+        if _is_relation_method(statement):
+            return self.relation_method(statement, part)
         decorators = statement.decorator_list
         if any(isinstance(d, ast.Name) and d.id == "port" for d in decorators):
             for d in decorators:
@@ -1202,6 +1305,13 @@ class _Reader:
         return inputs
 
 
+def _is_relation_method(statement: ast.stmt) -> TypeGuard[ast.FunctionDef]:
+    """A method under `@assert_constraint`."""
+    return isinstance(statement, ast.FunctionDef) and any(
+        map(is_relation_decorator, statement.decorator_list)
+    )
+
+
 def _is_unsafe(decorator: ast.expr) -> bool:
     """`unsafe` or `snakeoil.unsafe`, with or without the import (REQ-SRD-128)."""
     if isinstance(decorator, ast.Attribute):
@@ -1383,7 +1493,9 @@ def read_source(
     diagnostics: Diagnostics,
     *,
     machines: MachineFactory,
+    formulas: FormulaFactory,
     parsed: ParsedFile | None = None,
+    max_parts: int = MAX_PARTS,
 ) -> StructureModel:
     """Read model source text into a structure model.
 
@@ -1393,7 +1505,9 @@ def read_source(
     and an empty model; other problems are reported while the rest is still read.
     """
     if parsed is not None:
-        reader = _Reader(file, diagnostics, machines, parsed.imports)
+        reader = _Reader(
+            file, diagnostics, machines, parsed.imports, formulas, max_parts
+        )
         return reader.read(parsed.tree)
     try:
         tree = ast.parse(source, filename=file)
@@ -1403,13 +1517,22 @@ def read_source(
         )
         diagnostics.report(problem)
         return StructureModel(module=module_name(file))
-    return _Reader(file, diagnostics, machines, FileImports()).read(tree)
+    reader = _Reader(file, diagnostics, machines, FileImports(), formulas, max_parts)
+    return reader.read(tree)
 
 
 def read_model(
-    path: Path, diagnostics: Diagnostics, *, machines: MachineFactory
+    path: Path,
+    diagnostics: Diagnostics,
+    *,
+    machines: MachineFactory,
+    formulas: FormulaFactory,
 ) -> StructureModel:
     """Read a model file into a structure model."""
     return read_source(
-        path.read_text(encoding="utf-8-sig"), str(path), diagnostics, machines=machines
+        path.read_text(encoding="utf-8-sig"),
+        str(path),
+        diagnostics,
+        machines=machines,
+        formulas=formulas,
     )

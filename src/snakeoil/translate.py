@@ -138,7 +138,7 @@ def read_file(
     max_parts: int = MAX_PARTS,
 ) -> tuple[StructureModel, RequirementModel]:
     """Read one file of the set: its structure, then its requirements."""
-    model = read_source(source, file, diagnostics, parsed=parsed)
+    model = read_source(source, file, diagnostics, parsed=parsed, max_parts=max_parts)
     requirements = read_requirements(
         source, file, model, diagnostics, parsed=parsed, max_parts=max_parts
     )

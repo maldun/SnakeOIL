@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MPL-2.0
+"""A drive with a gear ratio: values that are given or bound by formulas."""
+
+from snakeoil import Expression, Part, assert_constraint, attribute
+
+
+class Motor(Part):
+    speed: attribute[float]
+
+
+class Gearbox(Part):
+    input_speed: attribute[float]
+
+
+class Geared(Part):
+    motor: Motor
+    gearbox: Gearbox
+    ratio: attribute[float]
+    chassis: attribute[float]
+    total: attribute[float] = Expression(lambda g: g.chassis + g.motor.speed)
+
+    geared = assert_constraint(
+        lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed
+    )
+    assert_constraint(lambda g: g.ratio > 0.0)
+
+    @assert_constraint
+    def limited(self) -> bool:
+        if self.ratio > 1.0:
+            assert self.motor.speed < 10.0
+        return True

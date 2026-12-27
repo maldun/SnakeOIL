@@ -27,10 +27,15 @@ SCALAR_TYPES: Final = (bool, int, float, str)
 # calls that leave nothing behind when they run, so building code would lose them
 UNSEEN_CALLS: Final = frozenset({"comment", "doc", "public_import"})
 
+# forms that stand in a class and leave nothing behind when a built class runs
+CLASS_FORMS: Final = ("bind", "assert_constraint", "Expression")
+
 # marks of the vocabulary that a built class carries, in the order they are written
 MARKS: Final = ("abstract", "private", "public", "usage")
 
 LANGUAGE_CALLS: Final = (
+    "Expression",
+    "assert_constraint",
     "bind",
     "comment",
     "connect",

@@ -9,6 +9,7 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
 
 ### Added
+- Related values: `assert_constraint` (a lambda or a method with `self`) asserts a relation, `Expression(lambda g: ...)` gives an attribute its value by a formula (A-88). Example `examples/relations.pyoil`.
 - Connecting values and ports in a part class: `bind(first, second)` for two values or two ports, a value declared from a value of a part (`x: attribute[float] = motor.speed`), an own port handed on to a part inside, and `connect` to a port of a part defined on its own (`connect(A.p, member.port)`). Wrong ends, missing values, types that do not fit and opposite directions are errors. Example `examples/irrigation.pyoil`.
 - `bind` and declared values compare type and port definitions by the file they are in, not by name; a port written `Port[...]` or `@port` fits only the same port of the same class and cannot be an own end; a `subsets` or `redefines` member named as an end is an error; the overlay stops at a `bind` in building code instead of dropping it.
 - `connect` checks its two ports: two different ports of one definition that are both or neither conjugated are an error; ports of different definitions give a warning and the interface is written.

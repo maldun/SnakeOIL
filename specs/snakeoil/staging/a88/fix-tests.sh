@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# A-88: TC-CON-033 and TC-CON-035 passed before the code, because the old message
-# quotes the line with the name. Each gets a counter-case. Run by maldun from the root.
+# A-88: put the staged version of the checks of the translation in place. It is
+# corrected as the log says. Run by maldun from the root of the worktree.
 set -euo pipefail
 file=tests/acceptance/translate/test_relations.py
 staged=specs/snakeoil/staging/a88/tree/$file

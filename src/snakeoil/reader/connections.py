@@ -12,6 +12,7 @@ from types import UnionType
 from typing import NamedTuple, Protocol
 
 from snakeoil.model import (
+    AssertConstraint,
     AttributeDef,
     Binding,
     Member,
@@ -108,6 +109,67 @@ def bound_value(statement: ast.stmt) -> tuple[ast.AnnAssign, ast.Attribute] | No
     return ast.copy_location(plain, statement), value
 
 
+@dataclass
+class Formula:
+    """A formula that is read when all parts are known (A-88)."""
+
+    owner: str  # the part class
+    node: ast.Call | ast.FunctionDef  # the call, or the method under the decorator
+    member: AssertConstraint | AttributeDef
+
+
+def called(value: ast.expr | None, name: str) -> ast.Call | None:
+    """The value, if it is a call of that name."""
+    if isinstance(value, ast.Call) and isinstance(value.func, ast.Name):
+        return value if value.func.id == name else None
+    return None
+
+
+def relation(statement: ast.stmt) -> tuple[str | None, ast.Call] | None:
+    """`assert_constraint(...)`, alone or assigned to one name; else None."""
+    match statement:
+        case ast.Expr(value=value) if call := called(value, "assert_constraint"):
+            return None, call
+        case ast.Assign(targets=[ast.Name(id=name)], value=value):
+            call = called(value, "assert_constraint")
+            return None if call is None else (name, call)
+    return None
+
+
+def formula_value(statement: ast.stmt) -> tuple[ast.AnnAssign, ast.Call] | None:
+    """`x: attribute[T] = Expression(...)`: the statement without it, and the call."""
+    if not isinstance(statement, ast.AnnAssign):
+        return None
+    call = called(statement.value, "Expression")
+    if call is None or not _attribute_annotation(statement.annotation):
+        return None
+    plain = ast.AnnAssign(
+        statement.target, statement.annotation, None, statement.simple
+    )
+    return ast.copy_location(plain, statement), call
+
+
+def is_relation_decorator(decorator: ast.expr) -> bool:
+    return isinstance(decorator, ast.Name) and decorator.id == "assert_constraint"
+
+
+def formula_call(statement: ast.AST) -> ast.Call | None:
+    """A call of `assert_constraint` or `Expression` anywhere inside the node."""
+    for node in ast.walk(statement):
+        for name in ("assert_constraint", "Expression"):
+            if isinstance(node, ast.expr) and (call := called(node, name)):
+                return call
+    return None
+
+
+def _attribute_annotation(annotation: ast.expr) -> bool:
+    return (
+        isinstance(annotation, ast.Subscript)
+        and isinstance(annotation.value, ast.Name)
+        and annotation.value.id == "attribute"
+    )
+
+
 class EndResolver:
     """Resolves the ends of connections against the members declared before them."""
 
@@ -143,6 +205,10 @@ class EndResolver:
         """
         if not isinstance(statement, ast.Expr) or len(call.args) != 2 or call.keywords:
             self.malformed(statement)
+            return None
+        if formula_call(call) is not None:
+            message = "a formula is no end of bind"
+            self.report(statement, "bind", message)
             return None
         return self.binding(call, before)
 

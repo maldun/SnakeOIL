@@ -18,6 +18,7 @@ from snakeoil.model import (
     ActionDef,
     ActionMember,
     ActionUsage,
+    AssertConstraint,
     AttributeDef,
     AttributeType,
     Binding,
@@ -39,6 +40,7 @@ from snakeoil.model import (
     UsageContext,
 )
 from snakeoil.support.names import literal, quote, written
+from snakeoil.support.rendering import render
 from snakeoil.support.writer_constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.actions import (
     action_block,
@@ -115,7 +117,7 @@ def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
 def member_name(member: Member) -> str:
     if isinstance(member, Perform | Binding):
         return ""  # a perform and a binding have no name
-    return member.name
+    return member.name or ""  # nor has a relation that is not named
 
 
 def attribute_definition(definition: AttributeType) -> list[str]:
@@ -178,6 +180,12 @@ def _binding_line(binding: Binding, pad: str) -> str:
     return f"{pad}bind {first} = {second};"
 
 
+def _relation_line(relation: AssertConstraint, pad: str) -> str:
+    """`assert constraint name { formula }` (REQ-SWR-070)."""
+    name = "" if relation.name is None else f"{quote(relation.name)} "
+    return f"{pad}assert constraint {name}{{ {render(relation.formula, '')} }}"
+
+
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     if isinstance(member, Perform):
@@ -185,6 +193,8 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     pad = INDENT * depth
     if isinstance(member, Binding):
         return [_binding_line(member, pad)]
+    if isinstance(member, AssertConstraint):
+        return [_relation_line(member, pad)]
     name = quote(member.name)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
@@ -201,13 +211,19 @@ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
         tilde = "~" if member.conjugated else ""
         return f"port {name} : {tilde}{quote(member.type)}"
     if isinstance(member, AttributeDef):
-        text = f"attribute {name} : {sysml_type(member.type)}"
-        if member.default is not None:
-            text += f" = {literal(member.default)}"
-        if member.bound is not None:
-            text += f" = {'.'.join(quote(name) for name in member.bound)}"
-        return text
+        return f"attribute {name} : {sysml_type(member.type)}{_value_text(member)}"
     return part_usage(name, member)
+
+
+def _value_text(attribute: AttributeDef) -> str:
+    """` = ...` of an attribute with a default, a bound end or a formula."""
+    if attribute.formula is not None:
+        return f" = {render(attribute.formula, '')}"  # REQ-SWR-071
+    if attribute.bound is not None:
+        return f" = {'.'.join(quote(name) for name in attribute.bound)}"
+    if attribute.default is not None:
+        return f" = {literal(attribute.default)}"
+    return ""
 
 
 def multiplicity(usage: PartUsage) -> str:
@@ -371,7 +387,7 @@ class _Collisions:
             [
                 (member_name(m), source_label(owner, m), m.line)
                 for m in members
-                if not isinstance(m, Perform | Binding)
+                if not isinstance(m, Perform | Binding) and m.name is not None
             ],
             where,
         )
@@ -455,7 +471,7 @@ def source_label(owner: str, member: Member) -> str:
 def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -> None:
     """Warn for member names the SysML libraries use, also in nested parts (REQ-SWR-012)."""
     for member in members:
-        if not isinstance(member, Perform | Binding):
+        if not isinstance(member, Perform | Binding) and member.name is not None:
             diagnostics.check_name(member.name, file, member.line, 1)
         if isinstance(member, NestedPart):
             check_reserved(member.members, diagnostics, file)
