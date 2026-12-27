@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 
 import pytest
+
+from snakeoil.overlay.build import main as overlay
 from tests.acceptance.vocabulary.test_connect_python import check, run
 from tests.helpers.connect_models import (
     clean,
@@ -29,8 +31,6 @@ from tests.helpers.relation_models import (
     one_formula,
     one_relation,
 )
-
-from snakeoil.overlay.build import main as overlay
 
 
 @pytest.mark.req("REQ-SYN-076")
@@ -83,8 +83,9 @@ def test_tc_con_032_members_of_general_classes(tmp_path: Path) -> None:
     # When the model is translated
     text = clean(tmp_path, INHERITED)
 
-    # Then both are written
-    block = part_block(text, "A")
+    # Then both are written in `A`, which specializes `G`
+    lines = text.splitlines()
+    block = lines[lines.index("    part def A :> G {") :]
     assert [line for line in block if line in INHERITED_LINES] == INHERITED_LINES
 
 
