@@ -15,7 +15,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Note (maldun, 2026-12-21): split into subgoals, one per example, in this order; the living prototype is built up from them round by round. Facts: `ideas/cross-file-imports-notes.md`. The draft items (FR-14 to FR-19, NFR-8, NFR-9, STAB-1) are in `tls-addendum-model-imports.md` and move into `top-level-spec.md` when approved.
 - Note (maldun, 2026-12-26): feedback item `feedback/FB-01.md` belongs to this goal: parts of the same name from two files are mixed up in `redefines`, guards and constraints. Subgoal and time are open. Decided 2026-12-27 (maldun, chat): G-IMPORT.PAIR.
 - Change (maldun, 2026-12-27, chat; recorded by the agent): FR-23 moves to G-OVERLAY.PLAIN, so OC-7 is dropped here.
-- Note (maldun, 2026-12-27, chat; recorded by the agent): `import *`, `as`, dotted and relative imports are wanted, but in a later goal. Proposed by the agent, not decided: `from engine import *` and `from engine import Engine as E` with G-IMPORT.HIDING (a star needs the rule of what is private), dotted and relative imports with G-IMPORT.PACKAGES (they need folders). `import engine as e` is part of FR-23 (G-OVERLAY.PLAIN).
+- Note (maldun, 2026-12-27, chat; recorded by the agent): `import *`, `as`, dotted and relative imports are wanted, but in a later goal. Agreed by maldun on the same day: `from engine import *` and `from engine import Engine as E` with G-IMPORT.HIDING (a star needs the rule of what is private), dotted and relative imports with G-IMPORT.PACKAGES (they need folders). `import engine as e` is part of FR-23 (G-OVERLAY.PLAIN).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

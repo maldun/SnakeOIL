@@ -13492,6 +13492,323 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-LIB-039'; }
         }
         //|
+        //| ## Test cases of G-IMPORT.PAIR
+        //|
+        //| | Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+        //| |---|---|---|---|---|---|---|
+        verification def <'TC-IMP-001'> TcImp001 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-001";
+            attribute 'Verifies' = "REQ-IMP-001";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`; `car.pyoil` is translated";
+            attribute 'Expected result' = "exit code 0 and `part motor : Engine;` in the result of the car";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-001'; }
+        }
+        verification def <'TC-IMP-002'> TcImp002 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-002";
+            attribute 'Verifies' = "REQ-IMP-002";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each; the model is translated";
+            attribute 'Expected result' = "exit code 0, no message, and each use is in the result";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-002'; }
+        }
+        verification def <'TC-IMP-003'> TcImp003 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-003";
+            attribute 'Verifies' = "REQ-IMP-003";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a model that imports `Engine` and `Kilowatt` from `engine`; it is translated";
+            attribute 'Expected result' = "the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; }
+        }
+        verification def <'TC-IMP-004'> TcImp004 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-004";
+            attribute 'Verifies' = "REQ-IMP-004";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the example pair (`examples/import_pair/singly`); `car.pyoil` is translated with `-o`";
+            attribute 'Expected result' = "`part def Engine` is in `engine.sysml` once and in `car.sysml` not at all";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-004'; }
+        }
+        verification def <'TC-IMP-005'> TcImp005 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-005";
+            attribute 'Verifies' = "REQ-IMP-005";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`; `car.pyoil` is translated with `-o out/vehicle.sysml`";
+            attribute 'Expected result' = "`out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-005'; }
+        }
+        verification def <'TC-IMP-006'> TcImp006 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-006";
+            attribute 'Verifies' = "REQ-IMP-006";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the example pair (`examples/import_pair/singly`); `car.pyoil` is translated without `-o`";
+            attribute 'Expected result' = "the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-006'; }
+        }
+        verification def <'TC-IMP-007'> TcImp007 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-007";
+            attribute 'Verifies' = "REQ-IMP-007";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`; `car.pyoil` is translated";
+            attribute 'Expected result' = "both runs report that `engine.pyoil` was not found, and none reports a syntax error";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-007'; }
+        }
+        verification def <'TC-IMP-008'> TcImp008 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-008";
+            attribute 'Verifies' = "REQ-IMP-008";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead; each is translated";
+            attribute 'Expected result' = "the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-008'; }
+        }
+        verification def <'TC-IMP-009'> TcImp009 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-009";
+            attribute 'Verifies' = "REQ-IMP-009";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`; each is translated";
+            attribute 'Expected result' = "one error at the line of the import naming the module and the name; the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-009'; }
+        }
+        verification def <'TC-IMP-010'> TcImp010 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-010";
+            attribute 'Verifies' = "REQ-IMP-010";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a cycle of `car` and `engine`; a cycle of three files; a file that imports itself; each is translated";
+            attribute 'Expected result' = "exit code 1, and one error names every file of the cycle with the line of its import";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-010'; }
+        }
+        verification def <'TC-IMP-011'> TcImp011 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-011";
+            attribute 'Verifies' = "REQ-IMP-011";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`; each is translated";
+            attribute 'Expected result' = "an error at that line naming `my-engine` or `class`, and the allowed characters";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-011'; }
+        }
+        verification def <'TC-IMP-012'> TcImp012 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-012";
+            attribute 'Verifies' = "REQ-IMP-012";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`; each is translated";
+            attribute 'Expected result' = "the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-012'; }
+        }
+        verification def <'TC-IMP-013'> TcImp013 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-013";
+            attribute 'Verifies' = "REQ-IMP-013";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`; each is translated";
+            attribute 'Expected result' = "an error at the line of the usage or the class naming `engine`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-013'; }
+        }
+        verification def <'TC-IMP-014'> TcImp014 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-014";
+            attribute 'Verifies' = "REQ-IMP-014";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`; each is translated";
+            attribute 'Expected result' = "exit code 1 and an error at that line with the words `not supported yet`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-014'; }
+        }
+        verification def <'TC-IMP-015'> TcImp015 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-015";
+            attribute 'Verifies' = "REQ-IMP-015";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type; `car.pyoil` is translated";
+            attribute 'Expected result' = "the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-015'; }
+        }
+        verification def <'TC-IMP-016'> TcImp016 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-016";
+            attribute 'Verifies' = "REQ-IMP-016";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`; each is translated with `-o`";
+            attribute 'Expected result' = "exit code 1, no new file, and the old `car.sysml` is unchanged";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-016'; }
+        }
+        verification def <'TC-IMP-017'> TcImp017 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-017";
+            attribute 'Verifies' = "REQ-IMP-017";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; each is translated";
+            attribute 'Expected result' = "one error at the line of the class naming `Engine` and `engine`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-017'; }
+        }
+        verification def <'TC-IMP-018'> TcImp018 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-018";
+            attribute 'Verifies' = "REQ-IMP-018";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated";
+            attribute 'Expected result' = "exit code 1 and an error at the line of `eng` naming it, no output";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-018'; }
+        }
+        verification def <'TC-IMP-019'> TcImp019 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-019";
+            attribute 'Verifies' = "REQ-IMP-019";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated";
+            attribute 'Expected result' = "exit code 0 and `redefines eng` in `X`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-019'; }
+        }
+        verification def <'TC-IMP-020'> TcImp020 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-020";
+            attribute 'Verifies' = "REQ-IMP-020";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated";
+            attribute 'Expected result' = "`power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-020'; }
+        }
+        verification def <'TC-IMP-021'> TcImp021 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-021";
+            attribute 'Verifies' = "REQ-IMP-021";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine; `car.pyoil` is translated with `-o`";
+            attribute 'Expected result' = "exit code 0, no message about types, and one `engine.sysml`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-021'; }
+        }
+        verification def <'TC-IMP-022'> TcImp022 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-022";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "copies of the example pair in `a` and in `other place`; both are translated, once from inside the folder and once with the full path";
+            attribute 'Expected result' = "all results of the same name are equal byte for byte";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-023'> TcImp023 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-023";
+            attribute 'Verifies' = "REQ-IMP-023";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input; they are checked together";
+            attribute 'Expected result' = "one session, and every file comes after those it imports";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-024'> TcImp024 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-024";
+            attribute 'Verifies' = "REQ-IMP-024";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together";
+            attribute 'Expected result' = "one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-024'; }
+        }
+        verification def <'TC-IMP-025'> TcImp025 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-025";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "4";
+            attribute 'Setup / inputs' = "the example pair; it is translated on the host and in the development container";
+            attribute 'Expected result' = "all results are equal byte for byte";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-026'> TcImp026 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-026";
+            attribute 'Verifies' = "REQ-IMP-003, REQ-IMP-019, REQ-IMP-023";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "4";
+            attribute 'Setup / inputs' = "the example pair and the three files of TC-IMP-019, each with a golden file written by hand; they are translated and checked together by the pilot";
+            attribute 'Expected result' = "every result equals its golden file, and the pilot accepts each file without an error; `car.sysml` checked alone is rejected";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
+        }
+        //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
         //| Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -19186,9 +19503,245 @@ package Spec_snakeoil {
             attribute 'Given' = "a requirement function and a method that use `c.limt` for `c.limit`";
             attribute 'When' = "strict mypy checks the file";
             attribute 'Then' = "it reports `limt` at both lines";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-LIB-039'; }
+        }
+        verification def <'TC-IMP-001#scenario'> TcImp001Scenario {
+            attribute '@Title' = "Import by name";
+            attribute 'Verifies' = "REQ-IMP-001";
+            attribute 'Given' = "`engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "exit code 0 and `part motor : Engine;` in the result of the car";
+            // derived
+            objective { verify requirement : 'REQ-IMP-001'; }
+        }
+        verification def <'TC-IMP-002#scenario'> TcImp002Scenario {
+            attribute '@Title' = "The four kinds";
+            attribute 'Verifies' = "REQ-IMP-002";
+            attribute 'Given' = "`parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "exit code 0, no message, and each use is in the result";
+            // derived
+            objective { verify requirement : 'REQ-IMP-002'; }
+        }
+        verification def <'TC-IMP-003#scenario'> TcImp003Scenario {
+            attribute '@Title' = "The origin is visible";
+            attribute 'Verifies' = "REQ-IMP-003";
+            attribute 'Given' = "a model that imports `Engine` and `Kilowatt` from `engine`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; }
+        }
+        verification def <'TC-IMP-004#scenario'> TcImp004Scenario {
+            attribute '@Title' = "No copies";
+            attribute 'Verifies' = "REQ-IMP-004";
+            attribute 'Given' = "the example pair (`examples/import_pair/singly`)";
+            attribute 'When' = "`car.pyoil` is translated with `-o`";
+            attribute 'Then' = "`part def Engine` is in `engine.sysml` once and in `car.sysml` not at all";
+            // derived
+            objective { verify requirement : 'REQ-IMP-004'; }
+        }
+        verification def <'TC-IMP-005#scenario'> TcImp005Scenario {
+            attribute '@Title' = "Results of all files";
+            attribute 'Verifies' = "REQ-IMP-005";
+            attribute 'Given' = "`car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`";
+            attribute 'When' = "`car.pyoil` is translated with `-o out/vehicle.sysml`";
+            attribute 'Then' = "`out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else";
+            // derived
+            objective { verify requirement : 'REQ-IMP-005'; }
+        }
+        verification def <'TC-IMP-006#scenario'> TcImp006Scenario {
+            attribute '@Title' = "Without an output file";
+            attribute 'Verifies' = "REQ-IMP-006";
+            attribute 'Given' = "the example pair (`examples/import_pair/singly`)";
+            attribute 'When' = "`car.pyoil` is translated without `-o`";
+            attribute 'Then' = "the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written";
+            // derived
+            objective { verify requirement : 'REQ-IMP-006'; }
+        }
+        verification def <'TC-IMP-007#scenario'> TcImp007Scenario {
+            attribute '@Title' = "Only the folder of the model";
+            attribute 'Verifies' = "REQ-IMP-007";
+            attribute 'Given' = "`car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "both runs report that `engine.pyoil` was not found, and none reports a syntax error";
+            // derived
+            objective { verify requirement : 'REQ-IMP-007'; }
+        }
+        verification def <'TC-IMP-008#scenario'> TcImp008Scenario {
+            attribute '@Title' = "Missing file";
+            attribute 'Verifies' = "REQ-IMP-008";
+            attribute 'Given' = "`car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-008'; }
+        }
+        verification def <'TC-IMP-009#scenario'> TcImp009Scenario {
+            attribute '@Title' = "Missing name";
+            attribute 'Verifies' = "REQ-IMP-009";
+            attribute 'Given' = "`engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "one error at the line of the import naming the module and the name";
+            attribute 'And' = "the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported";
+            // derived
+            objective { verify requirement : 'REQ-IMP-009'; }
+        }
+        verification def <'TC-IMP-010#scenario'> TcImp010Scenario {
+            attribute '@Title' = "Cycles";
+            attribute 'Verifies' = "REQ-IMP-010";
+            attribute 'Given' = "a cycle of `car` and `engine`; a cycle of three files; a file that imports itself";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1, and one error names every file of the cycle with the line of its import";
+            // derived
+            objective { verify requirement : 'REQ-IMP-010'; }
+        }
+        verification def <'TC-IMP-011#scenario'> TcImp011Scenario {
+            attribute '@Title' = "No module name";
+            attribute 'Verifies' = "REQ-IMP-011";
+            attribute 'Given' = "one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "an error at that line naming `my-engine` or `class`, and the allowed characters";
+            // derived
+            objective { verify requirement : 'REQ-IMP-011'; }
+        }
+        verification def <'TC-IMP-012#scenario'> TcImp012Scenario {
+            attribute '@Title' = "One name from two modules";
+            attribute 'Verifies' = "REQ-IMP-012";
+            attribute 'Given' = "`cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0";
+            // derived
+            objective { verify requirement : 'REQ-IMP-012'; }
+        }
+        verification def <'TC-IMP-013#scenario'> TcImp013Scenario {
+            attribute '@Title' = "Name of a module used again";
+            attribute 'Verifies' = "REQ-IMP-013";
+            attribute 'Given' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "an error at the line of the usage or the class naming `engine`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-013'; }
+        }
+        verification def <'TC-IMP-014#scenario'> TcImp014Scenario {
+            attribute '@Title' = "Forms that come later";
+            attribute 'Verifies' = "REQ-IMP-014";
+            attribute 'Given' = "one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1 and an error at that line with the words `not supported yet`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-014'; }
+        }
+        verification def <'TC-IMP-015#scenario'> TcImp015Scenario {
+            attribute '@Title' = "The chain";
+            attribute 'Verifies' = "REQ-IMP-015";
+            attribute 'Given' = "`car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2";
+            // derived
+            objective { verify requirement : 'REQ-IMP-015'; }
+        }
+        verification def <'TC-IMP-016#scenario'> TcImp016Scenario {
+            attribute '@Title' = "Nothing is written";
+            attribute 'Verifies' = "REQ-IMP-016";
+            attribute 'Given' = "a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`";
+            attribute 'When' = "each is translated with `-o`";
+            attribute 'Then' = "exit code 1, no new file, and the old `car.sysml` is unchanged";
+            // derived
+            objective { verify requirement : 'REQ-IMP-016'; }
+        }
+        verification def <'TC-IMP-017#scenario'> TcImp017Scenario {
+            attribute '@Title' = "Own class beside an import";
+            attribute 'Verifies' = "REQ-IMP-017";
+            attribute 'Given' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "one error at the line of the class naming `Engine` and `engine`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-017'; }
+        }
+        verification def <'TC-IMP-018#scenario'> TcImp018Scenario {
+            attribute '@Title' = "Wrong redefinition";
+            attribute 'Verifies' = "REQ-IMP-018";
+            attribute 'Given' = "the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`";
+            attribute 'When' = "`top.pyoil` is translated";
+            attribute 'Then' = "exit code 1 and an error at the line of `eng` naming it, no output";
+            // derived
+            objective { verify requirement : 'REQ-IMP-018'; }
+        }
+        verification def <'TC-IMP-019#scenario'> TcImp019Scenario {
+            attribute '@Title' = "Valid redefinition";
+            attribute 'Verifies' = "REQ-IMP-019";
+            attribute 'Given' = "`left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`";
+            attribute 'When' = "`top.pyoil` is translated";
+            attribute 'Then' = "exit code 0 and `redefines eng` in `X`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-019'; }
+        }
+        verification def <'TC-IMP-020#scenario'> TcImp020Scenario {
+            attribute '@Title' = "Paths through parts";
+            attribute 'Verifies' = "REQ-IMP-020";
+            attribute 'Given' = "`cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "`power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-020'; }
+        }
+        verification def <'TC-IMP-021#scenario'> TcImp021Scenario {
+            attribute '@Title' = "A file imported twice";
+            attribute 'Verifies' = "REQ-IMP-021";
+            attribute 'Given' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine";
+            attribute 'When' = "`car.pyoil` is translated with `-o`";
+            attribute 'Then' = "exit code 0, no message about types, and one `engine.sysml`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-021'; }
+        }
+        verification def <'TC-IMP-022#scenario'> TcImp022Scenario {
+            attribute '@Title' = "Two folders";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Given' = "copies of the example pair in `a` and in `other place`";
+            attribute 'When' = "both are translated, once from inside the folder and once with the full path";
+            attribute 'Then' = "all results of the same name are equal byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-023#scenario'> TcImp023Scenario {
+            attribute '@Title' = "Order of the check";
+            attribute 'Verifies' = "REQ-IMP-023";
+            attribute 'Given' = "the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input";
+            attribute 'When' = "they are checked together";
+            attribute 'Then' = "one session, and every file comes after those it imports";
+            // derived
+            objective { verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-024#scenario'> TcImp024Scenario {
+            attribute '@Title' = "A verdict for each file";
+            attribute 'Verifies' = "REQ-IMP-024";
+            attribute 'Given' = "a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`";
+            attribute 'When' = "both are checked together";
+            attribute 'Then' = "one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file";
+            // derived
+            objective { verify requirement : 'REQ-IMP-024'; }
+        }
+        verification def <'TC-IMP-025#scenario'> TcImp025Scenario {
+            attribute '@Title' = "Host and container";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Given' = "the example pair";
+            attribute 'When' = "it is translated on the host and in the development container";
+            attribute 'Then' = "all results are equal byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-026#scenario'> TcImp026Scenario {
+            attribute '@Title' = "The real pilot";
+            attribute 'Verifies' = "REQ-IMP-003, REQ-IMP-019, REQ-IMP-023";
+            attribute 'Given' = "the example pair and the three files of TC-IMP-019, each with a golden file written by hand";
+            attribute 'When' = "they are translated and checked together by the pilot";
+            attribute 'Then' = "every result equals its golden file, and the pilot accepts each file without an error";
+            attribute 'And' = "`car.sysml` checked alone is rejected";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
         }
     }
     // file: top-level-spec.md
