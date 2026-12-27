@@ -1427,3 +1427,12 @@ Approved by: maldun, 2026-11-2
 - **Chosen here, in no requirement:** "constantly true" is `True` or only such demands joined with `and`; "constantly false" is as for requirements (`is_false`). A declared truth value may be constant.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+## F-35 to F-38 (verification report 5 of G-CONNECT.VALUE), 2026-12-27
+- Status: done, except IF-002 (staged for maldun) and the records below. Tests first: `tests/unit/test_relations_findings_5.py`; before the code 7 of its cases failed.
+- F-35: the warning is given only where the whole relation is false in every case (`_never` in `reader/relations.py`), no longer for a possible `False`.
+- F-36: `staging/if002-v13/install.sh` brings `contracts/IF-002-structure-model.md` to v13.
+- F-37: six faults planted again, each caught.
+- F-38: `CHANGELOG.md`; a refused name used twice gives one error.
+- Left for maldun: the stray `h * ` in the title of A-89; the rationale of REQ-SWR-067 (no "relation" among the places); the row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+

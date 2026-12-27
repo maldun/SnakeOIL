@@ -6,7 +6,7 @@ that names a package element would mean the member instead. Each body is describ
 `Scope`: what its members are called in the SysML text, and the names it looks up.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 
 from snakeoil.diagnostics import Diagnostics, Problem
@@ -267,17 +267,12 @@ class Scopes:
         scope.entries.append(entry)
 
     def relations(self, scope: Scope, member: ContextMember | Member) -> None:
+        """The first name of each path of a relation, each once: the constraint has
+        features of its own."""
         if isinstance(member, AssertConstraint):
-            self.relation(scope, member.formula, member.line)
-
-    def relation(self, scope: Scope, formula: Expr, line: int) -> None:
-        """The first name of each path: the constraint has features of its own."""
-        if isinstance(formula, Path):
-            first = formula.names[0]
-            name = self.spell.member(first)
-            self.captured(scope, "relation", name, first, line)
-        for child in operands(formula):
-            self.relation(scope, child, line)
+            for first in dict.fromkeys(_first_names(member.formula)):
+                name = self.spell.member(first)
+                self.captured(scope, "relation", name, first, member.line)
 
     def nameless(self, scope: Scope, member: Perform | Binding) -> None:
         """A perform; the ends of a binding name members of this part and hide nothing."""
@@ -408,3 +403,11 @@ def report_hidden(
     """One error for each member that hides a name (REQ-STR-043)."""
     for scope in Scopes(model, spell).all():
         _check_scope(scope, diagnostics, file)
+
+
+def _first_names(formula: Expr) -> Iterator[str]:
+    """The first name of every path in the formula."""
+    if isinstance(formula, Path):
+        yield formula.names[0]
+    for child in operands(formula):
+        yield from _first_names(child)
