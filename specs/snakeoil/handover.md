@@ -1,5 +1,17 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-27, later): A-87 is written, merge gate and push are maldun's
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed.
+
+**State.** A-87 is implemented (`d17ba1c`): entry "A-87" in `implementation-log.md`. All 15 stages passed on `d17ba1c` in a fresh clone (local, not CI); later commits change `specs/` only. maldun accepted the two choices of the warning (chat, 2026-12-27). No review by a fresh reader.
+
+**Next:**
+1. maldun: merge gate (`--approved-by maldun`), push, merge into `goal/connect`.
+2. After that, merge `task/connect-test-gaps` (worktree `.claude/worktrees/connect-test-gaps`): unit tests for F-16 and F-17 of the second report, by an agent. It changes `tests/`, so the pilot stages run again.
+3. Decide what comes first: FB-04 or variant 3 (see the section below).
+4. Possible in parallel: prototype round 08 of G-CHECK.NEWTON (start command in the handover on `goal/check.newton`).
+
 ## Start here (2026-12-27): write the code of A-87 (Phase 3, Sonnet)
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Start the session inside the worktree, on Sonnet (`/model`). `goal/connect` is at `1f9c594`; `goal/connect.value` is ahead of it and gets merged when A-87 is done.
