@@ -42,6 +42,7 @@
 | REQ-DGN-048 |  | SnakeOILSystem | HR-008 | set by A-88 | scenario is the witness | TC-CON-035 | fixed |  |  |
 | REQ-DGN-049 |  | SnakeOILSystem | NFR-3 | set by A-88 | scenario is the witness | TC-CON-036 | fixed |  |  |
 | REQ-DGN-050 |  | SnakeOILSystem | NFR-3 | set by A-88 | scenario is the witness | TC-CON-037 | fixed |  |  |
+| REQ-DGN-051 |  | SnakeOILSystem | HR-008 | set by A-89 | scenario is the witness | TC-DGN-051 | fixed |  |  |
 | REQ-LIB-043 |  | LanguageLib | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
 | REQ-SRD-135 |  | StructureReader | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
 | REQ-SRD-136 |  | StructureReader | REQ-SYN-078 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |

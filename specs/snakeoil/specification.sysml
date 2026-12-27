@@ -56,7 +56,7 @@ package Spec_snakeoil {
         //| | 29 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
         //| | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
         //| | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
-        //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050 |
+        //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
         //|
         //| ## Requirements
         //|
@@ -4090,24 +4090,25 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-046:Parent:HR-008' from 'REQ-DGN-046' to 'HR-008';
         dependency 'REQ-DGN-046:Verified by:TC-CON-033' from 'REQ-DGN-046' to 'TC-CON-033';
         requirement def <'REQ-DGN-047'> ReqDgn047 {
-            doc /* If a formula compares a text with a number, or gives a value whose type does not fit the attribute it is declared for, then the SnakeOILSystem shall report an error naming both. */
+            doc /* If a formula compares or combines values of kinds that do not fit, or gives a value of a kind that does not fit its place, then the SnakeOILSystem shall report an error naming them. */
             attribute '@Title' = "Types that do not fit in a formula";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Relation faults";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "OC-4. Only number, text and truth value are told apart.";
+            attribute 'Rationale' = "OC-4. The kinds are number, text and truth value. A relation and a condition need a truth value, arithmetic needs numbers, and a declared value needs the kind of its attribute.";
             attribute 'Parent' = "HR-008";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-CON-034";
+            attribute 'Verified by' = "TC-CON-034, TC-CON-039";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89";
         }
         dependency 'REQ-DGN-047:Parent:HR-008' from 'REQ-DGN-047' to 'HR-008';
         dependency 'REQ-DGN-047:Verified by:TC-CON-034' from 'REQ-DGN-047' to 'TC-CON-034';
+        dependency 'REQ-DGN-047:Verified by:TC-CON-039' from 'REQ-DGN-047' to 'TC-CON-039';
         requirement def <'REQ-DGN-048'> ReqDgn048 {
             doc /* If the formula of an attribute names that attribute, then the SnakeOILSystem shall report an error naming the attribute. */
             attribute '@Title' = "A value from itself";
@@ -4134,7 +4135,7 @@ package Spec_snakeoil {
             attribute 'Subject' = "SnakeOILSystem"; // joined
             attribute 'Group' = "Relation faults";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Else the statement would be left out.";
+            attribute 'Rationale' = "Else the statement would be left out. A nested part class and a `@usage` class are such other places.";
             attribute 'Parent' = "NFR-3";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -4142,7 +4143,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-CON-036";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89";
         }
         dependency 'REQ-DGN-049:Parent:NFR-3' from 'REQ-DGN-049' to 'NFR-3';
         dependency 'REQ-DGN-049:Verified by:TC-CON-036' from 'REQ-DGN-049' to 'TC-CON-036';
@@ -4165,6 +4166,25 @@ package Spec_snakeoil {
         }
         dependency 'REQ-DGN-050:Parent:NFR-3' from 'REQ-DGN-050' to 'NFR-3';
         dependency 'REQ-DGN-050:Verified by:TC-CON-037' from 'REQ-DGN-050' to 'TC-CON-037';
+        requirement def <'REQ-DGN-051'> ReqDgn051 {
+            doc /* If an asserted relation is constantly true, then the SnakeOILSystem shall report an error, and if it is constantly false, a warning, naming the relation. */
+            attribute '@Title' = "Relations that say nothing";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Relation faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Such a relation is a mistake; a requirement gets the same warning today.";
+            attribute 'Parent' = "HR-008";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-DGN-051";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-89, 2026-12-27; Approved confirmed in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-DGN-051:Parent:HR-008' from 'REQ-DGN-051' to 'HR-008';
+        dependency 'REQ-DGN-051:Verified by:TC-DGN-051' from 'REQ-DGN-051' to 'TC-DGN-051';
         requirement def <'ASM-001'> Asm001 {
             doc /* Python 3.12.15, podman 5.7.1 (rootless) and network access for installation are available. */
             attribute '@Title' = "Toolchain on the owner's machine";
@@ -6849,7 +6869,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -6897,6 +6917,9 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-CON-036' from 'TR-CON-010' to 'TC-CON-036';
         dependency 'TR-CON-010:Applies to:TC-CON-037' from 'TR-CON-010' to 'TC-CON-037';
         dependency 'TR-CON-010:Applies to:TC-CON-038' from 'TR-CON-010' to 'TC-CON-038';
+        dependency 'TR-CON-010:Applies to:TC-CON-039' from 'TR-CON-010' to 'TC-CON-039';
+        dependency 'TR-CON-010:Applies to:TC-CON-040' from 'TR-CON-010' to 'TC-CON-040';
+        dependency 'TR-CON-010:Applies to:TC-DGN-051' from 'TR-CON-010' to 'TC-DGN-051';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -6917,7 +6940,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-012'> TrCon012 {
             doc /* The expected statements shall be written from the requirement texts and the SysML of the examples, not taken from the output of the translator. */
             attribute '@Title' = "Expected relations are written by hand";
-            attribute 'Applies to' = "TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038";
+            attribute 'Applies to' = "TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051";
             attribute 'Requirement' = "REQ-SWR-070";
             attribute 'Group' = "Relation checks";
             attribute 'Kind' = "unit";
@@ -6935,11 +6958,14 @@ package Spec_snakeoil {
         dependency 'TR-CON-012:Applies to:TC-CON-036' from 'TR-CON-012' to 'TC-CON-036';
         dependency 'TR-CON-012:Applies to:TC-CON-037' from 'TR-CON-012' to 'TC-CON-037';
         dependency 'TR-CON-012:Applies to:TC-CON-038' from 'TR-CON-012' to 'TC-CON-038';
+        dependency 'TR-CON-012:Applies to:TC-CON-039' from 'TR-CON-012' to 'TC-CON-039';
+        dependency 'TR-CON-012:Applies to:TC-CON-040' from 'TR-CON-012' to 'TC-CON-040';
+        dependency 'TR-CON-012:Applies to:TC-DGN-051' from 'TR-CON-012' to 'TC-DGN-051';
         dependency 'TR-CON-012:Requirement:REQ-SWR-070' from 'TR-CON-012' to 'REQ-SWR-070';
         requirement def <'TR-CON-013'> TrCon013 {
             doc /* Each faulty model shall hold one fault, and its check shall require an error at that line and no output file. */
             attribute '@Title' = "One fault for each model";
-            attribute 'Applies to' = "TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036";
+            attribute 'Applies to' = "TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-039, TC-CON-040, TC-DGN-051";
             attribute 'Requirement' = "REQ-DGN-046";
             attribute 'Group' = "Relation checks";
             attribute 'Kind' = "unit";
@@ -6953,6 +6979,9 @@ package Spec_snakeoil {
         dependency 'TR-CON-013:Applies to:TC-CON-034' from 'TR-CON-013' to 'TC-CON-034';
         dependency 'TR-CON-013:Applies to:TC-CON-035' from 'TR-CON-013' to 'TC-CON-035';
         dependency 'TR-CON-013:Applies to:TC-CON-036' from 'TR-CON-013' to 'TC-CON-036';
+        dependency 'TR-CON-013:Applies to:TC-CON-039' from 'TR-CON-013' to 'TC-CON-039';
+        dependency 'TR-CON-013:Applies to:TC-CON-040' from 'TR-CON-013' to 'TC-CON-040';
+        dependency 'TR-CON-013:Applies to:TC-DGN-051' from 'TR-CON-013' to 'TC-DGN-051';
         dependency 'TR-CON-013:Requirement:REQ-DGN-046' from 'TR-CON-013' to 'REQ-DGN-046';
         requirement def <'TR-CON-014'> TrCon014 {
             doc /* The check shall run Python, ruff, mypy --strict, pyright and ty on the model file, at the pins of the lock and with the project's settings. */
@@ -12426,6 +12455,36 @@ package Spec_snakeoil {
             attribute 'c5' = "`vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language; the model is translated and the pilot checks the result";
             attribute 'c6' = "both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning";
             attribute 'c7' = "exact (stage 4)";
+        }
+        verification def <'TC-CON-039'> TcCon039 {
+            // style: row
+            attribute 'c1' = "TC-CON-039";
+            attribute 'c2' = "REQ-DGN-047";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault; each is translated";
+            attribute 'c6' = "one error at the line of the relation or the attribute and no output; the model without the fault translates without a message";
+            attribute 'c7' = "exact (stage 1)";
+        }
+        verification def <'TC-CON-040'> TcCon040 {
+            // style: row
+            attribute 'c1' = "TC-CON-040";
+            attribute 'c2' = "REQ-SRD-080, REQ-SWR-049";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "4";
+            attribute 'c5' = "a method under `@assert_constraint` with a docstring; it is translated and the pilot checks the result";
+            attribute 'c6' = "the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning";
+            attribute 'c7' = "exact (stage 4)";
+        }
+        verification def <'TC-DGN-051'> TcDgn051 {
+            // style: row
+            attribute 'c1' = "TC-DGN-051";
+            attribute 'c2' = "REQ-DGN-051";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated";
+            attribute 'c6' = "the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it";
+            attribute 'c7' = "exact (stage 1)";
         }
         //|
         //| ## Test cases of G-BEHAVIOR.DEMAND
@@ -18162,6 +18221,33 @@ package Spec_snakeoil {
             attribute 'Then' = "both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning";
             // derived
             objective { verify requirement : 'REQ-STR-047'; }
+        }
+        verification def <'TC-CON-039#scenario'> TcCon039Scenario {
+            attribute '@Title' = "Kinds that do not fit";
+            attribute 'Verifies' = "REQ-DGN-047";
+            attribute 'Given' = "one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "one error at the line of the relation or the attribute and no output; the model without the fault translates without a message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-047'; }
+        }
+        verification def <'TC-CON-040#scenario'> TcCon040Scenario {
+            attribute '@Title' = "The docstring of a relation";
+            attribute 'Verifies' = "REQ-SRD-080, REQ-SWR-049";
+            attribute 'Given' = "a method under `@assert_constraint` with a docstring";
+            attribute 'When' = "it is translated and the pilot checks the result";
+            attribute 'Then' = "the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning";
+            // derived
+            objective { verify requirement : 'REQ-SRD-080'; verify requirement : 'REQ-SWR-049'; }
+        }
+        verification def <'TC-DGN-051#scenario'> TcDgn051Scenario {
+            attribute '@Title' = "Relations that say nothing";
+            attribute 'Verifies' = "REQ-DGN-051";
+            attribute 'Given' = "a relation that is `True`, one that is `False`, and an `assert False` in the longer form";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it";
+            // derived
+            objective { verify requirement : 'REQ-DGN-051'; }
         }
         verification def <'TC-SYN-043#scenario'> TcSyn043Scenario {
             attribute '@Title' = "Requirement as a function";

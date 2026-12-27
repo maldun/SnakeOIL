@@ -537,6 +537,9 @@
 | TC-CON-036 | REQ-DGN-049 | end-to-end | 1 | one model each: at module level, in a requirement, two arguments, no lambda, `Expression` as an argument of `bind`; each is translated | one error at that line, and no output | exact (stage 1) |
 | TC-CON-037 | REQ-DGN-050 | end-to-end | 1 | building code that calls `assert_constraint`, and building code that calls `Expression`; the overlay runs | it stops at that line naming the call, and writes no file | exact (stage 1) |
 | TC-CON-038 | REQ-STR-047 | end-to-end | 4 | `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language; the model is translated and the pilot checks the result | both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning | exact (stage 4) |
+| TC-CON-039 | REQ-DGN-047 | end-to-end | 1 | one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault; each is translated | one error at the line of the relation or the attribute and no output; the model without the fault translates without a message | exact (stage 1) |
+| TC-CON-040 | REQ-SRD-080, REQ-SWR-049 | end-to-end | 4 | a method under `@assert_constraint` with a docstring; it is translated and the pilot checks the result | the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning | exact (stage 4) |
+| TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
 
@@ -4045,6 +4048,24 @@ package Snake {
 - Given: `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language
 - When: the model is translated and the pilot checks the result
 - Then: both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning
+
+### TC-CON-039 – Kinds that do not fit
+- Verifies: REQ-DGN-047
+- Given: one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault
+- When: each is translated
+- Then: one error at the line of the relation or the attribute and no output; the model without the fault translates without a message
+
+### TC-CON-040 – The docstring of a relation
+- Verifies: REQ-SRD-080, REQ-SWR-049
+- Given: a method under `@assert_constraint` with a docstring
+- When: it is translated and the pilot checks the result
+- Then: the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning
+
+### TC-DGN-051 – Relations that say nothing
+- Verifies: REQ-DGN-051
+- Given: a relation that is `True`, one that is `False`, and an `assert False` in the longer form
+- When: each is translated
+- Then: the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it
 
 ### TC-SYN-043 – Requirement as a function
 - Verifies: REQ-SYN-043

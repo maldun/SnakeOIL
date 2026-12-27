@@ -842,16 +842,16 @@
 ### REQ-SRD-080 – Docstring reading
 - Level: low   Subject: StructureReader
 - Group: Package form reading
-- Text: The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) as its documentation, with the source indentation removed.
+- Text: The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) and of each relation as its documentation, with the source indentation removed.
 - Rationale: A docstring of only blank lines is no documentation, as for requirements (A-07). A-21 (F-3 of the slice 8 verification): the docstrings of unit types, nested parts, actions, state machines and states vanished silently; maldun decided on 2026-11-30 that they are documentation. Example: `class Celsius(float)` with the docstring `Degrees.` gives `attribute def Celsius :> Real { doc /* Degrees. */ }`.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
-- Verified by: TC-SRD-080, TC-SRD-099
+- Verified by: TC-SRD-080, TC-SRD-099, TC-CON-040
 - Status: Approved
-- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20
+- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20; text changed by A-89
 
 ### REQ-SRD-081 – Order of documentation lines
 - Level: low   Subject: StructureReader

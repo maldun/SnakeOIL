@@ -38,7 +38,7 @@
 | 29 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
 | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
 | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
-| 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050 |
+| 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
 
 ## Requirements
 
@@ -2899,16 +2899,16 @@
 ### REQ-DGN-047 – Types that do not fit in a formula
 - Level: top   Subject: SnakeOILSystem
 - Group: Relation faults
-- Text: If a formula compares a text with a number, or gives a value whose type does not fit the attribute it is declared for, then the SnakeOILSystem shall report an error naming both.
-- Rationale: OC-4. Only number, text and truth value are told apart.
+- Text: If a formula compares or combines values of kinds that do not fit, or gives a value of a kind that does not fit its place, then the SnakeOILSystem shall report an error naming them.
+- Rationale: OC-4. The kinds are number, text and truth value. A relation and a condition need a truth value, arithmetic needs numbers, and a declared value needs the kind of its attribute.
 - Parent: HR-008
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-CON-034
+- Verified by: TC-CON-034, TC-CON-039
 - Binding: fixed
 - Status: Approved
-- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89
 
 ### REQ-DGN-048 – A value from itself
 - Level: top   Subject: SnakeOILSystem
@@ -2928,7 +2928,7 @@
 - Level: top   Subject: SnakeOILSystem
 - Group: Relation faults
 - Text: If `assert_constraint` or `Expression` stands at another place or with other arguments than the language defines, then the SnakeOILSystem shall report an error at that line.
-- Rationale: Else the statement would be left out.
+- Rationale: Else the statement would be left out. A nested part class and a `@usage` class are such other places.
 - Parent: NFR-3
 - Priority: Must
 - Verification method: Test
@@ -2936,7 +2936,7 @@
 - Verified by: TC-CON-036
 - Binding: fixed
 - Status: Approved
-- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89
 
 ### REQ-DGN-050 – The overlay stops at a relation
 - Level: top   Subject: SnakeOILSystem
@@ -2951,6 +2951,20 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-051 – Relations that say nothing
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If an asserted relation is constantly true, then the SnakeOILSystem shall report an error, and if it is constantly false, a warning, naming the relation.
+- Rationale: Such a relation is a mistake; a requirement gets the same warning today.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-051
+- Binding: fixed
+- Status: Approved
+- History: new by A-89, 2026-12-27; Approved confirmed in Emacs on 2026-12-27
 
 ### ASM-001 – Toolchain on the owner's machine
 - Text: Python 3.12.15, podman 5.7.1 (rootless) and network access for installation are available.

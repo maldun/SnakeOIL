@@ -1123,3 +1123,12 @@ Ordered by maldun in the chat (2026-12-25).
 - Demonstrator: after T-77 a ratio between two speeds is written; after T-78 a value from a formula; after T-81 the OMG statements.
 - Approved by:
 - Date:
+
+## Tasks of A-89 (G-CONNECT.VALUE)
+
+| Task | What | Green when | Depends on |
+|---|---|---|---|
+| T-82 | kinds of formulas, relations that are constantly true or false | TC-CON-039, TC-DGN-051 | A-89 |
+| T-83 | the docstring of a relation (IF-002 v13) | TC-CON-040, IF-002 v13, all stages | T-82 |
+- Approved by:
+- Date:

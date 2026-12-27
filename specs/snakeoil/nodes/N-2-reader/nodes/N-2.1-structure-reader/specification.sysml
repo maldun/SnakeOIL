@@ -1180,7 +1180,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-079:Verified by:TC-SRD-088' from 'REQ-SRD-079' to 'TC-SRD-088';
         dependency 'REQ-SRD-079:Verified by:TC-SRD-098' from 'REQ-SRD-079' to 'TC-SRD-098';
         requirement def <'REQ-SRD-080'> ReqSrd080 {
-            doc /* The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) as its documentation, with the source indentation removed. */
+            doc /* The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) and of each relation as its documentation, with the source indentation removed. */
             attribute '@Title' = "Docstring reading";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1192,13 +1192,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-080, TC-SRD-099";
+            attribute 'Verified by' = "TC-SRD-080, TC-SRD-099, TC-CON-040";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20; text changed by A-89";
         }
         dependency 'REQ-SRD-080:Parent:REQ-RDR-015' from 'REQ-SRD-080' to 'REQ-RDR-015';
         dependency 'REQ-SRD-080:Verified by:TC-SRD-080' from 'REQ-SRD-080' to 'TC-SRD-080';
         dependency 'REQ-SRD-080:Verified by:TC-SRD-099' from 'REQ-SRD-080' to 'TC-SRD-099';
+        dependency 'REQ-SRD-080:Verified by:TC-CON-040' from 'REQ-SRD-080' to 'TC-CON-040';
         requirement def <'REQ-SRD-081'> ReqSrd081 {
             doc /* The StructureReader shall keep the lines of a documentation text in their order. */
             attribute '@Title' = "Order of documentation lines";
