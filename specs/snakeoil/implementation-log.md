@@ -1389,6 +1389,7 @@ Approved by: maldun, 2026-11-2
 - Tests first: `tests/unit/test_inherited_members_rules.py`; before the code 5 of its 9 cases failed.
 - Found in the work: the warning search asked for the class order of every part (300 classes in a chain: 12.5 s instead of 0.3 s). It now looks only where some class has two general classes; a counting test covers it. 900 classes in a chain take 3.6 s, as before the change. The three protected tests of A-87 are green.
 - **Chosen here, in no requirement:** the warning names the classes that declare the name (not the direct general classes it comes through) and says which one Python takes. A class derived from one with the warning gets none for that name, also if it brings a further class that declares it.
+- Accepted by maldun (chat, 2026-12-27; recorded by the agent): what the warning names, and no repeated warning in a derived class.
 - **Chosen here, in no requirement:** where one class declares a name twice, an end still takes the member of the wanted kind, as before.
 - Reported green (working tree, dirty, not a CI run): format, ruff, mypy, pyright, ty, complexity, constants, node borders; unit, acceptance and integration without the pilot: 1994 passed, 76 deselected. The pilot stages were not run yet.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
