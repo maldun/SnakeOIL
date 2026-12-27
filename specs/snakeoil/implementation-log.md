@@ -1436,3 +1436,10 @@ Approved by: maldun, 2026-11-2
 - Left for maldun: the stray `h * ` in the title of A-89; the rationale of REQ-SWR-067 (no "relation" among the places); the row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+## F-28, F-29, and the message of F-34, 2026-12-27
+- Status: done. Ordered by maldun after the signature of report 5, which had accepted them. Tests first: `tests/unit/test_relations_places.py`, 12 cases red before the code.
+- F-28: the overlay follows a renaming or an import inside building code (`overlay/run.py`, `_renamed`); this also closes the same gap of `bind`. A name handed around in another way is still not seen.
+- F-29: a relation or a formula in a `@port` method, an entry or exit action, a helper function or under an `async def` is an error.
+- F-34: a path to a relation, a nested part class or an interface says which it is, no longer "port".
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+

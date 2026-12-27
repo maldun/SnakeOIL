@@ -4,6 +4,8 @@
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
 
+**After the signature.** F-28, F-29 and the message of F-34 are fixed (maldun's order); not gated yet and not verified independently.
+
 **State.** Variant 3 is verified ("verified with accepted deviations", report 5, signed by maldun), gated on `59de9b9`, pushed and merged into `goal/connect`. F-35 to F-38 were fixed after report 5 without an independent check. Accepted: F-28, F-29, F-34.
 
 **Next:**

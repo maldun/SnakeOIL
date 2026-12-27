@@ -413,34 +413,75 @@ def _is_form(run: Run, func: ast.expr, form: str) -> bool:
         wanted = getattr(vocabulary, form)
         return value is wanted or (value is None and func.id == form)
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
-        return func.attr == form and run.namespace.get(func.value.id) is snakeoil
+        module = run.namespace.get(func.value.id)
+        return func.attr == form and (module is snakeoil or module is vocabulary)
     return False
 
 
 def _unseen(run: Run, node: ast.stmt) -> None:
+    renamed = _renamed(run, node)
     for found in ast.walk(node):
-        _decorators(run, found)
+        _decorators(run, found, renamed)
         if not isinstance(found, ast.Call):
             continue
         name = getattr(found.func, "id", "")
-        _class_form(run, found.func)
+        _class_form(run, found.func, renamed)
         if name in UNSEEN_CALLS:
             raise _lost(run, name, found.lineno)
 
 
-def _decorators(run: Run, node: ast.AST) -> None:
+def _renamed(run: Run, node: ast.stmt) -> dict[str, str]:
+    """The names that building code gives to a form of a class, or to the library
+    itself (`LANGUAGE`). Only a plain renaming or an import is followed."""
+    names: dict[str, str] = {}
+    for found in ast.walk(node):
+        match found:
+            case ast.Assign(targets=[ast.Name(id=target)], value=value):
+                form = _form_of(run, value, names)
+                if form is not None:
+                    names[target] = form
+            case ast.Import() | ast.ImportFrom():
+                names.update(_imported(found))
+    return names
+
+
+def _imported(node: ast.Import | ast.ImportFrom) -> dict[str, str]:
+    """What an import statement inside building code gives a name to."""
+    if isinstance(node, ast.Import):
+        return {a.asname or a.name: LANGUAGE for a in node.names if a.name == LANGUAGE}
+    if (node.module or "").split(".")[0] != LANGUAGE:
+        return {}
+    meanings = {form: form for form in CLASS_FORMS} | {"vocabulary": LANGUAGE}
+    return {
+        a.asname or a.name: meanings[a.name] for a in node.names if a.name in meanings
+    }
+
+
+def _form_of(run: Run, func: ast.expr, renamed: dict[str, str]) -> str | None:
+    """Which form of a class the expression stands for, if any."""
+    match func:
+        case ast.Name(id=name) if renamed.get(name) in CLASS_FORMS:
+            return renamed[name]
+        case ast.Attribute(value=ast.Name(id=module), attr=attr) if (
+            renamed.get(module) == LANGUAGE and attr in CLASS_FORMS
+        ):
+            return attr
+    return next((form for form in CLASS_FORMS if _is_form(run, func, form)), None)
+
+
+def _decorators(run: Run, node: ast.AST, renamed: dict[str, str]) -> None:
     """A method under a form of a class is that form, too."""
     if isinstance(node, ast.FunctionDef):
         for decorator in node.decorator_list:
-            _class_form(run, decorator)
+            _class_form(run, decorator, renamed)
 
 
-def _class_form(run: Run, func: ast.expr) -> None:
+def _class_form(run: Run, func: ast.expr, renamed: dict[str, str]) -> None:
     """Stop at a form of a class that building code would lose (REQ-DGN-050)."""
-    for form in CLASS_FORMS:
-        if _is_form(run, func, form):
-            place = "in a class of its own at the top level"
-            raise _lost(run, form, func.lineno, place)
+    form = _form_of(run, func, renamed)
+    if form is not None:
+        place = "in a class of its own at the top level"
+        raise _lost(run, form, func.lineno, place)
 
 
 def _lost(

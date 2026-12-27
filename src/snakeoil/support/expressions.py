@@ -4,8 +4,11 @@
 import ast
 import math
 from dataclasses import fields
+from types import MappingProxyType
+from typing import Final
 
 from snakeoil.model import (
+    AssertConstraint,
     AttributeDef,
     BinOp,
     BoolOp,
@@ -14,8 +17,10 @@ from snakeoil.model import (
     Const,
     Expr,
     Implies,
+    Interface,
     Member,
     Neg,
+    NestedPart,
     Not,
     PartDef,
     PartUsage,
@@ -40,9 +45,20 @@ def unsupported(node: ast.AST, what: str) -> Stop:
     return Stop(node, source_name(node), f"unsupported {what}")
 
 
+# what a message calls a member that is neither an attribute nor a port
+_KINDS: Final[MappingProxyType[type, str]] = MappingProxyType(
+    {
+        AssertConstraint: "relation",
+        Interface: "interface",
+        NestedPart: "nested part",
+        PartUsage: "part",
+    }
+)
+
+
 def _path_member(node: ast.Attribute, name: str, member: Member) -> Stop:
     """The error for a member in a path that is no attribute (or a part not at the end)."""
-    kind = "part" if isinstance(member, PartUsage) else "port"
+    kind = _KINDS.get(type(member), "port")
     return Stop(
         node,
         name,

@@ -304,6 +304,20 @@ class _Reader:
                 message = "a relation or a formula stands in a part class"
                 self.problem(formula.node, formula.owner, message)
 
+    def formula_inside(self, function: ast.FunctionDef) -> bool:
+        """Report a relation or a formula in the body of a method (REQ-DGN-049)."""
+        call = formula_call(function)
+        if call is not None:
+            message = "a relation or a formula stands in a part class, not in a method"
+            self.problem(call, function.name, message)
+        return call is not None
+
+    def formulas_in_actions(self, machine: ast.ClassDef) -> None:
+        """An entry or exit action is kept as text, so a call in it would pass."""
+        for node in ast.walk(machine):
+            if isinstance(node, ast.FunctionDef) and _is_action_method(node):
+                self.formula_inside(node)
+
     def report_conflicts(
         self, classes: list[ast.ClassDef], model: StructureModel
     ) -> None:
@@ -410,6 +424,7 @@ class _Reader:
         hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
         reader = self.machines(self, hierarchy)
         for node in nodes:
+            self.formulas_in_actions(node)
             machine = reader.machine(node)
             if machine is not None:
                 model.state_machines.append(machine)
@@ -463,12 +478,9 @@ class _Reader:
 
     def misplaced(self, statement: ast.stmt) -> bool:
         """Report a relation or a formula outside a part class (REQ-DGN-049)."""
-        if isinstance(statement, ast.ClassDef):
-            return False
-        if isinstance(statement, ast.FunctionDef):
-            found = any(map(is_relation_decorator, statement.decorator_list))
-        else:
-            found = formula_call(statement) is not None
+        if isinstance(statement, ast.ClassDef) or _is_requirement(statement):
+            return False  # a requirement's own reader reports a call inside it
+        found = formula_call(statement) is not None or _is_marked_relation(statement)
         if found:
             message = "a relation or a formula stands in a part class"
             self.problem(statement, source_name(statement), message)
@@ -1016,6 +1028,8 @@ class _Reader:
         """A method of a part body: read when it is a `@port`."""
         if _is_relation_method(statement):
             return self.relation_method(statement, part)
+        if self.formula_inside(statement):
+            return None
         decorators = statement.decorator_list
         if any(isinstance(d, ast.Name) and d.id == "port" for d in decorators):
             for d in decorators:
@@ -1311,6 +1325,24 @@ def _is_relation_method(statement: ast.stmt) -> TypeGuard[ast.FunctionDef]:
     return isinstance(statement, ast.FunctionDef) and any(
         map(is_relation_decorator, statement.decorator_list)
     )
+
+
+def _is_marked_relation(statement: ast.stmt) -> bool:
+    """`@assert_constraint` on any function, also an `async` one."""
+    return isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef) and any(
+        map(is_relation_decorator, statement.decorator_list)
+    )
+
+
+def _is_requirement(statement: ast.stmt) -> bool:
+    return isinstance(statement, ast.FunctionDef) and any(
+        map(is_requirement_decorator, statement.decorator_list)
+    )
+
+
+def _is_action_method(function: ast.FunctionDef) -> bool:
+    names = {_decorator_name(d) for d in function.decorator_list}
+    return bool(names & {"on_entry", "on_exit"})
 
 
 def _is_unsafe(decorator: ast.expr) -> bool:
