@@ -1,14 +1,14 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-27, later): A-87 is written, merge gate and push are maldun's
+## Start here (2026-12-27, later): A-87 is merged, tests of F-16 and F-17 follow
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed.
 
-**State.** A-87 is implemented (`d17ba1c`): entry "A-87" in `implementation-log.md`. All 15 stages passed on `d17ba1c` in a fresh clone (local, not CI); later commits change `specs/` only. maldun accepted the two choices of the warning (chat, 2026-12-27). No review by a fresh reader.
+**State.** A-87 is implemented (`d17ba1c`), passed the gate on `d59a83a` with maldun's approval, is pushed and merged into `goal/connect` (2026-12-27). maldun accepted the two choices of the warning (chat). No review by a fresh reader. The tests for F-16 and F-17 (`7bba45c`) are merged into `goal/connect.value` after that.
 
 **Next:**
-1. maldun: merge gate (`--approved-by maldun`), push, merge into `goal/connect`.
-2. After that, merge `task/connect-test-gaps` (worktree `.claude/worktrees/connect-test-gaps`): unit tests for F-16 and F-17 of the second report, by an agent. It changes `tests/`, so the pilot stages run again.
+1. maldun: merge gate for the merge of the tests, push, merge into `goal/connect`.
+2. The worktree `.claude/worktrees/connect-test-gaps` and its branch can be removed then.
 3. Decide what comes first: FB-04 or variant 3 (see the section below).
 4. Possible in parallel: prototype round 08 of G-CHECK.NEWTON (start command in the handover on `goal/check.newton`).
 
