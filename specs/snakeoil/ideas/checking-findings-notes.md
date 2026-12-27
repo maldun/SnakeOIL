@@ -25,11 +25,13 @@ The words of the prover do not tell the author where to look. What helped, in th
 
 ## Safety (NFR-14, OC-7)
 - Nothing outside the closed box was read, changed or reached.
-- A hostile proof with good mathematics is shown as proved: an attempt cannot be noticed. Proposed: reword NFR-14 to
-  "nothing outside the check is read or changed, and a claim counts only if its proof holds". maldun has not decided.
+- **An attempt can be noticed** (the agent first wrote the opposite): `strace` outside the box records the system calls.
+  Lean compiling a proof starts no program, uses no network and writes only its result, so the rule is short. No false
+  alarm on 51 saved proofs of the model trials. NFR-14 can stay as written.
+- The box protects, the watch only tells. The list of what Lean looks at belongs to one prover and one version.
 - The judge has to run inside the box too: the proof can write any bytes into its compiled file.
 
 ## Open
-- State on writing: the split into lemmas and two fixes to it are being tested.
+- Lemmas per part, tried: a change of one definition broke only its lemmas, an assumption left out only its own.
 - maldun has given no verdicts yet for `rounds/08/validation.md`.
 - The rounded claims are written by hand; the check does not know them.
