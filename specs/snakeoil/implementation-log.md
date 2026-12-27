@@ -1459,3 +1459,11 @@ Approved by: maldun, 2026-11-2
 - Amendment A-91 is drafted (`amendment-a91-python-modules-need-the-overlay.md`), not signed, not built on.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 - Stage 0 and 1, in a copy, each step on its own: all pass except `accept` (2 failed: TC-IMP-018 and 019, which belong to T-86). Stage 4 not run.
+
+## T-86: `redefines` compares definitions, not names (G-IMPORT.PAIR, FB-01), 2026-12-27
+- Status: done. REQ-IMP-018 and 019; TC-IMP-018, 019 and 026 green (red before). Own tests first: `tests/unit/test_redefines_definitions.py`, 2 of its cases were red.
+- `Hierarchy.derives` asks for the very class above a part; the walk over bare names is gone.
+- Found on the way: `redefines(Car.engine)` accepted a `Car` that is not imported (REQ-IMP-025); it now gives the message of T-85.
+- Not changed: the value has to name the class that declares the member; `redefines(Sport.engine)` with an inherited `engine` is refused, as before.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, the parts run on their own: all pass (1036 unit, 1090 acceptance, 21 integration). Of stage 4 only the three import tests with the real pilot and the container were run; they pass.

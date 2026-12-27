@@ -102,7 +102,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 |---|---|---|
 | Explore | done | Scope given by G-IMPORT (`tls-addendum-model-imports.md`, spike in `ideas/cross-file-imports-notes.md`); prototype round 04 validated and signed by maldun, 2026-12-22 (`prototype/rounds/04/validation.md`) |
 | Plan | done | Started 2026-12-27; REQ-IMP-001 to 024 and HR-013 to HR-021 approved in chat (Status set by maldun in Emacs); scenarios TC-IMP-001 to 026 approved in chat; reuse map signed; REQ-IMP-025 and TC-IMP-027 approved in chat; red tests and A-90 installed; plan package `plan.md` (T-84 to T-87), `binding-map.md` and `plan-gate-proposals.md` signed by maldun 2026-12-27 |
-| Implement | in progress | T-84 and T-85 done, 2026-12-27 (`implementation-log.md`) |
+| Implement | in progress | T-84 to T-86 done, 2026-12-27 (`implementation-log.md`) |
 | Verify | open | |
 | Commit | open | |
 | Deploy | open | |
