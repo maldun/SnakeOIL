@@ -41,7 +41,7 @@
 | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
 | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
 | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016 |
-| 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024 |
+| 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
 
 ## Requirements
 
@@ -3162,6 +3162,20 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-025 – Name that is not imported
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If a model file uses a definition of another file that it does not import, then the SnakeOILSystem shall report an error naming the name and its line.
+- Rationale: Python does not know such a name either, and the result would name something it does not import. Found in the reuse review: subjects of requirements and state machines and the parameter of a requirement function are accepted today. Members reached by a path need no import. Example: `def strong(e: Engine)` with only `from cars import Car`, where `cars.pyoil` defines `Engine` too.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-027
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review
 
 ## Assumptions
 

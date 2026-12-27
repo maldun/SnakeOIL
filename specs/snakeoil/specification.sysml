@@ -59,7 +59,7 @@ package Spec_snakeoil {
         //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
         //| | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
         //| | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016 |
-        //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024 |
+        //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
         //|
         //| ## Requirements
         //|
@@ -4451,6 +4451,25 @@ package Spec_snakeoil {
         }
         dependency 'REQ-IMP-024:Parent:HR-018' from 'REQ-IMP-024' to 'HR-018';
         dependency 'REQ-IMP-024:Verified by:TC-IMP-024' from 'REQ-IMP-024' to 'TC-IMP-024';
+        requirement def <'REQ-IMP-025'> ReqImp025 {
+            doc /* If a model file uses a definition of another file that it does not import, then the SnakeOILSystem shall report an error naming the name and its line. */
+            attribute '@Title' = "Name that is not imported";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python does not know such a name either, and the result would name something it does not import. Found in the reuse review: subjects of requirements and state machines and the parameter of a requirement function are accepted today. Members reached by a path need no import. Example: `def strong(e: Engine)` with only `from cars import Car`, where `cars.pyoil` defines `Engine` too.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-027";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review";
+        }
+        dependency 'REQ-IMP-025:Parent:HR-017' from 'REQ-IMP-025' to 'HR-017';
+        dependency 'REQ-IMP-025:Verified by:TC-IMP-027' from 'REQ-IMP-025' to 'TC-IMP-027';
         //| ## Assumptions
         //|
         requirement def <'REQ-SYN-076'> ReqSyn076 {
@@ -13808,6 +13827,18 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
         }
+        verification def <'TC-IMP-027'> TcImp027 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-027";
+            attribute 'Verifies' = "REQ-IMP-025";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated";
+            attribute 'Expected result' = "the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-025'; }
+        }
         //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
@@ -19739,9 +19770,19 @@ package Spec_snakeoil {
             attribute 'When' = "they are translated and checked together by the pilot";
             attribute 'Then' = "every result equals its golden file, and the pilot accepts each file without an error";
             attribute 'And' = "`car.sysml` checked alone is rejected";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-027#scenario'> TcImp027Scenario {
+            attribute '@Title' = "A name that is not imported";
+            attribute 'Verifies' = "REQ-IMP-025";
+            attribute 'Given' = "`cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0";
+            attribute 'And' = "a model with only `from cars import Car` and the path `c.engine.power` is translated without an error";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-IMP-025'; }
         }
     }
     // file: top-level-spec.md

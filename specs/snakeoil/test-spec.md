@@ -627,6 +627,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-IMP-024 | REQ-IMP-024 | component | 1 | a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together | one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file | exact (stage 1) |
 | TC-IMP-025 | REQ-IMP-022 | end-to-end | 4 | the example pair; it is translated on the host and in the development container | all results are equal byte for byte | exact (stage 4) |
 | TC-IMP-026 | REQ-IMP-003, REQ-IMP-019, REQ-IMP-023 | end-to-end | 4 | the example pair and the three files of TC-IMP-019, each with a golden file written by hand; they are translated and checked together by the pilot | every result equals its golden file, and the pilot accepts each file without an error; `car.sysml` checked alone is rejected | exact (stage 4) |
+| TC-IMP-027 | REQ-IMP-025 | end-to-end | 1 | `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated | the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error | exact (stage 1) |
 
 ## Checks that change with G-BEHAVIOR.DEMAND
 
@@ -4589,3 +4590,10 @@ package Snake {
 - When: they are translated and checked together by the pilot
 - Then: every result equals its golden file, and the pilot accepts each file without an error
 - And: `car.sysml` checked alone is rejected
+
+### TC-IMP-027 – A name that is not imported
+- Verifies: REQ-IMP-025
+- Given: `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`
+- When: each is translated
+- Then: the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0
+- And: a model with only `from cars import Car` and the path `c.engine.power` is translated without an error

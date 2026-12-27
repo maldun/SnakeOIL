@@ -1,6 +1,6 @@
 # Review log: snakeoil
 
-G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts to take over); reuse: open, maldun decides after the short second Verify of G-CONNECT.VALUE – recorded by the agent, 2026-12-27
+G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts to take over); reuse: review as usual, map signed (`prototype/reuse-map-import-pair.md`) – recorded by the agent, 2026-12-27
 
 HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27; recorded by the agent; Status is set by maldun in Emacs.
 
@@ -971,3 +971,5 @@ HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27;
 | TC-IMP-024 | check | 3bfa65f1bdd9 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
 | TC-IMP-025 | check | 2534917956a0 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
 | TC-IMP-026 | check | a7b5c9d90764 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| REQ-IMP-025 | requirement | c9b74b8a8c5a | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
+| TC-IMP-027 | check | 24a18745a91e | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
