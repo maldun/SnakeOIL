@@ -1473,3 +1473,14 @@ Approved by: maldun, 2026-11-2
 - `model_set.py`, `_dotted`: "'os.path' is a module of Python: importing it needs the overlay". The overlay is unchanged and still runs such a model.
 - Stages 0 and 1, in a copy with the amendment installed: all pass (1037 unit, 1092 acceptance, 21 integration). Stage 4 not run again.
 - LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
+
+## T-87: guide, record, all stages (G-IMPORT.PAIR), 2026-12-27
+- Status: done. New `docs/imports.md`, linked in `README.md`.
+- `tests/unit/test_guide_imports.py` ties the guide to the translator: the two example files give the result shown, and each of the nine messages of the table is one the translator gives. Outside the test: the examples pass `mypy --strict`, the pilot accepts both results together and rejects `car.sysml` alone, as the guide says.
+- Stages, in a copy, each step or part run on its own (not through `run_stages.py`): 0 and 1 pass (1047 unit, 1092 acceptance, 21 integration). The slow tests with the real pilot and container pass: 99, none skipped (`tools/no_skips.py`).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+**For Verify.** T-84 to T-87 and A-91 have not been checked by a fresh session. Look at:
+- `redefines(Sport.engine)` with an inherited `engine` is refused, as before this goal; no requirement says so.
+- REQ-IMP-014 is open and shared, with 2 accepted errors in `goal_check`.
+- The full SysML parse of `architecture.sysml` had no result when this was written.

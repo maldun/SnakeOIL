@@ -33,3 +33,8 @@ Exit codes of `translate`: 0 no error, 1 the model has an error (nothing written
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-69): `bind(motor.speed, motor.speed)` with `motor: Motor` stops with exit code 1 and shows `motor: Motor = Motor()`.
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-70): a `bind` of a `str` with a `float` and a `bind` of `Conjugate[P]` with `P` stop with exit code 1 and name both types or both ports (checks TC-CON-018 to 020, stage 1; pilot not run on them).
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-71): `examples/irrigation.pyoil` translates and the real pilot accepts the result. All stages of `stages.yaml` pass locally.
+
+## From G-IMPORT.PAIR (its own record, before the merge)
+- Real run on 2026-12-27 (T-87, on `b757b45` plus the guide): the two files of `docs/imports.md` translate with the commands shown there, and the pilot accepts `car.sysml` and `engine.sysml` together. Guide for users: `docs/imports.md`.
+- Try it: `mkdir -p /tmp/pair && PYTHONPATH=src <venv>/bin/python -m snakeoil translate examples/import_pair/singly/car.pyoil -o /tmp/pair/car.sysml`
+- Known gap: if the disk is full in the middle of writing, results already written stay.
