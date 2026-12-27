@@ -20,6 +20,7 @@
 | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
 | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
 | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+| 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
 
 ## Requirements
 
@@ -1437,6 +1438,48 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Status: Approved
 - History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-135 – Read a relation
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall read an asserted relation as a member of the part with its optional name, its formula and its line, in the order of the source.
+- Rationale: IF-002 v12.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SRD-136 – Read a formula
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall read the value `Expression(...)` of an attribute as the formula of that attribute.
+- Rationale: IF-002 v12.
+- Parent: REQ-SYN-078
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SRD-137 – Members in a formula
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall resolve each path in a formula from the part itself through the members that a part has or inherits, the member being the one that Python finds.
+- Rationale: The rule of A-87.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-032
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
 
 ## Assumptions
 

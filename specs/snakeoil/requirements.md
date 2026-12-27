@@ -37,6 +37,8 @@
 | 28 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
 | 29 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
 | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
+| 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
+| 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050 |
 
 ## Requirements
 
@@ -2823,6 +2825,132 @@
 - History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
 
 ## Assumptions
+
+### REQ-SYN-076 – Asserted relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept in a part class `assert_constraint(lambda g: formula)`, alone or assigned to a name, as a relation that holds for every such part.
+- Rationale: Variant 3. Example: `geared = assert_constraint(lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed)`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SYN-077 – Longer form of a relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept in a part class a method with the parameter `self` under `@assert_constraint` as a relation with the name of the method, written with the statements that a constraint function of a requirement allows.
+- Rationale: A condition with a premise is easier to read as statements.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SYN-078 – Formula at a declaration
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept `Expression(lambda g: formula)` as the value of an attribute of a part class as the value that the attribute always equals.
+- Rationale: A plain formula fails in Python, because an attribute without a value has no name in the class body.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-STR-047 – Statements of the OMG examples
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall translate the two statements of `vehicle1` and `vehicle2` of `Derivation Constraints`, written in the language, to statements that mean the same.
+- Rationale: FR-10. The original uses `MassValue`, the model `float`.
+- Parent: HR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-038
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-046 – Wrong member in a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If a path in a formula names a member that the part neither has nor inherits, or does not end at an attribute, then the SnakeOILSystem shall report an error naming the member.
+- Rationale: The pilot would reject or misread the result.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-033
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-047 – Types that do not fit in a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If a formula compares a text with a number, or gives a value whose type does not fit the attribute it is declared for, then the SnakeOILSystem shall report an error naming both.
+- Rationale: OC-4. Only number, text and truth value are told apart.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-034
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-048 – A value from itself
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If the formula of an attribute names that attribute, then the SnakeOILSystem shall report an error naming the attribute.
+- Rationale: Such a value says nothing.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-035
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-049 – Wrong place or shape
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If `assert_constraint` or `Expression` stands at another place or with other arguments than the language defines, then the SnakeOILSystem shall report an error at that line.
+- Rationale: Else the statement would be left out.
+- Parent: NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-036
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-050 – The overlay stops at a relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If building code that the overlay runs calls `assert_constraint` or `Expression`, then the overlay shall stop with an error at that line.
+- Rationale: The overlay cannot write them, and they leave nothing behind when they run.
+- Parent: NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-037
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
 
 ### ASM-001 – Toolchain on the owner's machine
 - Text: Python 3.12.15, podman 5.7.1 (rootless) and network access for installation are available.

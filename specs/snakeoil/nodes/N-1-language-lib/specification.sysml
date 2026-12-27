@@ -34,7 +34,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
         //| | 8 | Interface contracts | What the node hands to others | IF-001 |
         //| | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
-        //| | 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
+        //| | 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042, REQ-LIB-043 |
         //|
         //| ## Requirements
         //|
@@ -807,6 +807,25 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-040:Parent:REQ-SYN-064' from 'REQ-LIB-040' to 'REQ-SYN-064';
         dependency 'REQ-LIB-040:Verified by:TC-LIB-040' from 'REQ-LIB-040' to 'TC-LIB-040';
+        requirement def <'REQ-LIB-043'> ReqLib043 {
+            doc /* The LanguageLib shall provide `assert_constraint` and `Expression` such that the example of TC-CON-031 runs in Python and gets no report from ruff, mypy --strict, pyright and ty. */
+            attribute '@Title' = "Names for relations";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Connecting vocabulary";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-LIB-043:Parent:REQ-SYN-076' from 'REQ-LIB-043' to 'REQ-SYN-076';
+        dependency 'REQ-LIB-043:Verified by:TC-CON-031' from 'REQ-LIB-043' to 'TC-CON-031';
         //| ## Assumptions
         //|
         //| none

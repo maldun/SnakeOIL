@@ -16,7 +16,7 @@
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 | 8 | Interface contracts | What the node hands to others | IF-001 |
 | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
-| 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042 |
+| 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042, REQ-LIB-043 |
 
 ## Requirements
 
@@ -569,6 +569,20 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-LIB-043 – Names for relations
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: The LanguageLib shall provide `assert_constraint` and `Expression` such that the example of TC-CON-031 runs in Python and gets no report from ruff, mypy --strict, pyright and ty.
+- Rationale: OC-5.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
 
 ## Assumptions
 

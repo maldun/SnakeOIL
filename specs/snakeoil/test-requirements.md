@@ -17,6 +17,7 @@
 | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
 | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
 | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
+| 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
 
 
 ### TR-ENV-001 – Fake tools credibility
@@ -1051,7 +1052,7 @@
 - Status: Approved
 
 ### TR-CON-003 – The real pilot judges the results
-- Applies to: TC-CON-011, TC-CON-012
+- Applies to: TC-CON-011, TC-CON-012, TC-CON-038
 - Requirement: REQ-STR-044
 - Group: Connecting checks
 - Kind: setup
@@ -1128,7 +1129,7 @@
 - Status: Approved
 
 ### TR-CON-010 – Isolation of the connecting checks
-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038
 - Requirement: REQ-SYN-065
 - Group: Connecting checks
 - Kind: setup
@@ -1139,13 +1140,46 @@
 - Status: Approved
 
 ### TR-CON-011 – The OMG statements come from the fetched original
-- Applies to: TC-CON-025
+- Applies to: TC-CON-025, TC-CON-038
 - Requirement: REQ-STR-044
 - Group: Connecting checks
 - Kind: unit
 - Text: Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it.
 - Rationale: A statement typed into the check could differ from the original, and the example is what HR-012 compares with.
 - Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-012 – Expected relations are written by hand
+- Applies to: TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038
+- Requirement: REQ-SWR-070
+- Group: Relation checks
+- Kind: unit
+- Text: The expected statements shall be written from the requirement texts and the SysML of the examples, not taken from the output of the translator.
+- Rationale: A copied output passes whatever it says.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-013 – One fault for each model
+- Applies to: TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036
+- Requirement: REQ-DGN-046
+- Group: Relation checks
+- Kind: unit
+- Text: Each faulty model shall hold one fault, and its check shall require an error at that line and no output file.
+- Rationale: Two faults hide which one stopped the run.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-014 – The tools are run
+- Applies to: TC-CON-031
+- Requirement: REQ-LIB-043
+- Group: Relation checks
+- Kind: setup
+- Text: The check shall run Python, ruff, mypy --strict, pyright and ty on the model file, at the pins of the lock and with the project's settings.
+- Rationale: A model that only translates may still be wrong for an editor.
+- Credibility aspect: measurement conditions
 - Verified by: known answer
 - Status: Approved
 

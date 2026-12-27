@@ -33,6 +33,21 @@
 | REQ-DGN-044 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-025, TC-CON-029 | fixed |  |  |
 | REQ-DGN-045 |  | SnakeOILSystem | FR-13, NFR-3 | set by A-87 | scenario is the witness | TC-DGN-045 | fixed |  |  |
 | REQ-SYN-075 |  | SnakeOILSystem | FR-1 | set by A-87 | scenario is the witness | TC-SYN-075 | fixed |  |  |
+| REQ-SYN-076 |  | SnakeOILSystem | HR-005 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SYN-077 |  | SnakeOILSystem | HR-005 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SYN-078 |  | SnakeOILSystem | HR-005 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-STR-047 |  | SnakeOILSystem | HR-012 | set by A-88 | scenario is the witness | TC-CON-038 | fixed |  |  |
+| REQ-DGN-046 |  | SnakeOILSystem | HR-008 | set by A-88 | scenario is the witness | TC-CON-033 | fixed |  |  |
+| REQ-DGN-047 |  | SnakeOILSystem | HR-008 | set by A-88 | scenario is the witness | TC-CON-034 | fixed |  |  |
+| REQ-DGN-048 |  | SnakeOILSystem | HR-008 | set by A-88 | scenario is the witness | TC-CON-035 | fixed |  |  |
+| REQ-DGN-049 |  | SnakeOILSystem | NFR-3 | set by A-88 | scenario is the witness | TC-CON-036 | fixed |  |  |
+| REQ-DGN-050 |  | SnakeOILSystem | NFR-3 | set by A-88 | scenario is the witness | TC-CON-037 | fixed |  |  |
+| REQ-LIB-043 |  | LanguageLib | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SRD-135 |  | StructureReader | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SRD-136 |  | StructureReader | REQ-SYN-078 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SRD-137 |  | StructureReader | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-032 | fixed |  |  |
+| REQ-SWR-070 |  | StructureWriter | REQ-SYN-076 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
+| REQ-SWR-071 |  | StructureWriter | REQ-SYN-078 | set by A-88 | scenario is the witness | TC-CON-031 | fixed |  |  |
 | REQ-LIB-041 |  | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open |  |  |
 | REQ-LIB-042 |  | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed |  |  |
 | REQ-SRD-131 |  | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open |  |  |

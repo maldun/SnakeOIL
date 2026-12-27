@@ -27,7 +27,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | ID | Expected outcome | Derived from |
 |---|---|---|
 | OC-1 | Given a motor and a gearbox in one drive, when a person states that the two speeds are equal, then the result says that both have the same value at all times | FR-2, FR-3 |
-| OC-2 | Given a drive that shows the speed of its motor, when the shown value is declared as the speed of the motor, then the result has the new value and says that it equals the speed | FR-2, FR-3 |
+| OC-2 | Given a drive that shows the speed of its motor, when the shown value is declared as the speed of the motor, or by a formula, then the result has the new value and says that it equals the speed | FR-2, FR-3 |
 | OC-3 | Given a drive with a ratio, when a person states the speed of the gearbox as ratio times the speed of the motor, then the result asserts this relation for every such drive, not as a requirement that may be missed | FR-2, FR-3 |
 | OC-4 | Given each of these faults in turn (a value or port that does not exist, a text set equal to a number, a part named by its class although two members have that class, a member named in a connection without a value of its own, an own port handed on to a port of another type or of the opposite direction), when translated, then the run stops, names the place and the reason, and writes nothing | FR-13, NFR-3 |
 | OC-5 | Given the model of each variant, when it is opened in an ordinary editor, checked for style and types, and run as an ordinary program, then none of them reports an error | FR-1, FR-24 |

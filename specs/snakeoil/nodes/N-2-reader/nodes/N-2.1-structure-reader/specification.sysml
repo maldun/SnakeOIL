@@ -38,6 +38,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
         //| | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
         //| | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+        //| | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
         //|
         //| ## Requirements
         //|
@@ -2000,6 +2001,63 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
         }
         dependency 'REQ-SRD-130:Parent:REQ-RDR-017' from 'REQ-SRD-130' to 'REQ-RDR-017';
+        requirement def <'REQ-SRD-135'> ReqSrd135 {
+            doc /* The StructureReader shall read an asserted relation as a member of the part with its optional name, its formula and its line, in the order of the source. */
+            attribute '@Title' = "Read a relation";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-002 v12.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-135:Parent:REQ-SYN-076' from 'REQ-SRD-135' to 'REQ-SYN-076';
+        dependency 'REQ-SRD-135:Verified by:TC-CON-031' from 'REQ-SRD-135' to 'TC-CON-031';
+        requirement def <'REQ-SRD-136'> ReqSrd136 {
+            doc /* The StructureReader shall read the value `Expression(...)` of an attribute as the formula of that attribute. */
+            attribute '@Title' = "Read a formula";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-002 v12.";
+            attribute 'Parent' = "REQ-SYN-078";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-136:Parent:REQ-SYN-078' from 'REQ-SRD-136' to 'REQ-SYN-078';
+        dependency 'REQ-SRD-136:Verified by:TC-CON-031' from 'REQ-SRD-136' to 'TC-CON-031';
+        requirement def <'REQ-SRD-137'> ReqSrd137 {
+            doc /* The StructureReader shall resolve each path in a formula from the part itself through the members that a part has or inherits, the member being the one that Python finds. */
+            attribute '@Title' = "Members in a formula";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The rule of A-87.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-032";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-137:Parent:REQ-SYN-076' from 'REQ-SRD-137' to 'REQ-SYN-076';
+        dependency 'REQ-SRD-137:Verified by:TC-CON-032' from 'REQ-SRD-137' to 'TC-CON-032';
         //| ## Assumptions
         //|
         //| none

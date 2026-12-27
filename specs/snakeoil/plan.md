@@ -1107,3 +1107,19 @@ Ordered by maldun in the chat (2026-12-25).
 
 - Approved by: Mal'Dun Finsterschreck
 - Date: 2026-12-26
+
+## Tasks of variant 3 (A-88, G-CONNECT.VALUE)
+
+| Task | What | Green when | Depends on |
+|---|---|---|---|
+| T-76 | the names `assert_constraint` and `Expression` | the Python run and the tools of TC-CON-031 | A-88 |
+| T-77 | a relation as a lambda: model (IF-002 v12), reader, writer | TC-CON-032, TC-CON-033, IF-002 v12 | T-76 |
+| T-78 | a formula at a declaration with the check of types | TC-CON-034, TC-CON-035 | T-77 |
+| T-79 | the longer form | TC-CON-031 | T-77 |
+| T-80 | faults of place and shape, the overlay | TC-CON-036, TC-CON-037 | T-78, T-79 |
+| T-81 | example, the OMG statements, documents, all stages | TC-CON-038, all stages | T-80 |
+
+- Design: the statements of the longer form are read by `BodyReader` (`reader/demand.py`, N-2.2); N-2 wires it into the structure reader, which does not import its sibling. The writer renders expressions with `support/rendering.py`, the paths from the part.
+- Demonstrator: after T-77 a ratio between two speeds is written; after T-78 a value from a formula; after T-81 the OMG statements.
+- Approved by:
+- Date:

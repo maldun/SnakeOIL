@@ -529,6 +529,14 @@
 | TC-CON-028 | REQ-DGN-043 | end-to-end | 1 | a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own | the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message | exact (stage 1) |
 | TC-CON-029 | REQ-DGN-044 | end-to-end | 1 | definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]` | each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q` | exact (stage 1) |
 | TC-CON-030 | REQ-SRD-133 | end-to-end | 1 | `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)` | the first: exit code 1, no output, an error at the line of the `connect` naming `a.x`; the second: exit code 0, the interface is written, only the warning of REQ-DGN-045 | exact (stage 1) |
+| TC-CON-031 | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-LIB-043, REQ-SRD-135, REQ-SRD-136, REQ-SWR-070, REQ-SWR-071 | end-to-end | 1 | the example of A-88: a formula at a declaration, a named and an unnamed relation, and a method under `@assert_constraint`; it is translated, run in Python and read by the four tools | the four statements in source order, exit code 0, no message and no report | exact (stage 1) |
+| TC-CON-032 | REQ-SRD-137 | end-to-end | 1 | a relation and a formula over members of a general class and of an inherited part; it is translated | exit code 0 and both statements written | exact (stage 1) |
+| TC-CON-033 | REQ-DGN-046 | end-to-end | 1 | one model each with an unknown member, a path that ends at a part, and a path through a port; each is translated | one error at that line naming the member, and no output | exact (stage 1) |
+| TC-CON-034 | REQ-DGN-047 | end-to-end | 1 | one model that compares a text with a number, and one that declares a `float` from a text; each is translated | one error at that line naming both, and no output | exact (stage 1) |
+| TC-CON-035 | REQ-DGN-048 | end-to-end | 1 | an attribute `total` whose formula names `total`; it is translated | one error at that line naming `total` | exact (stage 1) |
+| TC-CON-036 | REQ-DGN-049 | end-to-end | 1 | one model each: at module level, in a requirement, two arguments, no lambda, `Expression` as an argument of `bind`; each is translated | one error at that line, and no output | exact (stage 1) |
+| TC-CON-037 | REQ-DGN-050 | end-to-end | 1 | building code that calls `assert_constraint`, and building code that calls `Expression`; the overlay runs | it stops at that line naming the call, and writes no file | exact (stage 1) |
+| TC-CON-038 | REQ-STR-047 | end-to-end | 4 | `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language; the model is translated and the pilot checks the result | both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning | exact (stage 4) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
 
@@ -3989,6 +3997,54 @@ package Snake {
 - Given: `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)`
 - When: each is translated
 - Then: the first ends with exit code 1, writes no output, and reports an error at the line of the `connect` naming `a.x`; the second ends with exit code 0, holds the interface, and reports only the warning of REQ-DGN-045
+
+### TC-CON-031 – Relations and a formula
+- Verifies: REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-LIB-043, REQ-SRD-135, REQ-SRD-136, REQ-SWR-070, REQ-SWR-071
+- Given: the example of A-88: a formula at a declaration, a named and an unnamed relation, and a method under `@assert_constraint`
+- When: it is translated, run in Python and read by the four tools
+- Then: the four statements in source order, exit code 0, no message and no report
+
+### TC-CON-032 – Members of general classes
+- Verifies: REQ-SRD-137
+- Given: a relation and a formula over members of a general class and of an inherited part
+- When: it is translated
+- Then: exit code 0 and both statements written
+
+### TC-CON-033 – A wrong member in a formula
+- Verifies: REQ-DGN-046
+- Given: one model each with an unknown member, a path that ends at a part, and a path through a port
+- When: each is translated
+- Then: one error at that line naming the member, and no output
+
+### TC-CON-034 – Types that do not fit
+- Verifies: REQ-DGN-047
+- Given: one model that compares a text with a number, and one that declares a `float` from a text
+- When: each is translated
+- Then: one error at that line naming both, and no output
+
+### TC-CON-035 – A value from itself
+- Verifies: REQ-DGN-048
+- Given: an attribute `total` whose formula names `total`
+- When: it is translated
+- Then: one error at that line naming `total`
+
+### TC-CON-036 – Another place or shape
+- Verifies: REQ-DGN-049
+- Given: one model each: at module level, in a requirement, two arguments, no lambda, `Expression` as an argument of `bind`
+- When: each is translated
+- Then: one error at that line, and no output
+
+### TC-CON-037 – The overlay stops
+- Verifies: REQ-DGN-050
+- Given: building code that calls `assert_constraint`, and building code that calls `Expression`
+- When: the overlay runs
+- Then: it stops at that line naming the call, and writes no file
+
+### TC-CON-038 – The statements of the OMG example
+- Verifies: REQ-STR-047
+- Given: `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language
+- When: the model is translated and the pilot checks the result
+- Then: both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning
 
 ### TC-SYN-043 – Requirement as a function
 - Verifies: REQ-SYN-043
