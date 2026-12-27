@@ -10,6 +10,12 @@ Code that changes something is an @effect:
 - `@effect(unsafe=True, changes=..., ensures=...)` may hold any Python. `changes` and `ensures`
   are its promise; leaving one out is an ERROR (maldun, 2026-12-22). `changes=ANYTHING` is
   allowed, because it is honest and can be searched for.
+
+Idea (maldun, 2026-12-27, chat; recorded by the agent): the event name in `@on` is optional and
+is the name of the function if left out: `@on(Idle, Working)` on `def start` is the event "start".
+It stays written where it differs (`continue` is a Python keyword) and where there is no function
+(`pause = on("ok", ...)`). Not decided: renaming the function then renames the event without any
+message.
 """
 
 from enum import Enum
