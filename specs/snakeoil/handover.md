@@ -1,5 +1,16 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-27, night): the findings of Verify 4 are fixed, short Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
+
+**State.** Verify 4 (`verification-report-g-connect-value-4.md`) proposed "not verified". Fixed since: F-25, F-26, F-33 (without amendment) and F-27, F-30 to F-32 (A-89, approved and implemented). Left: F-28, F-29, F-34 (minor).
+
+**Next:**
+1. maldun: merge gate for the newest commit, push, merge into `goal/connect` (maldun alone pushes).
+2. A short second Verify of these fixes by a fresh session (Opus); the verdict on report 4 is maldun's.
+3. maldun's open: F-28, F-29, F-34; FB-04; the relax checkpoint.
+
 ## Start here (2026-12-27, evening): variant 3 is merged, Verify next
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
