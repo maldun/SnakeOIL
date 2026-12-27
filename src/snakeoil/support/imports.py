@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""What a model file gets from other model files (G-IMPORT.PAIR, prototype round 04)."""
+"""What a model file gets from other model files (G-IMPORT.PAIR)."""
 
 import ast
 from collections.abc import Iterable, Mapping

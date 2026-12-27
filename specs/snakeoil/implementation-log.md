@@ -1443,3 +1443,9 @@ Approved by: maldun, 2026-11-2
 - F-34: a path to a relation, a nested part class or an interface says which it is, no longer "port".
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+## T-84: forms of import that come later (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-014; TC-IMP-014 (4 forms) green, red before. Five own cases in `tests/unit/test_import_pair_round04.py` failed before the code.
+- `model_set.py`: `import *`, `as`, a dotted and a relative import say "not supported yet" and what to write instead. The docstrings no longer call the code a prototype. No other behavior changed.
+- **Question for maldun:** `import os.path` and `from collections.abc import Sequence` (dotted modules of Python itself) are an error, as before. REQ-IMP-014 says so ("from a dotted module"); REQ-SRD-093 as changed by A-90 asks for a warning, as for `import os`. No check covers it. Proposal: the warning, with an amendment that limits REQ-IMP-014 to modules that are not Python's own.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, each step on its own: all pass except `accept` (1085 passed, 5 failed: TC-IMP-018, 019 and three cases of 027, which belong to T-85 and T-86). Stage 4 (pilot, container) not run.

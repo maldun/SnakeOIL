@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-27, night): planned and signed, T-84 is next
+## Start here for G-IMPORT.PAIR (2026-12-27, night): Implement, T-85 is next
 
 Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created from `goal/connect.value` at `337956d`, merged with it again at `02b5b4e` (after Verify 5 of G-CONNECT.VALUE, signed by maldun; the fixes of F-28, F-29 and F-34 to F-38 came later and are not verified independently). Not pushed. The sections below belong to G-CONNECT and G-BEHAVIOR.
 
@@ -10,7 +10,7 @@ Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created fro
 1. Installed by maldun (`staging/a90/`); TR-IMP-001 to 006 and the reworded TC-IMP-021 are approved by maldun (`review-log.md`). Contents: A-90, TR-IMP-001 to 006, the tests of TC-IMP-001 to 027. The install also reworded the approved scenario TC-IMP-021 (`bind` cannot reach `box.drive.speed`; now the speeds share the imported unit type `Rpm`). Tried in a copy: red are TC-IMP-014, 018, 019, 027 (three of the five uses) and the set of TC-IMP-019 in TC-IMP-026 (real pilot); all others are green on the prototype code. 24 planted faults were all found. A throwaway fix turned all red ones green but two cases of TC-IMP-027 (parameter, machine subject): their messages must name `Engine`, and the one of the machine must stand at the line of `subject`.
 2. Signed by maldun on 2026-12-27 and copied to their places: `plan.md` (T-84 to T-87, last section), `binding-map.md` (last section), `goals/G-IMPORT.PAIR/plan-gate-proposals.md` (VAL-006, waivers, 24 frozen requirements). REQ-IMP-014 stays open; its 2 errors in `goal_check` are accepted.
 3. Installed by maldun (`staging/import-pair-nodes/`): `model_set.py` and `module_names.py` belong to N-0.
-4. T-84 in a fresh session (Sonnet, skill `implement-phase`).
+4. T-84 is done (`implementation-log.md`, with a question for maldun: dotted modules of Python such as `os.path`). Next: T-85, skill `implement-phase`.
 
 **Decided by maldun (2026-12-27).**
 - FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.

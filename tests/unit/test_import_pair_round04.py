@@ -1,4 +1,4 @@
-"""Prototype round 04, G-IMPORT.PAIR: evidence of feasibility, no protected checks."""
+"""Own checks of models that import files of their folder (G-IMPORT.PAIR, round 04)."""
 
 import io
 import shutil
@@ -35,10 +35,16 @@ def copy_and_translate(source: str, folder: Path) -> dict[str, str]:
 
 
 def test_both_forms_and_two_folders_give_the_same_results(tmp_path: Path) -> None:
-    """FR-14, FR-23, NFR-8."""
+    """FR-14, FR-23, NFR-8: the way of importing and the folder change no result.
+
+    Example: `e.Engine` and `Engine` both give `part motor : Engine;`.
+    """
+    # Given the example pair, in two folders and in two ways of importing
+    # When each is translated / Then the results are equal
     first = copy_and_translate("singly", tmp_path / "a")
     assert first == copy_and_translate("singly", tmp_path / "other place")
     assert first == copy_and_translate("by_module", tmp_path / "b")
+    # And the car names the engine of the other file
     assert "private import engine::Engine;" in first["car.sysml"]
     assert "part motor : Engine;" in first["car.sysml"]
     assert "part def Engine" not in first["car.sysml"]
@@ -109,12 +115,31 @@ SO = "import snakeoil as so\nimport engine as e\n\n\nclass Car(so.Part):\n    mo
             "car.pyoil:9:",
             ["'engine' is also the name of an imported module"],
         ),
-        ({"car": CAR.replace("engine", "a.engine")}, "car.pyoil:1:", ["folder"]),
-        ({"car": CAR.replace("engine", ".engine")}, "car.pyoil:1:", ["relative"]),
+        (
+            {"car": CAR.replace("engine", "a.engine")},
+            "car.pyoil:1:",
+            ["'a.engine'", "not supported yet", "same folder"],
+        ),
+        (
+            {"car": "import a.engine\n" + CAR, "engine": ENGINE},
+            "car.pyoil:1:",
+            ["'a.engine'", "not supported yet", "same folder"],
+        ),
+        (
+            {"car": CAR.replace("engine", ".engine")},
+            "car.pyoil:1:",
+            ["'.engine'", "not supported yet", "`from <module> import <name>`"],
+        ),
         (
             {"car": CAR.replace("import Engine", "import *"), "engine": ENGINE},
             "car.pyoil:1:",
-            ["singly"],
+            ["`from engine import *`", "not supported yet", "one by one"],
+        ),
+        (
+            {"car": CAR.replace("import Engine", "import Engine as E")}
+            | {"engine": ENGINE},
+            "car.pyoil:1:",
+            ["not supported yet", "write `from engine import Engine`"],
         ),
         (
             {
@@ -131,8 +156,13 @@ SO = "import snakeoil as so\nimport engine as e\n\n\nclass Car(so.Part):\n    mo
 def test_a_wrong_import_stops_and_writes_nothing(
     tmp_path: Path, files: dict[str, str], place: str, words: list[str]
 ) -> None:
-    """FR-19, FR-23: file, line, reason and chain; no result."""
+    """FR-19, FR-23: file, line, reason and chain; no result.
+
+    Example: `from engine import Motor`: "it has: Engine".
+    """
+    # Given a set with one fault / When the car is translated
     code, messages, results = translate(tmp_path, **files)
+    # Then nothing is written, and the message has the place and the reason
     assert (code, results) == (1, [])
     assert place in messages
     for word in words:
@@ -140,27 +170,42 @@ def test_a_wrong_import_stops_and_writes_nothing(
 
 
 def test_a_file_in_another_folder_is_not_read(tmp_path: Path) -> None:
-    """FR-17: the other file is no valid Python, reading it would show."""
+    """FR-17: a file in another folder is not found.
+
+    Example: elsewhere/engine.pyoil is no valid Python, reading it would show.
+    """
+    # Given an engine only in another folder
     (tmp_path / "elsewhere").mkdir()
     (tmp_path / "elsewhere" / "engine.pyoil").write_text("class (:\n")
+    # When the car is translated
     code, messages, results = translate(tmp_path, car=CAR)
+    # Then it is not found, and its syntax error is not reported
     assert (code, results) == (1, [])
     assert "not found" in messages and "syntax" not in messages
 
 
 def test_a_module_reached_twice_is_read_once(tmp_path: Path) -> None:
-    """OQ-8: the diamond car -> gearbox -> engine, car -> engine."""
+    """OQ-8: a file reached on two ways gives one result.
+
+    Example: the diamond car -> gearbox -> engine, car -> engine.
+    """
+    # Given the diamond / When the car is translated
     gearbox = CAR.replace("Car", "Gearbox")
     car = "import gearbox\n" + CAR + "    box: gearbox.Gearbox\n"
     code, messages, results = translate(
         tmp_path, car=car, gearbox=gearbox, engine=ENGINE
     )
+    # Then there is one result for each file
     assert (code, results) == (0, ["car.sysml", "engine.sysml", "gearbox.sysml"])
     assert messages.count("engine.sysml") == 1
 
 
 def test_a_parameter_hides_a_module_name(tmp_path: Path) -> None:
-    """`lambda e: e.power` speaks of its parameter, not of the module `e`."""
+    """A parameter with the name of a module is the parameter.
+
+    Example: `lambda e: e.power` beside `import engine as e`.
+    """
+    # Given a constraint whose parameter has the name of the module
     engine = ENGINE.replace("Part\n", "Part, attribute\n", 1)
     engine = engine.replace("pass", "power: attribute[float]")
     car = (
@@ -168,6 +213,7 @@ def test_a_parameter_hides_a_module_name(tmp_path: Path) -> None:
         '    motor: e.Engine\n\n\n@so.requirement(id="R")\nclass Strong:\n'
         "    subject = Car\n    constraint = lambda e: e.motor.power > 1.0\n"
     )
+    # When the car is translated / Then the path is that of the parameter
     code, messages, _ = translate(tmp_path, car=car, engine=engine)
     assert code == 0, messages
     assert "e.motor.power > 1.0" in (tmp_path / "out" / "car.sysml").read_text()
@@ -182,9 +228,15 @@ class Session:
 
 
 def test_the_set_is_checked_imported_files_first(tmp_path: Path) -> None:
+    """FR-14: the pilot gets a file after those it imports.
+
+    Example: engine.sysml before car.sysml.
+    """
+    # Given the results of the example pair, the car first
     results = copy_and_translate("singly", tmp_path / "a")
     files = [tmp_path / "a" / "out" / n for n in sorted(results)]
     assert [f.name for f in files] == ["car.sysml", "engine.sysml"]
+    # When they are ordered and checked / Then the engine comes first
     assert [f.name for f in dependency_order(files)] == ["engine.sysml", "car.sysml"]
     session, out = Session(), io.StringIO()
     assert check_together(files, session, "T", out) == 0
