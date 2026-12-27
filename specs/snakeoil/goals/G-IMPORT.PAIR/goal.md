@@ -10,9 +10,11 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Accepted by:
 - Line of work: goal/import.pair
 - Subgoals: –
-- Status: Proposed
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-27
 - Note (maldun, 2026-12-21): example no. 1 of five, in this order. Living prototype: round 04 (authorized by maldun on 2026-12-22, level MVP, `prototype/rounds/04/run.md`). First and thinnest: it needs nothing but the core and settles the central risk, dependent files in the reference check.
 - Change (maldun, 2026-12-27, chat; recorded by the agent): FR-23 (names through a module) moves to G-OVERLAY.PLAIN, so OC-4 is dropped and its number is not used again. `feedback/FB-01.md` (definitions of the same name in two files) is part of this goal; OC-5 is the agent's draft for it.
+- Note (maldun, 2026-12-27, chat; recorded by the agent): `import *`, `as`, dotted and relative imports are wanted, but in a later goal. PAIR reports them as not supported yet (REQ-IMP-014).
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -99,7 +101,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | Scope given by G-IMPORT (`tls-addendum-model-imports.md`, spike in `ideas/cross-file-imports-notes.md`); prototype round 04 validated and signed by maldun, 2026-12-22 (`prototype/rounds/04/validation.md`) |
-| Plan | in progress | Started 2026-12-27; HR-013 to HR-021 and REQ-IMP-001 to 006 are drafts |
+| Plan | in progress | Started 2026-12-27; HR-013 to HR-021 and REQ-IMP-001 to 016 are approved, REQ-IMP-017 to 024 are drafts |
 | Implement | open | |
 | Verify | open | |
 | Commit | open | |

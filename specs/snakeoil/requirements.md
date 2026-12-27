@@ -40,6 +40,8 @@
 | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
 | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
 | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
+| 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016 |
+| 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024 |
 
 ## Requirements
 
@@ -2836,8 +2838,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-001
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-002 – What can be imported
 - Level: top   Subject: SnakeOILSystem
@@ -2850,8 +2852,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-002
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-003 – Origin of an imported definition
 - Level: top   Subject: SnakeOILSystem
@@ -2864,8 +2866,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-003
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-004 – No copies of definitions
 - Level: top   Subject: SnakeOILSystem
@@ -2878,8 +2880,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-004
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-005 – Results of imported files
 - Level: top   Subject: SnakeOILSystem
@@ -2892,8 +2894,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-005
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-006 – Only the named result on the screen
 - Level: top   Subject: SnakeOILSystem
@@ -2905,6 +2907,258 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-006
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-007 – Only the folder of the model is searched
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: The SnakeOILSystem shall look for an imported model file only in the folder of the translated file.
+- Rationale: Nobody gets an engine from an unexpected place, and no other file is read. Search folders come with G-IMPORT.PACKAGES. Example: `engine.pyoil` lies only in the folder `elsewhere`: it is not found and not opened.
+- Parent: HR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-007
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-008 – Imported file is missing
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If the model file of an imported module does not exist, then the SnakeOILSystem shall report an error naming the file it looked for and the line of the import.
+- Rationale: The author sees which file to add or rename. Modules of Python itself, such as `os`, are not meant: REQ-SRD-093 keeps its warning for them. Example: `from engine import Engine` without `engine.pyoil`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-008
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-009 – Imported name is missing
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If an imported name is no importable definition of the module, then the SnakeOILSystem shall report an error naming the module, the name and the line.
+- Rationale: Three cases with a message of their own: the module has no such name (the message lists what it has), the name stands inside a class, or it is of a kind outside REQ-IMP-002. Example: `from engine import Motor`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-009
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-010 – Files that import each other
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If model files import each other in a cycle, then the SnakeOILSystem shall report an error naming every file of the cycle with the line of its import.
+- Rationale: Decided by maldun, 2026-12-21 (OQ-9). A file that imports itself is a cycle too. Example: `car.pyoil` imports `engine`, `engine.pyoil` imports `car`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-010
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-011 – File name that is no module name
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If an import names a module that is no valid Python name, then the SnakeOILSystem shall report an error naming the module and the characters that are allowed.
+- Rationale: Python only says "invalid syntax". Example: `from my-engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-011
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-012 – Same name from two modules
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports the same name from two modules, then the SnakeOILSystem shall report an error naming the name and both modules.
+- Rationale: In Python the second import silently replaces the first. Choice ASM-7 of round 04, not yet confirmed by maldun; an import with `as` is the way out once a later goal has it. Example: `from cars import Engine` and `from boats import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-012
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-013 – Name of an imported module used again
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file gives a class or a usage the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line.
+- Rationale: Normal Python, but the pilot rejects the result, because the usage hides the package (round 04). Example: `engine = Engine()` beside `from engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-013
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-014 – Import forms that come later
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet.
+- Rationale: These forms are wanted and move to later goals (maldun, 2026-12-27); until then nothing may be lost silently (NFR-3). Binding is open: each goal that brings a form takes it out of this list. Not meant: `import engine as e`, which works today and belongs to G-OVERLAY.PLAIN (FR-23). Example: `from engine import *`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-014
+- Binding: open
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-015 – Chain of importing files
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: When the SnakeOILSystem reports an error in an imported file, the SnakeOILSystem shall name every file that led to this file with the line of its import.
+- Rationale: The author translated the car and has to see why the engine matters. It holds for every error in the imported file, not only for its imports. Example: `(imported by car.pyoil line 1)`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-015
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-016 – Nothing is written after a fault
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If any file of the set has an error, then the SnakeOILSystem shall write no result file.
+- Rationale: Half a set looks complete and is not (FR-19). Example: the car is correct and the engine is not: neither `car.sysml` nor `engine.sysml` is written.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-016
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-017 – Own class with an imported name
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If a model file defines a class with a name that it also imports, then the SnakeOILSystem shall report an error naming the name, the module and the line of the class.
+- Rationale: The result would hold two things of one name. The prototype does this already. Example: `class Engine(Part)` below `from engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-017
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-018 – Redefinition across files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If the class in a `redefines` value is another definition than every general type of the owner class, then the SnakeOILSystem shall report an error naming the member and its line.
+- Rationale: FB-01: today only the names are compared, so the `Base` of `left.pyoil` passes for the `Base` of `right.pyoil`, and the pilot rejects the result. General types of general types count. Example: the three files of FB-01.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-018
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-019 – Valid redefinition across files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When a class redefines a member of a general type through a class of another file, the SnakeOILSystem shall accept it also if another file has a class of the same name.
+- Rationale: FB-01: such a model is refused today. Example: `X` derives from `B`, `B` from the `Mid` of `right.pyoil`, `Mid` from `Root`; `left.pyoil` has another `Mid`; `redefines(Root.eng)` in `X` is right.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-019
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-020 – Paths through parts of other files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When a constraint or guard names a member through a part, the SnakeOILSystem shall look it up in the class that the file declaring the part means.
+- Rationale: FB-01; right since A-87 as far as tried, but no check protects it. Example: `c.engine.power` with an `Engine` in `cars.pyoil` and another in `boats.pyoil`; `c.engine.mass` is an error.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-020
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-021 – File imported twice
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several files of a set import the same model file, the SnakeOILSystem shall treat its definitions as one and the same.
+- Rationale: Python's rule (OQ-8). Example: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`: one `Engine`, one `engine.sysml`.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-021
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-022 – Same results in every folder
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: The SnakeOILSystem shall write byte-identical results for copies of a set of model files in different folders.
+- Rationale: NFR-8. Paths may appear in messages, never in results. Example: the engine and car pair in `a/` and in `other place/`.
+- Parent: HR-021
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-022
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-023 – Check files together
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several SysML files are checked together, the SnakeOILSystem shall run the pilot on them in one session, every file after those it imports.
+- Rationale: The pilot rejects the car alone (R-14). The order is found from the import lines, not from the order of the arguments. Example: `check --together car.sysml engine.sysml`.
+- Parent: HR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-023
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-024 – Verdict for each file
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several SysML files are checked together, the SnakeOILSystem shall report accepted or rejected for each file.
+- Rationale: A single verdict would not say which file is wrong. Example: `engine.sysml: ACCEPTED`, `car.sysml: ACCEPTED`.
+- Parent: HR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-024
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR

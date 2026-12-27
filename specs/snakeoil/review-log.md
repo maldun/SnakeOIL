@@ -916,3 +916,21 @@ G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts 
 | TC-SYN-075 | check | 12daa3b56694 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
 | TC-DGN-045 | check | ca9caf07b3d5 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
 | TC-CON-030 | check | d4caf0e19e55 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
+| group:Imports between files | group | 74909eaf5b43 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-001 | requirement | 278ae5909eb8 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-002 | requirement | 6082cbdec879 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-003 | requirement | c5ed20710324 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-004 | requirement | 7566479e21fa | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-005 | requirement | 782a40dd4c97 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-006 | requirement | bd30b5f73dfb | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| group:Import faults | group | c0af5e9ba332 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-007 | requirement | 7c84711d75de | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-008 | requirement | b6eb0b6dc503 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-009 | requirement | db88a088cde6 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-010 | requirement | a3b9d5176d15 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-011 | requirement | e6bfb2d0a49f | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-012 | requirement | 3152e51de81b | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-013 | requirement | 48eb21d270aa | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-014 | requirement | 9c066ec08bec | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-015 | requirement | cbaafdc0896b | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-016 | requirement | c3d5b7a9b468 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |

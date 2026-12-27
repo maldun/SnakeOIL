@@ -156,7 +156,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Kind: design
 - Parent: FR-14
 - Text: The language shall take definitions of another model file with `from <module> import <name>`, where the module is the file name without its ending.
-- Rationale: Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, relative and dotted imports are refused (OQ-7, OQ-17, G-IMPORT.PACKAGES). Names through a module belong to G-OVERLAY.PLAIN.
+- Rationale: Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, dotted and relative imports are wanted and come with later goals (maldun, 2026-12-27); until then they are an error that says so (OQ-7, OQ-17). Names through a module belong to G-OVERLAY.PLAIN.
 - Status: Draft
 
 ### HR-014 – One result per file, with visible origin
@@ -177,7 +177,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Kind: rule
 - Parent: FR-19
 - Text: The translator shall stop, naming file, line, reason and the chain of importing files, for a missing file, a missing name, a cycle, and a file name that is no module name.
-- Rationale: The messages of round 04 were read one by one by maldun. Open: an import of a module of Python itself (`import os`) is a warning today (REQ-SRD-093, TC-SYN-002); proposal: it stays one until G-OVERLAY.PLAIN.
+- Rationale: The messages of round 04 were read one by one by maldun. An import of a module of Python itself (`import os`) stays a warning (REQ-SRD-093, TC-SYN-002) until G-OVERLAY.PLAIN (maldun, 2026-12-27).
 - Status: Draft
 
 ### HR-017 – A name means what its own file means
