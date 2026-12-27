@@ -62,6 +62,7 @@ def test_a_float_and_an_int_fit_in_both_orders(tmp_path: Path, ends: str) -> Non
 
     Example: `bind` of a `float` with an `int`.
     """
+    # Given two values / When bound in either order / Then no message
     source = box(
         f"    a: Motor = Motor()\n    b: Counter = Counter()\n    bind({ends})\n"
     )
