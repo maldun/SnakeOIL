@@ -1,5 +1,25 @@
 # Handover: SnakeOIL
 
+## Start here for G-IMPORT.PAIR (2026-12-27, night): Plan, the red tests are next
+
+Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created from `goal/connect.value` at `337956d`, not pushed. The sections below belong to G-CONNECT and G-BEHAVIOR.
+
+**State.** Goal Agreed. Approved by maldun: HR-013 to HR-021, REQ-IMP-001 to 024, the scenarios TC-IMP-001 to 026 (`test-spec.md`; approval in `review-log.md`). Signed: amendment A-90 (relative imports are an error), not staged or installed; `tls-addendum-import-scope.md`, merged into `top-level-spec.md`. No code and no test code is written.
+
+**Next, in this order:**
+1. Test requirements (TR-IMP-nnn) and red tests for TC-IMP-001 to 026, staged with A-90 in `staging/a90/` with one install script for maldun (pattern: `staging/a89/`). A-90 changes REQ-SRD-093, TC-SRD-097 and its test. Show maldun which tests are red before the install. Expected red: TC-IMP-014 (the words "not supported yet"), 018 and 019 (`redefines`). The scenarios have not been run.
+2. `satisfy` links for REQ-IMP-001 to 024 in `architecture.sysml`, binding map, `prototype-tests.yaml` (tests or waivers), validation criterion of the goal (VAL-nnn in the exit criterion).
+3. After the short second Verify of G-CONNECT.VALUE: merge `goal/connect.value` into this branch, then the reuse map with maldun (`model_set.py`, `support/imports.py`, `refcheck/together.py`; the round 04 carry-over says "adapt"). The choice "keep all" or "review as usual" is open.
+4. Task plan in `plan.md`, plan gate. No code before that.
+
+**Decided by maldun (2026-12-27).**
+- FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.
+- FB-01 belongs to this goal. Tried on `337956d`, without the pilot: only `redefines` is still wrong; guards and constraints are right.
+- `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014, binding open).
+- `import os` stays a warning until G-OVERLAY.PLAIN.
+
+**Careful with.** FB-04 (a member declared again) concerns redefined members too: do not build it at the same time as REQ-IMP-018 and 019. `goal_check` reports REQ-IMP as shared by the subgoals of G-IMPORT but not frozen; settle it at the plan gate. The worktree has no `.venv` and no `third_party`: use `../../../.venv/bin` with `PYTHONPATH=src`.
+
 ## Start here (2026-12-27, night): the findings of Verify 4 are fixed, short Verify next
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
