@@ -16,7 +16,7 @@ Both need a fix with a regression test. F-27 to F-34 can be accepted as deviatio
 
 Proposed by: Claude Opus 5.6, 2026-12-27.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-27
 
 ## Findings
 | # | Finding | Severity | Destination |

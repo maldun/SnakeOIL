@@ -25,7 +25,7 @@ from snakeoil.model import (
     Path,
 )
 from snakeoil.reader.connections import Formula, Report, ValueTypes
-from snakeoil.reader.demand import BodyReader, demand_of, is_false, parts, too_large
+from snakeoil.reader.demand import Body, BodyReader, demand_of, parts, too_large
 from snakeoil.support.expressions import Expressions, Stop, operands
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.reader_constants import KIND_OF_SCALAR, NUMBER, TRUTH
@@ -90,7 +90,7 @@ class FormulaReader:
 
         One that is constantly true is refused in `check`.
         """
-        if _is_relation(call) and is_false(expression):
+        if _is_relation(call) and _never(expression):
             message = f"the relation '{label}' can never hold"
             self.report(call, label, message, "warning")
 
@@ -115,14 +115,18 @@ class FormulaReader:
         for name, statement in body.unused:
             message = f"the name '{name}' is not used"
             self.report(statement, name, message, "warning")
-        for line in body.false_lines:
-            message = f"the relation '{function.name}' can never hold"
-            place = ast.Pass(lineno=line, col_offset=function.col_offset)
-            self.report(place, function.name, message, "warning")
-        if body.constraint is not None:
-            return body.constraint
-        demands = [condition.expr for condition in body.conditions]
-        return demands[0] if len(demands) == 1 else BoolOp("and", demands)
+        expression = _whole(body)
+        if _never(expression):
+            self.report_never(function, body)
+        return expression
+
+    def report_never(self, function: ast.FunctionDef, body: Body) -> None:
+        """Warn at the line that makes the whole relation false (REQ-DGN-051)."""
+        lines = [c.line for c in body.conditions if _never(c.expr)]
+        line = lines[0] if lines else function.body[-1].lineno
+        place = ast.Pass(lineno=line, col_offset=function.col_offset)
+        message = f"the relation '{function.name}' can never hold"
+        self.report(place, function.name, message, "warning")
 
     def expressions(self, part: PartDef, parameter: str) -> Expressions:
         return Expressions(parameter, part, self.hierarchy)
@@ -262,6 +266,29 @@ def _one(arguments: ast.arguments) -> bool:
 
 def _is_relation(call: ast.Call) -> bool:
     return isinstance(call.func, ast.Name) and call.func.id == "assert_constraint"
+
+
+def _whole(body: Body) -> Expr:
+    """The one expression of a body: its demands joined with `and`."""
+    if body.constraint is not None:
+        return body.constraint
+    demands = [condition.expr for condition in body.conditions]
+    return demands[0] if len(demands) == 1 else BoolOp("and", demands)
+
+
+def _never(expression: Expr) -> bool:
+    """False in every case, as far as written `False` shows it.
+
+    `is_false` of the requirements asks for a possible False, which is not this.
+    """
+    match expression:
+        case Const(value=value):
+            return value is False
+        case BoolOp(op=op, operands=items):
+            return (any if op == "and" else all)(map(_never, items))
+        case Cond(then=then, otherwise=otherwise):
+            return _never(then) and _never(otherwise)
+    return False
 
 
 def _is_true(expression: Expr) -> bool:

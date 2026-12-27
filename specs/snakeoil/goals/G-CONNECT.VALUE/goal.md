@@ -111,10 +111,10 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | Scope given by G-CONNECT; sketch, variants 1 to 3; closed by maldun in the chat, 2026-12-25 |
-| Plan | done | Plan package in `plan.md` (T-64 to T-71), signed by maldun 2026-12-25 |
-| Implement | done | T-64 to T-71, `implementation-log.md`, 2026-12-26; variant 3 is not planned yet |
-| Verify | open | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26; open again for variant 3, which is not planned yet |
-| Commit | open | Variants 1, 2 and the ports: merged into `goal/connect` by maldun on 2026-12-26 (fast-forward to `04fe3d3`); `merge_gate.py --allow-local` PASS, approved by maldun; local runs, no CI. Open again for variant 3 |
+| Plan | done | Plan package in `plan.md` (T-64 to T-71), signed by maldun 2026-12-25; variant 3: A-88 and A-89 (T-76 to T-83), signed 2026-12-27 |
+| Implement | done | T-64 to T-71, 2026-12-26; variant 3: T-76 to T-83 and the findings of reports 4 and 5, `implementation-log.md`, 2026-12-27 |
+| Verify | done | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26. Variant 3: fourth report (`ac6c247`) not verified; fifth report (`337956d`) "verified with accepted deviations", approved by maldun 2026-12-27. F-35 to F-38 were fixed after it, without an independent check |
+| Commit | done | Variants 1, 2 and the ports: merged into `goal/connect` by maldun on 2026-12-26 (fast-forward to `04fe3d3`); `merge_gate.py --allow-local` PASS, approved by maldun; local runs, no CI. Variant 3: merged into `goal/connect` on 2026-12-27 at `59de9b9`, gate PASS (`--allow-local`) approved by maldun; local runs, no CI |
 | Deploy | open |  |
 | Validate | open | VAL-005 postponed by maldun, 2026-12-26 (note above) |
 
