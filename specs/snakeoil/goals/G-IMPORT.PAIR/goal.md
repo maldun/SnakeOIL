@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-IMPORT
 - Statement: A programmer writes `engine.pyoil` and `car.pyoil` in one folder, the car having an engine of the imported type; translated, the pair gives a correct result that the reference tooling accepts together, and every wrong import is reported with file, line and reason.
-- Exit criterion: OC-1 to OC-3 and OC-5 hold for the engine/car pair and for each failure case; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-3 and OC-5 hold for the engine/car pair and for each failure case; VAL-006.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/import.pair
@@ -101,7 +101,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | Scope given by G-IMPORT (`tls-addendum-model-imports.md`, spike in `ideas/cross-file-imports-notes.md`); prototype round 04 validated and signed by maldun, 2026-12-22 (`prototype/rounds/04/validation.md`) |
-| Plan | in progress | Started 2026-12-27; REQ-IMP-001 to 024 and HR-013 to HR-021 approved in chat (Status set by maldun in Emacs); scenarios TC-IMP-001 to 026 approved in chat; reuse map signed; REQ-IMP-025 and TC-IMP-027 approved in chat |
+| Plan | done | Started 2026-12-27; REQ-IMP-001 to 024 and HR-013 to HR-021 approved in chat (Status set by maldun in Emacs); scenarios TC-IMP-001 to 026 approved in chat; reuse map signed; REQ-IMP-025 and TC-IMP-027 approved in chat; red tests and A-90 installed; plan package `plan.md` (T-84 to T-87), `binding-map.md` and `plan-gate-proposals.md` signed by maldun 2026-12-27 |
 | Implement | open | |
 | Verify | open | |
 | Commit | open | |

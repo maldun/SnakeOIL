@@ -4007,6 +4007,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-001";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4026,6 +4027,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-002";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4045,6 +4047,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-003";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4064,6 +4067,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-004";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4083,6 +4087,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-005";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4102,6 +4107,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-006";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4121,6 +4127,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-007";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4140,6 +4147,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-008";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4159,6 +4167,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-009";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4178,6 +4187,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-010";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4197,6 +4207,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-011";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4216,6 +4227,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-012";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4235,6 +4247,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-013";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4273,6 +4286,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-015";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4292,6 +4306,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-016";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4311,6 +4326,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-017";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4330,6 +4346,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-018";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4349,6 +4366,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-019";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4368,6 +4386,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-020";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4387,6 +4406,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-021";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4406,6 +4426,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-022";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4425,6 +4446,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-023";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4444,6 +4466,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-024";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -4463,6 +4486,7 @@ package Spec_snakeoil {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
             attribute 'Verified by' = "TC-IMP-027";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
@@ -14161,6 +14185,14 @@ package Spec_snakeoil {
             attribute 'ID' = "VAL-005";
             attribute 'Criterion' = "A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant";
             attribute 'How we check' = "maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation";
+            attribute 'Who' = "maldun";
+            attribute 'Agreement' = "descriptive";
+        }
+        requirement def <'VAL-006'> Val006 {
+            // style: row
+            attribute 'ID' = "VAL-006";
+            attribute 'Criterion' = "A person can split a model of their own into two files, and the results say where each definition comes from";
+            attribute 'How we check' = "maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation";
             attribute 'Who' = "maldun";
             attribute 'Agreement' = "descriptive";
         }

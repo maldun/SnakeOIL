@@ -183,3 +183,104 @@
         reason: "no prototype: the lookup exists for connect and bind; tried in a throwaway copy, the pilot accepts the result (A-87)"
         decided_by: "maldun"
         decided: 2026-12-27
+    # G-IMPORT.PAIR (goals/G-IMPORT.PAIR/plan-gate-proposals.md, signed 2026-12-27)
+      REQ-IMP-001:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-002:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-003:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-004:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-005:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-006:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-007:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-008:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-009:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-010:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-011:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-012:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-013:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-014:
+        reason: "trivial: the forms are refused today, only the words change"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-015:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-016:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-017:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-018:
+        reason: "tried in a throwaway copy (2026-12-27): comparing definitions turns TC-IMP-018 and 019 green, and the pilot accepts the result of TC-IMP-019"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-019:
+        reason: "tried in a throwaway copy (2026-12-27): comparing definitions turns TC-IMP-018 and 019 green, and the pilot accepts the result of TC-IMP-019"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-020:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-021:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-022:
+        reason: "tried: prototype round 04; TC-IMP of the requirement green on the prototype code (2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-023:
+        reason: "tried: prototype round 04; TC-IMP-023, 024 green, and the pilot accepts the example pair together (TC-IMP-026, 2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-024:
+        reason: "tried: prototype round 04; TC-IMP-023, 024 green, and the pilot accepts the example pair together (TC-IMP-026, 2026-12-27)"
+        decided_by: "maldun"
+        decided: 2026-12-27
+      REQ-IMP-025:
+        reason: "tried in a throwaway copy (2026-12-27): the names are refused; two messages were still to be written"
+        decided_by: "maldun"
+        decided: 2026-12-27

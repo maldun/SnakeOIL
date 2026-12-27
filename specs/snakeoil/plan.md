@@ -1132,3 +1132,87 @@ Ordered by maldun in the chat (2026-12-25).
 | T-83 | the docstring of a relation (IF-002 v13) | TC-CON-040, IF-002 v13, all stages | T-82 |
 - Approved by:
 - Date:
+
+---
+
+# Plan: G-IMPORT.PAIR (a model uses definitions of another file in its folder)
+
+Sign with: M-x requirement-sign
+
+**Requirements:** REQ-IMP-001 to 025 (system); REQ-SRD-093 as changed by A-90. No new low-level requirement, no change of an interface (`model.py`, IF-002).   **Status:** Draft
+
+Red tests: TC-IMP-001 to 027, installed with `feda6f7`. Binding: `binding-map.md`. Reuse: `prototype/reuse-map-import-pair.md`. Decisions for the gate: `goals/G-IMPORT.PAIR/plan-gate-proposals.md`.
+
+**Where it stands.** The code of prototype round 04 is already on this branch and meets most of the goal. This plan finishes it: 4 of 25 requirements are not met.
+
+**Foundation slice.** Done before this plan: the kept parts are in, and the whole fixed test set ran against them (2026-12-27, 2121 passed, 9 failed). Not met: REQ-IMP-014, 018, 019, 025. **Relax checkpoint:** the agent proposes to relax none of them; a throwaway fix met all four, up to two messages (T-85).
+
+**Split check.** 25 requirements, 4 tasks. Proposal: keep as one goal.
+
+**Models.** Sonnet for all tasks.
+
+## Deployment and feedback (M51)
+- Environment for the current-state deployment: the owner's machine, unchanged.
+- Deploy command (works from any commit): `PYTHONPATH=src <venv>/bin/python -m snakeoil translate examples/import_pair/singly/car.pyoil -o /tmp/pair/car.sysml` (the folder must exist; in a worktree `<venv>` is that of the main checkout). No new environment or deploy task.
+- Refresh cadence: after T-86 and T-87, by hand; record: `specs/snakeoil/deployment/current-state.md`.
+- Feedback slices: **one slice, T-84 to T-86**: after it every import form and every fault behaves as required, and maldun can try VAL-006. T-87 adds the guide.
+- Living prototype (M46): round 04 (`prototype/rounds/04/`), already part of the product code.
+- Source of each fact (P26): the requirement files; `architecture.sysml` holds the written links.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-84 | forms that come later | TC-IMP-014 | – |
+| T-85 | names a file has not imported | TC-IMP-027 | T-84 |
+| T-86 | `redefines` across files (FB-01) | TC-IMP-018, 019, 026 | T-85 |
+| T-87 | guide, record, all stages | all of TC-IMP, all stages | T-86 |
+
+## Tasks (G-IMPORT.PAIR)
+
+Every task: protected material is not touched; a finding gets a unit test first; the tests that are green stay green; `format`, `lint`, `types`, `pyright`, `ty`, `constants`, `complexity`, `node-borders` and `unit` are green; one commit by path; an entry in `implementation-log.md`.
+
+### T-84: Forms that come later say so
+- Implements: REQ-IMP-014
+- Reuses: `model_set.py` (keep+tests)
+- Tests to turn green: TC-IMP-014 (4 forms)
+- Touches: `model_set.py`, `support/imports.py` (docstring only), `tests/unit/test_import_pair_round04.py`
+- Depends on: –
+- Demonstrator after this task: `from engine import *`, `as`, a dotted and a relative import each say "not supported yet" and what to write instead.
+- Done when: listed tests green, all others unchanged
+- Notes: the module docstrings no longer say "prototype round 04"; the unit tests get their docstrings and comments (`test_doc_check.py`).
+
+### T-85: A definition has to be imported to be named
+- Implements: REQ-IMP-025
+- Reuses: `support/imports.py` (adapt)
+- Tests to turn green: TC-IMP-027 (parameter, requirement subject, machine subject)
+- Touches: `support/imports.py`, `reader/requirements.py`, `reader/states.py`, `reader/structure.py` (hands the names to the state reader)
+- Depends on: T-84
+- Demonstrator after this task: with only `from cars import Car`, `def r(e: Engine)` is refused at its line; `c.engine.power` still works.
+- Done when: listed tests green, all others unchanged
+- Notes: `FileImports` tells apart the parts a file may name (its own and `names`) and those that are only reachable (`parts`, for paths and general types). All three messages name `'Engine'`. The error of the machine moves from its class to the line of `subject`; it goes on naming the machine (N-2.3). The two readers stay siblings that do not import each other.
+
+### T-86: `redefines` compares definitions, not names
+- Implements: REQ-IMP-018, REQ-IMP-019; resolves FB-01
+- Reuses: `support/inheritance.py` (`Hierarchy`, from G-CONNECT)
+- Tests to turn green: TC-IMP-018, TC-IMP-019, TC-IMP-026 (set `redefined`, real pilot)
+- Touches: `reader/structure.py`, `support/inheritance.py`
+- Depends on: T-85
+- Demonstrator after this task: the wrong model of FB-01 is refused at the line of `eng`; the valid one with two classes `Mid` translates, and the pilot accepts it.
+- Done when: listed tests green, all others unchanged
+- Notes: the walk over bare names in `redefinable` goes; the class named in `redefines` must be one of the definitions above the owner. Do not mix with FB-04 (a member declared again), which is not part of this goal.
+
+### T-87: Guide, record, all stages
+- Implements: documentation; no new behavior
+- Tests to turn green: all of TC-IMP, all stages of `stages.yaml`
+- Touches: new `docs/imports.md`, `README.md` (a link), `deployment/current-state.md`, `feedback/FB-01.md` (what was done), `handover.md`
+- Depends on: T-86
+- Demonstrator after this task: a reader who only has the guide writes two files, translates them and checks them together (VAL-006).
+- Done when: all stages green; every example of the guide translates and passes `mypy --strict`; the pilot accepts the results together
+- Notes: the guide says what can be imported, where files are looked for, what `-o` writes, that a result of the same name is replaced, `check --together`, the faults, and what does not work yet. Known limit to state there: if the disk is full in the middle, results already written stay.
+
+## Not part of this plan
+- `import *`, `as` (G-IMPORT.HIDING), dotted and relative imports (G-IMPORT.PACKAGES), names through a module and `import os` (G-OVERLAY.PLAIN), FB-04.
+- `bind` over two levels (`box.drive.speed`): refused today, no requirement; found while writing TC-IMP-021.
+
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-27

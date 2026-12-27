@@ -2836,6 +2836,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-001
 - Binding: fixed
 - Status: Approved
@@ -2850,6 +2851,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-002
 - Binding: fixed
 - Status: Approved
@@ -2864,6 +2866,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-003
 - Binding: fixed
 - Status: Approved
@@ -2878,6 +2881,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-004
 - Binding: fixed
 - Status: Approved
@@ -2892,6 +2896,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-005
 - Binding: fixed
 - Status: Approved
@@ -2906,6 +2911,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-006
 - Binding: fixed
 - Status: Approved
@@ -2920,6 +2926,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-007
 - Binding: fixed
 - Status: Approved
@@ -2934,6 +2941,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-008
 - Binding: fixed
 - Status: Approved
@@ -2948,6 +2956,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-009
 - Binding: fixed
 - Status: Approved
@@ -2962,6 +2971,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-010
 - Binding: fixed
 - Status: Approved
@@ -2976,6 +2986,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-011
 - Binding: fixed
 - Status: Approved
@@ -2990,6 +3001,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-012
 - Binding: fixed
 - Status: Approved
@@ -3004,6 +3016,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-013
 - Binding: fixed
 - Status: Approved
@@ -3032,6 +3045,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-015
 - Binding: fixed
 - Status: Approved
@@ -3046,6 +3060,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-016
 - Binding: fixed
 - Status: Approved
@@ -3060,6 +3075,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-017
 - Binding: fixed
 - Status: Approved
@@ -3074,6 +3090,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-018
 - Binding: fixed
 - Status: Approved
@@ -3088,6 +3105,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-019
 - Binding: fixed
 - Status: Approved
@@ -3102,6 +3120,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-020
 - Binding: fixed
 - Status: Approved
@@ -3116,6 +3135,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-021
 - Binding: fixed
 - Status: Approved
@@ -3130,6 +3150,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-022
 - Binding: fixed
 - Status: Approved
@@ -3144,6 +3165,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-023
 - Binding: fixed
 - Status: Approved
@@ -3158,6 +3180,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-024
 - Binding: fixed
 - Status: Approved
@@ -3172,6 +3195,7 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
 - Verified by: TC-IMP-027
 - Binding: fixed
 - Status: Approved

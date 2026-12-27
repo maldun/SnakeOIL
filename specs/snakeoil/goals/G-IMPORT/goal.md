@@ -100,11 +100,35 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | FR-16 | G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG | Package rule |
 | FR-17 | G-IMPORT.PAIR, G-IMPORT.PACKAGES | Where files are found |
 | FR-18 | G-IMPORT.CONCEPT, G-IMPORT.OMG | One result per file or combined |
+| REQ-IMP-001 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-002 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-003 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-004 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-005 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-006 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-007 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-008 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-009 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-010 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-011 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-012 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-013 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-015 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-016 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-017 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-018 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-019 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-020 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-021 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-022 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-023 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-024 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
+| REQ-IMP-025 | G-IMPORT.PAIR, G-IMPORT.HIDING, G-IMPORT.PACKAGES, G-IMPORT.CONCEPT, G-IMPORT.OMG, G-IMPORT.PROMISE | Rule of the pair, every later example builds on it |
 
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-IMPORT.PAIR | | |
+| G-IMPORT.PAIR | maldun | 2026-12-27 |
 | G-IMPORT.HIDING | | |
 | G-IMPORT.PACKAGES | | |
 | G-IMPORT.CONCEPT | | |
