@@ -3,11 +3,11 @@
 
 import ast
 import math
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field
 from typing import Any
 
 from snakeoil.model import BoolOp, Cond, Condition, Const, Expr, Implies, Not
-from snakeoil.support.expressions import Expressions, Stop, unsupported
+from snakeoil.support.expressions import Expressions, Stop, operands, unsupported
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import (
     CONSTANT_ARITHMETIC,
@@ -78,13 +78,6 @@ def constant_value(node: ast.expr, name: str) -> Const:
         message = f"the value '{name}' is not a constant: {ast.unparse(node)}"
         raise Stop(node, name, message)
     return Const(result)
-
-
-def operands(expression: Expr) -> list[Expr]:
-    """The expressions right inside this one."""
-    members = [getattr(expression, f.name) for f in fields(expression)]
-    flat = [e for m in members for e in (m if isinstance(m, list) else [m])]
-    return [e for e in flat if isinstance(e, Expr)]
 
 
 def parts(expression: Expr) -> int:

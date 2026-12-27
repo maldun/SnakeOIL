@@ -25,8 +25,8 @@ from snakeoil.model import (
     Path,
 )
 from snakeoil.reader.connections import Formula, Report, ValueTypes
-from snakeoil.reader.demand import BodyReader, demand_of, operands, parts, too_large
-from snakeoil.support.expressions import Expressions, Stop
+from snakeoil.reader.demand import BodyReader, demand_of, parts, too_large
+from snakeoil.support.expressions import Expressions, Stop, operands
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.reader_constants import KIND_OF_SCALAR, TRUTH
 from snakeoil.support.rendering import render

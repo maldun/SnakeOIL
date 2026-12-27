@@ -13,18 +13,21 @@ from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionMember,
     ActionParam,
+    AssertConstraint,
     AttributeDef,
     Binding,
     ContextMember,
     ContextRef,
     DerivationDef,
     DerivationUse,
+    Expr,
     Interface,
     Member,
     NestedAction,
     NestedPart,
     PartDef,
     PartUsage,
+    Path,
     Perform,
     PortDecl,
     PortUsage,
@@ -34,6 +37,7 @@ from snakeoil.model import (
     StructureModel,
     UsageDecl,
 )
+from snakeoil.support.expressions import operands
 from snakeoil.support.writer_constants import SYSML_SCALARS
 from snakeoil.writer.derivations import needs_import
 from snakeoil.writer.library_constants import PLACES
@@ -238,6 +242,7 @@ class Scopes:
         if isinstance(member, Perform | Binding):
             self.nameless(scope, member)
             return
+        self.relations(scope, member)
         scope.used |= self.looked_up(port_owner, member)
         if isinstance(member, SatisfyDecl):
             first = member.path[0]
@@ -260,6 +265,19 @@ class Scopes:
             self.spell.member(member.name), member.name, member.line, own_type
         )
         scope.entries.append(entry)
+
+    def relations(self, scope: Scope, member: ContextMember | Member) -> None:
+        if isinstance(member, AssertConstraint):
+            self.relation(scope, member.formula, member.line)
+
+    def relation(self, scope: Scope, formula: Expr, line: int) -> None:
+        """The first name of each path: the constraint has features of its own."""
+        if isinstance(formula, Path):
+            first = formula.names[0]
+            name = self.spell.member(first)
+            self.captured(scope, "relation", name, first, line)
+        for child in operands(formula):
+            self.relation(scope, child, line)
 
     def nameless(self, scope: Scope, member: Perform | Binding) -> None:
         """A perform; the ends of a binding name members of this part and hide nothing."""

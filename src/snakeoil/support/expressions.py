@@ -3,6 +3,7 @@
 
 import ast
 import math
+from dataclasses import fields
 
 from snakeoil.model import (
     AttributeDef,
@@ -188,3 +189,10 @@ class Expressions:
             raise unsupported(node, "path: it must start at the parameter")
         names.reverse()
         return names
+
+
+def operands(expression: Expr) -> list[Expr]:
+    """The expressions right inside this one."""
+    members = [getattr(expression, f.name) for f in fields(expression)]
+    flat = [e for m in members for e in (m if isinstance(m, list) else [m])]
+    return [e for e in flat if isinstance(e, Expr)]

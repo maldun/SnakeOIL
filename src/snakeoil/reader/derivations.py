@@ -328,7 +328,8 @@ class DerivationReader:
         if function in self.derivations:
             return True
         if target is None:
-            return bool(function) and function not in ("bind", "connect", "perform")
+            own = ("assert_constraint", "bind", "connect", "perform")
+            return bool(function) and function not in own
         return function in ("ref", "satisfy")
 
     def part_member(

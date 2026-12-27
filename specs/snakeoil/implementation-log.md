@@ -1412,3 +1412,13 @@ Approved by: maldun, 2026-11-2
 - **Not covered:** arithmetic with a text (`g.label + g.speed`) gets no message; a relation that is false whatever the values (`assert False`) gets none, unlike a requirement; two attributes whose formulas name each other get none.
 - LLS change log: no open requirement added, changed or dropped.
 
+## F-25, F-26, F-27, F-33 (verification report 4 of G-CONNECT.VALUE), 2026-12-27
+- Status: done. Tests first: `tests/unit/test_relations_findings.py`; before the code its 9 cases of F-25, F-26 and F-27 failed.
+- F-25: the formulas are read after the usage contexts; a bare `assert_constraint` in a context is read as a member. Each form there is one error.
+- F-26: a new place "relation" in `tools/probe_library_features.py`; `writer/library_constants.py` written again (the other places are unchanged). The writer refuses such a name as the first of a path in a relation (REQ-SWR-067). Formulas at a declaration are free.
+- F-27: a docstring of the longer form gives a warning; writing it as `doc` is proposed in A-89.
+- F-33: the ten faults of the report are caught now (planted again one at a time).
+- `operands` moved from `reader/demand.py` to `support/expressions.py`.
+- Left: F-28, F-29, F-34 (minor); F-30 to F-32 are A-89.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+

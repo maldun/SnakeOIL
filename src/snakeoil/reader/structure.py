@@ -271,8 +271,8 @@ class _Reader:
                 machines.append(node)
             self.read_definition(kind, node, model)
         self.report_conflicts(classes, model)
-        self.read_formulas(model)
         self.read_derivations(tree, model, derived)
+        self.read_formulas(model)  # after the contexts: they collect formulas too
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
             part_names
@@ -840,6 +840,9 @@ class _Reader:
         """A method under `@assert_constraint`: a relation with its name."""
         for d in function.decorator_list:
             self.check_decorator(d, function.name, ("assert_constraint",))
+        if ast.get_docstring(function) is not None:
+            message = f"the docstring of '{function.name}' is not written yet"
+            self.problem(function, function.name, message, "warning")
         member = AssertConstraint(function.name, Const(True), function.lineno)
         self.formulas.append(Formula(owner, function, member))
         return member
