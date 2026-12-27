@@ -1,4 +1,4 @@
-# Amendment A-89: formulas that make no sense, and the docstring of a relation (proposed)
+h * Amendment A-89: formulas that make no sense, and the docstring of a relation (proposed)
 
 Sign with: M-x requirement-sign
 
@@ -72,5 +72,5 @@ F-28 (the overlay and a local alias), F-29 (a call inside a `@port` method or a 
 ## Install
 After signing: tests, documents and an install script are staged in `staging/a89/`; maldun runs the script.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-27
