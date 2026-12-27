@@ -33,5 +33,6 @@ The words of the prover do not tell the author where to look. What helped, in th
 
 ## Open
 - Lemmas per part, tried: a change of one definition broke only its lemmas, an assumption left out only its own.
-- maldun has given no verdicts yet for `rounds/08/validation.md`.
+- Verdicts of maldun (2026-12-27): FR-28, NFR-3, FR-13, NFR-14 met (`rounds/08/validation.md`).
+- Open for maldun: the signatures of the report and the validation; the handover of this branch is not updated.
 - The rounded claims are written by hand; the check does not know them.

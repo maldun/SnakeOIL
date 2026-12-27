@@ -1,0 +1,54 @@
+{
+ "a": [
+  "26c42ec1f683",
+  9
+ ],
+ "first_guess": [
+  "223f8b5e8fd2",
+  10
+ ],
+ "tol": [
+  "e4dfb822fcf0",
+  11
+ ],
+ "max_steps": [
+  "d4222ee6ea62",
+  12
+ ],
+ "assumptions": [
+  "8302b0cd8b5e",
+  14
+ ],
+ "next_guess": [
+  "2ce7dffabea6",
+  23
+ ],
+ "guesses": [
+  "8754d8414da7",
+  27
+ ],
+ "good_enough": [
+  "a4361a81fe3b",
+  30
+ ],
+ "root": [
+  "0cd80b27284a",
+  34
+ ],
+ "stays_above": [
+  "bece2e8b84ad",
+  41
+ ],
+ "converges": [
+  "5a4dd2246ad8",
+  48
+ ],
+ "result_is_good": [
+  "f9b209cf9639",
+  58
+ ],
+ "arrives": [
+  "9ecad84ba6db",
+  67
+ ]
+}
