@@ -72,7 +72,9 @@ def test_tc_str_050_a_plain_value_is_a_default(tmp_path: Path) -> None:
     sub = translate(tmp_path, models.SUB_FILE, "sub")
 
     # Then the number is written `default =`, the bound end `=`
-    assert (base.code, base.err, sub.code, sub.err) == (0, "", 0, "")
+    # (the second run writes both files and names them: `wrote ...`, no problem line)
+    assert (base.code, base.err, sub.code) == (0, "", 0), sub.err
+    assert all(line.startswith("wrote ") for line in sub.err.splitlines()), sub.err
     assert base.text is not None and sub.text is not None
     assert "attribute power : Integer default = 60;" in base.text
     assert "attribute shown : Real = motor.speed;" in base.text

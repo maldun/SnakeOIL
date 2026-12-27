@@ -58,7 +58,10 @@ def test_tc_str_050_the_pilot_accepts_the_two_files(tmp_path: Path) -> None:
     # When both files are translated
     for source, name in ((models.BASE_FILE, "base"), (models.SUB_FILE, "sub")):
         result = translate(tmp_path, source, name)
-        assert (result.code, result.err) == (0, "")
+        # (two files are written for the second: `wrote ...` lines, no problem line)
+        lines = result.err.splitlines()
+        assert result.code == 0, result.err
+        assert all(line.startswith("wrote ") for line in lines), result.err
 
     # Then the pilot accepts the two results together, without a warning
     accepted_without_warning(
