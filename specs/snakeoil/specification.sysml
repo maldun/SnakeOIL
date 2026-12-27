@@ -57,6 +57,7 @@ package Spec_snakeoil {
         //| | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
         //| | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
         //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
+        //| | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
         //|
         //| ## Requirements
         //|
@@ -3992,6 +3993,120 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-044:Parent:HR-008' from 'REQ-DGN-044' to 'HR-008';
         dependency 'REQ-DGN-044:Verified by:TC-CON-025' from 'REQ-DGN-044' to 'TC-CON-025';
         dependency 'REQ-DGN-044:Verified by:TC-CON-029' from 'REQ-DGN-044' to 'TC-CON-029';
+        requirement def <'REQ-IMP-001'> ReqImp001 {
+            doc /* When a model file contains `from <module> import <name>`, the SnakeOILSystem shall take the name as the definition of that name in the model file `<module>.pyoil`. */
+            attribute '@Title' = "Import a definition by its name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python's rule, so an ordinary editor finds the definition too. Example: `from engine import Engine` in `car.pyoil`, then `motor: Engine`.";
+            attribute 'Parent' = "HR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-001";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-001:Parent:HR-013' from 'REQ-IMP-001' to 'HR-013';
+        dependency 'REQ-IMP-001:Verified by:TC-IMP-001' from 'REQ-IMP-001' to 'TC-IMP-001';
+        requirement def <'REQ-IMP-002'> ReqImp002 {
+            doc /* The SnakeOILSystem shall accept part classes, attribute definitions, port definitions and unit types as imported definitions. */
+            attribute '@Title' = "What can be imported";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "These four worked in round 04. Actions, requirements and state machines follow later (R-15); until then their import is an error. Example: `from units import Torque`.";
+            attribute 'Parent' = "HR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-002";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-002:Parent:HR-013' from 'REQ-IMP-002' to 'HR-013';
+        dependency 'REQ-IMP-002:Verified by:TC-IMP-002' from 'REQ-IMP-002' to 'TC-IMP-002';
+        requirement def <'REQ-IMP-003'> ReqImp003 {
+            doc /* When a model file imports a definition, the SnakeOILSystem shall write a private import of this definition from the package of its file. */
+            attribute '@Title' = "Origin of an imported definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A reader of the result sees where the engine comes from. Example: `private import engine::Engine;` in `car.sysml`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-003";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-003:Parent:HR-014' from 'REQ-IMP-003' to 'HR-014';
+        dependency 'REQ-IMP-003:Verified by:TC-IMP-003' from 'REQ-IMP-003' to 'TC-IMP-003';
+        requirement def <'REQ-IMP-004'> ReqImp004 {
+            doc /* The SnakeOILSystem shall write each definition only into the result of the file that defines it. */
+            attribute '@Title' = "No copies of definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two copies could differ after a change. Example: `car.sysml` has no `part def Engine`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-004";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-004:Parent:HR-014' from 'REQ-IMP-004' to 'HR-014';
+        dependency 'REQ-IMP-004:Verified by:TC-IMP-004' from 'REQ-IMP-004' to 'TC-IMP-004';
+        requirement def <'REQ-IMP-005'> ReqImp005 {
+            doc /* Where an output file is given, the SnakeOILSystem shall write the result of every imported file as `<module>.sysml` into the folder of the output file. */
+            attribute '@Title' = "Results of imported files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The car's result is of no use without that of the engine. Agreed by maldun, 2026-12-22 (ASM-1). Example: `-o out/car.sysml` also gives `out/engine.sysml`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-005";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-005:Parent:HR-014' from 'REQ-IMP-005' to 'HR-014';
+        dependency 'REQ-IMP-005:Verified by:TC-IMP-005' from 'REQ-IMP-005' to 'TC-IMP-005';
+        requirement def <'REQ-IMP-006'> ReqImp006 {
+            doc /* Where no output file is given, the SnakeOILSystem shall print only the result of the named file and a note that names the imported files. */
+            attribute '@Title' = "Only the named result on the screen";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Several packages in one stream could not be told apart by other tools. The note goes to the error output. Choice ASM-2 of round 04, not yet confirmed by maldun.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-006";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+        }
+        dependency 'REQ-IMP-006:Parent:HR-014' from 'REQ-IMP-006' to 'HR-014';
+        dependency 'REQ-IMP-006:Verified by:TC-IMP-006' from 'REQ-IMP-006' to 'TC-IMP-006';
         //| ## Assumptions
         //|
         requirement def <'REQ-SYN-076'> ReqSyn076 {
@@ -19403,10 +19518,111 @@ package Spec_snakeoil {
             attribute 'Reference' = "`third_party/omg-examples`, release 2026-09.1, fetched, not committed.";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-012:Parent:FR-10' from 'HR-012' to 'FR-10';
+        requirement def <'HR-013'> Hr013 {
+            doc /* The language shall take definitions of another model file with `from <module> import <name>`, where the module is the file name without its ending. */
+            attribute '@Title' = "Form of an import between model files";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, relative and dotted imports are refused (OQ-7, OQ-17, G-IMPORT.PACKAGES). Names through a module belong to G-OVERLAY.PLAIN.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-013:Parent:FR-14' from 'HR-013' to 'FR-14';
+        requirement def <'HR-014'> Hr014 {
+            doc /* The translator shall write one SysML v2 package per model file and shall name an imported definition by a private import from the package of its file. */
+            attribute '@Title' = "One result per file, with visible origin";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The origin stays visible and nothing is copied. With `-o` the results of the imported files go beside the named one (agreed by maldun, 2026-12-22).";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-014:Parent:FR-14' from 'HR-014' to 'FR-14';
+        requirement def <'HR-015'> Hr015 {
+            doc /* The translator shall look for an imported model file only in the folder of the translated file. */
+            attribute '@Title' = "Where imported files are found";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-17";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Search folders come with G-IMPORT.PACKAGES.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-015:Parent:FR-17' from 'HR-015' to 'FR-17';
+        requirement def <'HR-016'> Hr016 {
+            doc /* The translator shall stop, naming file, line, reason and the chain of importing files, for a missing file, a missing name, a cycle, and a file name that is no module name. */
+            attribute '@Title' = "Faults of imports stop the run";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-19";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The messages of round 04 were read one by one by maldun. Open: an import of a module of Python itself (`import os`) is a warning today (REQ-SRD-093, TC-SYN-002); proposal: it stays one until G-OVERLAY.PLAIN.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-016:Parent:FR-19' from 'HR-016' to 'FR-19';
+        requirement def <'HR-017'> Hr017 {
+            doc /* The translator shall look up every definition together with the file it comes from. */
+            attribute '@Title' = "A name means what its own file means";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FB-01: `redefines` still compares bare names, so with two classes of the same name a wrong model is accepted and a valid one refused.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-017:Parent:FR-14' from 'HR-017' to 'FR-14';
+        requirement def <'HR-018'> Hr018 {
+            doc /* The reference-check part shall check files that import each other in one session of the pilot implementation, every file after those it imports. */
+            attribute '@Title' = "Reference check of files that belong together";
+            attribute 'Kind' = "dependency";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "R-14: the pilot rejects the car alone and accepts both in this order (round 04).";
+            attribute 'Depends on' = "DEP-5, DEP-6";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-018:Parent:FR-14' from 'HR-018' to 'FR-14';
+        requirement def <'HR-019'> Hr019 {
+            doc /* The engine and car example, and an example with definitions of the same name in two files, shall give the expected results. */
+            attribute '@Title' = "Measure: the pair of files";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Golden files say what the meaning is; the pilot says that it is valid SysML.";
+            attribute 'Method' = "Translate each example, compare every result with its golden file, check the results together with the pilot.";
+            attribute 'Metric' = "Every result equal to its golden file; the pilot reports 0 errors.";
+            attribute 'Reference' = "Pinned pilot release 2026-09.1; examples in the repository.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-019:Parent:FR-14' from 'HR-019' to 'FR-14';
+        requirement def <'HR-020'> Hr020 {
+            doc /* Each fault of HR-016, and an engine that lies in another folder, shall stop the run with a message that names its place. */
+            attribute '@Title' = "Measure: faults of imports";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-17, FR-19";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One faulty set per fault makes the list checkable.";
+            attribute 'Method' = "One faulty set of files per fault, also one step further down the chain, translated by the command. The file in the other folder is no valid Python, so reading it would show.";
+            attribute 'Metric' = "All of them: exit code not 0; the message names file, line, reason and chain; 0 output files.";
+            attribute 'Reference' = "Python 3.12; fixtures in the tests.";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'HR-020:Parent:FR-17' from 'HR-020' to 'FR-17';
+        dependency 'HR-020:Parent:FR-19' from 'HR-020' to 'FR-19';
+        requirement def <'HR-021'> Hr021 {
+            doc /* The results of the example pair shall not depend on the folder or the machine. */
+            attribute '@Title' = "Measure: same results everywhere";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "NFR-8";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two folders are cheap to check always. A second machine was not tried in round 04.";
+            attribute 'Method' = "Translate copies of the pair in two folders with different names, and once in the development container; compare the files.";
+            attribute 'Metric' = "0 bytes differ.";
+            attribute 'Reference' = "Host and development container, Python 3.12.";
+            attribute 'Status' = "Draft";
             //|
             //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
-        dependency 'HR-012:Parent:FR-10' from 'HR-012' to 'FR-10';
+        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
         //| ## 4. Split proposal
         //|
         //| ### Nodes (decomposition)

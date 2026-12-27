@@ -39,6 +39,7 @@
 | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
 | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
 | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
+| 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
 
 ## Requirements
 
@@ -2823,6 +2824,90 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+
+### REQ-IMP-001 – Import a definition by its name
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: When a model file contains `from <module> import <name>`, the SnakeOILSystem shall take the name as the definition of that name in the model file `<module>.pyoil`.
+- Rationale: Python's rule, so an ordinary editor finds the definition too. Example: `from engine import Engine` in `car.pyoil`, then `motor: Engine`.
+- Parent: HR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-001
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-002 – What can be imported
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: The SnakeOILSystem shall accept part classes, attribute definitions, port definitions and unit types as imported definitions.
+- Rationale: These four worked in round 04. Actions, requirements and state machines follow later (R-15); until then their import is an error. Example: `from units import Torque`.
+- Parent: HR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-002
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-003 – Origin of an imported definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: When a model file imports a definition, the SnakeOILSystem shall write a private import of this definition from the package of its file.
+- Rationale: A reader of the result sees where the engine comes from. Example: `private import engine::Engine;` in `car.sysml`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-003
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-004 – No copies of definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: The SnakeOILSystem shall write each definition only into the result of the file that defines it.
+- Rationale: Two copies could differ after a change. Example: `car.sysml` has no `part def Engine`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-004
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-005 – Results of imported files
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: Where an output file is given, the SnakeOILSystem shall write the result of every imported file as `<module>.sysml` into the folder of the output file.
+- Rationale: The car's result is of no use without that of the engine. Agreed by maldun, 2026-12-22 (ASM-1). Example: `-o out/car.sysml` also gives `out/engine.sysml`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-005
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+
+### REQ-IMP-006 – Only the named result on the screen
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: Where no output file is given, the SnakeOILSystem shall print only the result of the named file and a note that names the imported files.
+- Rationale: Several packages in one stream could not be told apart by other tools. The note goes to the error output. Choice ASM-2 of round 04, not yet confirmed by maldun.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-006
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
 
 ## Assumptions
 

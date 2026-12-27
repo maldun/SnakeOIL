@@ -1,5 +1,7 @@
 # Review log: snakeoil
 
+G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts to take over); reuse: open, maldun decides after the short second Verify of G-CONNECT.VALUE – recorded by the agent, 2026-12-27
+
 | Item | Kind | Fingerprint | Reviewed by | Date | Result | Note |
 |---|---|---|---|---|---|---|
 | G-MVP | goal | 7b3b7af16027 | Stefan Reiterer | 2026-11-16 | approved | Outcome criteria, scope, split and agreement approved 2026-11-16 |

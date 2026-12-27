@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: iteration
 - Parent: –
 - Statement: A programmer can split a model into several files and use definitions of one file in another, with the rules they know from Python imports; the result is one checkable model set.
-- Exit criterion: OC-1 to OC-7 hold on the examples of the subgoals; VAL-nnn to be set in Plan.
+- Exit criterion: OC-1 to OC-6 hold on the examples of the subgoals; VAL-nnn to be set in Plan.
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/import
@@ -13,7 +13,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Status: Proposed
 - Order (maldun, 2026-12-22, later the same day): runs in parallel with G-BEHAVIOR, starting with G-IMPORT.PAIR; this replaces "waits until G-BEHAVIOR is done". Only G-IMPORT.PROMISE still waits (it needs G-BEHAVIOR.UNSAFE).
 - Note (maldun, 2026-12-21): split into subgoals, one per example, in this order; the living prototype is built up from them round by round. Facts: `ideas/cross-file-imports-notes.md`. The draft items (FR-14 to FR-19, NFR-8, NFR-9, STAB-1) are in `tls-addendum-model-imports.md` and move into `top-level-spec.md` when approved.
-- Note (maldun, 2026-12-26): feedback item `feedback/FB-01.md` belongs to this goal: parts of the same name from two files are mixed up in `redefines`, guards and constraints. Subgoal and time are open.
+- Note (maldun, 2026-12-26): feedback item `feedback/FB-01.md` belongs to this goal: parts of the same name from two files are mixed up in `redefines`, guards and constraints. Subgoal and time are open. Decided 2026-12-27 (maldun, chat): G-IMPORT.PAIR.
+- Change (maldun, 2026-12-27, chat; recorded by the agent): FR-23 moves to G-OVERLAY.PLAIN, so OC-7 is dropped here.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |
@@ -24,7 +25,6 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | OC-4 | Given a set of files, when translated, then there is one result per file, or one combined result when asked, and both are accepted by the reference tooling | FR-18, STAB-1 |
 | OC-5 | Given an import that cannot be satisfied (missing file, name not in the module, name not public, a cycle, an unusable file name), when translated, then the run stops, names file, line, reason and the chain of files, and writes nothing | FR-19 |
 | OC-6 | Given a module with a verified and an only promised definition, when a model uses both, then it relies on their promises without looking inside, the user sees which promise was checked and which only stated, and a changed module no longer counts as checked | FR-22 |
-| OC-7 | Given a model that reaches the language's building blocks and another file's definitions through a module name (`so.Part`, `e.Engine`), when translated, then the result is identical to that of the same model with names imported singly, and a name the module does not have or publish stops the run with module, name, file and line | FR-23 |
 
 ## Dependencies and bounds
 | Item (DEP-n / HR-nnn) | Real or stand-in | Note |
@@ -52,7 +52,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | STAB-1 | in | Addendum `tls-addendum-model-imports.md` |
 | FR-21 | out | Draft in `tls-addendum-promises.md`; marked code itself: G-BEHAVIOR |
 | FR-22 | in | Draft in `tls-addendum-promises.md` (G-IMPORT.PROMISE) |
-| FR-23 | in | Addendum `tls-addendum-module-aliases.md`; built by G-IMPORT.PAIR (maldun, 2026-12-22) |
+| FR-23 | out | Moved to G-OVERLAY.PLAIN (maldun, 2026-12-27) |
 | FR-24 | out | G-OVERLAY |
 | FR-25 | out | G-OVERLAY |
 | FR-26 | out | G-OVERLAY |
