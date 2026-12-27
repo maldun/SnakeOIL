@@ -1,15 +1,16 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-27, evening): variant 3 is written, gate next
+## Start here (2026-12-27, evening): variant 3 is merged, Verify next
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
 
 **State.** A-88 (relations and formulas) is planned, approved and implemented (entry "T-76 to T-81" in `implementation-log.md`). `goal/connect` holds A-87 and the tests of F-16 and F-17.
 
+Gate passed on `76cc59a` with maldun's approval; pushed and merged into `goal/connect` (2026-12-27).
+
 **Next:**
-1. maldun: merge gate for the newest commit, push, merge into `goal/connect`.
-2. Verify of variant 3 by a fresh session (Opus, skill `verify-phase`).
-3. maldun's open: three gaps without a requirement (arithmetic with a text, a relation that is never true, formulas that name each other); FB-04; the relax checkpoint.
+1. Verify of variant 3 by a fresh session (Opus, skill `verify-phase`), started in this worktree.
+2. maldun's open: three gaps without a requirement (arithmetic with a text, a relation that is never true, formulas that name each other); FB-04; the relax checkpoint.
 
 ## Start here (2026-12-27, later): A-87 is merged, tests of F-16 and F-17 follow
 
