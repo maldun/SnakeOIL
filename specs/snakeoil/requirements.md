@@ -3174,8 +3174,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-027
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review
+- Status: Approved
+- History: 2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review; Approved confirmed in Emacs on 2026-12-27
 
 ## Assumptions
 

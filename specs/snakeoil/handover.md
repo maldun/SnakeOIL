@@ -1,13 +1,13 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-27, night): Plan, the red tests are next
+## Start here for G-IMPORT.PAIR (2026-12-27, night): Plan, the red tests are installed
 
 Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`, created from `goal/connect.value` at `337956d`, merged with it again at `02b5b4e` (after Verify 5 of G-CONNECT.VALUE, signed by maldun; the fixes of F-28, F-29 and F-34 to F-38 came later and are not verified independently). Not pushed. The sections below belong to G-CONNECT and G-BEHAVIOR.
 
-**State.** Goal Agreed. Approved by maldun: HR-013 to HR-021, REQ-IMP-001 to 025, the scenarios TC-IMP-001 to 027 (`test-spec.md`; approval in `review-log.md`). Signed: amendment A-90 (relative imports are an error), not staged or installed; `tls-addendum-import-scope.md`, merged into `top-level-spec.md`. No code and no test code is written.
+**State.** Goal Agreed. Approved by maldun: HR-013 to HR-021, REQ-IMP-001 to 025, the scenarios TC-IMP-001 to 027 (`test-spec.md`; approval in `review-log.md`). Signed: amendment A-90 (relative imports are an error), installed with the tests by maldun; `tls-addendum-import-scope.md`, merged into `top-level-spec.md`. No product code is written.
 
 **Next, in this order:**
-1. Test requirements (TR-IMP-nnn) and red tests for TC-IMP-001 to 027, staged with A-90 in `staging/a90/` with one install script for maldun (pattern: `staging/a89/`). A-90 changes REQ-SRD-093, TC-SRD-097 and its test. Show maldun which tests are red before the install. Expected red: TC-IMP-014 (the words "not supported yet"), 018 and 019 (`redefines`), 027 (subjects and parameter). The scenarios have not been run.
+1. Installed by maldun (`staging/a90/`); TR-IMP-001 to 006 and the reworded TC-IMP-021 are approved in chat (`review-log.md`); maldun still sets the Status lines of the TRs from Draft to Approved. Contents: A-90, TR-IMP-001 to 006, the tests of TC-IMP-001 to 027. The install also reworded the approved scenario TC-IMP-021 (`bind` cannot reach `box.drive.speed`; now the speeds share the imported unit type `Rpm`). Tried in a copy: red are TC-IMP-014, 018, 019, 027 (three of the five uses) and the set of TC-IMP-019 in TC-IMP-026 (real pilot); all others are green on the prototype code. 24 planted faults were all found. A throwaway fix turned all red ones green but two cases of TC-IMP-027 (parameter, machine subject): their messages must name `Engine`, and the one of the machine must stand at the line of `subject`.
 2. `satisfy` links for REQ-IMP-001 to 025 in `architecture.sysml`, binding map, `prototype-tests.yaml` (tests or waivers), validation criterion of the goal (VAL-nnn in the exit criterion).
 3. Done: the reuse map is signed (`prototype/reuse-map-import-pair.md`): keep almost all, adapt `support/imports.py`. It found that names which are not imported are accepted; REQ-IMP-025 and TC-IMP-027 are approved by maldun (chat). `model_set.py` and `module_names.py` belong to no node in `decomposition.yaml` yet.
 4. Task plan in `plan.md`, plan gate. No code before that.

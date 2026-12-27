@@ -973,3 +973,10 @@ HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27;
 | TC-IMP-026 | check | a7b5c9d90764 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
 | REQ-IMP-025 | requirement | c9b74b8a8c5a | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
 | TC-IMP-027 | check | 24a18745a91e | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
+| TR-IMP-001 | test requirement | f00988be2340 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-002 | test requirement | 9b311b739741 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-003 | test requirement | b4171f1f0282 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-004 | test requirement | cf3ad9097299 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-005 | test requirement | 3f23c21ff2bc | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-006 | test requirement | 7fe6d6552589 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TC-IMP-021 | check | 2478c12daa62 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |

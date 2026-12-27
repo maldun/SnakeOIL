@@ -326,7 +326,7 @@
 | TC-SRD-094 | REQ-SRD-078 | unit | 1 | an alias whose target is an alias | two aliases, no problem | exact (stage 1) |
 | TC-SRD-095 | REQ-SRD-089 | unit | 1 | a late string in a part and a second module string | two warnings with the lines | exact (stage 1) |
 | TC-SRD-096 | REQ-SRD-090 | unit | 1 | two docs about one alias | one warning, the later text kept | exact (stage 1) |
-| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing, os and a relative import | two warnings (os, relative) | exact (stage 1) |
+| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing and os | one warning (os) | exact (stage 1) |
 | TC-SRD-098 | REQ-SRD-079 | unit | 1 | an alias target with two dots | one error naming Bad | exact (stage 1) |
 | TC-SRD-099 | REQ-SRD-080 | unit | 1 | docstrings on a unit type, nested part, action, nested action, state machine and state | each is the documentation of its element; a state without one has none | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
@@ -621,7 +621,7 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-IMP-018 | REQ-IMP-018 | end-to-end | 1 | the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated | exit code 1 and an error at the line of `eng` naming it, no output | exact (stage 1) |
 | TC-IMP-019 | REQ-IMP-019 | end-to-end | 1 | `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated | exit code 0 and `redefines eng` in `X` | exact (stage 1) |
 | TC-IMP-020 | REQ-IMP-020 | end-to-end | 1 | `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated | `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass` | exact (stage 1) |
-| TC-IMP-021 | REQ-IMP-021 | end-to-end | 1 | `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine; `car.pyoil` is translated with `-o` | exit code 0, no message about types, and one `engine.sysml` | exact (stage 1) |
+| TC-IMP-021 | REQ-IMP-021 | end-to-end | 1 | `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them; `car.pyoil` is translated with `-o` | exit code 0, no message about types, and one `engine.sysml` | exact (stage 1) |
 | TC-IMP-022 | REQ-IMP-022 | end-to-end | 1 | copies of the example pair in `a` and in `other place`; both are translated, once from inside the folder and once with the full path | all results of the same name are equal byte for byte | exact (stage 1) |
 | TC-IMP-023 | REQ-IMP-023 | component | 1 | the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input; they are checked together | one session, and every file comes after those it imports | exact (stage 1) |
 | TC-IMP-024 | REQ-IMP-024 | component | 1 | a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together | one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file | exact (stage 1) |
@@ -2805,10 +2805,10 @@ package Snake {
 
 ### TC-SRD-097 – Foreign import
 - Verifies: REQ-SRD-093
-- Note: amendment A-20 (findings of the slice 8 verification)
-- Given: `from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`
+- Note: amendment A-20 (findings of the slice 8 verification); A-90: without the relative import
+- Given: `from __future__ import annotations`, `from typing import Literal` and `import os`
 - When: it is read
-- Then: two warnings, at `import os` naming os and at the relative import, and no error
+- Then: one warning, at `import os` naming os, and no error
 
 ### TC-SRD-098 – Dotted alias target
 - Verifies: REQ-SRD-079
@@ -4556,7 +4556,7 @@ package Snake {
 
 ### TC-IMP-021 – A file imported twice
 - Verifies: REQ-IMP-021
-- Given: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine
+- Given: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them
 - When: `car.pyoil` is translated with `-o`
 - Then: exit code 0, no message about types, and one `engine.sysml`
 

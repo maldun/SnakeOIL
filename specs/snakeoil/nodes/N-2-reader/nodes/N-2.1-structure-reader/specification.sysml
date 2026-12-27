@@ -1429,13 +1429,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-092:Parent:REQ-RDR-015' from 'REQ-SRD-092' to 'REQ-RDR-015';
         dependency 'REQ-SRD-092:Verified by:TC-SRD-090' from 'REQ-SRD-092' to 'TC-SRD-090';
         requirement def <'REQ-SRD-093'> ReqSrd093 {
-            doc /* If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line. */
+            doc /* If a model imports a module of Python itself other than typing and `__future__`, then the StructureReader shall report a warning with the module and the line. */
             attribute '@Title' = "Foreign import";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.";
+            attribute 'Rationale' = "Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Relative imports and modules that are no part of Python: REQ-IMP-014 and REQ-IMP-008 (A-90). Example: `import os`.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";

@@ -4465,8 +4465,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-027";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review; Approved confirmed in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-025:Parent:HR-017' from 'REQ-IMP-025' to 'HR-017';
         dependency 'REQ-IMP-025:Verified by:TC-IMP-027' from 'REQ-IMP-025' to 'TC-IMP-027';
@@ -4887,6 +4887,7 @@ package Spec_snakeoil {
         //| | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
         //| | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
         //| | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
+        //| | 16 | Import checks | The checks of G-IMPORT.PAIR | TR-IMP-001, TR-IMP-002, TR-IMP-003, TR-IMP-004, TR-IMP-005, TR-IMP-006 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -7641,11 +7642,150 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-DEM-005:Applies to:TC-LIB-038' from 'TR-DEM-005' to 'TC-LIB-038';
         dependency 'TR-DEM-005:Applies to:TC-LIB-039' from 'TR-DEM-005' to 'TC-LIB-039';
         dependency 'TR-DEM-005:Requirement:REQ-LIB-038' from 'TR-DEM-005' to 'REQ-LIB-038';
+        requirement def <'TR-IMP-001'> TrImp001 {
+            doc /* Each check shall write its files and results in a temporary folder of its own, use no network, and pass in any order and alone. */
+            attribute '@Title' = "Isolation of the import checks";
+            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027";
+            attribute 'Requirement' = "REQ-IMP-001";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An imported file left by another check could be found in place of a missing one.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-IMP-001:Applies to:TC-IMP-001' from 'TR-IMP-001' to 'TC-IMP-001';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-002' from 'TR-IMP-001' to 'TC-IMP-002';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-003' from 'TR-IMP-001' to 'TC-IMP-003';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-004' from 'TR-IMP-001' to 'TC-IMP-004';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-005' from 'TR-IMP-001' to 'TC-IMP-005';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-006' from 'TR-IMP-001' to 'TC-IMP-006';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-007' from 'TR-IMP-001' to 'TC-IMP-007';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-008' from 'TR-IMP-001' to 'TC-IMP-008';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-009' from 'TR-IMP-001' to 'TC-IMP-009';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-010' from 'TR-IMP-001' to 'TC-IMP-010';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-011' from 'TR-IMP-001' to 'TC-IMP-011';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-012' from 'TR-IMP-001' to 'TC-IMP-012';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-013' from 'TR-IMP-001' to 'TC-IMP-013';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-014' from 'TR-IMP-001' to 'TC-IMP-014';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-015' from 'TR-IMP-001' to 'TC-IMP-015';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-016' from 'TR-IMP-001' to 'TC-IMP-016';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-017' from 'TR-IMP-001' to 'TC-IMP-017';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-018' from 'TR-IMP-001' to 'TC-IMP-018';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-019' from 'TR-IMP-001' to 'TC-IMP-019';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-020' from 'TR-IMP-001' to 'TC-IMP-020';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-021' from 'TR-IMP-001' to 'TC-IMP-021';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-022' from 'TR-IMP-001' to 'TC-IMP-022';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-023' from 'TR-IMP-001' to 'TC-IMP-023';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-024' from 'TR-IMP-001' to 'TC-IMP-024';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-025' from 'TR-IMP-001' to 'TC-IMP-025';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-026' from 'TR-IMP-001' to 'TC-IMP-026';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-027' from 'TR-IMP-001' to 'TC-IMP-027';
+        dependency 'TR-IMP-001:Requirement:REQ-IMP-001' from 'TR-IMP-001' to 'REQ-IMP-001';
+        requirement def <'TR-IMP-002'> TrImp002 {
+            doc /* Each set shall hold one fault; the check shall require exactly one error at the line counted in the source, exit code 1 and no new result file. */
+            attribute '@Title' = "One fault for each set";
+            attribute 'Applies to' = "TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027";
+            attribute 'Requirement' = "REQ-IMP-008";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With two faults or an uncounted second message a wrong rule can still give the expected line. For TC-IMP-009, 012, 013, 015, 017 and 027 the same set without the fault is translated too.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-IMP-002:Applies to:TC-IMP-008' from 'TR-IMP-002' to 'TC-IMP-008';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-009' from 'TR-IMP-002' to 'TC-IMP-009';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-010' from 'TR-IMP-002' to 'TC-IMP-010';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-011' from 'TR-IMP-002' to 'TC-IMP-011';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-012' from 'TR-IMP-002' to 'TC-IMP-012';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-013' from 'TR-IMP-002' to 'TC-IMP-013';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-014' from 'TR-IMP-002' to 'TC-IMP-014';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-015' from 'TR-IMP-002' to 'TC-IMP-015';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-016' from 'TR-IMP-002' to 'TC-IMP-016';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-017' from 'TR-IMP-002' to 'TC-IMP-017';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-018' from 'TR-IMP-002' to 'TC-IMP-018';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-027' from 'TR-IMP-002' to 'TC-IMP-027';
+        dependency 'TR-IMP-002:Requirement:REQ-IMP-008' from 'TR-IMP-002' to 'REQ-IMP-008';
+        requirement def <'TR-IMP-003'> TrImp003 {
+            doc /* The expected lines and golden files shall be written from the requirement texts and the SysML v2 forms, not copied from a run of the translator. */
+            attribute '@Title' = "Expected results are written by hand";
+            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-026";
+            attribute 'Requirement' = "REQ-IMP-003";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A copied output passes whatever it says. TC-IMP-022 compares two results with each other and first requires that both exist.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-IMP-003:Applies to:TC-IMP-001' from 'TR-IMP-003' to 'TC-IMP-001';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-002' from 'TR-IMP-003' to 'TC-IMP-002';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-003' from 'TR-IMP-003' to 'TC-IMP-003';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-004' from 'TR-IMP-003' to 'TC-IMP-004';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-005' from 'TR-IMP-003' to 'TC-IMP-005';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-006' from 'TR-IMP-003' to 'TC-IMP-006';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-019' from 'TR-IMP-003' to 'TC-IMP-019';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-020' from 'TR-IMP-003' to 'TC-IMP-020';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-021' from 'TR-IMP-003' to 'TC-IMP-021';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-022' from 'TR-IMP-003' to 'TC-IMP-022';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-026' from 'TR-IMP-003' to 'TC-IMP-026';
+        dependency 'TR-IMP-003:Requirement:REQ-IMP-003' from 'TR-IMP-003' to 'REQ-IMP-003';
+        requirement def <'TR-IMP-004'> TrImp004 {
+            doc /* The file in the other folder shall be no valid Python, and the check shall require that no syntax error is reported. */
+            attribute '@Title' = "A file that must not be read shows itself";
+            attribute 'Applies to' = "TC-IMP-007";
+            attribute 'Requirement' = "REQ-IMP-007";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A valid file could be read without a trace.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-IMP-004:Applies to:TC-IMP-007' from 'TR-IMP-004' to 'TC-IMP-007';
+        dependency 'TR-IMP-004:Requirement:REQ-IMP-007' from 'TR-IMP-004' to 'REQ-IMP-007';
+        requirement def <'TR-IMP-005'> TrImp005 {
+            doc /* The stand-in shall record every session with its files in order and answer in the form of the recorded transcripts of the real pilot; every order of the arguments shall be tried. */
+            attribute '@Title' = "The stand-in for the pilot";
+            attribute 'Applies to' = "TC-IMP-023, TC-IMP-024";
+            attribute 'Requirement' = "REQ-IMP-023";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The real pilot does not say in which order it was given the files. TC-IMP-026 runs the same command with the real pilot.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-IMP-005:Applies to:TC-IMP-023' from 'TR-IMP-005' to 'TC-IMP-023';
+        dependency 'TR-IMP-005:Applies to:TC-IMP-024' from 'TR-IMP-005' to 'TC-IMP-024';
+        dependency 'TR-IMP-005:Requirement:REQ-IMP-023' from 'TR-IMP-005' to 'REQ-IMP-023';
+        requirement def <'TR-IMP-006'> TrImp006 {
+            doc /* The checks shall use the pinned pilot and the development image; an unavailable pilot or container shall fail the check and not skip it; the pilot shall reject the importing file alone. */
+            attribute '@Title' = "The real pilot and the real container";
+            attribute 'Applies to' = "TC-IMP-025, TC-IMP-026";
+            attribute 'Requirement' = "REQ-IMP-022";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Only the pilot is an independent judge (HR-002); if it accepted the file alone, it would not look at the imports.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-IMP-006:Applies to:TC-IMP-025' from 'TR-IMP-006' to 'TC-IMP-025';
+        dependency 'TR-IMP-006:Applies to:TC-IMP-026' from 'TR-IMP-006' to 'TC-IMP-026';
+        dependency 'TR-IMP-006:Requirement:REQ-IMP-022' from 'TR-IMP-006' to 'REQ-IMP-022';
     }
     // file: test-spec.md
     package test_spec {
@@ -10830,8 +10970,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-093";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "imports of `__future__`, typing, os and a relative import";
-            attribute 'c6' = "two warnings (os, relative)";
+            attribute 'c5' = "imports of `__future__`, typing and os";
+            attribute 'c6' = "one warning (os)";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SRD-098'> TcSrd098 {
@@ -13761,7 +13901,7 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-IMP-021";
             attribute 'Level' = "end-to-end";
             attribute 'Stage' = "1";
-            attribute 'Setup / inputs' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine; `car.pyoil` is translated with `-o`";
+            attribute 'Setup / inputs' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them; `car.pyoil` is translated with `-o`";
             attribute 'Expected result' = "exit code 0, no message about types, and one `engine.sysml`";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
@@ -17139,10 +17279,10 @@ package Spec_snakeoil {
         verification def <'TC-SRD-097#scenario'> TcSrd097Scenario {
             attribute '@Title' = "Foreign import";
             attribute 'Verifies' = "REQ-SRD-093";
-            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
-            attribute 'Given' = "`from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification); A-90: without the relative import";
+            attribute 'Given' = "`from __future__ import annotations`, `from typing import Literal` and `import os`";
             attribute 'When' = "it is read";
-            attribute 'Then' = "two warnings, at `import os` naming os and at the relative import, and no error";
+            attribute 'Then' = "one warning, at `import os` naming os, and no error";
             // derived
             objective { verify requirement : 'REQ-SRD-093'; }
         }
@@ -19721,7 +19861,7 @@ package Spec_snakeoil {
         verification def <'TC-IMP-021#scenario'> TcImp021Scenario {
             attribute '@Title' = "A file imported twice";
             attribute 'Verifies' = "REQ-IMP-021";
-            attribute 'Given' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the car binds its engine's speed to that of the gearbox's engine";
+            attribute 'Given' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them";
             attribute 'When' = "`car.pyoil` is translated with `-o`";
             attribute 'Then' = "exit code 0, no message about types, and one `engine.sysml`";
             // derived
