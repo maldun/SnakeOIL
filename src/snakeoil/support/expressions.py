@@ -6,7 +6,6 @@ import math
 
 from snakeoil.model import (
     AttributeDef,
-    Binding,
     BinOp,
     BoolOp,
     Compare,
@@ -20,10 +19,10 @@ from snakeoil.model import (
     PartDef,
     PartUsage,
     Path,
-    Perform,
     ValueRef,
 )
 from snakeoil.support.constants import ARITHMETIC_OPS, COMPARE_OPS, PILOT_INTEGERS
+from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.source import source_name
 
@@ -53,10 +52,9 @@ def _path_member(node: ast.Attribute, name: str, member: Member) -> Stop:
 class Expressions:
     """Translation of one constraint expression."""
 
-    def __init__(
-        self, parameter: str, subject: PartDef, parts: dict[str, PartDef]
-    ) -> None:
-        self.parameter, self.subject, self.parts = parameter, subject, parts
+    def __init__(self, parameter: str, subject: PartDef, hierarchy: Hierarchy) -> None:
+        self.parameter, self.subject = parameter, subject
+        self.hierarchy = hierarchy
         self.self_name: str | None = None  # `self` of a constraint method
         self.values: set[str] = set()
         self.names: dict[str, Expr] = {}  # local names of a constraint function
@@ -158,10 +156,13 @@ class Expressions:
         raise unsupported(node, "call in a constraint: only implies and always")
 
     def member_of(self, node: ast.Attribute, part: PartDef, name: str) -> Member:
-        """The member `name` of a part; a Stop if there is none."""
-        for member in part.members:
-            if not isinstance(member, Perform | Binding) and member.name == name:
-                return member
+        """The member `name` a part has or inherits; a Stop if there is none.
+
+        Requirements: REQ-SYN-075, REQ-RQR-014.
+        """
+        member = self.hierarchy.member(part, name)
+        if member is not None:
+            return member
         raise Stop(node, name, f"unknown member '{name}' of part '{part.name}'")
 
     def path(self, node: ast.Attribute) -> Path:
@@ -171,7 +172,7 @@ class Expressions:
             member = self.member_of(node, part, name)
             last = index == len(names) - 1
             if isinstance(member, PartUsage) and not last:
-                part = self.parts[member.type]
+                part = self.hierarchy.class_of(member)
             elif not (isinstance(member, AttributeDef) and last):
                 raise _path_member(node, name, member)
         return Path(names)

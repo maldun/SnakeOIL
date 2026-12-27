@@ -48,6 +48,7 @@ from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
 from snakeoil.support.imports import FileImports, ParsedFile, type_names
+from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
@@ -115,7 +116,7 @@ class MachineReader(Protocol):
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None: ...
 
 
-MachineFactory = Callable[["_Reader", dict[str, PartDef]], MachineReader]
+MachineFactory = Callable[["_Reader", Hierarchy], MachineReader]
 """Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
 
 
@@ -145,11 +146,12 @@ class _Reader:
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
         self.valueless: set[int] = set()  # part and port members without a value
-        self.types = ValueTypes(
-            dict(imports.unit_bases), {}, imports.feature_types, imports.general_parts
+        self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
+        self.hierarchy = Hierarchy(
+            self.known_parts, imports.general_parts, imports.member_parts
         )
         self.ends = EndResolver(
-            self.known_parts,
+            self.hierarchy,
             self.many_usages,
             self.valueless,
             self.types,
@@ -245,6 +247,7 @@ class _Reader:
             if kind == "machine":
                 machines.append(node)
             self.read_definition(kind, node, model)
+        self.report_conflicts(classes, model)
         self.read_derivations(tree, model, derived)
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
@@ -263,6 +266,38 @@ class _Reader:
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def report_conflicts(
+        self, classes: list[ast.ClassDef], model: StructureModel
+    ) -> None:
+        """Warn where SysML keeps two members and Python takes one of them.
+
+        A class below one with such a warning gets none for the same name.
+
+        Requirements: REQ-DGN-045.
+        """
+        nodes = {node.lineno: node for node in classes}
+        for part in model.parts:
+            found = self.hierarchy.conflicts(part)
+            if not found:
+                continue
+            known = {
+                name
+                for general in self.hierarchy.generals_of(part)
+                for name in self.hierarchy.conflicts(general)
+            }
+            for name in sorted(found.keys() - known):
+                self.report_conflict(nodes[part.line], name, found[name])
+
+    def report_conflict(
+        self, node: ast.ClassDef, name: str, owners: list[PartDef]
+    ) -> None:
+        shown = " and ".join(f"'{owner.name}'" for owner in owners)
+        message = (
+            f"'{node.name}' inherits '{name}' from {shown}: Python takes the one of "
+            f"'{owners[0].name}', SysML keeps both; declare '{name}' in '{node.name}'"
+        )
+        self.problem(node, node.name, message, "warning")
 
     def read_file_imports(self, model: StructureModel) -> None:
         """Names of other model files are imports like those of the library (FR-14)."""
@@ -333,9 +368,10 @@ class _Reader:
 
     def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
         """Read the state machines after the parts: their guards read the subject's features."""
-        reader = self.machines(
-            self, self.imports.parts | {p.name: p for p in model.parts}
-        )
+        parts = self.imports.parts | {p.name: p for p in model.parts}
+        imports = self.imports
+        hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
+        reader = self.machines(self, hierarchy)
         for node in nodes:
             machine = reader.machine(node)
             if machine is not None:

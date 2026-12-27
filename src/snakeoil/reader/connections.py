@@ -6,7 +6,6 @@ its ends, and the value an attribute is declared from.
 """
 
 import ast
-from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from types import UnionType
@@ -23,6 +22,7 @@ from snakeoil.model import (
     PortUsage,
     SignaturePort,
 )
+from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.source import source_name
 from snakeoil.support.value_types import fits
 
@@ -53,8 +53,6 @@ class ValueTypes:
     """The type names this file writes, each with its key."""
     imported: Mapping[int, str]
     """The key of the type of each feature of an imported part, by its id."""
-    generals: Mapping[int, Mapping[str, PartDef]]
-    """The general types of each imported part, as its file means them, by its id."""
 
     def declare(
         self,
@@ -115,7 +113,7 @@ class EndResolver:
 
     def __init__(
         self,
-        parts: Mapping[str, PartDef],
+        hierarchy: Hierarchy,
         many: set[int],
         valueless: set[int],
         types: ValueTypes,
@@ -124,19 +122,17 @@ class EndResolver:
         """Keep the parts that can type a member.
 
         Args:
-            parts: the parts of the file read so far and the imported ones, by name.
+            hierarchy: the parts of the file read so far and the imported ones.
             many: the ids of the usages written with `Many`; they are no ends.
             valueless: the ids of the part and port members written without a value.
             types: the value types and which definition a type name stands for.
             report: the problem method of the reader.
         """
-        self.parts = parts
+        self.hierarchy = hierarchy
         self.many = many
         self.valueless = valueless
         self.types = types
         self.report = report
-        self.stand_ins: dict[tuple[int, tuple[type, ...]], type | None] = {}
-        """The stand-in of a part with these bases, made once (F-19)."""
 
     def statement(
         self, statement: ast.stmt, call: ast.Call, before: Sequence[Member]
@@ -538,7 +534,7 @@ class EndResolver:
     def usage_features(self, usage: PartUsage, name: str) -> Iterator[Feature]:
         """The features of the part member, if it has that name and is single."""
         if usage.name == name and self.is_single(usage):
-            yield from self.inherited_features(self.parts.get(usage.type))
+            yield from self.inherited_features(self.hierarchy.parts.get(usage.type))
 
     def is_single(self, usage: PartUsage) -> bool:
         """Not a `Ref` or `Many` part member (REQ-SYN-067)."""
@@ -547,78 +543,16 @@ class EndResolver:
     def inherited_features(self, part: PartDef | None) -> Iterator[Feature]:
         """The values and ports of a part and of its general types.
 
-        The first of a name is the one Python finds. Classes whose order Python
-        refuses are read depth first.
+        The first class that declares a name decides, whatever the kind.
 
         Requirements: REQ-SRD-020, REQ-SRD-133.
         """
         if part is None:
             return
-        found = self.stand_in(part, {})
-        if found is None:
-            yield from self.depth_first_features(part, set())
-        else:
-            order = [vars(cls)["part"] for cls in found.__mro__[:-1]]  # not `object`
-            yield from self.ordered_features(order)
-
-    def stand_in(self, part: PartDef, made: dict[int, type | None]) -> type | None:
-        """An empty class with the general classes of the part, so that Python says
-        the order; None if it refuses them or if they form a cycle."""
-        if id(part) not in made:
-            made[id(part)] = None  # what a cycle meets while the bases are made
-            bases = [self.stand_in(g, made) for g in self.generals_of(part)]
-            known = tuple(base for base in bases if base is not None)
-            if len(known) == len(bases):
-                made[id(part)] = self.with_bases(part, known)
-        return made[id(part)]
-
-    def with_bases(self, part: PartDef, bases: tuple[type, ...]) -> type | None:
-        """The class of the part below these, or None if Python refuses them."""
-        key = (id(part), bases)
-        if key not in self.stand_ins:
-            self.stand_ins[key] = _new_class(part, bases)
-        return self.stand_ins[key]
-
-    def generals_of(self, part: PartDef) -> list[PartDef]:
-        """The general types of a part, as its file means their names."""
-        known = self.types.generals.get(id(part), self.parts)
-        return [known[name] for name in part.general_types if name in known]
-
-    def ordered_features(self, order: Sequence[PartDef]) -> Iterator[Feature]:
-        """The features in that order. A name a part declares itself hides that name
-        of its general types, not of an unrelated class."""
-        hidden: defaultdict[int, set[str | None]] = defaultdict(set)
-        for part in order:
-            above = hidden[id(part)]
-            yield from (f for f in _features(part.members) if f.name not in above)
-            passed = above | _names(part)
-            for general in self.generals_of(part):
-                hidden[id(general)] |= passed
-
-    def depth_first_features(self, part: PartDef, seen: set[int]) -> Iterator[Feature]:
-        """The features of classes Python refuses: each general type with all above
-        it, then the next one."""
-        if id(part) in seen:
-            return
-        seen.add(id(part))
-        yield from _features(part.members)
-        own = _names(part)
-        for general in self.generals_of(part):
-            inherited = self.depth_first_features(general, seen)
-            yield from (feature for feature in inherited if feature.name not in own)
-
-
-def _new_class(part: PartDef, bases: tuple[type, ...]) -> type | None:
-    """A new stand-in of a part, or None if Python refuses its bases."""
-    try:
-        return type(part.name, bases, {"part": part})
-    except TypeError:
-        return None
-
-
-def _names(part: PartDef) -> set[str | None]:
-    """The names of the members of a part."""
-    return {getattr(member, "name", None) for member in part.members}
+        seen: set[str | None] = set()
+        for owner in self.hierarchy.order(part):
+            yield from (f for f in _features(owner.members) if f.name not in seen)
+            seen |= {getattr(member, "name", None) for member in owner.members}
 
 
 def _named(written: str, key: str, other: str) -> str:

@@ -18,6 +18,7 @@ from snakeoil.model import (
     TransitionDef,
 )
 from snakeoil.support.expressions import Expressions, Stop
+from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.source import (
     decorator_text,
     doc_lines,
@@ -140,9 +141,10 @@ def _dropped_by_machine(statement: ast.stmt) -> bool:
 class StateReader:
     """Reads machine classes into state machines of the structure model."""
 
-    def __init__(self, host: Host, parts: dict[str, PartDef]) -> None:
+    def __init__(self, host: Host, hierarchy: Hierarchy) -> None:
         self.host = host
-        self.parts = parts
+        self.hierarchy = hierarchy
+        self.parts = hierarchy.parts
 
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None:
         """The machine of a class, or None if its header or subject is wrong (reported)."""
@@ -506,7 +508,7 @@ class StateReader:
             )
         self.check_function_form(function, subject, "guard")
         parameter = arguments.args[0].arg
-        return Expressions(parameter, subject, self.parts).tree(body[0].value)
+        return Expressions(parameter, subject, self.hierarchy).tree(body[0].value)
 
     def check_function_form(
         self, function: ast.FunctionDef, subject: PartDef, what: str
@@ -545,5 +547,7 @@ class StateReader:
                 raise Stop(function, function.name, one)
             if message := _trigger_fault(lam.args):
                 raise Stop(function, function.name, message)
-            return Expressions(lam.args.args[0].arg, subject, self.parts).tree(lam.body)
+            return Expressions(lam.args.args[0].arg, subject, self.hierarchy).tree(
+                lam.body
+            )
         return None

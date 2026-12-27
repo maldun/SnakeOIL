@@ -44,7 +44,8 @@ class FileImports:
     id of the feature. A type of the model is named by its key (`type_key`): two files
     can write the same name for different definitions. For the same reason
     `general_parts` holds the general types of each of those parts, by the id of the
-    part, as its own file means them.
+    part, as its own file means them, and `member_parts` the part class of each of
+    their part members, by the id of the member.
     """
 
     names: list[ImportedName] = field(default_factory=list)
@@ -52,6 +53,7 @@ class FileImports:
     unit_bases: dict[str, str] = field(default_factory=dict)
     feature_types: dict[int, str] = field(default_factory=dict)
     general_parts: dict[int, dict[str, PartDef]] = field(default_factory=dict)
+    member_parts: dict[int, PartDef] = field(default_factory=dict)
 
     def of(self, kind: type[Definition]) -> set[str]:
         """The imported names of one kind of definition."""

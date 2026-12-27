@@ -1379,3 +1379,16 @@ Approved by: maldun, 2026-11-2
 - Also changed: an end through a chain of about 500 or more general classes stopped at the recursion limit of Python; it translates now (tried with 900).
 - All `.pyoil` files of `examples/`, `specs/snakeoil/ideas/` and `third_party/omg-ports` (38): the same text, messages and exit codes as at `583a4f4`.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## A-87: inherited members, one rule for all uses, 2026-12-27
+- Status: done (REQ-SYN-075, REQ-DGN-045, REQ-SRD-133, REQ-RQR-014).
+- New `support/inheritance.py` (`Hierarchy`): the order in which Python looks into the classes, the member found, and the names inherited twice. It replaces the code of F-19 in `reader/connections.py` and is used for ends, constraints and guards.
+- The warning of REQ-DGN-045: `reader/structure.py`, `report_conflicts`.
+- A path through an inherited part takes the class the declaring file means: new `FileImports.member_parts`, filled in `model_set.py`.
+- Replaces the decision of F-19: a name hides the same name in every class that comes later in the order, related or not.
+- Tests first: `tests/unit/test_inherited_members_rules.py`; before the code 5 of its 9 cases failed.
+- Found in the work: the warning search asked for the class order of every part (300 classes in a chain: 12.5 s instead of 0.3 s). It now looks only where some class has two general classes; a counting test covers it. 900 classes in a chain take 3.6 s, as before the change. The three protected tests of A-87 are green.
+- **Chosen here, in no requirement:** the warning names the classes that declare the name (not the direct general classes it comes through) and says which one Python takes. A class derived from one with the warning gets none for that name, also if it brings a further class that declares it.
+- **Chosen here, in no requirement:** where one class declares a name twice, an end still takes the member of the wanted kind, as before.
+- Reported green (working tree, dirty, not a CI run): format, ruff, mypy, pyright, ty, complexity, constants, node borders; unit, acceptance and integration without the pilot: 1994 passed, 76 deselected. The pilot stages were not run yet.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

@@ -18,7 +18,7 @@ import snakeoil
 from snakeoil.constants import LANGUAGE, MAX_PARTS, OTHER_MODULES, SUFFIX
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.file_limits import Limits, WrongLimits, read_limits
-from snakeoil.model import PartDef, RequirementModel, StructureModel
+from snakeoil.model import PartDef, PartUsage, RequirementModel, StructureModel
 from snakeoil.module_names import ModuleNames
 from snakeoil.support.constants import PURE
 from snakeoil.support.imports import (
@@ -247,10 +247,16 @@ class ModelSet:
             imports.unit_bases |= {keys[u.name]: u.base for u in model.unit_types}
             imports.feature_types |= loaded.imports.feature_types
             imports.general_parts |= loaded.imports.general_parts
+            imports.member_parts |= loaded.imports.member_parts
             for part in model.parts:
                 imports.feature_types |= feature_types(part.members, keys)
                 imports.general_parts[id(part)] = {
                     g: parts[g] for g in part.general_types if g in parts
+                }
+                imports.member_parts |= {
+                    id(m): parts[m.type]
+                    for m in part.members
+                    if isinstance(m, PartUsage) and m.type in parts
                 }
 
     def use(

@@ -29,6 +29,7 @@ from snakeoil.reader.demand import (
 )
 from snakeoil.support.expressions import Expressions, Stop, unsupported
 from snakeoil.support.imports import FileImports, ParsedFile
+from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.source import (
     decorator_text,
     requirement_classes,
@@ -117,6 +118,9 @@ class _Reader:
     ) -> None:
         self.file, self.max_parts = file, max_parts
         self.parts = imports.parts | {part.name: part for part in structure.parts}
+        self.hierarchy = Hierarchy(
+            self.parts, imports.general_parts, imports.member_parts
+        )
         self.diagnostics = diagnostics
         self.pending: list[Problem] = []  # reported in line order by flush()
         self.ids: dict[str, int] = {}  # id -> line of the first requirement with it
@@ -578,7 +582,7 @@ class _Reader:
             raise unsupported(function, "constraint: not async")
         own = function.args.args[0].arg if has_self else None
         argument = self.subject_parameter(function, subject, has_self=has_self)
-        expressions = Expressions(argument.arg, subject, self.parts)
+        expressions = Expressions(argument.arg, subject, self.hierarchy)
         expressions.self_name, expressions.values = own, values
         taken = {argument.arg, own or argument.arg}
         reader = BodyReader(function, expressions, taken, owner, self.max_parts)
@@ -689,10 +693,14 @@ class _Reader:
         ):
             return (
                 parameter,
-                Expressions(parameter, subject, self.parts).tree(node.args[0]),
+                Expressions(parameter, subject, self.hierarchy).tree(node.args[0]),
                 True,
             )
-        return parameter, Expressions(parameter, subject, self.parts).tree(node), False
+        return (
+            parameter,
+            Expressions(parameter, subject, self.hierarchy).tree(node),
+            False,
+        )
 
 
 def _read_value(

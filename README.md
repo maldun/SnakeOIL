@@ -19,6 +19,7 @@ A part class can say that two values or ports are the same, or connect the ports
 - `connect` joins two partners: two ports of one definition need `Conjugate[...]` on exactly one of them, else it is an error. Ports of different definitions are a warning and the interface is written.
 - A type or port definition is the one of its file: two files that each define `Speed` define two types.
 - A port written `Port[...]` or `@port` has a definition of its own: `bind(a.r, b.r)` works for the same port of the same class only, and an own port of this kind cannot be an end (type it by a `PortDef`).
+- The member named may be inherited, also in a constraint or a guard (`assert a.mass < 1.0`). Of several members with one name it is the one Python finds, whatever its kind. A class that inherits one name from two classes of which neither derives from the other gets a warning, because SysML keeps both: declare the name in the class itself.
 - Not yet: formulas (`a + b`), deeper paths (`a.b.c`), `assert_constraint`.
 
 ## Documentation
