@@ -7657,7 +7657,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "An imported file left by another check could be found in place of a missing one.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "inspection";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-IMP-001:Applies to:TC-IMP-001' from 'TR-IMP-001' to 'TC-IMP-001';
         dependency 'TR-IMP-001:Applies to:TC-IMP-002' from 'TR-IMP-001' to 'TC-IMP-002';
@@ -7698,7 +7698,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "With two faults or an uncounted second message a wrong rule can still give the expected line. For TC-IMP-009, 012, 013, 015, 017 and 027 the same set without the fault is translated too.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-IMP-002:Applies to:TC-IMP-008' from 'TR-IMP-002' to 'TC-IMP-008';
         dependency 'TR-IMP-002:Applies to:TC-IMP-009' from 'TR-IMP-002' to 'TC-IMP-009';
@@ -7724,7 +7724,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A copied output passes whatever it says. TC-IMP-022 compares two results with each other and first requires that both exist.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-IMP-003:Applies to:TC-IMP-001' from 'TR-IMP-003' to 'TC-IMP-001';
         dependency 'TR-IMP-003:Applies to:TC-IMP-002' from 'TR-IMP-003' to 'TC-IMP-002';
@@ -7749,7 +7749,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "A valid file could be read without a trace.";
             attribute 'Credibility aspect' = "measurement conditions";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-IMP-004:Applies to:TC-IMP-007' from 'TR-IMP-004' to 'TC-IMP-007';
         dependency 'TR-IMP-004:Requirement:REQ-IMP-007' from 'TR-IMP-004' to 'REQ-IMP-007';
@@ -7764,7 +7764,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The real pilot does not say in which order it was given the files. TC-IMP-026 runs the same command with the real pilot.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
         }
         dependency 'TR-IMP-005:Applies to:TC-IMP-023' from 'TR-IMP-005' to 'TC-IMP-023';
         dependency 'TR-IMP-005:Applies to:TC-IMP-024' from 'TR-IMP-005' to 'TC-IMP-024';
@@ -7780,7 +7780,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "Only the pilot is an independent judge (HR-002); if it accepted the file alone, it would not look at the imports.";
             attribute 'Credibility aspect' = "stand-in fidelity";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-IMP-006:Applies to:TC-IMP-025' from 'TR-IMP-006' to 'TC-IMP-025';
