@@ -223,13 +223,13 @@ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
 
 
 def _value_text(attribute: AttributeDef) -> str:
-    """` = ...` of an attribute with a default, a bound end or a formula."""
+    """`default = ...` of a plain value; `= ...` of a bound end or a formula."""
     if attribute.formula is not None:
         return f" = {render(attribute.formula, '')}"  # REQ-SWR-071
     if attribute.bound is not None:
         return f" = {'.'.join(quote(name) for name in attribute.bound)}"
     if attribute.default is not None:
-        return f" = {literal(attribute.default)}"
+        return f" default = {literal(attribute.default)}"  # REQ-STR-050, REQ-SWR-006
     return ""
 
 

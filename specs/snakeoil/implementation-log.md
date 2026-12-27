@@ -1443,3 +1443,10 @@ Approved by: maldun, 2026-11-2
 - F-34: a path to a relation, a nested part class or an interface says which it is, no longer "port".
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+
+## T-88: a plain value is a default (A-92), 2026-12-28
+- Status: done. A-92 installed by maldun (`171b346`). Unit test `test_f6_...` changed first (red), then `writer/structure.py` `_value_text`.
+- Stage 0 and 1 in the worktree: all pass but `accept`, with exactly the 13 red tests of T-89 and T-90. Pilot stages not re-run here; they ran in the copy below on the same `src`, `tests` and `tools`.
+- Tried in a throwaway copy with the A-92 patches: stage 1 steps except `accept` pass (unit 1019, integrate 21); pilot unit 2, integrate 13, smoke 18 pass; pilot acceptance 63 pass, 3 fail (TC-STR-048 to 050, T-89). `accept`: the red tests of T-89 and T-90 (TC-CON-025 also failed there only for want of `third_party/`; it passes with it).
+- Finding: both TC-STR-050 tests of A-92 expect an empty stderr, but translating a file with a local import writes both files and prints `wrote ...` lines. Fixed by `staging/a92/fix-tc-str-050.patch` (still refuses any error or warning), installed and committed by maldun (`c29a86a`).
+- G-IMPORT.PAIR on 2026-12-28: `goal/import.pair` at `6314b81`, Implement done, Verify open, not merged.

@@ -171,7 +171,7 @@ def test_f5_abstract_misuse_is_an_error(body: str, snippet: str) -> None:
 def test_f6_default_in_attribute_member_is_kept() -> None:
     """F-6 (B6): a default of an attribute definition member is read and written.
 
-    Example: `x: attribute[int] = 3` is `attribute x : Integer = 3;`.
+    Example: `x: attribute[int] = 3` is `attribute x : Integer default = 3;`.
     """
     # Given an attribute definition member with a default
     model, errors, _ = read("class L(Attribute):\n    x: attribute[int] = 3\n")
@@ -179,7 +179,7 @@ def test_f6_default_in_attribute_member_is_kept() -> None:
     # Then it is read with the default and written with it
     assert errors == []
     assert model.attribute_types[0].members[0].default == 3
-    assert "attribute x : Integer = 3;" in write_structure(model, Diagnostics())
+    assert "attribute x : Integer default = 3;" in write_structure(model, Diagnostics())
 
 
 def written(body: str) -> tuple[str, list[Problem]]:
