@@ -82,6 +82,7 @@ def test_the_class_form_stays_valid(tmp_path: Path, mark: str) -> None:
 
     Example: `bind(Motor.speed, gear.input)`.
     """
+    # Given a marked member / When the class form names it / Then it translates
     assert translate(tmp_path, derived(mark, "bind(Motor.speed, gear.input)")) == (
         0,
         [],
@@ -105,6 +106,28 @@ def test_no_class_form_is_offered_when_it_is_ambiguous(
     code, lines = translate(tmp_path, source)
     assert code == 1
     (line,) = lines
+    assert "Motor." not in line
+
+
+@pytest.mark.req("REQ-SYN-073")
+@pytest.mark.parametrize("mark", MARKS)
+def test_no_class_form_is_offered_when_a_member_hides_the_class(
+    tmp_path: Path, mark: str
+) -> None:
+    """With a member named `Motor`, `Motor.speed` means that member.
+
+    Example: `Motor: Gear = Gear()` beside `main`.
+    """
+    # Given a member with the name of the class of the marked one
+    source = derived(mark, "bind(main.speed, gear.input)", "    Motor: Gear = Gear()\n")
+
+    # When the marked one is named
+    code, lines = translate(tmp_path, source)
+
+    # Then its error offers no class form
+    assert code == 1
+    (line,) = [x for x in lines if "None" in x]
+    assert "main.speed" in line
     assert "Motor." not in line
 
 

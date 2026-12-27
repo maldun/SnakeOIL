@@ -1393,3 +1393,11 @@ Approved by: maldun, 2026-11-2
 - **Chosen here, in no requirement:** where one class declares a name twice, an end still takes the member of the wanted kind, as before.
 - Reported green (working tree, dirty, not a CI run): format, ruff, mypy, pyright, ty, complexity, constants, node borders; unit, acceptance and integration without the pilot: 1994 passed, 76 deselected. The pilot stages were not run yet.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## Test gaps F-16 and F-17, 2026-12-27
+- Status: done (verification report 2 of G-CONNECT.VALUE). Tests and comments only; no change under `src/`.
+- F-16: new `tests/unit/test_files_below.py` (general types and member classes of a file two below; an own part before one from below) and one test in `test_connect_marked.py` (no class form where a member hides the class).
+- Faults planted one at a time, then restored: `general_parts` not passed on, `member_parts` not passed on, the merge order in `resolve_definitions` swapped, the class form offered although hidden. Each made its new test fail, and no other unit test failed. The fourth fault of F-16 (types of nested parts of an imported part) has no effect and has no test.
+- F-17: the missing Given/When/Then comments and one missing `Example:` line (`test_inherited_members_rules.py`) added. `test_doc_check.py --tests-dir tests`: 109 errors, all in other files.
+- Own run, not verification: unit 965 passed, 2 deselected; `ruff format --check` and `ruff check` on `src tools tests` clean. The other stages were not run.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

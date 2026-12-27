@@ -185,6 +185,8 @@ def test_no_order_is_asked_for_without_a_second_general_class(tmp_path: Path) ->
     """A name can only come twice where some class has two general classes.
 
     Counted, not timed: a chain of classes must not cost an order per class.
+
+    Example: `C1(C0)` to `C29(C28)` asks for no order.
     """
     # Given a chain of part classes
     source = HEADER + part("C0(Part)", "x0: attribute[float]")

@@ -80,6 +80,7 @@ def test_a_bind_in_a_loop_stops_the_run(tmp_path: Path) -> None:
 
     Example: `for n in [1]: bind(...)`.
     """
+    # Given a bind in a loop / When the overlay runs / Then it stops
     body = f"for n in [1]:\n    bind{ENDS}\n"
 
     code, messages, text = overlay(tmp_path, body)
@@ -93,6 +94,7 @@ def test_a_bind_of_a_plain_class_stays_beside_building_code(tmp_path: Path) -> N
 
     Example: `bind(motor.speed, gearbox.input_speed)` in `Drive`.
     """
+    # Given a class with a bind, written beside building code
     body = (
         "class Drive(Part):\n    motor: Motor = Motor()\n"
         "    gearbox: Gearbox = Gearbox()\n"
@@ -100,10 +102,13 @@ def test_a_bind_of_a_plain_class_stays_beside_building_code(tmp_path: Path) -> N
         'for n in ["Spare"]:\n    globals()[n] = type(n, (Part,), {})\n'
     )
 
+    # When the overlay runs
     code, messages, text = overlay(tmp_path, body)
 
     assert code == 0, messages
     assert "    bind(motor.speed, gearbox.input_speed)\n" in text
+
+    # Then the written file keeps the bind, and the core translates it
     out = io.StringIO()
     plain = str(tmp_path / "m.pure.pyoil")
     assert translate([plain], stdout=out, stderr=io.StringIO()) == 0
@@ -115,6 +120,7 @@ def test_a_bind_at_the_top_level_is_told_by_the_core(tmp_path: Path) -> None:
 
     Example: `bind(...)` after the classes, beside building code.
     """
+    # Given a top level bind / When the overlay runs / Then the core's error
     body = f'bind{ENDS}\nfor n in ["A"]:\n    globals()[n] = type(n, (Part,), {{}})\n'
 
     code, messages, text = overlay(tmp_path, body)
@@ -128,6 +134,7 @@ def test_a_function_of_the_model_named_bind_is_its_own(tmp_path: Path) -> None:
 
     Example: the model defines `def bind(a)` and calls it in a loop.
     """
+    # Given an own `bind` / When the overlay runs / Then no message about it
     body = (
         "def bind(name):\n    globals()[name] = type(name, (Part,), {})\n\n\n"
         'for n in ["A"]:\n    bind(n)\n'
