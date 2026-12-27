@@ -1,5 +1,43 @@
 # Handover: SnakeOIL
 
+## Start here (2026-12-27, next piece of work): FB-04, a member declared again
+
+**What it is.** `feedback/FB-04.md`: a subclass declares an attribute, a part or a port of its general class again. Python replaces the old one; the SysML text holds a second member with the same name, and the pilot warns "Duplicate of inherited member name". Route and priority are maldun's; status of the item is `New`.
+
+**Start.** A new goal, so a worktree and branch of its own, from `goal/connect.value` (it holds the code of `goal/connect` at `686eda5` and the newest records):
+
+```bash
+cd /home/maldun/prog/Skills/SnakeOIL
+git worktree add .claude/worktrees/redefine -b goal/redefine goal/connect.value
+cd .claude/worktrees/redefine && claude --model sonnet
+```
+
+First message: "Plan FB-04, a member declared again (skill plan-phase); read specs/snakeoil/handover.md first." Start the session inside the worktree; from the project root the deny rules block its files. The goal's code and name (`goal/redefine` is a proposal) are maldun's.
+
+**Known, tried with the pilot (in FB-04).**
+- `port :>> p : ~P;`, `port p : ~P :>> p;`, `attribute :>> mass : Real = 2.0;` and `part :>> e : F;` are accepted without warnings.
+- A base value written with `=` cannot be redefined ("Cannot override a binding feature value"). With `attribute x : Integer default = 312;` in the general class, `attribute :>> x = 100;` is accepted. So there are two halves: `:>>` in the subclass and `default =` in the general class.
+- The requirement writer already does both for the values of a requirement (REQ-RQT-008, `writer/requirements.py`).
+- `redefines(Class.member)` marks are written today by `writer/structure.py`, `part_usage` (REQ-LIB-027).
+
+**Where to build on.** `support/inheritance.py` (`Hierarchy`, A-87) says which member Python finds, over several general classes and files; `FileImports.general_parts` and `member_parts` hold what an imported file means.
+
+**Questions for the plan (maldun decides).**
+1. Is every literal value of a part's attribute written `default =`, or only one that some class of the model declares again? The first changes the text of many existing models and golden files; the second cannot see a subclass in another file.
+2. A value that is a formula (`Expression`) or a bound end (`= motor.speed`) is declared again: allowed, and how is the base written?
+3. A member declared again with another kind (attribute, then port) or a type that does not fit: error or warning?
+4. A name inherited from two unrelated classes and declared again (no warning today, A-87): redefine both?
+5. A relation with the same name in the subclass (`assert_constraint` named alike): redefinition, or a second constraint as today?
+6. Together with FB-02 (attribute definitions that derive from one another), as FB-04 proposes, or alone?
+
+**Careful.**
+- Approved expected files (`tests/helpers/golden`, protected) will change if `default =` is written; look at them before the plan.
+- Free numbers on 2026-12-27, over all local branches: A-92, REQ-SYN-079, REQ-STR-048, REQ-SRD-138, REQ-SWR-072, REQ-DGN-052, T-88. Other sessions are active (`goal/import.pair`, `goal/verification-marks`), so look again.
+- `goal/verification-marks` and `goal/import.pair` may touch `reader/structure.py` too.
+- Only maldun pushes and approves; give the commands.
+
+**Not part of FB-04, open for maldun:** the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080; `Accepted by` of G-CONNECT.VALUE; an independent check of F-35 to F-38 and of F-28, F-29, F-34.
+
 ## Start here (2026-12-27, late): variant 3 is verified and merged
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
