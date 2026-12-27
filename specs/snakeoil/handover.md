@@ -1,15 +1,15 @@
 # Handover: SnakeOIL
 
-## Start here (2026-12-27, late): findings of Verify 5 fixed, gate next
+## Start here (2026-12-27, late): variant 3 is verified and merged
 
 Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
 
-**State.** Verify 4 was signed "not verified" for `ac6c247`; its findings are fixed. Verify 5 proposed "verified with accepted deviations"; F-35 to F-38 are fixed after it, so its verdict is not signed yet and F-35 has had no independent check. Left: F-28, F-29, F-34 (minor).
+**State.** Variant 3 is verified ("verified with accepted deviations", report 5, signed by maldun), gated on `59de9b9`, pushed and merged into `goal/connect`. F-35 to F-38 were fixed after report 5 without an independent check. Accepted: F-28, F-29, F-34.
 
 **Next:**
-1. maldun: merge gate, push, merge into `goal/connect` (maldun alone pushes).
-2. maldun: sign report 5; the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
-3. Then the Commit phase of variant 3 is done; Deploy and Validate of G-CONNECT.VALUE are open (VAL-005 postponed).
+1. maldun: the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
+2. G-CONNECT.VALUE: Deploy and Validate are open (VAL-005 postponed by maldun); `Accepted by` is maldun's.
+3. Then G-CONNECT.LINK (Plan), or another goal.
 
 ## Start here (2026-12-27, night): the findings of Verify 4 are fixed, short Verify next
 

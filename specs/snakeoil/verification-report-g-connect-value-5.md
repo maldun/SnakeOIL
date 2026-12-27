@@ -16,7 +16,7 @@ Sign with: M-x requirement-sign
 
 Proposed by: Claude Opus 5.6, 2026-12-27.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-27
 
 ## Findings of report 4
 | # | State | Evidence (own models) |
