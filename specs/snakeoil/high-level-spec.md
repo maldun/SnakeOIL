@@ -157,35 +157,40 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Parent: FR-14
 - Text: The language shall take definitions of another model file with `from <module> import <name>`, where the module is the file name without its ending.
 - Rationale: Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, dotted and relative imports are wanted and come with later goals (maldun, 2026-12-27); until then they are an error that says so (OQ-7, OQ-17). Names through a module belong to G-OVERLAY.PLAIN.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-014 – One result per file, with visible origin
 - Kind: design
 - Parent: FR-14
 - Text: The translator shall write one SysML v2 package per model file and shall name an imported definition by a private import from the package of its file.
 - Rationale: The origin stays visible and nothing is copied. With `-o` the results of the imported files go beside the named one (agreed by maldun, 2026-12-22).
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-015 – Where imported files are found
 - Kind: rule
 - Parent: FR-17
 - Text: The translator shall look for an imported model file only in the folder of the translated file.
 - Rationale: Search folders come with G-IMPORT.PACKAGES.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-016 – Faults of imports stop the run
 - Kind: rule
 - Parent: FR-19
 - Text: The translator shall stop, naming file, line, reason and the chain of importing files, for a missing file, a missing name, a cycle, and a file name that is no module name.
 - Rationale: The messages of round 04 were read one by one by maldun. An import of a module of Python itself (`import os`) stays a warning (REQ-SRD-093, TC-SYN-002) until G-OVERLAY.PLAIN (maldun, 2026-12-27).
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-017 – A name means what its own file means
 - Kind: rule
 - Parent: FR-14
 - Text: The translator shall look up every definition together with the file it comes from.
 - Rationale: FB-01: `redefines` still compares bare names, so with two classes of the same name a wrong model is accepted and a valid one refused.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-018 – Reference check of files that belong together
 - Kind: dependency
@@ -193,7 +198,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Text: The reference-check part shall check files that import each other in one session of the pilot implementation, every file after those it imports.
 - Rationale: R-14: the pilot rejects the car alone and accepts both in this order (round 04).
 - Depends on: DEP-5, DEP-6
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-019 – Measure: the pair of files
 - Kind: measure
@@ -203,7 +209,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Method: Translate each example, compare every result with its golden file, check the results together with the pilot.
 - Metric: Every result equal to its golden file; the pilot reports 0 errors.
 - Reference: Pinned pilot release 2026-09.1; examples in the repository.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-020 – Measure: faults of imports
 - Kind: measure
@@ -213,7 +220,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Method: One faulty set of files per fault, also one step further down the chain, translated by the command. The file in the other folder is no valid Python, so reading it would show.
 - Metric: All of them: exit code not 0; the message names file, line, reason and chain; 0 output files.
 - Reference: Python 3.12; fixtures in the tests.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 ### HR-021 – Measure: same results everywhere
 - Kind: measure
@@ -223,7 +231,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Method: Translate copies of the pair in two folders with different names, and once in the development container; compare the files.
 - Metric: 0 bytes differ.
 - Reference: Host and development container, Python 3.12.
-- Status: Draft
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
 
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 

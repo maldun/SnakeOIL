@@ -3062,8 +3062,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-017
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-018 – Redefinition across files
 - Level: top   Subject: SnakeOILSystem
@@ -3076,8 +3076,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-018
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-019 – Valid redefinition across files
 - Level: top   Subject: SnakeOILSystem
@@ -3090,8 +3090,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-019
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-020 – Paths through parts of other files
 - Level: top   Subject: SnakeOILSystem
@@ -3104,8 +3104,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-020
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-021 – File imported twice
 - Level: top   Subject: SnakeOILSystem
@@ -3118,8 +3118,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-021
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-022 – Same results in every folder
 - Level: top   Subject: SnakeOILSystem
@@ -3132,8 +3132,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-022
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-023 – Check files together
 - Level: top   Subject: SnakeOILSystem
@@ -3146,8 +3146,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-023
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ### REQ-IMP-024 – Verdict for each file
 - Level: top   Subject: SnakeOILSystem
@@ -3160,8 +3160,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-IMP-024
 - Binding: fixed
-- Status: Draft
-- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
 
 ## Assumptions
 

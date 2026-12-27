@@ -4313,8 +4313,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-017";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-017:Parent:HR-016' from 'REQ-IMP-017' to 'HR-016';
         dependency 'REQ-IMP-017:Verified by:TC-IMP-017' from 'REQ-IMP-017' to 'TC-IMP-017';
@@ -4332,8 +4332,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-018";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-018:Parent:HR-017' from 'REQ-IMP-018' to 'HR-017';
         dependency 'REQ-IMP-018:Verified by:TC-IMP-018' from 'REQ-IMP-018' to 'TC-IMP-018';
@@ -4351,8 +4351,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-019";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-019:Parent:HR-017' from 'REQ-IMP-019' to 'HR-017';
         dependency 'REQ-IMP-019:Verified by:TC-IMP-019' from 'REQ-IMP-019' to 'TC-IMP-019';
@@ -4370,8 +4370,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-020";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-020:Parent:HR-017' from 'REQ-IMP-020' to 'HR-017';
         dependency 'REQ-IMP-020:Verified by:TC-IMP-020' from 'REQ-IMP-020' to 'TC-IMP-020';
@@ -4389,8 +4389,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-021";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-021:Parent:HR-017' from 'REQ-IMP-021' to 'HR-017';
         dependency 'REQ-IMP-021:Verified by:TC-IMP-021' from 'REQ-IMP-021' to 'TC-IMP-021';
@@ -4408,8 +4408,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-022";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-022:Parent:HR-021' from 'REQ-IMP-022' to 'HR-021';
         dependency 'REQ-IMP-022:Verified by:TC-IMP-022' from 'REQ-IMP-022' to 'TC-IMP-022';
@@ -4427,8 +4427,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-023";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-023:Parent:HR-018' from 'REQ-IMP-023' to 'HR-018';
         dependency 'REQ-IMP-023:Verified by:TC-IMP-023' from 'REQ-IMP-023' to 'TC-IMP-023';
@@ -4446,8 +4446,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-IMP-024";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'REQ-IMP-024:Parent:HR-018' from 'REQ-IMP-024' to 'HR-018';
         dependency 'REQ-IMP-024:Verified by:TC-IMP-024' from 'REQ-IMP-024' to 'TC-IMP-024';
@@ -20424,7 +20424,8 @@ package Spec_snakeoil {
             attribute 'Parent' = "FR-14";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, dotted and relative imports are wanted and come with later goals (maldun, 2026-12-27); until then they are an error that says so (OQ-7, OQ-17). Names through a module belong to G-OVERLAY.PLAIN.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-013:Parent:FR-14' from 'HR-013' to 'FR-14';
         requirement def <'HR-014'> Hr014 {
@@ -20434,7 +20435,8 @@ package Spec_snakeoil {
             attribute 'Parent' = "FR-14";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "The origin stays visible and nothing is copied. With `-o` the results of the imported files go beside the named one (agreed by maldun, 2026-12-22).";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-014:Parent:FR-14' from 'HR-014' to 'FR-14';
         requirement def <'HR-015'> Hr015 {
@@ -20444,7 +20446,8 @@ package Spec_snakeoil {
             attribute 'Parent' = "FR-17";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "Search folders come with G-IMPORT.PACKAGES.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-015:Parent:FR-17' from 'HR-015' to 'FR-17';
         requirement def <'HR-016'> Hr016 {
@@ -20454,7 +20457,8 @@ package Spec_snakeoil {
             attribute 'Parent' = "FR-19";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "The messages of round 04 were read one by one by maldun. An import of a module of Python itself (`import os`) stays a warning (REQ-SRD-093, TC-SYN-002) until G-OVERLAY.PLAIN (maldun, 2026-12-27).";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-016:Parent:FR-19' from 'HR-016' to 'FR-19';
         requirement def <'HR-017'> Hr017 {
@@ -20464,7 +20468,8 @@ package Spec_snakeoil {
             attribute 'Parent' = "FR-14";
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "FB-01: `redefines` still compares bare names, so with two classes of the same name a wrong model is accepted and a valid one refused.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-017:Parent:FR-14' from 'HR-017' to 'FR-14';
         requirement def <'HR-018'> Hr018 {
@@ -20475,7 +20480,8 @@ package Spec_snakeoil {
             attribute 'Text' = "@doc";
             attribute 'Rationale' = "R-14: the pilot rejects the car alone and accepts both in this order (round 04).";
             attribute 'Depends on' = "DEP-5, DEP-6";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-018:Parent:FR-14' from 'HR-018' to 'FR-14';
         requirement def <'HR-019'> Hr019 {
@@ -20488,7 +20494,8 @@ package Spec_snakeoil {
             attribute 'Method' = "Translate each example, compare every result with its golden file, check the results together with the pilot.";
             attribute 'Metric' = "Every result equal to its golden file; the pilot reports 0 errors.";
             attribute 'Reference' = "Pinned pilot release 2026-09.1; examples in the repository.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-019:Parent:FR-14' from 'HR-019' to 'FR-14';
         requirement def <'HR-020'> Hr020 {
@@ -20501,7 +20508,8 @@ package Spec_snakeoil {
             attribute 'Method' = "One faulty set of files per fault, also one step further down the chain, translated by the command. The file in the other folder is no valid Python, so reading it would show.";
             attribute 'Metric' = "All of them: exit code not 0; the message names file, line, reason and chain; 0 output files.";
             attribute 'Reference' = "Python 3.12; fixtures in the tests.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
         }
         dependency 'HR-020:Parent:FR-17' from 'HR-020' to 'FR-17';
         dependency 'HR-020:Parent:FR-19' from 'HR-020' to 'FR-19';
@@ -20515,7 +20523,8 @@ package Spec_snakeoil {
             attribute 'Method' = "Translate copies of the pair in two folders with different names, and once in the development container; compare the files.";
             attribute 'Metric' = "0 bytes differ.";
             attribute 'Reference' = "Host and development container, Python 3.12.";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
             //|
             //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
