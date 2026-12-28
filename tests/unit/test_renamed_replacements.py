@@ -174,6 +174,91 @@ def test_two_lines_to_the_same_declaration_are_one() -> None:
     assert found == ["K"]
 
 
+@pytest.mark.req("REQ-SRD-138")
+def test_two_general_types_that_both_renamed_the_member_are_both_replaced() -> None:
+    """F-8, A-96 table row 4: `L(K1, K2)`, both renamed `e`; the declaring classes.
+
+    Example: `K1(A)` and `K2(B)` redefine `e` as `h`: `L` replaces `["A", "B"]`.
+    """
+    # Given L(K1, K2) with K1(A) and K2(B) that redefine the member e under the name h
+    source = (
+        ENGINES
+        + part("A(Part)", "e: E")
+        + part("B(Part)", "e: E")
+        + part("K1(A)", "h: F = redefines(A.e)")
+        + part("K2(B)", "h: F = redefines(B.e)")
+        + part("L(K1, K2)", "e: F")
+    )
+
+    # When the reader has noted what the member replaces
+    found = replaced(read(source), "L", "e")
+
+    # Then each class that declares the member is named
+    assert found == ["A", "B"]
+
+
+@pytest.mark.req("REQ-SRD-138")
+def test_a_declaration_that_another_general_type_hands_down_is_named_once() -> None:
+    """F-8, the diamond: `B(A)` still hands down `e`, so `K` adds no second name.
+
+    Example: `L(K, B)` with `K(A)` renaming `e`: `["B"]`, written `:>> e`.
+    """
+    # Given L(K, B) with K(A) that renamed e, and B(A) that did not
+    source = (
+        ENGINES
+        + part("A(Part)", "e: E")
+        + part("K(A)", "h: F = redefines(A.e)")
+        + part("B(A)")
+        + part("L(K, B)", "e: F")
+    )
+
+    # When the reader has noted what the member replaces
+    found = replaced(read(source), "L", "e")
+
+    # Then only the general type that hands the name down is named
+    assert found == ["B"]
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_on_the_old_name_below_the_renaming_class_says_it_once(
+    tmp_path: Path,
+) -> None:
+    """F-8: `e: F = redefines(L.e)` below `L` is `part :>> G::e : F;`, no `redefines`.
+
+    Example: `N(L)` with `e: F = redefines(L.e)`, `L` having renamed `e` of `G`.
+    """
+    # Given N(L) with a member e that is marked with redefines(L.e)
+    source = HEADER + RENAMED + part("N(L)", "e: F = redefines(L.e)")
+
+    # When it is translated
+    lines = clean(tmp_path, source).splitlines()
+
+    # Then the name says what the mark says
+    assert "        part :>> G::e : F;" in lines, lines
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_above_the_renaming_class_is_written_with_the_class() -> None:
+    """A-97: the question is asked at the part that holds the mark.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Sport)`, `Sport` renamed `engine`.
+    """
+    # Given X(Sport), where Sport renamed the member engine of Car, and a mark on Car
+    source = (
+        ENGINES
+        + part("Car(Part)", "engine: E")
+        + part("Sport(Car)", "v8: F = redefines(Car.engine)")
+        + part("X(Sport)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the marks
+    parts = read(source)
+
+    # Then X names the class that declares the member; Sport keeps the plain name
+    assert mark(parts, "X", "y") == "Car::engine"
+    assert mark(parts, "Sport", "v8") == "engine"
+
+
 # F-5 of the first Verify of G-REDEFINE: behaviour that no test pinned down
 
 PORTS = (

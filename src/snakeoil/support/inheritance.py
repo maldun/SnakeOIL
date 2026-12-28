@@ -193,15 +193,24 @@ class Hierarchy:
         """The first class in Python's order that declares the name, or None."""
         return next((c for c in self.order(part) if _declared(c, name)), None)
 
-    def mark_target(self, general: PartDef, name: str) -> str:
-        """`name`, or `G::name` if the general type hands the name down no longer.
+    def mark_target(
+        self, general: PartDef, name: str, owner: PartDef | None = None
+    ) -> str:
+        """`name`, or `G::name` if the name does not reach the part that holds the mark.
+
+        With the part that holds the mark (`owner`), the question is asked of its direct
+        general types (A-97); without it, of the class named in the mark.
 
         Requirements: REQ-SWR-043.
         """
-        owner = self.declaring(general, name)
-        if owner is None or self.hands_down(general, name):
+        declaring = self.declaring(general, name)
+        if declaring is None:
             return name
-        return f"{self.spelled(owner)}::{name}"
+        if owner is None:
+            reaches = bool(self.hands_down(general, name))
+        else:
+            reaches = any(self.hands_down(g, name) for g in self.generals_of(owner))
+        return name if reaches else f"{self.spelled(declaring)}::{name}"
 
     def _hands_down(self, part: PartDef, name: str, seen: set[int]) -> list[PartDef]:
         if _declared(part, name):

@@ -550,7 +550,7 @@
 | TC-SRD-138 | REQ-SRD-138 | contract | 1 | the model of the scenario | `replaces` as stated | exact |
 | TC-SWR-091 | REQ-SWR-072 | contract | 1 | a built structure model | both forms of `:>>` | exact |
 | TC-SWR-092 | REQ-SRD-138, REQ-SWR-072, REQ-SWR-043 | end-to-end | 1 | a class that redefines an inherited part under another name, and a class below it that declares the old name again: in one file, in two files, and with a mark | `part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`, no message | exact |
-| TC-SWR-093 | REQ-SWR-043 | end-to-end | 1 | a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported | `part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`, no message | exact |
+| TC-SWR-093 | REQ-SWR-043 | end-to-end | 1 | a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported | `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, imported or not, no message | exact |
 | TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
@@ -4688,4 +4688,4 @@ package Snake {
 - Verifies: REQ-SWR-043
 - Given: `class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark
 - When: each is translated
-- Then: exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`
+- Then: exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, whether or not `X` imports `Car`

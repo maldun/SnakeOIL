@@ -1160,7 +1160,9 @@ class _Reader:
             if not found:
                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
             elif general is not None:
-                mark.usage.redefines = hierarchy.mark_target(general, mark.target)
+                mark.usage.redefines = hierarchy.mark_target(
+                    general, mark.target, owner
+                )
 
     def record_replaced(self, model: StructureModel) -> None:
         """Note at each member the general types it is replaced from (REQ-SRD-138)."""
