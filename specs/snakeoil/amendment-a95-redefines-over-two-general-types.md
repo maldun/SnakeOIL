@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From open question 1 of T-89; maldun decided on 2026-12-28 to keep the output and to amend REQ-SWR-043. Goal G-REDEFINE. Kind: relax.
+Status: approved. From open question 1 of T-89; maldun decided on 2026-12-28 to keep the output and to amend REQ-SWR-043. Goal G-REDEFINE. Kind: relax.
 
 ## Today
 ```python
