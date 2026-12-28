@@ -1484,3 +1484,10 @@ Approved by: maldun, 2026-11-2
 - `redefines(Sport.engine)` with an inherited `engine` is refused, as before this goal; no requirement says so.
 - REQ-IMP-014 is open and shared, with 2 accepted errors in `goal_check`.
 - The full SysML parse of `architecture.sysml` (pilot engine, state of `b757b45`) gives 0 errors and 0 warnings. It takes about 7 minutes (405 s): allow for that in a time limit.
+
+## F-1 and F-2 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Written by the session that did the Verify, so the fixes need a check by another one. Tests first: `tests/unit/test_import_pair_verify.py`, 7 of its 9 cases were red before the code; the other two guard against too much.
+- F-1 (REQ-IMP-015): `ModelFile.chain` keeps who imports a file; `translate._write` tells it if the writer finds an error in an imported file: "error in the imported file engine.pyoil (imported by car.pyoil line 1)".
+- F-2: a requirement function with the name of an imported definition, and an id equal to such a name or to its module, are an error at the requirement (`reader/requirements.py`, `free`). Only names in the import lines of the file count.
+- **Behaviour before its requirement:** REQ-IMP-013 and 017 speak of classes and usages. Amendment A-93 is drafted, not signed. If maldun declines it, F-2 has to be taken out again.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

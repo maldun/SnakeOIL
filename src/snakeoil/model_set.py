@@ -50,6 +50,7 @@ class ModelFile:
     requirements: RequirementModel
     imports: FileImports
     class_names: dict[str, str]  # every class -> the class it stands in, or ""
+    chain: str  # who imports it, ready for a message; "" for the named file
 
 
 class ImportProblem(Exception):
@@ -145,7 +146,9 @@ class ModelSet:
         if self.diagnostics.has_errors:
             return None
         imports = parsed.imports if parsed else FileImports()
-        loaded = ModelFile(path, model, requirements, imports, class_names)
+        loaded = ModelFile(
+            path, model, requirements, imports, class_names, self.chain()
+        )
         self.files[module_name(str(path))] = loaded
         self.steps.pop()
         return loaded

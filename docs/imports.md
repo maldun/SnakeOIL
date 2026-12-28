@@ -106,6 +106,7 @@ cannot import both.
 | One name from two files | `'Engine' comes from both 'boats' and 'engine'` |
 | An own class with an imported name | `'Engine' is already taken by the import of engine::Engine (line 1)` |
 | A usage or class named like the module | `'engine' is also the name of an imported module` |
+| A requirement with the id or name of an import or its module | `the id 'engine' is already taken by the import of engine::Engine (line 1)` |
 | A name that is not imported | `'Engine' is in another file: import it to use its name` |
 
 Each message starts with file, line and column. If the mistake is in an imported file, the message

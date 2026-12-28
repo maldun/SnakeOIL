@@ -50,8 +50,12 @@ MISTAKES = {
     "in a cycle": {"engine": "from car import Car\n" + ENGINE, "car": CAR},
     "'my-engine' cannot": {"car": CAR.replace("engine", "my-engine")},
     "comes from both": {"boats": ENGINE, "car": "from boats import Engine\n" + CAR},
-    "already taken": {"car": CAR + "\n\nclass Engine(Part): ...\n"},
+    "'Engine' is already taken": {"car": CAR + "\n\nclass Engine(Part): ...\n"},
     "also the name of": {"car": CAR + "\n\nengine = Engine()\n"},
+    "the id 'engine'": {
+        "car": CAR.replace("import Part", "import Part, requirement")
+        + '\n\n@requirement(id="engine")\ndef r(c: Car) -> bool:\n    return True\n'
+    },
     "is in another file": {
         "boats": CAR.replace("Car", "Boat"),
         "car": "from boats import Boat\n"

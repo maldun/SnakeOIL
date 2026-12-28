@@ -107,6 +107,16 @@ def _is_constraint(statement: ast.stmt) -> bool:
     )
 
 
+def _taken_by_imports(imports: FileImports) -> dict[str, str]:
+    """The names and modules in the import lines of the file -> the import, as told."""
+    told = [
+        (n.module, n.name, f"the import of {n.module}::{n.name} (line {n.line})")
+        for n in imports.names
+    ]
+    modules = {module: text for module, _, text in reversed(told)}
+    return modules | {name: text for _, name, text in told}
+
+
 class _Reader:
     def __init__(
         self,
@@ -119,6 +129,7 @@ class _Reader:
         self.file, self.max_parts = file, max_parts
         self.parts = imports.parts | {part.name: part for part in structure.parts}
         self.named = imports.named_parts(structure.parts)
+        self.taken = _taken_by_imports(imports)
         self.hierarchy = Hierarchy(
             self.parts, imports.general_parts, imports.member_parts
         )
@@ -489,7 +500,17 @@ class _Reader:
                 f"requirement id '{requirement_id}' is already used at line {first}",
             )
             return False
-        return True
+        return self.free(node, requirement_id, f"the id '{requirement_id}'")
+
+    def free(self, node: ast.AST, name: str, shown: str) -> bool:
+        """The name or id hides no import: the pilot would look into the requirement.
+
+        Finding F-2 of the Verify of G-IMPORT.PAIR.
+        """
+        if name not in self.taken:
+            return True
+        self.report(node, name, f"{shown} is already taken by {self.taken[name]}")
+        return False
 
     def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
         """(a subject is declared, its part); an unknown part is reported here."""
@@ -642,6 +663,8 @@ class _Reader:
             self.report(node, node.name, f"requirement '{node.name}' has no id")
             return None
         if not self.unique(node, requirement_id):
+            return None
+        if not self.free(node, node.name, f"'{node.name}'"):
             return None
         if node.type_params:
             message = (

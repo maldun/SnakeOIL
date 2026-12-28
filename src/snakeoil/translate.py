@@ -185,14 +185,25 @@ def _too_deep(file: Path, named: Path) -> UnreadableFile:
     return UnreadableFile(file, reason, "")
 
 
-def _write(file: ModelFile, diagnostics: Diagnostics, named: Path) -> str:
-    """The SysML text of one file of the set that `named` begins."""
+def _write(
+    file: ModelFile, diagnostics: Diagnostics, named: Path, stderr: TextIO
+) -> str:
+    """The SysML text of one file of the set that `named` begins.
+
+    The writer finds errors of its own; for an imported file the message says who
+    imports it (REQ-IMP-015).
+    """
+    before = len(diagnostics.problems)
     try:
-        return write_structure(
+        text = write_structure(
             file.model, diagnostics, file.requirements, str(file.path)
         )
     except RecursionError:
         raise _too_deep(file.path, named) from None
+    found = diagnostics.problems[before:]
+    if file.chain and any(problem.kind == "error" for problem in found):
+        print(f"error in the imported file {file.path}{file.chain}", file=stderr)
+    return text
 
 
 def read_and_write_set(
@@ -214,7 +225,7 @@ def _read_and_write_set(
         if limits.recursion:
             sys.setrecursionlimit(limits.recursion)
         return [
-            (f, _write(f, diagnostics, path))
+            (f, _write(f, diagnostics, path, stderr))
             for f in load(path, diagnostics, stderr, limits)
         ]
     except UnreadableFile as error:

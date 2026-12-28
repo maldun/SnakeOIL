@@ -1,0 +1,158 @@
+"""Regression tests of the findings F-1 and F-2 of Verify (G-IMPORT.PAIR)."""
+
+from pathlib import Path
+
+import pytest
+
+from tests.helpers.import_models import (
+    ENGINE,
+    line_of,
+    only_error,
+    translate_set,
+    translated,
+)
+
+POWER = "from snakeoil import Part, attribute, requirement\n\n\n"
+STRONG_ENGINE = POWER + "class Engine(Part):\n    power: attribute[float]\n"
+CAR = (
+    "\nfrom engine import Engine\n"
+    "from snakeoil import Part, requirement\n\n\n"
+    "class Car(Part):\n    motor: Engine\n"
+)
+FUNCTION = (
+    '\n\n@requirement(id="{id}")\n'
+    "def {name}(c: {subject}) -> bool:\n"
+    '    """Strong."""\n'
+    "    return c.{path} > 1.0\n"
+)
+CLASS = (
+    '\n\n@requirement(id="{id}")\n'
+    "class {name}:\n"
+    '    """Strong."""\n\n'
+    "    subject = Car\n"
+    "    constraint = lambda c: c.motor.power > 1.0\n"
+)
+
+
+def twice(name: str) -> str:
+    """An engine file with a requirement named like a class: the writer reports it."""
+    return STRONG_ENGINE.replace("Engine", name) + FUNCTION.format(
+        id="R-1", name=name, subject=name, path="power"
+    )
+
+
+def test_f_1_an_error_of_the_writer_names_the_chain(tmp_path: Path) -> None:
+    """F-1, REQ-IMP-015: the chain is told for errors found after the reading too.
+
+    Example: engine.pyoil, imported by gearbox line 3, by car line 2.
+    """
+    # Given car (line 2) -> gearbox (line 3) -> engine, where two names become one
+    gearbox = (
+        "\n\nfrom engine import Engine\nfrom snakeoil import Part\n\n\n"
+        "class Gearbox(Part):\n    motor: Engine\n"
+    )
+    car = "\nfrom gearbox import Gearbox\nfrom snakeoil import Part\n\n\n"
+    car += "class Car(Part):\n    box: Gearbox\n"
+    files = {"engine": STRONG_ENGINE, "gearbox": gearbox, "car": car}
+    translated(tmp_path / "good", files)
+
+    # When the car is translated
+    engine = twice("Engine")
+    result = translate_set(tmp_path / "bad", files | {"engine": engine})
+
+    # Then the error is in the engine, and both importing files are named
+    message = only_error(result, "engine", line_of(engine, "def Engine"))
+    assert "both become 'Engine'" in message
+    folder = tmp_path / "bad"
+    chain = f"imported by {folder / 'gearbox.pyoil'} line 3"
+    chain += f", imported by {folder / 'car.pyoil'} line 2"
+    ((told),) = [x for x in result.err.splitlines() if chain in x]
+    assert str(folder / "engine.pyoil") in told
+
+
+def test_f_1_each_wrong_file_has_its_own_chain(tmp_path: Path) -> None:
+    """F-1: two imported files with such errors give two lines, each with its import.
+
+    Example: engine.pyoil by car line 1, tank.pyoil by car line 2.
+    """
+    # Given a car that imports two files with an error of the writer
+    car = (
+        "from engine import Engine\nfrom tank import Tank\nfrom snakeoil import Part\n"
+    )
+    car += "\n\nclass Car(Part):\n    motor: Engine\n    fuel: Tank\n"
+    files = {"engine": twice("Engine"), "tank": twice("Tank"), "car": car}
+
+    # When it is translated
+    result = translate_set(tmp_path, files)
+
+    # Then each file is named with the line that imports it
+    told = [x for x in result.err.splitlines() if "imported by" in x]
+    assert result.code == 1
+    assert ["engine.pyoil" in told[0], "line 1)" in told[0]] == [True, True]
+    assert ["tank.pyoil" in told[1], "line 2)" in told[1]] == [True, True]
+
+
+def test_f_1_the_named_file_has_no_chain(tmp_path: Path) -> None:
+    """F-1: an error of the writer in the translated file itself names no import.
+
+    Example: car.pyoil alone, with a class and a requirement `Car`.
+    """
+    # Given a file that imports nothing and has two names that become one
+    # When it is translated
+    result = translate_set(tmp_path, {"car": twice("Car")})
+
+    # Then the error is told, and nothing about imports
+    assert result.code == 1
+    assert "both become 'Car'" in result.err
+    assert "imported" not in result.err
+
+
+@pytest.mark.parametrize(
+    ("text", "requirement_id", "name", "taken", "place"),
+    [
+        (FUNCTION, "R-1", "Engine", "Engine", "def Engine"),
+        (FUNCTION, "Engine", "strong", "Engine", "def strong"),
+        (FUNCTION, "engine", "strong", "engine", "def strong"),
+        (CLASS, "Engine", "Strong", "Engine", "class Strong"),
+        (CLASS, "engine", "Strong", "engine", "class Strong"),
+    ],
+    ids=["name", "id", "id of module", "class id", "class id of module"],
+)
+def test_f_2_a_requirement_that_hides_an_import(
+    tmp_path: Path, text: str, requirement_id: str, name: str, taken: str, place: str
+) -> None:
+    """F-2: a requirement may not have the name or id of an import or of its module.
+
+    Example: `@requirement(id="engine")` beside `from engine import Engine`: the pilot
+    would look for `Engine` in the requirement.
+    """
+    # Given a requirement with a free name and id, which translates
+    values = {"subject": "Car", "path": "motor.power"}
+    good = CAR + text.format(id="R-1", name="strong", **values)
+    translated(tmp_path / "good", {"engine": STRONG_ENGINE, "car": good})
+
+    # When its name or id is that of the import
+    bad = CAR + text.format(id=requirement_id, name=name, **values)
+    result = translate_set(tmp_path / "bad", {"engine": STRONG_ENGINE, "car": bad})
+
+    # Then the error is at the requirement and names it and the line of the import
+    message = only_error(result, "car", line_of(bad, place))
+    assert f"'{taken}'" in message
+    assert "import of engine::Engine (line 2)" in message
+
+
+def test_f_2_a_file_without_that_import_may_use_the_id(tmp_path: Path) -> None:
+    """F-2: only the names a file imports are taken, not those of files further down.
+
+    Example: `id="engine"` in a car that imports only `gearbox`.
+    """
+    # Given car -> gearbox -> engine, and a requirement of the car with the id engine
+    gearbox = "from engine import Engine\nfrom snakeoil import Part, attribute\n\n\n"
+    gearbox += "class Gearbox(Part):\n    motor: Engine\n    power: attribute[float]\n"
+    car = CAR.replace("engine", "gearbox").replace("Engine", "Gearbox")
+    car += FUNCTION.format(id="engine", name="q", subject="Car", path="motor.power")
+
+    # When it is translated / Then there is no error
+    files = {"engine": ENGINE, "gearbox": gearbox, "car": car}
+    text = translated(tmp_path, files)
+    assert "requirement def <'engine'> q" in text or "<engine> q" in text
