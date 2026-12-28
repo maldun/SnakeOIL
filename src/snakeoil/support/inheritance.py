@@ -196,10 +196,12 @@ class Hierarchy:
     def mark_target(
         self, general: PartDef, name: str, owner: PartDef | None = None
     ) -> str:
-        """`name`, or `G::name` if the name does not reach the part that holds the mark.
+        """`name`, or `G::name` if the plain name is not the member the mark names.
 
-        With the part that holds the mark (`owner`), the question is asked of its direct
-        general types (A-97); without it, of the class named in the mark.
+        With the part that holds the mark (`owner`), the plain name is right if
+        declarations reach it through its direct general types and each is that of the
+        class that declares the member or of a class below it (A-97, A-98). Without
+        it, the class named in the mark is asked (A-96).
 
         Requirements: REQ-SWR-043.
         """
@@ -209,8 +211,16 @@ class Hierarchy:
         if owner is None:
             reaches = bool(self.hands_down(general, name))
         else:
-            reaches = any(self.hands_down(g, name) for g in self.generals_of(owner))
+            reaches = self._reaches(owner, name, declaring)
         return name if reaches else f"{self.spelled(declaring)}::{name}"
+
+    def _reaches(self, owner: PartDef, name: str, declaring: PartDef) -> bool:
+        """The name reaches the part from the class that declares it, and from no other
+        class that is not below that one."""
+        handed = [c for g in self.generals_of(owner) for c in self.hands_down(g, name)]
+        return bool(handed) and all(
+            c is declaring or self.derives(c, declaring) for c in handed
+        )
 
     def _hands_down(self, part: PartDef, name: str, seen: set[int]) -> list[PartDef]:
         if _declared(part, name):

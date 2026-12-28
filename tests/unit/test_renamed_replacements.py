@@ -11,6 +11,7 @@ import pytest
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.model import Member
 from snakeoil.reader import read_source
+from snakeoil.support.inheritance import Hierarchy
 from tests.helpers.connect_models import clean, line_of, only_error
 
 HEADER = "from snakeoil import Conjugate, Out, Part, Port, PortDef, attribute, redefines\n\n\n"
@@ -257,6 +258,111 @@ def test_a_mark_above_the_renaming_class_is_written_with_the_class() -> None:
     # Then X names the class that declares the member; Sport keeps the plain name
     assert mark(parts, "X", "y") == "Car::engine"
     assert mark(parts, "Sport", "v8") == "engine"
+
+
+TRUCK = part("Truck(Part)", "engine: attribute[float]")
+CAR = ENGINES + part("Car(Part)", "engine: E")
+SPORT = CAR + part("Sport(Car)", "v8: F = redefines(Car.engine)")
+
+
+@pytest.mark.req("REQ-SWR-043")
+@pytest.mark.parametrize("generals", ["Sport, Truck", "Truck, Sport"])
+def test_a_mark_whose_plain_name_is_that_of_an_unrelated_class_names_the_class(
+    generals: str,
+) -> None:
+    """A-98, F-10: `Truck` has an `engine` of its own, so the plain name is not the mark's.
+
+    Example: `y: F = redefines(Sport.engine)` in `X(Sport, Truck)`: `Car::engine`.
+    """
+    # Given X(Sport, Truck), where Sport renamed the engine of Car and Truck has its own
+    source = SPORT + TRUCK + part(f"X({generals})", "y: F = redefines(Sport.engine)")
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the plain name would reach the member of Truck, so the class is written
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_on_a_class_with_an_unrelated_class_beside_it_names_the_class() -> None:
+    """A-98, F-10: no renaming at all, `engine` of `Truck` is found before that of `Car`.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Truck, Car)`: `Car::engine`.
+    """
+    # Given X(Truck, Car) with an engine in both
+    source = CAR + TRUCK + part("X(Truck, Car)", "y: F = redefines(Car.engine)")
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the plain name would be that of Truck, so the class is written
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_stays_plain_if_another_general_type_still_hands_the_name_down() -> None:
+    """F-11 (`any` became `all`): `Van(Car)` hands `engine` down, `Sport` does not.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Sport, Van)`: `engine`.
+    """
+    # Given X(Sport, Van) where Sport renamed the engine of Car and Van(Car) did not
+    source = (
+        SPORT + part("Van(Car)") + part("X(Sport, Van)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the name reaches X from the class of the mark, and is written as it is
+    assert found == "engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_the_class_of_a_mark_is_found_from_the_class_it_names_not_from_the_part() -> (
+    None
+):
+    """F-11: `L(K1, K2)`, both renamed `e`, and `redefines(K2.e)`: the one of `B`.
+
+    Example: `m: F = redefines(K2.e)` in `L(K1, K2)`: `B::e`, not `A::e`.
+    """
+    # Given L(K1, K2) with K1(A) and K2(B) that renamed e, and a mark on K2.e
+    source = (
+        ENGINES
+        + part("A(Part)", "e: E")
+        + part("B(Part)", "e: E")
+        + part("K1(A)", "h: F = redefines(A.e)")
+        + part("K2(B)", "h: F = redefines(B.e)")
+        + part("L(K1, K2)", "m: F = redefines(K2.e)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "L", "m")
+
+    # Then the class that K2 got the member from is written
+    assert found == "B::e"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_without_the_part_that_holds_it_asks_the_class_it_names() -> None:
+    """F-11: with no part, `mark_target` asks the class of the mark (A-96).
+
+    Example: `mark_target(L, "e")` with `L` having renamed `e` of `G`: `G::e`.
+    """
+    # Given the classes G and L, where L redefines e of G under the name h
+    parts = {
+        p.name: p for p in read_source(HEADER + RENAMED, "m.pyoil", Diagnostics()).parts
+    }
+    hierarchy = Hierarchy(parts, {}, {})
+
+    # When the mark is asked without the part that holds it
+    plain, written = (
+        hierarchy.mark_target(parts["G"], "e"),
+        hierarchy.mark_target(parts["L"], "e"),
+    )
+
+    # Then a class that declares the name gives it as it is, one that renamed it the class
+    assert (plain, written) == ("e", "G::e")
 
 
 # F-5 of the first Verify of G-REDEFINE: behaviour that no test pinned down
