@@ -1,5 +1,40 @@
 # Handover: SnakeOIL
 
+## Start here for prototype round 09 (2026-12-28): the SysML forms of G-BEHAVIOR.EFFECT, run on Sonnet
+
+**Where.** Worktree `.claude/worktrees/prototype-effect`, branch `prototype/effect`, made from `goal/behavior.effect` at `970ca34`. Start the session inside the worktree (`claude --model sonnet`). Skill: `snakeoil-prototype`, with section 1b of `explore-phase`. Never pushed; maldun pushes.
+
+**The authority is `specs/snakeoil/prototype/rounds/09/run.md`**, signed by maldun on 2026-12-28. Do exactly what it allows, and nothing it forbids. In short: write SysML by hand, give it to the pilot, and record the exact answer for four questions:
+- Q-1: `default :=` with a subclass that redefines the value (`:>> x = 100` and `:>> x := 100`), and an `assign` in the general part;
+- Q-2: `enum def Status :> String { enum OPEN = "active"; ... }`, with an attribute of that type and an `assign`;
+- Q-3: the SysML form of one step calling another (`then perform ac.set { in time = time; }` first);
+- Q-4: an `action def` inside a `state def` that changes an attribute of the machine itself.
+
+**Read first, in this order.**
+1. `prototype/rounds/09/run.md`: questions, assumptions ASM-A to ASM-D, stop rules.
+2. `goals/G-BEHAVIOR.EFFECT/goal.md`, section "Explore": decisions E-1 to E-22 (each question serves one of them) and EO-1.
+3. `prototype/effect/README.md` with `close_method.*`, `close_machine.*` and `effect.py`. These are the forms the pilot accepted on 2026-12-22, and a good place to start.
+4. `goals/G-BEHAVIOR.SELF/alarm_clock.pyoil`: the source of Q-3 (`ac.set(time)`) and Q-4.
+
+**How to run the pilot.** The worktree has no `.venv`. Link it from the main checkout, and remove the link at the end: `ln -s ../../../.venv .venv`. Then run `.venv/bin/python -m snakeoil.refcheck check FILE.sysml`, or `check --together A.sysml B.sysml` for files that need each other. It uses podman and the image `snakeoil-dev`, without network. Run it on one file per variant, so that every answer belongs to exactly one form.
+
+**What to write (on `prototype/effect`, commit by path).**
+- The SysML variants under `prototype/rounds/09/forms/`, one file per variant, with names that tell what they try (`q1-default-initial-redefined.sysml`, ...).
+- `prototype/rounds/09/prototype-report.md`, from `~/.claude/skills/explore-phase/assets/prototype-report.md`. Give one row per question:
+  - each variant tried, with the pilot's answer word for word;
+  - the form proposed for the decision;
+  - the reading of SysML v2 it rests on (for Q-1: what `default`, `=` and `:=` mean on a feature value).
+  Also write down what was not tried.
+- No `validation.md`: maldun fills it with the agent afterwards (validation plan in `run.md`).
+
+**Careful.**
+- "Accepted by the pilot" is not "means what we want". In the first prototype the pilot accepted two wrong meanings, a binding `=` for a changing value and an `assert` in the body of an action; both were found only by reading. Say for every form what was read and what was checked.
+- A refused form that would change the Python (E-4, E-13) is a finding for maldun, not something to decide (ASM-B, ASM-C). After the variants of ASM-B for Q-1, stop and report.
+- No change to `src/`, `tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`, the top-level spec or the goal's line of work. No `git stash`, no `git checkout` in the working tree.
+- Commit messages end with the Co-Authored-By line.
+
+**After the run.** Remove the `.venv` link. Tell maldun which questions were answered and which were refused, with the commit of the report. Validation follows with maldun. The results then go to EO-1 of the goal record on `goal/behavior.effect`, and Plan of EFFECT starts on Sonnet.
+
 ## Start here for G-BEHAVIOR.EFFECT (2026-12-28): the goal is Agreed, the addendum is signed and merged; round 09 is authorized and runs next (Sonnet)
 
 **Update (later on 2026-12-28).** maldun agreed the goal (also the row in `goals/G-BEHAVIOR/goal.md`) and signed `tls-addendum-effect.md`. The agent merged it into `top-level-spec.md`. The addendum's R-22 says "Three forms" but lists four; the merged text says "Four". `spec_check` PT1: the prototype decision of round 09 says `proposed` until maldun chooses `accepted` or `declined`. Step 1 below is done. Step 2: round 09 is accepted in the top-level spec and authorized by maldun in `prototype/rounds/09/run.md` (2026-12-28); it runs in `.claude/worktrees/prototype-effect`, branch `prototype/effect`, Sonnet. First message there: "Run prototype round 09 (skill snakeoil-prototype): read specs/snakeoil/prototype/rounds/09/run.md and do exactly what it allows; write prototype/rounds/09/prototype-report.md." `spec_check` PT13 flags the round, as it does round 08 (reuse map of 2026-12-23); maldun accepted that for round 08.
