@@ -1121,8 +1121,8 @@ Ordered by maldun in the chat (2026-12-25).
 
 - Design: the statements of the longer form are read by `BodyReader` (`reader/demand.py`, N-2.2); N-2 wires it into the structure reader, which does not import its sibling. The writer renders expressions with `support/rendering.py`, the paths from the part.
 - Demonstrator: after T-77 a ratio between two speeds is written; after T-78 a value from a formula; after T-81 the OMG statements.
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-28
 
 ## Tasks of A-89 (G-CONNECT.VALUE)
 
@@ -1231,5 +1231,5 @@ G-IMPORT.PAIR also concerns redefined members (REQ-IMP-018, 019): T-89 is not bu
 - T-88 also updates the unit test `test_f6_default_in_attribute_member_is_kept`; the golden files and TC-SWR-006 are changed by the install script and are red until T-88.
 - T-89: IF-002 v14 needs the field `replaces` on `AttributeDef`, `PartUsage`, `PortUsage`, `PortDecl` and `SignaturePort`. The order of the classes is `Hierarchy.order` (`support/inheritance.py`).
 - Demonstrator: after T-88 a subclass may redefine a value by hand in SysML; after T-89 the translator writes `:>>`; after T-90 misfits are reported.
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-28
