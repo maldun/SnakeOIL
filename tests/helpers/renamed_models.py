@@ -51,4 +51,4 @@ ABOVE_IMPORTED = (
     "from cars import Car, F, Sport\nfrom snakeoil import redefines\n\n\n"
     "class X(Sport):\n    y: F = redefines(Car.engine)\n"
 )
-ABOVE_IMPORTED_LINE = "        part y : F redefines Car::engine;"
+ABOVE_IMPORTED_LINE = "        part y : F redefines cars::Car::engine;"

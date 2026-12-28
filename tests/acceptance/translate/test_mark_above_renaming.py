@@ -42,7 +42,7 @@ def test_tc_swr_093_a_class_of_another_file(
 ) -> None:
     """TC-SWR-093, second model: `Car` and `Sport` are in another file.
 
-    Example: `part y : F redefines cars::Car::engine;`, and `Car::engine` if `Car` is imported.
+    Example: `part y : F redefines cars::Car::engine;`, also if `Car` is imported.
     """
     # Given Car and Sport in cars.pyoil, and X(Sport) in a file that imports F and Sport
     files = {"cars": models.CARS_ABOVE, "m": model}
@@ -50,6 +50,6 @@ def test_tc_swr_093_a_class_of_another_file(
     # When it is translated
     result = translate_set(tmp_path, files, "m")
 
-    # Then no message, and the class has the package in front unless it is imported
+    # Then no message, and the class has the package in front, imported or not
     assert (result.code, result.problems) == (0, []), result.err
     assert line in result.results["m.sysml"].splitlines(), result.results["m.sysml"]
