@@ -1,28 +1,26 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-28, after Verify 2): signature, then merge
+## Start here for G-IMPORT.PAIR (2026-12-28, Commit): gate, then merge into goal/connect.value
 
-**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Parent: `goal/connect.value`, merged last at `02b5b4e`; it has two newer commits, only documents.
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Parent: `goal/connect.value`, merged in at `12e37c9` (documents only; the one conflict was in this file, both sides kept). So the merge into the parent is a fast-forward as long as the parent does not move.
 
 **State.**
-- Verify 2 looked at `e68fdb5` and proposes "verified with accepted deviations": `verification-report-g-import-pair-2.md`, **not signed**. Report 1 (`verification-report-g-import-pair.md`, "not verified") is about `1d23d45`.
-- F-1 and F-2 are fixed (`5f7be74`), checked by another session. A-93 is signed and installed (`6c349eb`).
-- F-8, a rest of F-1, was found in Verify 2 and fixed at maldun's order: an imported file that is nested too deeply now names who imports it (`translate.py`, `_too_deep`). **The verifier wrote this fix; nobody else has checked it.**
-- F-9 (two faults that no test found) is closed by two unit tests of the verifier.
-- The results of the checks, with and without F-8, are in report 2.
+- Verify is done: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun on 2026-12-28. The signature accepts F-8 without an independent check (the verifier wrote that fix) and F-4 to F-7 as open.
+- No code has changed since the signed report. After it only documents: this merge, `CHANGELOG.md` and `prototype/status.md` (part of F-7), the Phases table of the goal.
+- The stages run on the newest commit in a clean clone; the result is in `.stages/log.jsonl` of this worktree (not in git). A run is local, not CI, so the gate needs `--allow-local`.
 
 **Next.**
-1. maldun: sign report 2, which also accepts F-8 without an independent check and F-4 to F-7 as open. Or first let a fresh session look at the commit "fix(import): tell who imports a file that is nested too deeply" (one function and one test with two cases).
-2. maldun: the merge gate. Stage 4 ran in parts and not through `run_stages.py`, so the gate needs a run of its own: `run_stages.py --stages stages.yaml --keep-going`.
-3. `commit-phase`: merge into the parent's branch, not into `main`. A trial merge of `1d23d45` conflicted in `handover.md` only.
-4. Tell the FB-04 plan (branch `goal/redefine`, goal G-REDEFINE, task T-89) the result: it touches `redefines` too, waits for REQ-IMP-018 and 019, and takes F-3.
+1. maldun: the merge gate for the newest commit, then the merge into `goal/connect.value` (not into `main`) and the push.
+2. Agent, after the merge: Commit to `done` in the Phases table of `goals/G-IMPORT.PAIR/goal.md`; Deploy (probably empty: users get it with the release of the iteration goal); Validate (VAL-006, the user test with the engine and the car). `Accepted by` is maldun's.
+3. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) then merges `goal/connect.value` into its branch. It waits for REQ-IMP-018 and 019, which come with this merge, and it takes F-3 (A-94).
+4. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
 
 **Open, for maldun.**
 - F-4: four sensible behaviours that no requirement states (for example, a `private` definition cannot be imported).
 - Set the status of `feedback/FB-01.md`: report 1 confirms the fix.
 - VAL-006 belongs to Validate.
 
-**Open, for the agent.** F-5 (faults that no test finds), F-6 (three messages), F-7 (records: `CHANGELOG.md`, `prototype/status.md`, `review-log.md`, 26 errors of `decomp_check.py`, "Status: proposed" in A-90, A-91 and A-93). Details in the two reports.
+**Open, for the agent.** F-5 (faults that no test finds), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
 
 **Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
 
@@ -39,6 +37,47 @@
 - FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.
 - `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014).
 - `import os` stays a warning until G-OVERLAY.PLAIN; `import os.path` is an error that points to the overlay (A-91).
+
+## Start here (2026-12-27): FB-04, a member declared again
+
+**Started since:** worktree `.claude/worktrees/redefine`, branch `goal/redefine`; its own records are newer than this section.
+
+**What it is.** `feedback/FB-04.md`: a subclass declares an attribute, a part or a port of its general class again. Python replaces the old one; the SysML text holds a second member with the same name, and the pilot warns "Duplicate of inherited member name". Route and priority are maldun's; status of the item is `New`.
+
+**Start.** A new goal, so a worktree and branch of its own, from `goal/connect.value` (it holds the code of `goal/connect` at `686eda5` and the newest records):
+
+```bash
+cd /home/maldun/prog/Skills/SnakeOIL
+git worktree add .claude/worktrees/redefine -b goal/redefine goal/connect.value
+cd .claude/worktrees/redefine && claude --model sonnet
+```
+
+First message: "Plan FB-04, a member declared again (skill plan-phase); read specs/snakeoil/handover.md first." Start the session inside the worktree; from the project root the deny rules block its files. The goal's code and name (`goal/redefine` is a proposal) are maldun's.
+
+**Known, tried with the pilot (in FB-04).**
+- `port :>> p : ~P;`, `port p : ~P :>> p;`, `attribute :>> mass : Real = 2.0;` and `part :>> e : F;` are accepted without warnings.
+- A base value written with `=` cannot be redefined ("Cannot override a binding feature value"). With `attribute x : Integer default = 312;` in the general class, `attribute :>> x = 100;` is accepted. So there are two halves: `:>>` in the subclass and `default =` in the general class.
+- The requirement writer already does both for the values of a requirement (REQ-RQT-008, `writer/requirements.py`).
+- `redefines(Class.member)` marks are written today by `writer/structure.py`, `part_usage` (REQ-LIB-027).
+
+**Where to build on.** `support/inheritance.py` (`Hierarchy`, A-87) says which member Python finds, over several general classes and files; `FileImports.general_parts` and `member_parts` hold what an imported file means.
+
+**Questions for the plan (maldun decides).**
+1. Is every literal value of a part's attribute written `default =`, or only one that some class of the model declares again? The first changes the text of many existing models and golden files; the second cannot see a subclass in another file.
+2. A value that is a formula (`Expression`) or a bound end (`= motor.speed`) is declared again: allowed, and how is the base written?
+3. A member declared again with another kind (attribute, then port) or a type that does not fit: error or warning?
+4. A name inherited from two unrelated classes and declared again (no warning today, A-87): redefine both?
+5. A relation with the same name in the subclass (`assert_constraint` named alike): redefinition, or a second constraint as today?
+6. Together with FB-02 (attribute definitions that derive from one another), as FB-04 proposes, or alone?
+
+**Careful.**
+- Approved expected files (`tests/helpers/golden`, protected) will change if `default =` is written; look at them before the plan.
+- Free numbers on 2026-12-27, over all local branches: A-92, REQ-SYN-079, REQ-STR-048, REQ-SRD-138, REQ-SWR-072, REQ-DGN-052, T-88. Other sessions are active (`goal/import.pair`, `goal/verification-marks`), so look again.
+- `goal/verification-marks` and `goal/import.pair` may touch `reader/structure.py` too.
+- **G-IMPORT.PAIR** (from its handover): FB-04 concerns redefined members too, so it is not to be built at the same time as REQ-IMP-018 and 019. Ask maldun where that goal stands before Implement; planning can go on beside it.
+- Only maldun pushes and approves; give the commands.
+
+**Not part of FB-04, open for maldun:** the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080; `Accepted by` of G-CONNECT.VALUE; an independent check of F-35 to F-38 and of F-28, F-29, F-34.
 
 ## Start here (2026-12-27, late): variant 3 is verified and merged
 
