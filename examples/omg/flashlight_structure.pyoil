@@ -1,0 +1,36 @@
+"""Port of the structure half of the OMG Flashlight example (EPL-2.0 source; never committed).
+
+Deviations: see docs/deviations.md (D-2 snake case, D-4 package name, D-5 connect form,
+D-3 actions, perform and succession flow are slice 5).
+"""
+
+from snakeoil import Attribute, Conjugate, Out, Part, Port, PortDef, connect, usage
+
+
+class OnOffCmd(Attribute): ...
+
+
+class Light(Attribute): ...
+
+
+class OnOffCmdPort(PortDef):
+    on_off_cmd: Port[Out, OnOffCmd]
+
+
+class LightPort(PortDef):
+    light: Port[Out, Light]
+
+
+@usage
+class Context(Part):
+    class User(Part):
+        on_off_cmd_port: OnOffCmdPort
+
+    class Flashlight(Part):
+        on_off_cmd_port: Conjugate[OnOffCmdPort]
+        light_port: LightPort
+
+    class ReflectingSource(Part):
+        light_port: Conjugate[LightPort]
+
+    user_to_flashlight = connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)

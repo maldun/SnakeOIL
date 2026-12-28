@@ -1,0 +1,13 @@
+"""This is documentation of the owning package."""
+
+from snakeoil import Part, doc
+from snakeoil.lib import isq
+
+
+class Automobile(Part):
+    """This documentation of Automobile."""
+
+
+Car = Automobile
+doc("This is documentation of the alias.", about=Car)
+Torque = isq.TorqueValue
