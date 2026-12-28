@@ -66,5 +66,5 @@ In the same task, the unit tests of F-8 (second run), in `tests/unit/test_rename
 
 Green when: TC-SWR-093, TC-STR-051 with the new models, the three F-8 tests, all stages. Then a third Verify of F-7 and F-8 only.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28
