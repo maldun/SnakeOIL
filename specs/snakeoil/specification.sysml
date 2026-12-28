@@ -4912,8 +4912,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-048";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-STR-048:Parent:FR-2' from 'REQ-STR-048' to 'FR-2';
         dependency 'REQ-STR-048:Verified by:TC-STR-048' from 'REQ-STR-048' to 'TC-STR-048';
@@ -4931,8 +4931,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-049";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-STR-049:Parent:FR-2' from 'REQ-STR-049' to 'FR-2';
         dependency 'REQ-STR-049:Verified by:TC-STR-049' from 'REQ-STR-049' to 'TC-STR-049';
@@ -4950,8 +4950,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-050";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-STR-050:Parent:FR-2' from 'REQ-STR-050' to 'FR-2';
         dependency 'REQ-STR-050:Verified by:TC-STR-050' from 'REQ-STR-050' to 'TC-STR-050';
@@ -4969,8 +4969,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-052";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-DGN-052:Parent:FR-13' from 'REQ-DGN-052' to 'FR-13';
         dependency 'REQ-DGN-052:Verified by:TC-DGN-052' from 'REQ-DGN-052' to 'TC-DGN-052';
@@ -4988,8 +4988,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-053";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-DGN-053:Parent:FR-13' from 'REQ-DGN-053' to 'FR-13';
         dependency 'REQ-DGN-053:Verified by:TC-DGN-053' from 'REQ-DGN-053' to 'TC-DGN-053';
@@ -5007,8 +5007,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-054";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
         }
         dependency 'REQ-DGN-054:Parent:FR-13' from 'REQ-DGN-054' to 'FR-13';
         dependency 'REQ-DGN-054:Verified by:TC-DGN-054' from 'REQ-DGN-054' to 'TC-DGN-054';
@@ -5026,8 +5026,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-055";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
             // blank-after: 0
         }
         dependency 'REQ-DGN-055:Parent:HR-008' from 'REQ-DGN-055' to 'HR-008';
@@ -7996,7 +7996,7 @@ package Spec_snakeoil {
             attribute 'Rationale' = "The pilot accepts today's text too, with a warning; a check on acceptance alone passes without the change.";
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
-            attribute 'Status' = "Draft";
+            attribute 'Status' = "Approved";
             // blank-after: 0
         }
         dependency 'TR-RDF-001:Applies to:TC-STR-048' from 'TR-RDF-001' to 'TC-STR-048';

@@ -481,15 +481,15 @@
 ### REQ-SWR-043 – Redefines
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type.
-- Rationale: Example: `part small_eng : SmallEngine redefines eng;`.
+- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072).
+- Rationale: Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89).
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-047
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28
 
 ### REQ-SWR-044 – Imports
 - Level: low   Subject: StructureWriter

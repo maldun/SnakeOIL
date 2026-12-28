@@ -2193,8 +2193,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-138";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
             // blank-after: 0
         }
         dependency 'REQ-SRD-138:Parent:REQ-STR-048' from 'REQ-SRD-138' to 'REQ-STR-048';

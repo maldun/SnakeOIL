@@ -1527,6 +1527,7 @@ Approved by: maldun, 2026-11-2
 - Decision: the recorded name is the direct general type that leads to the declaration (`["K"]` for `L(K)`, `K(G)`), as A-92 says "A and B the direct general types".
 - Until T-90: a member of another kind is not recorded and is written as before; a type that does not fit is written `:>>` without an error.
 - Open for maldun: (1) REQ-SWR-043 says "the keyword redefines"; the case of two general types above departs from it. (2) `L(M)` with `M(A, B)`, where `M` inherits `x` twice: `L` writes `:>> x` and the pilot still warns; the translator already warns at `M` and says to declare `x` there. A-92 has no rule for it. (3) A nested part (`class e(Part)` inside a class) and `e: E` with the same name do not replace each other (limit of A-92).
+- Decided by maldun (2026-12-28): (1) the output stays, REQ-SWR-043 gets the exception (A-95, signed and installed); (2) the warning at `M` is enough, `L` stays as it is; (3) the limit is accepted for this goal and recorded as `feedback/FB-09.md`.
 
 ## T-90: what cannot replace an inherited member (A-92), 2026-12-28
 - Status: done. `support/inheritance.py` (`declared_again`, `part_fits`, `kind_of`), `reader/connections.py` (`ReplacementCheck`, beside the other type checks), `reader/structure.py` (`check_replaced`); README, CHANGELOG. Unit tests first: `tests/unit/test_replacement_faults.py` (28; 19 fail on the code of T-89, the other 9 say what must stay). Five planted faults are each found by a test.

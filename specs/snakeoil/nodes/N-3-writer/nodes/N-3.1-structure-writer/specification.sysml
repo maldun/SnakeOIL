@@ -678,20 +678,20 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-042:Parent:REQ-WRT-009' from 'REQ-SWR-042' to 'REQ-WRT-009';
         dependency 'REQ-SWR-042:Verified by:TC-SWR-046' from 'REQ-SWR-042' to 'TC-SWR-046';
         requirement def <'REQ-SWR-043'> ReqSwr043 {
-            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type. */
+            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). */
             attribute '@Title' = "Redefines";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part small_eng : SmallEngine redefines eng;`.";
+            attribute 'Rationale' = "Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89).";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-047";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28";
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';
@@ -1324,8 +1324,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SWR-091";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Draft";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
             // blank-after: 0
         }
         dependency 'REQ-SWR-072:Parent:REQ-STR-048' from 'REQ-SWR-072' to 'REQ-STR-048';

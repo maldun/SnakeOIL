@@ -12,14 +12,15 @@
 
 **Next, in this order.**
 1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
-2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun.
+2. Done: T-89. Entry in `implementation-log.md`; its three questions are decided by maldun.
 3. Done: T-90 (`6a3ac38`). Entry in `implementation-log.md`; its two questions are decided by maldun. No test is red.
 4. Done: T-91. Entry in `implementation-log.md`. All stages pass, stage 4 included (local run, not CI).
 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
 
 **Open.**
-- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress"; the goal's Status is `Proposed` (maldun's to agree).
-- `specs/snakeoil/amendment-a94-redefine-an-inherited-member.md` still says "Status: proposed" although signed; its install script does not change that line.
+- A-95 (the exception in REQ-SWR-043) is signed and installed; no code. Nothing is left before Verify.
+- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress"; the goal is Agreed and its items are Approved (`7de6f9e`).
+- The three questions of T-89 are decided (`implementation-log.md`); the third is FB-09, not part of this goal.
 - FB-02 is a goal of its own.
 
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
