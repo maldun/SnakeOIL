@@ -7,7 +7,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Statement: A programmer writes `engine.pyoil` and `car.pyoil` in one folder, the car having an engine of the imported type; translated, the pair gives a correct result that the reference tooling accepts together, and every wrong import is reported with file, line and reason.
 - Exit criterion: OC-1 to OC-3 and OC-5 hold for the engine/car pair and for each failure case; VAL-006.
 - Supervision: supervised
-- Accepted by:
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-28
 - Line of work: goal/import.pair
 - Subgoals: –
 - Status: Agreed
