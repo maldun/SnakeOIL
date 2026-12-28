@@ -310,7 +310,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         dependency 'REQ-LIB-015:Parent:REQ-SYN-014' from 'REQ-LIB-015' to 'REQ-SYN-014';
         dependency 'REQ-LIB-015:Verified by:TC-LIB-015' from 'REQ-LIB-015' to 'TC-LIB-015';
         requirement def <'REQ-LIB-016'> ReqLib016 {
-            doc /* The LanguageLib shall provide the function connect(first, second) that takes two port references. */
+            doc /* The LanguageLib shall provide the function connect(first, second) that takes two ports or two values. */
             attribute '@Title' = "Connect function";
             attribute 'Level' = "high";
             attribute 'Subject' = "LanguageLib"; // joined
@@ -323,7 +323,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-LIB-016";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20; 2026-12-28 changed by amendment A-99 (signed by maldun): two values as ends";
         }
         dependency 'REQ-LIB-016:Parent:REQ-SYN-016' from 'REQ-LIB-016' to 'REQ-SYN-016';
         dependency 'REQ-LIB-016:Verified by:TC-LIB-016' from 'REQ-LIB-016' to 'TC-LIB-016';

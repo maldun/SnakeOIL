@@ -27,5 +27,5 @@ Searched 2026-12-28 in all protected tests of the line of work (`tests/acceptanc
 
 No protected file changes.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28

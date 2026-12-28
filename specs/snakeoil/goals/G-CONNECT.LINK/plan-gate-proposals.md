@@ -22,5 +22,5 @@ No prototype was built for this goal. What was tried, without a recorded prototy
 
 The part nothing has tried is the reading itself (REQ-SRD-139 to 145); it is the content of T-96 to T-101, so a fault shows in the first slice.
 
-Decided by:
-Date:
+Decided by: Mal'Dun Finsterschreck
+Date: 2026-12-28

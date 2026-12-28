@@ -275,15 +275,15 @@
 ### REQ-SRD-020 – Unknown interface end
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line.
-- Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).
+- Text: If an end of connect is neither a port nor a value of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line.
+- Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6). A value as an end is A-99 (G-CONNECT.LINK); a connect of a value and a port is REQ-DGN-067.
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-020, TC-SRD-023
 - Status: Approved
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end; A-99 (signed by maldun 2026-12-28, G-CONNECT.LINK): a value of a part member is an end
 
 ### REQ-SRD-021 – Conjugate of a non-port
 - Level: low   Subject: StructureReader

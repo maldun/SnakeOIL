@@ -1509,3 +1509,8 @@ Approved by: maldun, 2026-11-2
 ## F-4 of Verify (G-IMPORT.PAIR), 2026-12-28
 - Status: moved, decided by maldun. The rule for `private` definitions goes to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (notes in the goal records). The hint to rename `my-engine.pyoil` gets no requirement.
 - Three unit tests (`test_f_4_...`) protect the first three behaviours until then. No code changed; each test fails if its check is taken out of the code. They also close three of the seven faults of F-5.
+
+## A-99: connect between values (G-CONNECT.LINK, Plan), 2026-12-28
+- Status: done. Signed by maldun 2026-12-28 (`amendment-a99-connect-between-values.md`). REQ-SRD-020 now accepts a value of a part member as an end of `connect`; REQ-LIB-016 says `connect` takes two ports or two values. Both keep their IDs; the history names A-99.
+- The code follows in T-95 to T-104 of G-CONNECT.LINK; until then the translator still reports a connect of two values.
+- No protected file changed. LLS change log: no open requirement added, changed or dropped.

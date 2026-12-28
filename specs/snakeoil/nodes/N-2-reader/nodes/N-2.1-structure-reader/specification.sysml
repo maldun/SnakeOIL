@@ -388,20 +388,20 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-019:Parent:REQ-RDR-011' from 'REQ-SRD-019' to 'REQ-RDR-011';
         dependency 'REQ-SRD-019:Verified by:TC-SRD-019' from 'REQ-SRD-019' to 'TC-SRD-019';
         requirement def <'REQ-SRD-020'> ReqSrd020 {
-            doc /* If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
+            doc /* If an end of connect is neither a port nor a value of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
             attribute '@Title' = "Unknown interface end";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).";
+            attribute 'Rationale' = "Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6). A value as an end is A-99 (G-CONNECT.LINK); a connect of a value and a port is REQ-DGN-067.";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-020, TC-SRD-023";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end; A-99 (signed by maldun 2026-12-28, G-CONNECT.LINK): a value of a part member is an end";
         }
         dependency 'REQ-SRD-020:Parent:REQ-RDR-006' from 'REQ-SRD-020' to 'REQ-RDR-006';
         dependency 'REQ-SRD-020:Verified by:TC-SRD-020' from 'REQ-SRD-020' to 'TC-SRD-020';

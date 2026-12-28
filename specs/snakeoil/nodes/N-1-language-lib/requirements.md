@@ -219,7 +219,7 @@
 ### REQ-LIB-016 – Connect function
 - Level: high   Subject: LanguageLib
 - Group: Vocabulary
-- Text: The LanguageLib shall provide the function connect(first, second) that takes two port references.
+- Text: The LanguageLib shall provide the function connect(first, second) that takes two ports or two values.
 - Rationale: Example: `connect(User.on_off_cmd_port, Flashlight.on_off_cmd_port)` passes the strict type check.
 - Parent: REQ-SYN-016
 - Priority: Must
@@ -227,7 +227,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-LIB-016
 - Status: Approved
-- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20
+- History: slice 4 draft, 2026-11-19; Approved in batch in Emacs on 2026-12-20; 2026-12-28 changed by amendment A-99 (signed by maldun): two values as ends
 
 ### REQ-LIB-017 – Port model type check
 - Level: high   Subject: LanguageLib

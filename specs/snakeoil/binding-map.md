@@ -374,6 +374,6 @@ Share fixed if all four are taken: 4 of the 17 low-level requirements (24 %). Th
 | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
 |---|---|---|---|---|---|---|
 
-Reviewed by:
-Date:
+Reviewed by: Mal'Dun Finsterschreck
+Date: 2026-12-28
 Iteration: 0 (plan gate)
