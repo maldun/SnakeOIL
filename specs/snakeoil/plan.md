@@ -1130,8 +1130,8 @@ Ordered by maldun in the chat (2026-12-25).
 |---|---|---|---|
 | T-82 | kinds of formulas, relations that are constantly true or false | TC-CON-039, TC-DGN-051 | A-89 |
 | T-83 | the docstring of a relation (IF-002 v13) | TC-CON-040, IF-002 v13, all stages | T-82 |
-- Approved by:
-- Date:
+- Approved by: Mal'Dun Finsterschreck
+- Date: 2026-12-28
 
 ---
 

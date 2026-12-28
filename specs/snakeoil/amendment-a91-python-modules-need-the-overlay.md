@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From T-84 of G-IMPORT.PAIR. Kind: tighten.
+Status: approved. From T-84 of G-IMPORT.PAIR. Kind: tighten.
 
 ## Today
 `import os.path` and `from collections.abc import Sequence` name dotted modules of Python itself. Two approved requirements disagree about them:
