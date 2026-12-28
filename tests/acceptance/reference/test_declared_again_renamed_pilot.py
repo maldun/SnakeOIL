@@ -1,4 +1,4 @@
-"""The pinned pilot accepts a name declared again below a renaming class (A-96 and A-97, stage 4).
+"""The pinned pilot accepts a name declared again below a renaming class (A-96 to A-98, stage 4).
 
 An unavailable pilot fails the check, it is not skipped (TR-CON-003).
 """
@@ -82,6 +82,49 @@ def test_tc_str_051_the_pilot_finds_the_member_above(
     # When the model is translated
     result = translate_set(tmp_path, files, "m")
     assert (result.code, result.problems) == (0, []), result.err
+
+    # Then the pilot accepts both results together, without a warning
+    folder = tmp_path / "out"
+    accepted_without_warning(
+        "--together", str(folder / "cars.sysml"), str(folder / "m.sysml")
+    )
+
+
+@pytest.mark.large
+@pytest.mark.req("REQ-STR-048")
+@pytest.mark.parametrize(
+    "source",
+    [models.MIXED, models.MIXED_REVERSED, models.MIXED_PLAIN, models.DIAMOND],
+    ids=["renamed", "reversed", "plain", "diamond"],
+)
+def test_tc_str_051_the_pilot_finds_the_member_not_the_other_one(
+    tmp_path: Path, source: str
+) -> None:
+    """TC-STR-051 (A-98): the mark finds the member of `Car` beside an unrelated `engine`.
+
+    Example: `part y : F redefines Car::engine;`, `Truck.engine` an attribute.
+    """
+    # Given X with an unrelated class that has a member of the same name, in one file
+    result = translate_set(tmp_path, {"m": source}, "m")
+    assert result.code == 0, result.err
+
+    # Then the pilot accepts the result without a warning
+    accepted_without_warning(str(tmp_path / "out" / "m.sysml"))
+
+
+@pytest.mark.large
+@pytest.mark.req("REQ-STR-048")
+def test_tc_str_051_the_pilot_finds_the_member_not_the_other_one_in_a_file(
+    tmp_path: Path,
+) -> None:
+    """TC-STR-051 (A-98): the same over two files.
+
+    Example: `part y : F redefines cars::Car::engine;`.
+    """
+    # Given the classes in cars.pyoil, and X(Sport, Truck) in a file that imports three
+    files = {"cars": models.CARS_MIXED, "m": models.MIXED_TWO_FILES}
+    result = translate_set(tmp_path, files, "m")
+    assert result.code == 0, result.err
 
     # Then the pilot accepts both results together, without a warning
     folder = tmp_path / "out"

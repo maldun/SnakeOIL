@@ -1,4 +1,4 @@
-"""Models of a name declared again below a class that renamed it (A-96, A-97).
+"""Models of a name declared again below a class that renamed it (A-96, A-97, A-98).
 
 `L` redefines the member `e` of `G` under the name `h`, so in SysML `L` hands down no
 `e`. The expected lines are written by hand from the requirement texts; the pilot
@@ -52,3 +52,45 @@ ABOVE_IMPORTED = (
     "class X(Sport):\n    y: F = redefines(Car.engine)\n"
 )
 ABOVE_IMPORTED_LINE = "        part y : F redefines cars::Car::engine;"
+
+# A-98: another class with a member of the same name, unrelated to the class of the mark.
+# `Truck.engine` is an attribute, so the plain name is the wrong member for the mark.
+TRUCK_HEAD = "from snakeoil import Part, attribute, redefines\n\n\n"
+TRUCK = "class Truck(Part):\n    engine: attribute[float]\n\n\n"
+VAN = "class Van(Car):\n    pass\n\n\n"
+MIXED_HEAD = TRUCK_HEAD + ENGINES + ABOVE_CLASSES + "\n\n" + TRUCK
+MIXED_LINE = "        part y : F redefines Car::engine;"
+
+# One file: `Sport` renamed `engine`, `Truck` has its own
+MIXED = MIXED_HEAD + "class X(Sport, Truck):\n    y: F = redefines(Sport.engine)\n"
+# The same with the general types the other way round
+MIXED_REVERSED = MIXED_HEAD + "class X(Truck, Sport):\n    y: F = redefines(Sport.engine)\n"
+# No renaming: `Car` and `Truck` both declare `engine`, the mark names `Car`
+MIXED_PLAIN = (
+    TRUCK_HEAD
+    + ENGINES
+    + "class Car(Part):\n    engine: E\n\n\n"
+    + TRUCK
+    + "class X(Truck, Car):\n    y: F = redefines(Car.engine)\n"
+)
+# The warning of the translator that goes with these models (the check looks for it)
+MIXED_WARNING = "inherits 'engine'"
+
+# Two files: `cars` holds `Car`, `Sport` and `Truck`; the model imports `F`, `Sport`, `Truck`
+CARS_MIXED = MIXED_HEAD.rstrip("\n") + "\n"
+MIXED_TWO_FILES = (
+    "from cars import F, Sport, Truck\nfrom snakeoil import redefines\n\n\n"
+    "class X(Sport, Truck):\n    y: F = redefines(Sport.engine)\n"
+)
+MIXED_TWO_FILES_LINE = "        part y : F redefines cars::Car::engine;"
+
+# One file: a diamond. `Van(Car)` still hands `engine` down, so the plain name is right
+DIAMOND = (
+    TRUCK_HEAD
+    + ENGINES
+    + ABOVE_CLASSES
+    + "\n\n"
+    + VAN
+    + "class X(Sport, Van):\n    y: F = redefines(Car.engine)\n"
+)
+DIAMOND_LINE = "        part y : F redefines engine;"

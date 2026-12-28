@@ -7538,7 +7538,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093, TC-SWR-094";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -7601,6 +7601,7 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-STR-051' from 'TR-CON-010' to 'TC-STR-051';
         dependency 'TR-CON-010:Applies to:TC-SWR-092' from 'TR-CON-010' to 'TC-SWR-092';
         dependency 'TR-CON-010:Applies to:TC-SWR-093' from 'TR-CON-010' to 'TC-SWR-093';
+        dependency 'TR-CON-010:Applies to:TC-SWR-094' from 'TR-CON-010' to 'TC-SWR-094';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */

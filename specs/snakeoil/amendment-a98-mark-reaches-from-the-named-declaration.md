@@ -1,8 +1,8 @@
-# Amendment A-98: the plain name in a mark has to reach the part from the declaration the mark names (proposed)
+# Amendment A-98: the plain name in a mark has to reach the part from the declaration the mark names (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From finding F-10 of the third run in `verification-report-g-redefine.md`; also F-11. Goal G-REDEFINE. Kind: tighten.
+Status: approved. From finding F-10 of the third run in `verification-report-g-redefine.md`; also F-11. Goal G-REDEFINE. Kind: tighten.
 
 ## Today
 ```python
@@ -67,5 +67,5 @@ T-94 (implementing on Sonnet): unit tests first, then `Hierarchy.mark_target` in
 
 Green when: TC-SWR-094, TC-STR-051 with the new models, the three F-11 tests, all stages, stage 4 whole. Then a fourth Verify of F-10 and F-11 only.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28
