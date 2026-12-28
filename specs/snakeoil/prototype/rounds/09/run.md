@@ -5,8 +5,8 @@ Sign with: M-x requirement-sign
 Drafted by the agent on 2026-12-28. `tls-addendum-effect.md` is approved and merged; the goal G-BEHAVIOR.EFFECT is Agreed. The round answers R-22 of the top-level spec and EO-1 of `goals/G-BEHAVIOR.EFFECT/goal.md`.
 
 **Kind:** prototype
-**Authorized by:**
-**Date:**
+**Authorized by:** Mal'Dun Finsterschreck
+**Date:** 2026-12-28
 **Level:** mock-up
 **Scope:** G-BEHAVIOR.EFFECT, R-22 and EO-1: the SysML forms behind decisions E-2, E-3, E-4, E-10, E-11 and E-13 (OC-2, OC-4; FR-2)
 **Budget:** one agent session (Sonnet); the run stops there and reports
