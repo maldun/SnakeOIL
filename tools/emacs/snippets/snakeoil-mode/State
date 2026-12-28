@@ -1,8 +1,8 @@
 # -*- mode: snippet -*-
-# name: part
-# key: part
+# name: state
+# key: State
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
-class ${1:Engine}(Part):
-    """${2:What it is.}"""
+class ${1:Running}(State):
+    """${2:What holds here.}"""
 $0

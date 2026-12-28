@@ -1,6 +1,8 @@
 # -*- mode: snippet -*-
-# name: connection
-# key: con
+# name: part
+# key: Part
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
-${1:link} = connect(${2:Left.signal}, ${3:Right.signal})$0
+class ${1:Engine}(Part):
+    """${2:What it is.}"""
+$0

@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
 # name: action
-# key: act
+# key: Act
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
 class ${1:Work}(Action):

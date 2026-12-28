@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
-# name: port
-# key: port
+# name: connection
+# key: Con
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
-${1:sensed}: Port[${2:In}, ${3:bool}]$0
+${1:link} = connect(${2:Left.signal}, ${3:Right.signal})$0

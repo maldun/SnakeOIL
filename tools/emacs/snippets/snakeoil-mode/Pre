@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
 # name: preamble: docstring and the common imports
-# key: pre
+# key: Pre
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
 """${1:What this model is about.}"""

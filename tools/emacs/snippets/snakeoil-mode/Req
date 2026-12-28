@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
 # name: requirement with a condition
-# key: req
+# key: Req
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
 @requirement(id="${1:`(snakeoil-next-id)`}")

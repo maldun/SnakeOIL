@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
 # name: transition
-# key: trans
+# key: Trans
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
 @transition(${1:Idle}, ${2:Running})

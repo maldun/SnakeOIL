@@ -22,7 +22,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 | `M-n`, `M-p`, `M-l` | next item, previous item, list of all items |
 | `C-c C-a`, `C-c C-k` | accept or reject a suggestion |
 
-Snippets (key then `TAB`): `pre impso part apart attri attrdef pdef port con act flow smach state trans req reqdef`.
+Snippets (key then `TAB`): `Pre impso Part apart attri attrdef pdef Port Con Act Flow smach State Trans Req reqdef`. A key that is a word, or the start of one, begins with a capital, so that TAB after an ordinary word does not expand it.
 Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
 
 ## Requirements

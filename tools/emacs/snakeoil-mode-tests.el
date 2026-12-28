@@ -201,29 +201,29 @@ def quiet(c: Clock) -> bool:
 (ert-deftest snakeoil-snippets-give-a-model-that-translates ()
   (skip-unless (require 'yasnippet nil t))
   (snakeoil-tests-in-empty-model
-   (snakeoil-tests-expand "pre")
+   (snakeoil-tests-expand "Pre")
    (should (string-prefix-p "\"\"\"" (buffer-string)))
    (snakeoil-tests-expand "attrdef")
    (snakeoil-tests-expand "pdef")
    (snakeoil-tests-expand "apart")
-   (snakeoil-tests-expand "part")
+   (snakeoil-tests-expand "Part")
    (snakeoil-tests-expand "attri" 4)
    (insert "\nclass Pair(Part):\n    \"\"\"Two connected parts.\"\"\"\n\n"
            "    class Left(Part):\n        signal: Signal\n\n"
            "    class Right(Part):\n        signal: Conjugate[Signal]\n\n")
-   (snakeoil-tests-expand "con" 4)
-   (snakeoil-tests-expand "port" 4)
+   (snakeoil-tests-expand "Con" 4)
+   (snakeoil-tests-expand "Port" 4)
    (insert "\n")
-   (snakeoil-tests-expand "act")
+   (snakeoil-tests-expand "Act")
    (insert "    class First(Action):\n        result: Param[Out, bool]\n\n"
            "    class Second(Action):\n        received: Param[In, bool]\n\n")
-   (snakeoil-tests-expand "flow" 4)
+   (snakeoil-tests-expand "Flow" 4)
    (insert "\n")
    (snakeoil-tests-expand "smach")
-   (snakeoil-tests-expand "state" 4)
-   (snakeoil-tests-expand "trans" 4)
+   (snakeoil-tests-expand "State" 4)
+   (snakeoil-tests-expand "Trans" 4)
    (insert "\n")
-   (snakeoil-tests-expand "req")
+   (snakeoil-tests-expand "Req")
    (snakeoil-tests-expand "reqdef")
    (save-buffer)
    (let ((process-environment
@@ -241,7 +241,12 @@ def quiet(c: Clock) -> bool:
   (snakeoil-tests-in-empty-model
    (should (bound-and-true-p yas-minor-mode))
    (snakeoil-tests-expand "impso")
-   (should (string-prefix-p "from snakeoil import Part" (buffer-string)))))
+   (should (string-prefix-p "from snakeoil import Part" (buffer-string)))
+   ;; Ordinary words of a model stay as they are, so that TAB after them only indents.
+   (dolist (word '("part" "port" "state" "flow" "act" "con" "req" "trans" "pre" "attr"))
+     (goto-char (point-max))
+     (insert "\n    " word)
+     (should-not (yas-expand)))))
 
 (ert-deftest snakeoil-next-id-follows-the-ids-of-the-folder ()
   (snakeoil-tests-in-empty-model
