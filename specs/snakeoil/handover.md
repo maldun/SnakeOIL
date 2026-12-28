@@ -1,47 +1,37 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-28, after Verify): check the two fixes
-
-First message for the fresh session, started in this worktree: `/verify-phase G-IMPORT.PAIR, only the fixes after report 1`, then "read the first section of `specs/snakeoil/handover.md`".
+## Start here for G-IMPORT.PAIR (2026-12-28, after Verify 2): signature, then merge
 
 **Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Parent: `goal/connect.value`, merged last at `02b5b4e`; it has two newer commits, only documents.
 
 **State.**
-- The first Verify looked at `1d23d45` and proposes "not verified": `verification-report-g-import-pair.md`, not signed. 25 of 26 requirements were met; F-1 and F-2 were the reasons.
-- F-1 and F-2 are fixed in `5f7be74`. **The session that wrote the report also wrote the fixes, so another one has to check them.**
-- A-93 (REQ-IMP-013 and 017 also cover requirements and their ids) is signed by maldun and installed by `staging/a93/install.sh`; the commit after `1fb6f3b` holds it.
+- Verify 2 looked at `e68fdb5` and proposes "verified with accepted deviations": `verification-report-g-import-pair-2.md`, **not signed**. Report 1 (`verification-report-g-import-pair.md`, "not verified") is about `1d23d45`.
+- F-1 and F-2 are fixed (`5f7be74`), checked by another session. A-93 is signed and installed (`6c349eb`).
+- F-8, a rest of F-1, was found in Verify 2 and fixed at maldun's order: an imported file that is nested too deeply now names who imports it (`translate.py`, `_too_deep`). **The verifier wrote this fix; nobody else has checked it.**
+- F-9 (two faults that no test found) is closed by two unit tests of the verifier.
+- The results of the checks, with and without F-8, are in report 2.
 
-**What to verify (a short run is enough).**
-| What | Where |
-|---|---|
-| F-1: an error of the writer in an imported file names the importing files (REQ-IMP-015) | `model_set.py` (`ModelFile.chain`), `translate.py` (`_write`) |
-| F-2: a requirement may not have the name or id of an import, or the id of its module | `reader/requirements.py` (`_taken_by_imports`, `free`) |
-| Tests | `tests/unit/test_import_pair_verify.py` (9), one new test each in `test_import_faults.py` (TC-IMP-013) and `test_import_names.py` (TC-IMP-017) |
-| Protected files since `1d23d45` | only by A-93: those two test files. Also changed by it: `requirements.md`, `test-spec.md`, `goals/G-IMPORT/goal.md`, `specification.sysml` |
-
-**Reported by the author of the fixes, not proof.**
-- Stages 0 and 1 pass; the 99 tests with the pilot or container pass without a skip. Run in parts, not through `run_stages.py`, and before A-93 was installed. With A-93: 1096 acceptance tests, format and lint pass.
-- All 71 `.pyoil` files translate as before.
-- Not run again after A-93: the SysML parse of the models (0 errors on `1d23d45`).
+**Next.**
+1. maldun: sign report 2, which also accepts F-8 without an independent check and F-4 to F-7 as open. Or first let a fresh session look at the commit "fix(import): tell who imports a file that is nested too deeply" (one function and one test with two cases).
+2. maldun: the merge gate. Stage 4 ran in parts and not through `run_stages.py`, so the gate needs a run of its own: `run_stages.py --stages stages.yaml --keep-going`.
+3. `commit-phase`: merge into the parent's branch, not into `main`. A trial merge of `1d23d45` conflicted in `handover.md` only.
+4. Tell the FB-04 plan (branch `goal/redefine`, goal G-REDEFINE, task T-89) the result: it touches `redefines` too, waits for REQ-IMP-018 and 019, and takes F-3.
 
 **Open, for maldun.**
-1. F-4: four sensible behaviours that no requirement states (for example, a `private` definition cannot be imported).
-2. Set the status of `feedback/FB-01.md`: the report confirms the fix.
-3. The verdict: sign the next report, or accept deviations.
+- F-4: four sensible behaviours that no requirement states (for example, a `private` definition cannot be imported).
+- Set the status of `feedback/FB-01.md`: report 1 confirms the fix.
+- VAL-006 belongs to Validate.
 
-**Open, for the agent.** F-5 (six faults that no test finds), F-6 (three messages), F-7 (records: `CHANGELOG.md`, `prototype/status.md`, `review-log.md`, 26 new errors of `decomp_check.py`). Details in the report.
+**Open, for the agent.** F-5 (faults that no test finds), F-6 (three messages), F-7 (records: `CHANGELOG.md`, `prototype/status.md`, `review-log.md`, 26 errors of `decomp_check.py`, "Status: proposed" in A-90, A-91 and A-93). Details in the two reports.
 
 **Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
 
 **How to run the checks.**
 - The worktree has no `.venv` and no `third_party`. Work in a clean clone and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`. Without `third_party`, TC-CON-025 fails.
 - `pyproject.toml` sets `pythonpath`, so `PYTHONPATH` does not switch pytest to other code: to see a test red on old code, replace `src` in a clone.
-- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 7 in eight parts side by side; the SysML parse 7 minutes or more.
-- The full ladder: `run_stages.py --stages stages.yaml --keep-going`.
+- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 5 to 7 in eight parts side by side; the SysML parse 7 minutes or more.
 
 **Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. An agent whose session starts in the main checkout cannot edit this worktree (it lies below `.claude/`): it hands over patches for `git am`. Commit by path; maldun pushes.
-
-**After Verify.** Merge into the parent's branch (`commit-phase`), not into `main`; a trial merge conflicts in `handover.md` only. Tell the FB-04 plan (branch `goal/redefine`, goal G-REDEFINE, task T-89) the result: it touches `redefines` too, waits for REQ-IMP-018 and 019, and takes F-3. VAL-006 is maldun's and belongs to Validate.
 
 **Decided by maldun (2026-12-28).** F-3: `redefines(Sport.engine)` is accepted if `Sport` inherits `engine`. Built with FB-04 on `goal/redefine` (A-94 is drafted there), not on this branch.
 
