@@ -120,7 +120,7 @@ def pinned_components(
 
 
 def ported_component(examples_tag: str) -> dict[str, object]:
-    """The ports of the OMG examples, committed in examples/omg under their own licence."""
+    """The ports of the OMG examples, committed in omg-examples under their own licence."""
     return {
         "type": "data",
         "name": "SnakeOIL ports of the OMG SysML v2 examples",
@@ -131,7 +131,7 @@ def ported_component(examples_tag: str) -> dict[str, object]:
         "properties": [
             {
                 "name": "snakeoil:use",
-                "value": "committed in examples/omg; read by the checks",
+                "value": "committed in omg-examples; read by the checks",
             }
         ],
         "pedigree": {
@@ -142,7 +142,7 @@ def ported_component(examples_tag: str) -> dict[str, object]:
                     "version": examples_tag,
                 }
             ],
-            "notes": "rewritten into the SnakeOIL dialect; see examples/omg/NOTICE.md",
+            "notes": "rewritten into the SnakeOIL dialect; see omg-examples/NOTICE.md",
         },
     }
 

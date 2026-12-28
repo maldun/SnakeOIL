@@ -7,7 +7,7 @@ Versions follow Semantic Versioning.
 First compiler: models written in the Python dialect (`.pyio`) translate into SysML v2 text.
 
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
-The ports of ten OMG SysML v2 examples are in `examples/omg/` under their own licence (EPL-2.0); `tools/link_examples.sh` links them to `third_party/omg-ports/`.
+The ports of ten OMG SysML v2 examples are in `omg-examples/` under their own licence (EPL-2.0); `tools/link_examples.sh` links them to `third_party/omg-ports/`.
 
 ### Added
 - Guide: splitting a model into files (`docs/imports.md`).

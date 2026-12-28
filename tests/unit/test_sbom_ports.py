@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""The bill of materials lists the committed ports of the OMG examples (examples/omg)."""
+"""The bill of materials lists the committed ports of the OMG examples (omg-examples)."""
 
 import importlib.util
 from pathlib import Path
@@ -32,7 +32,7 @@ def ports_component() -> dict[str, object]:
 
 
 def test_the_ports_are_a_committed_epl_component() -> None:
-    """The ports are listed once, under EPL-2.0, as committed in examples/omg.
+    """The ports are listed once, under EPL-2.0, as committed in omg-examples.
 
     Example: `SnakeOIL ports of the OMG SysML v2 examples`, 10 files.
     """
@@ -44,7 +44,7 @@ def test_the_ports_are_a_committed_epl_component() -> None:
     properties = component["properties"]
     assert isinstance(properties, list)
     use = {p["name"]: p["value"] for p in properties}
-    assert "examples/omg" in use["snakeoil:use"]
+    assert "omg-examples" in use["snakeoil:use"]
     assert "committed" in use["snakeoil:use"]
     assert "never" not in use["snakeoil:use"]
 

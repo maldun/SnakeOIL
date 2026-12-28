@@ -167,9 +167,9 @@ Copyright (C) 2026 Stefan Reiterer
 SnakeOIL is free software: you can redistribute it and modify it under the terms of the
 Mozilla Public License, version 2.0. See `LICENSE`.
 
-The ports of OMG SysML v2 examples in `examples/omg/` are adaptations of EPL-2.0 models and
-stay under the Eclipse Public License 2.0; see `examples/omg/LICENSE` and
-`examples/omg/NOTICE.md`. Run `tools/link_examples.sh` once after cloning: the checks read
+The ports of OMG SysML v2 examples in `omg-examples/` are adaptations of EPL-2.0 models and
+stay under the Eclipse Public License 2.0; see `omg-examples/LICENSE` and
+`omg-examples/NOTICE.md`. Run `tools/link_examples.sh` once after cloning: the checks read
 them from `third_party/omg-ports/`.
 
 The OMG SysML v2 release and the pilot implementation are downloaded into `third_party/` by

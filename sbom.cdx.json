@@ -2065,7 +2065,7 @@
       "properties": [
         {
           "name": "snakeoil:use",
-          "value": "committed in examples/omg; read by the checks"
+          "value": "committed in omg-examples; read by the checks"
         }
       ],
       "pedigree": {
@@ -2076,7 +2076,7 @@
             "version": "2026-09.1"
           }
         ],
-        "notes": "rewritten into the SnakeOIL dialect; see examples/omg/NOTICE.md"
+        "notes": "rewritten into the SnakeOIL dialect; see omg-examples/NOTICE.md"
       }
     }
   ]
