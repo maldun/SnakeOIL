@@ -275,3 +275,16 @@ def test_nested_parts_and_interfaces_are_written_as_before(tmp_path: Path) -> No
     source = HEADER + TYPES + part("G(Part)", *body) + part("L(G)", *body)
     result = translate(tmp_path, source)
     assert (result.code, result.err) == (0, "")
+
+
+@pytest.mark.req("REQ-SRD-070")
+def test_a_member_of_another_name_may_redefine_with_any_type(tmp_path: Path) -> None:
+    """The type is compared for a member of the same name only (maldun, T-90).
+
+    Example: `y: Banana = redefines(G.x)` with `x: Engine` in `G`.
+    """
+    # Given a member y whose type does not derive from that of x
+    source = pair("x: Engine", "y: Banana = redefines(G.x)")
+
+    # When the model is translated / Then there is no problem and y redefines x
+    assert "part y : Banana redefines x;" in clean(tmp_path, source)

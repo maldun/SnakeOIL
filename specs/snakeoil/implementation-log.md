@@ -1538,3 +1538,11 @@ Approved by: maldun, 2026-11-2
 - Effect: a model with a port written `Port[...]` or `@port` in a general class and again below it was accepted before and is an error now (the reading of A-92, "never fits").
 - Decided by maldun (2026-12-28): (1) `y: Banana = redefines(G.x)` with `x: Engine`, a member of another name, stays accepted although the type does not fit; a user may want it. (2) `x: Banana = redefines(G.x)` with `x` a port in `G` may get two errors, one for the mark and one for the kind: at least one is what is demanded.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-91: `redefines` may name a class that inherits the member (A-94), 2026-12-28
+- Status: done. A-94 installed by maldun (`db1c354`). `reader/structure.py`, `_redefinable`: the member that Python finds in the class (`Hierarchy.member`) has to be a part member. CHANGELOG; README and guides show no form that changes.
+- Unit tests first, in `tests/unit/test_redefines_definitions.py`: the member named through `Car` or `Sport` of another file gives the same line (the `Sport` case was red, like TC-SRD-070); an inherited attribute is refused; an attribute that Python finds before a part of the same name is refused. The last two passed before the change too: they say what must stay.
+- Asked for by maldun (decision 1 of T-90): `test_a_member_of_another_name_may_redefine_with_any_type` in `tests/unit/test_replacement_faults.py`: `y: Banana = redefines(G.x)` with `x: Engine` stays accepted. It protects what the code did already, so it was never red.
+- Green: TC-SRD-070. All steps of stages 0 and 1 pass (unit 1110). Stage 4 through `run_stages.py`: acceptance 69, integration 13, smoke 18, unit 2, all pass. Local runs on a dirty tree, so no evidence for the merge gate.
+- For Verify: `prototype/status.md` has no rows for T-88 to T-91.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.

@@ -1,20 +1,20 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): T-88 to T-90 done, T-91 next
+## Start here for G-REDEFINE (2026-12-28): T-88 to T-91 done, Verify next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
 **State.**
 - A-92 is signed and installed (`171b346`), with the test fix `c29a86a` (TC-STR-050 allows the `wrote` lines).
 - T-88 is committed (`f5cd574`): a plain value is written `default =`. Stage 0 and 1 pass except `accept`, with exactly 13 red tests of T-89 and T-90. The pilot stages ran on the same code in a throwaway copy, not in this worktree: only TC-STR-048 to 050 fail (T-89).
-- A-94 (F-3 of the Verify of G-IMPORT.PAIR: `redefines` may name a class that inherits the member) is signed and staged (`staging/a94/`, `886b322`), **not installed**. It belongs to T-91.
+- A-94 (F-3 of the Verify of G-IMPORT.PAIR: `redefines` may name a class that inherits the member) is signed and installed (`db1c354`); T-91 built it.
 - G-IMPORT.PAIR is closed (accepted by maldun) and merged into `goal/connect.value` (`e2ca677` when this was written). REQ-IMP-018 and 019, which T-89 waited for, are there.
 
 **Next, in this order.**
 1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
 2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun.
 3. Done: T-90 (`6a3ac38`). Entry in `implementation-log.md`; its two questions are decided by maldun. No test is red.
-4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
+4. Done: T-91. Entry in `implementation-log.md`. All stages pass, stage 4 included (local run, not CI).
 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
 
 **Open.**

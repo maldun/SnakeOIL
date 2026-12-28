@@ -11,6 +11,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 ### Added
 - A member declared again (A-92, FB-04): an attribute, a part or a port that replaces an inherited one is written as a redefinition (`attribute :>> power : Integer default = 100;`), and every plain value is written `default =`. Before, the text held two members of one name.
 - What cannot replace an inherited member is an error: another kind of member, a type that is neither the old one nor derived from it, any port written `Port[...]` or `@port`, and a new value for a formula or a bound end. A relation with the name of an inherited one gets a warning that both hold. A model that was accepted before may need a new name.
+- `redefines(Class.member)` may name a class that inherits the member: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine` (A-94).
 - Guide: splitting a model into files (`docs/imports.md`).
 - A requirement with the name or id of an imported definition, or the id of an imported module, is an error. Before, it was translated and the pilot rejected the result.
 - An error that is found while an imported file is written also says which files import it; so does the message that an imported file is nested too deeply.

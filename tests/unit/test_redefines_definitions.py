@@ -91,3 +91,60 @@ def test_values_that_are_no_member_of_a_general_type(
     result = translate_set(tmp_path, {"cars": CARS, "m": source}, "m")
     message = only_error(result, "m", line_of(source, "redefines(" + value))
     assert f"'{value}'" in message
+
+
+@pytest.mark.req("REQ-SRD-070")
+@pytest.mark.parametrize("general", ["Car", "Sport"])
+def test_the_class_of_the_value_may_inherit_the_member(
+    tmp_path: Path, general: str
+) -> None:
+    """Both classes name the same member, also if they are in another file (A-94).
+
+    Example: `redefines(Sport.engine)`, where Sport inherits `engine` from Car.
+    """
+    # Given Sport and Car of another file, and the member named through one of them
+    body = f"class Racer(Sport):\n    engine: Engine = redefines({general}.engine)\n"
+    source = top("from cars import Car, Engine, Sport\n", body)
+
+    # When the model is translated / Then the text is the same for both
+    text = translated(tmp_path, {"cars": CARS, "m": source}, "m")
+    assert "part engine : Engine redefines engine;" in text
+
+
+@pytest.mark.req("REQ-SRD-070")
+def test_an_inherited_member_that_is_no_part_is_refused(tmp_path: Path) -> None:
+    """Inheriting an attribute of that name is not enough (A-94).
+
+    Example: `redefines(Fast.speed)`, where Fast inherits the attribute `speed`.
+    """
+    # Given Fast, which inherits an attribute from Sport
+    body = "class Fast(Sport): ...\n\n\n"
+    body += "class Racer(Fast):\n    motor: Engine = redefines(Fast.speed)\n"
+    source = top("from cars import Engine, Sport\n", body)
+
+    # When the model is translated / Then it is refused at the line of the value
+    result = translate_set(tmp_path, {"cars": CARS, "m": source}, "m")
+    message = only_error(result, "m", line_of(source, "redefines(Fast"))
+    assert "'Fast.speed'" in message
+
+
+@pytest.mark.req("REQ-SRD-070")
+def test_the_member_that_python_finds_decides(tmp_path: Path) -> None:
+    """A nearer attribute hides the part of the same name further up (A-94, A-87).
+
+    Example: `redefines(L.x)` with L(A, B), `x` an attribute in A and a part in B.
+    """
+    # Given L, for which Python finds the attribute of A and not the part of B
+    source = (
+        "from snakeoil import Part, attribute, redefines\n\n\n"
+        "class Engine(Part): ...\n\n\n"
+        "class A(Part):\n    x: attribute[float]\n\n\n"
+        "class B(Part):\n    x: Engine\n\n\n"
+        "class L(A, B): ...\n\n\n"
+        "class M(L):\n    y: Engine = redefines(L.x)\n"
+    )
+
+    # When the model is translated / Then it is refused at the line of the value
+    result = translate_set(tmp_path, {"m": source}, "m")
+    message = only_error(result, "m", line_of(source, "redefines(L"))
+    assert "'L.x'" in message

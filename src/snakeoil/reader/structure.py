@@ -1467,7 +1467,9 @@ def _has_part(members: list[Member], name: str) -> bool:
 def _redefinable(
     hierarchy: Hierarchy, owner: PartDef | None, general: PartDef | None, name: str
 ) -> bool:
-    """The owner derives from the general class, which declares that part member.
+    """The owner derives from the general class, and Python finds a part member there.
+
+    The class may declare the member itself or inherit it (A-94).
 
     Requirements: REQ-SRD-070, REQ-IMP-018, REQ-IMP-019.
     """
@@ -1475,7 +1477,7 @@ def _redefinable(
         owner is not None
         and general is not None
         and hierarchy.derives(owner, general)
-        and _has_part(general.members, name)
+        and isinstance(hierarchy.member(general, name), PartUsage)
     )
 
 
