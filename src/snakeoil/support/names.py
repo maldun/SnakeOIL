@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Names in the SysML text: as written, quoting, the first-letter rule (A-57, SWR-013)."""
 
-from snakeoil.support.constants import PLAIN_NAME, SYSML_KEYWORDS
+from snakeoil.support.constants import PLAIN_NAME, ROOT, SYSML_KEYWORDS
 
 
 def derived(name: str) -> str:
@@ -27,8 +27,11 @@ def quote(name: str) -> str:
 
 
 def qualified(name: str) -> str:
-    """A name with `::` in it (`package::Class`, `Class::member`) as SysML text."""
-    return "::".join(quote(part) for part in name.split("::"))
+    """A name with `::` in it (`package::Class`, `Class::member`) as SysML text.
+
+    A leading `$` is the root of the namespace and stays as it is (A-99).
+    """
+    return "::".join(part if part == ROOT else quote(part) for part in name.split("::"))
 
 
 def spelled_with_class(replaces: list[str], generals: list[str]) -> bool:

@@ -214,6 +214,19 @@ class Hierarchy:
             reaches = self._reaches(owner, name, declaring)
         return name if reaches else f"{self.spelled(declaring)}::{name}"
 
+    def from_root(self, owner: PartDef, written: str, module: str) -> str:
+        """`written` from the root of the namespace if a member of the part hides it.
+
+        A member of the part, its own or an inherited one, that has the first name of
+        the written mark makes the pilot look there (A-99). `module` is the package of
+        the file that is read; a class of another file has its package already.
+        """
+        first, found, _ = written.partition("::")
+        if not found or not any(_declared(c, first) for c in self.order(owner)):
+            return written
+        packaged = written.count("::") >= 2
+        return "$::" + (written if packaged else f"{module}::{written}")
+
     def _reaches(self, owner: PartDef, name: str, declaring: PartDef) -> bool:
         """The name reaches the part from the class that declares it, and from no other
         class that is not below that one."""
@@ -225,7 +238,8 @@ class Hierarchy:
     def _hands_down(self, part: PartDef, name: str, seen: set[int]) -> list[PartDef]:
         if _declared(part, name):
             return [part]
-        if _renames(part, name) or id(part) in seen:
+        renamed = _renamed_from(part, name)
+        if id(part) in seen or None in renamed:
             return []
         seen.add(id(part))
         found = {
@@ -233,7 +247,8 @@ class Hierarchy:
             for general in self.generals_of(part)
             for c in self._hands_down(general, name, seen)
         }
-        return self._unrelated(list(found.values()))
+        kept = [c for c in found.values() if c.name not in renamed]
+        return self._unrelated(kept)
 
     def _through(self, part: PartDef, name: str, owners: list[PartDef]) -> list[str]:
         """What a member of the part replaces: the direct general types that hand
@@ -351,15 +366,27 @@ def _same_kind(member: Replacing, general: PartDef) -> bool:
     return isinstance(found, Replacing) and kind_of(found) == kind_of(member)
 
 
-def _renames(part: PartDef, name: str) -> bool:
-    """The part redefines the member of that name under another name (A-96)."""
-    return any(
-        isinstance(m, PartUsage)
+def _renamed_from(part: PartDef, name: str) -> list[str | None]:
+    """The classes whose member of that name the part redefines under another name.
+
+    A class is `None` if the mark does not say it, because it was written plain: all
+    that reaches the part is meant (A-96, A-97). Written with a class (`Car::engine`,
+    `cars::Car::engine`), only the declaration of that class is meant (A-99).
+    """
+    return [
+        _class_of_mark(m.redefines)
+        for m in part.members
+        if isinstance(m, PartUsage)
         and m.redefines is not None
         and m.redefines.split("::")[-1] == name
         and m.name != name
-        for m in part.members
-    )
+    ]
+
+
+def _class_of_mark(written: str) -> str | None:
+    """The class in a written mark (`cars::Car::engine` gives `Car`), or None."""
+    names = written.split("::")
+    return names[-2] if len(names) > 1 else None
 
 
 def _names(part: PartDef) -> set[str]:

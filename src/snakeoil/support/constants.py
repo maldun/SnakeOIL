@@ -151,6 +151,8 @@ SYSML_KEYWORDS: Final[frozenset[str]] = frozenset(
 )
 
 PLAIN_NAME: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+ROOT: Final = "$"
+"""The root of the namespace in a SysML name: `$::package::Class` (A-99)."""
 
 MAX_INTEGER: Final = (
     2**31 - 1
