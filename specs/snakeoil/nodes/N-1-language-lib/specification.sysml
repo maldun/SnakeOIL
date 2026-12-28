@@ -35,6 +35,7 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         //| | 8 | Interface contracts | What the node hands to others | IF-001 |
         //| | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
         //| | 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042, REQ-LIB-043 |
+        //| | 11 | Vocabulary of flows and links | flow and connect between values, Connection, Interface definitions, the arrow; G-CONNECT.LINK | REQ-LIB-044, REQ-LIB-045, REQ-LIB-046, REQ-LIB-047 |
         //|
         //| ## Requirements
         //|
@@ -826,6 +827,84 @@ package Spec_snakeoil_nodes_N_1_language_lib {
         }
         dependency 'REQ-LIB-043:Parent:REQ-SYN-076' from 'REQ-LIB-043' to 'REQ-SYN-076';
         dependency 'REQ-LIB-043:Verified by:TC-CON-031' from 'REQ-LIB-043' to 'TC-CON-031';
+        requirement def <'REQ-LIB-044'> ReqLib044 {
+            doc /* The LanguageLib shall provide the class Connection, whose subclasses take their ends as keyword arguments that the type checkers check against the annotated ends. */
+            attribute '@Title' = "Connection base class";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With `typing.dataclass_transform`: mypy, pyright and ty then report an unknown, missing or ill-typed end (tried 2026-12-28).";
+            attribute 'Parent' = "REQ-SYN-084, REQ-SYN-085";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-050, TC-CON-052";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-LIB-044:Parent:REQ-SYN-084' from 'REQ-LIB-044' to 'REQ-SYN-084';
+        dependency 'REQ-LIB-044:Parent:REQ-SYN-085' from 'REQ-LIB-044' to 'REQ-SYN-085';
+        dependency 'REQ-LIB-044:Verified by:TC-CON-050' from 'REQ-LIB-044' to 'TC-CON-050';
+        dependency 'REQ-LIB-044:Verified by:TC-CON-052' from 'REQ-LIB-044' to 'TC-CON-052';
+        requirement def <'REQ-LIB-045'> ReqLib045 {
+            doc /* The LanguageLib shall let a subclass of Interface take its ends as keyword arguments that the type checkers check against the annotated ends. */
+            attribute '@Title' = "Interface as a base class";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As REQ-LIB-044. `connect` still returns `Interface()` without ends.";
+            attribute 'Parent' = "REQ-SYN-087, REQ-SYN-088";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-050, TC-CON-052";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-LIB-045:Parent:REQ-SYN-087' from 'REQ-LIB-045' to 'REQ-SYN-087';
+        dependency 'REQ-LIB-045:Parent:REQ-SYN-088' from 'REQ-LIB-045' to 'REQ-SYN-088';
+        dependency 'REQ-LIB-045:Verified by:TC-CON-050' from 'REQ-LIB-045' to 'TC-CON-050';
+        dependency 'REQ-LIB-045:Verified by:TC-CON-052' from 'REQ-LIB-045' to 'TC-CON-052';
+        requirement def <'REQ-LIB-046'> ReqLib046 {
+            doc /* The LanguageLib shall make Param[D, T] the type T for a type checker. */
+            attribute '@Title' = "Directed attribute is its value type";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 7 (maldun, 2026-12-28): a formula with `motor.torque` passes the checkers; action parameters keep their form (REQ-LIB-019).";
+            attribute 'Parent' = "REQ-SYN-080, REQ-SYN-081";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-051";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-LIB-046:Parent:REQ-SYN-080' from 'REQ-LIB-046' to 'REQ-SYN-080';
+        dependency 'REQ-LIB-046:Parent:REQ-SYN-081' from 'REQ-LIB-046' to 'REQ-SYN-081';
+        dependency 'REQ-LIB-046:Verified by:TC-CON-051' from 'REQ-LIB-046' to 'TC-CON-051';
+        requirement def <'REQ-LIB-047'> ReqLib047 {
+            doc /* The LanguageLib shall give a port of a part value the operator >> with a port as its right side, returning an Interface, for Python and for the type checkers. */
+            attribute '@Title' = "Arrow between ports";
+            attribute 'Level' = "high";
+            attribute 'Subject' = "LanguageLib"; // joined
+            attribute 'Group' = "Vocabulary of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `motor.shaft >> gearbox.shaft` with `motor: DrivingMotor = DrivingMotor()`.";
+            attribute 'Parent' = "REQ-SYN-086";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-050, TC-CON-051";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-LIB-047:Parent:REQ-SYN-086' from 'REQ-LIB-047' to 'REQ-SYN-086';
+        dependency 'REQ-LIB-047:Verified by:TC-CON-050' from 'REQ-LIB-047' to 'TC-CON-050';
+        dependency 'REQ-LIB-047:Verified by:TC-CON-051' from 'REQ-LIB-047' to 'TC-CON-051';
         //| ## Assumptions
         //|
         //| none

@@ -17,6 +17,7 @@
 | 8 | Interface contracts | What the node hands to others | IF-001 |
 | 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
 | 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042, REQ-LIB-043 |
+| 11 | Vocabulary of flows and links | flow and connect between values, Connection, Interface definitions, the arrow; G-CONNECT.LINK | REQ-LIB-044, REQ-LIB-045, REQ-LIB-046, REQ-LIB-047 |
 
 ## Requirements
 
@@ -583,6 +584,58 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-LIB-044 – Connection base class
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary of flows and links
+- Text: The LanguageLib shall provide the class Connection, whose subclasses take their ends as keyword arguments that the type checkers check against the annotated ends.
+- Rationale: With `typing.dataclass_transform`: mypy, pyright and ty then report an unknown, missing or ill-typed end (tried 2026-12-28).
+- Parent: REQ-SYN-084, REQ-SYN-085
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-050, TC-CON-052
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-LIB-045 – Interface as a base class
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary of flows and links
+- Text: The LanguageLib shall let a subclass of Interface take its ends as keyword arguments that the type checkers check against the annotated ends.
+- Rationale: As REQ-LIB-044. `connect` still returns `Interface()` without ends.
+- Parent: REQ-SYN-087, REQ-SYN-088
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-050, TC-CON-052
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-LIB-046 – Directed attribute is its value type
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary of flows and links
+- Text: The LanguageLib shall make Param[D, T] the type T for a type checker.
+- Rationale: Question 7 (maldun, 2026-12-28): a formula with `motor.torque` passes the checkers; action parameters keep their form (REQ-LIB-019).
+- Parent: REQ-SYN-080, REQ-SYN-081
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-051
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-LIB-047 – Arrow between ports
+- Level: high   Subject: LanguageLib
+- Group: Vocabulary of flows and links
+- Text: The LanguageLib shall give a port of a part value the operator >> with a port as its right side, returning an Interface, for Python and for the type checkers.
+- Rationale: Example: `motor.shaft >> gearbox.shaft` with `motor: DrivingMotor = DrivingMotor()`.
+- Parent: REQ-SYN-086
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-050, TC-CON-051
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
 
 ## Assumptions
 

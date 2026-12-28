@@ -630,6 +630,42 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-IMP-027 | REQ-IMP-025 | end-to-end | 1 | `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated | the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error | exact (stage 1) |
 | TC-IMP-028 | REQ-IMP-026 | end-to-end | 1 | one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated | exit code 1, one error at line 3 naming the module and the overlay, no result file | exact (stage 1) |
 
+## Test cases of G-CONNECT.LINK
+
+Models: `tests/helpers/link_models.py` (staged in `staging/connect-link/`). The given names are those of `ideas/attribute_connections_sketch.pyoil`, with the values of HR-007.
+
+| Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+|---|---|---|---|---|---|---|
+| TC-CON-041 | REQ-SYN-080, REQ-STR-051, REQ-SRD-139, REQ-SWR-073 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`, in a part `Drive`, with no flow | exit code 0 and no message; `part def Motor` holds `out attribute torque : Real;` and `part def Gearbox` holds `in attribute input_torque : Real;` | exact (stage 1) |
+| TC-CON-042 | REQ-SYN-081 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Limited` a relation `assert_constraint(lambda g: g.gearbox.input_torque <= g.gearbox.max_torque)`, a formula `shown: attribute[float] = Expression(lambda g: g.motor.torque * 2.0)`, a method `bounded(self)` under `@assert_constraint` that compares `self.gearbox.input_torque`, and a requirement whose `constraint(d: Limited)` compares `d.gearbox.input_torque` | exit code 0 and no message; the relation, the formula, the method and the requirement are each in the result | exact (stage 1) |
+| TC-CON-043 | REQ-SYN-082, REQ-STR-052, REQ-SRD-140, REQ-SWR-074 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Directed` the line `torque_flow = flow(motor.torque, gearbox.input_torque)`, followed by a second flow `back = flow(motor.torque, gearbox.input_torque)` | exit code 0 and no message; `part def Directed` holds `flow torque_flow from motor.torque to gearbox.input_torque;` and then the second flow, in source order; no line of the result starts with `succession` | exact (stage 1) |
+| TC-CON-044 | REQ-SYN-082, REQ-DGN-057 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `speed_flow = flow(motor.speed, gearbox.input_speed)` (no direction at either end), one with `half = flow(motor.torque, gearbox.input_speed)` (no direction at the target) | each: exit code 0, the flow is written from the first to the second end, and one warning at the line of the flow; the first names `motor.speed` and `gearbox.input_speed`, the second names `gearbox.input_speed` and not `motor.torque` | exact (stage 1) |
+| TC-CON-045 | REQ-SYN-083, REQ-STR-053, REQ-SRD-141, REQ-SWR-075 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Linked` the line `speed_link = connect(motor.speed, gearbox.input_speed)` | exit code 0 and no message; `part def Linked` holds `connection speed_link connect motor.speed to gearbox.input_speed;` and no `bind` | exact (stage 1) |
+| TC-CON-046 | REQ-SYN-084, REQ-SYN-085, REQ-STR-054, REQ-STR-055, REQ-SRD-142, REQ-SRD-143, REQ-SWR-076, REQ-SWR-077 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`; in `LinkedByType` the line `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`; a second model with the keywords in the other order | each: exit code 0 and no message; the result holds `connection def SpeedLink {` with `end attribute driving : Real;` and `end attribute driven : Real;` in this order, and `part def LinkedByType` holds `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`; the two results are equal | exact (stage 1) |
+| TC-CON-047 | REQ-SYN-086, REQ-STR-056, REQ-SRD-144, REQ-SRD-145 | end-to-end | 1 | the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; in `WithPorts` the line `shaft_link = motor.shaft >> gearbox.shaft`; a second model that differs only in `shaft_link = connect(motor.shaft, gearbox.shaft)`; a third with a port definition whose one feature is `Port[In, Power]`, the plain port on the gearbox and the conjugated on the motor | each: exit code 0 and no message; the first and second results are equal and hold `interface shaft_link connect motor.shaft to gearbox.shaft;`; the third holds the interface from the motor to the gearbox | exact (stage 1) |
+| TC-CON-048 | REQ-SYN-087, REQ-SYN-088, REQ-STR-057, REQ-STR-058, REQ-SRD-142, REQ-SRD-143, REQ-SWR-077, REQ-SWR-078 | end-to-end | 1 | the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`; in `WithDefinition` the line `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)` | exit code 0 and no message; the result holds `interface def Shaft {` with `end port driver : ShaftPort;` and `end port driven : ~ShaftPort;` in this order, and `part def WithDefinition` holds `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;` | exact (stage 1) |
+| TC-CON-049 | REQ-SYN-068, REQ-STR-046 | end-to-end | 1 | the models of TC-CON-043, 045, 046, 047 and 048, each with every end written by the class (`Motor.torque`, `Gearbox.input_speed`, `DrivingMotor.shaft`) and the members without a value | each: exit code 0 and no message, and the same result as the model with the member names | exact (stage 1) |
+| TC-CON-050 | REQ-SYN-089, REQ-LIB-044, REQ-LIB-045, REQ-LIB-047 | unit | 1 | the models of TC-CON-041 to 048, each run by Python in a process of its own | no exception, for each | exact (stage 1) |
+| TC-CON-051 | REQ-SYN-090, REQ-LIB-046, REQ-LIB-047 | component | 2 | the models of TC-CON-041 to 048, each read by ruff, mypy --strict, pyright and ty with the project's settings | no finding, for each model and each checker | exact (stage 2) |
+| TC-CON-052 | REQ-LIB-044, REQ-LIB-045 | component | 2 | the model of TC-CON-046 with `drivin=` for `driving=`; the model of TC-CON-048 with `driven=` left out | each checker reports at least one finding at the line of the call, for each model | exact (stage 2) |
+| TC-CON-053 | REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-055, REQ-STR-056, REQ-STR-058 | end-to-end | 4 | the freshly translated results of TC-CON-041, 043, 045, 046, 047 and 048, and the planted `bind` of a text with a number of TC-CON-011 | the planted file gives a warning; each result: exit code 0, no error and no warning | exact (stage 4) |
+| TC-CON-054 | REQ-STR-056 | end-to-end | 1 | the port `third_party/omg-ports/flashlight_structure.pyoil` and a copy in which `user_to_flashlight` is written `User.on_off_cmd_port >> Flashlight.on_off_cmd_port`; the original `Flashlight Example.sysml` of release 2026-09.1 | the two results are equal; their interface `user_to_flashlight` joins the ends in the order of `userToFlashlight` of the original (`user` then `flashlight`) | exact (stage 1) |
+| TC-CON-055 | REQ-DGN-056 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model each with `flow(gearbox.input_torque, motor.torque)`, `flow(motor.torque, motor.torque)` and `flow(gearbox.input_torque, gearbox.input_torque)` | each: the run ends with exit code 1, writes no output, and reports one error at the line of the flow naming both ends and the words `in` or `out` of the wrong end | exact (stage 1) |
+| TC-CON-056 | REQ-DGN-058, REQ-SRD-145 | end-to-end | 1 | the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; one model with `gearbox.shaft >> motor.shaft`, one with a second plain `DrivingMotor` and `motor.shaft >> other.shaft` | each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming both ends | exact (stage 1) |
+| TC-CON-057 | REQ-DGN-059, REQ-SRD-145 | end-to-end | 1 | a port definition `Both` with `Port[In, float]` and `Port[Out, float]`, a part with `Both` and one with `Conjugate[Both]`; a port definition `Empty` with only a docstring, used the same way; for each the arrow between the two ports | each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end and containing `connect(` with the two ends | exact (stage 1) |
+| TC-CON-058 | REQ-DGN-060 | end-to-end | 1 | the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `torque_flow = motor.torque >> gearbox.input_torque`; one with `x = motor.speed >> gearbox.shaft` where the gearbox also has a port `shaft` | each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end that is not a port; for the first the message contains `flow(motor.torque, gearbox.input_torque)` | exact (stage 1) |
+| TC-CON-059 | REQ-DGN-061 | end-to-end | 1 | the model of TC-CON-046 with `drivin=motor.speed`; the model of TC-CON-048 with `drive=motor.shaft` | each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the keyword and both ends of the definition | exact (stage 1) |
+| TC-CON-060 | REQ-DGN-062 | end-to-end | 1 | the model of TC-CON-046 with `SpeedLink(driving=motor.speed)`, with `SpeedLink(driving=motor.speed, driving=gearbox.input_speed)`, and with `SpeedLink(motor.speed, driven=gearbox.input_speed)` | each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end (`driven`, `driving`, `driving`) | exact (stage 1) |
+| TC-CON-061 | REQ-DGN-063 | end-to-end | 1 | a part `Panel` with `label: attribute[str]` and `level: Param[In, float]`; one model each with `flow` and with `connect` between a `str` and a `float` value; as a contrast `connect` between an `int` and a `float` value | the first two: the run ends with exit code 1, writes no output, and reports one error at that line naming `str` and `float`; the contrast: exit code 0 and no message | exact (stage 1) |
+| TC-CON-062 | REQ-DGN-064 | end-to-end | 1 | `SpeedLink(driving=panel.label, ...)` with `label: attribute[str]`; `Shaft(driver=motor.shaft, driven=other.pipe)` where `pipe` has another port definition; `Shaft(driver=motor.shaft, driven=motor2.shaft)` where the second port is not conjugated | each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end and both types (for ports: both definitions or the missing `~`) | exact (stage 1) |
+| TC-CON-063 | REQ-DGN-065 | end-to-end | 1 | one model each: a `Connection` with one end; a `Connection` with three ends; a `Connection` with two ends and a method; an `Interface` with an end typed `attribute[float]`; a `Connection` with two ends and a docstring | the first four: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming it and saying `not supported yet`; the last: exit code 0 and no message | exact (stage 1) |
+| TC-CON-064 | REQ-DGN-066 | end-to-end | 1 | the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `f = flow(motor.shaft, gearbox.shaft)` | the run ends with exit code 1, writes no output, and reports one error at that line naming the port end | exact (stage 1) |
+| TC-CON-065 | REQ-DGN-067 | end-to-end | 1 | a part with `speed: attribute[float]` and a part with a port `shaft`; `connect` of the value and the port, and the reverse order | each: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends | exact (stage 1) |
+| TC-CON-066 | REQ-DGN-068 | end-to-end | 1 | `class Twice(Interface)` with `left: ShaftPort` and `right: ShaftPort`; the same with two `Conjugate[ShaftPort]` ends | each: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming both ends | exact (stage 1) |
+| TC-CON-067 | REQ-DGN-069 | end-to-end | 1 | `class Mixed(Interface)` with `left: ShaftPort` and `right: Conjugate[OtherPort]`, and no use | exit code 0, the definition is written, and one warning at the line of the class naming `left`, `right`, `ShaftPort` and `OtherPort` | exact (stage 1) |
+| TC-CON-068 | REQ-DGN-070 | end-to-end | 1 | one model each: `flow(motor.torque, gearbox.input_torque)` as a bare statement; `motor.shaft >> gearbox.shaft` as a bare statement; `f = flow(motor.torque)`; `c = connect(motor.speed, gearbox.input_speed, motor.speed)`; `s = SpeedLink(driving=..., driven=...)` at the top level of the file | each: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line | exact (stage 1) |
+| TC-CON-069 | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033 | end-to-end | 1 | for `flow`, `connect` of values, a call of `SpeedLink` and the arrow, one model each: an end `motor.torq`; an end `Motor.torque` with two members of type `Motor`; an end `motor.torque` where `motor: Motor` has no value | each: the run ends with exit code 1, writes no output, and reports one error at the line of the form; the messages name the end, both members, or contain `motor: Motor = Motor()` | exact (stage 1) |
+
 ## Checks that change with G-BEHAVIOR.DEMAND
 
 Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -682,6 +718,7 @@ none in slice 1 (no performance bound; HR decision).
 | VAL-002 | The OMG ports (the Flashlight and the six further examples) and the Snake model say the same as the OMG originals or the intended model, and the pilot accepts them | Owner's review of the nine ports (M-A of `manual-tests.md`, A-49), the graph comparison `tools/model_graph.py` and the acceptance checks of the ports | Stefan Reiterer | descriptive |
 | VAL-005 | A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant | maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
 | VAL-006 | A person can split a model of their own into two files, and the results say where each definition comes from | maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
+| VAL-007 | A person can state in a model of their own that a value is passed on from one part to another, that two values are linked, plainly or by a kind of link or interface they define, and that a port sends to another, and the result says what they meant | maldun writes a model that is not one of the examples, with a flow between directed values, a flow without a direction, a plain link, a link of a kind they define, an arrow between ports and an interface of a kind they define; uses a directed value in a formula; reads the SysML and judges each statement; then makes two mistakes on purpose (a flow against the directions, an end of a kind left out) and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
 
 ## Scenarios
 
@@ -4605,3 +4642,177 @@ package Snake {
 - Given: one model each with `import os.path` and `from collections.abc import Sequence`, in line 3
 - When: each is translated
 - Then: exit code 1, one error at line 3 that names the module and the overlay, and no result file
+
+### TC-CON-041 – A directed attribute
+- Verifies: REQ-SYN-080, REQ-STR-051, REQ-SRD-139, REQ-SWR-073
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`, in a part `Drive`, with no flow
+- When: it is translated
+- Then: exit code 0 and no message; `part def Motor` holds `out attribute torque : Real;` and `part def Gearbox` holds `in attribute input_torque : Real;`
+
+### TC-CON-042 – A directed attribute in formulas
+- Verifies: REQ-SYN-081
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Limited` a relation `assert_constraint(lambda g: g.gearbox.input_torque <= g.gearbox.max_torque)`, a formula `shown: attribute[float] = Expression(lambda g: g.motor.torque * 2.0)`, a method `bounded(self)` under `@assert_constraint` that compares `self.gearbox.input_torque`, and a requirement whose `constraint(d: Limited)` compares `d.gearbox.input_torque`
+- When: it is translated
+- Then: exit code 0 and no message; the relation, the formula, the method and the requirement are each in the result
+
+### TC-CON-043 – A flow from out to in
+- Verifies: REQ-SYN-082, REQ-STR-052, REQ-SRD-140, REQ-SWR-074
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Directed` the line `torque_flow = flow(motor.torque, gearbox.input_torque)`, followed by a second flow `back = flow(motor.torque, gearbox.input_torque)`
+- When: it is translated
+- Then: exit code 0 and no message; `part def Directed` holds `flow torque_flow from motor.torque to gearbox.input_torque;` and then the second flow, in source order; no line of the result starts with `succession`
+
+### TC-CON-044 – A flow without a direction
+- Verifies: REQ-SYN-082, REQ-DGN-057
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `speed_flow = flow(motor.speed, gearbox.input_speed)` (no direction at either end), one with `half = flow(motor.torque, gearbox.input_speed)` (no direction at the target)
+- When: it is translated
+- Then: each: exit code 0, the flow is written from the first to the second end, and one warning at the line of the flow; the first names `motor.speed` and `gearbox.input_speed`, the second names `gearbox.input_speed` and not `motor.torque`
+
+### TC-CON-045 – A connection between values
+- Verifies: REQ-SYN-083, REQ-STR-053, REQ-SRD-141, REQ-SWR-075
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Linked` the line `speed_link = connect(motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: exit code 0 and no message; `part def Linked` holds `connection speed_link connect motor.speed to gearbox.input_speed;` and no `bind`
+
+### TC-CON-046 – A connection of a defined kind
+- Verifies: REQ-SYN-084, REQ-SYN-085, REQ-STR-054, REQ-STR-055, REQ-SRD-142, REQ-SRD-143, REQ-SWR-076, REQ-SWR-077
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`; in `LinkedByType` the line `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`; a second model with the keywords in the other order
+- When: it is translated
+- Then: each: exit code 0 and no message; the result holds `connection def SpeedLink {` with `end attribute driving : Real;` and `end attribute driven : Real;` in this order, and `part def LinkedByType` holds `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`; the two results are equal
+
+### TC-CON-047 – The arrow between ports
+- Verifies: REQ-SYN-086, REQ-STR-056, REQ-SRD-144, REQ-SRD-145
+- Given: the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; in `WithPorts` the line `shaft_link = motor.shaft >> gearbox.shaft`; a second model that differs only in `shaft_link = connect(motor.shaft, gearbox.shaft)`; a third with a port definition whose one feature is `Port[In, Power]`, the plain port on the gearbox and the conjugated on the motor
+- When: it is translated
+- Then: each: exit code 0 and no message; the first and second results are equal and hold `interface shaft_link connect motor.shaft to gearbox.shaft;`; the third holds the interface from the motor to the gearbox
+
+### TC-CON-048 – An interface of a defined kind
+- Verifies: REQ-SYN-087, REQ-SYN-088, REQ-STR-057, REQ-STR-058, REQ-SRD-142, REQ-SRD-143, REQ-SWR-077, REQ-SWR-078
+- Given: the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`; in `WithDefinition` the line `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)`
+- When: it is translated
+- Then: exit code 0 and no message; the result holds `interface def Shaft {` with `end port driver : ShaftPort;` and `end port driven : ~ShaftPort;` in this order, and `part def WithDefinition` holds `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;`
+
+### TC-CON-049 – Ends named by the class
+- Verifies: REQ-SYN-068, REQ-STR-046
+- Given: the models of TC-CON-043, 045, 046, 047 and 048, each with every end written by the class (`Motor.torque`, `Gearbox.input_speed`, `DrivingMotor.shaft`) and the members without a value
+- When: it is translated
+- Then: each: exit code 0 and no message, and the same result as the model with the member names
+
+### TC-CON-050 – Flows and links run as Python
+- Verifies: REQ-SYN-089, REQ-LIB-044, REQ-LIB-045, REQ-LIB-047
+- Given: the models of TC-CON-041 to 048, each run by Python in a process of its own
+- When: it runs
+- Then: no exception, for each
+
+### TC-CON-051 – Flows and links pass the checkers
+- Verifies: REQ-SYN-090, REQ-LIB-046, REQ-LIB-047
+- Given: the models of TC-CON-041 to 048, each read by ruff, mypy --strict, pyright and ty with the project's settings
+- When: they are checked
+- Then: no finding, for each model and each checker
+
+### TC-CON-052 – The checkers see wrong ends of a kind
+- Verifies: REQ-LIB-044, REQ-LIB-045
+- Given: the model of TC-CON-046 with `drivin=` for `driving=`; the model of TC-CON-048 with `driven=` left out
+- When: mypy --strict, pyright and ty check each
+- Then: each checker reports at least one finding at the line of the call, for each model
+
+### TC-CON-053 – The pilot accepts flows and links
+- Verifies: REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-055, REQ-STR-056, REQ-STR-058
+- Given: the freshly translated results of TC-CON-041, 043, 045, 046, 047 and 048, and the planted `bind` of a text with a number of TC-CON-011
+- When: the pinned pilot checks each
+- Then: the planted file gives a warning; each result: exit code 0, no error and no warning
+
+### TC-CON-054 – The arrow in the Flashlight example
+- Verifies: REQ-STR-056
+- Given: the port `third_party/omg-ports/flashlight_structure.pyoil` and a copy in which `user_to_flashlight` is written `User.on_off_cmd_port >> Flashlight.on_off_cmd_port`; the original `Flashlight Example.sysml` of release 2026-09.1
+- When: both are translated
+- Then: the two results are equal; their interface `user_to_flashlight` joins the ends in the order of `userToFlashlight` of the original (`user` then `flashlight`)
+
+### TC-CON-055 – A flow against the directions
+- Verifies: REQ-DGN-056
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model each with `flow(gearbox.input_torque, motor.torque)`, `flow(motor.torque, motor.torque)` and `flow(gearbox.input_torque, gearbox.input_torque)`
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the flow naming both ends and the words `in` or `out` of the wrong end
+
+### TC-CON-056 – An arrow against the directions
+- Verifies: REQ-DGN-058, REQ-SRD-145
+- Given: the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; one model with `gearbox.shaft >> motor.shaft`, one with a second plain `DrivingMotor` and `motor.shaft >> other.shaft`
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming both ends
+
+### TC-CON-057 – An arrow at a port of both or no direction
+- Verifies: REQ-DGN-059, REQ-SRD-145
+- Given: a port definition `Both` with `Port[In, float]` and `Port[Out, float]`, a part with `Both` and one with `Conjugate[Both]`; a port definition `Empty` with only a docstring, used the same way; for each the arrow between the two ports
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end and containing `connect(` with the two ends
+
+### TC-CON-058 – An arrow between values
+- Verifies: REQ-DGN-060
+- Given: the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `torque_flow = motor.torque >> gearbox.input_torque`; one with `x = motor.speed >> gearbox.shaft` where the gearbox also has a port `shaft`
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end that is not a port; for the first the message contains `flow(motor.torque, gearbox.input_torque)`
+
+### TC-CON-059 – An unknown end of a kind
+- Verifies: REQ-DGN-061
+- Given: the model of TC-CON-046 with `drivin=motor.speed`; the model of TC-CON-048 with `drive=motor.shaft`
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the keyword and both ends of the definition
+
+### TC-CON-060 – An end left out, twice, or without a keyword
+- Verifies: REQ-DGN-062
+- Given: the model of TC-CON-046 with `SpeedLink(driving=motor.speed)`, with `SpeedLink(driving=motor.speed, driving=gearbox.input_speed)`, and with `SpeedLink(motor.speed, driven=gearbox.input_speed)`
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end (`driven`, `driving`, `driving`)
+
+### TC-CON-061 – Types of a flow or connection that do not fit
+- Verifies: REQ-DGN-063
+- Given: a part `Panel` with `label: attribute[str]` and `level: Param[In, float]`; one model each with `flow` and with `connect` between a `str` and a `float` value; as a contrast `connect` between an `int` and a `float` value
+- When: it is translated
+- Then: the first two: the run ends with exit code 1, writes no output, and reports one error at that line naming `str` and `float`; the contrast: exit code 0 and no message
+
+### TC-CON-062 – An end of a kind that does not fit
+- Verifies: REQ-DGN-064
+- Given: `SpeedLink(driving=panel.label, ...)` with `label: attribute[str]`; `Shaft(driver=motor.shaft, driven=other.pipe)` where `pipe` has another port definition; `Shaft(driver=motor.shaft, driven=motor2.shaft)` where the second port is not conjugated
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end and both types (for ports: both definitions or the missing `~`)
+
+### TC-CON-063 – A definition that is not two ends
+- Verifies: REQ-DGN-065
+- Given: one model each: a `Connection` with one end; a `Connection` with three ends; a `Connection` with two ends and a method; an `Interface` with an end typed `attribute[float]`; a `Connection` with two ends and a docstring
+- When: it is translated
+- Then: the first four: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming it and saying `not supported yet`; the last: exit code 0 and no message
+
+### TC-CON-064 – A flow with a port as an end
+- Verifies: REQ-DGN-066
+- Given: the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `f = flow(motor.shaft, gearbox.shaft)`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming the port end
+
+### TC-CON-065 – A connection of a value and a port
+- Verifies: REQ-DGN-067
+- Given: a part with `speed: attribute[float]` and a part with a port `shaft`; `connect` of the value and the port, and the reverse order
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends
+
+### TC-CON-066 – An interface definition of one direction
+- Verifies: REQ-DGN-068
+- Given: `class Twice(Interface)` with `left: ShaftPort` and `right: ShaftPort`; the same with two `Conjugate[ShaftPort]` ends
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming both ends
+
+### TC-CON-067 – An interface definition of two port definitions
+- Verifies: REQ-DGN-069
+- Given: `class Mixed(Interface)` with `left: ShaftPort` and `right: Conjugate[OtherPort]`, and no use
+- When: it is translated
+- Then: exit code 0, the definition is written, and one warning at the line of the class naming `left`, `right`, `ShaftPort` and `OtherPort`
+
+### TC-CON-068 – Malformed flows, links and arrows
+- Verifies: REQ-DGN-070
+- Given: one model each: `flow(motor.torque, gearbox.input_torque)` as a bare statement; `motor.shaft >> gearbox.shaft` as a bare statement; `f = flow(motor.torque)`; `c = connect(motor.speed, gearbox.input_speed, motor.speed)`; `s = SpeedLink(driving=..., driven=...)` at the top level of the file
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line
+
+### TC-CON-069 – The rules of the ends hold for the new forms
+- Verifies: REQ-DGN-031, REQ-DGN-032, REQ-DGN-033
+- Given: for `flow`, `connect` of values, a call of `SpeedLink` and the arrow, one model each: an end `motor.torq`; an end `Motor.torque` with two members of type `Motor`; an end `motor.torque` where `motor: Motor` has no value
+- When: it is translated
+- Then: each: the run ends with exit code 1, writes no output, and reports one error at the line of the form; the messages name the end, both members, or contain `motor: Motor = Motor()`

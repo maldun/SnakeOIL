@@ -42,6 +42,11 @@
 | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
 | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
 | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
+| 36 | Flows and links between values | Directed attributes, flows, links and links of a kind defined in the model (variants 4 to 7). Suggestion: discuss – this is what a programmer types | REQ-SYN-080, REQ-SYN-081, REQ-SYN-082, REQ-SYN-083, REQ-SYN-084, REQ-SYN-085, REQ-SYN-089, REQ-SYN-090 |
+| 37 | Arrow and interface definitions | The arrow between ports and interfaces of a kind defined in the model (variants 8, 9). Suggestion: discuss – this is what a programmer types | REQ-SYN-086, REQ-SYN-087, REQ-SYN-088 |
+| 38 | Translation of flows and links | The SysML written for them. Suggestion: discuss – other tools read this output | REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-054, REQ-STR-055, REQ-STR-056, REQ-STR-057, REQ-STR-058 |
+| 39 | Directions of flows and arrows | Directions of flows and arrows: errors and the warning. Suggestion: discuss – these are the messages the author sees | REQ-DGN-056, REQ-DGN-057, REQ-DGN-058, REQ-DGN-059, REQ-DGN-060 |
+| 40 | Faults of links and definitions | Ends and definitions that do not fit. Suggestion: discuss – these are the messages the author sees | REQ-DGN-061, REQ-DGN-062, REQ-DGN-063, REQ-DGN-064, REQ-DGN-065, REQ-DGN-066, REQ-DGN-067, REQ-DGN-068, REQ-DGN-069, REQ-DGN-070 |
 
 ## Requirements
 
@@ -2826,6 +2831,482 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+
+### REQ-SYN-080 – Directed attribute
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept a member of a part class annotated Param[In, T] or Param[Out, T] as an attribute of type T with that direction.
+- Rationale: Variant 4. Example: `torque: Param[Out, float]`. The forms of a value of an attribute stay as they are.
+- Parent: HR-023
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-041
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-081 – Directed attribute in a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept a directed attribute in a formula wherever an attribute of the same type is accepted.
+- Rationale: Question 7 of G-CONNECT (maldun, 2026-12-28): relations, formulas at a declaration, constraints of requirements and guards. Example: `assert_constraint(lambda g: g.gearbox.input_torque <= g.max_torque)`.
+- Parent: HR-023
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-042
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-082 – Flow between values
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept an assignment of flow(source, target) in a part class whose two ends are values as a flow from source to target.
+- Rationale: Variants 4 and 5. Example: `torque_flow = flow(motor.torque, gearbox.input_torque)`. The direction is read from the declarations, not from an arrow (question 7).
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-043, TC-CON-044
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-083 – Connection between values
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept an assignment of connect(first, second) in a part class whose two ends are values as a connection of the two values.
+- Rationale: Variant 6. Example: `speed_link = connect(motor.speed, gearbox.input_speed)`. It does not say that the values are equal; `bind` says that.
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-045
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-084 – Connection definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept a class derived from Connection with exactly two members annotated as attributes as a connection definition with these two ends.
+- Rationale: Variant 7. Example: `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`. An end may be typed as an attribute of a part may be.
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-085 – Connection of a defined kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall accept an assignment of a call of a connection definition with one keyword argument per end, each a value, as a connection of that kind.
+- Rationale: Variant 7. Example: `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`.
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-086 – Arrow between ports
+- Level: top   Subject: SnakeOILSystem
+- Group: Arrow and interface definitions
+- Text: The SnakeOILSystem shall accept an assignment of first >> second in a part class whose two ends are ports as the interface that connect(first, second) gives.
+- Rationale: Variant 8 and OC-6. Example: `shaft_link = motor.shaft >> gearbox.shaft`. The arrow goes from the port that sends to the port that receives (HR-024).
+- Parent: HR-022, HR-024
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-047
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-087 – Interface definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Arrow and interface definitions
+- Text: The SnakeOILSystem shall accept a class derived from Interface with exactly two members typed by a port definition, plain or conjugated, as an interface definition with these two ends.
+- Rationale: Variant 9. Example: `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`. `connect` still returns a plain `Interface`.
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-048
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-088 – Interface of a defined kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Arrow and interface definitions
+- Text: The SnakeOILSystem shall accept an assignment of a call of an interface definition with one keyword argument per end, each a port, as an interface of that kind.
+- Rationale: Variant 9. Example: `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)`.
+- Parent: HR-022
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-048
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-089 – Flows and links run as Python
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall let a model that uses the forms of variants 4 to 9 run as an ordinary Python program without an exception.
+- Rationale: OC-5. The arrow is evaluated in the class body when the model runs; the other forms are calls.
+- Parent: HR-028
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-050
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SYN-090 – Flows and links pass the ordinary checkers
+- Level: top   Subject: SnakeOILSystem
+- Group: Flows and links between values
+- Text: The SnakeOILSystem shall let a model that uses the forms of variants 4 to 9 pass ruff, mypy --strict, pyright and ty without findings.
+- Rationale: OC-5 and question 10: with the values of HR-007 no exception is needed (tried 2026-12-28, scratch, not kept).
+- Parent: HR-028
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-051
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-051 – Directed attribute in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write a directed attribute as an attribute usage with the direction in or out before the keyword attribute.
+- Rationale: Example: `out attribute torque : Real;`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-041
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-052 – Flow in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write each flow between values as a SysML flow from its source to its target in the part definition, in source order.
+- Rationale: Example: `flow torque_flow from motor.torque to gearbox.input_torque;`. In an action class `flow` stays a succession flow (REQ-STR-018).
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-043
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-053 – Connection in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write each connection between values as a SysML connection usage of its two ends, in source order.
+- Rationale: Example: `connection speed_link connect motor.speed to gearbox.input_speed;`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-045
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-054 – Connection definition in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write a connection definition as a SysML connection definition with one end attribute per end, in source order.
+- Rationale: Example: `connection def SpeedLink { end attribute driving : Real; end attribute driven : Real; }`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-055 – Connection of a kind in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write a connection of a defined kind as a connection usage typed by the definition, each value bound to its end, ends in the order of the definition.
+- Rationale: Example: `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`, also if the keywords are given in the other order.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-056 – Arrow in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write an arrow between ports with the same text as the connect assignment with the same name and ends.
+- Rationale: OC-6. Example: `interface shaft_link connect motor.shaft to gearbox.shaft;`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-047, TC-CON-054
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-057 – Interface definition in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write an interface definition as a SysML interface definition with one end port per end, in source order, conjugated where the member is.
+- Rationale: Example: `interface def Shaft { end port driver : ShaftPort; end port driven : ~ShaftPort; }`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-048
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-STR-058 – Interface of a kind in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Translation of flows and links
+- Text: The SnakeOILSystem shall write an interface of a defined kind as an interface usage typed by the definition, each port bound to its end, ends in the order of the definition.
+- Rationale: Example: `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;`.
+- Parent: HR-022, HR-026
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-048
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-056 – Flow against the directions
+- Level: top   Subject: SnakeOILSystem
+- Group: Directions of flows and arrows
+- Text: If the source of a flow is an in attribute or its target is an out attribute, then the SnakeOILSystem shall report an error naming both ends and their directions.
+- Rationale: OC-4. The pilot accepts reversed flows without a warning (tried 2026-12-24). Example: `flow(gearbox.input_torque, motor.torque)`.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-055
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-057 – Flow without a direction
+- Level: top   Subject: SnakeOILSystem
+- Group: Directions of flows and arrows
+- Text: If an end of a flow has no direction, then the SnakeOILSystem shall write the flow and report a warning naming each end without a direction.
+- Rationale: OC-2; question 4 of G-CONNECT, and a flow with one directed end (maldun, 2026-12-28). Example: `flow(motor.speed, gearbox.input_speed)`.
+- Parent: HR-024
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-044
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-058 – Arrow against the directions
+- Level: top   Subject: SnakeOILSystem
+- Group: Directions of flows and arrows
+- Text: If the first end of an arrow is a port that only receives, or the second end a port that only sends, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: OC-4. The arrow goes from the port that sends to the port that receives. Two ports that both only send are caught here too.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-056
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-059 – Arrow at a port without one direction
+- Level: top   Subject: SnakeOILSystem
+- Group: Directions of flows and arrows
+- Text: If an end of an arrow is a port that both sends and receives, or neither, then the SnakeOILSystem shall report an error naming the end that shows connect(first, second).
+- Rationale: OC-4; question 6 of G-CONNECT. `connect` claims no direction, so it is the right form there.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-057
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-060 – Arrow between values
+- Level: top   Subject: SnakeOILSystem
+- Group: Directions of flows and arrows
+- Text: If an end of an arrow is not a port, then the SnakeOILSystem shall report an error naming the end; for two values the message shows flow(first, second).
+- Rationale: Question 7: the arrow between values fails in the type checkers, so the form for values is `flow`.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-058
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-061 – Unknown end of a kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If a call of a connection or interface definition names a keyword that is not an end of the definition, then the SnakeOILSystem shall report an error naming the keyword and the ends.
+- Rationale: OC-4. Example: `SpeedLink(drivin=motor.speed, driven=gearbox.input_speed)`.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-059
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-062 – End left out or given twice
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If a call of a connection or interface definition leaves out an end, gives an end twice or gives a value without a keyword, then the SnakeOILSystem shall report an error naming the end.
+- Rationale: OC-4. Python's parser accepts a keyword given twice; only compiling the model refuses it (tried 2026-12-28).
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-060
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-063 – Types of a flow or connection do not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If the types of the two ends of a flow or of a connection between values are unrelated, then the SnakeOILSystem shall report an error naming both types.
+- Rationale: OC-4 and question 3 of G-CONNECT. Related as in REQ-DGN-035: a type fits itself and the types it specializes.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-061
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-064 – End of a kind does not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If the value or port given for an end of a definition does not fit the type of that end, then the SnakeOILSystem shall report an error naming the end and both types.
+- Rationale: A value fits as a declared value does (REQ-DGN-035); a port fits if it has the same port definition and is conjugated exactly where the end is.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-062
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-065 – Definition that is not two ends
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If a class derived from Connection or Interface does not consist of exactly two ends of its kind, then the SnakeOILSystem shall report an error naming the class that says it is not supported yet.
+- Rationale: maldun, 2026-12-28: exactly two ends in this goal. A docstring is allowed; attributes, constraints and flows inside the definition are not in the goal.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-063
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-066 – Flow with a port as an end
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If an end of a flow in a part class is not a value, then the SnakeOILSystem shall report an error naming the end.
+- Rationale: Flows between ports are not in this goal.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-064
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-067 – Connection of a value and a port
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If one end of a connect is a value and the other a port, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: As REQ-DGN-038 for bind.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-065
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-068 – Interface definition of one direction
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If the two ends of an interface definition have the same port definition and both or none of them is conjugated, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: As REQ-DGN-043 for connect: two outputs cannot serve each other.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-066
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-069 – Interface definition of two port definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If the two ends of an interface definition have different port definitions, then the SnakeOILSystem shall write the definition and report a warning naming both ends and both definitions.
+- Rationale: As REQ-DGN-044 for connect: valid in SysML, often a mistake.
+- Parent: HR-024
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-067
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-DGN-070 – Malformed flow, link or arrow
+- Level: top   Subject: SnakeOILSystem
+- Group: Faults of links and definitions
+- Text: If a flow, link or arrow of a part class is not an assignment with exactly two ends, then the SnakeOILSystem shall report an error naming the statement and its line.
+- Rationale: As REQ-DGN-039 for bind; a name is needed for the SysML usage. Covers `flow`, `connect`, the arrow and a call of a definition, each also at the top level of a file. `flow` in an action class stays as it is.
+- Parent: HR-025
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-068
+- Binding: fixed
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
 
 ### REQ-IMP-001 – Import a definition by its name
 - Level: top   Subject: SnakeOILSystem

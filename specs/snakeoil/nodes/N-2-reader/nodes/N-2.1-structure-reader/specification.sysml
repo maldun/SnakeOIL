@@ -39,6 +39,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
         //| | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
         //| | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
+        //| | 15 | Reading flows and links | directed attributes, flows, connections, definitions with ends, the arrow; G-CONNECT.LINK | REQ-SRD-139, REQ-SRD-140, REQ-SRD-141, REQ-SRD-142, REQ-SRD-143, REQ-SRD-144, REQ-SRD-145 |
         //|
         //| ## Requirements
         //|
@@ -2059,6 +2060,138 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-137:Parent:REQ-SYN-076' from 'REQ-SRD-137' to 'REQ-SYN-076';
         dependency 'REQ-SRD-137:Verified by:TC-CON-032' from 'REQ-SRD-137' to 'TC-CON-032';
+        requirement def <'REQ-SRD-139'> ReqSrd139 {
+            doc /* The StructureReader shall read a part member annotated Param[In, T] or Param[Out, T] as an attribute of type T with the direction in or out. */
+            attribute '@Title' = "Read a directed attribute";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The type is read as for `attribute[T]`.";
+            attribute 'Parent' = "REQ-SYN-080";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-041";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-139:Parent:REQ-SYN-080' from 'REQ-SRD-139' to 'REQ-SYN-080';
+        dependency 'REQ-SRD-139:Verified by:TC-CON-041' from 'REQ-SRD-139' to 'TC-CON-041';
+        requirement def <'REQ-SRD-140'> ReqSrd140 {
+            doc /* The StructureReader shall read a flow assignment in a part class as a flow with its name, its two resolved ends in the given order and its line. */
+            attribute '@Title' = "Read a flow between values";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Ends resolve as in REQ-SRD-133.";
+            attribute 'Parent' = "REQ-SYN-082";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-043";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-140:Parent:REQ-SYN-082' from 'REQ-SRD-140' to 'REQ-SYN-082';
+        dependency 'REQ-SRD-140:Verified by:TC-CON-043' from 'REQ-SRD-140' to 'TC-CON-043';
+        requirement def <'REQ-SRD-141'> ReqSrd141 {
+            doc /* The StructureReader shall read a connect assignment whose ends are values as a connection with its name, its two resolved ends and its line. */
+            attribute '@Title' = "Read a connection between values";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A connect of two ports stays an interface (REQ-SRD-020).";
+            attribute 'Parent' = "REQ-SYN-083";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-045";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-141:Parent:REQ-SYN-083' from 'REQ-SRD-141' to 'REQ-SYN-083';
+        dependency 'REQ-SRD-141:Verified by:TC-CON-045' from 'REQ-SRD-141' to 'TC-CON-045';
+        requirement def <'REQ-SRD-142'> ReqSrd142 {
+            doc /* The StructureReader shall read a class derived from Connection or Interface as a definition of that kind with its two ends in source order. */
+            attribute '@Title' = "Read a definition with ends";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An end has a name, a type and, for a port, whether it is conjugated.";
+            attribute 'Parent' = "REQ-SYN-084, REQ-SYN-087";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046, TC-CON-048";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-142:Parent:REQ-SYN-084' from 'REQ-SRD-142' to 'REQ-SYN-084';
+        dependency 'REQ-SRD-142:Parent:REQ-SYN-087' from 'REQ-SRD-142' to 'REQ-SYN-087';
+        dependency 'REQ-SRD-142:Verified by:TC-CON-046' from 'REQ-SRD-142' to 'TC-CON-046';
+        dependency 'REQ-SRD-142:Verified by:TC-CON-048' from 'REQ-SRD-142' to 'TC-CON-048';
+        requirement def <'REQ-SRD-143'> ReqSrd143 {
+            doc /* The StructureReader shall read the assignment of a call of a definition as a usage of that definition with each resolved end matched to its end by keyword. */
+            attribute '@Title' = "Read a use of a definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The order of the keywords does not matter.";
+            attribute 'Parent' = "REQ-SYN-085, REQ-SYN-088";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046, TC-CON-048";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-143:Parent:REQ-SYN-085' from 'REQ-SRD-143' to 'REQ-SYN-085';
+        dependency 'REQ-SRD-143:Parent:REQ-SYN-088' from 'REQ-SRD-143' to 'REQ-SYN-088';
+        dependency 'REQ-SRD-143:Verified by:TC-CON-046' from 'REQ-SRD-143' to 'TC-CON-046';
+        dependency 'REQ-SRD-143:Verified by:TC-CON-048' from 'REQ-SRD-143' to 'TC-CON-048';
+        requirement def <'REQ-SRD-144'> ReqSrd144 {
+            doc /* The StructureReader shall read an arrow assignment between ports as the interface that a connect assignment with the same ends gives. */
+            attribute '@Title' = "Read an arrow";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One model element for both forms, so the writer cannot tell them apart.";
+            attribute 'Parent' = "REQ-SYN-086";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-047";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-144:Parent:REQ-SYN-086' from 'REQ-SRD-144' to 'REQ-SYN-086';
+        dependency 'REQ-SRD-144:Verified by:TC-CON-047' from 'REQ-SRD-144' to 'TC-CON-047';
+        requirement def <'REQ-SRD-145'> ReqSrd145 {
+            doc /* The StructureReader shall take a port as sending if all directed features of its definition are out and it is not conjugated, or all are in and it is conjugated. */
+            attribute '@Title' = "Direction of a port";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Reading flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "It receives in the two opposite cases; otherwise it both sends and receives, or neither (no directed feature). Inherited features count.";
+            attribute 'Parent' = "REQ-SYN-086";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-047, TC-CON-056, TC-CON-057";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SRD-145:Parent:REQ-SYN-086' from 'REQ-SRD-145' to 'REQ-SYN-086';
+        dependency 'REQ-SRD-145:Verified by:TC-CON-047' from 'REQ-SRD-145' to 'TC-CON-047';
+        dependency 'REQ-SRD-145:Verified by:TC-CON-056' from 'REQ-SRD-145' to 'TC-CON-056';
+        dependency 'REQ-SRD-145:Verified by:TC-CON-057' from 'REQ-SRD-145' to 'TC-CON-057';
         //| ## Assumptions
         //|
         //| none

@@ -21,6 +21,7 @@
 | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
 | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
 | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
+| 15 | Reading flows and links | directed attributes, flows, connections, definitions with ends, the arrow; G-CONNECT.LINK | REQ-SRD-139, REQ-SRD-140, REQ-SRD-141, REQ-SRD-142, REQ-SRD-143, REQ-SRD-144, REQ-SRD-145 |
 
 ## Requirements
 
@@ -1480,6 +1481,97 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SRD-139 – Read a directed attribute
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read a part member annotated Param[In, T] or Param[Out, T] as an attribute of type T with the direction in or out.
+- Rationale: The type is read as for `attribute[T]`.
+- Parent: REQ-SYN-080
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-041
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-140 – Read a flow between values
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read a flow assignment in a part class as a flow with its name, its two resolved ends in the given order and its line.
+- Rationale: Ends resolve as in REQ-SRD-133.
+- Parent: REQ-SYN-082
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-043
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-141 – Read a connection between values
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read a connect assignment whose ends are values as a connection with its name, its two resolved ends and its line.
+- Rationale: A connect of two ports stays an interface (REQ-SRD-020).
+- Parent: REQ-SYN-083
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-045
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-142 – Read a definition with ends
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read a class derived from Connection or Interface as a definition of that kind with its two ends in source order.
+- Rationale: An end has a name, a type and, for a port, whether it is conjugated.
+- Parent: REQ-SYN-084, REQ-SYN-087
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046, TC-CON-048
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-143 – Read a use of a definition
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read the assignment of a call of a definition as a usage of that definition with each resolved end matched to its end by keyword.
+- Rationale: The order of the keywords does not matter.
+- Parent: REQ-SYN-085, REQ-SYN-088
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046, TC-CON-048
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-144 – Read an arrow
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall read an arrow assignment between ports as the interface that a connect assignment with the same ends gives.
+- Rationale: One model element for both forms, so the writer cannot tell them apart.
+- Parent: REQ-SYN-086
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-047
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SRD-145 – Direction of a port
+- Level: low   Subject: StructureReader
+- Group: Reading flows and links
+- Text: The StructureReader shall take a port as sending if all directed features of its definition are out and it is not conjugated, or all are in and it is conjugated.
+- Rationale: It receives in the two opposite cases; otherwise it both sends and receives, or neither (no directed feature). Inherited features count.
+- Parent: REQ-SYN-086
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-047, TC-CON-056, TC-CON-057
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
 
 ## Assumptions
 

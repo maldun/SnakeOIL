@@ -1216,3 +1216,149 @@ Every task: protected material is not touched; a finding gets a unit test first;
 
 Approved by: Mal'Dun Finsterschreck
 Date: 2026-12-27
+
+---
+
+# Plan: G-CONNECT.LINK (values are passed on or linked)
+
+**Requirements:** REQ-SYN-080 to 090, REQ-STR-051 to 058, REQ-DGN-056 to 070 (system, `Binding: fixed`); N-1 REQ-LIB-044 to 047, N-2.1 REQ-SRD-139 to 145, N-3.1 REQ-SWR-073 to 078 (open drafts); REQ-SRD-020 and REQ-LIB-016 as changed by A-99 (proposed); the frozen REQ-SYN-067, 068, 070 and REQ-DGN-031 to 033 as they are. HR-022 to HR-029 (Draft).   **Status:** Draft
+
+**Tests:** `test-spec.md`, "Test cases of G-CONNECT.LINK", TC-CON-041 to 069; test requirements TR-CON-015 to 025. The test code and the test requirements are staged in `staging/connect-link/` (protected paths); maldun installs them with `bash specs/snakeoil/staging/connect-link/install.sh` from the root of this worktree, then commits by path; tag `plan-baseline-connect-link` on that commit.
+
+**Red run (2026-12-28, on `1119f6c` plus the staged tests, scratch copy):** 70 of 82 fail, each for a missing form (unsupported annotation `Param` in a part, unsupported base class `Connection`/`Interface`, no annotation for the arrow or the flow, `connect` refuses values, `Connection` missing from the library). 12 pass already and are correct today: six models run as Python (TC-CON-050) and five pass the four checkers (TC-CON-051) because their forms use only names that exist; the control of TC-CON-051 (the arrow between values is reported) passes. TC-CON-053 (stage 4, pilot) fails at the translation. The checks of the vocabulary (TC-CON-050 to 052) pass against the spike library of question 7 (`Param` a type alias, `Connection` and `Interface` with `dataclass_transform`, `>>` on ports), and with it TC-CON-001 to 010 and TC-LIB-016, 019, 020 stay green.
+
+**Decided in Plan (maldun, 2026-12-28, chat):** question 7: `Param[D, T]` is T for the type checkers, every formula may use a directed attribute, a flow between values is written `flow(source, target)` and the arrow stays between ports; a flow with only one directed end warns like one without a direction; VAL-007 of its own, in the shape of VAL-005; a definition has exactly two ends. Question 10 needs nothing new: the values of HR-007 keep OC-5 without an exception for variants 4 to 9 (tried with all four checkers).
+
+**Interface:** IF-002 v15 (v14 is G-REDEFINE's): the structure model gets a direction on an attribute, a flow, a connection between values, a definition with two ends and a usage of a definition. The field names are T-96's choice; the contract test of v15 is written outside the implementing session after G-REDEFINE is merged (open item 6).
+
+**Split check.** 51 requirements (the signal is 25) and 10 tasks (the signal is 8). Proposal: keep as one goal, as maldun decided at the split check of the goal (2026-12-24): every form shares the rule for ends and the reader module of VALUE, and the two feedback slices are the natural cut (forms first, faults second). If a cut is wanted, it runs between the values (variants 4 to 7, T-95 to T-99) and the ports (variants 8, 9, T-100, T-101).
+
+**Models.** Sonnet for all tasks.
+
+## Deployment and feedback (M51)
+- Environment for the current-state deployment: the owner's machine, unchanged.
+- Deploy command (works from any commit): `PYTHONPATH=src <venv>/bin/python -m snakeoil translate MODEL.pyoil -o OUT.sysml` (in a worktree `<venv>` is that of the main checkout). No new environment or deploy task.
+- Refresh cadence: after every green task, by hand; record: `specs/snakeoil/deployment/current-state.md`.
+- Feedback slices: **Slice 1 = T-95 to T-101** (every variant translates, runs and passes the checkers; maldun can write a model of their own; relax checkpoint). **Slice 2 = T-102 to T-104** (the faults, the example, the pilot).
+- Living prototype (M46): none: no prototype was built; the spike of question 7 (scratch, not kept) stands in for the library part. Reuse map: none.
+- Source of each fact (P26): the requirement files; `architecture.sysml` holds the written links.
+
+## Task list
+| Task | Implements | Green when | Depends on |
+|---|---|---|---|
+| T-95 | the vocabulary | TC-CON-050, 051, 052 | G-REDEFINE merged |
+| T-96 | directed attributes | TC-CON-041, 042 | T-95 |
+| T-97 | flows between values | TC-CON-043, 044 | T-96 |
+| T-98 | connections between values (A-99) | TC-CON-045 | T-96 |
+| T-99 | connections of a defined kind | TC-CON-046 | T-98 |
+| T-100 | interfaces of a defined kind | TC-CON-048 | T-99 |
+| T-101 | the arrow between ports, ends by class, Flashlight | TC-CON-047, 049, 054 | T-97, T-100 |
+| T-102 | faults of directions | TC-CON-055 to 058 | T-101 |
+| T-103 | faults of ends and definitions | TC-CON-059 to 069 | T-101 |
+| T-104 | examples, documents, pilot, all stages | all of TC-CON, TC-CON-053, all stages | T-102, T-103 |
+
+## Tasks (G-CONNECT.LINK)
+
+Every task: protected material is not touched; a finding gets a unit test first; the tests that are green stay green; `format`, `lint`, `types`, `pyright`, `ty`, `constants`, `complexity`, `node-borders` and `unit` are green; one commit by path; an entry in `implementation-log.md`; no `status.md` row (no prototype).
+
+### T-95: The vocabulary
+- Implements: REQ-LIB-044, 045, 046, 047, REQ-SYN-089, 090 (the library part)
+- Tests to turn green: TC-CON-050, 051, 052
+- Touches: `vocabulary.py`, `__init__.py`
+- Depends on: G-REDEFINE merged into `main` and this branch updated (it changes `vocabulary.py`)
+- Demonstrator after this task: the model of every variant runs as Python and passes ruff, mypy --strict, pyright and ty; a misspelt end of `SpeedLink` is reported by the three type checkers.
+- Done when: listed tests green; TC-CON-001 to 010 and TC-LIB-016, 019, 020 unchanged
+- Notes: as in the spike of question 7: `type Param[D, T] = T`; `Connection` and `Interface` under `typing.dataclass_transform(kw_only_default=True)` with an `__init__(**ends)` for the run; `>>` on `PortDef` (typed) and on the placeholder of REQ-LIB-042 (run). `connect` still returns `Interface()`. No `type: ignore` (code standard).
+
+### T-96: Directed attributes
+- Implements: REQ-SYN-080, 081, REQ-STR-051, REQ-SRD-139, REQ-SWR-073
+- Tests to turn green: TC-CON-041, 042
+- Touches: `reader/structure.py` (annotation of a part member), `model.py` (direction of an attribute, IF-002 v15), `writer/structure.py`
+- Depends on: T-95
+- Demonstrator after this task: `torque: Param[Out, float]` is `out attribute torque : Real;`, and a relation that compares `input_torque` translates.
+- Done when: listed tests green, others unchanged
+- Notes: the types of a directed attribute are read as for `attribute[T]`; formulas need no change if the reader resolves a directed attribute as an attribute (check `support/expressions.py`). `Param` in an action class is unchanged.
+
+### T-97: Flows between values
+- Implements: REQ-SYN-082, REQ-STR-052, REQ-SRD-140, REQ-SWR-074, REQ-DGN-057
+- Tests to turn green: TC-CON-043, 044
+- Touches: `reader/connections.py`, `reader/structure.py`, `model.py`, `writer/structure.py`
+- Depends on: T-96
+- Demonstrator after this task: the torque flows from the motor to the gearbox; a flow between two plain speeds is written with a warning.
+- Done when: listed tests green, others unchanged
+- Notes: ends resolve by REQ-SRD-133 (VALUE). In an action class `flow` stays a succession flow (REQ-STR-018).
+
+### T-98: Connections between values
+- Implements: REQ-SYN-083, REQ-STR-053, REQ-SRD-141, REQ-SWR-075; A-99 (REQ-SRD-020, REQ-LIB-016) once approved
+- Tests to turn green: TC-CON-045
+- Touches: `reader/connections.py`, `reader/structure.py` (`interface_end`), `model.py`, `writer/structure.py`
+- Depends on: T-96
+- Demonstrator after this task: `connect(motor.speed, gearbox.input_speed)` is a connection, not a binding.
+- Done when: listed tests green; TC-SRD-019, 020, 023 unchanged
+
+### T-99: Connections of a defined kind
+- Implements: REQ-SYN-084, 085, REQ-STR-054, 055, REQ-SRD-142, 143, REQ-SWR-076, 077
+- Tests to turn green: TC-CON-046
+- Touches: `reader/structure.py` (base class `Connection`), `reader/connections.py`, `model.py`, `writer/structure.py`
+- Depends on: T-98
+- Demonstrator after this task: `SpeedLink` is a connection definition, and its use binds each speed to its end in the order of the definition.
+- Done when: listed tests green, others unchanged
+
+### T-100: Interfaces of a defined kind
+- Implements: REQ-SYN-087, 088, REQ-STR-057, 058, REQ-SWR-078 (and REQ-SRD-142, 143, REQ-SWR-077 for interfaces)
+- Tests to turn green: TC-CON-048
+- Touches: `reader/structure.py` (base class `Interface`), `reader/connections.py`, `writer/structure.py`
+- Depends on: T-99
+- Demonstrator after this task: `Shaft` is an interface definition with two port ends, and `shaft_link` is an interface of that kind.
+
+### T-101: The arrow between ports
+- Implements: REQ-SYN-086, REQ-STR-056, REQ-SRD-144, 145
+- Tests to turn green: TC-CON-047, 049, 054
+- Touches: `reader/connections.py`, `reader/structure.py`
+- Depends on: T-97, T-100
+- Demonstrator after this task: **slice 1 complete**: `motor.shaft >> gearbox.shaft` gives the interface of `connect`, also in the Flashlight port; every variant can be written by the class.
+- Done when: listed tests green, others unchanged; TC-CON-054 needs `third_party`
+- Notes: the arrow becomes the same model element as `connect` (REQ-SRD-144), so the writer is not touched.
+
+### T-102: Faults of directions
+- Implements: REQ-DGN-056, 058, 059, 060
+- Tests to turn green: TC-CON-055, 056, 057, 058
+- Touches: `reader/connections.py`, constants in `support/`
+- Depends on: T-101
+- Demonstrator after this task: a reversed flow and a reversed arrow stop the run; the arrow at a two-way port shows `connect(...)`, the arrow between values shows `flow(...)`.
+- Done when: listed tests green, others unchanged, each fault gives one message only
+
+### T-103: Faults of ends and definitions
+- Implements: REQ-DGN-061 to 070; REQ-DGN-031 to 033 for the new forms
+- Tests to turn green: TC-CON-059 to 069
+- Touches: `reader/connections.py`, `reader/structure.py`, constants in `support/`
+- Depends on: T-101
+- Demonstrator after this task: a misspelt, missing or doubled end of `SpeedLink`, a text flowing into a number and a definition of three ends each stop the run with their name and line.
+- Done when: listed tests green, others unchanged, each fault gives one message only
+- Notes: a keyword given twice is no syntax error for `ast.parse` (tried 2026-12-28); the reader has to see it. Types fit as in REQ-DGN-035; no judging by mypy or the pilot (TR-CON-024).
+
+### T-104: Examples, documents, pilot, all stages
+- Implements: the measures HR-026 to HR-029 (examples in the repository)
+- Tests to turn green: all TC-CON, TC-CON-053 (stage 4), the checks of the shipped examples, all stages
+- Touches: `examples/` (one original model of variants 4 to 9), `README.md` ("Connecting values and ports"), `docs/`, `CHANGELOG.md`, `deployment/current-state.md`, `ideas/attribute_connections_sketch.pyoil` (variant 4 written with `flow`, the `noqa` lines replaced by values)
+- Depends on: T-102, T-103
+- Demonstrator after this task: **slice 2 complete**: the shipped example translates, the pilot accepts it, and it passes the checkers.
+- Done when: all stages green
+
+## Open before the plan gate (maldun)
+1. Approve HR-022 to HR-029 (Draft) and the goal record (exit criterion with VAL-007).
+2. Review the requirements by group (groups 36 to 40 of `requirements.md`; the node groups "Vocabulary of flows and links", "Reading flows and links", "Writing flows and links").
+3. Approve or reject A-99 (`amendment-a99-connect-between-values.md`).
+4. Read the scenarios TC-CON-041 to 069 and the test requirements TR-CON-015 to 025; then run `bash specs/snakeoil/staging/connect-link/install.sh` from the worktree root, commit by path and tag `plan-baseline-connect-link`.
+5. Binding: the system requirements are proposed as fixed, the node requirements as open (`binding-map.md`, rows of G-CONNECT.LINK); sign.
+6. IF-002 v15 contract test: after G-REDEFINE is merged (v14), as a staged amendment, before T-96 starts.
+7. Prototype tests: none ran; proposal of waivers in `goals/G-CONNECT.LINK/plan-gate-proposals.md`.
+8. Merge order: G-REDEFINE first (it changes `vocabulary.py`, `writer/structure.py`, `support/` and the same spec documents). Expect conflicts in `requirements.md` (group numbers 36 to 40 and the free IDs), `plan.md`, `test-spec.md`, `test-requirements.md` (group number), `binding-map.md` and the generated `specification.sysml`. The IDs used here were free on all local branches on 2026-12-28 (highest: REQ-SYN-079, REQ-STR-050, REQ-DGN-055, REQ-SRD-138, REQ-SWR-072, REQ-LIB-043, HR-021, TC-CON-040, TR-CON-014, VAL-006, A-98, T-94).
+
+## Not part of this plan
+- Flows between ports, and connections with more than two ends (later goals).
+- Attributes, constraints and flows inside a definition of a connection or interface.
+- Deeper paths as ends (`a.b.c`), as in VALUE.
+
+Approved by:
+Date:

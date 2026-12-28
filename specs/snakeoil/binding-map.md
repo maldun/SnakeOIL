@@ -173,6 +173,57 @@
 | REQ-IMP-024 |  | SnakeOILSystem | HR-018 | set at drafting | scenario is the witness | TC-IMP-024 | fixed |  |  |
 | REQ-IMP-025 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-027 | fixed |  |  |
 | REQ-IMP-026 |  | SnakeOILSystem | HR-016 | set by A-91 | scenario is the witness | TC-IMP-028 | fixed |  |  |
+| REQ-SYN-080 |  | SnakeOILSystem | HR-023 | set at drafting | scenario is the witness | TC-CON-041 | fixed |  |  |
+| REQ-SYN-081 |  | SnakeOILSystem | HR-023 | set at drafting | scenario is the witness | TC-CON-042 | fixed |  |  |
+| REQ-SYN-082 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-043, TC-CON-044 | fixed |  |  |
+| REQ-SYN-083 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-045 | fixed |  |  |
+| REQ-SYN-084 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-046 | fixed |  |  |
+| REQ-SYN-085 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-046 | fixed |  |  |
+| REQ-SYN-086 |  | SnakeOILSystem | HR-022, HR-024 | set at drafting | scenario is the witness | TC-CON-047 | fixed |  |  |
+| REQ-SYN-087 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-048 | fixed |  |  |
+| REQ-SYN-088 |  | SnakeOILSystem | HR-022 | set at drafting | scenario is the witness | TC-CON-048 | fixed |  |  |
+| REQ-SYN-089 |  | SnakeOILSystem | HR-028 | set at drafting | scenario is the witness | TC-CON-050 | fixed |  |  |
+| REQ-SYN-090 |  | SnakeOILSystem | HR-028 | set at drafting | scenario is the witness | TC-CON-051 | fixed |  |  |
+| REQ-STR-051 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-041 | fixed |  |  |
+| REQ-STR-052 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-043 | fixed |  |  |
+| REQ-STR-053 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-045 | fixed |  |  |
+| REQ-STR-054 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-046 | fixed |  |  |
+| REQ-STR-055 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-046 | fixed |  |  |
+| REQ-STR-056 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-047, TC-CON-054 | fixed |  |  |
+| REQ-STR-057 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-048 | fixed |  |  |
+| REQ-STR-058 |  | SnakeOILSystem | HR-022, HR-026 | set at drafting | scenario is the witness | TC-CON-048 | fixed |  |  |
+| REQ-DGN-056 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-055 | fixed |  |  |
+| REQ-DGN-057 |  | SnakeOILSystem | HR-024 | set at drafting | scenario is the witness | TC-CON-044 | fixed |  |  |
+| REQ-DGN-058 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-056 | fixed |  |  |
+| REQ-DGN-059 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-057 | fixed |  |  |
+| REQ-DGN-060 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-058 | fixed |  |  |
+| REQ-DGN-061 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-059 | fixed |  |  |
+| REQ-DGN-062 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-060 | fixed |  |  |
+| REQ-DGN-063 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-061 | fixed |  |  |
+| REQ-DGN-064 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-062 | fixed |  |  |
+| REQ-DGN-065 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-063 | fixed |  |  |
+| REQ-DGN-066 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-064 | fixed |  |  |
+| REQ-DGN-067 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-065 | fixed |  |  |
+| REQ-DGN-068 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-066 | fixed |  |  |
+| REQ-DGN-069 |  | SnakeOILSystem | HR-024 | set at drafting | scenario is the witness | TC-CON-067 | fixed |  |  |
+| REQ-DGN-070 |  | SnakeOILSystem | HR-025 | set at drafting | scenario is the witness | TC-CON-068 | fixed |  |  |
+| REQ-LIB-044 |  | LanguageLib | REQ-SYN-084, REQ-SYN-085 | candidate fixed | held by TC-CON-052: an editor shows a wrong end | TC-CON-050, TC-CON-052 | open |  |  |
+| REQ-LIB-045 |  | LanguageLib | REQ-SYN-087, REQ-SYN-088 | candidate fixed | held by TC-CON-052: an editor shows a wrong end | TC-CON-050, TC-CON-052 | open |  |  |
+| REQ-LIB-046 |  | LanguageLib | REQ-SYN-080, REQ-SYN-081 | candidate fixed | decision of question 7; held by TC-CON-042, 051 | TC-CON-051 | open |  |  |
+| REQ-LIB-047 |  | LanguageLib | REQ-SYN-086 | candidate open | held by REQ-SYN-086 | TC-CON-050, TC-CON-051 | open |  |  |
+| REQ-SRD-139 |  | StructureReader | REQ-SYN-080 | candidate open | held by REQ-SYN-080 | TC-CON-041 | open |  |  |
+| REQ-SRD-140 |  | StructureReader | REQ-SYN-082 | candidate open | held by REQ-SYN-082 | TC-CON-043 | open |  |  |
+| REQ-SRD-141 |  | StructureReader | REQ-SYN-083 | candidate open | held by REQ-SYN-083 | TC-CON-045 | open |  |  |
+| REQ-SRD-142 |  | StructureReader | REQ-SYN-084, REQ-SYN-087 | candidate open | held by REQ-SYN-084, REQ-SYN-087 | TC-CON-046, TC-CON-048 | open |  |  |
+| REQ-SRD-143 |  | StructureReader | REQ-SYN-085, REQ-SYN-088 | candidate open | held by REQ-SYN-085, REQ-SYN-088 | TC-CON-046, TC-CON-048 | open |  |  |
+| REQ-SRD-144 |  | StructureReader | REQ-SYN-086 | candidate open | held by REQ-SYN-086 | TC-CON-047 | open |  |  |
+| REQ-SRD-145 |  | StructureReader | REQ-SYN-086 | candidate fixed | the rule says which port sends; held by TC-CON-047, 056, 057 | TC-CON-047, TC-CON-056, TC-CON-057 | open |  |  |
+| REQ-SWR-073 |  | StructureWriter | REQ-STR-051 | candidate open | held by REQ-STR-051 | TC-CON-041 | open |  |  |
+| REQ-SWR-074 |  | StructureWriter | REQ-STR-052 | candidate open | held by REQ-STR-052 | TC-CON-043 | open |  |  |
+| REQ-SWR-075 |  | StructureWriter | REQ-STR-053 | candidate open | held by REQ-STR-053 | TC-CON-045 | open |  |  |
+| REQ-SWR-076 |  | StructureWriter | REQ-STR-054 | candidate open | held by REQ-STR-054 | TC-CON-046 | open |  |  |
+| REQ-SWR-077 |  | StructureWriter | REQ-STR-055, REQ-STR-058 | candidate open | held by REQ-STR-055, REQ-STR-058 | TC-CON-046, TC-CON-048 | open |  |  |
+| REQ-SWR-078 |  | StructureWriter | REQ-STR-057 | candidate open | held by REQ-STR-057 | TC-CON-048 | open |  |  |
 
 ---
 
@@ -296,4 +347,33 @@ Share fixed: 24 of 25. All of them are in the root node: this goal adds no low-l
 
 Reviewed by: Mal'Dun Finsterschreck
 Date: 2026-12-27
+Iteration: 0 (plan gate)
+
+---
+
+# Binding map: G-CONNECT.LINK
+
+Sign with: M-x requirement-sign
+
+Fixed: the requirement must survive a rebuild and has protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
+
+No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-041 to 069; nothing is validated yet. The vocabulary rows were tried in the spike of question 7 (2026-12-28, scratch, not kept).
+
+Scope: the 51 requirements this goal adds (34 of the root node, 17 low-level). The rows are in the table "Map of both goals" at the top of this file. REQ-SRD-020 and REQ-LIB-016, changed by A-99 if it is approved, keep their bindings. IF-002 v15 is fixed as an interface between nodes.
+
+## Decide these (the short list)
+| To decide | Proposal | Question |
+|---|---|---|
+| REQ-LIB-044, REQ-LIB-045 | open → **fixed** | TC-CON-052 asks that mypy, pyright and ty report a wrong end of a `Connection` or `Interface` call. That is what an author sees in the editor. Keep it fixed? |
+| REQ-LIB-046 | open → **fixed** | Question 7: `Param[D, T]` is T for the type checkers. If a rebuild made it a class again, a method that compares a directed attribute would fail the checkers. |
+| REQ-SRD-145 | open → **fixed** | Which port sends: all directed features out and not conjugated, or all in and conjugated. The error messages of the arrow depend on it. |
+
+Share fixed if all four are taken: 4 of the 17 low-level requirements (24 %). The 34 requirements of the root node are all fixed.
+
+## History
+| Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
+|---|---|---|---|---|---|---|
+
+Reviewed by:
+Date:
 Iteration: 0 (plan gate)

@@ -37,6 +37,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 10 | Interface contracts | What the node hands to others | IF-008 |
         //| | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
         //| | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
+        //| | 13 | Writing flows and links | directed attributes, flows, connections and definitions with ends; G-CONNECT.LINK | REQ-SWR-073, REQ-SWR-074, REQ-SWR-075, REQ-SWR-076, REQ-SWR-077, REQ-SWR-078 |
         //|
         //| ## Requirements
         //|
@@ -1216,6 +1217,113 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         }
         dependency 'REQ-SWR-071:Parent:REQ-SYN-078' from 'REQ-SWR-071' to 'REQ-SYN-078';
         dependency 'REQ-SWR-071:Verified by:TC-CON-031' from 'REQ-SWR-071' to 'TC-CON-031';
+        requirement def <'REQ-SWR-073'> ReqSwr073 {
+            doc /* The StructureWriter shall write a directed attribute as `in attribute name : Type;` or `out attribute name : Type;`. */
+            attribute '@Title' = "Write a directed attribute";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With a value as for an attribute.";
+            attribute 'Parent' = "REQ-STR-051";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-041";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-073:Parent:REQ-STR-051' from 'REQ-SWR-073' to 'REQ-STR-051';
+        dependency 'REQ-SWR-073:Verified by:TC-CON-041' from 'REQ-SWR-073' to 'TC-CON-041';
+        requirement def <'REQ-SWR-074'> ReqSwr074 {
+            doc /* The StructureWriter shall write a flow as `flow name from a to b;` with quoted names where SysML needs them. */
+            attribute '@Title' = "Write a flow";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Not `succession flow`, which is the form of actions.";
+            attribute 'Parent' = "REQ-STR-052";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-043";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-074:Parent:REQ-STR-052' from 'REQ-SWR-074' to 'REQ-STR-052';
+        dependency 'REQ-SWR-074:Verified by:TC-CON-043' from 'REQ-SWR-074' to 'TC-CON-043';
+        requirement def <'REQ-SWR-075'> ReqSwr075 {
+            doc /* The StructureWriter shall write a connection as `connection name connect a to b;`. */
+            attribute '@Title' = "Write a connection";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Parent' = "REQ-STR-053";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-045";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-075:Parent:REQ-STR-053' from 'REQ-SWR-075' to 'REQ-STR-053';
+        dependency 'REQ-SWR-075:Verified by:TC-CON-045' from 'REQ-SWR-075' to 'TC-CON-045';
+        requirement def <'REQ-SWR-076'> ReqSwr076 {
+            doc /* The StructureWriter shall write a connection definition as `connection def Name { end attribute a : T; end attribute b : T; }`. */
+            attribute '@Title' = "Write a connection definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One end per line.";
+            attribute 'Parent' = "REQ-STR-054";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-076:Parent:REQ-STR-054' from 'REQ-SWR-076' to 'REQ-STR-054';
+        dependency 'REQ-SWR-076:Verified by:TC-CON-046' from 'REQ-SWR-076' to 'TC-CON-046';
+        requirement def <'REQ-SWR-077'> ReqSwr077 {
+            doc /* The StructureWriter shall write a usage of a definition as `connection` or `interface`, `name : Def connect e1 ::> a to e2 ::> b;`, ends in the order of the definition. */
+            attribute '@Title' = "Write a usage of a definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Parent' = "REQ-STR-055, REQ-STR-058";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046, TC-CON-048";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-077:Parent:REQ-STR-055' from 'REQ-SWR-077' to 'REQ-STR-055';
+        dependency 'REQ-SWR-077:Parent:REQ-STR-058' from 'REQ-SWR-077' to 'REQ-STR-058';
+        dependency 'REQ-SWR-077:Verified by:TC-CON-046' from 'REQ-SWR-077' to 'TC-CON-046';
+        dependency 'REQ-SWR-077:Verified by:TC-CON-048' from 'REQ-SWR-077' to 'TC-CON-048';
+        requirement def <'REQ-SWR-078'> ReqSwr078 {
+            doc /* The StructureWriter shall write an interface definition as `interface def Name { end port a : P; end port b : ~P; }`, with `~` only for a conjugated end. */
+            attribute '@Title' = "Write an interface definition";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Writing flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Parent' = "REQ-STR-057";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-048";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SWR-078:Parent:REQ-STR-057' from 'REQ-SWR-078' to 'REQ-STR-057';
+        dependency 'REQ-SWR-078:Verified by:TC-CON-048' from 'REQ-SWR-078' to 'TC-CON-048';
         //| ## Assumptions
         //|
         //| none

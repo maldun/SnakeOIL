@@ -19,6 +19,7 @@
 | 10 | Interface contracts | What the node hands to others | IF-008 |
 | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
 | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
+| 13 | Writing flows and links | directed attributes, flows, connections and definitions with ends; G-CONNECT.LINK | REQ-SWR-073, REQ-SWR-074, REQ-SWR-075, REQ-SWR-076, REQ-SWR-077, REQ-SWR-078 |
 
 ## Requirements
 
@@ -855,6 +856,81 @@
 - Binding: fixed
 - Status: Approved
 - History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SWR-073 – Write a directed attribute
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write a directed attribute as `in attribute name : Type;` or `out attribute name : Type;`.
+- Rationale: With a value as for an attribute.
+- Parent: REQ-STR-051
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-041
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SWR-074 – Write a flow
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write a flow as `flow name from a to b;` with quoted names where SysML needs them.
+- Rationale: Not `succession flow`, which is the form of actions.
+- Parent: REQ-STR-052
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-043
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SWR-075 – Write a connection
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write a connection as `connection name connect a to b;`.
+- Parent: REQ-STR-053
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-045
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SWR-076 – Write a connection definition
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write a connection definition as `connection def Name { end attribute a : T; end attribute b : T; }`.
+- Rationale: One end per line.
+- Parent: REQ-STR-054
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SWR-077 – Write a usage of a definition
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write a usage of a definition as `connection` or `interface`, `name : Def connect e1 ::> a to e2 ::> b;`, ends in the order of the definition.
+- Parent: REQ-STR-055, REQ-STR-058
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-046, TC-CON-048
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### REQ-SWR-078 – Write an interface definition
+- Level: low   Subject: StructureWriter
+- Group: Writing flows and links
+- Text: The StructureWriter shall write an interface definition as `interface def Name { end port a : P; end port b : ~P; }`, with `~` only for a conjugated end.
+- Parent: REQ-STR-057
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-048
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
 
 ## Assumptions
 

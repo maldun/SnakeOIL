@@ -234,6 +234,86 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-12-27
 
+### HR-022 – Forms for passing on and linking values and ports
+- Kind: design
+- Parent: FR-1, FR-3
+- Text: The language shall state a flow with `flow(a, b)`, a link with `connect(a, b)`, a link or interface of a kind defined in the model with a class derived from `Connection` or `Interface` and a call with one keyword per end, and an interface between ports with `a >> b`.
+- Rationale: Variants 4 to 9 of `ideas/attribute_connections_sketch.pyoil`. The arrow only where both ends have a direction (maldun, 2026-12-24); between values `flow` is the form (question 7, maldun, 2026-12-28). A definition has exactly two ends (maldun, 2026-12-28). Ends are named as in HR-006 and have values as in HR-007.
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-023 – A directed attribute is a plain value for the checkers
+- Kind: rule
+- Parent: FR-1, FR-24
+- Text: The language library shall make `Param[In, T]` and `Param[Out, T]` the type T for type checkers, so that every formula may use a directed attribute.
+- Rationale: Question 7 of G-CONNECT, decided by maldun on 2026-12-28 after a try with ruff, mypy --strict, pyright, ty and Python: with `Param` as a class of its own the arrow works, but a method with `self` and a typed requirement function that compare a directed attribute fail in all three type checkers; as a plain value every formula passes and the arrow between values fails, so it is not offered.
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-024 – Directions of flows and arrows
+- Kind: rule
+- Parent: FR-3, FR-13
+- Text: The translator shall take the direction of a flow from the declarations of its ends and the direction of an arrow from the port definitions, and warn where a flow end has no direction.
+- Rationale: Questions 4 and 6 of G-CONNECT; a flow with only one directed end warns too (maldun, 2026-12-28). A port sends when all its directed features go out of it, after conjugation.
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-025 – Faults of flows and links stop the run
+- Kind: rule
+- Parent: FR-13, NFR-3
+- Text: The translator shall stop, naming file, line and name, for a flow or arrow against the directions, an arrow at a port that both sends and receives, an end that does not exist, an end of a kind left out, unknown or given twice, and types that do not fit.
+- Rationale: OC-4 of G-CONNECT.LINK. The pilot accepts reversed flows, reversed interfaces and out to out without a warning (tried 2026-12-24), so the translator checks.
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-026 – Measure: the result of flows and links
+- Kind: measure
+- Parent: FR-2, FR-3
+- Text: Each form of variants 4 to 9 in an example model shall appear in the result as the expected SysML v2 statement, accepted by the reference tooling.
+- Rationale: As HR-009 for VALUE.
+- Method: One example model per variant; translate, compare the statements with the SysML of the sketch (`#|` lines), run the pilot.
+- Metric: Every statement as expected; the pilot reports 0 errors and 0 warnings for variants 4 and 6 to 9, and only its own warnings, if any, for variant 5.
+- Reference: Pinned pilot release 2026-09.1; examples in the repository.
+- Detail in: TC-CON-041, 043 to 048, 053
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-027 – Measure: faults of flows and links
+- Kind: measure
+- Parent: FR-13, NFR-3
+- Text: Each fault of HR-025 shall stop the run with a message that names its place.
+- Rationale: As HR-010 for VALUE.
+- Method: One faulty model per fault of HR-025, translated by the command.
+- Metric: All of them: exit code not 0, the message names file, line and name, 0 output files.
+- Reference: Python 3.12; fixtures in the tests.
+- Detail in: TC-CON-055 to 069
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-028 – Measure: ordinary tools for flows and links
+- Kind: measure
+- Parent: FR-1, FR-24
+- Text: The example models of variants 4 to 9, and a model whose formulas use a directed attribute, shall pass the ordinary tools and run as ordinary programs.
+- Rationale: OC-5 of G-CONNECT.LINK, without an exception (question 10, as decided for VALUE).
+- Method: The models of HR-026 and the model of TC-CON-042, each run by Python and checked by ruff, mypy --strict, pyright and ty.
+- Metric: 0 findings of the four checkers and no exception when run.
+- Reference: Versions of `requirements-dev.lock`; the project's `ruff.toml`.
+- Detail in: TC-CON-050, 051
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
+### HR-029 – Measure: the arrow in the Flashlight example
+- Kind: measure
+- Parent: FR-10
+- Text: The interface of the OMG Flashlight example, written with the arrow, shall state the same as the original.
+- Rationale: `ideas/connect-omg-examples.md`: the only public example for these forms is the one for variant 8; none was found for variants 4 to 7, and none was looked for variant 9.
+- Method: `userToFlashlight` of `examples/Flashlight Example`, written with `>>` in the port of the structure half (`third_party/omg-ports`), translated and compared with the `connect` form and with the original.
+- Metric: The same text as the `connect` form; the ends in the order of the original.
+- Reference: `third_party/omg-examples`, release 2026-09.1, fetched, not committed.
+- Detail in: TC-CON-054
+- Status: Draft
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 
 ## 4. Split proposal

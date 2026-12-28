@@ -60,6 +60,11 @@ package Spec_snakeoil {
         //| | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
         //| | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
         //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
+        //| | 36 | Flows and links between values | Directed attributes, flows, links and links of a kind defined in the model (variants 4 to 7). Suggestion: discuss – this is what a programmer types | REQ-SYN-080, REQ-SYN-081, REQ-SYN-082, REQ-SYN-083, REQ-SYN-084, REQ-SYN-085, REQ-SYN-089, REQ-SYN-090 |
+        //| | 37 | Arrow and interface definitions | The arrow between ports and interfaces of a kind defined in the model (variants 8, 9). Suggestion: discuss – this is what a programmer types | REQ-SYN-086, REQ-SYN-087, REQ-SYN-088 |
+        //| | 38 | Translation of flows and links | The SysML written for them. Suggestion: discuss – other tools read this output | REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-054, REQ-STR-055, REQ-STR-056, REQ-STR-057, REQ-STR-058 |
+        //| | 39 | Directions of flows and arrows | Directions of flows and arrows: errors and the warning. Suggestion: discuss – these are the messages the author sees | REQ-DGN-056, REQ-DGN-057, REQ-DGN-058, REQ-DGN-059, REQ-DGN-060 |
+        //| | 40 | Faults of links and definitions | Ends and definitions that do not fit. Suggestion: discuss – these are the messages the author sees | REQ-DGN-061, REQ-DGN-062, REQ-DGN-063, REQ-DGN-064, REQ-DGN-065, REQ-DGN-066, REQ-DGN-067, REQ-DGN-068, REQ-DGN-069, REQ-DGN-070 |
         //|
         //| ## Requirements
         //|
@@ -3995,6 +4000,663 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-044:Parent:HR-008' from 'REQ-DGN-044' to 'HR-008';
         dependency 'REQ-DGN-044:Verified by:TC-CON-025' from 'REQ-DGN-044' to 'TC-CON-025';
         dependency 'REQ-DGN-044:Verified by:TC-CON-029' from 'REQ-DGN-044' to 'TC-CON-029';
+        requirement def <'REQ-SYN-080'> ReqSyn080 {
+            doc /* The SnakeOILSystem shall accept a member of a part class annotated Param[In, T] or Param[Out, T] as an attribute of type T with that direction. */
+            attribute '@Title' = "Directed attribute";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 4. Example: `torque: Param[Out, float]`. The forms of a value of an attribute stay as they are.";
+            attribute 'Parent' = "HR-023";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-041";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-080:Parent:HR-023' from 'REQ-SYN-080' to 'HR-023';
+        dependency 'REQ-SYN-080:Verified by:TC-CON-041' from 'REQ-SYN-080' to 'TC-CON-041';
+        requirement def <'REQ-SYN-081'> ReqSyn081 {
+            doc /* The SnakeOILSystem shall accept a directed attribute in a formula wherever an attribute of the same type is accepted. */
+            attribute '@Title' = "Directed attribute in a formula";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 7 of G-CONNECT (maldun, 2026-12-28): relations, formulas at a declaration, constraints of requirements and guards. Example: `assert_constraint(lambda g: g.gearbox.input_torque <= g.max_torque)`.";
+            attribute 'Parent' = "HR-023";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-042";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-081:Parent:HR-023' from 'REQ-SYN-081' to 'HR-023';
+        dependency 'REQ-SYN-081:Verified by:TC-CON-042' from 'REQ-SYN-081' to 'TC-CON-042';
+        requirement def <'REQ-SYN-082'> ReqSyn082 {
+            doc /* The SnakeOILSystem shall accept an assignment of flow(source, target) in a part class whose two ends are values as a flow from source to target. */
+            attribute '@Title' = "Flow between values";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variants 4 and 5. Example: `torque_flow = flow(motor.torque, gearbox.input_torque)`. The direction is read from the declarations, not from an arrow (question 7).";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-043, TC-CON-044";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-082:Parent:HR-022' from 'REQ-SYN-082' to 'HR-022';
+        dependency 'REQ-SYN-082:Verified by:TC-CON-043' from 'REQ-SYN-082' to 'TC-CON-043';
+        dependency 'REQ-SYN-082:Verified by:TC-CON-044' from 'REQ-SYN-082' to 'TC-CON-044';
+        requirement def <'REQ-SYN-083'> ReqSyn083 {
+            doc /* The SnakeOILSystem shall accept an assignment of connect(first, second) in a part class whose two ends are values as a connection of the two values. */
+            attribute '@Title' = "Connection between values";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 6. Example: `speed_link = connect(motor.speed, gearbox.input_speed)`. It does not say that the values are equal; `bind` says that.";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-045";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-083:Parent:HR-022' from 'REQ-SYN-083' to 'HR-022';
+        dependency 'REQ-SYN-083:Verified by:TC-CON-045' from 'REQ-SYN-083' to 'TC-CON-045';
+        requirement def <'REQ-SYN-084'> ReqSyn084 {
+            doc /* The SnakeOILSystem shall accept a class derived from Connection with exactly two members annotated as attributes as a connection definition with these two ends. */
+            attribute '@Title' = "Connection definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 7. Example: `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`. An end may be typed as an attribute of a part may be.";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-084:Parent:HR-022' from 'REQ-SYN-084' to 'HR-022';
+        dependency 'REQ-SYN-084:Verified by:TC-CON-046' from 'REQ-SYN-084' to 'TC-CON-046';
+        requirement def <'REQ-SYN-085'> ReqSyn085 {
+            doc /* The SnakeOILSystem shall accept an assignment of a call of a connection definition with one keyword argument per end, each a value, as a connection of that kind. */
+            attribute '@Title' = "Connection of a defined kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 7. Example: `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`.";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-085:Parent:HR-022' from 'REQ-SYN-085' to 'HR-022';
+        dependency 'REQ-SYN-085:Verified by:TC-CON-046' from 'REQ-SYN-085' to 'TC-CON-046';
+        requirement def <'REQ-SYN-086'> ReqSyn086 {
+            doc /* The SnakeOILSystem shall accept an assignment of first >> second in a part class whose two ends are ports as the interface that connect(first, second) gives. */
+            attribute '@Title' = "Arrow between ports";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Arrow and interface definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 8 and OC-6. Example: `shaft_link = motor.shaft >> gearbox.shaft`. The arrow goes from the port that sends to the port that receives (HR-024).";
+            attribute 'Parent' = "HR-022, HR-024";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-047";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-086:Parent:HR-022' from 'REQ-SYN-086' to 'HR-022';
+        dependency 'REQ-SYN-086:Parent:HR-024' from 'REQ-SYN-086' to 'HR-024';
+        dependency 'REQ-SYN-086:Verified by:TC-CON-047' from 'REQ-SYN-086' to 'TC-CON-047';
+        requirement def <'REQ-SYN-087'> ReqSyn087 {
+            doc /* The SnakeOILSystem shall accept a class derived from Interface with exactly two members typed by a port definition, plain or conjugated, as an interface definition with these two ends. */
+            attribute '@Title' = "Interface definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Arrow and interface definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 9. Example: `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`. `connect` still returns a plain `Interface`.";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-048";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-087:Parent:HR-022' from 'REQ-SYN-087' to 'HR-022';
+        dependency 'REQ-SYN-087:Verified by:TC-CON-048' from 'REQ-SYN-087' to 'TC-CON-048';
+        requirement def <'REQ-SYN-088'> ReqSyn088 {
+            doc /* The SnakeOILSystem shall accept an assignment of a call of an interface definition with one keyword argument per end, each a port, as an interface of that kind. */
+            attribute '@Title' = "Interface of a defined kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Arrow and interface definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variant 9. Example: `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)`.";
+            attribute 'Parent' = "HR-022";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-048";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-088:Parent:HR-022' from 'REQ-SYN-088' to 'HR-022';
+        dependency 'REQ-SYN-088:Verified by:TC-CON-048' from 'REQ-SYN-088' to 'TC-CON-048';
+        requirement def <'REQ-SYN-089'> ReqSyn089 {
+            doc /* The SnakeOILSystem shall let a model that uses the forms of variants 4 to 9 run as an ordinary Python program without an exception. */
+            attribute '@Title' = "Flows and links run as Python";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5. The arrow is evaluated in the class body when the model runs; the other forms are calls.";
+            attribute 'Parent' = "HR-028";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-050";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-089:Parent:HR-028' from 'REQ-SYN-089' to 'HR-028';
+        dependency 'REQ-SYN-089:Verified by:TC-CON-050' from 'REQ-SYN-089' to 'TC-CON-050';
+        requirement def <'REQ-SYN-090'> ReqSyn090 {
+            doc /* The SnakeOILSystem shall let a model that uses the forms of variants 4 to 9 pass ruff, mypy --strict, pyright and ty without findings. */
+            attribute '@Title' = "Flows and links pass the ordinary checkers";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Flows and links between values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5 and question 10: with the values of HR-007 no exception is needed (tried 2026-12-28, scratch, not kept).";
+            attribute 'Parent' = "HR-028";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-051";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-SYN-090:Parent:HR-028' from 'REQ-SYN-090' to 'HR-028';
+        dependency 'REQ-SYN-090:Verified by:TC-CON-051' from 'REQ-SYN-090' to 'TC-CON-051';
+        requirement def <'REQ-STR-051'> ReqStr051 {
+            doc /* The SnakeOILSystem shall write a directed attribute as an attribute usage with the direction in or out before the keyword attribute. */
+            attribute '@Title' = "Directed attribute in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `out attribute torque : Real;`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-041";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-051:Parent:HR-022' from 'REQ-STR-051' to 'HR-022';
+        dependency 'REQ-STR-051:Parent:HR-026' from 'REQ-STR-051' to 'HR-026';
+        dependency 'REQ-STR-051:Verified by:TC-CON-041' from 'REQ-STR-051' to 'TC-CON-041';
+        requirement def <'REQ-STR-052'> ReqStr052 {
+            doc /* The SnakeOILSystem shall write each flow between values as a SysML flow from its source to its target in the part definition, in source order. */
+            attribute '@Title' = "Flow in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `flow torque_flow from motor.torque to gearbox.input_torque;`. In an action class `flow` stays a succession flow (REQ-STR-018).";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-043";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-052:Parent:HR-022' from 'REQ-STR-052' to 'HR-022';
+        dependency 'REQ-STR-052:Parent:HR-026' from 'REQ-STR-052' to 'HR-026';
+        dependency 'REQ-STR-052:Verified by:TC-CON-043' from 'REQ-STR-052' to 'TC-CON-043';
+        requirement def <'REQ-STR-053'> ReqStr053 {
+            doc /* The SnakeOILSystem shall write each connection between values as a SysML connection usage of its two ends, in source order. */
+            attribute '@Title' = "Connection in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connection speed_link connect motor.speed to gearbox.input_speed;`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-045";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-053:Parent:HR-022' from 'REQ-STR-053' to 'HR-022';
+        dependency 'REQ-STR-053:Parent:HR-026' from 'REQ-STR-053' to 'HR-026';
+        dependency 'REQ-STR-053:Verified by:TC-CON-045' from 'REQ-STR-053' to 'TC-CON-045';
+        requirement def <'REQ-STR-054'> ReqStr054 {
+            doc /* The SnakeOILSystem shall write a connection definition as a SysML connection definition with one end attribute per end, in source order. */
+            attribute '@Title' = "Connection definition in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connection def SpeedLink { end attribute driving : Real; end attribute driven : Real; }`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-054:Parent:HR-022' from 'REQ-STR-054' to 'HR-022';
+        dependency 'REQ-STR-054:Parent:HR-026' from 'REQ-STR-054' to 'HR-026';
+        dependency 'REQ-STR-054:Verified by:TC-CON-046' from 'REQ-STR-054' to 'TC-CON-046';
+        requirement def <'REQ-STR-055'> ReqStr055 {
+            doc /* The SnakeOILSystem shall write a connection of a defined kind as a connection usage typed by the definition, each value bound to its end, ends in the order of the definition. */
+            attribute '@Title' = "Connection of a kind in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`, also if the keywords are given in the other order.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-046";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-055:Parent:HR-022' from 'REQ-STR-055' to 'HR-022';
+        dependency 'REQ-STR-055:Parent:HR-026' from 'REQ-STR-055' to 'HR-026';
+        dependency 'REQ-STR-055:Verified by:TC-CON-046' from 'REQ-STR-055' to 'TC-CON-046';
+        requirement def <'REQ-STR-056'> ReqStr056 {
+            doc /* The SnakeOILSystem shall write an arrow between ports with the same text as the connect assignment with the same name and ends. */
+            attribute '@Title' = "Arrow in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-6. Example: `interface shaft_link connect motor.shaft to gearbox.shaft;`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-047, TC-CON-054";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-056:Parent:HR-022' from 'REQ-STR-056' to 'HR-022';
+        dependency 'REQ-STR-056:Parent:HR-026' from 'REQ-STR-056' to 'HR-026';
+        dependency 'REQ-STR-056:Verified by:TC-CON-047' from 'REQ-STR-056' to 'TC-CON-047';
+        dependency 'REQ-STR-056:Verified by:TC-CON-054' from 'REQ-STR-056' to 'TC-CON-054';
+        requirement def <'REQ-STR-057'> ReqStr057 {
+            doc /* The SnakeOILSystem shall write an interface definition as a SysML interface definition with one end port per end, in source order, conjugated where the member is. */
+            attribute '@Title' = "Interface definition in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface def Shaft { end port driver : ShaftPort; end port driven : ~ShaftPort; }`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-048";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-057:Parent:HR-022' from 'REQ-STR-057' to 'HR-022';
+        dependency 'REQ-STR-057:Parent:HR-026' from 'REQ-STR-057' to 'HR-026';
+        dependency 'REQ-STR-057:Verified by:TC-CON-048' from 'REQ-STR-057' to 'TC-CON-048';
+        requirement def <'REQ-STR-058'> ReqStr058 {
+            doc /* The SnakeOILSystem shall write an interface of a defined kind as an interface usage typed by the definition, each port bound to its end, ends in the order of the definition. */
+            attribute '@Title' = "Interface of a kind in the result";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Translation of flows and links";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;`.";
+            attribute 'Parent' = "HR-022, HR-026";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-048";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-STR-058:Parent:HR-022' from 'REQ-STR-058' to 'HR-022';
+        dependency 'REQ-STR-058:Parent:HR-026' from 'REQ-STR-058' to 'HR-026';
+        dependency 'REQ-STR-058:Verified by:TC-CON-048' from 'REQ-STR-058' to 'TC-CON-048';
+        requirement def <'REQ-DGN-056'> ReqDgn056 {
+            doc /* If the source of a flow is an in attribute or its target is an out attribute, then the SnakeOILSystem shall report an error naming both ends and their directions. */
+            attribute '@Title' = "Flow against the directions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Directions of flows and arrows";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4. The pilot accepts reversed flows without a warning (tried 2026-12-24). Example: `flow(gearbox.input_torque, motor.torque)`.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-055";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-056:Parent:HR-025' from 'REQ-DGN-056' to 'HR-025';
+        dependency 'REQ-DGN-056:Verified by:TC-CON-055' from 'REQ-DGN-056' to 'TC-CON-055';
+        requirement def <'REQ-DGN-057'> ReqDgn057 {
+            doc /* If an end of a flow has no direction, then the SnakeOILSystem shall write the flow and report a warning naming each end without a direction. */
+            attribute '@Title' = "Flow without a direction";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Directions of flows and arrows";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-2; question 4 of G-CONNECT, and a flow with one directed end (maldun, 2026-12-28). Example: `flow(motor.speed, gearbox.input_speed)`.";
+            attribute 'Parent' = "HR-024";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-044";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-057:Parent:HR-024' from 'REQ-DGN-057' to 'HR-024';
+        dependency 'REQ-DGN-057:Verified by:TC-CON-044' from 'REQ-DGN-057' to 'TC-CON-044';
+        requirement def <'REQ-DGN-058'> ReqDgn058 {
+            doc /* If the first end of an arrow is a port that only receives, or the second end a port that only sends, then the SnakeOILSystem shall report an error naming both ends. */
+            attribute '@Title' = "Arrow against the directions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Directions of flows and arrows";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4. The arrow goes from the port that sends to the port that receives. Two ports that both only send are caught here too.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-056";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-058:Parent:HR-025' from 'REQ-DGN-058' to 'HR-025';
+        dependency 'REQ-DGN-058:Verified by:TC-CON-056' from 'REQ-DGN-058' to 'TC-CON-056';
+        requirement def <'REQ-DGN-059'> ReqDgn059 {
+            doc /* If an end of an arrow is a port that both sends and receives, or neither, then the SnakeOILSystem shall report an error naming the end that shows connect(first, second). */
+            attribute '@Title' = "Arrow at a port without one direction";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Directions of flows and arrows";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4; question 6 of G-CONNECT. `connect` claims no direction, so it is the right form there.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-057";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-059:Parent:HR-025' from 'REQ-DGN-059' to 'HR-025';
+        dependency 'REQ-DGN-059:Verified by:TC-CON-057' from 'REQ-DGN-059' to 'TC-CON-057';
+        requirement def <'REQ-DGN-060'> ReqDgn060 {
+            doc /* If an end of an arrow is not a port, then the SnakeOILSystem shall report an error naming the end; for two values the message shows flow(first, second). */
+            attribute '@Title' = "Arrow between values";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Directions of flows and arrows";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 7: the arrow between values fails in the type checkers, so the form for values is `flow`.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-058";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-060:Parent:HR-025' from 'REQ-DGN-060' to 'HR-025';
+        dependency 'REQ-DGN-060:Verified by:TC-CON-058' from 'REQ-DGN-060' to 'TC-CON-058';
+        requirement def <'REQ-DGN-061'> ReqDgn061 {
+            doc /* If a call of a connection or interface definition names a keyword that is not an end of the definition, then the SnakeOILSystem shall report an error naming the keyword and the ends. */
+            attribute '@Title' = "Unknown end of a kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4. Example: `SpeedLink(drivin=motor.speed, driven=gearbox.input_speed)`.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-059";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-061:Parent:HR-025' from 'REQ-DGN-061' to 'HR-025';
+        dependency 'REQ-DGN-061:Verified by:TC-CON-059' from 'REQ-DGN-061' to 'TC-CON-059';
+        requirement def <'REQ-DGN-062'> ReqDgn062 {
+            doc /* If a call of a connection or interface definition leaves out an end, gives an end twice or gives a value without a keyword, then the SnakeOILSystem shall report an error naming the end. */
+            attribute '@Title' = "End left out or given twice";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4. Python's parser accepts a keyword given twice; only compiling the model refuses it (tried 2026-12-28).";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-060";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-062:Parent:HR-025' from 'REQ-DGN-062' to 'HR-025';
+        dependency 'REQ-DGN-062:Verified by:TC-CON-060' from 'REQ-DGN-062' to 'TC-CON-060';
+        requirement def <'REQ-DGN-063'> ReqDgn063 {
+            doc /* If the types of the two ends of a flow or of a connection between values are unrelated, then the SnakeOILSystem shall report an error naming both types. */
+            attribute '@Title' = "Types of a flow or connection do not fit";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4 and question 3 of G-CONNECT. Related as in REQ-DGN-035: a type fits itself and the types it specializes.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-061";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-063:Parent:HR-025' from 'REQ-DGN-063' to 'HR-025';
+        dependency 'REQ-DGN-063:Verified by:TC-CON-061' from 'REQ-DGN-063' to 'TC-CON-061';
+        requirement def <'REQ-DGN-064'> ReqDgn064 {
+            doc /* If the value or port given for an end of a definition does not fit the type of that end, then the SnakeOILSystem shall report an error naming the end and both types. */
+            attribute '@Title' = "End of a kind does not fit";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A value fits as a declared value does (REQ-DGN-035); a port fits if it has the same port definition and is conjugated exactly where the end is.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-062";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-064:Parent:HR-025' from 'REQ-DGN-064' to 'HR-025';
+        dependency 'REQ-DGN-064:Verified by:TC-CON-062' from 'REQ-DGN-064' to 'TC-CON-062';
+        requirement def <'REQ-DGN-065'> ReqDgn065 {
+            doc /* If a class derived from Connection or Interface does not consist of exactly two ends of its kind, then the SnakeOILSystem shall report an error naming the class that says it is not supported yet. */
+            attribute '@Title' = "Definition that is not two ends";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "maldun, 2026-12-28: exactly two ends in this goal. A docstring is allowed; attributes, constraints and flows inside the definition are not in the goal.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-063";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-065:Parent:HR-025' from 'REQ-DGN-065' to 'HR-025';
+        dependency 'REQ-DGN-065:Verified by:TC-CON-063' from 'REQ-DGN-065' to 'TC-CON-063';
+        requirement def <'REQ-DGN-066'> ReqDgn066 {
+            doc /* If an end of a flow in a part class is not a value, then the SnakeOILSystem shall report an error naming the end. */
+            attribute '@Title' = "Flow with a port as an end";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Flows between ports are not in this goal.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-064";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-066:Parent:HR-025' from 'REQ-DGN-066' to 'HR-025';
+        dependency 'REQ-DGN-066:Verified by:TC-CON-064' from 'REQ-DGN-066' to 'TC-CON-064';
+        requirement def <'REQ-DGN-067'> ReqDgn067 {
+            doc /* If one end of a connect is a value and the other a port, then the SnakeOILSystem shall report an error naming both ends. */
+            attribute '@Title' = "Connection of a value and a port";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As REQ-DGN-038 for bind.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-065";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-067:Parent:HR-025' from 'REQ-DGN-067' to 'HR-025';
+        dependency 'REQ-DGN-067:Verified by:TC-CON-065' from 'REQ-DGN-067' to 'TC-CON-065';
+        requirement def <'REQ-DGN-068'> ReqDgn068 {
+            doc /* If the two ends of an interface definition have the same port definition and both or none of them is conjugated, then the SnakeOILSystem shall report an error naming both ends. */
+            attribute '@Title' = "Interface definition of one direction";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As REQ-DGN-043 for connect: two outputs cannot serve each other.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-066";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-068:Parent:HR-025' from 'REQ-DGN-068' to 'HR-025';
+        dependency 'REQ-DGN-068:Verified by:TC-CON-066' from 'REQ-DGN-068' to 'TC-CON-066';
+        requirement def <'REQ-DGN-069'> ReqDgn069 {
+            doc /* If the two ends of an interface definition have different port definitions, then the SnakeOILSystem shall write the definition and report a warning naming both ends and both definitions. */
+            attribute '@Title' = "Interface definition of two port definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As REQ-DGN-044 for connect: valid in SysML, often a mistake.";
+            attribute 'Parent' = "HR-024";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-067";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-069:Parent:HR-024' from 'REQ-DGN-069' to 'HR-024';
+        dependency 'REQ-DGN-069:Verified by:TC-CON-067' from 'REQ-DGN-069' to 'TC-CON-067';
+        requirement def <'REQ-DGN-070'> ReqDgn070 {
+            doc /* If a flow, link or arrow of a part class is not an assignment with exactly two ends, then the SnakeOILSystem shall report an error naming the statement and its line. */
+            attribute '@Title' = "Malformed flow, link or arrow";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Faults of links and definitions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As REQ-DGN-039 for bind; a name is needed for the SysML usage. Covers `flow`, `connect`, the arrow and a call of a definition, each also at the top level of a file. `flow` in an action class stays as it is.";
+            attribute 'Parent' = "HR-025";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-068";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'REQ-DGN-070:Parent:HR-025' from 'REQ-DGN-070' to 'HR-025';
+        dependency 'REQ-DGN-070:Verified by:TC-CON-068' from 'REQ-DGN-070' to 'TC-CON-068';
         requirement def <'REQ-IMP-001'> ReqImp001 {
             doc /* When a model file contains `from <module> import <name>`, the SnakeOILSystem shall take the name as the definition of that name in the model file `<module>.pyoil`. */
             attribute '@Title' = "Import a definition by its name";
@@ -14038,6 +14700,361 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-IMP-026'; }
         }
         //|
+        //| ## Test cases of G-CONNECT.LINK
+        //|
+        //| Models: `tests/helpers/link_models.py` (staged in `staging/connect-link/`). The given names are those of `ideas/attribute_connections_sketch.pyoil`, with the values of HR-007.
+        //|
+        //| | Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+        //| |---|---|---|---|---|---|---|
+        verification def <'TC-CON-041'> TcCon041 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-041";
+            attribute 'Verifies' = "REQ-SYN-080, REQ-STR-051, REQ-SRD-139, REQ-SWR-073";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`, in a part `Drive`, with no flow";
+            attribute 'Expected result' = "exit code 0 and no message; `part def Motor` holds `out attribute torque : Real;` and `part def Gearbox` holds `in attribute input_torque : Real;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-080'; verify requirement : 'REQ-STR-051'; verify requirement : 'REQ-SRD-139'; verify requirement : 'REQ-SWR-073'; }
+        }
+        verification def <'TC-CON-042'> TcCon042 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-042";
+            attribute 'Verifies' = "REQ-SYN-081";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Limited` a relation `assert_constraint(lambda g: g.gearbox.input_torque <= g.gearbox.max_torque)`, a formula `shown: attribute[float] = Expression(lambda g: g.motor.torque * 2.0)`, a method `bounded(self)` under `@assert_constraint` that compares `self.gearbox.input_torque`, and a requirement whose `constraint(d: Limited)` compares `d.gearbox.input_torque`";
+            attribute 'Expected result' = "exit code 0 and no message; the relation, the formula, the method and the requirement are each in the result";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-081'; }
+        }
+        verification def <'TC-CON-043'> TcCon043 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-043";
+            attribute 'Verifies' = "REQ-SYN-082, REQ-STR-052, REQ-SRD-140, REQ-SWR-074";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Directed` the line `torque_flow = flow(motor.torque, gearbox.input_torque)`, followed by a second flow `back = flow(motor.torque, gearbox.input_torque)`";
+            attribute 'Expected result' = "exit code 0 and no message; `part def Directed` holds `flow torque_flow from motor.torque to gearbox.input_torque;` and then the second flow, in source order; no line of the result starts with `succession`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-082'; verify requirement : 'REQ-STR-052'; verify requirement : 'REQ-SRD-140'; verify requirement : 'REQ-SWR-074'; }
+        }
+        verification def <'TC-CON-044'> TcCon044 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-044";
+            attribute 'Verifies' = "REQ-SYN-082, REQ-DGN-057";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `speed_flow = flow(motor.speed, gearbox.input_speed)` (no direction at either end), one with `half = flow(motor.torque, gearbox.input_speed)` (no direction at the target)";
+            attribute 'Expected result' = "each: exit code 0, the flow is written from the first to the second end, and one warning at the line of the flow; the first names `motor.speed` and `gearbox.input_speed`, the second names `gearbox.input_speed` and not `motor.torque`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-082'; verify requirement : 'REQ-DGN-057'; }
+        }
+        verification def <'TC-CON-045'> TcCon045 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-045";
+            attribute 'Verifies' = "REQ-SYN-083, REQ-STR-053, REQ-SRD-141, REQ-SWR-075";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Linked` the line `speed_link = connect(motor.speed, gearbox.input_speed)`";
+            attribute 'Expected result' = "exit code 0 and no message; `part def Linked` holds `connection speed_link connect motor.speed to gearbox.input_speed;` and no `bind`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-083'; verify requirement : 'REQ-STR-053'; verify requirement : 'REQ-SRD-141'; verify requirement : 'REQ-SWR-075'; }
+        }
+        verification def <'TC-CON-046'> TcCon046 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-046";
+            attribute 'Verifies' = "REQ-SYN-084, REQ-SYN-085, REQ-STR-054, REQ-STR-055, REQ-SRD-142, REQ-SRD-143, REQ-SWR-076, REQ-SWR-077";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`; in `LinkedByType` the line `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`; a second model with the keywords in the other order";
+            attribute 'Expected result' = "each: exit code 0 and no message; the result holds `connection def SpeedLink {` with `end attribute driving : Real;` and `end attribute driven : Real;` in this order, and `part def LinkedByType` holds `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`; the two results are equal";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-084'; verify requirement : 'REQ-SYN-085'; verify requirement : 'REQ-STR-054'; verify requirement : 'REQ-STR-055'; verify requirement : 'REQ-SRD-142'; verify requirement : 'REQ-SRD-143'; verify requirement : 'REQ-SWR-076'; verify requirement : 'REQ-SWR-077'; }
+        }
+        verification def <'TC-CON-047'> TcCon047 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-047";
+            attribute 'Verifies' = "REQ-SYN-086, REQ-STR-056, REQ-SRD-144, REQ-SRD-145";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; in `WithPorts` the line `shaft_link = motor.shaft >> gearbox.shaft`; a second model that differs only in `shaft_link = connect(motor.shaft, gearbox.shaft)`; a third with a port definition whose one feature is `Port[In, Power]`, the plain port on the gearbox and the conjugated on the motor";
+            attribute 'Expected result' = "each: exit code 0 and no message; the first and second results are equal and hold `interface shaft_link connect motor.shaft to gearbox.shaft;`; the third holds the interface from the motor to the gearbox";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-086'; verify requirement : 'REQ-STR-056'; verify requirement : 'REQ-SRD-144'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-048'> TcCon048 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-048";
+            attribute 'Verifies' = "REQ-SYN-087, REQ-SYN-088, REQ-STR-057, REQ-STR-058, REQ-SRD-142, REQ-SRD-143, REQ-SWR-077, REQ-SWR-078";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`; in `WithDefinition` the line `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)`";
+            attribute 'Expected result' = "exit code 0 and no message; the result holds `interface def Shaft {` with `end port driver : ShaftPort;` and `end port driven : ~ShaftPort;` in this order, and `part def WithDefinition` holds `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-087'; verify requirement : 'REQ-SYN-088'; verify requirement : 'REQ-STR-057'; verify requirement : 'REQ-STR-058'; verify requirement : 'REQ-SRD-142'; verify requirement : 'REQ-SRD-143'; verify requirement : 'REQ-SWR-077'; verify requirement : 'REQ-SWR-078'; }
+        }
+        verification def <'TC-CON-049'> TcCon049 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-049";
+            attribute 'Verifies' = "REQ-SYN-068, REQ-STR-046";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the models of TC-CON-043, 045, 046, 047 and 048, each with every end written by the class (`Motor.torque`, `Gearbox.input_speed`, `DrivingMotor.shaft`) and the members without a value";
+            attribute 'Expected result' = "each: exit code 0 and no message, and the same result as the model with the member names";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-068'; verify requirement : 'REQ-STR-046'; }
+        }
+        verification def <'TC-CON-050'> TcCon050 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-050";
+            attribute 'Verifies' = "REQ-SYN-089, REQ-LIB-044, REQ-LIB-045, REQ-LIB-047";
+            attribute 'Level' = "unit";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the models of TC-CON-041 to 048, each run by Python in a process of its own";
+            attribute 'Expected result' = "no exception, for each";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-089'; verify requirement : 'REQ-LIB-044'; verify requirement : 'REQ-LIB-045'; verify requirement : 'REQ-LIB-047'; }
+        }
+        verification def <'TC-CON-051'> TcCon051 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-051";
+            attribute 'Verifies' = "REQ-SYN-090, REQ-LIB-046, REQ-LIB-047";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "2";
+            attribute 'Setup / inputs' = "the models of TC-CON-041 to 048, each read by ruff, mypy --strict, pyright and ty with the project's settings";
+            attribute 'Expected result' = "no finding, for each model and each checker";
+            attribute 'Limit / tolerance' = "exact (stage 2)";
+            // derived
+            objective { verify requirement : 'REQ-SYN-090'; verify requirement : 'REQ-LIB-046'; verify requirement : 'REQ-LIB-047'; }
+        }
+        verification def <'TC-CON-052'> TcCon052 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-052";
+            attribute 'Verifies' = "REQ-LIB-044, REQ-LIB-045";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "2";
+            attribute 'Setup / inputs' = "the model of TC-CON-046 with `drivin=` for `driving=`; the model of TC-CON-048 with `driven=` left out";
+            attribute 'Expected result' = "each checker reports at least one finding at the line of the call, for each model";
+            attribute 'Limit / tolerance' = "exact (stage 2)";
+            // derived
+            objective { verify requirement : 'REQ-LIB-044'; verify requirement : 'REQ-LIB-045'; }
+        }
+        verification def <'TC-CON-053'> TcCon053 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-053";
+            attribute 'Verifies' = "REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-055, REQ-STR-056, REQ-STR-058";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "4";
+            attribute 'Setup / inputs' = "the freshly translated results of TC-CON-041, 043, 045, 046, 047 and 048, and the planted `bind` of a text with a number of TC-CON-011";
+            attribute 'Expected result' = "the planted file gives a warning; each result: exit code 0, no error and no warning";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
+            // derived
+            objective { verify requirement : 'REQ-STR-051'; verify requirement : 'REQ-STR-052'; verify requirement : 'REQ-STR-053'; verify requirement : 'REQ-STR-055'; verify requirement : 'REQ-STR-056'; verify requirement : 'REQ-STR-058'; }
+        }
+        verification def <'TC-CON-054'> TcCon054 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-054";
+            attribute 'Verifies' = "REQ-STR-056";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the port `third_party/omg-ports/flashlight_structure.pyoil` and a copy in which `user_to_flashlight` is written `User.on_off_cmd_port >> Flashlight.on_off_cmd_port`; the original `Flashlight Example.sysml` of release 2026-09.1";
+            attribute 'Expected result' = "the two results are equal; their interface `user_to_flashlight` joins the ends in the order of `userToFlashlight` of the original (`user` then `flashlight`)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-STR-056'; }
+        }
+        verification def <'TC-CON-055'> TcCon055 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-055";
+            attribute 'Verifies' = "REQ-DGN-056";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model each with `flow(gearbox.input_torque, motor.torque)`, `flow(motor.torque, motor.torque)` and `flow(gearbox.input_torque, gearbox.input_torque)`";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the flow naming both ends and the words `in` or `out` of the wrong end";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-056'; }
+        }
+        verification def <'TC-CON-056'> TcCon056 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-056";
+            attribute 'Verifies' = "REQ-DGN-058, REQ-SRD-145";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; one model with `gearbox.shaft >> motor.shaft`, one with a second plain `DrivingMotor` and `motor.shaft >> other.shaft`";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming both ends";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-058'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-057'> TcCon057 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-057";
+            attribute 'Verifies' = "REQ-DGN-059, REQ-SRD-145";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a port definition `Both` with `Port[In, float]` and `Port[Out, float]`, a part with `Both` and one with `Conjugate[Both]`; a port definition `Empty` with only a docstring, used the same way; for each the arrow between the two ports";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end and containing `connect(` with the two ends";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-059'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-058'> TcCon058 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-058";
+            attribute 'Verifies' = "REQ-DGN-060";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `torque_flow = motor.torque >> gearbox.input_torque`; one with `x = motor.speed >> gearbox.shaft` where the gearbox also has a port `shaft`";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end that is not a port; for the first the message contains `flow(motor.torque, gearbox.input_torque)`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-060'; }
+        }
+        verification def <'TC-CON-059'> TcCon059 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-059";
+            attribute 'Verifies' = "REQ-DGN-061";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the model of TC-CON-046 with `drivin=motor.speed`; the model of TC-CON-048 with `drive=motor.shaft`";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the keyword and both ends of the definition";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-061'; }
+        }
+        verification def <'TC-CON-060'> TcCon060 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-060";
+            attribute 'Verifies' = "REQ-DGN-062";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the model of TC-CON-046 with `SpeedLink(driving=motor.speed)`, with `SpeedLink(driving=motor.speed, driving=gearbox.input_speed)`, and with `SpeedLink(motor.speed, driven=gearbox.input_speed)`";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end (`driven`, `driving`, `driving`)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-062'; }
+        }
+        verification def <'TC-CON-061'> TcCon061 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-061";
+            attribute 'Verifies' = "REQ-DGN-063";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part `Panel` with `label: attribute[str]` and `level: Param[In, float]`; one model each with `flow` and with `connect` between a `str` and a `float` value; as a contrast `connect` between an `int` and a `float` value";
+            attribute 'Expected result' = "the first two: the run ends with exit code 1, writes no output, and reports one error at that line naming `str` and `float`; the contrast: exit code 0 and no message";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-063'; }
+        }
+        verification def <'TC-CON-062'> TcCon062 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-062";
+            attribute 'Verifies' = "REQ-DGN-064";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`SpeedLink(driving=panel.label, ...)` with `label: attribute[str]`; `Shaft(driver=motor.shaft, driven=other.pipe)` where `pipe` has another port definition; `Shaft(driver=motor.shaft, driven=motor2.shaft)` where the second port is not conjugated";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end and both types (for ports: both definitions or the missing `~`)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-064'; }
+        }
+        verification def <'TC-CON-063'> TcCon063 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-063";
+            attribute 'Verifies' = "REQ-DGN-065";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each: a `Connection` with one end; a `Connection` with three ends; a `Connection` with two ends and a method; an `Interface` with an end typed `attribute[float]`; a `Connection` with two ends and a docstring";
+            attribute 'Expected result' = "the first four: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming it and saying `not supported yet`; the last: exit code 0 and no message";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-065'; }
+        }
+        verification def <'TC-CON-064'> TcCon064 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-064";
+            attribute 'Verifies' = "REQ-DGN-066";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `f = flow(motor.shaft, gearbox.shaft)`";
+            attribute 'Expected result' = "the run ends with exit code 1, writes no output, and reports one error at that line naming the port end";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-066'; }
+        }
+        verification def <'TC-CON-065'> TcCon065 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-065";
+            attribute 'Verifies' = "REQ-DGN-067";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `speed: attribute[float]` and a part with a port `shaft`; `connect` of the value and the port, and the reverse order";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-067'; }
+        }
+        verification def <'TC-CON-066'> TcCon066 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-066";
+            attribute 'Verifies' = "REQ-DGN-068";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`class Twice(Interface)` with `left: ShaftPort` and `right: ShaftPort`; the same with two `Conjugate[ShaftPort]` ends";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming both ends";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-068'; }
+        }
+        verification def <'TC-CON-067'> TcCon067 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-067";
+            attribute 'Verifies' = "REQ-DGN-069";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`class Mixed(Interface)` with `left: ShaftPort` and `right: Conjugate[OtherPort]`, and no use";
+            attribute 'Expected result' = "exit code 0, the definition is written, and one warning at the line of the class naming `left`, `right`, `ShaftPort` and `OtherPort`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-069'; }
+        }
+        verification def <'TC-CON-068'> TcCon068 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-068";
+            attribute 'Verifies' = "REQ-DGN-070";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each: `flow(motor.torque, gearbox.input_torque)` as a bare statement; `motor.shaft >> gearbox.shaft` as a bare statement; `f = flow(motor.torque)`; `c = connect(motor.speed, gearbox.input_speed, motor.speed)`; `s = SpeedLink(driving=..., driven=...)` at the top level of the file";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-070'; }
+        }
+        verification def <'TC-CON-069'> TcCon069 {
+            // style: row
+            attribute 'Test ID' = "TC-CON-069";
+            attribute 'Verifies' = "REQ-DGN-031, REQ-DGN-032, REQ-DGN-033";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "for `flow`, `connect` of values, a call of `SpeedLink` and the arrow, one model each: an end `motor.torq`; an end `Motor.torque` with two members of type `Motor`; an end `motor.torque` where `motor: Motor` has no value";
+            attribute 'Expected result' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the form; the messages name the end, both members, or contain `motor: Motor = Motor()`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-031'; verify requirement : 'REQ-DGN-032'; verify requirement : 'REQ-DGN-033'; }
+        }
+        //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
         //| Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -14227,6 +15244,14 @@ package Spec_snakeoil {
             attribute 'ID' = "VAL-006";
             attribute 'Criterion' = "A person can split a model of their own into two files, and the results say where each definition comes from";
             attribute 'How we check' = "maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation";
+            attribute 'Who' = "maldun";
+            attribute 'Agreement' = "descriptive";
+        }
+        requirement def <'VAL-007'> Val007 {
+            // style: row
+            attribute 'ID' = "VAL-007";
+            attribute 'Criterion' = "A person can state in a model of their own that a value is passed on from one part to another, that two values are linked, plainly or by a kind of link or interface they define, and that a port sends to another, and the result says what they meant";
+            attribute 'How we check' = "maldun writes a model that is not one of the examples, with a flow between directed values, a flow without a direction, a plain link, a link of a kind they define, an arrow between ports and an interface of a kind they define; uses a directed value in a formula; reads the SysML and judges each statement; then makes two mistakes on purpose (a flow against the directions, an end of a kind left out) and judges whether each message is enough to correct them without reading the documentation";
             attribute 'Who' = "maldun";
             attribute 'Agreement' = "descriptive";
         }
@@ -19995,9 +21020,270 @@ package Spec_snakeoil {
             attribute 'Given' = "one model each with `import os.path` and `from collections.abc import Sequence`, in line 3";
             attribute 'When' = "each is translated";
             attribute 'Then' = "exit code 1, one error at line 3 that names the module and the overlay, and no result file";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-IMP-026'; }
+        }
+        verification def <'TC-CON-041#scenario'> TcCon041Scenario {
+            attribute '@Title' = "A directed attribute";
+            attribute 'Verifies' = "REQ-SYN-080, REQ-STR-051, REQ-SRD-139, REQ-SWR-073";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`, in a part `Drive`, with no flow";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; `part def Motor` holds `out attribute torque : Real;` and `part def Gearbox` holds `in attribute input_torque : Real;`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-080'; verify requirement : 'REQ-STR-051'; verify requirement : 'REQ-SRD-139'; verify requirement : 'REQ-SWR-073'; }
+        }
+        verification def <'TC-CON-042#scenario'> TcCon042Scenario {
+            attribute '@Title' = "A directed attribute in formulas";
+            attribute 'Verifies' = "REQ-SYN-081";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Limited` a relation `assert_constraint(lambda g: g.gearbox.input_torque <= g.gearbox.max_torque)`, a formula `shown: attribute[float] = Expression(lambda g: g.motor.torque * 2.0)`, a method `bounded(self)` under `@assert_constraint` that compares `self.gearbox.input_torque`, and a requirement whose `constraint(d: Limited)` compares `d.gearbox.input_torque`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; the relation, the formula, the method and the requirement are each in the result";
+            // derived
+            objective { verify requirement : 'REQ-SYN-081'; }
+        }
+        verification def <'TC-CON-043#scenario'> TcCon043Scenario {
+            attribute '@Title' = "A flow from out to in";
+            attribute 'Verifies' = "REQ-SYN-082, REQ-STR-052, REQ-SRD-140, REQ-SWR-074";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Directed` the line `torque_flow = flow(motor.torque, gearbox.input_torque)`, followed by a second flow `back = flow(motor.torque, gearbox.input_torque)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; `part def Directed` holds `flow torque_flow from motor.torque to gearbox.input_torque;` and then the second flow, in source order; no line of the result starts with `succession`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-082'; verify requirement : 'REQ-STR-052'; verify requirement : 'REQ-SRD-140'; verify requirement : 'REQ-SWR-074'; }
+        }
+        verification def <'TC-CON-044#scenario'> TcCon044Scenario {
+            attribute '@Title' = "A flow without a direction";
+            attribute 'Verifies' = "REQ-SYN-082, REQ-DGN-057";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `speed_flow = flow(motor.speed, gearbox.input_speed)` (no direction at either end), one with `half = flow(motor.torque, gearbox.input_speed)` (no direction at the target)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: exit code 0, the flow is written from the first to the second end, and one warning at the line of the flow; the first names `motor.speed` and `gearbox.input_speed`, the second names `gearbox.input_speed` and not `motor.torque`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-082'; verify requirement : 'REQ-DGN-057'; }
+        }
+        verification def <'TC-CON-045#scenario'> TcCon045Scenario {
+            attribute '@Title' = "A connection between values";
+            attribute 'Verifies' = "REQ-SYN-083, REQ-STR-053, REQ-SRD-141, REQ-SWR-075";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; in `Linked` the line `speed_link = connect(motor.speed, gearbox.input_speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; `part def Linked` holds `connection speed_link connect motor.speed to gearbox.input_speed;` and no `bind`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-083'; verify requirement : 'REQ-STR-053'; verify requirement : 'REQ-SRD-141'; verify requirement : 'REQ-SWR-075'; }
+        }
+        verification def <'TC-CON-046#scenario'> TcCon046Scenario {
+            attribute '@Title' = "A connection of a defined kind";
+            attribute 'Verifies' = "REQ-SYN-084, REQ-SYN-085, REQ-STR-054, REQ-STR-055, REQ-SRD-142, REQ-SRD-143, REQ-SWR-076, REQ-SWR-077";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; `class SpeedLink(Connection)` with `driving: attribute[float]` and `driven: attribute[float]`; in `LinkedByType` the line `speed_link = SpeedLink(driving=motor.speed, driven=gearbox.input_speed)`; a second model with the keywords in the other order";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: exit code 0 and no message; the result holds `connection def SpeedLink {` with `end attribute driving : Real;` and `end attribute driven : Real;` in this order, and `part def LinkedByType` holds `connection speed_link : SpeedLink connect driving ::> motor.speed to driven ::> gearbox.input_speed;`; the two results are equal";
+            // derived
+            objective { verify requirement : 'REQ-SYN-084'; verify requirement : 'REQ-SYN-085'; verify requirement : 'REQ-STR-054'; verify requirement : 'REQ-STR-055'; verify requirement : 'REQ-SRD-142'; verify requirement : 'REQ-SRD-143'; verify requirement : 'REQ-SWR-076'; verify requirement : 'REQ-SWR-077'; }
+        }
+        verification def <'TC-CON-047#scenario'> TcCon047Scenario {
+            attribute '@Title' = "The arrow between ports";
+            attribute 'Verifies' = "REQ-SYN-086, REQ-STR-056, REQ-SRD-144, REQ-SRD-145";
+            attribute 'Given' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; in `WithPorts` the line `shaft_link = motor.shaft >> gearbox.shaft`; a second model that differs only in `shaft_link = connect(motor.shaft, gearbox.shaft)`; a third with a port definition whose one feature is `Port[In, Power]`, the plain port on the gearbox and the conjugated on the motor";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: exit code 0 and no message; the first and second results are equal and hold `interface shaft_link connect motor.shaft to gearbox.shaft;`; the third holds the interface from the motor to the gearbox";
+            // derived
+            objective { verify requirement : 'REQ-SYN-086'; verify requirement : 'REQ-STR-056'; verify requirement : 'REQ-SRD-144'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-048#scenario'> TcCon048Scenario {
+            attribute '@Title' = "An interface of a defined kind";
+            attribute 'Verifies' = "REQ-SYN-087, REQ-SYN-088, REQ-STR-057, REQ-STR-058, REQ-SRD-142, REQ-SRD-143, REQ-SWR-077, REQ-SWR-078";
+            attribute 'Given' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `class Shaft(Interface)` with `driver: ShaftPort` and `driven: Conjugate[ShaftPort]`; in `WithDefinition` the line `shaft_link = Shaft(driver=motor.shaft, driven=gearbox.shaft)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message; the result holds `interface def Shaft {` with `end port driver : ShaftPort;` and `end port driven : ~ShaftPort;` in this order, and `part def WithDefinition` holds `interface shaft_link : Shaft connect driver ::> motor.shaft to driven ::> gearbox.shaft;`";
+            // derived
+            objective { verify requirement : 'REQ-SYN-087'; verify requirement : 'REQ-SYN-088'; verify requirement : 'REQ-STR-057'; verify requirement : 'REQ-STR-058'; verify requirement : 'REQ-SRD-142'; verify requirement : 'REQ-SRD-143'; verify requirement : 'REQ-SWR-077'; verify requirement : 'REQ-SWR-078'; }
+        }
+        verification def <'TC-CON-049#scenario'> TcCon049Scenario {
+            attribute '@Title' = "Ends named by the class";
+            attribute 'Verifies' = "REQ-SYN-068, REQ-STR-046";
+            attribute 'Given' = "the models of TC-CON-043, 045, 046, 047 and 048, each with every end written by the class (`Motor.torque`, `Gearbox.input_speed`, `DrivingMotor.shaft`) and the members without a value";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: exit code 0 and no message, and the same result as the model with the member names";
+            // derived
+            objective { verify requirement : 'REQ-SYN-068'; verify requirement : 'REQ-STR-046'; }
+        }
+        verification def <'TC-CON-050#scenario'> TcCon050Scenario {
+            attribute '@Title' = "Flows and links run as Python";
+            attribute 'Verifies' = "REQ-SYN-089, REQ-LIB-044, REQ-LIB-045, REQ-LIB-047";
+            attribute 'Given' = "the models of TC-CON-041 to 048, each run by Python in a process of its own";
+            attribute 'When' = "it runs";
+            attribute 'Then' = "no exception, for each";
+            // derived
+            objective { verify requirement : 'REQ-SYN-089'; verify requirement : 'REQ-LIB-044'; verify requirement : 'REQ-LIB-045'; verify requirement : 'REQ-LIB-047'; }
+        }
+        verification def <'TC-CON-051#scenario'> TcCon051Scenario {
+            attribute '@Title' = "Flows and links pass the checkers";
+            attribute 'Verifies' = "REQ-SYN-090, REQ-LIB-046, REQ-LIB-047";
+            attribute 'Given' = "the models of TC-CON-041 to 048, each read by ruff, mypy --strict, pyright and ty with the project's settings";
+            attribute 'When' = "they are checked";
+            attribute 'Then' = "no finding, for each model and each checker";
+            // derived
+            objective { verify requirement : 'REQ-SYN-090'; verify requirement : 'REQ-LIB-046'; verify requirement : 'REQ-LIB-047'; }
+        }
+        verification def <'TC-CON-052#scenario'> TcCon052Scenario {
+            attribute '@Title' = "The checkers see wrong ends of a kind";
+            attribute 'Verifies' = "REQ-LIB-044, REQ-LIB-045";
+            attribute 'Given' = "the model of TC-CON-046 with `drivin=` for `driving=`; the model of TC-CON-048 with `driven=` left out";
+            attribute 'When' = "mypy --strict, pyright and ty check each";
+            attribute 'Then' = "each checker reports at least one finding at the line of the call, for each model";
+            // derived
+            objective { verify requirement : 'REQ-LIB-044'; verify requirement : 'REQ-LIB-045'; }
+        }
+        verification def <'TC-CON-053#scenario'> TcCon053Scenario {
+            attribute '@Title' = "The pilot accepts flows and links";
+            attribute 'Verifies' = "REQ-STR-051, REQ-STR-052, REQ-STR-053, REQ-STR-055, REQ-STR-056, REQ-STR-058";
+            attribute 'Given' = "the freshly translated results of TC-CON-041, 043, 045, 046, 047 and 048, and the planted `bind` of a text with a number of TC-CON-011";
+            attribute 'When' = "the pinned pilot checks each";
+            attribute 'Then' = "the planted file gives a warning; each result: exit code 0, no error and no warning";
+            // derived
+            objective { verify requirement : 'REQ-STR-051'; verify requirement : 'REQ-STR-052'; verify requirement : 'REQ-STR-053'; verify requirement : 'REQ-STR-055'; verify requirement : 'REQ-STR-056'; verify requirement : 'REQ-STR-058'; }
+        }
+        verification def <'TC-CON-054#scenario'> TcCon054Scenario {
+            attribute '@Title' = "The arrow in the Flashlight example";
+            attribute 'Verifies' = "REQ-STR-056";
+            attribute 'Given' = "the port `third_party/omg-ports/flashlight_structure.pyoil` and a copy in which `user_to_flashlight` is written `User.on_off_cmd_port >> Flashlight.on_off_cmd_port`; the original `Flashlight Example.sysml` of release 2026-09.1";
+            attribute 'When' = "both are translated";
+            attribute 'Then' = "the two results are equal; their interface `user_to_flashlight` joins the ends in the order of `userToFlashlight` of the original (`user` then `flashlight`)";
+            // derived
+            objective { verify requirement : 'REQ-STR-056'; }
+        }
+        verification def <'TC-CON-055#scenario'> TcCon055Scenario {
+            attribute '@Title' = "A flow against the directions";
+            attribute 'Verifies' = "REQ-DGN-056";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model each with `flow(gearbox.input_torque, motor.torque)`, `flow(motor.torque, motor.torque)` and `flow(gearbox.input_torque, gearbox.input_torque)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the flow naming both ends and the words `in` or `out` of the wrong end";
+            // derived
+            objective { verify requirement : 'REQ-DGN-056'; }
+        }
+        verification def <'TC-CON-056#scenario'> TcCon056Scenario {
+            attribute '@Title' = "An arrow against the directions";
+            attribute 'Verifies' = "REQ-DGN-058, REQ-SRD-145";
+            attribute 'Given' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; one model with `gearbox.shaft >> motor.shaft`, one with a second plain `DrivingMotor` and `motor.shaft >> other.shaft`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming both ends";
+            // derived
+            objective { verify requirement : 'REQ-DGN-058'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-057#scenario'> TcCon057Scenario {
+            attribute '@Title' = "An arrow at a port of both or no direction";
+            attribute 'Verifies' = "REQ-DGN-059, REQ-SRD-145";
+            attribute 'Given' = "a port definition `Both` with `Port[In, float]` and `Port[Out, float]`, a part with `Both` and one with `Conjugate[Both]`; a port definition `Empty` with only a docstring, used the same way; for each the arrow between the two ports";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end and containing `connect(` with the two ends";
+            // derived
+            objective { verify requirement : 'REQ-DGN-059'; verify requirement : 'REQ-SRD-145'; }
+        }
+        verification def <'TC-CON-058#scenario'> TcCon058Scenario {
+            attribute '@Title' = "An arrow between values";
+            attribute 'Verifies' = "REQ-DGN-060";
+            attribute 'Given' = "the directed drive: `Motor` with `speed: attribute[float]` and `torque: Param[Out, float]`, `Gearbox` with `input_speed: attribute[float]`, `input_torque: Param[In, float]` and `max_torque: attribute[float]`; members `motor: Motor = Motor()` and `gearbox: Gearbox = Gearbox()`; one model with `torque_flow = motor.torque >> gearbox.input_torque`; one with `x = motor.speed >> gearbox.shaft` where the gearbox also has a port `shaft`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the arrow naming the end that is not a port; for the first the message contains `flow(motor.torque, gearbox.input_torque)`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-060'; }
+        }
+        verification def <'TC-CON-059#scenario'> TcCon059Scenario {
+            attribute '@Title' = "An unknown end of a kind";
+            attribute 'Verifies' = "REQ-DGN-061";
+            attribute 'Given' = "the model of TC-CON-046 with `drivin=motor.speed`; the model of TC-CON-048 with `drive=motor.shaft`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the keyword and both ends of the definition";
+            // derived
+            objective { verify requirement : 'REQ-DGN-061'; }
+        }
+        verification def <'TC-CON-060#scenario'> TcCon060Scenario {
+            attribute '@Title' = "An end left out, twice, or without a keyword";
+            attribute 'Verifies' = "REQ-DGN-062";
+            attribute 'Given' = "the model of TC-CON-046 with `SpeedLink(driving=motor.speed)`, with `SpeedLink(driving=motor.speed, driving=gearbox.input_speed)`, and with `SpeedLink(motor.speed, driven=gearbox.input_speed)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end (`driven`, `driving`, `driving`)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-062'; }
+        }
+        verification def <'TC-CON-061#scenario'> TcCon061Scenario {
+            attribute '@Title' = "Types of a flow or connection that do not fit";
+            attribute 'Verifies' = "REQ-DGN-063";
+            attribute 'Given' = "a part `Panel` with `label: attribute[str]` and `level: Param[In, float]`; one model each with `flow` and with `connect` between a `str` and a `float` value; as a contrast `connect` between an `int` and a `float` value";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the first two: the run ends with exit code 1, writes no output, and reports one error at that line naming `str` and `float`; the contrast: exit code 0 and no message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-063'; }
+        }
+        verification def <'TC-CON-062#scenario'> TcCon062Scenario {
+            attribute '@Title' = "An end of a kind that does not fit";
+            attribute 'Verifies' = "REQ-DGN-064";
+            attribute 'Given' = "`SpeedLink(driving=panel.label, ...)` with `label: attribute[str]`; `Shaft(driver=motor.shaft, driven=other.pipe)` where `pipe` has another port definition; `Shaft(driver=motor.shaft, driven=motor2.shaft)` where the second port is not conjugated";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the call naming the end and both types (for ports: both definitions or the missing `~`)";
+            // derived
+            objective { verify requirement : 'REQ-DGN-064'; }
+        }
+        verification def <'TC-CON-063#scenario'> TcCon063Scenario {
+            attribute '@Title' = "A definition that is not two ends";
+            attribute 'Verifies' = "REQ-DGN-065";
+            attribute 'Given' = "one model each: a `Connection` with one end; a `Connection` with three ends; a `Connection` with two ends and a method; an `Interface` with an end typed `attribute[float]`; a `Connection` with two ends and a docstring";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the first four: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming it and saying `not supported yet`; the last: exit code 0 and no message";
+            // derived
+            objective { verify requirement : 'REQ-DGN-065'; }
+        }
+        verification def <'TC-CON-064#scenario'> TcCon064Scenario {
+            attribute '@Title' = "A flow with a port as an end";
+            attribute 'Verifies' = "REQ-DGN-066";
+            attribute 'Given' = "the shaft: `ShaftPort(PortDef)` with `power: Port[Out, Power]`, `DrivingMotor` with `shaft: ShaftPort`, `DrivenGearbox` with `shaft: Conjugate[ShaftPort]`; members `motor: DrivingMotor = DrivingMotor()` and `gearbox: DrivenGearbox = DrivenGearbox()`; `f = flow(motor.shaft, gearbox.shaft)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the run ends with exit code 1, writes no output, and reports one error at that line naming the port end";
+            // derived
+            objective { verify requirement : 'REQ-DGN-066'; }
+        }
+        verification def <'TC-CON-065#scenario'> TcCon065Scenario {
+            attribute '@Title' = "A connection of a value and a port";
+            attribute 'Verifies' = "REQ-DGN-067";
+            attribute 'Given' = "a part with `speed: attribute[float]` and a part with a port `shaft`; `connect` of the value and the port, and the reverse order";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends";
+            // derived
+            objective { verify requirement : 'REQ-DGN-067'; }
+        }
+        verification def <'TC-CON-066#scenario'> TcCon066Scenario {
+            attribute '@Title' = "An interface definition of one direction";
+            attribute 'Verifies' = "REQ-DGN-068";
+            attribute 'Given' = "`class Twice(Interface)` with `left: ShaftPort` and `right: ShaftPort`; the same with two `Conjugate[ShaftPort]` ends";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the class naming both ends";
+            // derived
+            objective { verify requirement : 'REQ-DGN-068'; }
+        }
+        verification def <'TC-CON-067#scenario'> TcCon067Scenario {
+            attribute '@Title' = "An interface definition of two port definitions";
+            attribute 'Verifies' = "REQ-DGN-069";
+            attribute 'Given' = "`class Mixed(Interface)` with `left: ShaftPort` and `right: Conjugate[OtherPort]`, and no use";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0, the definition is written, and one warning at the line of the class naming `left`, `right`, `ShaftPort` and `OtherPort`";
+            // derived
+            objective { verify requirement : 'REQ-DGN-069'; }
+        }
+        verification def <'TC-CON-068#scenario'> TcCon068Scenario {
+            attribute '@Title' = "Malformed flows, links and arrows";
+            attribute 'Verifies' = "REQ-DGN-070";
+            attribute 'Given' = "one model each: `flow(motor.torque, gearbox.input_torque)` as a bare statement; `motor.shaft >> gearbox.shaft` as a bare statement; `f = flow(motor.torque)`; `c = connect(motor.speed, gearbox.input_speed, motor.speed)`; `s = SpeedLink(driving=..., driven=...)` at the top level of the file";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line";
+            // derived
+            objective { verify requirement : 'REQ-DGN-070'; }
+        }
+        verification def <'TC-CON-069#scenario'> TcCon069Scenario {
+            attribute '@Title' = "The rules of the ends hold for the new forms";
+            attribute 'Verifies' = "REQ-DGN-031, REQ-DGN-032, REQ-DGN-033";
+            attribute 'Given' = "for `flow`, `connect` of values, a call of `SpeedLink` and the arrow, one model each: an end `motor.torq`; an end `Motor.torque` with two members of type `Motor`; an end `motor.torque` where `motor: Motor` has no value";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "each: the run ends with exit code 1, writes no output, and reports one error at the line of the form; the messages name the end, both members, or contain `motor: Motor = Motor()`";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-DGN-031'; verify requirement : 'REQ-DGN-032'; verify requirement : 'REQ-DGN-033'; }
         }
     }
     // file: top-level-spec.md
@@ -20783,10 +22069,121 @@ package Spec_snakeoil {
             attribute 'Reference' = "Host and development container, Python 3.12.";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
+        requirement def <'HR-022'> Hr022 {
+            doc /* The language shall state a flow with `flow(a, b)`, a link with `connect(a, b)`, a link or interface of a kind defined in the model with a class derived from `Connection` or `Interface` and a call with one keyword per end, and an interface between ports with `a >> b`. */
+            attribute '@Title' = "Forms for passing on and linking values and ports";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-1, FR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Variants 4 to 9 of `ideas/attribute_connections_sketch.pyoil`. The arrow only where both ends have a direction (maldun, 2026-12-24); between values `flow` is the form (question 7, maldun, 2026-12-28). A definition has exactly two ends (maldun, 2026-12-28). Ends are named as in HR-006 and have values as in HR-007.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-022:Parent:FR-1' from 'HR-022' to 'FR-1';
+        dependency 'HR-022:Parent:FR-3' from 'HR-022' to 'FR-3';
+        requirement def <'HR-023'> Hr023 {
+            doc /* The language library shall make `Param[In, T]` and `Param[Out, T]` the type T for type checkers, so that every formula may use a directed attribute. */
+            attribute '@Title' = "A directed attribute is a plain value for the checkers";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-1, FR-24";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Question 7 of G-CONNECT, decided by maldun on 2026-12-28 after a try with ruff, mypy --strict, pyright, ty and Python: with `Param` as a class of its own the arrow works, but a method with `self` and a typed requirement function that compare a directed attribute fail in all three type checkers; as a plain value every formula passes and the arrow between values fails, so it is not offered.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-023:Parent:FR-1' from 'HR-023' to 'FR-1';
+        dependency 'HR-023:Parent:FR-24' from 'HR-023' to 'FR-24';
+        requirement def <'HR-024'> Hr024 {
+            doc /* The translator shall take the direction of a flow from the declarations of its ends and the direction of an arrow from the port definitions, and warn where a flow end has no direction. */
+            attribute '@Title' = "Directions of flows and arrows";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-3, FR-13";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Questions 4 and 6 of G-CONNECT; a flow with only one directed end warns too (maldun, 2026-12-28). A port sends when all its directed features go out of it, after conjugation.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-024:Parent:FR-3' from 'HR-024' to 'FR-3';
+        dependency 'HR-024:Parent:FR-13' from 'HR-024' to 'FR-13';
+        requirement def <'HR-025'> Hr025 {
+            doc /* The translator shall stop, naming file, line and name, for a flow or arrow against the directions, an arrow at a port that both sends and receives, an end that does not exist, an end of a kind left out, unknown or given twice, and types that do not fit. */
+            attribute '@Title' = "Faults of flows and links stop the run";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-4 of G-CONNECT.LINK. The pilot accepts reversed flows, reversed interfaces and out to out without a warning (tried 2026-12-24), so the translator checks.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-025:Parent:FR-13' from 'HR-025' to 'FR-13';
+        dependency 'HR-025:Parent:NFR-3' from 'HR-025' to 'NFR-3';
+        requirement def <'HR-026'> Hr026 {
+            doc /* Each form of variants 4 to 9 in an example model shall appear in the result as the expected SysML v2 statement, accepted by the reference tooling. */
+            attribute '@Title' = "Measure: the result of flows and links";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-2, FR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As HR-009 for VALUE.";
+            attribute 'Method' = "One example model per variant; translate, compare the statements with the SysML of the sketch (`#|` lines), run the pilot.";
+            attribute 'Metric' = "Every statement as expected; the pilot reports 0 errors and 0 warnings for variants 4 and 6 to 9, and only its own warnings, if any, for variant 5.";
+            attribute 'Reference' = "Pinned pilot release 2026-09.1; examples in the repository.";
+            attribute 'Detail in' = "TC-CON-041, 043 to 048, 053";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-026:Parent:FR-2' from 'HR-026' to 'FR-2';
+        dependency 'HR-026:Parent:FR-3' from 'HR-026' to 'FR-3';
+        requirement def <'HR-027'> Hr027 {
+            doc /* Each fault of HR-025 shall stop the run with a message that names its place. */
+            attribute '@Title' = "Measure: faults of flows and links";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-13, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As HR-010 for VALUE.";
+            attribute 'Method' = "One faulty model per fault of HR-025, translated by the command.";
+            attribute 'Metric' = "All of them: exit code not 0, the message names file, line and name, 0 output files.";
+            attribute 'Reference' = "Python 3.12; fixtures in the tests.";
+            attribute 'Detail in' = "TC-CON-055 to 069";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-027:Parent:FR-13' from 'HR-027' to 'FR-13';
+        dependency 'HR-027:Parent:NFR-3' from 'HR-027' to 'NFR-3';
+        requirement def <'HR-028'> Hr028 {
+            doc /* The example models of variants 4 to 9, and a model whose formulas use a directed attribute, shall pass the ordinary tools and run as ordinary programs. */
+            attribute '@Title' = "Measure: ordinary tools for flows and links";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-1, FR-24";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-5 of G-CONNECT.LINK, without an exception (question 10, as decided for VALUE).";
+            attribute 'Method' = "The models of HR-026 and the model of TC-CON-042, each run by Python and checked by ruff, mypy --strict, pyright and ty.";
+            attribute 'Metric' = "0 findings of the four checkers and no exception when run.";
+            attribute 'Reference' = "Versions of `requirements-dev.lock`; the project's `ruff.toml`.";
+            attribute 'Detail in' = "TC-CON-050, 051";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
+        }
+        dependency 'HR-028:Parent:FR-1' from 'HR-028' to 'FR-1';
+        dependency 'HR-028:Parent:FR-24' from 'HR-028' to 'FR-24';
+        requirement def <'HR-029'> Hr029 {
+            doc /* The interface of the OMG Flashlight example, written with the arrow, shall state the same as the original. */
+            attribute '@Title' = "Measure: the arrow in the Flashlight example";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-10";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "`ideas/connect-omg-examples.md`: the only public example for these forms is the one for variant 8; none was found for variants 4 to 7, and none was looked for variant 9.";
+            attribute 'Method' = "`userToFlashlight` of `examples/Flashlight Example`, written with `>>` in the port of the structure half (`third_party/omg-ports`), translated and compared with the `connect` form and with the original.";
+            attribute 'Metric' = "The same text as the `connect` form; the ends in the order of the original.";
+            attribute 'Reference' = "`third_party/omg-examples`, release 2026-09.1, fetched, not committed.";
+            attribute 'Detail in' = "TC-CON-054";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "draft of 2026-12-28, Plan of G-CONNECT.LINK";
             //|
             //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
-        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
+        dependency 'HR-029:Parent:FR-10' from 'HR-029' to 'FR-10';
         //| ## 4. Split proposal
         //|
         //| ### Nodes (decomposition)

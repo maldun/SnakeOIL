@@ -1,5 +1,15 @@
 # Handover: SnakeOIL
 
+## Start here for G-CONNECT.LINK (2026-12-28): the plan package is drafted, not signed
+
+**Where.** Worktree `.claude/worktrees/connect-link`, branch `goal/connect.link` (from `main` at `1119f6c`). Nothing is committed yet; the changes are in the working tree of the worktree.
+
+**State.** Plan package of the goal: HR-022 to 029; requirements REQ-SYN-080 to 090, REQ-STR-051 to 058, REQ-DGN-056 to 070, REQ-LIB-044 to 047, REQ-SRD-139 to 145, REQ-SWR-073 to 078 (all Draft); A-99 (proposed); TC-CON-041 to 069 and VAL-007 in `test-spec.md`; TR-CON-015 to 025 and the red tests staged in `staging/connect-link/` (protected paths, maldun installs); `plan.md` T-95 to T-104; `binding-map.md`; `goals/G-CONNECT.LINK/plan-gate-proposals.md` (waivers). Decided by maldun on 2026-12-28: question 7 (`Param[D, T]` is T; `flow(a, b)` between values; `>>` only between ports), a half-directed flow warns, VAL-007, exactly two ends.
+
+**Next.** maldun: the open items of `plan.md` ("Open before the plan gate", G-CONNECT.LINK), then `bash specs/snakeoil/staging/connect-link/install.sh` from the worktree root, commit by path, tag `plan-baseline-connect-link`. Implement starts after `goal/redefine` is merged into `main` and this branch is updated (T-95 touches `vocabulary.py`, which G-REDEFINE changes). The IF-002 v15 contract test is written then, outside the implementing session.
+
+**Open, for maldun.** GL5 of `goal_check`: VALUE left the shared requirements unfrozen "until G-CONNECT.LINK is planned" (open item 5 of VALUE's plan); the 51 new requirements add to it. Not changed here.
+
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
 **Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. The code is in the parent `goal/connect.value` since `6b1ec35`, pushed. The newer commits (documents and three unit tests, no code) still have to be merged there.
