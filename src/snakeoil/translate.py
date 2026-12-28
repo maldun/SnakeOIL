@@ -158,7 +158,7 @@ def load(
         print(f"stopped at an error in an imported file{stop.chain}", file=stderr)
     except RecursionError:
         # a file that was not read stays the last step
-        raise _too_deep(files.steps[-1].path, path) from None
+        raise _too_deep(files.steps[-1].path, path, files.chain()) from None
     say_notes([f.path for f in files.files.values()] or [path], stderr)
     return [] if diagnostics.has_errors else list(files.files.values())
 
@@ -170,13 +170,14 @@ def say_notes(paths: list[Path], stderr: TextIO) -> None:
             print(f"{path}: warning: {note}", file=stderr)
 
 
-def _too_deep(file: Path, named: Path) -> UnreadableFile:
+def _too_deep(file: Path, named: Path, chain: str) -> UnreadableFile:
     """The recursion limit was reached in `file` while `named` was translated.
 
-    Requirements: REQ-TRN-011
+    `chain` tells who imports the file; "" for the named one.
+    Requirements: REQ-TRN-011, REQ-IMP-015
     """
     reason = (
-        "it is nested too deeply for the recursion limit of Python "
+        f"it{chain} is nested too deeply for the recursion limit of Python "
         f"({sys.getrecursionlimit()}); change the limit with --recursion-limit N "
         "or limits(recursion=N)"
     )
@@ -199,7 +200,7 @@ def _write(
             file.model, diagnostics, file.requirements, str(file.path)
         )
     except RecursionError:
-        raise _too_deep(file.path, named) from None
+        raise _too_deep(file.path, named, file.chain) from None
     found = diagnostics.problems[before:]
     if file.chain and any(problem.kind == "error" for problem in found):
         print(f"error in the imported file {file.path}{file.chain}", file=stderr)

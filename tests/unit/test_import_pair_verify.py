@@ -1,4 +1,4 @@
-"""Regression tests of the findings F-1 and F-2 of Verify (G-IMPORT.PAIR)."""
+"""Regression tests of the findings F-1, F-2 and F-8 of Verify (G-IMPORT.PAIR)."""
 
 from pathlib import Path
 
@@ -156,3 +156,39 @@ def test_f_2_a_file_without_that_import_may_use_the_id(tmp_path: Path) -> None:
     files = {"engine": ENGINE, "gearbox": gearbox, "car": car}
     text = translated(tmp_path, files)
     assert "requirement def <'engine'> q" in text or "<engine> q" in text
+
+
+SUM = "    return " + " + ".join(["c.power"] * 500) + " > 1.0\n"
+NAMES = "    n0 = c.power\n"
+NAMES += "".join(f"    n{i} = n{i - 1} + 1.0\n" for i in range(1, 400))
+NAMES += "    return n399 > 1.0\n"
+
+
+@pytest.mark.parametrize("body", [SUM, NAMES], ids=["reader", "writer"])
+def test_f_8_a_too_deep_file_names_the_chain(tmp_path: Path, body: str) -> None:
+    """F-8, REQ-IMP-015: the chain is told when the recursion limit is reached too.
+
+    Example: a sum of 500 terms (the reader stops) or 400 local names that each add 1
+    to the one before (the writer stops) in engine.pyoil, imported by gearbox, by car.
+    """
+    # Given car (line 2) -> gearbox (line 3) -> engine with a formula that is too deep
+    gearbox = (
+        "\n\nfrom engine import Engine\nfrom snakeoil import Part\n\n\n"
+        "class Gearbox(Part):\n    motor: Engine\n"
+    )
+    car = "\nfrom gearbox import Gearbox\nfrom snakeoil import Part\n\n\n"
+    car += "class Car(Part):\n    box: Gearbox\n"
+    engine = STRONG_ENGINE
+    engine += '\n\n@requirement(id="R-1")\ndef strong(c: Engine) -> bool:\n' + body
+
+    # When the car is translated
+    files = {"engine": engine, "gearbox": gearbox, "car": car}
+    result = translate_set(tmp_path, files)
+
+    # Then the message names the engine and both importing files with their lines
+    (told,) = [x for x in result.err.splitlines() if "nested too deeply" in x]
+    assert (result.code, result.results) == (2, {})
+    assert str(tmp_path / "engine.pyoil") in told
+    chain = f"imported by {tmp_path / 'gearbox.pyoil'} line 3"
+    chain += f", imported by {tmp_path / 'car.pyoil'} line 2"
+    assert chain in told

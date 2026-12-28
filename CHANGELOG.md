@@ -11,7 +11,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 ### Added
 - Guide: splitting a model into files (`docs/imports.md`).
 - A requirement with the name or id of an imported definition, or the id of an imported module, is an error. Before, it was translated and the pilot rejected the result.
-- An error that is found while an imported file is written also says which files import it.
+- An error that is found while an imported file is written also says which files import it; so does the message that an imported file is nested too deeply.
 - A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
 - `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
 - A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
