@@ -124,7 +124,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|
-| G-BEHAVIOR.EFFECT | | |
+| G-BEHAVIOR.EFFECT |Mal'Dun Finsterschreck |2026-12-28 |
 | G-BEHAVIOR.EVENT | | |
 | G-BEHAVIOR.LIST | | |
 | G-BEHAVIOR.UNSAFE | | |

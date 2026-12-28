@@ -2,11 +2,11 @@
 
 Sign with: M-x requirement-sign
 
-**Status:** Draft
+**Status:** Approved
 **Owner:** maldun   **Date:** 2026-12-28
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`. It records the principle that maldun stated on 2026-12-28 (chat, Explore of G-BEHAVIOR.EFFECT, topic 5) and the risks and questions that this Explore leaves for later. FR-2 gets one sentence and one outcome; no other FR or NFR changes. Drafted by the agent.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-28
 
 ## Changes
 | Place in `top-level-spec.md` | Today | New |

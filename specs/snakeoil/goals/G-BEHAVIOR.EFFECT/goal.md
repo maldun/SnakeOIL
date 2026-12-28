@@ -1,4 +1,4 @@
-# Goal G-BEHAVIOR.EFFECT – One step changes the data of a model
+# Goal G-BEHAVIOR.EFFECT – One step changes the data of a model.
 
 Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-x requirement-sign (`Accepted by`, at the merge)
 
@@ -10,7 +10,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Accepted by:
 - Line of work: goal/behavior.effect
 - Subgoals: –
-- Status: Proposed
+- Status: Agreed
+- History: Agreed confirmed in Emacs on 2026-12-28
 - Note (2026-12-22): split decided by maldun, text drafted by the agent. Prototype `prototype/effect/` (2026-12-22): works for assignments and conditions.
 - Note (2026-12-22, agreed by maldun in chat): also takes fixed choices (`Enum`) and values calculated from others (`@property`), gaps 1 and 9 of `ideas/alarm-clock-gaps.md`.
 - Note (2026-12-28): Explore interview with maldun, six topics; decisions in section "Explore". OC-4 was added by the agent for the two items of the note above, which no OC covered; it is agreed together with the goal. Out of scope (other goals): `@on`, `@after` and time (EVENT), lists (LIST), unsafe promises (UNSAFE), example runs (REPLAY). EFFECT cannot merge before G-REDEFINE, whose `default =` (T-88) it changes.
