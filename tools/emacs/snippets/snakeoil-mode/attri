@@ -1,6 +1,6 @@
 # -*- mode: snippet -*-
 # name: attribute
-# key: attr
+# key: attri
 # expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
 # --
 ${1:running}: attribute[${2:bool}]$0

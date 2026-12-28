@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: preamble: docstring and the common imports
+# key: pre
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+"""${1:What this model is about.}"""
+
+from snakeoil import (
+    Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef, Requirement,
+    State, StateMachine, abstract, always, attribute, connect, flow, implies, requirement, transition,
+)
+
+
+$0

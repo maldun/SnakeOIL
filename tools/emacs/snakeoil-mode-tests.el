@@ -201,13 +201,13 @@ def quiet(c: Clock) -> bool:
 (ert-deftest snakeoil-snippets-give-a-model-that-translates ()
   (skip-unless (require 'yasnippet nil t))
   (snakeoil-tests-in-empty-model
-   (insert "from snakeoil import (\n    Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef, Requirement,\n"
-           "    State, StateMachine, abstract, always, attribute, connect, flow, requirement, transition,\n)\n\n\n")
+   (snakeoil-tests-expand "pre")
+   (should (string-prefix-p "\"\"\"" (buffer-string)))
    (snakeoil-tests-expand "attrdef")
    (snakeoil-tests-expand "pdef")
    (snakeoil-tests-expand "apart")
    (snakeoil-tests-expand "part")
-   (snakeoil-tests-expand "attr" 4)
+   (snakeoil-tests-expand "attri" 4)
    (insert "\nclass Pair(Part):\n    \"\"\"Two connected parts.\"\"\"\n\n"
            "    class Left(Part):\n        signal: Signal\n\n"
            "    class Right(Part):\n        signal: Conjugate[Signal]\n\n")
