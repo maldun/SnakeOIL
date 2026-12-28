@@ -2043,6 +2043,41 @@
           "content": "06c1f157dacf6b68198bd9a4186dd4c34ef24e65d7bbbe2a0cf8e62571ad38c9"
         }
       ]
+    },
+    {
+      "type": "data",
+      "name": "SnakeOIL ports of the OMG SysML v2 examples",
+      "version": "2026-09.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "EPL-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Systems-Modeling/SysML-v2-Release"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "committed in examples/omg; read by the checks"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "data",
+            "name": "SysML-v2-Release (examples)",
+            "version": "2026-09.1"
+          }
+        ],
+        "notes": "rewritten into the SnakeOIL dialect; see examples/omg/NOTICE.md"
+      }
     }
   ]
 }

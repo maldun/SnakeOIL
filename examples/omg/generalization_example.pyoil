@@ -1,0 +1,22 @@
+from snakeoil import Part, Ref, abstract
+
+
+@abstract
+class Vehicle(Part): ...
+
+
+class Engine(Part): ...
+
+
+class Person(Part): ...
+
+
+class HumanDrivenVehicle(Vehicle):
+    driver: Ref[Person]
+
+
+class PoweredVehicle(Vehicle):
+    eng: Engine
+
+
+class HumanDrivenPoweredVehicle(HumanDrivenVehicle, PoweredVehicle): ...

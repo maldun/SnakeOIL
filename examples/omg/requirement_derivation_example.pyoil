@@ -1,0 +1,46 @@
+from snakeoil import (
+    Derivation,
+    Derived,
+    Original,
+    Part,
+    Requirement,
+    ref,
+    satisfy,
+    usage,
+)
+
+
+class Req1(Requirement): ...
+
+
+class Req1_1(Requirement): ...
+
+
+class Req1_2(Requirement): ...
+
+
+class Req1_Derivation(Derivation):
+    r1: Original[Req1]
+    r1_1: Derived[Req1_1]
+    r1_2: Derived[Req1_2]
+
+
+class System(Part): ...
+
+
+class Subsystem1(Part): ...
+
+
+class Subsystem2(Part): ...
+
+
+system = System(sub1=Subsystem1(), sub2=Subsystem2())
+
+
+@usage
+class SatisfactionContext(Part):
+    system = ref(system)
+    req1 = satisfy(Req1, by="system")
+    req1_1 = satisfy(Req1_1, by="system.sub1")
+    req1_2 = satisfy(Req1_2, by="system.sub2")
+    Req1_Derivation(r1=req1, r1_1=req1_1, r1_2=req1_1)
