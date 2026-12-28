@@ -1,15 +1,20 @@
-"""Regression tests of the findings F-1, F-2, F-8 and F-9 of Verify (G-IMPORT.PAIR)."""
+"""Regression tests of the findings F-1, F-2, F-4, F-8 and F-9 of Verify (G-IMPORT.PAIR)."""
 
 from pathlib import Path
 
 import pytest
 
 from tests.helpers.import_models import (
+    CAR as PAIR_CAR,
+)
+from tests.helpers.import_models import (
     ENGINE,
     line_of,
     only_error,
+    run,
     translate_set,
     translated,
+    write_set,
 )
 
 POWER = "from snakeoil import Part, attribute, requirement\n\n\n"
@@ -233,3 +238,54 @@ def test_f_8_a_too_deep_file_names_the_chain(tmp_path: Path, body: str) -> None:
     chain = f"imported by {tmp_path / 'gearbox.pyoil'} line 3"
     chain += f", imported by {tmp_path / 'car.pyoil'} line 2"
     assert chain in told
+
+
+def test_f_4_a_private_definition_cannot_be_imported(tmp_path: Path) -> None:
+    """F-4: the error stands at the import and names the definition and its module.
+
+    Example: `from engine import Engine` where the engine is marked `@private`.
+    """
+    # Given a car whose engine is private in its file
+    private = ENGINE.replace("import Part", "import Part, private")
+    private = private.replace("class Engine", "@private\nclass Engine")
+    translated(tmp_path / "good", {"engine": ENGINE, "car": PAIR_CAR})
+
+    # When the car is translated
+    result = translate_set(tmp_path / "bad", {"engine": private, "car": PAIR_CAR})
+
+    # Then the import is the error, and nothing is written
+    message = only_error(result, "car", line_of(PAIR_CAR, "from engine"))
+    assert "'Engine' is private in the module 'engine'" in message
+
+
+def test_f_4_the_output_is_not_the_result_of_an_imported_file(tmp_path: Path) -> None:
+    """F-4: one result may not replace the other.
+
+    Example: `translate car.pyoil -o out/engine.sysml`, the car imports engine.pyoil.
+    """
+    # Given a car that imports an engine / When its output has the engine's name
+    files = {"engine": ENGINE, "car": PAIR_CAR}
+    result = translate_set(tmp_path, files, output="engine.sysml")
+
+    # Then the run stops with a message about that file, and nothing is written
+    assert (result.code, result.results) == (2, {})
+    told = f"{tmp_path / 'out' / 'engine.sysml'} is also the result of an imported file"
+    assert told in result.err
+
+
+def test_f_4_the_output_does_not_replace_an_imported_model(tmp_path: Path) -> None:
+    """F-4: an imported model file is never overwritten.
+
+    Example: `translate car.pyoil -o engine.pyoil`, the car imports engine.pyoil.
+    """
+    # Given a car that imports an engine
+    write_set(tmp_path, {"engine": ENGINE, "car": PAIR_CAR})
+    engine = tmp_path / "engine.pyoil"
+
+    # When the output is the engine's model file
+    result = run(tmp_path / "car.pyoil", engine)
+
+    # Then the run stops with a message about that file, and both models are untouched
+    assert result.code == 2
+    assert f"the output is the same file as the model: {engine}" in result.err
+    assert result.results == {"engine.pyoil": ENGINE, "car.pyoil": PAIR_CAR}
