@@ -1,6 +1,8 @@
 # Handover: SnakeOIL
 
-## Start here for G-BEHAVIOR.EFFECT (2026-12-28): Explore interview done, the goal waits for maldun's agreement
+## Start here for G-BEHAVIOR.EFFECT (2026-12-28): the goal is Agreed, the addendum is signed and merged; round 09 waits for maldun
+
+**Update (later on 2026-12-28).** maldun agreed the goal (also the row in `goals/G-BEHAVIOR/goal.md`) and signed `tls-addendum-effect.md`. The agent merged it into `top-level-spec.md`. The addendum's R-22 says "Three forms" but lists four; the merged text says "Four". `spec_check` PT1: the prototype decision of round 09 says `proposed` until maldun chooses `accepted` or `declined`. Step 1 below is done; step 2 is next.
 
 **Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect`, from `goal/redefine` at `fd850b6`, never pushed. Start the session inside the worktree. EFFECT merges only after G-REDEFINE: it changes the `default =` of T-88 into `default :=`. The handover of G-REDEFINE below is about the other branch; its Verify report lands on `goal/redefine`.
 

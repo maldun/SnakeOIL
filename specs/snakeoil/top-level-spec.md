@@ -44,8 +44,8 @@ G-MVP is split by the owner into the two subgoals above (shared requirements FR-
 ### 3.1 Functional requirements
 - FR-1: The system shall let people write models in a language that stays as close to Python as possible, so that standard Python editors and style checkers work on it.
   - Outcome: Given a model file, when a Python programmer opens it in an ordinary Python editor and runs the usual style check, then the file is highlighted and checked like Python code and any deviation from Python is limited to documented exceptions.
-- FR-2: The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared.
-  - Outcome: Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80.
+- FR-2: The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared. A kind of data that has a counterpart in SysML v2 belongs to the language itself and is translated into that counterpart. Any other kind of data is first turned into such forms by the overlay (FR-24), by a transformation of its own.
+  - Outcome: Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80. Given a model with a fixed choice of values, when it is translated, then the result holds a fixed choice with the same values. Given a model that uses a kind of data without a counterpart in SysML v2, when the language itself translates it, then the user is told, with file and line, that the overlay has to turn it into one first, and nothing is written.
 - FR-3: The system shall let people state the architecture of a system (parts, their attributes, ports and connections).
   - Outcome: Given a described system (e.g. a game with board, snake and input), when the model is translated, then every part and connection appears in the SysML result.
 - FR-4: The system shall let people state functional and non-functional requirements with a formal statement, and allow explanatory prose that is clearly marked as not verifiable.
@@ -263,6 +263,9 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | R-21: The official tool calls every requirement true, also a wrong one (seen 2026-12-24) | Medium: NFR-3 | Its answer about a requirement is never shown as a finding |
 | OQ-20: What is the output called in the result, where `result` already has a meaning? | Low | RESOLVED 2026-12-24 by maldun: the author gives it a name. Open for Plan: how the author marks it, and the message when the name is taken |
 | OQ-21: Where does the evidence lie, and how does it name its model? | Medium | Plan |
+| R-22: Four forms that G-BEHAVIOR.EFFECT needs have not been tried with the reference tooling: a start value that a subclass may still redefine, a fixed choice with values, one step that calls another, and a step that changes a value of the state machine itself | High: OC-2 of EFFECT | A short prototype round (09) before Plan of EFFECT; a refusal comes back to maldun |
+| OQ-22: Which kinds of data without a counterpart (a dictionary, a set, a tuple, a helper that calculates a value) does the overlay turn into which forms? | Medium: FR-2, FR-24 | Proposal of maldun: a helper is worked out and only its value reaches the plain model, guided by its type hints. Owner: G-OVERLAY; lists are G-BEHAVIOR.LIST |
+| OQ-23: A step in a state machine may take the machine as `self` (maldun, 2026-12-28). Should guards and entry and exit actions get the same choice, which would make D-10 optional for them too? | Low | Open, not EFFECT |
 
 ### Prototype decisions
 | Item | Decision | Report or reason |
@@ -276,6 +279,7 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
 | Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
 | Claims with proofs (FR-28, NFR-14) | accepted | maldun 2026-12-24: round 08 (G-CHECK.NEWTON), authorized in its `run.md`; the report follows with the run |
+| Start values, fixed choices with values, calls between steps (R-22, FR-2) | proposed | Proposed by the agent 2026-12-28; maldun decides and authorizes round 09 in its `run.md` |
 
 ## 7. References
 - Research notes: specs/snakeoil/research.md
@@ -307,3 +311,5 @@ The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which mald
 The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
 
 The goal table (row G-IMPORT) and the questions OQ-7, OQ-16 and OQ-17 were changed as in `tls-addendum-import-scope.md`, which maldun approved on 2026-12-27. The existing items are unchanged.
+
+FR-2 has a new sentence and two more outcome sentences, and the rows R-22, OQ-22, OQ-23 and a prototype decision are new, merged from `tls-addendum-effect.md`, which maldun approved on 2026-12-28 (Explore of G-BEHAVIOR.EFFECT). The addendum's R-22 says "Three forms" but lists four; the agent wrote "Four" here. The other items are unchanged.

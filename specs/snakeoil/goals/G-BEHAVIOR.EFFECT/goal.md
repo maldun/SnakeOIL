@@ -131,7 +131,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | Interview done 2026-12-28; waits for the agreement of the goal, the signature of `tls-addendum-effect.md` and round 09 (EO-1). `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
+| Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; waits for round 09 (EO-1). `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |
