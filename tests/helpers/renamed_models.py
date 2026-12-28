@@ -64,7 +64,9 @@ MIXED_LINE = "        part y : F redefines Car::engine;"
 # One file: `Sport` renamed `engine`, `Truck` has its own
 MIXED = MIXED_HEAD + "class X(Sport, Truck):\n    y: F = redefines(Sport.engine)\n"
 # The same with the general types the other way round
-MIXED_REVERSED = MIXED_HEAD + "class X(Truck, Sport):\n    y: F = redefines(Sport.engine)\n"
+MIXED_REVERSED = (
+    MIXED_HEAD + "class X(Truck, Sport):\n    y: F = redefines(Sport.engine)\n"
+)
 # No renaming: `Car` and `Truck` both declare `engine`, the mark names `Car`
 MIXED_PLAIN = (
     TRUCK_HEAD
