@@ -1,0 +1,22 @@
+@pytest.mark.req("REQ-SRD-070")
+@pytest.mark.parametrize("general", ["Car", "Sport"])
+def test_tc_srd_070_an_inherited_member_may_be_named(general: str) -> None:
+    """TC-SRD-070: the class may declare the member or inherit it (A-94).
+
+    Example: `redefines(Sport.engine)`, where Sport derives from Car, which has `engine`.
+    """
+    # Given a class derived from Sport, which inherits engine from Car
+    # When it is read, with the member named through Car or through Sport
+    model, diagnostics, _ = read(
+        "class Engine(Part): ...\n\n\n"
+        "class V8(Engine): ...\n\n\n"
+        "class Car(Part):\n"
+        "    engine: Engine\n\n\n"
+        "class Sport(Car): ...\n\n\n"
+        "class Racer(Sport):\n"
+        f"    engine: V8 = redefines({general}.engine)\n"
+    )
+
+    # Then there is no problem, and the usage redefines engine
+    assert diagnostics.problems == []
+    assert usage(model, "Racer", "engine").redefines == "engine"
