@@ -47,7 +47,8 @@ def test_if_002_v5_changed_types_have_the_documented_fields() -> None:
         "upper",
         "subsets",
         "redefines",
-    ]
+        "replaces",
+    ]  # v14 adds replaces (A-92)
     assert field_names(AttributeType) == [
         "name",
         "line",
