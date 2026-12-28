@@ -2043,6 +2043,30 @@
           "content": "06c1f157dacf6b68198bd9a4186dd4c34ef24e65d7bbbe2a0cf8e62571ad38c9"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "elkjs",
+      "version": "0.12.2",
+      "scope": "optional",
+      "purl": "pkg:npm/elkjs@0.12.2",
+      "licenses": [
+        {
+          "expression": "EPL-2.0 OR GPL-3.0-or-later"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f17e0d78eb2b7262907c4503376399f75a4c6e78cfbc6ad677c94a3def5cd54c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "snakeoil:use",
+          "value": "committed in tools/emacs/elk, for the Emacs drawing"
+        }
+      ]
     }
   ]
 }

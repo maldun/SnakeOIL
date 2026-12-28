@@ -119,6 +119,28 @@ def pinned_components(
     return found
 
 
+def vendored_components(pins: dict[str, str]) -> list[dict[str, object]]:
+    """The files of others that are committed: ELK for the drawing of the Emacs mode."""
+    version = pins["elkjs_version"]
+    return [
+        {
+            "type": "library",
+            "name": "elkjs",
+            "version": version,
+            "scope": "optional",
+            "purl": f"pkg:npm/elkjs@{version}",
+            "licenses": _licence("EPL-2.0 OR GPL-3.0-or-later"),
+            "hashes": [{"alg": "SHA-256", "content": pins["elkjs_sha256"]}],
+            "properties": [
+                {
+                    "name": "snakeoil:use",
+                    "value": "committed in tools/emacs/elk, for the Emacs drawing",
+                }
+            ],
+        }
+    ]
+
+
 def build(root: Path = ROOT) -> dict[str, object]:
     """The bill of materials as a CycloneDX document."""
     pins = tomllib.loads((root / "tools/pins.toml").read_text("utf-8"))
@@ -130,6 +152,7 @@ def build(root: Path = ROOT) -> dict[str, object]:
     components += pinned_components(
         pins, (image.group(1), image.group(2) or "") if image else ("unknown", "")
     )
+    components += vendored_components(pins)
     return {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",

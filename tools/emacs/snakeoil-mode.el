@@ -29,6 +29,7 @@
 (add-to-list 'load-path snakeoil-mode-directory)
 (require 'snakeoil-items)
 (require 'snakeoil-suggest)
+(require 'snakeoil-draw)
 
 (defconst snakeoil-mode-root
   (expand-file-name "../../" (file-name-directory
@@ -114,6 +115,7 @@ The prefix is that of the last ID found, \"REQ-001\" if there is none."
 (add-hook 'snakeoil-mode-hook #'snakeoil-mode--snippets)
 
 (define-key snakeoil-mode-map (kbd "C-c C-v") #'snakeoil-check)
+(define-key snakeoil-mode-map (kbd "C-c C-d") #'snakeoil-draw)
 (define-key snakeoil-mode-map (kbd "M-n") #'snakeoil-next-item)
 (define-key snakeoil-mode-map (kbd "M-p") #'snakeoil-previous-item)
 (define-key snakeoil-mode-map (kbd "M-l") #'snakeoil-list-items)

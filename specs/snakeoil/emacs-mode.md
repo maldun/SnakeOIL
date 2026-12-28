@@ -21,6 +21,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 | `M-g n`, `M-g p` | go to the next or previous finding |
 | `M-n`, `M-p`, `M-l` | next item, previous item, list of all items |
 | `C-c C-a`, `C-c C-k` | accept or reject a suggestion |
+| `C-c C-d` | draw the part at point with its inner parts, ports and connections (`snakeoil-draw`) |
 
 Snippets (key then `TAB`): `Pre impso Part apart attri attrdef pdef Port Con Act Flow smach State Trans Req reqdef`. A key that is a word, or the start of one, begins with a capital, so that TAB after an ordinary word does not expand it.
 Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
@@ -44,6 +45,14 @@ Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
 | REQ-EMC-014 | The only optional dependencies shall be claude-code-ide, for the tools of the agent, and YASnippet, for the snippets; without them the rest of the mode shall work. |
 | REQ-EMC-015 | A mode derived from `snakeoil-mode` shall inherit its commands, menu and snippets; a change of the major mode shall keep the suggestions that wait for an answer. |
 | REQ-EMC-016 | A derived mode or library shall be able to add kinds of items (`snakeoil-item-kinds`) and its own snippets. |
+| REQ-EMC-017 | When `snakeoil-draw` is called in a model buffer, the mode shall show the part at point, else the first part with inner parts, as a picture: each inner part a box, its ports on the edges of the box with their names, and each connection a line with right angles between its two ports. |
+| REQ-EMC-018 | The picture shall be made from the text of the buffer each time it is drawn, saved or not; it shall not be kept on its own. |
+| REQ-EMC-019 | Where Node is installed, the mode shall lay out the picture with ELK (`elkjs`, a pinned copy in `tools/emacs/elk/`); where it is not, `snakeoil-draw` shall stop with a message that names Node. |
+| REQ-EMC-020 | If the reader reports problems with the model, then the picture shall list them below it. |
+| REQ-EMC-021 | When the person clicks one port and then another, the mode shall propose `NAME = connect(A.p, B.q)` and add that line to the class of the drawn part only after the person agrees; it shall save nothing. |
+| REQ-EMC-022 | If two clicked ports cannot be connected, then the mode shall say why and change nothing: the same part, two inputs or two outputs, different types, a port definition without its conjugate, or a connection that is already there. |
+| REQ-EMC-023 | When the person clicks a connection, the mode shall show its line in the model buffer. |
+| REQ-EMC-024 | A derived mode shall be able to refuse a new connection with a reason (`snakeoil-draw-connect-functions`) and to give a part's box a color (`snakeoil-draw-part-color-function`). |
 
 ## Design
 - `snakeoil-mode` is defined with `define-derived-mode` from `python-mode`.

@@ -257,5 +257,128 @@ def quiet(c: Clock) -> bool:
    ;; The prefix of this file counts first.
    (should (equal (snakeoil-next-id) "REQ-CD-004"))))
 
+;;;; Drawing
+
+(defconst snakeoil-tests-list "\"\"\"A reading list.\"\"\"
+
+from snakeoil import Conjugate, In, Out, Part, Port, PortDef, connect
+
+
+class Titles(PortDef):
+    \"\"\"Titles go out, the list comes back.\"\"\"
+
+    add: Port[Out, str]
+    shown: Port[In, str]
+
+
+class App(Part):
+    \"\"\"The application.\"\"\"
+
+    class ReadingList(Part):
+        \"\"\"Keeps the titles.\"\"\"
+
+        window: Conjugate[Titles]
+        spare: Conjugate[Titles]
+
+    class Window(Part):
+        \"\"\"Shows them.\"\"\"
+
+        books: Titles
+        more: Titles
+
+    show = connect(Window.books, ReadingList.window)
+"
+  "A part with two inner parts, four ports and one connection.")
+
+(defmacro snakeoil-tests-drawn (&rest body)
+  "Draw `snakeoil-tests-list' from a model buffer and run BODY in the picture.
+`model' is the buffer of the model; nothing is saved."
+  `(snakeoil-tests-in-empty-model
+    (insert snakeoil-tests-list)
+    (let ((model (current-buffer)))
+      (goto-char (point-min))
+      (search-forward "class Window")
+      (let ((picture (snakeoil-draw)))
+        (unwind-protect (with-current-buffer picture (ignore model) ,@body)
+          (kill-buffer picture))))))
+
+(defun snakeoil-tests-map-ids ()
+  "The ids of the clickable areas of the picture."
+  (mapcar #'cadr (plist-get (cdr (get-text-property (point-min) 'display)) :map)))
+
+(ert-deftest snakeoil-draw-shows-the-part-with-its-ports-and-connections ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (should (derived-mode-p 'snakeoil-draw-mode))
+   (should (equal (plist-get snakeoil-draw--data :part) "App"))
+   (let ((ids (snakeoil-tests-map-ids)))
+     (dolist (id '(port:Window.books port:Window.more port:ReadingList.window
+                   port:ReadingList.spare line:show))
+       (should (memq id ids)))
+     (should (commandp (lookup-key (current-local-map) (vector 'port:Window.more 'mouse-1)))))
+   (let ((svg (plist-get (cdr (get-text-property (point-min) 'display)) :data)))
+     (dolist (text '(">Window<" ">ReadingList<" ">books<" ">window<" "<polyline"))
+       (should (string-search text svg))))
+   ;; The model was read from the buffer, not from a file, and nothing was saved.
+   (should (buffer-modified-p model))))
+
+(ert-deftest snakeoil-draw-connects-two-clicked-ports-after-a-yes ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) t)))
+     (should-not (snakeoil-draw-click 'port:Window.more))
+     (should (equal snakeoil-draw--selected "Window.more"))
+     (snakeoil-draw-click 'port:ReadingList.spare))
+   (with-current-buffer model
+     (should (string-search "    show = connect(Window.books, ReadingList.window)
+    more_to_spare = connect(Window.more, ReadingList.spare)
+" (buffer-string))))
+   (should-not snakeoil-draw--selected)
+   ;; Drawn again, with the new line.
+   (should (memq 'line:more_to_spare (snakeoil-tests-map-ids)))))
+
+(ert-deftest snakeoil-draw-refuses-what-does-not-fit ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (let ((before (with-current-buffer model (buffer-string))))
+     (snakeoil-draw-click 'port:Window.books)
+     (should (string-search "both ends are on Window" (snakeoil-draw-click 'port:Window.more)))
+     (snakeoil-draw-click 'port:Window.books)
+     (should (string-search "already connected by show"
+                            (snakeoil-draw-click 'port:ReadingList.window)))
+     ;; A derived mode may refuse, too.
+     (let ((snakeoil-draw-connect-functions (list (lambda (_a _b) "the gate is closed"))))
+       (snakeoil-draw-click 'port:Window.more)
+       (should (equal (snakeoil-draw-click 'port:ReadingList.spare) "the gate is closed")))
+     ;; And the person may say no.
+     (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) nil)))
+       (snakeoil-draw-click 'port:Window.more)
+       (snakeoil-draw-click 'port:ReadingList.spare))
+     (should (equal (with-current-buffer model (buffer-string)) before)))))
+
+(ert-deftest snakeoil-draw-shows-a-connection-in-the-model ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (snakeoil-draw-click 'line:show)
+   (should (eq (current-buffer) model))
+   (should (looking-at-p " *show = connect"))))
+
+(ert-deftest snakeoil-draw-colors-the-parts-a-derived-mode-names ()
+  (skip-unless (executable-find "node"))
+  (let ((snakeoil-draw-part-color-function
+         (lambda (name) (and (equal name "Window") "#ffa500"))))
+    (snakeoil-tests-drawn
+     (should (string-search "fill=\"#ffa500\""
+                            (plist-get (cdr (get-text-property (point-min) 'display)) :data))))))
+
+(ert-deftest snakeoil-draw-names-node-when-it-is-missing ()
+  (snakeoil-tests-in-empty-model
+   (insert snakeoil-tests-list)
+   ;; A path with Python and nothing else.
+   (make-symbolic-link (executable-find "python3") (expand-file-name "python3" folder))
+   (let ((exec-path (list folder))
+         (process-environment (cons (concat "PATH=" folder) process-environment)))
+     (should (string-search "Node" (cadr (should-error (snakeoil-draw) :type 'user-error)))))))
+
 (provide 'snakeoil-mode-tests)
 ;;; snakeoil-mode-tests.el ends here
