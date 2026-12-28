@@ -1,8 +1,8 @@
-# Amendment A-99: a mark below a class that renamed only one declaration, and a class hidden by a member (proposed)
+# Amendment A-99: a mark below a class that renamed only one declaration, and a class hidden by a member (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From findings F-13 and F-14 of the fourth run in `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
+Status: approved. From findings F-13 and F-14 of the fourth run in `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
 
 F-14: maldun chose to keep the output working (the name from the root, `$::`), 2026-12-29; not an error.
 
@@ -103,5 +103,5 @@ T-95 (implementing on Sonnet), unit tests first in `tests/unit/test_renamed_repl
 
 Green when: TC-SWR-095, TC-STR-051 with the new models, the unit tests, all stages, stage 4 whole. Then a fifth Verify of F-13 and F-14 only.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-29

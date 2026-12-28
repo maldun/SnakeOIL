@@ -7538,7 +7538,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093, TC-SWR-094";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093, TC-SWR-094, TC-SWR-095";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -7602,6 +7602,7 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-SWR-092' from 'TR-CON-010' to 'TC-SWR-092';
         dependency 'TR-CON-010:Applies to:TC-SWR-093' from 'TR-CON-010' to 'TC-SWR-093';
         dependency 'TR-CON-010:Applies to:TC-SWR-094' from 'TR-CON-010' to 'TC-SWR-094';
+        dependency 'TR-CON-010:Applies to:TC-SWR-095' from 'TR-CON-010' to 'TC-SWR-095';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -13355,7 +13356,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-048";
             attribute 'c3' = "end-to-end";
             attribute 'c4' = "4";
-            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093 and TC-SWR-094";
+            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095";
             attribute 'c6' = "the pilot accepts each result without an error or a warning";
             attribute 'c7' = "exact";
         }
@@ -13447,6 +13448,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a class `X` with two general types, `Sport` (or `Car`) and an unrelated `Truck` that has its own `engine`, and a mark that names the member of `Car`: in one file, with the general types the other way round, without a renaming, in two files, and a diamond in which `Van(Car)` still hands `engine` down";
             attribute 'c6' = "`part y : F redefines Car::engine;` in one file, `part y : F redefines cars::Car::engine;` in two files, and `part y : F redefines engine;` in the diamond; exit code 0; the only message is the warning that `X` inherits `engine` twice (none in the diamond)";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-095'> TcSwr095 {
+            // style: row
+            attribute 'c1' = "TC-SWR-095";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class `Z` below `X(Truck, Car)` that redefined only the member of `Car` (`Z(X, Van)`, `X(Sport, Truck)` with `Z(X, Car)`, a class between, and over two files), and a class `X` whose general types or whose member are named like the class or the package in the mark (`Truck` with a member `Car`, with the general types in both orders, and with `Car` in another file and a member `cars`)";
+            attribute 'c6' = "`part w : F redefines Car::engine;`, `part w : F redefines cars::Car::engine;`, `part y : F redefines $::m::Car::engine;` and `part y : F redefines $::cars::Car::engine;`; exit code 0; every message is a warning";
             attribute 'c7' = "exact";
         }
         verification def <'TC-DGN-051'> TcDgn051 {
@@ -20337,7 +20348,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-051#scenario'> TcStr051Scenario {
             attribute '@Title' = "The old name below a class that renamed it";
             attribute 'Verifies' = "REQ-STR-048";
-            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093 and TC-SWR-094 (the two files together)";
+            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095 (the two files together)";
             attribute 'When' = "each is translated and the result is checked with the pilot, the two files together";
             attribute 'Then' = "exit code 0; the pilot accepts each without an error or a warning";
             // derived
@@ -20421,6 +20432,15 @@ package Spec_snakeoil {
             attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, `class Truck(Part)` with `engine: attribute[float]`, and `class X`: `X(Sport, Truck)` with `y: F = redefines(Sport.engine)`; `X(Truck, Sport)` the same; `X(Truck, Car)` with `Car` not renamed and `y: F = redefines(Car.engine)`; `Car`, `Sport` and `Truck` in `cars.pyoil` and `X(Sport, Truck)` in a second file that imports `F`, `Sport` and `Truck`; and `X(Sport, Van)` with `Van(Car)` and `y: F = redefines(Car.engine)`";
             attribute 'When' = "each is translated";
             attribute 'Then' = "exit code 0; the translator warns that `X` inherits `engine` twice, except in the diamond where there is no message; `part def X` holds `part y : F redefines Car::engine;` in the first three, `part y : F redefines cars::Car::engine;` over two files, and `part y : F redefines engine;` in the diamond";
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-SWR-095#scenario'> TcSwr095Scenario {
+            attribute '@Title' = "A class that renamed one declaration, and a class hidden by a member";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "`Car` with `engine: E`, `Truck` with `engine: attribute[float]`, `Van(Car)`, `X(Truck, Car)` with `y: F = redefines(Car.engine)` and `Z(X, Van)` with `w: F = redefines(Car.engine)`; the same with `Sport(Car)` renaming `engine`, `X(Sport, Truck)`, `redefines(Sport.engine)` and `Z(X, Car)`; with `Mid(X)` between `X` and `Z`; with `Car`, `Truck`, `Van` and `X` in `cars.pyoil` and `Z` in a second file that imports four; and `Truck` with a member `Car: E` and `X(Car, Truck)` or `X(Truck, Car)` with `y: F = redefines(Car.engine)`; and `Car` in `cars.pyoil` with a member `cars: F` in `Truck`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0, every message a warning; `part def Z` holds `part w : F redefines Car::engine;` (over two files `redefines cars::Car::engine;`), `part def X` keeps `part y : F redefines Car::engine;`, and in the hidden models `part y : F redefines $::m::Car::engine;` (with `Car` in another file `redefines $::cars::Car::engine;`)";
             // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SWR-043'; }

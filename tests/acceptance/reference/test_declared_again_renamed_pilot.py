@@ -131,3 +131,59 @@ def test_tc_str_051_the_pilot_finds_the_member_not_the_other_one_in_a_file(
     accepted_without_warning(
         "--together", str(folder / "cars.sysml"), str(folder / "m.sysml")
     )
+
+
+@pytest.mark.large
+@pytest.mark.req("REQ-STR-048")
+@pytest.mark.parametrize(
+    "source",
+    [
+        models.ONCE,
+        models.ONCE_SPORT,
+        models.ONCE_BETWEEN,
+        models.HIDDEN,
+        models.HIDDEN_REVERSED,
+    ],
+    ids=["van", "sport", "between", "hidden", "hidden-reversed"],
+)
+def test_tc_str_051_the_pilot_finds_the_member_below_a_class_that_renamed_one(
+    tmp_path: Path, source: str
+) -> None:
+    """TC-STR-051 (A-99): the mark finds the member of `Car`, not that of `Truck`.
+
+    Example: `part w : F redefines Car::engine;` and `redefines $::m::Car::engine;`.
+    """
+    # Given a model with Truck.engine an attribute, in one file
+    result = translate_set(tmp_path, {"m": source}, "m")
+    assert result.code == 0, result.err
+
+    # Then the pilot accepts the result
+    accepted_without_warning(str(tmp_path / "out" / "m.sysml"))
+
+
+@pytest.mark.large
+@pytest.mark.req("REQ-STR-048")
+@pytest.mark.parametrize(
+    "files",
+    [
+        {"cars": models.CARS_ONCE, "m": models.ONCE_TWO_FILES},
+        {"cars": models.CARS_HIDDEN, "m": models.HIDDEN_TWO_FILES},
+    ],
+    ids=["once", "hidden"],
+)
+def test_tc_str_051_the_pilot_finds_the_member_in_two_files_of_a99(
+    tmp_path: Path, files: dict[str, str]
+) -> None:
+    """TC-STR-051 (A-99): the same over two files.
+
+    Example: `part w : F redefines cars::Car::engine;`, `redefines $::cars::Car::engine;`.
+    """
+    # Given the classes in cars.pyoil and the model in a second file
+    result = translate_set(tmp_path, files, "m")
+    assert result.code == 0, result.err
+
+    # Then the pilot accepts both results together
+    folder = tmp_path / "out"
+    accepted_without_warning(
+        "--together", str(folder / "cars.sysml"), str(folder / "m.sysml")
+    )
