@@ -13354,7 +13354,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-048";
             attribute 'c3' = "end-to-end";
             attribute 'c4' = "4";
-            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093";
+            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093 and TC-SWR-094";
             attribute 'c6' = "the pilot accepts each result without an error or a warning";
             attribute 'c7' = "exact";
         }
@@ -13436,6 +13436,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported";
             attribute 'c6' = "`part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, imported or not, no message";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-094'> TcSwr094 {
+            // style: row
+            attribute 'c1' = "TC-SWR-094";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class `X` with two general types, `Sport` (or `Car`) and an unrelated `Truck` that has its own `engine`, and a mark that names the member of `Car`: in one file, with the general types the other way round, without a renaming, in two files, and a diamond in which `Van(Car)` still hands `engine` down";
+            attribute 'c6' = "`part y : F redefines Car::engine;` in one file, `part y : F redefines cars::Car::engine;` in two files, and `part y : F redefines engine;` in the diamond; exit code 0; the only message is the warning that `X` inherits `engine` twice (none in the diamond)";
             attribute 'c7' = "exact";
         }
         verification def <'TC-DGN-051'> TcDgn051 {
@@ -20326,7 +20336,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-051#scenario'> TcStr051Scenario {
             attribute '@Title' = "The old name below a class that renamed it";
             attribute 'Verifies' = "REQ-STR-048";
-            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093 (the two files together)";
+            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093 and TC-SWR-094 (the two files together)";
             attribute 'When' = "each is translated and the result is checked with the pilot, the two files together";
             attribute 'Then' = "exit code 0; the pilot accepts each without an error or a warning";
             // derived
@@ -20401,6 +20411,15 @@ package Spec_snakeoil {
             attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark";
             attribute 'When' = "each is translated";
             attribute 'Then' = "exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, whether or not `X` imports `Car`";
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-SWR-094#scenario'> TcSwr094Scenario {
+            attribute '@Title' = "A mark whose plain name would reach another member";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, `class Truck(Part)` with `engine: attribute[float]`, and `class X`: `X(Sport, Truck)` with `y: F = redefines(Sport.engine)`; `X(Truck, Sport)` the same; `X(Truck, Car)` with `Car` not renamed and `y: F = redefines(Car.engine)`; `Car`, `Sport` and `Truck` in `cars.pyoil` and `X(Sport, Truck)` in a second file that imports `F`, `Sport` and `Truck`; and `X(Sport, Van)` with `Van(Car)` and `y: F = redefines(Car.engine)`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0; the translator warns that `X` inherits `engine` twice, except in the diamond where there is no message; `part def X` holds `part y : F redefines Car::engine;` in the first three, `part y : F redefines cars::Car::engine;` over two files, and `part y : F redefines engine;` in the diamond";
             // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SWR-043'; }

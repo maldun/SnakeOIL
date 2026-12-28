@@ -481,15 +481,15 @@
 ### REQ-SWR-043 – Redefines
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If no general type of the part that holds the mark hands down the name, then the StructureWriter shall write the name with the class that declares it, with the package in front if that class is defined in another file.
-- Rationale: Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89). Example: `y: F = redefines(Car.engine)` in `X(Sport)`, where `Sport` has `v8: F = redefines(Car.engine)`, is written `part y : F redefines Car::engine;` (A-97).
+- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If no general type of the part that holds the mark hands down the name, or one hands down the name from a class that is neither the class that declares the member nor derives from it, then the StructureWriter shall write the name with the class that declares it, with the package in front if that class is defined in another file.
+- Rationale: Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89). Example: `y: F = redefines(Car.engine)` in `X(Sport)`, where `Sport` has `v8: F = redefines(Car.engine)`, is written `part y : F redefines Car::engine;` (A-97). Example: `y: F = redefines(Sport.engine)` in `X(Sport, Truck)`, where `Truck` declares its own `engine`, is written `part y : F redefines Car::engine;` (A-98).
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-047, TC-SWR-092, TC-SWR-093
+- Verified by: TC-SWR-047, TC-SWR-092, TC-SWR-093, TC-SWR-094
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; text and rationale changed by A-97, signed by maldun 2026-12-28
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; text and rationale changed by A-97, signed by maldun 2026-12-28; text and rationale changed by A-98, signed by maldun 2026-12-28
 
 ### REQ-SWR-044 – Imports
 - Level: low   Subject: StructureWriter
@@ -906,7 +906,7 @@ none
 | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
 | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
 | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
-| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092, TC-SWR-093 | Draft |
+| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092, TC-SWR-093, TC-SWR-094 | Draft |
 | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
 | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
 | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
