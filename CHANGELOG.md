@@ -15,7 +15,7 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 - A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
 - `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
 - A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
-- `from engine import *`, `import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
+- `from engine import *`, `from engine import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
 - A relation or a formula inside a method or a function is an error, and the overlay follows a renaming of `assert_constraint`, `Expression` or `bind` inside building code.
 - Checks of relations and formulas (A-89): a relation and a condition are truth values, arithmetic takes numbers, a value has the kind of its attribute; a relation that is always true is an error, one that can never hold a warning; `always` in a declared value is refused; the docstring of a relation is written as `doc`. A member named like a feature of a constraint (`result`, `that`, ...) is refused in a relation.
 - Related values: `assert_constraint` (a lambda or a method with `self`) asserts a relation, `Expression(lambda g: ...)` gives an attribute its value by a formula (A-88). Example `examples/relations.pyoil`.
