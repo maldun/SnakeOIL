@@ -39,5 +39,5 @@ T-91: test first, then the condition; the guide or README where it shows `redefi
 ## Install
 After signing, the change is staged in `staging/a94/` with an install script that maldun runs.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28
