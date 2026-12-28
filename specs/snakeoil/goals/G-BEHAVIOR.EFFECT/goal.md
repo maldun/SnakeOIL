@@ -79,7 +79,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 ### Decisions
 | # | Topic | Decision | By | Date |
 |---|---|---|---|---|
-| E-1 | Where a step lives | Two forms with the same meaning: a method of the part (`def close(self)`), and a function in the machine. SysML: `action close` inside the `part def`; `action def close` with `inout ref part p : Pomodoro` inside the `state def` (both accepted by the pilot in the prototype) | maldun | 2026-12-28 |
+| E-1 | Where a step lives | Two forms with the same meaning: a method of the part (`def close(self)`), and a function in the machine. SysML: `action close` inside the `part def`; in the machine also `action close` (a usage, not `action def`) with `inout ref part` parameters inside the `state def`; an `action def` there cannot assign a value of the machine (round 09). The Python does not change | maldun | 2026-12-28 |
 | E-2 | A step in the machine | Written `def close(self, p: Pomodoro)`, where `self` is the machine (as `self` in a requirement written as a class), or `@staticmethod def close(p: Pomodoro)` (D-10). For steps D-10 becomes a choice, not a rule. Accepted without `@on` until EVENT exists | maldun (the `self` form is maldun's addition) | 2026-12-28 |
 | E-3 | Values of a machine | A machine may have values of its own; a step reads and changes them by the rules of a part's values | maldun | 2026-12-28 |
 | E-4 | Start values (OC-2) | Every literal value of an attribute is written `default :=` (initial value, a subclass may redefine it), not `default =`; one rule, like the FB-04 decision, and it covers a step in another file. A value that no step changes stays unchanged by the rule "not mentioned is unchanged". The approved expected files change through staging | maldun | 2026-12-28 |
@@ -105,7 +105,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 ### Open points
 | # | Question | State | Owner |
 |---|---|---|---|
-| EO-1 | Does the pilot accept `default :=` together with `attribute :>> x = 100;` in a subclass, a fixed choice with values, which SysML form of a call means "do that action here" (e.g. `then perform ac.set { in time = time; }`), and a step in the `state def` that changes a value of the machine itself (E-2, E-3)? | Guess per E-4, E-13; to try in prototype round 09 (Sonnet) before Plan, authorized by maldun in its `run.md`; a refusal comes back to maldun | maldun authorizes, agent runs |
+| EO-1 | Does the pilot accept `default :=` together with `attribute :>> x = 100;` in a subclass, a fixed choice with values, which SysML form of a call means "do that action here" (e.g. `then perform ac.set { in time = time; }`), and a step in the `state def` that changes a value of the machine itself (E-2, E-3)? | Answered by round 09 (2026-12-28/29, commit aa8322e on `prototype/effect`): `default :=` works, also in subclasses and over three levels; `enum def Status :> String { enum OPEN = "active"; ... }` is accepted (the pilot also accepts a wrong kind and duplicate values, so the translator checks them, E-14, E-16); a call is `perform action <name> references ac.set { in time = go::time; }` (`go` = calling step; plain `in time = time` is accepted but wrong, it reads the called step's own parameter; tests check resolved names); a step in the `state def` that changes a machine value must be an `action` usage (E-1) | maldun decided E-1, round closed |
 | EO-2 | How a transition refers to a step of each form (E-1), especially a method of the part | Not tried | G-BEHAVIOR.EVENT |
 | EO-3 | The `self` form (E-2) also for guards and entry and exit actions | Open, OQ-23 | not EFFECT |
 | EO-4 | Kinds of data without a counterpart (dict, set, tuple, dataclass, helper functions) | OQ-22 | G-OVERLAY; lists G-BEHAVIOR.LIST |
@@ -113,7 +113,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 | EO-6 | Gap 5 (the time of a timer changes while it runs) | Not part of EFFECT | G-BEHAVIOR.EVENT |
 
 ### Prototype
-`prototype/effect/` (2026-12-22) answered: assignments, `+=`, `if`/`else` and a precondition become SysML that the pilot accepts. Round 09 (EO-1) is proposed, not authorized.
+`prototype/effect/` (2026-12-22) answered: assignments, `+=`, `if`/`else` and a precondition become SysML that the pilot accepts. Round 09 (EO-1) ran and is closed (aa8322e on `prototype/effect`); its Validated by line is still empty.
 
 ## Parts
 | Part | Real or stand-in | Notes |
@@ -131,7 +131,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; waits for round 09 (EO-1). `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
+| Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; round 09 (EO-1) closed, not yet validated. `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |
