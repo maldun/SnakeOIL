@@ -1,5 +1,28 @@
 # Handover: SnakeOIL
 
+## Start here for G-BEHAVIOR.EFFECT (2026-12-29): round 09 is closed and validated; Plan of EFFECT (Sonnet) is next, its merge waits for G-REDEFINE
+
+**Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect` (tip `40654ae`, never pushed). Start the session inside it (`claude --model sonnet`). The prototype worktree `.claude/worktrees/prototype-effect` (branch `prototype/effect`, merge commit `176a8dd`) has round 09 (`aa8322e`) and the goal edit `4c854f4`, not yet `40654ae`; a session cannot run git on the other worktree, so maldun merges between them in a plain terminal.
+
+**State.**
+- Round 09 (EO-1) ran, was closed by maldun on 2026-12-28 and validated by maldun on 2026-12-29: checks 1 to 4 of `prototype/rounds/09/validation.md` agree with the report. `goals/G-BEHAVIOR.EFFECT/goal.md` records it (E-1, EO-1, Explore row).
+- Results that Plan must use:
+  - Q-1: `default :=` works in the general part and in subclasses, also over three levels; a third override after the initial one is refused.
+  - Q-2: `enum def Status :> String { enum OPEN = "active"; ... }` is accepted, but so are `status := 42` and duplicate values: the translator checks the kind and the duplicates (E-14, E-16).
+  - Q-3: a call is `perform action <name> references ac.set { in time = go::time; }` (`go` = the calling step). The plain `perform ac.set { in time = time; }` is accepted but reads the called step's own parameter, which is wrong. The pilot also accepts wrong parameter names and kinds, so tests check the resolved names, not only acceptance.
+  - Q-4 (E-1 changed by maldun): a step in the machine is `action close` (a usage) with `inout ref part` parameters; an `action def` there cannot assign a value of the machine. The Python does not change.
+- Not answered by the round, for a SysML reader: is the report's reading of `perform` right (Q-3, ASM-D); does a declared `action` outside any succession say anything about when it is performed.
+- Explore is not marked done by the agent; the phase column still says "in progress".
+
+**Next, in this order.**
+1. maldun: merge `goal/behavior.effect` into `prototype/effect` again if the signed `validation.md` should sit next to the goal edit (optional), and set the Explore phase as done if wished.
+2. Plan of EFFECT (Sonnet, skill plan-phase, from the top-level spec and the goal record). Look first at EO-5: what the translator does today with an unmarked function in a part (E-19). The approved expected files (`tests/helpers/golden`, protected): E-4 changes every literal value once more, through staging.
+3. EFFECT cannot merge before G-REDEFINE. Checked on 2026-12-29: `goal/redefine` (6a8c886, 43 commits ahead of `main`; `origin/goal/redefine` is at `fe3bb3b`) is not in `main`; its Verify is still in progress (see the handover of G-REDEFINE below). EFFECT changes its `default =` (T-88) into `default :=`.
+
+**Careful.**
+- Several sessions are active (`goal/redefine` Verify, `goal/import.pair`); look for free numbers again before Plan.
+- The other worktrees are out of reach of git commands from a session; give maldun the command as one line `! ...` or for a plain terminal.
+
 ## Start here for prototype round 09 (2026-12-28): the SysML forms of G-BEHAVIOR.EFFECT, run on Sonnet
 
 **Where.** Worktree `.claude/worktrees/prototype-effect`, branch `prototype/effect`, made from `goal/behavior.effect` at `970ca34`. Start the session inside the worktree (`claude --model sonnet`). Skill: `snakeoil-prototype`, with section 1b of `explore-phase`. Never pushed; maldun pushes.
