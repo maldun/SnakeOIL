@@ -113,7 +113,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 | EO-6 | Gap 5 (the time of a timer changes while it runs) | Not part of EFFECT | G-BEHAVIOR.EVENT |
 
 ### Prototype
-`prototype/effect/` (2026-12-22) answered: assignments, `+=`, `if`/`else` and a precondition become SysML that the pilot accepts. Round 09 (EO-1) ran and is closed (aa8322e on `prototype/effect`); its Validated by line is still empty.
+`prototype/effect/` (2026-12-22) answered: assignments, `+=`, `if`/`else` and a precondition become SysML that the pilot accepts. Round 09 (EO-1) ran and is closed (aa8322e on `prototype/effect`); validated by maldun.
 
 ## Parts
 | Part | Real or stand-in | Notes |
@@ -131,7 +131,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 ## Phases
 | Phase | State | Record or reason |
 |---|---|---|
-| Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; round 09 (EO-1) closed, not yet validated. `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
+| Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; round 09 (EO-1) closed and validated by maldun (checks 1 to 4 agree with the report). `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
 | Plan | open | |
 | Implement | open | |
 | Verify | open | |
