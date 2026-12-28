@@ -104,7 +104,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Plan | done | Started 2026-12-27; REQ-IMP-001 to 024 and HR-013 to HR-021 approved in chat (Status set by maldun in Emacs); scenarios TC-IMP-001 to 026 approved in chat; reuse map signed; REQ-IMP-025 and TC-IMP-027 approved in chat; red tests and A-90 installed; plan package `plan.md` (T-84 to T-87), `binding-map.md` and `plan-gate-proposals.md` signed by maldun 2026-12-27 |
 | Implement | done | T-84 to T-87 and A-91 done, 2026-12-27 (`implementation-log.md`) |
 | Verify | done | First run of 2026-12-28 at `1d23d45`: not verified (`verification-report-g-import-pair.md`). Second run at `e68fdb5`: F-1 and F-2 fixed, F-8 fixed by the verifier (`57629f3`); verified with accepted deviations, signed by maldun 2026-12-28 (`verification-report-g-import-pair-2.md`) |
-| Commit | open | |
+| Commit | done | Merged into `goal/connect.value` at `6b1ec35` (fast-forward) and pushed, 2026-12-28, by the agent at maldun's request; merge gate passed on that commit with local runs, no CI, approval of maldun executed by the agent at their request |
 | Deploy | open | |
 | Validate | open | |
 

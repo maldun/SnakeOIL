@@ -1,19 +1,17 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-28, Commit): gate, then merge into goal/connect.value
+## Start here for G-IMPORT.PAIR (2026-12-28, after the merge): Deploy and Validate
 
-**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Parent: `goal/connect.value`, merged in at `12e37c9` (documents only; the one conflict was in this file, both sides kept). So the merge into the parent is a fast-forward as long as the parent does not move.
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Merged into its parent `goal/connect.value` at `6b1ec35` (fast-forward), both pushed. Newer commits on this branch are documents only and are not in the parent yet.
 
 **State.**
 - Verify is done: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun on 2026-12-28. The signature accepts F-8 without an independent check (the verifier wrote that fix) and F-4 to F-7 as open.
-- No code has changed since the signed report. After it only documents: this merge, `CHANGELOG.md` and `prototype/status.md` (part of F-7), the Phases table of the goal.
-- The stages run on the newest commit in a clean clone; the result is in `.stages/log.jsonl` of this worktree (not in git). A run is local, not CI, so the gate needs `--allow-local`.
+- Commit is done: all 15 steps of the stage ladder and the merge gate pass on `6b1ec35`, with local runs (`--allow-local`), no CI. The log is in `.stages/log.jsonl` of this worktree (not in git).
 
 **Next.**
-1. maldun: the merge gate for the newest commit, then the merge into `goal/connect.value` (not into `main`) and the push.
-2. Agent, after the merge: Commit to `done` in the Phases table of `goals/G-IMPORT.PAIR/goal.md`; Deploy (probably empty: users get it with the release of the iteration goal); Validate (VAL-006, the user test with the engine and the car). `Accepted by` is maldun's.
-3. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) then merges `goal/connect.value` into its branch. It waits for REQ-IMP-018 and 019, which come with this merge, and it takes F-3 (A-94).
-4. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
+1. Agent: Deploy (probably empty: users get it with the release of the iteration goal) and Validate (the user test for VAL-006, skill `validate-phase`). `Accepted by` in the goal record is maldun's.
+2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
+3. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
 
 **Open, for maldun.**
 - F-4: four sensible behaviours that no requirement states (for example, a `private` definition cannot be imported).
@@ -25,9 +23,9 @@
 **Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
 
 **How to run the checks.**
-- The worktree has no `.venv` and no `third_party`. Work in a clean clone and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`. Without `third_party`, TC-CON-025 fails.
+- The worktree has no `.venv` and no `third_party`. Work in a clean clone and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`. Put both links into `.git/info/exclude` of the clone, or the runs count as dirty and the merge gate ignores them. Without `third_party`, TC-CON-025 fails.
 - `pyproject.toml` sets `pythonpath`, so `PYTHONPATH` does not switch pytest to other code: to see a test red on old code, replace `src` in a clone.
-- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 5 to 7 in eight parts side by side; the SysML parse 7 minutes or more.
+- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 6.5 with its four steps side by side (one clone each), 5 to 7 in eight parts; the SysML parse 7 minutes or more.
 
 **Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. An agent whose session starts in the main checkout cannot edit this worktree (it lies below `.claude/`): it hands over patches for `git am`. Commit by path; maldun pushes.
 
