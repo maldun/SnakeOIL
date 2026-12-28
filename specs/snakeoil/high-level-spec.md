@@ -239,32 +239,32 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Parent: FR-1, FR-3
 - Text: The language shall state a flow with `flow(a, b)`, a link with `connect(a, b)`, a link or interface of a kind defined in the model with a class derived from `Connection` or `Interface` and a call with one keyword per end, and an interface between ports with `a >> b`.
 - Rationale: Variants 4 to 9 of `ideas/attribute_connections_sketch.pyoil`. The arrow only where both ends have a direction (maldun, 2026-12-24); between values `flow` is the form (question 7, maldun, 2026-12-28). A definition has exactly two ends (maldun, 2026-12-28). Ends are named as in HR-006 and have values as in HR-007.
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-023 – A directed attribute is a plain value for the checkers
 - Kind: rule
 - Parent: FR-1, FR-24
 - Text: The language library shall make `Param[In, T]` and `Param[Out, T]` the type T for type checkers, so that every formula may use a directed attribute.
 - Rationale: Question 7 of G-CONNECT, decided by maldun on 2026-12-28 after a try with ruff, mypy --strict, pyright, ty and Python: with `Param` as a class of its own the arrow works, but a method with `self` and a typed requirement function that compare a directed attribute fail in all three type checkers; as a plain value every formula passes and the arrow between values fails, so it is not offered.
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-024 – Directions of flows and arrows
 - Kind: rule
 - Parent: FR-3, FR-13
 - Text: The translator shall take the direction of a flow from the declarations of its ends and the direction of an arrow from the port definitions, and warn where a flow end has no direction.
 - Rationale: Questions 4 and 6 of G-CONNECT; a flow with only one directed end warns too (maldun, 2026-12-28). A port sends when all its directed features go out of it, after conjugation.
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-025 – Faults of flows and links stop the run
 - Kind: rule
 - Parent: FR-13, NFR-3
 - Text: The translator shall stop, naming file, line and name, for a flow or arrow against the directions, an arrow at a port that both sends and receives, an end that does not exist, an end of a kind left out, unknown or given twice, and types that do not fit.
 - Rationale: OC-4 of G-CONNECT.LINK. The pilot accepts reversed flows, reversed interfaces and out to out without a warning (tried 2026-12-24), so the translator checks.
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-026 – Measure: the result of flows and links
 - Kind: measure
@@ -275,8 +275,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Metric: Every statement as expected; the pilot reports 0 errors and 0 warnings for variants 4 and 6 to 9, and only its own warnings, if any, for variant 5.
 - Reference: Pinned pilot release 2026-09.1; examples in the repository.
 - Detail in: TC-CON-041, 043 to 048, 053
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-027 – Measure: faults of flows and links
 - Kind: measure
@@ -287,8 +287,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Metric: All of them: exit code not 0, the message names file, line and name, 0 output files.
 - Reference: Python 3.12; fixtures in the tests.
 - Detail in: TC-CON-055 to 069
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-028 – Measure: ordinary tools for flows and links
 - Kind: measure
@@ -299,8 +299,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Metric: 0 findings of the four checkers and no exception when run.
 - Reference: Versions of `requirements-dev.lock`; the project's `ruff.toml`.
 - Detail in: TC-CON-050, 051
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### HR-029 – Measure: the arrow in the Flashlight example
 - Kind: measure
@@ -311,8 +311,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Metric: The same text as the `connect` form; the ends in the order of the original.
 - Reference: `third_party/omg-examples`, release 2026-09.1, fetched, not committed.
 - Detail in: TC-CON-054
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 
