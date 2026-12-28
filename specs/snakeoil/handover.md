@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-BEHAVIOR.EFFECT (2026-12-28): the goal is Agreed, the addendum is signed and merged; round 09 waits for maldun
+## Start here for G-BEHAVIOR.EFFECT (2026-12-28): the goal is Agreed, the addendum is signed and merged; round 09 is authorized and runs next (Sonnet)
 
 **Update (later on 2026-12-28).** maldun agreed the goal (also the row in `goals/G-BEHAVIOR/goal.md`) and signed `tls-addendum-effect.md`. The agent merged it into `top-level-spec.md`. The addendum's R-22 says "Three forms" but lists four; the merged text says "Four". `spec_check` PT1: the prototype decision of round 09 says `proposed` until maldun chooses `accepted` or `declined`. Step 1 below is done. Step 2: round 09 is accepted in the top-level spec and authorized by maldun in `prototype/rounds/09/run.md` (2026-12-28); it runs in `.claude/worktrees/prototype-effect`, branch `prototype/effect`, Sonnet. First message there: "Run prototype round 09 (skill snakeoil-prototype): read specs/snakeoil/prototype/rounds/09/run.md and do exactly what it allows; write prototype/rounds/09/prototype-report.md." `spec_check` PT13 flags the round, as it does round 08 (reuse map of 2026-12-23); maldun accepted that for round 08.
 
