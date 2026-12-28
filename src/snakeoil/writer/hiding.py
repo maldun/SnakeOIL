@@ -31,6 +31,7 @@ from snakeoil.model import (
     Perform,
     PortDecl,
     PortUsage,
+    Replacing,
     SatisfyDecl,
     SignaturePort,
     StateMachineDef,
@@ -297,17 +298,24 @@ class Scopes:
     def looked_up(self, port_owner: str, member: ContextMember | Member) -> set[str]:
         """The names the statement of a member refers to."""
         spell = self.spell
+        if isinstance(member, Replacing) and len(member.replaces) > 1:
+            generals = {spell.type_name(general) for general in member.replaces}
+            return generals | self.type_of(port_owner, member)
         if isinstance(member, SatisfyDecl):
             return {spell.usage(member.path[0]), member.requirement}
         if isinstance(member, DerivationUse):
             return {member.definition}
         if isinstance(member, Interface):
             return {spell.action(member.perform[0])} if member.perform else set()
-        if isinstance(member, PortDecl | SignaturePort):
-            return {spell.port_definition(port_owner, member)}
-        if isinstance(member, AttributeDef | PartUsage | PortUsage):
-            return {self.library(member.type)}
+        if isinstance(member, Replacing):
+            return self.type_of(port_owner, member)
         return set()
+
+    def type_of(self, port_owner: str, member: Replacing) -> set[str]:
+        """The first name of the type an attribute, a part or a port is written with."""
+        if isinstance(member, PortDecl | SignaturePort):
+            return {self.spell.port_definition(port_owner, member)}
+        return {self.library(member.type)}
 
     def binding(self, scope: Scope, name: str, port: str, perform: Perform) -> None:
         """`in mp = mp.m;`: inside the perform, `mp` would be the parameter itself."""

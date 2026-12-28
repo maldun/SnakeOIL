@@ -8,7 +8,18 @@ such order, so a name that two unrelated general types declare gets a warning.
 
 from collections.abc import Iterator, Mapping
 
-from snakeoil.model import Binding, Member, PartDef, PartUsage, Perform
+from snakeoil.model import (
+    AttributeDef,
+    Binding,
+    Member,
+    PartDef,
+    PartUsage,
+    Perform,
+    PortDecl,
+    PortUsage,
+    Replacing,
+    SignaturePort,
+)
 
 
 class Hierarchy:
@@ -88,6 +99,33 @@ class Hierarchy:
         }
         return {name: classes for name, classes in found.items() if len(classes) > 1}
 
+    def replacements(self, part: PartDef) -> Iterator[tuple[Replacing, list[str]]]:
+        """The members of the part that replace an inherited one of the same kind,
+        each with the direct general types it is inherited from.
+
+        Two of them only if it comes from classes of which neither derives from the
+        other.
+
+        Requirements: REQ-SRD-138.
+        """
+        above = self._above([part])
+        for member in part.members:
+            if not isinstance(member, Replacing):
+                continue
+            owners = [c for c in above if _same_kind(member, c)]
+            if owners:
+                yield member, self._through(part, self._unrelated(owners))
+
+    def _through(self, part: PartDef, owners: list[PartDef]) -> list[str]:
+        """The direct general types that lead to the owners, one for each, in the
+        order the part names them."""
+        generals = self.generals_of(part)
+        found = {
+            next(g.name for g in generals if g is owner or self.derives(g, owner))
+            for owner in owners
+        }
+        return [general.name for general in generals if general.name in found]
+
     def _unrelated(self, classes: list[PartDef]) -> list[PartDef]:
         """Those of the classes that no other of them derives from."""
         above = {id(part) for part in self._above(classes)}
@@ -147,6 +185,22 @@ def _name(member: Member) -> str | None:
 def _declared(part: PartDef, name: str) -> Member | None:
     """The first member of that name that the part declares itself, or None."""
     return next((m for m in part.members if _name(m) == name), None)
+
+
+def _kind(member: Member | None) -> str | None:
+    """Attribute, part or port; None for a member that nothing replaces."""
+    if isinstance(member, AttributeDef):
+        return "attribute"
+    if isinstance(member, PartUsage):
+        return "part"
+    if isinstance(member, PortUsage | PortDecl | SignaturePort):
+        return "port"
+    return None
+
+
+def _same_kind(member: Replacing, general: PartDef) -> bool:
+    """The general type declares a member of that name and kind itself."""
+    return _kind(_declared(general, member.name)) == _kind(member)
 
 
 def _names(part: PartDef) -> set[str]:

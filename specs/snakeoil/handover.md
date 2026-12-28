@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): T-88 done, G-IMPORT.PAIR is closed: merged, T-89 next
+## Start here for G-REDEFINE (2026-12-28): T-88 and T-89 done, T-90 next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -11,14 +11,14 @@
 - G-IMPORT.PAIR is closed (accepted by maldun) and merged into `goal/connect.value` (`e2ca677` when this was written). REQ-IMP-018 and 019, which T-89 waited for, are there.
 
 **Next, in this order.**
-1. `goal/connect.value` (`e2ca677`) is merged in. The conflict in `test-requirements.md` was resolved by maldun with `specs/snakeoil/staging/merge-connect/finish.sh`. Expected red after the merge: the 13 tests of T-89 and T-90.
-2. T-89 (IF-002 v14, the reader records what is replaced, the writer writes `:>>`). PAIR changes `reader/structure.py` and `support/inheritance.py`, so build on the merged code. It does not change `contracts/`.
-3. T-90 (the errors and the warning; README, CHANGELOG).
+1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
+2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun. Red now: exactly the 7 tests of T-90 (TC-DGN-052 to 055).
+3. T-90 (the errors and the warning; README, CHANGELOG). `Hierarchy.replacements` and `_kind` in `support/inheritance.py` say what replaces what; a port declared in place never fits (A-92).
 4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
 
 **Open.**
-- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress" and Implement "open"; the goal's Status is `Proposed` (maldun's to agree).
+- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress"; the goal's Status is `Proposed` (maldun's to agree).
 - `specs/snakeoil/amendment-a94-redefine-an-inherited-member.md` still says "Status: proposed" although signed; its install script does not change that line.
 - FB-02 is a goal of its own.
 

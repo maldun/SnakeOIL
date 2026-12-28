@@ -279,6 +279,7 @@ class _Reader:
         self.read_derivations(tree, model, derived)
         self.read_formulas(model)  # after the contexts: they collect formulas too
         self.resolve_marks(model)  # after the contexts: they have part members too
+        self.record_replaced(model)  # after the marks: a wrong one is taken back
         self.packages.names = (
             part_names
             | attribute_names
@@ -1147,6 +1148,12 @@ class _Reader:
                 fault = f"redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
             if not found:
                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
+
+    def record_replaced(self, model: StructureModel) -> None:
+        """Note at each member the general types it is replaced from (REQ-SRD-138)."""
+        for part in model.parts:
+            for member, generals in self.hierarchy.replacements(part):
+                member.replaces = generals
 
     def wrong_mark(
         self, mark: "_Mark", message: str, named: dict[str, PartDef]

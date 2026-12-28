@@ -32,6 +32,7 @@ from snakeoil.model import (
     PortDecl,
     PortDefinition,
     PortUsage,
+    Replacing,
     RequirementModel,
     SignaturePort,
     StateMachineDef,
@@ -202,7 +203,7 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
         return [_binding_line(member, pad)]
     if isinstance(member, AssertConstraint):
         return _relation_lines(member, pad)
-    name = quote(member.name)
+    name = _declared_name(member)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
     if isinstance(member, Interface):
@@ -210,6 +211,20 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     if isinstance(member, PortUsage | AttributeDef | PartUsage):
         return [f"{pad}{_usage_text(name, member)};"]
     return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+
+
+def _declared_name(member: Member) -> str:
+    """`name`, `:>> name` or `:>> A::name, B::name` (REQ-SWR-072)."""
+    name = quote(member_name(member))
+    replaces = member.replaces if isinstance(member, Replacing) else []
+    if len(replaces) < 2:
+        return f":>> {name}" if replaces and not _marked(member) else name
+    return ":>> " + ", ".join(f"{name_of(general)}::{name}" for general in replaces)
+
+
+def _marked(member: Member) -> bool:
+    """`e: E = redefines(G.e)`: the mark says what `:>>` says (REQ-SWR-043)."""
+    return isinstance(member, PartUsage) and member.redefines == member.name
 
 
 def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
@@ -249,7 +264,7 @@ def part_usage(name: str, usage: PartUsage) -> str:
     text = f"{keyword} {name} : {sysml_type(usage.type)}{multiplicity(usage)}"
     if usage.subsets is not None:
         text += f" subsets {quote(usage.subsets)}"
-    if usage.redefines is not None:
+    if usage.redefines is not None and not (_marked(usage) and len(usage.replaces) > 1):
         text += f" redefines {quote(usage.redefines)}"
     return text
 
