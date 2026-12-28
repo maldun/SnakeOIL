@@ -1491,3 +1491,9 @@ Approved by: maldun, 2026-11-2
 - F-2: a requirement function with the name of an imported definition, and an id equal to such a name or to its module, are an error at the requirement (`reader/requirements.py`, `free`). Only names in the import lines of the file count.
 - **Behaviour before its requirement:** REQ-IMP-013 and 017 speak of classes and usages. Amendment A-93 is drafted, not signed. If maldun declines it, F-2 has to be taken out again.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## A-93: a requirement may not hide an import (G-IMPORT.PAIR), 2026-12-28
+- Status: done. Signed and installed by maldun. It gives F-2 its requirement: REQ-IMP-013 and 017 now cover requirements and their ids. The code is that of the entry above.
+- Two new protected tests with two cases each (TC-IMP-013, TC-IMP-017). Three cases fail on the code before F-2; the function named `engine` was refused already.
+- With A-93 installed, in a clone: 1096 acceptance tests, format and lint pass.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
