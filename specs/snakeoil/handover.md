@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): not verified yet; F-7 and F-8 are built (T-93), the third Verify is next
+## Start here for G-REDEFINE (2026-12-28): not verified yet; F-7, F-8 (T-93), F-10, F-11 (T-94) are built, the fourth Verify is next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -21,7 +21,10 @@
 8. Done: second Verify (`617b03f`, section "Second run" of `verification-report-g-redefine.md`): **not verified yet**. F-1 to F-5 are fixed except F-7 (major, not a regression): `y: F = redefines(Car.engine)` below `Sport`, where `Sport` renamed `engine`, still gives `redefines engine` and the pilot rejects it. F-8 (three gaps in the tests), F-9 (records).
 9. Done: maldun signed A-97 (`amendment-a97-mark-above-the-renaming-class.md`, `6c378e4`) with `M-x requirement-sign`.
 10. Done (Sonnet): A-97 staged and installed (`9333a5b`, correction `9a6d763` from `staging/a97b`); T-93 built (`776c9d9` and the pyright fix). Entry in `implementation-log.md`. All stages pass in a clean clone, stage 4 whole. Note for Verify: the third model of TC-SWR-093 is an addition to A-97 (see the entry).
-11. A third Verify in a fresh session on Opus, of F-7 and F-8 only.
+11. Done: third Verify (`cefdcd2`): not verified yet. F-7 and F-8 fixed; F-10 (major, regression of A-97: an unrelated class with the same member name makes the plain name the wrong member), F-11, F-12.
+12. Done (Sonnet): A-98 drafted, signed by maldun and installed (`6174742`); T-94 built (`cba3db3`, `d6af08e`). Entry in `implementation-log.md`.
+13. maldun: install `staging/a98b/install.sh` (one line of `tests/helpers/renamed_models.py` is not `ruff format`; stage 0 is red until then). Command: `! bash specs/snakeoil/staging/a98b/install.sh`.
+14. A fourth Verify of F-10 and F-11 only (a background Opus agent was started on `d6af08e`; its section "Fourth run" in `verification-report-g-redefine.md`).
 
 **Open.**
 - A-95 (the exception in REQ-SWR-043) is signed and installed; no code.
